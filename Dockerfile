@@ -9,7 +9,7 @@ ARG DEBIAN_RELEASE=bookworm
 # ---------------------------------------------------------------------------
 # Build stage
 # ---------------------------------------------------------------------------
-FROM debian:${DEBIAN_RELEASE} AS build
+FROM debian:${DEBIAN_RELEASE} AS toolchain
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential cmake ninja-build git ca-certificates ccache pkg-config \
@@ -17,14 +17,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libperl-dev libluajit-5.1-dev libboost-dev zlib1g-dev uuid-dev libcurl4-openssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# The source comes straight from GitHub. BuildKit resolves SERVER_REF to a commit
-# on every build, so a new push to that branch is picked up by `docker compose build`
-# and an unchanged branch reuses the cache. Submodules are checked out too.
-ARG SERVER_REPO=https://github.com/proxeeus/Server.git
-ARG SERVER_REF=master
-ADD --keep-git-dir=true ${SERVER_REPO}#${SERVER_REF} /src
+# Records which commit of ./server was built ("-dirty" when it had uncommitted changes).
+# A stage of its own, so git activity in ./server never invalidates the compile below.
+FROM toolchain AS server-commit
+RUN --mount=type=bind,from=server,target=/src,rw \
+    git -c safe.directory='*' -C /src describe --always --dirty --abbrev=12 > /SERVER_COMMIT 2>/dev/null \
+        || echo unknown > /SERVER_COMMIT
+
+FROM toolchain AS build
+
+# The source is the local clone in ./server (see `./eqctl build`), passed in by compose as the
+# "server" build context. Whatever is in that folder gets compiled, uncommitted edits included.
+# Its .git (and any local build/ folder) stays out of the build.
+COPY --from=server --exclude=.git --exclude=build . /src
 RUN test -f /src/submodules/fmt/CMakeLists.txt \
-    || (echo "ERROR: git submodules were not checked out into /src/submodules" >&2; exit 1)
+    || (echo "ERROR: ./server has no submodules checked out; run ./eqctl build (or: git -C server submodule update --init --recursive)" >&2; exit 1)
 
 ARG BUILD_TYPE=RelWithDebInfo
 ARG BUILD_JOBS=4
@@ -55,8 +62,7 @@ RUN --mount=type=cache,target=/ccache \
     for b in world zone loginserver shared_memory eqlaunch ucs queryserv; do cp "/build/bin/$b" /out/; done; \
     find /build/bin -maxdepth 1 -name '*.so*' -exec cp -a {} /out/ \; ; \
     cp /src/utils/patches/*.conf /out/; \
-    cp /src/loginserver/login_util/login_opcodes.conf /src/loginserver/login_util/login_opcodes_sod.conf /out/; \
-    git -C /src rev-parse HEAD > /out/SERVER_COMMIT 2>/dev/null || echo "${SERVER_REF}" > /out/SERVER_COMMIT
+    cp /src/loginserver/login_util/login_opcodes.conf /src/loginserver/login_util/login_opcodes_sod.conf /out/
 
 # ---------------------------------------------------------------------------
 # Runtime stage
@@ -77,6 +83,7 @@ RUN useradd --uid 1000 --create-home --shell /bin/bash eqemu \
     && chown -R eqemu:eqemu /opt/eqemu /content
 
 COPY --from=build --chown=eqemu:eqemu /out/ /opt/eqemu/
+COPY --from=server-commit /SERVER_COMMIT /opt/eqemu/SERVER_COMMIT
 COPY --chmod=0755 docker/ /opt/eqemu-docker/
 
 ENV LD_LIBRARY_PATH=/opt/eqemu

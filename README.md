@@ -1,9 +1,10 @@
 # eqemu-docker
 
 Runs the complete [proxeeus/Server](https://github.com/proxeeus/Server) EQEmu server (with
-Trilogy client support) in Docker: it compiles the server from source and restores your database
-on first run. It also clones quests, plugins, lua_modules and maps from GitHub, then starts
-login, world, ucs, queryserv and the zones for the run mode you pick.
+Trilogy client support) in Docker: it compiles the server from your local clone of the source
+and restores your database on first run. It also clones quests, plugins, lua_modules and maps
+from GitHub, then starts login, world, ucs, queryserv and the zones for the run mode you pick.
+Every one of those repos is a normal git clone on this Mac that you can edit, commit and push.
 
 Built for Docker Desktop on Apple Silicon. Nothing in it is Mac-specific, so it should also work on
 other Docker hosts (untested there).
@@ -54,9 +55,10 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    ```
    Change every value marked `CHANGE`. The important one is `EQ_PUBLIC_IP`, this Mac's LAN IP.
 4. **Database dump.** Copy your dump (`.sql`, `.sql.gz` or `.zip`) into `import/`.
-5. **Build** (the first build compiles the whole server, which takes a while):
+5. **Build.** This clones proxeeus/Server (with its submodules) into `server/`, then compiles
+   it. The first build compiles the whole server, which takes a while:
    ```sh
-   docker compose build
+   ./eqctl build
    ```
 6. **Start**
    ```sh
@@ -75,6 +77,7 @@ docker compose up -d                # start (or apply .env changes)
 docker compose down                 # stop everything; database and content are kept
 docker compose logs -f world zones  # follow logs (files are also in ./logs)
 ./eqctl mode kunark                 # switch zone set
+./eqctl build                       # recompile the server from ./server
 ./eqctl backup                      # dump the database to ./backups
 ./eqctl shared-memory               # after editing items/spells in the DB
 ./eqctl status
@@ -90,15 +93,26 @@ changes, no untracked files and no unpushed commits, and GitHub is simply ahead
 (fast-forward). In every other case it leaves the folder exactly as it is and says why in
 `docker compose logs content-init`. Set `CONTENT_AUTO_PULL=false` to turn updates off entirely.
 
-## Updating the server code
+## Editing and updating the server code
+
+`server/` is a normal git clone of proxeeus/Server, submodules included. The image is compiled from
+exactly what is in that folder, uncommitted edits included, so you can try a change before you
+commit it:
 
 ```sh
-docker compose build     # picks up new commits on SERVER_REF (default master)
-docker compose up -d     # restarts the services that use the new image
+cd server
+git pull --recurse-submodules   # or switch branch, edit, commit, push: your usual git workflow
+cd ..
+./eqctl build                   # recompiles; ccache makes small changes quick
+docker compose up -d            # restarts the services that use the new image
 ```
 
-To build another branch, set `SERVER_REF` in `.env` (for example a PR branch), then build again.
-World applies pending database updates automatically when it starts.
+`/opt/eqemu/SERVER_COMMIT` in the image records the commit that was built, with `-dirty` when
+`server/` had uncommitted changes. World applies pending database updates automatically when it
+starts.
+
+The Docker build uses GCC on Linux, which is stricter than MSVC in places. Code that builds on
+Windows can still fail here; fix it in `server/` and commit, so both builds stay in step.
 
 ## Ports
 

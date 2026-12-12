@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Small helper for day-to-day operations. Works with macOS's built-in bash 3.2.
 #
+#   ./eqctl build [args]      clone proxeeus/Server into ./server if it isn't there, check out any
+#                             missing submodules, then docker compose build [args]
 #   ./eqctl mode <name>       switch zone set (light trilogy ships kunark velious velious-noships full)
 #   ./eqctl backup [--stop]   dump the database to ./backups (--stop: stop the game first for a fully
 #                             consistent copy of the MyISAM tables, then start it again)
@@ -15,7 +17,31 @@ GAME_SERVICES="zones ucs queryserv world login"
 die() { echo "eqctl: $*" >&2; exit 1; }
 [ -f .env ] || die ".env not found (cp .env.example .env, then edit it)"
 
+# Value of KEY in .env, or $2 when it's missing or empty.
+envval() { local v; v="$(grep "^$1=" .env | tail -1 | cut -d= -f2- || true)"; echo "${v:-$2}"; }
+
 case "${1:-}" in
+  build)
+    shift
+    if [ ! -e server ]; then
+      repo="$(envval SERVER_REPO https://github.com/proxeeus/Server.git)"
+      ref="$(envval SERVER_REF master)"
+      echo "Cloning ${repo} (${ref}) into ./server..."
+      git clone --recurse-submodules --branch "$ref" "$repo" server
+    elif [ ! -e server/.git ]; then
+      die "./server exists but is not a git clone; move it away and run ./eqctl build again"
+    else
+      # Check out only submodules that were never initialized. Initialized ones are left
+      # alone, so a submodule you moved to another commit is never reset.
+      missing="$(git -C server submodule status | awk '/^-/{print $2}')"
+      if [ -n "$missing" ]; then
+        echo "Checking out submodules:" $missing
+        git -C server submodule update --init --recursive -- $missing
+      fi
+    fi
+    docker compose build "$@"
+    ;;
+
   mode)
     m="${2:-}"
     case " $MODES " in *" $m "*) ;; *) die "usage: ./eqctl mode <$(echo $MODES | tr ' ' '|')>";; esac
@@ -58,7 +84,7 @@ case "${1:-}" in
     ;;
 
   *)
-    sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac
