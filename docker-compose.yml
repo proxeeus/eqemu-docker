@@ -1,6 +1,6 @@
 # EQEmu + Trilogy client support, fully dockerized.
 #
-#   docker compose build      # compile proxeeus/Server (first time: long)
+#   ./eqctl build             # clone proxeeus/Server into ./server if needed, then compile it (first time: long)
 #   docker compose up -d      # start everything in the EQ_MODE set in .env
 #   docker compose logs -f    # watch it
 #   docker compose down       # stop everything (your data stays)
@@ -41,9 +41,10 @@ services:
   eq-net:
     build:
       context: .
+      # The server source: your local clone of proxeeus/Server (./eqctl build makes it).
+      additional_contexts:
+        server: ./server
       args:
-        SERVER_REPO: ${SERVER_REPO:-https://github.com/proxeeus/Server.git}
-        SERVER_REF: ${SERVER_REF:-master}
         BUILD_TYPE: ${BUILD_TYPE:-RelWithDebInfo}
         BUILD_JOBS: ${BUILD_JOBS:-4}
     image: eqemu-trilogy:latest
@@ -153,8 +154,6 @@ services:
         condition: service_healthy
       shared-memory:
         condition: service_completed_successfully
-      content-init:
-        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000"]
       interval: 5s
@@ -180,9 +179,13 @@ services:
     <<: *server
     command: ["/opt/eqemu-docker/run-zones.sh"]
     stop_grace_period: 60s
+    # Zones are what use quests, plugins, lua_modules and maps. World doesn't wait for the
+    # content clones (the first maps clone takes minutes), so it registers with login right away.
     depends_on:
       world:
         condition: service_healthy
+      content-init:
+        condition: service_completed_successfully
 
 volumes:
   eq-db:
