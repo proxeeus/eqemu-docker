@@ -1,0 +1,189 @@
+# EQEmu + Trilogy client support, fully dockerized.
+#
+#   docker compose build      # compile proxeeus/Server (first time: long)
+#   docker compose up -d      # start everything in the EQ_MODE set in .env
+#   docker compose logs -f    # watch it
+#   docker compose down       # stop everything (your data stays)
+#
+# Settings live in .env (copy .env.example). See README.md.
+
+name: eqemu
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "5"
+
+# Every server process shares eq-net's network stack. That keeps the configs' 127.0.0.1
+# addresses working between processes and, more importantly, makes world and the zones
+# see the same client IP: the zone refuses a Trilogy zone-in when its IP differs from the
+# one world saw ("IP mismatch"), and Docker Desktop rewrites incoming UDP source addresses.
+x-server: &server
+  image: eqemu-trilogy:latest
+  pull_policy: never
+  network_mode: "service:eq-net"
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - eq-shared:/opt/eqemu/shared
+    - ./content/quests:/opt/eqemu/quests
+    - ./content/plugins:/opt/eqemu/plugins
+    - ./content/lua_modules:/opt/eqemu/lua_modules
+    - ./content/maps:/opt/eqemu/maps
+    - ./logs:/opt/eqemu/logs
+  <<: *logging
+
+services:
+
+  # Holds the network namespace and publishes every port clients use. Does nothing else.
+  eq-net:
+    build:
+      context: .
+      args:
+        SERVER_REPO: ${SERVER_REPO:-https://github.com/proxeeus/Server.git}
+        SERVER_REF: ${SERVER_REF:-master}
+        BUILD_TYPE: ${BUILD_TYPE:-RelWithDebInfo}
+        BUILD_JOBS: ${BUILD_JOBS:-4}
+    image: eqemu-trilogy:latest
+    restart: unless-stopped
+    environment:
+      EQ_SKIP_CONFIG: "1"
+    command: ["sleep", "infinity"]
+    ports:
+      - "5996:5996/udp"                       # Trilogy login
+      - "9000:9000/udp"                       # world (character select)
+      - "1200-1332:1200-1332/udp"             # static zone ports (launcher_zones table)
+      - "${ZONE_PORT_LOW:-7000}-${ZONE_PORT_HIGH:-7049}:${ZONE_PORT_LOW:-7000}-${ZONE_PORT_HIGH:-7049}/udp"  # dynamic zones
+      - "127.0.0.1:${TELNET_HOST_PORT:-9001}:9001/tcp"   # world telnet console, this Mac only
+    <<: *logging
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: ${DB_NAME:-proxeeus_db}
+      MARIADB_USER: ${DB_USER:-eqemu}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    # Same behaviour as the Windows MariaDB: case-insensitive table names, latin1 defaults,
+    # same sql_mode. lower-case-table-names only takes effect on a brand-new data volume.
+    command:
+      - --lower-case-table-names=1
+      - --character-set-server=latin1
+      - --collation-server=latin1_swedish_ci
+      - --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+      - --max-allowed-packet=1G
+      - --innodb-buffer-pool-size=${DB_BUFFER_POOL:-1G}
+      - --skip-name-resolve
+    volumes:
+      - eq-db:/var/lib/mysql
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-3307}:3306"   # for HeidiSQL / mysql on this Mac only
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    <<: *logging
+
+  # One-shot: imports ./import/<newest dump> into an EMPTY database. Never overwrites.
+  db-init:
+    image: eqemu-trilogy:latest
+    pull_policy: never
+    restart: "no"
+    env_file: .env
+    environment:
+      EQ_SKIP_CONFIG: "1"
+    command: ["/opt/eqemu-docker/db-init.sh"]
+    volumes:
+      - ./import:/import:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    <<: *logging
+
+  # One-shot: clones / safely fast-forwards quests, plugins, lua_modules, maps into ./content.
+  content-init:
+    image: eqemu-trilogy:latest
+    pull_policy: never
+    restart: "no"
+    env_file: .env
+    environment:
+      EQ_SKIP_CONFIG: "1"
+    command: ["/opt/eqemu-docker/content-init.sh"]
+    volumes:
+      - ./content:/content
+    <<: *logging
+
+  # One-shot: loads items/spells/etc. into the shared-memory files every zone maps.
+  # Runs on every `up`, so DB edits to items/spells are picked up on the next start.
+  shared-memory:
+    <<: *server
+    restart: "no"
+    command: ["./shared_memory"]
+    depends_on:
+      eq-net:
+        condition: service_started
+      db-init:
+        condition: service_completed_successfully
+
+  login:
+    <<: *server
+    command: ["./loginserver"]
+    depends_on:
+      eq-net:
+        condition: service_started
+      db-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5998"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  world:
+    <<: *server
+    command: ["./world"]
+    depends_on:
+      login:
+        condition: service_healthy
+      shared-memory:
+        condition: service_completed_successfully
+      content-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 60s
+
+  queryserv:
+    <<: *server
+    command: ["./queryserv"]
+    depends_on:
+      world:
+        condition: service_healthy
+
+  ucs:
+    <<: *server
+    command: ["./ucs"]
+    depends_on:
+      world:
+        condition: service_healthy
+
+  zones:
+    <<: *server
+    command: ["/opt/eqemu-docker/run-zones.sh"]
+    stop_grace_period: 60s
+    depends_on:
+      world:
+        condition: service_healthy
+
+volumes:
+  eq-db:
+  eq-shared:

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Small helper for day-to-day operations. Works with macOS's built-in bash 3.2.
+#
+#   ./eqctl mode <name>       switch zone set (light trilogy ships kunark velious velious-noships full)
+#   ./eqctl backup [--stop]   dump the database to ./backups (--stop: stop the game first for a fully
+#                             consistent copy of the MyISAM tables, then start it again)
+#   ./eqctl shared-memory     reload items/spells into shared memory and restart the zones
+#   ./eqctl status            show what's running
+set -euo pipefail
+cd "$(dirname "$0")"
+
+MODES="light trilogy ships kunark velious velious-noships full"
+GAME_SERVICES="zones ucs queryserv world login"
+
+die() { echo "eqctl: $*" >&2; exit 1; }
+[ -f .env ] || die ".env not found (cp .env.example .env, then edit it)"
+
+case "${1:-}" in
+  mode)
+    m="${2:-}"
+    case " $MODES " in *" $m "*) ;; *) die "usage: ./eqctl mode <$(echo $MODES | tr ' ' '|')>";; esac
+    tmp="$(mktemp)"
+    if grep -q '^EQ_MODE=' .env; then
+      awk -v m="$m" '/^EQ_MODE=/{print "EQ_MODE=" m; next} {print}' .env > "$tmp"
+    else
+      cat .env > "$tmp"; echo "EQ_MODE=$m" >> "$tmp"
+    fi
+    cat "$tmp" > .env && rm -f "$tmp"
+    echo "EQ_MODE=$m. Restarting the zones..."
+    docker compose up -d --force-recreate --no-deps zones
+    ;;
+
+  backup)
+    mkdir -p backups
+    db="$(grep '^DB_NAME=' .env | cut -d= -f2-)"; db="${db:-proxeeus_db}"
+    out="backups/${db}-$(date +%Y-%m-%d_%H%M%S).sql.gz"
+    stopped=0
+    if [ "${2:-}" = "--stop" ]; then
+      echo "Stopping the game services for a consistent dump..."
+      docker compose stop $GAME_SERVICES
+      stopped=1
+    fi
+    echo "Dumping ${db} to ${out}..."
+    docker compose exec -T db sh -c 'exec mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" --routines --add-drop-table --max-allowed-packet=1G --single-transaction "$MARIADB_DATABASE"' \
+      | gzip > "$out"
+    if [ "$stopped" = 1 ]; then docker compose up -d; fi
+    echo "Done: ${out} ($(du -h "$out" | cut -f1))"
+    ;;
+
+  shared-memory)
+    docker compose stop zones
+    docker compose run --rm --no-deps shared-memory
+    docker compose up -d zones
+    ;;
+
+  status)
+    docker compose ps
+    ;;
+
+  *)
+    sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+    exit 1
+    ;;
+esac
