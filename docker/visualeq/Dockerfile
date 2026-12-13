@@ -25,8 +25,12 @@ RUN set -eux; \
         $(ls cimgui/*.cpp *.cpp 2>/dev/null) \
         imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_demo.cpp
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0-${DEBIAN_RELEASE}-slim AS visualeq
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# .NET 10 has no Debian images anymore. Its SDK also runs on Debian, so it is copied in.
+FROM debian:${DEBIAN_RELEASE}-slim AS visualeq
+COPY --from=mcr.microsoft.com/dotnet/sdk:10.0 /usr/share/dotnet /usr/share/dotnet
+RUN ln -s /usr/share/dotnet/dotnet /usr/local/bin/dotnet \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates libicu72 libssl3 libstdc++6 \
         tigervnc-standalone-server tigervnc-tools novnc websockify openbox wmctrl iproute2 x11-xkb-utils \
         libgl1 libgl1-mesa-dri libx11-6 libxi6 libxrandr2 libxcursor1 libxinerama1 \
         git jq tini \

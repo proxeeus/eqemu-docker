@@ -17,7 +17,7 @@ OUT=$ROOT/visualeq-app
 APP=$OUT/VisualEQ.app
 ZONES=$ROOT/visualeq-data/zones
 SETTINGS="$HOME/Library/Application Support/VisualEQ/settings.json"
-DOTNET_IMAGE=mcr.microsoft.com/dotnet/sdk:8.0
+DOTNET_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0
 # Same commit as in docker/visualeq/Dockerfile: Dear ImGui 1.53, which ImGui.NET 0.4.6 needs.
 CIMGUI_COMMIT=90f62f1fc999b5986cec8b7dcdbc541fa6469818
 
