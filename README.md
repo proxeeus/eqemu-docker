@@ -22,6 +22,8 @@ other Docker hosts (untested there).
 | `queryserv`, `ucs` | Same as on Windows |
 | `zones` | The zone processes for `EQ_MODE` |
 | `eq-net` | Holds the shared network stack and publishes the ports |
+| `web-init` | One-shot. Clones or safely fast-forwards the web tools into `web/` and writes missing configs |
+| `web` | Apache + PHP 7.4 serving the web tools on port 8080 |
 
 ## Run modes
 
@@ -66,7 +68,9 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    docker compose logs -f db-init content-init world
    ```
    The first start imports the dump and clones about 1.1 GB of maps, so give it a few minutes.
-   `docker compose ps` should then show `login`, `world`, `ucs`, `queryserv` and `zones` running.
+   `docker compose ps` should then show `login`, `world`, `ucs`, `queryserv`, `zones` and `web`
+   running. The same first start clones and configures the web tools: open
+   `http://<EQ_PUBLIC_IP>:8080/` (see [Web tools](#web-tools)).
 7. **Point the EQ client at `EQ_PUBLIC_IP`.** When macOS asks whether Docker may accept
    incoming connections, allow it.
 
@@ -92,6 +96,45 @@ On each `docker compose up`, `content-init` updates a clone **only** when it has
 changes, no untracked files and no unpushed commits, and GitHub is simply ahead
 (fast-forward). In every other case it leaves the folder exactly as it is and says why in
 `docker compose logs content-init`. Set `CONTENT_AUTO_PULL=false` to turn updates off entirely.
+
+## Web tools
+
+`docker compose up -d` also starts the web tools at **http://&lt;EQ_PUBLIC_IP&gt;:8080/** (a landing
+page links to each one), at the same paths as under XAMPP:
+
+| Path | Tool | Repo |
+|---|---|---|
+| `/playtest/` | Admin panel | proxeeus/playtest |
+| `/botroster/` | Bot roster and vault | proxeeus/botroster |
+| `/charbrowser/` | Character browser | proxeeus/charbrowser |
+| `/EQEmuAllakhazamClone/` | Items, spells, NPCs, zones | proxeeus/EQEmuAllakhazamClone |
+| `/peqphpeditor/` | Database editor | proxeeus/peqphpeditor |
+
+They run on PHP 7.4 + Apache with the same PHP settings as the XAMPP install. Nothing to install by
+hand: on the first `docker compose up -d`, the `web` image is built, `web-init` clones all five tools
+into `web/` and writes their configs, then `web` starts. Each tool is a normal git clone you can edit,
+commit and push; on later starts `web-init` updates them under the same rules as `content/` (only
+clean fast-forwards; `WEB_AUTO_PULL=false` turns updates off). PHP changes are live on the next page
+load. If you delete a tool's folder, the next `up` clones and configures it again.
+
+**Configs.** When a tool's config file is missing, `web-init` writes one with your XAMPP settings:
+`botroster/api/config.php`, `playtest/api/config.php`, `charbrowser/include/config.php`,
+`EQEmuAllakhazamClone/includes/config.php` and `peqphpeditor/config.php`. Existing configs are never
+touched. Each repo gitignores its config. The generated ones read the database settings from `.env`,
+so they contain no database password.
+
+All five repos are public. To use a private fork instead, point its `*_REPO` setting at it and put a
+GitHub token with read access in `GITHUB_TOKEN`; the token is never written into the clone.
+
+Set `PLAYTEST_PASSWORD` in `.env` to log in to the panel. The `web` container shares the game
+servers' network stack, so playtest reaches world's telnet console and the zones' APIs on
+127.0.0.1, as on Windows.
+
+**VisualEQ** is a Windows desktop app (OpenGL + ImGui with a win-x64 `cimgui.dll`, plus
+`user32.dll`/`shell32.dll` calls), so it can't run in Docker or on macOS. Keep running it in
+Parallels. To point it at this database, set `DB_BIND=0.0.0.0` in `.env`, run
+`docker compose up -d`, and in VisualEQ's Database Connection use host `EQ_PUBLIC_IP`,
+port `DB_HOST_PORT` (3307), user `DB_USER` and password `DB_PASSWORD`.
 
 ## Editing and updating the server code
 
@@ -123,7 +166,8 @@ Windows can still fail here; fix it in `server/` and commit, so both builds stay
 | UDP 1200-1332 | Static zone ports (`launcher_zones`) |
 | UDP 7000-7049 | Dynamic zones (`ZONE_PORT_LOW` / `ZONE_PORT_HIGH`) |
 | TCP 127.0.0.1:9001 | World telnet console (this Mac only) |
-| TCP 127.0.0.1:3307 | MariaDB (this Mac only) |
+| TCP 127.0.0.1:3307 | MariaDB (this Mac only; `DB_BIND=0.0.0.0` opens it to your LAN) |
+| TCP 8080 | Web tools (`WEB_PORT`; `WEB_BIND=127.0.0.1` limits it to this Mac) |
 
 All game ports are published 1:1, because the client is told to connect to `EQ_PUBLIC_IP` on the
 port the server picked.
