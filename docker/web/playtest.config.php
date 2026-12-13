@@ -1,9 +1,16 @@
 <?php
 // Written by eqemu-docker (web-init) because api/config.php was missing. Gitignored by
 // playtest; edit freely, web-init never overwrites it.
+
+// The panel password: PLAYTEST_PASSWORD in .env. Empty, or still the CHANGE-ME placeholder
+// from .env.example, means no password: the panel then refuses every login.
+$playtest_password = (string)getenv('PLAYTEST_PASSWORD');
+if (strpos($playtest_password, 'CHANGE-ME') === 0) {
+    $playtest_password = '';
+}
+
 return [
-    // The panel password: PLAYTEST_PASSWORD in .env. Empty = the panel refuses every login.
-    'password'       => getenv('PLAYTEST_PASSWORD') ?: '',
+    'password'       => $playtest_password,
 
     // Random string used to sign the login cookie. Changing it logs every device out.
     'session_secret' => '__SESSION_SECRET__',

@@ -192,13 +192,20 @@ services:
 
   # One-shot: clones / safely fast-forwards the web tools into ./web and writes any missing
   # tool config. Never overwrites an existing config or a clone with local changes.
+  # Runs in the web image (built automatically by `docker compose up -d` when it's missing), so a
+  # first `up` with an empty ./web clones, configures and starts every tool. Runs as www-data so
+  # Apache owns the clones and can write where the tools expect to (logs, spell exports).
   web-init:
-    image: eqemu-trilogy:latest
-    pull_policy: never
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    image: eqemu-web:latest
     restart: "no"
+    user: "www-data"
     env_file: .env
     environment:
-      EQ_SKIP_CONFIG: "1"
+      HOME: /tmp
+    entrypoint: []
     command: ["/opt/eqemu-docker/web-init.sh"]
     volumes:
       - ./web:/web
