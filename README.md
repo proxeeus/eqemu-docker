@@ -24,6 +24,7 @@ other Docker hosts (untested there).
 | `eq-net` | Holds the shared network stack and publishes the ports |
 | `web-init` | One-shot. Clones or safely fast-forwards the web tools into `web/` and writes missing configs |
 | `web` | Apache + PHP 7.4 serving the web tools on port 8080 |
+| `visualeq` | Optional, off by default. Browser version of VisualEQ; the normal one is a Mac app, see [VisualEQ](#visualeq) |
 
 ## Run modes
 
@@ -130,9 +131,45 @@ Set `PLAYTEST_PASSWORD` in `.env` to log in to the panel. The `web` container sh
 servers' network stack, so playtest reaches world's telnet console and the zones' APIs on
 127.0.0.1, as on Windows.
 
-**VisualEQ** is a Windows desktop app (OpenGL + ImGui with a win-x64 `cimgui.dll`, plus
-`user32.dll`/`shell32.dll` calls), so it can't run in Docker or on macOS. Keep running it in
-Parallels. To point it at this database, set `DB_BIND=0.0.0.0` in `.env`, run
+### VisualEQ
+
+VisualEQ is a 3D program, so it runs as a normal Mac app with the Mac's graphics chip rather than in
+Docker. Set `EQ_CLIENT_DIR` in `.env` to your EverQuest client folder (the one with the `.s3d` files),
+start the server, then:
+
+```bash
+./eqctl visualeq
+```
+
+This clones `visualeq/` if it isn't there, compiles it, connects it to this database and opens it. The
+first run takes a few minutes. Afterwards you can also open it from the VisualEQ link on the web tools
+page, or keep it in the Dock. It needs Apple's command line tools (`xcode-select --install`); .NET runs
+in a container, so you don't have to install it.
+
+In the app: open **Decode New Zone**, click **Decode common globals** once (shared character models),
+type a zone's short name, click **Decode**, and pick the zone from the list.
+
+Good to know:
+
+- `visualeq/` is a normal git clone, updated under the same rules as the web tools. After editing it,
+  quit VisualEQ and run `./eqctl visualeq` again: it recompiles only when the source changed. If it
+  doesn't compile, you see the errors and the last working version opens.
+- Cmd works like Ctrl in every shortcut. Movement keys go by position: W A S D is Z Q S D on AZERTY.
+- The database connection and client folder are set from `.env` each time you start it with `./eqctl
+  visualeq`. Decoded zones are in `visualeq-data/zones`; settings and uncommitted edits are in
+  `~/Library/Application Support/VisualEQ`.
+- Commits made in VisualEQ change the live database. Zones pick up spawn changes on `#repop`.
+- On an M2 Pro at full Retina resolution, East Freeport runs at 120 frames per second and Greater
+  Faydark at about 75, with all their spawns.
+
+**In a browser (optional, slow).** For devices that can't run the app, `COMPOSE_PROFILES=visualeq-web` in
+`.env` and `docker compose up -d` start a container that runs VisualEQ on a virtual screen and streams it
+to **http://&lt;EQ_PUBLIC_IP&gt;:8080/visualeq/**. Docker on a Mac has no access to the graphics chip, so
+it draws with the CPU: about 15-20 frames per second in dense zones. Everyone who opens the page controls
+the same session. The `VISUALEQ_*` settings in `.env.example` are for this version. After editing
+`visualeq/`, run `docker compose restart visualeq`.
+
+The Windows version still works too. To point it at this database, set `DB_BIND=0.0.0.0` in `.env`, run
 `docker compose up -d`, and in VisualEQ's Database Connection use host `EQ_PUBLIC_IP`,
 port `DB_HOST_PORT` (3307), user `DB_USER` and password `DB_PASSWORD`.
 

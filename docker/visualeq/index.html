@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisualEQ</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #000; color: #f5f5f7; font: 14px/1.4 -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #1f1f21; }
+  header a { color: #a1a1a6; text-decoration: none; margin-right: 4px; }
+  header .hint { color: #a1a1a6; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { font: inherit; color: inherit; background: #3a3a3c; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  button:hover { background: #48484a; }
+  #screen { flex: 1; min-height: 0; position: relative; }
+  #panel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; background: #000; }
+  #panel[hidden] { display: none; }
+  form { display: flex; flex-direction: column; gap: 10px; width: 280px; }
+  input { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #48484a; background: #161617; color: inherit; }
+  #view { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<header>
+  <a href="/">&larr; Tools</a>
+  <button data-key="F1">Help (F1)</button>
+  <button data-key="F8">Trees (F8)</button>
+  <button data-key="F10">Zone menu (F10)</button>
+  <button id="full">Full screen</button>
+  <span class="hint">Right-drag: look &middot; W A S D (Z Q S D on AZERTY): move &middot; E: edit mode</span>
+</header>
+<div id="screen">
+  <div id="panel">
+    <form id="login">
+      <span id="status" role="status">Connecting&hellip;</span>
+      <input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" hidden>
+      <button id="go" hidden>Open</button>
+    </form>
+  </div>
+  <div id="view"></div>
+</div>
+<script type="module">
+import RFB from './core/rfb.js';
+
+const $ = id => document.getElementById(id);
+const KEYS = { F1: 0xFFBE, F8: 0xFFC5, F10: 0xFFC7 };
+let rfb, password = '', failed = false;
+
+function show(text, ask) {
+  $('status').textContent = text;
+  $('password').hidden = $('go').hidden = !ask;
+  $('panel').hidden = false;
+  if (ask) { $('password').value = ''; $('password').focus(); }
+}
+
+function connect() {
+  const url = new URL('websockify', location.href);
+  url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  failed = false;
+  rfb = new RFB($('view'), url.href);
+  rfb.scaleViewport = true;
+  rfb.background = '#000';
+  rfb.addEventListener('connect', () => { $('panel').hidden = true; rfb.focus(); });
+  rfb.addEventListener('credentialsrequired', () => {
+    if (password) rfb.sendCredentials({ password });
+    else show('VisualEQ password', true);
+  });
+  rfb.addEventListener('securityfailure', e => {
+    failed = true;
+    password = '';
+    const wait = /too many/i.test(e.detail.reason || '');
+    show(wait ? 'Too many wrong passwords. Wait a little, then try again.' : 'Wrong password. Try again.', true);
+  });
+  rfb.addEventListener('disconnect', () => {
+    rfb = null;
+    if (failed) return;            // the password form is showing; it reconnects
+    show('VisualEQ is starting or restarting. Reconnecting…', false);
+    setTimeout(connect, 3000);
+  });
+}
+
+$('login').addEventListener('submit', e => {
+  e.preventDefault();
+  password = $('password').value.slice(0, 8);   // VNC uses the first 8 characters
+  if (!password) return;
+  show('Connecting…', false);
+  if (rfb) rfb.sendCredentials({ password }); else connect();
+});
+document.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => {
+  if (!rfb) return;
+  rfb.sendKey(KEYS[b.dataset.key], b.dataset.key);
+  rfb.focus();
+}));
+$('full').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  if (rfb) rfb.focus();
+});
+connect();
+</script>
+</body>
+</html>
