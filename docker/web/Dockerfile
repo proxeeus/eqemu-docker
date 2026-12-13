@@ -6,7 +6,10 @@
 # first `docker compose up -d` needs nothing else.
 FROM php:7.4-apache
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# PHP 7.4's last image is on Debian 11 (bullseye), which is past end of life: its security
+# packages are gone from deb.debian.org (404) and live on archive.debian.org.
+RUN sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list \
+    && apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev libjpeg62-turbo-dev libfreetype6-dev libbz2-dev \
         gettext-base git ca-certificates \
         perl libdbi-perl libdbd-mysql-perl \
