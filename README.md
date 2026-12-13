@@ -22,6 +22,8 @@ other Docker hosts (untested there).
 | `queryserv`, `ucs` | Same as on Windows |
 | `zones` | The zone processes for `EQ_MODE` |
 | `eq-net` | Holds the shared network stack and publishes the ports |
+| `web-init` | One-shot. Clones or safely fast-forwards the web tools into `web/` and writes missing configs |
+| `web` | Apache + PHP 7.4 serving the web tools on port 8080 |
 
 ## Run modes
 
@@ -93,6 +95,45 @@ changes, no untracked files and no unpushed commits, and GitHub is simply ahead
 (fast-forward). In every other case it leaves the folder exactly as it is and says why in
 `docker compose logs content-init`. Set `CONTENT_AUTO_PULL=false` to turn updates off entirely.
 
+## Web tools
+
+`docker compose up -d` also starts the web tools at **http://&lt;EQ_PUBLIC_IP&gt;:8080/** (a landing
+page links to each one), at the same paths as under XAMPP:
+
+| Path | Tool | Repo |
+|---|---|---|
+| `/playtest/` | Admin panel | proxeeus/playtest (private) |
+| `/botroster/` | Bot roster and vault | proxeeus/botroster |
+| `/charbrowser/` | Character browser | proxeeus/charbrowser |
+| `/EQEmuAllakhazamClone/` | Items, spells, NPCs, zones | proxeeus/EQEmuAllakhazamClone |
+| `/peqphpeditor/` | Database editor | proxeeus/peqphpeditor |
+
+They run on PHP 7.4 + Apache with the same PHP settings as the XAMPP install. Each tool is a normal
+git clone in `web/`, updated by `web-init` under the same rules as `content/` (only clean
+fast-forwards; `WEB_AUTO_PULL=false` turns updates off). PHP changes are live on the next page load.
+
+**Configs.** When a tool's config file is missing, `web-init` writes one with your XAMPP settings:
+`botroster/api/config.php`, `playtest/api/config.php`, `charbrowser/include/config.php`,
+`EQEmuAllakhazamClone/includes/config.php` and `peqphpeditor/config.php`. Existing configs are never
+touched. Each repo gitignores its config. The generated ones read the database settings from `.env`,
+so they contain no database password.
+
+**playtest is private.** Either put a GitHub token with read access in `GITHUB_TOKEN` (`.env`),
+or clone it yourself once with your own git login, then run `docker compose up -d` again:
+
+```sh
+git clone https://github.com/proxeeus/playtest.git web/playtest
+```
+
+Set `PLAYTEST_PASSWORD` in `.env` to log in to the panel. The `web` container shares the game
+servers' network stack, so playtest reaches world's telnet console and the zones' APIs on
+127.0.0.1, as on Windows.
+
+**VisualEQ** is a Windows desktop app (OpenGL + ImGui with a win-x64 `cimgui.dll`, plus
+`user32.dll`/`shell32.dll` calls), so it can't run in Docker or on macOS. Keep running it in Parallels. To point it at this database, set `DB_BIND=0.0.0.0` in
+`.env`, run `docker compose up -d`, and in VisualEQ's Database Connection use host `EQ_PUBLIC_IP`,
+port `DB_HOST_PORT` (3307), user `DB_USER` and password `DB_PASSWORD`.
+
 ## Editing and updating the server code
 
 `server/` is a normal git clone of proxeeus/Server, submodules included. The image is compiled from
@@ -123,7 +164,8 @@ Windows can still fail here; fix it in `server/` and commit, so both builds stay
 | UDP 1200-1332 | Static zone ports (`launcher_zones`) |
 | UDP 7000-7049 | Dynamic zones (`ZONE_PORT_LOW` / `ZONE_PORT_HIGH`) |
 | TCP 127.0.0.1:9001 | World telnet console (this Mac only) |
-| TCP 127.0.0.1:3307 | MariaDB (this Mac only) |
+| TCP 127.0.0.1:3307 | MariaDB (this Mac only; `DB_BIND=0.0.0.0` opens it to your LAN) |
+| TCP 8080 | Web tools (`WEB_PORT`; `WEB_BIND=127.0.0.1` limits it to this Mac) |
 
 All game ports are published 1:1, because the client is told to connect to `EQ_PUBLIC_IP` on the
 port the server picked.
