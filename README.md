@@ -23,7 +23,7 @@ other Docker hosts (untested there).
 | `zones` | The zone processes for `EQ_MODE` |
 | `eq-net` | Holds the shared network stack and publishes the ports |
 | `web-init` | One-shot. Clones or safely fast-forwards the web tools into `web/` and writes missing configs |
-| `web` | Apache + PHP 7.4 serving the web tools on port 8080 |
+| `web` | Apache + PHP 8.4 serving the web tools on port 8080 |
 | `visualeq` | Optional, off by default. Browser version of VisualEQ; the normal one is a Mac app, see [VisualEQ](#visualeq) |
 
 ## Run modes
@@ -111,7 +111,7 @@ page links to each one), at the same paths as under XAMPP:
 | `/EQEmuAllakhazamClone/` | Items, spells, NPCs, zones | proxeeus/EQEmuAllakhazamClone |
 | `/peqphpeditor/` | Database editor | proxeeus/peqphpeditor |
 
-They run on PHP 7.4 + Apache with the same PHP settings as the XAMPP install. Nothing to install by
+They run on PHP 8.4 + Apache with the PHP settings of the XAMPP install. Nothing to install by
 hand: on the first `docker compose up -d`, the `web` image is built, `web-init` clones all five tools
 into `web/` and writes their configs, then `web` starts. Each tool is a normal git clone you can edit,
 commit and push; on later starts `web-init` updates them under the same rules as `content/` (only

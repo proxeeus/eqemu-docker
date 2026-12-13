@@ -1,15 +1,12 @@
 # syntax=docker/dockerfile:1
 #
 # Web tools (botroster, charbrowser, EQEmuAllakhazamClone, peqphpeditor, playtest):
-# PHP 7.4 + Apache, the same PHP version and settings as the XAMPP install they ran on.
+# PHP 8.4 + Apache (security fixes until the end of 2028).
 # The same image runs web-init, which clones the tools and writes their configs, so a
 # first `docker compose up -d` needs nothing else.
-FROM php:7.4-apache
+FROM php:8.4-apache
 
-# PHP 7.4's last image is on Debian 11 (bullseye), which is past end of life: its security
-# packages are gone from deb.debian.org (404) and live on archive.debian.org.
-RUN sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list \
-    && apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev libjpeg62-turbo-dev libfreetype6-dev libbz2-dev \
         gettext-base git ca-certificates \
         perl libdbi-perl libdbd-mysql-perl \
