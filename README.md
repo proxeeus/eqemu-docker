@@ -24,6 +24,7 @@ other Docker hosts (untested there).
 | `eq-net` | Holds the shared network stack and publishes the ports |
 | `web-init` | One-shot. Clones or safely fast-forwards the web tools into `web/` and writes missing configs |
 | `web` | Apache + PHP 8.4 serving the web tools on port 8080 |
+| `wiki` | Offline copy of the Project 1999 wiki, at `/wiki/`. See [Project 1999 wiki](#project-1999-wiki) |
 | `visualeq` | Optional, off by default. Browser version of VisualEQ; the normal one is a Mac app, see [VisualEQ](#visualeq) |
 
 ## Run modes
@@ -110,6 +111,7 @@ page links to each one), at the same paths as under XAMPP:
 | `/charbrowser/` | Character browser | proxeeus/charbrowser |
 | `/EQEmuAllakhazamClone/` | Items, spells, NPCs, zones | proxeeus/EQEmuAllakhazamClone |
 | `/peqphpeditor/` | Database editor | proxeeus/peqphpeditor |
+| `/wiki/` | [Project 1999 wiki](#project-1999-wiki), offline | none (a downloaded file) |
 
 They run on PHP 8.4 + Apache with the PHP settings of the XAMPP install. Nothing to install by
 hand: on the first `docker compose up -d`, the `web` image is built, `web-init` clones all five tools
@@ -130,6 +132,29 @@ GitHub token with read access in `GITHUB_TOKEN`; the token is never written into
 Set `PLAYTEST_PASSWORD` in `.env` to log in to the panel. The `web` container shares the game
 servers' network stack, so playtest reaches world's telnet console and the zones' APIs on
 127.0.0.1, as on Windows.
+
+### Project 1999 wiki
+
+**http://&lt;EQ_PUBLIC_IP&gt;:8080/wiki/** is an offline copy of the [Project 1999 wiki](https://wiki.project1999.com/):
+its articles and images, with search in the bar at the top. The first `docker compose up -d` downloads
+it (5 GB) into `wiki/`; nothing else waits for it. Follow it with `docker compose logs -f wiki`. An
+interrupted download continues where it stopped, and the finished file is checked against its checksum.
+
+The wiki itself blocks automated downloads, so this is [a copy on the Internet Archive](https://archive.org/details/project1999wiki),
+an unofficial one made on 30 November 2026 from the mirror p99.funcamp.net. It is a single file in the
+format of [Kiwix](https://kiwix.org), whose server runs in the `wiki` container.
+
+- It is a snapshot of that mirror, which was itself behind: the newest edits found in it are from
+  9 September 2026, and many auction prices stop in March. It doesn't update itself,
+  and has no editing, page history or `Special:` pages.
+- To use another file (a newer copy, or the 0.8 GB lite edition), set `WIKI_ZIM_URL` and
+  `WIKI_ZIM_SHA1` in `.env`, run `docker compose up -d wiki`, then delete the old file from `wiki/`.
+- If you already have the file, put it in `wiki/` under its original name before the first start.
+- Scripts inside the archived pages are blocked, because they would run on the same address as the
+  PEQ editor and the playtest panel. So tables can't be re-sorted by clicking a column, and the wiki's
+  own search box on the left does nothing: use the one at the top. Every server's auction prices are
+  shown, instead of one at a time.
+- The text and images belong to the wiki's authors: keep it on your own network.
 
 ### VisualEQ
 

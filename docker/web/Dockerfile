@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         perl libdbi-perl libdbd-mysql-perl \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" gd mysqli pdo_mysql exif gettext bz2 \
-    && a2enmod rewrite headers speling proxy proxy_http proxy_wstunnel \
+    && a2enmod rewrite headers speling substitute proxy proxy_http proxy_wstunnel \
     && rm -rf /var/lib/apt/lists/* \
     && git config --system --add safe.directory '*' \
     && php -m | grep -qx sodium
