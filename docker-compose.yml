@@ -240,6 +240,22 @@ services:
         condition: service_completed_successfully
     <<: *logging
 
+  # Offline copy of the Project 1999 wiki, served at http://<EQ_PUBLIC_IP>:<WEB_PORT>/wiki/ through
+  # the web container. Its first start downloads the wiki file (5 GB) into ./wiki; nothing waits
+  # for it. cpu_shares lets the game servers go first.
+  wiki:
+    image: ghcr.io/kiwix/kiwix-serve:3.8.2
+    restart: unless-stopped
+    environment:
+      WIKI_ZIM_URL: ${WIKI_ZIM_URL:-https://archive.org/download/project1999wiki/project1999-wiki_2026-11.zim}
+      WIKI_ZIM_SHA1: ${WIKI_ZIM_SHA1-72dcf1592c6e0f61f6a0e7ba24fd50d06daa9197}
+    entrypoint: ["/usr/bin/dumb-init", "--", "/opt/eqemu-docker/wiki-entrypoint.sh"]
+    cpu_shares: 256
+    volumes:
+      - ./wiki:/data
+      - ./docker/wiki/entrypoint.sh:/opt/eqemu-docker/wiki-entrypoint.sh:ro
+    <<: *logging
+
   # Optional: VisualEQ (3D zone / spawn editor) streamed to the browser at
   # http://<EQ_PUBLIC_IP>:<WEB_PORT>/visualeq/, for devices that can't run it themselves. On this
   # Mac use the native app instead (./eqctl visualeq): Docker has no GPU, so this one draws with
