@@ -73,7 +73,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libmariadb3 libssl3 libsodium23 libluajit-5.1-2 libperl5.36 perl \
         libdbi-perl libdbd-mysql-perl libswitch-perl libjson-perl \
         libuuid1 zlib1g libcurl4 ca-certificates \
-        git mariadb-client tini gettext-base jq pv unzip gzip procps \
+        git mariadb-client tini gettext-base jq pv unzip gzip procps gdb-minimal \
     && rm -rf /var/lib/apt/lists/* \
     && git config --system --add safe.directory '*'
 

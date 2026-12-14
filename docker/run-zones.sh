@@ -44,5 +44,11 @@ for ((i = 1; i <= DYNAMIC; i++)); do supervise "dynamic zone #${i}" ./zone & sle
 
 # On `docker compose stop`, tini (PID 1, -g) sends SIGTERM to this whole process group:
 # the loops above die with it, eqlaunch shuts its zones down, and the zones save and exit.
-trap 'exit 0' TERM INT
+# Stay until the last one is done: the container ends with this script, and that kills a zone
+# that is still saving or writing a crash trace. stop_grace_period is the upper limit.
+stop() {
+    while pgrep -x 'zone|eqlaunch' > /dev/null; do sleep 0.2; done
+    exit 0
+}
+trap stop TERM INT
 wait

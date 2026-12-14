@@ -219,6 +219,13 @@ starts.
 The Docker build uses GCC on Linux, which is stricter than MSVC in places. Code that builds on
 Windows can still fail here; fix it in `server/` and commit, so both builds stay in step.
 
+## Crashes
+
+When a server process crashes, it writes a stack trace of every thread to `logs/crashes/`, with function
+names, files and line numbers. GDB is in the image for this. Reading the zone's debug information takes a
+few seconds; the process then exits and is started again as usual. Traces stay on this machine. They can
+contain values such as the database password, so look before you share one.
+
 ## Ports
 
 | Port | Use |
