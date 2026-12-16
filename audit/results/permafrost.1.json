@@ -1,0 +1,23 @@
+{"zone": "permafrost", "part": 1,
+ "quests": [
+  {"id": "repo:permafrost/Scout_Janomin", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:emeraldjungle", "CROSS_ZONE:feerrott", "CROSS_ZONE:stonebrunt"],
+   "summary": "Luclin content: the ice bear totem step of a Shar Vahl quest. It can't run here, because the scout never spawns and his items have no source. Remove it.",
+   "verified": [
+    "Scout_Janomin (npc 73083, race 130 Vah Shir) has no spawn point and no script spawns him",
+    "Era: the text sends the player back to Shar Vahl; zone sharvahl (155) has expansion 3 in the zone table",
+    "Seal 9031 is only given back by scouts who first want it or a totem; Totem of the Ice Bear 9036 has no source",
+    "Items 9031, 9036 and 9037 have class mask 0 and race mask 0"
+   ],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "The scout never spawns, so nothing in the script can happen.", "cites": ["npc_types:73083", "content/quests/permafrost/Scout_Janomin.pl:9"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "The script would spawn a goblin warlock (73107) instead of the bear spirit. The Icebound Spirit has a script but no NPC.", "cites": ["content/quests/permafrost/Scout_Janomin.pl:13", "npc_types:73107", "content/quests/permafrost/The_Icebound_Spirit.pl:1"]}
+   ],
+   "fixes": [
+    {"text": "Delete the script, and The_Icebound_Spirit.pl with it. No spawn point has to be removed.", "file": "content/quests/permafrost/Scout_Janomin.pl"}
+   ]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "degrades", "text": "Lady Vox ruins the bind point of a player above level 52 who is bound in Permafrost and gets on her hate list. The script calls SetBindPoint(30,-7024,2020,-60), but the second argument is the instance id, so the bind is saved in Everfrost, instance -7024, at (2020, -60, 0). The next death or gate leads there. Use SetBindPoint(30,0,-7024,2020,-60.7). Lord_Nagafen.lua:43 in soldungb has the same fault.", "cites": ["content/quests/permafrost/Lady_Vox.lua:44", "server/zone/lua_client.cpp:298", "server/zone/zoning.cpp:1369", "content/quests/soldungb/Lord_Nagafen.lua:43"]},
+  {"category": "Script", "severity": "cosmetic", "text": "The zone's player script calls GetCleanName on the target without checking that there is one, so each time a player clears his target the handler stops with a Perl error. Check $client->GetTarget() first.", "cites": ["content/quests/permafrost/player.pl:2", "server/zone/mob.cpp:5649"]}
+ ]}

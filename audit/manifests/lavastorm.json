@@ -1,0 +1,1538 @@
+{
+ "zone": "lavastorm",
+ "long_name": "The Lavastorm Mountains",
+ "zone_id": 27,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 7,
+  "scripts": 34,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 19,
+   "handin": 4,
+   "scripted_event": 9,
+   "unreachable": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:lavastorm/#Miner_Welnik",
+   "bucket": "REPO_ONLY",
+   "title": "Miner Welnik (lavastorm)",
+   "script": "lavastorm/#Miner_Welnik.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 71705,
+     "name": "Intricate Tool Belt"
+    },
+    {
+     "id": 71706,
+     "name": "Glowing Magma Ring"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 54435,
+       "name": "Bundle of Shiny New Picks",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 71705,
+       "name": "Intricate Tool Belt"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 32,
+     "requires": [
+      {
+       "id": 7882,
+       "name": "Fiery Ore",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 71706,
+       "name": "Glowing Magma Ring"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Welnik's Picks and Ore, a later quest that can't be started: its NPC isn't in the database and the client never sees its rewards."
+   }
+  },
+  {
+   "id": "repo:lavastorm/Symbell_Sunara",
+   "bucket": "REPO_ONLY",
+   "title": "Symbell Sunara (lavastorm)",
+   "script": "lavastorm/Symbell_Sunara.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 27042,
+     "name": "Symbell_Sunara",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 13418,
+       "name": "Gnome Meat",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13418,
+       "name": "Gnome Meat"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The gnome meat step of task 141, which is not in the database; she only hands the meat back."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Collect_Drops_of_Shadow",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "mistmoore"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Fire_Goblin_Runner",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Incandescent_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lavastorm/Tizina.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monk_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "lavastorm/Eejag.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Runescale_Cloak_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sir_Lindeal's_Testimony",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakc"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lavastorm/Sir_Lindeal.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Sword_of_Nobility",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lavastorm/#Ruathey.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "lavastorm/#Miner_Welnik.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Miner Welnik",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 41
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 55
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "digging",
+    "extra",
+    "find",
+    "help",
+    "picks"
+   ],
+   "refs": {
+    "item_ids": [
+     7882,
+     54435,
+     71705,
+     71706
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::returnUnusedItems": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::say": 9,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/#Ruathey.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ruathey",
+   "npcs": [
+    {
+     "id": 27020,
+     "name": "#Ruathey",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bag",
+    "sword"
+   ],
+   "refs": {
+    "item_ids": [
+     2417,
+     17878
+    ]
+   },
+   "api_calls": {
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Sword_of_Nobility"
+   ]
+  },
+  {
+   "path": "lavastorm/27033.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "27",
+   "npcs": [
+    {
+     "id": 27033,
+     "name": "_27_",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     27
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/27114.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "1",
+   "npcs": [
+    {
+     "id": 27114,
+     "name": "_1_",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     27
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/Eejag.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Eejag",
+   "npcs": [
+    {
+     "id": 27034,
+     "name": "Eejag",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 6
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.attack": 1,
+    "eq.set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  },
+  {
+   "path": "lavastorm/Hykallen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hykallen",
+   "npcs": [
+    {
+     "id": 27000,
+     "name": "Hykallen",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/Sidern_Delangan.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sidern Delangan",
+   "npcs": [
+    {
+     "id": 27049,
+     "name": "Sidern_Delangan",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::istaskactivityactive": 1,
+    "quest::say": 2,
+    "quest::updatetaskactivity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/Sir_Lindeal.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sir Lindeal",
+   "npcs": [
+    {
+     "id": 27050,
+     "name": "Sir_Lindeal",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Sir_Lindeal's_Testimony"
+   ]
+  },
+  {
+   "path": "lavastorm/Symbell_Sunara.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Symbell Sunara",
+   "npcs": [
+    {
+     "id": 27042,
+     "name": "Symbell_Sunara",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     13418
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::istaskactivityactive": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/Tisella.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tisella",
+   "npcs": [
+    {
+     "id": 27047,
+     "name": "Tisella",
+     "level": 13,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/Tizina.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tizina",
+   "npcs": [
+    {
+     "id": 27010,
+     "name": "Tizina",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     2354
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Incandescent_Armor_Quests"
+   ]
+  },
+  {
+   "path": "lavastorm/a_Solusek_goblin_fighter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Solusek goblin fighter",
+   "npcs": [
+    {
+     "id": 27121,
+     "name": "a_Solusek_goblin_fighter",
+     "level": 22,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_Solusek_goblin_sage.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Solusek goblin sage",
+   "npcs": [
+    {
+     "id": 27122,
+     "name": "a_Solusek_goblin_sage",
+     "level": 24,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_cinder_goblin_cleric.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a cinder goblin cleric",
+   "npcs": [
+    {
+     "id": 27118,
+     "name": "a_cinder_goblin_cleric",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_cinder_goblin_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a cinder goblin warrior",
+   "npcs": [
+    {
+     "id": 27117,
+     "name": "a_cinder_goblin_warrior",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_cinder_goblin_wizard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a cinder goblin wizard",
+   "npcs": [
+    {
+     "id": 27116,
+     "name": "a_cinder_goblin_wizard",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_fire_drake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a fire drake",
+   "npcs": [
+    {
+     "id": 27007,
+     "name": "a_fire_drake",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27016,
+     "name": "a_fire_drake",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27019,
+     "name": "a_fire_drake",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_fire_elemental.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a fire elemental",
+   "npcs": [
+    {
+     "id": 27053,
+     "name": "a_fire_elemental",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27054,
+     "name": "a_fire_elemental",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27055,
+     "name": "a_fire_elemental",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_fire_goblin_scout.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a fire goblin scout",
+   "npcs": [
+    {
+     "id": 27005,
+     "name": "a_fire_goblin_scout",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27006,
+     "name": "a_fire_goblin_scout",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27028,
+     "name": "a_fire_goblin_scout",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     101
+    ],
+    "npc_ids": [
+     27126
+    ]
+   },
+   "api_calls": {
+    "eq.get_entity_list": 1,
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_fire_sprite.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "a fire sprite",
+   "npcs": [
+    {
+     "id": 27113,
+     "name": "a_fire_sprite",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "challenge eejag",
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     27034
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_firescale_crocodile.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a firescale crocodile",
+   "npcs": [
+    {
+     "id": 27014,
+     "name": "a_firescale_crocodile",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27032,
+     "name": "a_firescale_crocodile",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27037,
+     "name": "a_firescale_crocodile",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_greater_lavaspinner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a greater lavaspinner",
+   "npcs": [
+    {
+     "id": 27119,
+     "name": "a_greater_lavaspinner",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_lava_basilisk.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lava basilisk",
+   "npcs": [
+    {
+     "id": 27004,
+     "name": "a_lava_basilisk",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27008,
+     "name": "a_lava_basilisk",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27009,
+     "name": "a_lava_basilisk",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_lava_crawler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lava crawler",
+   "npcs": [
+    {
+     "id": 27015,
+     "name": "a_lava_crawler",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27023,
+     "name": "a_lava_crawler",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27024,
+     "name": "a_lava_crawler",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27025,
+     "name": "a_lava_crawler",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27027,
+     "name": "a_lava_crawler",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_lesser_lavaspinner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lesser lavaspinner",
+   "npcs": [
+    {
+     "id": 27132,
+     "name": "a_lesser_lavaspinner",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_rock_dervish.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a rock dervish",
+   "npcs": [
+    {
+     "id": 27017,
+     "name": "a_rock_dervish",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27018,
+     "name": "a_rock_dervish",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 27022,
+     "name": "a_rock_dervish",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/a_scorched_lavaspinner_elite.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a scorched lavaspinner elite",
+   "npcs": [
+    {
+     "id": 27120,
+     "name": "a_scorched_lavaspinner_elite",
+     "level": 29,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/laveye.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "laveye",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 2
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 9
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     31
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/lavlair.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "lavlair",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 2
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 9
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     32
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/lavnaj.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "lavnaj",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 2
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 9
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     44
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/lavnek.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "lavnek",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 8
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     25
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/lavsro.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "lavsro",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 2
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 9
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     80
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/player.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TASK_STAGE_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lavastorm/back/#Ruathey.lua",
+   "lang": "lua",
+   "kind": "unreachable",
+   "npc_name": "Ruathey",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bag",
+    "hail",
+    "sword"
+   ],
+   "refs": {
+    "item_ids": [
+     2417,
+     17878
+    ]
+   },
+   "api_calls": {
+    "eq.delete_global": 1,
+    "eq.get_qglobals": 1,
+    "eq.set_global": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{"zone": "qeynos", "part": 2,
+ "quests": [
+  {"id": "wiki:Taxes", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:qeytoqrg"],
+   "summary": "All ten payments can be collected, but the Tax Collection Box has no recipe, so the full box that Vicus wants can't be made.",
+   "verified": ["Vicus_Nonad (npc 1047) spawns: spawn2 14995; [help] gives box 17012 and sets tax_collection for all NPCs and zones, [list] gives 18009", "Ten different payments 13170 to 13179 from ten NPCs, all of whom spawn; the box has ten slots", "Flynn (npc 2091) gives Mira Sayer's payment 13174 and sends signals that Sabnie and Crow answer", "No tradeskill_recipe_entries row has 17012, 13170 or 13181", "The final hand-in 13181 + 18009 has the wiki's five factions in the right direction, qeynos/Vicus_Nonad.lua:29"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "There is no recipe for the ten payments in Tax Collection Box 17012, so Full Tax Collection Box 13181 has no source.", "cites": ["items:17012", "items:13181", "content/quests/qeynos/Vicus_Nonad.lua:29"]},
+    {"category": "Script", "severity": "degrades", "text": "Vicus keeps the List of Debtors when it is handed in alone, while he says that he needs both. The player has to ask for it again.", "cites": ["content/quests/qeynos/Vicus_Nonad.lua:43"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Ton Firepride tests 'tax.tax_collection ~= not nil', which is always true, so he pays players who never spoke to Vicus.", "cites": ["content/quests/qeynos/Ton_Firepride.lua:11"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Flynn only answers to 'Mira Sayer's tax'. The 'tax collection' that works at all the others gets silence, and no text gives the keyword.", "cites": ["content/quests/qeynos2/Flynn_Merrington.lua:7", "content/quests/qeytoqrg/Mira_Sayer.lua:10"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Vicus always pays 2 gold 1 silver. The wiki has silver or a Copper Amulet, Brass Ring or Turquoise. On the wiki the merchants also pay without a visit to Vicus first.", "cites": ["content/quests/qeynos/Vicus_Nonad.lua:39", "wiki:Taxes"]}],
+   "fixes": [
+    {"text": "Add the box recipe, built like the working Box of Bones recipe 9680.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Full Tax Collection Box', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17012, 0, 0, 0, 0, 1), (@r, 13170, 0, 0, 1, 0, 0), (@r, 13171, 0, 0, 1, 0, 0), (@r, 13172, 0, 0, 1, 0, 0), (@r, 13173, 0, 0, 1, 0, 0), (@r, 13174, 0, 0, 1, 0, 0), (@r, 13175, 0, 0, 1, 0, 0), (@r, 13176, 0, 0, 1, 0, 0), (@r, 13177, 0, 0, 1, 0, 0), (@r, 13178, 0, 0, 1, 0, 0), (@r, 13179, 0, 0, 1, 0, 0), (@r, 13181, 1, 0, 0, 0, 0);"},
+    {"text": "Give the list back when it comes alone (after line 44).", "file": "content/quests/qeynos/Vicus_Nonad.lua", "code": "e.other:SummonItem(18009);"},
+    {"text": "Correct Ton's test (line 11).", "file": "content/quests/qeynos/Ton_Firepride.lua", "code": "elseif(e.message:findi(\"tax collection\") and tax.tax_collection ~= nil) then"}]},
+
+  {"id": "wiki:Moonstones_Quest", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:blackburrow"],
+   "summary": "One to four fangs give as many moonstones, and one to four moonstones give as many stouts, with the wiki's factions and experience.",
+   "verified": ["Captain_Tillin (npc 1068) spawns: spawn2 15016; McNeal_Jocub (npc 1099): spawn2 15047", "Gnoll Fang 13915 drops ~59% from most Blackburrow gnolls (lootdrop 88196)", "Fangs -> Moonstone 10070, qeynos/Captain_Tillin.lua:15 to 60, factions 219, 262, 291 up and 223, 230 down", "Moonstones -> Black Burrow Stout 13107, qeynos/McNeal_Jocub.lua:41 to 62, factions 345, 262, 341, 280 up", "Neither hand-in checks faction, and both return other items"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says that some vendors sell moonstones. Here Captain Tillin is the only source.", "cites": ["items:10070", "wiki:Moonstones_Quest"]}],
+   "fixes": []},
+
+  {"id": "wiki:Broken_Lute", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:southkarana"],
+   "summary": "Lute, note and song work from start to finish, but two of the five factions are the wrong ones at both hand-ins.",
+   "verified": ["Cassius_Messus (npc 1048 or 1160) always spawns: spawn2 14996, two entries of 50%", "Vhalen_Nostrolo (npc 14058) spawns: spawn2 8544", "[interested in the job] -> Lisera Lute 13114 -> Note To Cassius 18803 -> Song: Hymn of Restoration 15007 (spell 7, bard)", "The note has its text: books row 745", "Both scripts return other items"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Cassius and Vhalen lower Corrupt Qeynos Guards (230) and The Freeport Militia (330). The wiki's faction messages show Ring of Scale (304) and Mayong Mistmoore (285), which are also the opposing factions of both NPCs.", "cites": ["content/quests/qeynos/Cassius_Messus.lua:21", "content/quests/southkarana/Vhalen_Nostrolo.lua:38", "npc_faction_entries:3309/304", "npc_faction_entries:3309/285", "wiki:Broken_Lute"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also lists 6 gold 6 silver 3 copper from Cassius and other texts at both hand-ins. The script gives no coin.", "cites": ["content/quests/qeynos/Cassius_Messus.lua:17", "wiki:Broken_Lute"]}],
+   "fixes": [
+    {"text": "Correct the factions and add the coin (lines 18 to 22). All amounts are from the wiki.", "file": "content/quests/qeynos/Cassius_Messus.lua", "code": "e.other:Faction(284,10,0); -- League of Antonican Bards\ne.other:Faction(281,1,0); -- Knights of Truth\ne.other:Faction(262,1,0); -- Guards of Qeynos\ne.other:Faction(304,-1,0); -- Ring of Scale\ne.other:Faction(285,-1,0); -- Mayong Mistmoore\ne.other:GiveCash(3,6,6,0);"},
+    {"text": "Correct the factions of the lute hand-in (lines 35 to 39). Amounts are from the wiki.", "file": "content/quests/southkarana/Vhalen_Nostrolo.lua", "code": "e.other:Faction(284,20,0); -- League of Antonican Bards\ne.other:Faction(281,3,0); -- Knights of Truth\ne.other:Faction(262,3,0); -- Guards of Qeynos\ne.other:Faction(304,-1,0); -- Ring of Scale\ne.other:Faction(285,-1,0); -- Mayong Mistmoore"}]},
+
+  {"id": "wiki:Bandit_Sashes", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qey2hh1"],
+   "summary": "The sash hand-in works with the right factions, but three out of four rewards are bronze armor instead of a bronze weapon.",
+   "verified": ["Chesgard_Sydwen (npc 1044) spawns: spawn2 14992", "Bandit Sash 12100 drops from bandits, brigands, raiders and farmers that spawn in the Karanas", "Hand-in at qeynos/Chesgard_Sydwen.lua:28 gives item, coin, 20000 exp and factions 280, 341, 262 up and 221 down, as on the wiki", "Other items and extra sashes are returned"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "26 of the 34 entries in the reward list are bronze armor (4201 to 4225, 4204 twice). The wiki says a bronze weapon and has 267 logged rewards, all weapons. 11 of its 18 weapons are missing from the list: 5026, 5027, 5028, 5029, 5030, 5032, 5033, 5037, 6022, 6024 and 7015.", "cites": ["content/quests/qeynos/Chesgard_Sydwen.lua:31", "items:4201", "items:5027", "wiki:Bandit_Sashes"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Chesgard explains the bounty only to 'Karana Bandit', and none of his own texts before that names the bandits.", "cites": ["content/quests/qeynos/Chesgard_Sydwen.lua:15"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The coin is always 2 gold 2 silver in value; the wiki has 4 to 15 gold. Several sashes at once are taken one per hand-in, the rest come back.", "cites": ["content/quests/qeynos/Chesgard_Sydwen.lua:38", "wiki:Bandit_Sashes"]}],
+   "fixes": [
+    {"text": "Use the 18 weapons of the wiki's list (line 31).", "file": "content/quests/qeynos/Chesgard_Sydwen.lua", "code": "e.other:SummonItem(eq.ChooseRandom(7013,5027,7015,7012,5030,5036,5028,6024,5033,5037,6019,7016,6022,5026,5029,5032,7014,6021));"}]},
+
+  {"id": "wiki:Cheslin's_Illusion_Cards", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "Guard Cheslin's script doesn't load, and he has no patrol route either, so the cards never drop and nobody can earn the letter.",
+   "verified": ["Guard_Cheslin (npc 4004, 4076 or 4081) always spawns: spawn2 8364, pathgrid 0", "The cards 13904 to 13907 only come from his waypoint event, and the letter 18839 only from his hand-in", "Chesgard takes the letter for a backpack, warhammer, gorget or mask with the right factions, qeynos/Chesgard_Sydwen.lua:39", "The letter has its text: books row 541", "Hefax (4142) and Mogan (4069) spawn and answer his signal"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in.", "cites": ["content/quests/qeytoqrg/Guard_Cheslin.lua:100"]},
+    {"category": "Grid", "severity": "blocks", "text": "Cheslin's spawn point has no grid, so he stands still and the waypoints 1 to 11 that start the talk and drop the cards never come. None of the unused grids in the zone passes the four places on the wiki.", "cites": ["spawn2:8364", "content/quests/qeytoqrg/Guard_Cheslin.lua:73"]},
+    {"category": "Script", "severity": "degrades", "text": "The four 'card returned' flags are never cleared. After one success every hand-in of any item gives the letter, coin and experience again. The line 'Wow!! I thought I lost this' is also said for items that aren't cards.", "cites": ["content/quests/qeytoqrg/Guard_Cheslin.lua:54", "content/quests/qeytoqrg/Guard_Cheslin.lua:33"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Chesgard offers 'or a visitor' but has no answer to it. Cheslin is reached through [citizen of Qeynos] and [lost].", "cites": ["content/quests/qeynos/Chesgard_Sydwen.lua:5"]}],
+   "fixes": [
+    {"text": "Repair line 100.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "e.self:Say(\"Never fear!! Guard Cheslin is here!! Die, foul beast!\");"},
+    {"text": "Replace event_trade, so that the flags are cleared. Delete the old flags in lines 5 to 8.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "local returned = {};\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal got_card = false;\n\tfor _, card in ipairs({chrono, diamond, ebon, library}) do\n\t\tif(item_lib.check_turn_in(e.trade, {item1 = card})) then\n\t\t\treturned[card] = true;\n\t\t\tgot_card = true;\n\t\tend\n\tend\n\tif(returned[chrono] and returned[diamond] and returned[ebon] and returned[library]) then\n\t\treturned = {};\n\t\te.self:Say(\"Oh great! I have all my cards back. Here is a little something for assisting a Qeynos guard. And any time you are in trouble, just call on Cheslin, master swordsman. Take it to my father, Master Chesgard of the Knights of Thunder in Qeynos. No doubt he sent you to follow me on my watch.\");\n\t\te.other:Ding();\n\t\te.other:SummonItem(18839);\n\t\te.other:Faction(262,5,0);\n\t\te.other:Faction(219,5,0);\n\t\te.other:Faction(230,-10,0);\n\t\te.other:Faction(223,-10,0);\n\t\te.other:Faction(291,5,0);\n\t\te.other:AddEXP(1500);\n\t\te.other:GiveCash(8,11,2,0);\n\telseif(got_card) then\n\t\te.self:Say(\"Wow!! I thought I lost this for good. All together I lost the [illusion] cards: Ebon Lotus, Library of Erudin, Chrono Cyclone and Diamond Vale. Man!! Those are rare cards!\");\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Give Cheslin a patrol of 12 waypoints that fits the script: the cards fall at numbers 4, 5, 8 and 10. Those four lie near the wiki's places (x -170 y 1780, x -940 y 3400, x 640 y 4880, x -740 y 1070). All points are taken from existing grids of the zone; the points between the drops and the pauses are my choice, so walk it once in game.", "sql": "SET @g = (SELECT MAX(id) + 1 FROM grid WHERE zoneid = 4); INSERT INTO grid (id, zoneid, type, type2) VALUES (@g, 4, 0, 0); INSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) VALUES (@g, 4, 1, -873, 1037, 34, -1, 60), (@g, 4, 2, -848.88, 1056, 34.1, -1, 20), (@g, 4, 3, -754.88, 1053.75, 0.4, -1, 0), (@g, 4, 4, -172, 1788, 115.75, -1, 20), (@g, 4, 5, -944.25, 3361.38, -3.8, -1, 20), (@g, 4, 6, 97.42, 2891.03, 3.64, -1, 0), (@g, 4, 7, 354.19, 3504.53, -1.71, -1, 0), (@g, 4, 8, 688.91, 4836.89, 0.58, -1, 20), (@g, 4, 9, 385.52, 1374.99, -2.18, -1, 0), (@g, 4, 10, -739.5, 1031.38, 0.75, -1, 20), (@g, 4, 11, -754.88, 1053.75, -0.5, -1, 0), (@g, 4, 12, -848.88, 1056, 32.75, -1, 60); UPDATE spawn2 SET pathgrid = @g WHERE id = 8364;"}]},
+
+  {"id": "wiki:Holy_Armor_Buff_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "Daedet never casts the buff: the script calls a function that doesn't exist. He also wants 20 gold after asking for ten, and keeps it.",
+   "verified": ["Daedet_Losaren (npc 1067) spawns: spawn2 15015", "The dialogue [holy armor] works and asks for ten gold", "Client:SelfCast is neither in server/zone/lua_*.cpp nor in content/lua_modules; only eq.SelfCast and eq.self_cast exist", "Holy Armor is spell 11, which the client knows", "Amiable can be met: a human cleric of Karana starts at 200 with Knights of Thunder"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "e.other:SelfCast(11) doesn't exist, so the script stops there. The gold is gone and no buff is cast.", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:37", "content/lua_modules/general_ext.lua:6"]},
+    {"category": "Script", "severity": "degrades", "text": "He says ten gold, as on the wiki, but the script needs 20. Ten gold is returned.", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:35", "content/quests/qeynos/Daedet_Losaren.lua:17", "wiki:Holy_Armor_Buff_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "The gold is taken before the faction is tested, so a player below amiable loses it without a word.", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:35", "content/lua_modules/items.lua:73"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's text at the hand-in is 'Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!'", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:36", "wiki:Holy_Armor_Buff_Quest"]}],
+   "fixes": [
+    {"text": "Test the faction first, take ten gold and cast with a function that exists (lines 35 to 37).", "file": "content/quests/qeynos/Daedet_Losaren.lua", "code": "if(fac < 5 and item_lib.check_turn_in(e.trade, {gold = 10})) then\n\te.self:Say(\"Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!\");\n\teq.self_cast(11); -- Holy Armor"}]},
+
+  {"id": "wiki:Holy_Armor_Scroll", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:erudsxing"],
+   "summary": "The chest and both kinds of eyes can be had, but the chest has no recipe, so the filled chest can't be made.",
+   "verified": ["[gather the required items] gives Beetle Eye Chest 17934, a bag with 8 slots", "Fire Beetle Eye 10307 drops ~88% from fire beetles in many zones", "Kerra Isle Beetle Eye 13997 drops ~22% from Kerra_Isle_beetle (npc 98016), 5 spawn points in erudsxing", "No tradeskill_recipe_entries row has 17934 or 13395", "The hand-in of 13395 gives Spell: Holy Armor 15011 and the wiki's four factions"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "There is no recipe for four eyes of each kind in chest 17934, so the filled Beetle Eye Chest 13395 has no source.", "cites": ["items:17934", "items:13395", "content/quests/qeynos/Daedet_Losaren.lua:38"]},
+    {"category": "Faction", "severity": "degrades", "text": "Daedet gives the chest only from amiable on. The wiki needs indifferent. Indifferent players are called an enemy of Karana.", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:21", "wiki:Holy_Armor_Scroll"]}],
+   "fixes": [
+    {"text": "Add the chest recipe, built like the working Box of Bones recipe 9680.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Beetle Eye Chest', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17934, 0, 0, 0, 0, 1), (@r, 10307, 0, 0, 4, 0, 0), (@r, 13997, 0, 0, 4, 0, 0), (@r, 13395, 1, 0, 0, 0, 0);"},
+    {"text": "Let indifferent players have the chest (line 21).", "file": "content/quests/qeynos/Daedet_Losaren.lua", "code": "if(fac < 6) then"}]},
+
+  {"id": "repo:qeynos/Daedet_Losaren", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:qeytoqrg"],
+   "summary": "Both hand-ins are steps of wiki quests and neither can be finished: the gold of Holy Armor Buff Quest brings no buff, and the Chest of Faith of The Donations can't be made.",
+   "verified": ["Line 35 is the hand-in of wiki:Holy_Armor_Buff_Quest", "Line 47 is the last step of wiki:The_Donations: Chest of Faith 13289 -> Spell: Ward Undead 15218", "[collect donations] gives the six-slot chest 17925", "No tradeskill_recipe_entries row has 17925, 13289 or 13295", "Donation 13295 comes only from Guard_Cheslin.lua, which doesn't load"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "The gold hand-in stops at e.other:SelfCast(11), a function that doesn't exist. See wiki:Holy_Armor_Buff_Quest.", "cites": ["content/quests/qeynos/Daedet_Losaren.lua:37"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The filled Chest of Faith 13289 can't be made: chest 17925 has no recipe, and the sixth donation 13295 has no source while Guard Cheslin's script is off.", "cites": ["items:13289", "items:17925", "content/quests/qeytoqrg/Guard_Cheslin.lua:100"]}],
+   "fixes": [
+    {"text": "Buff: test the faction first, take ten gold and cast with a function that exists (lines 35 to 37).", "file": "content/quests/qeynos/Daedet_Losaren.lua", "code": "if(fac < 5 and item_lib.check_turn_in(e.trade, {gold = 10})) then\n\te.self:Say(\"Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!\");\n\teq.self_cast(11); -- Holy Armor"},
+    {"text": "Donations: add the recipe, the same one as in wiki:The_Donations (part 1). Add it once.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Chest of Faith', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17925, 0, 0, 0, 0, 1), (@r, 13290, 0, 0, 1, 0, 0), (@r, 13291, 0, 0, 1, 0, 0), (@r, 13292, 0, 0, 1, 0, 0), (@r, 13293, 0, 0, 1, 0, 0), (@r, 13294, 0, 0, 1, 0, 0), (@r, 13295, 0, 0, 1, 0, 0), (@r, 13289, 1, 0, 0, 0, 0);"},
+    {"text": "Donations: repair line 100, so that Cheslin gives his donation.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "e.self:Say(\"Never fear!! Guard Cheslin is here!! Die, foul beast!\");"}]},
+
+  {"id": "wiki:Note_to_Neclo_Quest", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "Daenor gives the note, and Neclo takes it for Spell: Minor Shielding, the four factions and experience.",
+   "verified": ["Daenor_Casthopur (npc 1053) spawns: spawn2 15001", "Neclo_Rheslar (npc 4032) spawns: spawn2 8304, walks grid 59", "Note 18823 has its text: books row 192", "18823 -> Spell: Minor Shielding 15288, qeytoqrg/Neclo_Rheslar.lua:8; factions 342, 262 up and 221, 296 down", "The note is given to indifferent or better players (line 6)"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Daenor says nothing that leads to the keyword 'Neclo'. The wiki asks the same question.", "cites": ["content/quests/qeynos/Daenor_Casthopur.lua:5", "wiki:Note_to_Neclo_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also names Spell: Gate and Spell: Lesser Shielding as rewards. The script always gives Minor Shielding.", "cites": ["content/quests/qeytoqrg/Neclo_Rheslar.lua:10", "wiki:Note_to_Neclo_Quest"]}],
+   "fixes": []},
+
+  {"id": "wiki:Blank_Scrolls", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qrg"],
+   "summary": "Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whispers his offer, the only pointer to him.",
+   "verified": ["Kazlo_Naedra (npc 1054) spawns: spawn2 15002, walks grid 25", "Blank Scroll Sheets 18006 are sold by Sequea_Erthinon (npc 3033) in qrg, merchantlist 500091 slot 3", "18006 -> coin, 500 exp, factions 342, 262 up and 221, 296 down, qeynos/Kazlo_Naedra.lua:18", "2 gold to Den_Magason (npc 1153, spawn2 223974) gives 18006 and the wiki's five factions, qeynos/Den_Magason.lua:23", "Lomarc (npc 1190, spawn2 25605) makes the same trade and is always up"],
+   "issues": [
+    {"category": "Grid", "severity": "degrades", "text": "Den offers his sheets at waypoints 16, 43 and 70, but his grid 52 has only 15. Lomarc has the same lines and no grid at all. So nobody hears that they sell sheets.", "cites": ["content/quests/qeynos/Den_Magason.lua:2", "grid:1/52", "content/quests/qeynos/Lomarc.lua:2"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Den is tied to the night condition (21 to 7 h), while the wiki has him by day and Lomarc by night.", "cites": ["spawn2:223974", "wiki:Den_Magason", "wiki:Package_from_Lomarc"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "Kazlo asks the merchants for sheets at waypoint 10, about 440 units away from Barthal, who answers. He passes Barthal's shop at waypoint 37.", "cites": ["content/quests/qeynos/Kazlo_Naedra.lua:32", "grid_entries:1/25/38", "spawn2:15063"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Kazlo pays 9 copper, the wiki has 1 silver 5 copper. He turns indifferent players away at [supplies], but the hand-in takes anyone's sheets.", "cites": ["content/quests/qeynos/Kazlo_Naedra.lua:26", "content/quests/qeynos/Kazlo_Naedra.lua:8", "wiki:Blank_Scrolls"]}],
+   "fixes": [
+    {"text": "Use waypoints that grid 52 has (line 2): 2 and 6 are at the foot of the stairs, where the wiki has him resting, and 14 is his 20 second stop.", "file": "content/quests/qeynos/Den_Magason.lua", "code": "if(e.wp == 2 or e.wp == 6 or e.wp == 14) then"},
+    {"text": "Optional: let Kazlo ask in front of Barthal (line 32).", "file": "content/quests/qeynos/Kazlo_Naedra.lua", "code": "if(e.wp == 37) then"}]},
+
+  {"id": "repo:qeynos/Den_Magason", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for four skins that he doesn't accept.",
+   "verified": ["Ghil_Starn gives Package for Den 13784 on [package], qeynos2/Ghil_Starn.lua:10", "Hand-in at qeynos/Den_Magason.lua:33 gives 200 exp and the wiki's factions: 291, 219, 229, 262 up and 223 down", "All four skins drop: Snake Scales 13070, High Quality Bear Skin 13752, High Quality Wolf Skin 13755, Bat Fur 13069", "Note for Ghil 18796 exists with its text (books row 641), but no script gives or takes it"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Den asks for snake scales, bear skin, wolf skin and bat fur, but has no hand-in for them and gives them back. The gold and the Note for Ghil of the wiki can't be had, so the quest stops here.", "cites": ["content/quests/qeynos/Den_Magason.lua:34", "items:18796", "wiki:The_Package"]}],
+   "fixes": [
+    {"text": "Add the second hand-in after line 41. Factions are the wiki's ('the same factions'). The wiki gives neither text nor the amount of gold, so the text and the 2 gold here are placeholders. Ghil also needs a hand-in for note 18796 (factions 223, 230, 273 up, 291, 262 down, reward Brown Leather Gloves 1049): see wiki:The_Package in qeynos2.", "file": "content/quests/qeynos/Den_Magason.lua", "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 13070, item2 = 13752, item3 = 13755, item4 = 13069})) then\n\te.self:Say(\"These will do just fine. Here, take this note back to Ghil for me.\");\n\te.other:Ding();\n\te.other:SummonItem(18796); -- Note for Ghil\n\te.other:Faction(291,2,0);\n\te.other:Faction(223,-2,0);\n\te.other:Faction(219,2,0);\n\te.other:Faction(229,2,0);\n\te.other:Faction(262,2,0);\n\te.other:AddEXP(200);\n\te.other:GiveCash(0,0,2,0);"}]},
+
+  {"id": "repo:qeynos/Dionna", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:freporte"],
+   "summary": "Later era: the end of Fabian's lucky coin, whose Cloak of Hazy Memories this client can't see. Remove the script.",
+   "verified": ["Dionna (npc 1069) spawns: spawn2 15017", "Note from Fabian 13708 comes from freporte/Fabian.lua:35 for an Etched Silver Coin", "13708 -> Cloak 85059, 5000 exp, factions, qeynos/Dionna.lua:4", "The wiki's page of the cloak says 'not classic' and 'post-classic reward added to the Fabian's Strings quest'"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Item 85059 is above 65535, so the Trilogy client never shows the cloak. Its click effect, spell 2982, is beyond the client's spell data too.", "cites": ["items:85059", "content/quests/qeynos/Dionna.lua:6", "wiki:Cloak_of_Hazy_Memories"]}],
+   "fixes": []},
+
+  {"id": "wiki:Kwint's_Kwest", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Kwint sends the player to Earron, the voucher comes back to Kwint for faction, coin and experience, and the wrong ending at Earron works too.",
+   "verified": ["Guard_Kwint (npc 1151) spawns: spawn2 15098, walks grid 46", "Earron_Huntlan (npc 1106) spawns: spawn2 15054", "'Kwint sent' -> Scrap of Parchment 18821, qeynos/Earron_Huntlan.lua:4", "18821 -> 8 copper, 8000 exp, factions 262, 219, 291 up and 223, 230 down, qeynos/Guard_Kwint.lua:9", "18821 back to Earron lowers 291, 219, 229, 262 and raises 223, as on the wiki"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The voucher's text QEYLionIOU isn't in the books table, so it opens blank. The wiki says it reads 'good for one free ale'. Earron's own words tell the player what to do.", "cites": ["items:18821", "wiki:Kwint's_Kwest"]}],
+   "fixes": []},
+
+  {"id": "repo:qeynos/Earron_Huntlan", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The wrong ending of wiki:Kwint's_Kwest, where the voucher goes back to Earron. It works as the wiki describes.",
+   "verified": ["Earron_Huntlan (npc 1106) spawns: spawn2 15054", "He gives Scrap of Parchment 18821 himself, line 6", "18821 -> text and factions 291, 219, 229, 262 down, 223 up, line 12", "Other items are returned, line 21"],
+   "issues": [],
+   "fixes": []}
+ ],
+ "zone_issues": []}

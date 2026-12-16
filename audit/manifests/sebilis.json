@@ -1,0 +1,278 @@
+{
+ "zone": "sebilis",
+ "long_name": "The Ruins of Sebilis",
+ "zone_id": 89,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 3,
+  "scripts": 4,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "handin": 2,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:sebilis/a_fallen_monk",
+   "bucket": "REPO_ONLY",
+   "title": "a fallen monk (sebilis)",
+   "script": "sebilis/a_fallen_monk.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 89102,
+     "name": "a_fallen_monk",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 4199,
+       "name": "Shackle of Tynnonium",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 89191
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of the post-Velious monk quest for the Whistling Fists: the script is sound, but the Shackle of Tynnonium it wants can't be earned, and the fist it leads to has no use."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Bard_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "sebilis/An_Undead_Bard.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Spirit_Wracked_Cord_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "chardok"
+   ],
+   "chain": "spirit_wracked_cord",
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "sebilis/#froglok_krup_knight.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "froglok krup knight",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     89192
+    ]
+   },
+   "api_calls": {
+    "quest::unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "sebilis/An_Undead_Bard.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "An Undead Bard",
+   "npcs": [
+    {
+     "id": 89168,
+     "name": "An_Undead_Bard",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 39
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "Trakanon",
+    "kill it",
+    "last request",
+    "magical lute",
+    "minstrel",
+    "new instrument",
+    "quest"
+   ],
+   "refs": {
+    "item_ids": [
+     20536
+    ],
+    "npc_ids": [
+     89181
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::attack": 1,
+    "quest::say": 9,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bard_Epic_Quest"
+   ]
+  },
+  {
+   "path": "sebilis/Froggy.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Froggy",
+   "npcs": [
+    {
+     "id": 89124,
+     "name": "Froggy",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sebilis/a_fallen_monk.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a fallen monk",
+   "npcs": [
+    {
+     "id": 89102,
+     "name": "a_fallen_monk",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     4199
+    ],
+    "npc_ids": [
+     89191
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

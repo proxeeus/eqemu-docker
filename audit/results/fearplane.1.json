@@ -1,0 +1,64 @@
+{"zone": "fearplane", "part": 1,
+ "quests": [
+  {"id": "wiki:Paladin_Epic_Quest", "status": "PARTIAL", "confidence": "MED",
+   "tags": ["EPIC", "CROSS_ZONE:erudnext", "CROSS_ZONE:felwithea", "CROSS_ZONE:freportw", "CROSS_ZONE:kaladimb", "CROSS_ZONE:nektulos", "CROSS_ZONE:hole", "CROSS_ZONE:hateplane", "CROSS_ZONE:airplane"],
+   "summary": "The Fiery Defender can be earned from start to finish, but the peasant woman doesn't accept the phrase she offers herself, so a player can get stuck at the Bucket of Water.",
+   "verified": [
+    "Irak_Altil 72078 (spawn2 18322), Reklon_Gnallen 24044 (224817), Elia_the_Pure 61013 (13249), Jark 67056 (15689), Joshua 9121 (13635) and peasant_woman 9122 (13636) spawn at 100%; their keywords follow from their texts, except the peasant woman's",
+    "Breastplate 29001: a_scorn_banshee 76013/76041 (25 spawn points) brings thought_destroyer 76070 in 30% of deaths, a_scorn_banshee.lua:17; it drops in 10%. Hate is reached by spell 666",
+    "Jark spawns Nella 67090 -> plate 29007 -> Pure Crystal 29006, Jark.pl:11,16; 29001 + 29006 -> Gleaming Crested Breastplate 29004, Reklon_Gnallen.lua:32",
+    "Sword 29000 drops 100% from Keeper_of_the_Tombs 39116 (spawn2 226182); bucket 29008 -> 29009 at Joshua; 29000 + 29009 -> 29003, Reklon_Gnallen.lua:37",
+    "Shield 29002 drops 100% from Kirak_Vil 25166 (spawn2 26188) -> 29005, Elia_the_Pure.lua:16",
+    "29003 + 29004 + 29005 -> Mark of Atonement 29010, Reklon_Gnallen.lua:42; 29010 + Fiery Avenger 11050 -> Fiery Defender 10099, Irak_Altil.lua:47; all stats match the wiki and its proc 1957 is known to the client",
+    "Wrong items come back at every NPC with a hand-in",
+    "Confidence is MED because Fiery Avenger 11050 (Inte_Akera.lua:40) is a quest of its own: its hand-ins and item sources were checked here, but not every step of The Fiery Avenger and Zimel's Blades"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "The peasant woman says 'I must [take this water to him]', but that phrase, and the wiki's 'I will take this water to him', contain 'water', which is tested first: she only repeats herself. Only a sentence with 'I will take it' and without 'water' gives the bucket, and nothing in the game says so.",
+     "cites": ["content/quests/freportw/peasant_woman.lua:4", "content/quests/freportw/peasant_woman.lua:5", "content/quests/freportw/peasant_woman.lua:6", "wiki:Paladin_Epic_Quest"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Each time a player says 'dinner', Jark spawns another Nella Stonebraids without checking for one. She leaves only when asked for the dinner, so copies can pile up.",
+     "cites": ["content/quests/kaladimb/Jark.pl:11", "content/quests/kaladimb/Nella_Stonebraids.pl:8"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Irak Altil says he must go to sacrifice himself, but keeps walking around after the hand-in. The wiki doesn't say whether he disappears.",
+     "cites": ["content/quests/fearplane/Irak_Altil.lua:48"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The thought destroyer drops the Tainted Darksteel Breastplate in 10% of kills; the wiki says 25%. With the 30% spawn chance that is about 3% per banshee instead of 7.5%.",
+     "cites": ["lootdrop_entries:10745/29001", "wiki:Thought_destroyer", "content/quests/hateplane/a_scorn_banshee.lua:17"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Keeper of the Tombs and Kirak Vil respawn after 10 minutes; the wiki says 7 days for the Keeper and 7-10 days for Kirak Vil.",
+     "cites": ["spawn2:226182", "spawn2:26188", "wiki:Keeper_of_the_Tombs", "wiki:Paladin_Epic_Quest"]}
+   ],
+   "fixes": [
+    {"text": "Test the offer to take the water before the keyword 'water', and accept the phrase she gives.",
+     "file": "content/quests/freportw/peasant_woman.lua",
+     "code": "\telseif(e.message:findi(\"take this water\") or e.message:findi(\"i will take it\")) then\n\t\te.self:Say(\"Surely you are a pure soul. If you would take this bucket of water to my brother, I would be forever grateful. I am just so tired, I need to rest... She slumps to the floor and begins to breathe shallowly, in short, harsh gasps.\");\n\t\te.other:SummonItem(29008); -- bucket of water\n\telseif(e.message:findi(\"water\")) then\n\t\te.self:Say(\"Aye, water, m'lord. For my brother. He is very sick. He's needin' drink. He's burnin' up. I am sick myself but still able to move, a little. I must [take this water to him] before he gets worse.\");\n\tend"},
+    {"text": "Spawn Nella only when she isn't there (optional).",
+     "file": "content/quests/kaladimb/Jark.pl",
+     "code": "quest::unique_spawn(67090,0,0,178.5,708.9,3.4,388.4); #spawn Nella Stonebraids"},
+    {"text": "Use the drop rate from the wiki (optional).",
+     "sql": "UPDATE lootdrop_entries SET chance = 25 WHERE lootdrop_id = 10745 AND item_id = 29001;"}
+   ]},
+  {"id": "repo:fearplane/Cazic_Thule", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:charasis", "CROSS_ZONE:cabwest", "CROSS_ZONE:dreadlands"],
+   "summary": "Last step of the monk quest for the Whistling Fists, which needs the post-Velious Shackle of Tynnonium; it can't be done because the filled satchel has no source.",
+   "verified": [
+    "Era: Gandan Tailfist gives the satchel 17364 only for Shackle of Tynnonium 4199, which the wiki marks as post-Velious, not classic",
+    "Cazic_Thule 72003 spawns: spawn2 18165; saying 'Gandan has failed in his task' gives tome 18898, Cazic_Thule.lua:10",
+    "Tome 18899 comes from Gandan_Tailfist 105154 (spawn2 16834), Gandan_Tailfist.pl:10",
+    "Satchel of Cazic-Thule 8226: no drop, merchant, script, ground spawn or recipe",
+    "Unused items are returned, Cazic_Thule.lua:29"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "The hand-in needs Satchel of Cazic-Thule (8226), which has no source: the Satchel of Flayed Skin (17364) has no recipe that makes it. The shackle that gives that satchel can't be earned either. So Whistling Fists (7836) can't be obtained. Remove lines 9-14 and 23-28, or leave them: they do no harm.",
+     "cites": ["content/quests/fearplane/Cazic_Thule.lua:23", "items:8226", "items:17364", "content/quests/charasis/Gandan_Tailfist.pl:13", "wiki:Shackle_of_Tynnonium"]}
+   ],
+   "fixes": []}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic",
+   "text": "Cazic Thule's RepopZone timer, meant to repop the zone when he spawns, does nothing: it switches spawn condition 1, but all 189 spawn points of the zone use condition 0.",
+   "cites": ["content/quests/fearplane/Cazic_Thule.lua:53", "spawn_conditions:fearplane/1", "server/zone/spawn2.cpp:664"]}
+ ]}

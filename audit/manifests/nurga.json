@@ -1,0 +1,134 @@
+{
+ "zone": "nurga",
+ "long_name": "The Mines of Nurga",
+ "zone_id": 107,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 1,
+  "scripts": 2,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "handin": 1
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Monk_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "nurga/a_sleeping_ogre.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "nurga/Trunt.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trunt",
+   "npcs": [
+    {
+     "id": 107161,
+     "name": "Trunt",
+     "level": 59,
+     "spawns": false,
+     "spawned_by_script": true
+    },
+    {
+     "id": 107323,
+     "name": "Trunt",
+     "level": 39,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::attack": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "nurga/a_sleeping_ogre.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a sleeping ogre",
+   "npcs": [
+    {
+     "id": 107101,
+     "name": "a_sleeping_ogre",
+     "level": 30,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 107263,
+     "name": "a_sleeping_ogre",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     1685
+    ],
+    "npc_ids": [
+     107161
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  }
+ ]
+}

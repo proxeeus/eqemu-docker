@@ -1,0 +1,463 @@
+{
+ "zone": "erudnext",
+ "part": 4,
+ "quests": [
+  {
+   "id": "repo:erudnext/Valani_Gadriek",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Valani gives Erudites the pattern for the Legacy of Ykesha cultural robes. The pattern is given, but the robes can't be made here.",
+   "verified": [
+    "Valani_Gadriek (npc 24096) spawns: spawn2 6405; she is also a merchant (500451)",
+    "Era: the script calls itself 'LoY Cultural Robes'; the pattern's only merchant is npc 166081 in hollowshade, a Luclin zone, who never spawns",
+    "'robe pattern' gives 65168 to race 3 only, line 13; items handed in are returned, line 23",
+    "Recipes 8307 to 8312 use the pattern; 8307 needs Silvery Blue Ribbon 65161, which has no working source"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later-era content that leads nowhere: the Robe of the Radiant needs a ribbon that can't be made, because the Hickory Handled Shears 65259 and the Silver Ribbon 65124 have no source. Remove the script; she keeps her shop.",
+     "cites": [
+      "content/quests/erudnext/Valani_Gadriek.pl:2",
+      "content/quests/erudnext/Valani_Gadriek.pl:13",
+      "tradeskill_recipe:8307",
+      "items:65161",
+      "items:65259",
+      "items:65124"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Catfish_Tail",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kerraridge"
+   ],
+   "summary": "Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ring.",
+   "verified": [
+    "Vynon_Estaliun (npc 24045) spawns: spawn2 224820",
+    "His hail leads to [desire to face fear], which names the catfisher, lines 2-5",
+    "a_catfisher (npc 74081, 74112) spawns in kerraridge: spawn2 12743 and 12747; Fishy Cat Tail 13884 drops 19% (lootdrop 22816)",
+    "13884 -> Brass Ring 13053, line 12-14; CHA +1, lore, no drop as on the wiki",
+    "Factions 298 and 266 up, 265 down, as on the wiki; other items are returned, line 21"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also pays 5 copper and lists a Torch as a reward. The script gives only the ring.",
+     "cites": [
+      "content/quests/erudnext/Vynon_Estaliun.lua:14",
+      "wiki:Catfish_Tail"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Barnacle_Breastplate_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused.",
+   "verified": [
+    "Weligon_Steelherder (npc 24065) spawns: spawn2 6378",
+    "'hunt the diseased shark' gives Empty Shark Bag 17938, line 34",
+    "a_young_shark (npc 24110) spawns: spawn2 25680; Baby Shark Remains 13874 drop 25% (lootdrop 10580)",
+    "Recipe 9706: 3x 13874 + 1x Shark Skin 13075 in 17938 -> 13876, no fail",
+    "Shark Skin 13075 drops from a_shark and a_young_shark in erudnext",
+    "13876 -> Barnacle Breastplate 12194, lines 46-48; stats match the wiki",
+    "Factions 242 and 266 up, 265 down, as on the wiki; other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "The diseased shark doesn't exist. A single young shark stands at her spot, so the three remains take about two hours of 10-minute respawns, where killing her should release up to eight young.",
+     "cites": [
+      "npc_types:24110",
+      "spawn2:25680",
+      "spawnentry:129103/24110",
+      "wiki:A_diseased_shark"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The recipe takes the ordinary, stackable Shark Skin 13075. The quest's own lore Shark Skin 13875, which also drops from the young shark, doesn't combine.",
+     "cites": [
+      "tradeskill_recipe_entries:124041",
+      "items:13875",
+      "lootdrop_entries:10580/13875",
+      "wiki:Heretic_Shark_Skin"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.",
+     "cites": [
+      "content/quests/erudnext/Weligon_Steelherder.lua:19",
+      "content/quests/erudnext/Weligon_Steelherder.lua:22",
+      "content/quests/erudnext/Weligon_Steelherder.lua:24",
+      "content/quests/erudnext/Weligon_Steelherder.lua:54",
+      "content/quests/erudnext/Weligon_Steelherder.lua:62",
+      "content/quests/erudnext/Weligon_Steelherder.lua:46",
+      "faction_list:242",
+      "server/common/ruletypes.h:1023",
+      "server/common/ruletypes.h:1024",
+      "wiki:Odus_Pearls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the diseased shark in place of the fixed young shark. Her 200 hp and 20 damage are from the wiki. Her level is only given there as 'blue to 13'; the clone keeps level 14 until it is known. The wiki says an ordinary shark is her placeholder but not how often, so she is at 100%.",
+     "sql": "INSERT INTO loottable (name) VALUES ('a_diseased_shark'); SET @lt = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('a_diseased_shark_skin'); SET @ld = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13875, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100);\nINSERT INTO npc_types (name, level, hp, maxdmg, loottable_id, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, flymode, exp_mod) SELECT 'a_diseased_shark', level, 200, 20, @lt, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, flymode, exp_mod FROM npc_types WHERE id = 24012; SET @npc = LAST_INSERT_ID();\nUPDATE spawnentry SET npcID = @npc WHERE spawngroupID = 129103 AND npcID = 24110;"
+    },
+    {
+     "text": "Release the young when she dies.",
+     "file": "content/quests/erudnext/a_diseased_shark.lua",
+     "new": true,
+     "code": "function event_death_complete(e)\n\tfor i = 1, 8 do\n\t\teq.spawn2(24110, 0, 0, e.self:GetX() + math.random(-10, 10), e.self:GetY() + math.random(-10, 10), e.self:GetZ(), e.self:GetHeading());\n\tend\nend"
+    },
+    {
+     "text": "Use the quest's own skin in the combine. Do this together with the new shark.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 13875 WHERE id = 124041 AND recipe_id = 9706 AND item_id = 13075;"
+    },
+    {
+     "text": "Let amiable pass, and refuse every other keyword and the three quest hand-ins below amiable. Put the second test in front of the keyword branches (line 24) and add the last condition to lines 46, 54 and 62; refused items then come back through return_items.",
+     "file": "content/quests/erudnext/Weligon_Steelherder.lua",
+     "code": "-- line 19\nelseif(e.other:GetFaction(e.self) < 5) then\n\n-- new branch before line 24\nelseif(e.other:GetFaction(e.self) > 4 and (e.message:findi(\"harpoon\") or e.message:findi(\"battlestaff\") or e.message:findi(\"ocean protection\") or e.message:findi(\"diseased shark\") or e.message:findi(\"pearls of odus\") or e.message:findi(\"prove allegiance\"))) then\n\te.self:Say(\"There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.\");\n\n-- lines 46, 54, 62\nif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13876})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Odus_Pearls",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The pearl collection works, but players of amiable faction are refused the text that leads to it.",
+   "verified": [
+    "Weligon_Steelherder (npc 24065) spawns: spawn2 6378",
+    "'collect the Pearls of Odus' gives Empty Bag 17939, line 37",
+    "Pearl of Odus 13878: ground spawns 88, 89 and 90 in erudnext, 300 s respawn; the pearl is not lore, so four can be carried",
+    "Recipe 9852: 4x 13878 in 17939 -> Full Bag of Pearls 13879, no fail",
+    "13879 -> one of the Patchwork items 2104, 2106, 2108, 2111, 2112, lines 54-56",
+    "Factions 242 and 266 up, 265 down, as on the wiki; other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.",
+     "cites": [
+      "content/quests/erudnext/Weligon_Steelherder.lua:19",
+      "content/quests/erudnext/Weligon_Steelherder.lua:22",
+      "content/quests/erudnext/Weligon_Steelherder.lua:24",
+      "content/quests/erudnext/Weligon_Steelherder.lua:54",
+      "content/quests/erudnext/Weligon_Steelherder.lua:62",
+      "content/quests/erudnext/Weligon_Steelherder.lua:46",
+      "faction_list:242",
+      "server/common/ruletypes.h:1023",
+      "server/common/ruletypes.h:1024",
+      "wiki:Odus_Pearls"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki pays 14 silver as well and also lists a Small Bag, Tattered Skullcap and Worn Great Staff. The script gives only a Patchwork item.",
+     "cites": [
+      "content/quests/erudnext/Weligon_Steelherder.lua:56",
+      "wiki:Odus_Pearls"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The wiki's fourth pearl at +955, -620 is missing. The other three respawn, so four can still be gathered.",
+     "cites": [
+      "ground_spawns:88",
+      "ground_spawns:89",
+      "ground_spawns:90",
+      "wiki:Odus_Pearls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let amiable pass, and refuse every other keyword and the three quest hand-ins below amiable. Put the second test in front of the keyword branches (line 24) and add the last condition to lines 46, 54 and 62; refused items then come back through return_items.",
+     "file": "content/quests/erudnext/Weligon_Steelherder.lua",
+     "code": "-- line 19\nelseif(e.other:GetFaction(e.self) < 5) then\n\n-- new branch before line 24\nelseif(e.other:GetFaction(e.self) > 4 and (e.message:findi(\"harpoon\") or e.message:findi(\"battlestaff\") or e.message:findi(\"ocean protection\") or e.message:findi(\"diseased shark\") or e.message:findi(\"pearls of odus\") or e.message:findi(\"prove allegiance\"))) then\n\te.self:Say(\"There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.\");\n\n-- lines 46, 54, 62\nif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13876})) then"
+    },
+    {
+     "text": "Pay the coin too (amount from the wiki), after line 56.",
+     "file": "content/quests/erudnext/Weligon_Steelherder.lua",
+     "code": "e.other:GiveCash(0, 14, 0, 0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bridge",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:kaladimb"
+   ],
+   "summary": "Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game.",
+   "verified": [
+    "Hansl_Bigroon (npc 1096) drops the Sealed List 18835: grid 33 exists, leaving its first waypoint sets a proximity that gives it, qeynos/Hansl_Bigroon.lua:23-38",
+    "Purchin_Oddsbot (npc 6074) spawns: spawn2 14581; Human Head 13838 always drops (chance 1, but mindrop 1 and the only entry: server/zone/loot.cpp:198)",
+    "Jogl_Doobraugh (npc 56109) spawns: spawn2 7275, 50% with Charlotte; Gnome Head 13840 drops 100%",
+    "Trantor_Everhot (npc 67033) spawns: spawn2 15673, loottable_id 0",
+    "Weligon takes 18835, 13838, 13839 and 13840 and gives 5377, lines 62-64",
+    "Deep Six Cutlass 5377 matches the wiki: 14/36, STR +5, Enduring Breath 3 charges, paladin"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Dwarf Decapitated Head 13839 has no source: Trantor Everhot, who should always drop it, has no loot table.",
+     "cites": [
+      "npc_types:67033",
+      "items:13839",
+      "content/quests/erudnext/Weligon_Steelherder.lua:62",
+      "wiki:Trantor_Everhot"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.",
+     "cites": [
+      "content/quests/erudnext/Weligon_Steelherder.lua:19",
+      "content/quests/erudnext/Weligon_Steelherder.lua:22",
+      "content/quests/erudnext/Weligon_Steelherder.lua:24",
+      "content/quests/erudnext/Weligon_Steelherder.lua:54",
+      "content/quests/erudnext/Weligon_Steelherder.lua:62",
+      "content/quests/erudnext/Weligon_Steelherder.lua:46",
+      "faction_list:242",
+      "server/common/ruletypes.h:1023",
+      "server/common/ruletypes.h:1024",
+      "wiki:Odus_Pearls"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed text [harpoon is no more] doesn't trigger its own reply. The script looks for 'harpoon no more'.",
+     "cites": [
+      "content/quests/erudnext/Weligon_Steelherder.lua:38",
+      "content/quests/erudnext/Weligon_Steelherder.lua:63"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Killing Trantor lowers only Merchants of Kaladim. The wiki also lowers Storm Guard, Kazon Stormhammer and Miners Guild 249 and raises Craknek Warriors.",
+     "cites": [
+      "npc_types:67033",
+      "npc_faction:20078",
+      "wiki:The_Bridge"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Trantor the head, always, as the wiki says.",
+     "sql": "INSERT INTO loottable (name) VALUES ('Trantor_Everhot'); SET @lt = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Trantor_Everhot_Head'); SET @ld = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13839, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100);\nUPDATE npc_types SET loottable_id = @lt WHERE id = 67033 AND loottable_id = 0;"
+    },
+    {
+     "text": "Let amiable pass, and refuse every other keyword and the three quest hand-ins below amiable. Put the second test in front of the keyword branches (line 24) and add the last condition to lines 46, 54 and 62; refused items then come back through return_items.",
+     "file": "content/quests/erudnext/Weligon_Steelherder.lua",
+     "code": "-- line 19\nelseif(e.other:GetFaction(e.self) < 5) then\n\n-- new branch before line 24\nelseif(e.other:GetFaction(e.self) > 4 and (e.message:findi(\"harpoon\") or e.message:findi(\"battlestaff\") or e.message:findi(\"ocean protection\") or e.message:findi(\"diseased shark\") or e.message:findi(\"pearls of odus\") or e.message:findi(\"prove allegiance\"))) then\n\te.self:Say(\"There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.\");\n\n-- lines 46, 54, 62\nif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13876})) then"
+    },
+    {
+     "text": "Answer the bracketed text, line 38.",
+     "file": "content/quests/erudnext/Weligon_Steelherder.lua",
+     "code": "elseif(e.message:findi(\"no more\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Lorekeeper's_Scrolls",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:warrens"
+   ],
+   "summary": "Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants.",
+   "verified": [
+    "Weltria_Ostriss (npc 24017) spawns: spawn2 6334",
+    "'am capable' gives Large Scroll Case 17058 (8 slots), line 6",
+    "Lorekeeper_Roggik (npc 101005) spawns: spawn2 24607 in warrens; he always drops scroll 18267 and no other",
+    "Scrolls 18264 to 18270 all exist, and books has their texts KobScr1 to KobScr7",
+    "No tradeskill_recipe_entries row has 17058 or 31825",
+    "31825 is taken in line 13; factions 289, 266 and 267 go up, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Six of the seven Dusty Kobold Scrolls have no source: 18264, 18265, 18266, 18268, 18269 and 18270.",
+     "cites": [
+      "loottable_entries:2460/9840",
+      "lootdrop_entries:9840/18267",
+      "items:18264",
+      "items:18265",
+      "items:18266",
+      "items:18268",
+      "items:18269",
+      "items:18270"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The seven scrolls can't be combined: no recipe uses the Large Scroll Case, and Kobold History Collection 31825 has no source.",
+     "cites": [
+      "items:31825",
+      "items:17058",
+      "wiki:The_Lorekeeper's_Scrolls"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The reward is 50 copper, not 50 platinum. GiveCash takes copper first.",
+     "cites": [
+      "content/quests/erudnext/Weltria_Ostriss.lua:20",
+      "content/lua_modules/client_ext.lua:6",
+      "wiki:The_Lorekeeper's_Scrolls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Roggik drop all seven scrolls. With droplimit and mindrop 0 every entry is rolled on its own.",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (9840, 18264, 1, 0, 100), (9840, 18265, 1, 0, 100), (9840, 18266, 1, 0, 100), (9840, 18268, 1, 0, 100), (9840, 18269, 1, 0, 100), (9840, 18270, 1, 0, 100);\nUPDATE loottable_entries SET droplimit = 0, mindrop = 0 WHERE loottable_id = 2460 AND lootdrop_id = 9840;"
+    },
+    {
+     "text": "Add the combine. The case is kept, as the wiki says.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled, must_learn, quest) VALUES ('Kobold History Collection', 75, 0, 0, 1, 0, 1, 0, 0); SET @r = LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17058, 0, 0, 0, 0, 1), (@r, 18264, 0, 0, 1, 0, 0), (@r, 18265, 0, 0, 1, 0, 0), (@r, 18266, 0, 0, 1, 0, 0), (@r, 18267, 0, 0, 1, 0, 0), (@r, 18268, 0, 0, 1, 0, 0), (@r, 18269, 0, 0, 1, 0, 0), (@r, 18270, 0, 0, 1, 0, 0), (@r, 31825, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Pay 50 platinum, line 20.",
+     "file": "content/quests/erudnext/Weltria_Ostriss.lua",
+     "code": "e.other:GiveCash(0, 0, 0, 50);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Become_PvP_(Erudin)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion.",
+   "verified": [
+    "Priest_of_Discord (npc 24103) spawns: spawn2 6412; erudnext has no script of its own, so global/Priest_of_Discord.lua is used",
+    "'tome', then 'like to read' gives 18700, lines 50-54; its text discord01 is in books",
+    "18700 -> SetPVP(true), lines 66-69",
+    "The client has the message 'You are now player kill' (server/zone/trilogy_client.cpp:4264) and gets the flag (server/zone/trilogy_zone.cpp:14577)",
+    "Other items are returned, line 84"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from a later expansion. 'wish' only refuses.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:41",
+      "content/quests/global/Priest_of_Discord.lua:43",
+      "content/quests/global/Priest_of_Discord.lua:55",
+      "wiki:Become_PvP_(Erudin)"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Bloodfields hand-in is later-era too: its items have ids above 65535 and nothing that spawns drops them.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:70",
+      "items:77765",
+      "items:77766"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the 2001 greeting (from the wiki) in line 41, and delete the Kuua branches (lines 42-49 and 55-59) and the Bloodfields branch (lines 70-82).",
+     "file": "content/quests/global/Priest_of_Discord.lua",
+     "code": "e.self:Say(\"Greetings, \" .. e.other:GetName() .. \". Are you a child of Order? If you have come seeking the path of Discord, I require only that you give me your [Tome of Order and Discord] and I shall show you the way. Only then will you be freed from Order's confining restraints.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Erudin)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist.",
+   "verified": [
+    "Beth_Breadmaker (npc 24059) spawns: spawn2 6373; her script has only a hail and no hand-in",
+    "No npc_types row is named Jarlen; his brothers Ulan (npc 14073) and Shakrn (npc 14075) spawn in southkarana",
+    "Bag of Bread Loaves 1838 exists and drops in runnyeye (17 NPCs, all spawn), but no script takes or gives it",
+    "Era: the wiki dates Jarlen and the bag to spring 2001, as a timed event that P99 has since closed"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Beth never offers the job and doesn't take the bread. A bag given to her comes back, because it is no drop and she has no hand-in.",
+     "cites": [
+      "content/quests/erudnext/Beth_Breadmaker.lua:3",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Erudin)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen is missing from South Karana, so the bag can only come from Runnyeye drops. The other Bread Shipment quests need him too.",
+     "cites": [
+      "npc_types:14073",
+      "npc_types:14075",
+      "wiki:The_Bread_Shipment"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the offer and the hand-in (text and coin from the wiki). The faction amounts are not on the wiki; these follow Vynon Estaliun's hand-in. The wiki gives the exp as about 2% of level 19, which is 20,540 here; Character:ExpMultiplier 0.5 and erudnext's zone_exp_multiplier 1.33 turn 31000 into that (the level_exp_mods table was not in the snapshot). Her reply to [can bake] isn't on the wiki, so it has no answer here.",
+     "file": "content/quests/erudnext/Beth_Breadmaker.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hi \" .. e.other:GetName() .. \". Times are tough these days. I am finding myself running short on baked goods lately. Would you be [willing to help] me out?\");\n\telseif(e.message:findi(\"willing to help\")) then\n\t\te.self:Say(\"You'd help me? Oh, you are such a dear! Well, there are two ways you can help me and my little business. If you [can bake] you can make me some muffins so I don't run out. Otherwise, you [can travel] a little way for me and pick up some bread.\");\n\telseif(e.message:findi(\"can travel\")) then\n\t\te.self:Say(\"How nice of you! There is a man who lives in the plains to the south. I believe his name is Jarlen Meadowgreen. I guess the plague hasn't hit that area too hard. Anyway, he's a talented baker and makes some delicious bread. Just let him know that you want a bag and bread loaves.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then\n\t\te.self:Say(\"Oh, wonderful fresh bread! Thank you for making the trip, that is such a long way. Here, I hope this covers your travel expenses. You have my deepest thanks.\");\n\t\te.other:Ding();\n\t\te.other:Faction(289,5,0); -- Merchants of Erudin\n\t\te.other:Faction(266,5,0); -- High Council of Erudin\n\t\te.other:Faction(267,5,0); -- High Guard of Erudin\n\t\te.other:AddEXP(31000);\n\t\te.other:GiveCash(0, 0, 7, 1);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Let Jarlen sell the bag for 2 gold.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add Jarlen as a copy of Shakrn, at the wiki's location. His level is only known as below 31 and his walk to the fire is not recorded, so he stands still; heading 0 is a placeholder.",
+     "sql": "INSERT INTO npc_types (name, level, hp, maxdmg, loottable_id, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, flymode, exp_mod) SELECT 'Jarlen_Meadowgreen', 30, hp, maxdmg, 0, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, flymode, exp_mod FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID();\nINSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', 0, -2248.15, 86.5, -0.03, 0, 600);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,625 @@
+{
+ "zone": "kithicor",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Stanos'_Head",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass",
+    "CROSS_ZONE:qcat",
+    "CROSS_ZONE:kaladimb",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:hateplane"
+   ],
+   "summary": "The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux.",
+   "verified": [
+    "Anson McBale (npc 5037) calls Stanos (5088) for the pouch 28014 or for 'see Stanos', highpass/Anson_McBale.lua:11 and :29",
+    "Parchments 28010 + 28011 (Founy 67000, Tani 42000, 100% loot) -> 28012, highpass/Stanos_Herkanor.lua:40",
+    "28012 + 2 milk 13087 + 100 pp -> 28053 (Eldreth 51025) -> 28055 (Yendar 56012)",
+    "28055 + Book of Souls 28016 (ground spawn 107, 9 units above the floor in the map file) spawns Renux 12032, who carries 18961 (100%)",
+    "18961 -> Sealed Box 28057, Stanos_Herkanor.lua:62; Stanos drops his head 28058 at 100% (lootdrop 88282)",
+    "28057 to any of the seven aides in Kithicor spawns General V`ghera 20252; the aides are up from 21:00 to 7:00 (spawn condition 2, events 33 and 34)",
+    "Head 28058 -> Guise of the Coercer 2475, kithicor/#General_V-ghera.pl:20; stats match the wiki",
+    "The general leaves after the hand-in as on the wiki; he is script-spawned, so quest::depop is right"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Yendar leaves with quest::depop() when he spawns Renux. He is placed by spawn2 7017, so he stays away until Steamfont shuts down and the next rogue can't go on.",
+     "cites": [
+      "content/quests/steamfont/Yendar_Starpyre.pl:42",
+      "spawn2:7017"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Yendar returns nothing when a right item comes with extra ones. Giving the Scribbled Parchment and the Book of Souls together loses the book, which is no-drop.",
+     "cites": [
+      "content/quests/steamfont/Yendar_Starpyre.pl:24",
+      "items:28016"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Eldreth asks 'Did you forget the milk?' after a correct hand-in. The line belongs to a hand-in without milk.",
+     "cites": [
+      "content/quests/lakerathe/Eldreth.pl:23"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Every 'see Stanos' to Anson spawns one more Stanos, because spawn2 is used and not unique_spawn.",
+     "cites": [
+      "content/quests/highpass/Anson_McBale.lua:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use a depop that keeps the respawn, and take the items with check_handin so extras can be returned.",
+     "file": "content/quests/steamfont/Yendar_Starpyre.pl",
+     "code": "# line 24\nif (plugin::check_handin(\\%itemcount, 28053 => 1)) {\n# line 33\nelsif (plugin::check_handin(\\%itemcount, 28055 => 1, 28016 => 1)) {\n# line 42\nquest::depop_withtimer();\n# in the 28053 branch, before quest::summonitem(28055), return what is left (plugin::return_items gives nothing right after a reward)\nforeach my $id (grep { $_ > 0 } keys %itemcount) { quest::summonitem($id) for (1 .. $itemcount{$id}); }"
+    },
+    {
+     "text": "Move Eldreth's milk line to the case where 28012 is given without the milk.",
+     "file": "content/quests/lakerathe/Eldreth.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#Adjuntant_D-kan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "SCRIPT_ONLY_DIFF"
+   ],
+   "summary": "An older copy with a misspelled name that never loads. The Sealed Box step of wiki:Rogue_Epic_Quest at this NPC runs from #Adjutant_D-kan.pl and works, so this file can be deleted.",
+   "verified": [
+    "No npc_types row has the name #Adjuntant_D`kan",
+    "The NPC is #Adjutant_D`kan (20065), spawn2 583, 100%, up at night",
+    "Its own script #Adjutant_D-kan.pl:9 takes 28057 and spawns the general 20252"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Dead file: no NPC has this name, so neither its hand-in nor its battle shouts run. Delete it.",
+     "cites": [
+      "content/quests/kithicor/#Adjuntant_D-kan.pl:30",
+      "content/quests/kithicor/#Adjutant_D-kan.pl:9",
+      "npc_types:20065"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:kithicor/#Advisor_C-zatl",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works.",
+   "verified": [
+    "NPC 20055 spawns: spawn2 584, 33% of a spot shared with Brigadier G`tav and War Priestess T`zan",
+    "Spawn condition 2 is 1 from 21:00 to 7:00 (spawn_events 33 and 34), so the NPC is up at night",
+    "Sealed Box 28057 (from Stanos, highpass/Stanos_Herkanor.lua:64) -> General 20252, kithicor/#Advisor_C-zatl.pl:10; wrong items are returned",
+    "The general appears next to the aides, 3 units above the ground in the map file, and drops the General's Pouch 28013 and Cazic Quill 7505 at 100%",
+    "The NPC is on faction 420, which starts at -1000 for nearly every race, so the player must sneak for the hand-in, as the wiki says (see_hide is 0)"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:kithicor/#Brigadier_G-tav",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works.",
+   "verified": [
+    "NPC 20061 spawns: spawn2 584, 33% of a spot shared with Advisor C`zatl and War Priestess T`zan",
+    "Spawn condition 2 is 1 from 21:00 to 7:00 (spawn_events 33 and 34), so the NPC is up at night",
+    "Sealed Box 28057 (from Stanos, highpass/Stanos_Herkanor.lua:64) -> General 20252, kithicor/#Brigadier_G-tav.pl:10; wrong items are returned",
+    "The general appears next to the aides, 3 units above the ground in the map file, and drops the General's Pouch 28013 and Cazic Quill 7505 at 100%",
+    "The NPC is on faction 420, which starts at -1000 for nearly every race, so the player must sneak for the hand-in, as the wiki says (see_hide is 0)"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:kithicor/#Ioltos_V-ghera",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works.",
+   "verified": [
+    "NPC 20062 spawns: spawn2 226281, 100%",
+    "Spawn condition 2 is 1 from 21:00 to 7:00 (spawn_events 33 and 34), so the NPC is up at night",
+    "Sealed Box 28057 (from Stanos, highpass/Stanos_Herkanor.lua:64) -> General 20252, kithicor/#Ioltos_V-ghera.pl:10; wrong items are returned",
+    "The general appears next to the aides, 3 units above the ground in the map file, and drops the General's Pouch 28013 and Cazic Quill 7505 at 100%",
+    "The NPC is on faction 420, which starts at -1000 for nearly every race, so the player must sneak for the hand-in, as the wiki says (see_hide is 0)"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:kithicor/#Tasi_V-ghera",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works.",
+   "verified": [
+    "NPC 20063 spawns: spawn2 591, 100%",
+    "Spawn condition 2 is 1 from 21:00 to 7:00 (spawn_events 33 and 34), so the NPC is up at night",
+    "Sealed Box 28057 (from Stanos, highpass/Stanos_Herkanor.lua:64) -> General 20252, kithicor/#Tasi_V-ghera.pl:10; wrong items are returned",
+    "The general appears next to the aides, 3 units above the ground in the map file, and drops the General's Pouch 28013 and Cazic Quill 7505 at 100%",
+    "The NPC is on faction 420, which starts at -1000 for nearly every race, so the player must sneak for the hand-in, as the wiki says (see_hide is 0)"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:kithicor/#War_Priestess_T-zan",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works.",
+   "verified": [
+    "NPC 20064 spawns: spawn2 584, 34% of a spot shared with Advisor C`zatl and Brigadier G`tav",
+    "Spawn condition 2 is 1 from 21:00 to 7:00 (spawn_events 33 and 34), so the NPC is up at night",
+    "Sealed Box 28057 (from Stanos, highpass/Stanos_Herkanor.lua:64) -> General 20252, kithicor/#War_Priestess_T-zan.pl:9; wrong items are returned",
+    "The general appears next to the aides, 3 units above the ground in the map file, and drops the General's Pouch 28013 and Cazic Quill 7505 at 100%",
+    "The NPC is on faction 420, which starts at -1000 for nearly every race, so the player must sneak for the hand-in, as the wiki says (see_hide is 0)"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Grim's_Tiger_Revenge",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist.",
+   "verified": [
+    "Grim Oakfist (npc 20220) spawns: spawn2 595, 25%, shared with three killable NPCs",
+    "'fellow monk' spawns Eenot 20253, Reggit 20255 and Kobb 20254, Grim_Oakfist.pl:44-48",
+    "All three spawn points lie 1 to 4 units above the ground in the map file",
+    "The pelts 12341, 12342 and 12343 drop at 100%",
+    "Three pelts -> Collar of Neshika 12367 (stats match the wiki), Grim_Oakfist.pl:58",
+    "Factions 361, 281 and 309 go up as on the wiki; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction check. The wiki wants amiable or better with the Ashen Order.",
+     "cites": [
+      "content/quests/kithicor/Grim_Oakfist.pl:41",
+      "content/quests/kithicor/Grim_Oakfist.pl:58",
+      "wiki:Grim's_Tiger_Revenge"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "cosmetic",
+     "text": "Grids 137, 138 and 139 don't exist in Kithicor, so the tigers stay where they spawn instead of roaming.",
+     "cites": [
+      "content/quests/kithicor/Grim_Oakfist.pl:44",
+      "grid:20/137 absent",
+      "grid:20/138 absent",
+      "grid:20/139 absent"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The tigers spawn in other places than the wiki reports (Eenot -586, 877; Reggit -812, 1008; Kobb 1016, -618).",
+     "cites": [
+      "content/quests/kithicor/Grim_Oakfist.pl:44",
+      "wiki:Eenot",
+      "wiki:Reggit",
+      "wiki:Kobb"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable (4 or better) before the tigers are spawned and before the pelts are taken. The refusal text is not on the wiki.",
+     "file": "content/quests/kithicor/Grim_Oakfist.pl",
+     "code": "if ($text=~/fellow monk/i && $faction <= 4) {\n...\nif ($faction <= 4 && plugin::check_handin(\\%itemcount, 12341 => 1, 12342 => 1, 12343 => 1))"
+    },
+    {
+     "text": "Add grids 137 to 139 for zone 20 with waypoints. The wiki has only the starting points, so the routes must be chosen."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ivy_Etched_Armor_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:erudnint",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:soltemple",
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:kaladimb",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:rathemtn",
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:cauldron",
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:gukbottom"
+   ],
+   "summary": "Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns.",
+   "verified": [
+    "Gandari (npc 20085, spawn2 612) and Leaf Falldim (npc 20066, spawn2 594) spawn at 100%",
+    "Tunic 3184, helm 3181, bracer 3189 and sleeves 3188: hand-ins at Gandari.pl:27-57, every item has a source that spawns",
+    "Gauntlets 3190: bow parts 12320 (Maldyn 50185) and 12321 (Slaythe 66145), both 100%, Leaf_Falldim.pl:29",
+    "Leaf's hand-ins use takeItems and takeItemsCoin (globals.pl:115 and :214), which work and return unused items and coin",
+    "The six arrows drop from a_brownie_outcast 57138, and recipe 9922 makes the full quiver 12328 in 17978",
+    "The Sol Cauldron 17977 and all ronium ingredients (12297, 16507, 12306, 16904, 12282) have sources",
+    "Star of Odus 10059 is sold by Anite Gemcutter 23047",
+    "Reward stats match the wiki; factions 269, 302, 272 up and 324 down"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Boots: the Bar of Ronium 12305 has no source. No tradeskill_recipe uses the Sol Cauldron 17977, so the ingredients can't be combined.",
+     "cites": [
+      "items:12305",
+      "content/quests/kithicor/Leaf_Falldim.pl:38",
+      "items:17977",
+      "content/quests/soltemple/Lord_Searfire.pl:18"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Leggings: the open quiver 17978 drops only from Wiltin Windwalker (npc 69143), who is in no spawn group and no script.",
+     "cites": [
+      "npc_types:69143",
+      "lootdrop_entries:88956/17978",
+      "items:17978"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Gandari has no faction check. The wiki wants at least indifferent. For Leaf Falldim it contradicts itself: an edit says apprehensive was enough.",
+     "cites": [
+      "content/quests/kithicor/Gandari.pl:26",
+      "wiki:Ivy_Etched_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lord Searfire answers only lower-case 'ronium'. The wiki's 'What Ronium' gets no reply.",
+     "cites": [
+      "content/quests/soltemple/Lord_Searfire.pl:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the Bar of Ronium recipe: Sol Cauldron, no skill, no fail (from the wiki). Modelled on recipe 9922.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('Bar of Ronium', 75, 0, 0, 1, 0, 'Ivy etched boots, Armor of Ro', 1);\nSET @r = LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17977, 0, 0, 0, 0, 1), (@r, 12297, 0, 0, 1, 0, 0), (@r, 16507, 0, 0, 2, 0, 0), (@r, 12306, 0, 0, 1, 0, 0), (@r, 16904, 0, 0, 1, 0, 0), (@r, 12282, 0, 0, 1, 0, 0), (@r, 12305, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Let Wiltin share the buccaneer's spot on Seafury Island (spawn2 12163 at -5445, 831). Place, placeholder and 10% are from the wiki.",
+     "sql": "UPDATE spawnentry SET chance = 45 WHERE spawngroupID = 68015 AND npcID IN (69007, 69097);\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (68015, 69143, 10);"
+    },
+    {
+     "text": "Refuse players below indifferent: wrap Gandari's four hand-ins, and leave return_items outside.",
+     "file": "content/quests/kithicor/Gandari.pl",
+     "code": "if ($faction <= 5) {\n    # the four check_handin blocks\n}\nplugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Ignore case in the ronium trigger.",
+     "file": "content/quests/soltemple/Lord_Searfire.pl",
+     "code": "if($text=~/ronium/i) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bearskin_Gloves_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.",
+   "verified": [
+    "Ged Twigborn (npc 20081) spawns: spawn2 609, 100%, grid 110",
+    "High Quality Bear Skin 13752 drops from 47 NPCs that spawn, for example a_polar_bear_cub 30001 in Everfrost",
+    "The reward 2314 exists and its stats match the wiki",
+    "check_handin.pl:5-8 reads every list entry as an item id; the gold test adds the id '1' or '', which is never in the hand-in"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "'$gold >= 25' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:26",
+      "content/plugins/check_handin.pl:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:22"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:2",
+      "content/quests/kithicor/Ged_Twigborn.pl:9"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test items and gold with takeItemsCoin and return the rest (items and coin). This fixes all four gloves. The hand-in text is from the wiki.",
+     "file": "content/quests/kithicor/Ged_Twigborn.pl",
+     "code": "sub EVENT_ITEM {\n  my $done = 0;\n  if (plugin::takeItemsCoin(0, 0, 96, 0, 13766 => 1)) { quest::summonitem(2315); $done = 1; }    # lion\n  elsif (plugin::takeItemsCoin(0, 0, 25, 0, 13752 => 1)) { quest::summonitem(2314); $done = 1; } # bear\n  elsif (plugin::takeItemsCoin(0, 0, 13, 0, 13755 => 1)) { quest::summonitem(2313); $done = 1; } # wolf\n  elsif (plugin::takeItemsCoin(0, 0, 6, 0, 13054 => 1)) { quest::summonitem(2312); $done = 1; }  # rat\n  if ($done) {\n    quest::say(\"Ok! Let me see here.. Hmmm.. Oh, excellent.. Here you go. Some of my finest work, if I must say so myself.\");\n    quest::ding();\n  }\n  plugin::returnUnusedItems();\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lionskin_Gloves_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana"
+   ],
+   "summary": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.",
+   "verified": [
+    "Ged Twigborn (npc 20081) spawns: spawn2 609, 100%, grid 110",
+    "High Quality Lion Skin 13766 drops (17.6%) from a_highland_lion 13019 and 13031 in North Karana",
+    "The reward 2315 exists and its stats match the wiki",
+    "check_handin.pl:5-8 reads every list entry as an item id; the gold test adds the id '1' or '', which is never in the hand-in"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "'$gold >= 96' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:23",
+      "content/plugins/check_handin.pl:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:22"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:2",
+      "content/quests/kithicor/Ged_Twigborn.pl:9"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki places the highland lions in East Karana; here the ones with the skin live in North Karana.",
+     "cites": [
+      "lootdrop_entries:22643/13766",
+      "wiki:Lionskin_Gloves_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki says this pair needs high faction with Ged, but names no level. The script has no check.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:23",
+      "wiki:Lionskin_Gloves_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test items and gold with takeItemsCoin and return the rest (items and coin). This fixes all four gloves. The hand-in text is from the wiki.",
+     "file": "content/quests/kithicor/Ged_Twigborn.pl",
+     "code": "sub EVENT_ITEM {\n  my $done = 0;\n  if (plugin::takeItemsCoin(0, 0, 96, 0, 13766 => 1)) { quest::summonitem(2315); $done = 1; }    # lion\n  elsif (plugin::takeItemsCoin(0, 0, 25, 0, 13752 => 1)) { quest::summonitem(2314); $done = 1; } # bear\n  elsif (plugin::takeItemsCoin(0, 0, 13, 0, 13755 => 1)) { quest::summonitem(2313); $done = 1; } # wolf\n  elsif (plugin::takeItemsCoin(0, 0, 6, 0, 13054 => 1)) { quest::summonitem(2312); $done = 1; }  # rat\n  if ($done) {\n    quest::say(\"Ok! Let me see here.. Hmmm.. Oh, excellent.. Here you go. Some of my finest work, if I must say so myself.\");\n    quest::ding();\n  }\n  plugin::returnUnusedItems();\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ratskin_Gloves_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kaladimb"
+   ],
+   "summary": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold.",
+   "verified": [
+    "Ged Twigborn (npc 20081) spawns: spawn2 609, 100%, grid 110",
+    "Giant Rat Pelt 13054 drops from 19 NPCs that spawn, for example Giant_Rat 67061 in North Kaladim",
+    "The reward 2312 exists and its stats match the wiki",
+    "check_handin.pl:5-8 reads every list entry as an item id; the gold test adds the id '1' or '', which is never in the hand-in"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "'$gold >= 6' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:29",
+      "content/plugins/check_handin.pl:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:22"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The rat branch says '2312' aloud instead of giving item 2312, so the Ratskin Gloves have no source at all.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:30",
+      "items:2312"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction change or experience. The wiki has Kithicor Residents, Protectors of Pine and Jaggedpine Treefolk better, Unkempt Druids worse, and experience.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:29",
+      "wiki:Ratskin_Gloves_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue is not the original; the wiki has the full text for the rat gloves.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:2",
+      "wiki:Ratskin_Gloves_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test items and gold with takeItemsCoin and return the rest (items and coin). This fixes all four gloves. The hand-in text is from the wiki.",
+     "file": "content/quests/kithicor/Ged_Twigborn.pl",
+     "code": "sub EVENT_ITEM {\n  my $done = 0;\n  if (plugin::takeItemsCoin(0, 0, 96, 0, 13766 => 1)) { quest::summonitem(2315); $done = 1; }    # lion\n  elsif (plugin::takeItemsCoin(0, 0, 25, 0, 13752 => 1)) { quest::summonitem(2314); $done = 1; } # bear\n  elsif (plugin::takeItemsCoin(0, 0, 13, 0, 13755 => 1)) { quest::summonitem(2313); $done = 1; } # wolf\n  elsif (plugin::takeItemsCoin(0, 0, 6, 0, 13054 => 1)) { quest::summonitem(2312); $done = 1; }  # rat\n  if ($done) {\n    quest::say(\"Ok! Let me see here.. Hmmm.. Oh, excellent.. Here you go. Some of my finest work, if I must say so myself.\");\n    quest::ding();\n  }\n  plugin::returnUnusedItems();\n}"
+    },
+    {
+     "text": "Add the wiki's faction changes and some experience to the rat branch. The wiki gives no amounts; the values here are placeholders to choose.",
+     "file": "content/quests/kithicor/Ged_Twigborn.pl",
+     "code": "quest::faction(269, 1);  # Kithicor Residents\nquest::faction(302, 1);  # Protectors of Pine\nquest::faction(272, 1);  # Jaggedpine Treefolk\nquest::faction(324, -1); # Unkempt Druids\nquest::exp(100);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wolfskin_Gloves_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.",
+   "verified": [
+    "Ged Twigborn (npc 20081) spawns: spawn2 609, 100%, grid 110",
+    "High Quality Wolf Skin 13755 drops from 34 NPCs that spawn, for example a_shadow_wolf 47157 in Feerrott",
+    "The reward 2313 exists and its stats match the wiki",
+    "check_handin.pl:5-8 reads every list entry as an item id; the gold test adds the id '1' or '', which is never in the hand-in"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "'$gold >= 13' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:32",
+      "content/plugins/check_handin.pl:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:22"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one.",
+     "cites": [
+      "content/quests/kithicor/Ged_Twigborn.pl:2",
+      "content/quests/kithicor/Ged_Twigborn.pl:9"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test items and gold with takeItemsCoin and return the rest (items and coin). This fixes all four gloves. The hand-in text is from the wiki.",
+     "file": "content/quests/kithicor/Ged_Twigborn.pl",
+     "code": "sub EVENT_ITEM {\n  my $done = 0;\n  if (plugin::takeItemsCoin(0, 0, 96, 0, 13766 => 1)) { quest::summonitem(2315); $done = 1; }    # lion\n  elsif (plugin::takeItemsCoin(0, 0, 25, 0, 13752 => 1)) { quest::summonitem(2314); $done = 1; } # bear\n  elsif (plugin::takeItemsCoin(0, 0, 13, 0, 13755 => 1)) { quest::summonitem(2313); $done = 1; } # wolf\n  elsif (plugin::takeItemsCoin(0, 0, 6, 0, 13054 => 1)) { quest::summonitem(2312); $done = 1; }  # rat\n  if ($done) {\n    quest::say(\"Ok! Let me see here.. Hmmm.. Oh, excellent.. Here you go. Some of my finest work, if I must say so myself.\");\n    quest::ding();\n  }\n  plugin::returnUnusedItems();\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Morin's_Sword",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:gukbottom"
+   ],
+   "summary": "Both ways to the Short Sword of Morin work: the Strategic Map from the Ghoul Messenger and the Ebony Bladed Sword from the minotaur patriarch.",
+   "verified": [
+    "Morin Shadowbane (npc 20071) spawns: spawn2 599, 100%",
+    "Ghoul Messenger (npc 12136) spawns at 20 points in West Karana at 50% and drops the map 16548 at 100%",
+    "a_minotaur_patriarch (npc 66174, spawn2 225033, 50%) drops the Ebony Bladed Sword 5405 at 30%",
+    "16548 or 5405 -> Short Sword of Morin 5422, Morin_Shadowbane.pl:21 and :26; stats match the wiki",
+    "Each keyword is bracketed in the text before it; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hand-in gives no experience. The wiki log shows some, without an amount.",
+     "cites": [
+      "content/quests/kithicor/Morin_Shadowbane.pl:23",
+      "wiki:Morin's_Sword"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

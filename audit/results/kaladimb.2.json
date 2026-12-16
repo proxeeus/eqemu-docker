@@ -1,0 +1,120 @@
+{"zone": "kaladimb", "part": 2,
+ "quests": [
+  {"id": "repo:kaladimb/Goriba_Thurgorson", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:butcher", "CROSS_ZONE:cauldron"],
+   "summary": "Later era: Berserker newbie armor and the Stonewrath Axe. The armor can be made and the axe hand-in works, but no class of this client can use them. Remove it.",
+   "verified": ["Goriba_Thurgorson (npc 67059) spawns: spawn2 15692", "Kit 55492 and the seven molds 55485-55491 are given; recipes 8838-8851 match her instructions", "Scalded Rat Skin 55470 drops from a_cauldron_rat (70065) in cauldron at 60%", "4x 55470 -> Stonewrath Axe 55493, kaladimb/Goriba_Thurgorson.pl:56"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Later era: the reward is for Berserkers only, a class this client doesn't have.", "cites": ["items:55493", "content/quests/kaladimb/Goriba_Thurgorson.pl:59"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Wrong items are kept: EVENT_ITEM has no return_items. Only matters if the quest stays.", "cites": ["content/quests/kaladimb/Goriba_Thurgorson.pl:54"]}],
+   "fixes": []},
+
+  {"id": "wiki:Cromil's_Remains", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:southkarana", "CROSS_ZONE:butcher"],
+   "summary": "The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead.",
+   "verified": ["Gunlok_Jure (npc 67028, primary faction 227) spawns: spawn2 15669", "Bone chip reply offers [remains of Cromil], answered at amiable or better: kaladimb/Gunlok_Jure.pl:8", "Cromil: a_putrid_skeleton 14087 (L12) shares spawn2 8593 with dwarf skeletons 14084 and 14086, as the wiki describes", "Dwarf Bones 13332 drop from 14084/14086 at about 2% and from 68016/68034/68041 in butcher at 29%", "13332 -> Spell: Flash of Light 15201, 2 gold, factions 227/274/293 up, kaladimb/Gunlok_Jure.pl:29", "Below amiable the bones are returned: the faction is tested before check_handin"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "The putrid skeleton that is Cromil (14087) has the loot table of the common putrid skeletons, without Dwarf Bones. The wiki says he always drops them. A player who follows Gunlok's text to the Karanas only has the 2% chance from his placeholders; the bones are easy to get in Butcherblock, which nobody mentions.", "cites": ["npc_types:14087", "loottable_entries:5636/22544", "loottable_entries:4980/19920", "lootdrop_entries:19920/13332", "lootdrop_entries:19924/13332", "wiki:A_putrid_skeleton_(Cromil)"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The reward here is Flash of Light. The wiki gives Hammer of Wrath in one place and Spook the Dead in another, so it may have been a random spell.", "cites": ["content/quests/kaladimb/Gunlok_Jure.pl:37", "wiki:Cromil's_Remains"]}],
+   "fixes": [
+    {"text": "Give Cromil's skeleton its own loot table: the common one plus Dwarf Bones every time.", "sql": "INSERT INTO loottable (name, mincash, maxcash, avgcoin, done) VALUES ('southkarana_Cromil', 1, 180, 0, 0); SET @t = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('southkarana_Cromil_Dwarf_Bones'); SET @d = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@d, 13332, 1, 0, 100, 1); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@t, 22544, 1, 1, 1, 22), (@t, @d, 1, 1, 1, 100); UPDATE npc_types SET loottable_id = @t WHERE id = 14087;"},
+    {"text": "Optional: pick one of the three spells named by the script and the wiki.", "file": "content/quests/kaladimb/Gunlok_Jure.pl", "code": "quest::summonitem(quest::ChooseRandom(15201,15209,15223)); # Flash of Light, Spook the Dead, Hammer of Wrath"}]},
+
+  {"id": "repo:kaladimb/Haldorak_Foamymugs", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:butcher", "CROSS_ZONE:gfaydark"],
+   "summary": "Later era: Brells Blessed newbie armor and the Blessed Brellium Warhammer for dwarf clerics. All of it works. Remove it if later newbie armor isn't wanted.",
+   "verified": ["Haldorak_Foamymugs (npc 67005) spawns: spawn2 15653", "Holy Assembly Kit 17253 and the molds 19631-19637 are given; recipes 8862-8873, 8892 and 8893 match his instructions", "Green Goblin Blood Vial 28061 and Aqua Goblin Blood Vial 28062 drop in butcher", "2x 28061 + 2x 28062 -> Blessed Brellium Warhammer 26075, kaladimb/Haldorak_Foamymugs.pl:72"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Later era: the wiki calls this the non-classic Kaladim newbie armor quest and dates the Dwarven Bandit Coinpurse to the Ykesha expansion.", "cites": ["wiki:Green_Goblin_Blood_Vial", "wiki:Dwarven_Bandit_Coinpurse"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Wrong items are kept: EVENT_ITEM has no return_items. Add it if the quest stays.", "cites": ["content/quests/kaladimb/Haldorak_Foamymugs.pl:70"]}],
+   "fixes": []},
+
+  {"id": "repo:kaladimb/Harnoff_Splitrock", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:runnyeye", "CROSS_ZONE:permafrost", "CROSS_ZONE:soldunga"],
+   "summary": "Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments work, but the wiki marks the bricks \"not classic\". Remove it if that isn't wanted.",
+   "verified": ["Harnoff_Splitrock (npc 67057) spawns: spawn2 15690", "Empty Ore Crate 17814 is given at kaladimb/Harnoff_Splitrock.pl:15", "Recipes 9005 (4x 10396) and 9004 (4x 10397) use the crate as container", "Small brick 10396 drops in runnyeye and permafrost, large brick 10397 in soldunga", "10952 -> 8pp, 10953 -> 14pp, experience and five factions, kaladimb/Harnoff_Splitrock.pl:20"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Later era: the wiki marks both bricks, and the Qeynos merchant with the same errand, as added after its timeline.", "cites": ["wiki:Small_Brick_of_Unrefined_Ore", "wiki:Large_Brick_of_Unrefined_Ore", "wiki:Yakem_Oreslinger"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He says nothing when he takes a shipment; the player only sees the pay.", "cites": ["content/quests/kaladimb/Harnoff_Splitrock.pl:20"]}],
+   "fixes": []},
+
+  {"id": "wiki:Miner's_Cap", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player.",
+   "verified": ["Jeet (npc 67018) spawns at spawn2 15662, 50% with Mater", "Cleaner_VII (npc 67088) spawns at spawn2 15694, 25%, and always drops Scrap Metal 13282", "npc_faction 2339 (Jeet) has primaryfaction 0; GetFactionLevel then returns 5, indifferent", "13282 -> Miners Cap 628 (12165) needs $faction <= 4, kaladimb/Jeet.pl:79", "Only Jeet uses npc_faction 2339 and only Mater uses 16820"],
+   "issues": [
+    {"category": "Faction", "severity": "blocks", "text": "Jeet has no primary faction, so $faction is always 5 and no player can be amiable. The scrap metal comes back, and he never explains the [cleaner].", "cites": ["npc_faction:2339", "server/zone/client.cpp:8173", "content/quests/kaladimb/Jeet.pl:79", "content/quests/kaladimb/Jeet.pl:56"]},
+    {"category": "Faction", "severity": "degrades", "text": "Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.", "cites": ["content/quests/kaladimb/Jeet.pl:85", "faction_list:5008", "wiki:Miner's_Cap"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Jeet shares his only spawn point with Mater. Mater is a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts. On the wiki they stand side by side.", "cites": ["spawnentry:66035/67018", "spawnentry:66035/67019", "wiki:Jeet", "wiki:Mater"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki takes the scrap at indifferent; the script asks for amiable. A dwarf rogue starts at amiable with Miners Guild 628, so this changes nothing once the faction is fixed.", "cites": ["content/quests/kaladimb/Jeet.pl:79", "wiki:Miner's_Cap", "faction_list:322"]}],
+   "fixes": [
+    {"text": "Put Jeet and Mater on Miners Guild 628, so that their checks use it.", "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id IN (2339, 16820);"},
+    {"text": "Lower the faction that is in use (lines 75, 85, 95 and 106).", "file": "content/quests/kaladimb/Jeet.pl", "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"},
+    {"text": "Give Jeet his spot for himself and Mater a fixed spot next to him (position from the wiki).", "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66035 AND npcID = 67019; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66035 AND npcID = 67018; DELETE FROM spawnentry WHERE spawngroupID = 66027 AND npcID = 67019; INSERT INTO spawngroup (name) VALUES ('kaladimb_Mater'); SET @g = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@g, 67019, 100); INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime) VALUES (@g, 'kaladimb', 0, 203, 562, -33.38, 176, 600);"}]},
+
+  {"id": "wiki:Rat_Patrol", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's.",
+   "verified": ["Jeet (npc 67018) spawns at spawn2 15662, 50% with Mater", "Giant Rat Pelt 13054 drops from Giant_Rat 67061 (100%) and 67002 (25%) in kaladimb", "4x 13054 -> random armor, 5000 experience and five factions, without a faction check: kaladimb/Jeet.pl:69", "npc_faction 2339 (Jeet) has primaryfaction 0, so $faction is always 5"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Jeet has no primary faction, so $faction is always 5 and every player gets \"I can't quite trust you\" after the hail. Nobody hears the job, the [cleaner] or the gnome city run; the pelts are still accepted.", "cites": ["npc_faction:2339", "server/zone/client.cpp:8173", "content/quests/kaladimb/Jeet.pl:11", "content/quests/kaladimb/Jeet.pl:22"]},
+    {"category": "Script", "severity": "degrades", "text": "The wiki gives five Small Tattered pieces. The script gives Small Patchwork pieces and the medium Patchwork Sleeves 2108, which dwarves, halflings and gnomes can't wear.", "cites": ["content/quests/kaladimb/Jeet.pl:77", "items:2108", "wiki:Rat_Patrol"]},
+    {"category": "Faction", "severity": "degrades", "text": "Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.", "cites": ["content/quests/kaladimb/Jeet.pl:75", "faction_list:5008", "wiki:Rat_Patrol"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Jeet shares his only spawn point with Mater, a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts.", "cites": ["spawnentry:66035/67018", "spawnentry:66035/67019"]}],
+   "fixes": [
+    {"text": "Put Jeet on Miners Guild 628. Dwarf rogues then start at amiable and others get there with a few hand-ins.", "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 2339;"},
+    {"text": "Give the wiki's rewards: Small Tattered Skullcap, Mask, Belt, Wristbands and Gloves.", "file": "content/quests/kaladimb/Jeet.pl", "code": "quest::summonitem(quest::ChooseRandom(2113,2114,2119,2121,2122));"},
+    {"text": "Lower the faction that is in use.", "file": "content/quests/kaladimb/Jeet.pl", "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"},
+    {"text": "Give Jeet the spawn point for himself. Mater then needs his own spot: see the fix of Miner's Cap.", "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66035 AND npcID = 67019; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66035 AND npcID = 67018;"}]},
+
+  {"id": "wiki:Guild_Summons_-_Miners_Guild_628", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there.",
+   "verified": ["Small, Folded Note 18767 is a starting item and its text exists in books (KALRogGM01)", "Mater (npc 67019) spawns at spawn2 15654 (34%) and 15662 (50%)", "18767 -> Ruined Miner's Tunic 13516 and 100 experience, no faction check: kaladimb/Mater.pl:74", "Factions 322 and 241 up, 223 and 379 down, as on the wiki", "Mater's npc_faction 16820 has primaryfaction 0, so $faction is always 5; neither the note nor the [trades] books test it"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.", "cites": ["content/quests/kaladimb/Mater.pl:82", "faction_list:5008", "wiki:Guild_Summons_-_Miners_Guild_628"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Mater has no spawn point of his own. He shares one with Jeet (50%) and one with Exterminator Vin and Myre (34%), so about one time in three the rogue guildmaster is missing. When Jeet holds the first and nobody kills the NPC at the second, that lasts until the zone restarts.", "cites": ["spawnentry:66027/67019", "spawnentry:66035/67019", "wiki:Mater"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "Mater has no primary faction, so his tests for amiable (lines 24, 35 and 58) never pass. The note is not affected, but his Mining Pick 628 job can't be started or handed in: see Miners Pick, which is BROKEN for this.", "cites": ["npc_faction:16820", "server/zone/client.cpp:8173", "content/quests/kaladimb/Mater.pl:24", "content/quests/kaladimb/Mater.pl:35", "content/quests/kaladimb/Mater.pl:58", "wiki:Miners_Pick"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The reply also sends the player to Crovsar Dirkbringer for later-era newbie armor, which is not in the wiki's text.", "cites": ["content/quests/kaladimb/Mater.pl:75", "wiki:Guild_Summons_-_Miners_Guild_628"]}],
+   "fixes": [
+    {"text": "Lower the faction that is in use.", "file": "content/quests/kaladimb/Mater.pl", "code": "quest::faction(5008, -15); # Hall of the Ebon Mask"},
+    {"text": "Put Mater on Miners Guild 628, so that his checks use it. Only he uses this row. Same change as in Miner's Cap and Miners Pick.", "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 16820;"},
+    {"text": "Give Mater a fixed spot (position from the wiki) and take him out of the two shared groups.", "sql": "DELETE FROM spawnentry WHERE spawngroupID IN (66027, 66035) AND npcID = 67019; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66035 AND npcID = 67018; INSERT INTO spawngroup (name) VALUES ('kaladimb_Mater'); SET @g = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@g, 67019, 100); INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime) VALUES (@g, 'kaladimb', 0, 203, 562, -33.38, 176, 600);"}]},
+
+  {"id": "wiki:Healing_Quest", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: Nultal heals for 3 gold, though with a weaker spell than on the wiki.",
+   "verified": ["Nultal_Malfoot spawns at spawn2 223916: 67023 or 5000094, both use the same script", "[need healing] names the price, kaladimb/Nultal_Malfoot.pl:5", "3 gold -> CastSpell(17) on the player's entity id ($userid, embparser.cpp:1515)"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "He casts Light Healing (17, at most 33 points). The wiki says Healing and shows 65 points, which fits spell 12.", "cites": ["content/quests/kaladimb/Nultal_Malfoot.pl:16", "spells_new:17", "spells_new:12", "wiki:Nultal_Malfoot"]}],
+   "fixes": [{"text": "Cast Healing, as on the wiki.", "file": "content/quests/kaladimb/Nultal_Malfoot.pl", "code": "$npc->CastSpell(12,$userid); #Healing"}]},
+
+  {"id": "wiki:Skunk_Hunting", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:butcher"],
+   "summary": "Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked.",
+   "verified": ["Nultal_Malfoot spawns at spawn2 223916: 67023 or 5000094, primary faction 227", "Skunk Scent Gland 14030 drops from a_large_skunk (68010) in butcher at 8.8%", "4x 14030 -> one of 15203, 15229, 15560, 15036, 15216, kaladimb/Nultal_Malfoot.pl:18", "Factions 227/274/293 up, as on the wiki"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The wiki asks for amiable with the Clerics of Underfoot. The script takes the glands from anyone.", "cites": ["content/quests/kaladimb/Nultal_Malfoot.pl:18", "wiki:Skunk_Hunting"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also lists Divine Aura, Flash of Light, Holy Armor and Lull as rewards; they are not in the list here.", "cites": ["content/quests/kaladimb/Nultal_Malfoot.pl:20", "wiki:Skunk_Hunting"]}],
+   "fixes": [{"text": "Check the faction before taking the glands; return_items then gives them back.", "file": "content/quests/kaladimb/Nultal_Malfoot.pl", "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 14030 => 4)) { #Skunk Scent Gland"}]},
+
+  {"id": "wiki:Guild_Summons_-_Church_of_Underfoot", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting letter gives the tunic, experience and all three faction changes.",
+   "verified": ["Dirt Covered Letter 18765 is a starting item and its text exists in books (KALCleGM01)", "Priestess_Ghalea (npc 67024) spawns: spawn2 15665", "18765 -> Dusty Tunic 13514 (CLR PAL, dwarf), 100 experience, kaladimb/Priestess_Ghalea.pl:41", "Factions 227/274/293 up, as on the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The reply also sends the player to Haldorak for later-era newbie armor, which is not in the wiki's text.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:42", "wiki:Guild_Summons_-_Church_of_Underfoot"]}],
+   "fixes": []},
+
+  {"id": "wiki:Soil_of_Underfoot", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:gfaydark", "CROSS_ZONE:lfaydark"],
+   "summary": "Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing.",
+   "verified": ["Priestess_Ghalea (npc 67024, primary faction 227) spawns: spawn2 15665", "Hail offers [Soil of Underfoot], answered at amiable or better: kaladimb/Priestess_Ghalea.pl:21", "Fairy Dust 12106 drops from faeries in gfaydark and lfaydark at up to 30%", "4x 12106 -> Soil of Underfoot 12282, factions 227/274/293 up, kaladimb/Priestess_Ghalea.pl:48"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:48", "content/plugins/check_handin.pl:11"]},
+    {"category": "Script", "severity": "degrades", "text": "No experience and no coin. The wiki gives experience, 1 platinum and 4 gold.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:50", "wiki:Soil_of_Underfoot"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki wants a high amiable (refused at 403, accepted at 453). Here any amiable will do.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:48", "wiki:Soil_of_Underfoot"]}],
+   "fixes": [
+    {"text": "Test the faction first.", "file": "content/quests/kaladimb/Priestess_Ghalea.pl", "code": "} elsif (($faction < 5) && plugin::check_handin(\\%itemcount,12106=>4)) {  # Fairy Dust -- NOT Fairy Princess Dust"},
+    {"text": "Add coin (from the wiki) and experience. The wiki gives no experience amount; 2000 is what Nultal Malfoot's hand-in in the same guild gives.", "file": "content/quests/kaladimb/Priestess_Ghalea.pl", "code": "quest::exp(2000);\nquest::givecash(0,0,4,1); # 4 gold, 1 platinum"}]},
+
+  {"id": "wiki:Soil_of_Underfoot_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:gfaydark", "CROSS_ZONE:lfaydark"],
+   "summary": "Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing.",
+   "verified": ["Priestess_Ghalea (npc 67024, primary faction 227) spawns: spawn2 15665", "Fairy Dust 12106 drops from faeries in gfaydark and lfaydark at up to 30%", "4x 12106 -> Soil of Underfoot 12282, factions 227/274/293 up, kaladimb/Priestess_Ghalea.pl:48"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:48", "content/plugins/check_handin.pl:11"]},
+    {"category": "Script", "severity": "degrades", "text": "No experience and no coin. This wiki page gives experience and 4 gold.", "cites": ["content/quests/kaladimb/Priestess_Ghalea.pl:50", "wiki:Soil_of_Underfoot_Quest"]}],
+   "fixes": [
+    {"text": "Test the faction first.", "file": "content/quests/kaladimb/Priestess_Ghalea.pl", "code": "} elsif (($faction < 5) && plugin::check_handin(\\%itemcount,12106=>4)) {  # Fairy Dust -- NOT Fairy Princess Dust"},
+    {"text": "Add coin and experience once, with the values of the fix of Soil of Underfoot.", "file": "content/quests/kaladimb/Priestess_Ghalea.pl", "code": "quest::exp(2000);\nquest::givecash(0,0,4,1); # 4 gold, 1 platinum"}]}
+ ],
+ "zone_issues": []}

@@ -1,0 +1,796 @@
+{
+ "zone": "erudnext",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Vasty_Deep_Water",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:erudnint"
+   ],
+   "summary": "All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label.",
+   "verified": [
+    "Geoard_BlueHawk (npc 24068) sells Innoruuk's Kiss of Death 13121: merchantlist 500439 slot 5",
+    "13121 -> Erud's Tonic 13118, erudnext/Sinnkin_Highbrow.lua:12; also taken by Moodoro, qeynos2/Moodoro_Finharn.lua:33",
+    "13118 -> tonic 13122, erudnext/Nolusia_Finharn.lua:24 (npc 24003, spawn2 6319)",
+    "13122 -> Label 13123, qeynos2/Flynn_Merrington.lua:23 (npc 2091, spawn2 15219)",
+    "13123 -> one of 13122, 5019, 6017, erudnext/Nolusia_Finharn.lua:33",
+    "All faction changes go the way the wiki says; these scripts return wrong items",
+    "Nolusia 23000 spawns in erudnint (spawn2 6247); no script by id or name in erudnint or global"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Nolusia of Erudin Palace (npc 23000) has no script. Tol sends the player to the palace, and on the wiki she says there that she answers questions at the Vasty Inn. Here she is silent, and she keeps the label 13123 or the tonic 13122, since both can be dropped.",
+     "cites": [
+      "content/quests/erudnext/Tol_Nicelot.lua:7",
+      "npc_types:23000",
+      "spawn2:6247",
+      "items:13123",
+      "server/zone/trading.cpp:785"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki Nolusia is in the palace by day and at the inn by night, with a different greeting. Here both stand there all day, and the one at the inn uses the palace greeting.",
+     "cites": [
+      "content/quests/erudnext/Nolusia_Finharn.lua:3",
+      "spawn2:6319",
+      "spawn2:6247",
+      "wiki:Vasty_Deep_Water"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Geoard explains the tonic only if the player says 'about a Erud's Tonic'.",
+     "cites": [
+      "content/quests/erudnext/Geoard_BlueHawk.lua:4"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Moodoro never moans for tonic after Flynn's joke: his signal handler tests e.wp, which a signal doesn't have.",
+     "cites": [
+      "content/quests/qeynos2/Moodoro_Finharn.lua:25"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The label also pays 11 copper on the wiki; here there is no coin.",
+     "cites": [
+      "content/quests/erudnext/Nolusia_Finharn.lua:41",
+      "wiki:Vasty_Deep_Water"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the palace Nolusia a script with the wiki's palace lines, which also returns items.",
+     "file": "content/quests/erudnint/Nolusia_Finharn.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Greetings, \" .. e.other:GetName() .. \"! Has Lanken sent you to see me? Are you a [visitor or citizen of Erudin]?\");\n\telseif(e.message:findi(\"visitor\") or e.message:findi(\"citizen\")) then\n\t\te.self:Say(\"Then, remember, inside the palace walls, never speak the names of those defilers who have passed on. I shall be at the Vasty Inn later tonight. I can answer your questions there.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Library_Book",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low.",
+   "verified": [
+    "Rarnan (24048), Illithi (24036), Tol (24037), Moodoro (2040), Ran (6066) and Dyllin (5015) all spawn",
+    "2 gold -> book 17918; 4 gold -> a random card; Jester 13994 -> Page 34 13836: qeynos2/Moodoro_Finharn.lua:42-54",
+    "Page 30 13832 drops 50% from Dyllin_Starsine, spawn2 6151 in highpass",
+    "Recipe 8445: 13832 + 13836 in 17918 -> Testament of Vanear 13991, can't fail",
+    "13991 -> reward, erudnext/Rarnan_Lapice.lua:16; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in lowers High Council of Erudin (266) by 10 and raises Heretics (265) by 5. The wiki has it the other way round.",
+     "cites": [
+      "content/quests/erudnext/Rarnan_Lapice.lua:20",
+      "content/quests/erudnext/Rarnan_Lapice.lua:22",
+      "wiki:Library_Book"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "degrades",
+     "text": "One of the four random rewards, Cracked Eye Stone 89036, has an id above 65535. The Trilogy client never sees it, so one in four players gets nothing usable.",
+     "cites": [
+      "content/quests/erudnext/Rarnan_Lapice.lua:17",
+      "items:89036",
+      "server/zone/trilogy_client.cpp:8055"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says the hand-in can't be done at indifferent. The script gives the task at indifferent (<= 5) and takes the book at any faction.",
+     "cites": [
+      "content/quests/erudnext/Rarnan_Lapice.lua:5",
+      "content/quests/erudnext/Rarnan_Lapice.lua:16",
+      "wiki:Library_Book"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Rarnan's greeting prints '$name' literally: that is Perl syntax in a Lua file.",
+     "cites": [
+      "content/quests/erudnext/Rarnan_Lapice.lua:3"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki only lists Languid Pace as the reward. Fine Steel Morning Star 6351 and Aged Platinum Bloodstone Earring 16647 are extra; no other source gives the earring.",
+     "cites": [
+      "content/quests/erudnext/Rarnan_Lapice.lua:17",
+      "items:16647",
+      "wiki:Library_Book"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Correct the gate, the rewards and the factions. At indifferent the book is then returned by line 26. Changes lines 3, 5, 16, 17, 20 and 22.",
+     "file": "content/quests/erudnext/Rarnan_Lapice.lua",
+     "code": "e.self:Say(\"It is good to meet you, \" .. e.other:GetName() .. \".  To enter ...\"); -- line 3\nif(e.other:GetFaction(e.self) <= 4) then -- line 5\nif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13991})) then -- line 16\ne.other:SummonItem(eq.ChooseRandom(15302,6351,16647)); -- line 17\ne.other:Faction(266,10,0); -- line 20\ne.other:Faction(265,-5,0); -- line 22"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Poacher's_Head_Quest_(Erudin)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:qrg"
+   ],
+   "summary": "The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band.",
+   "verified": [
+    "Jras_Solsier (npc 24043) spawns: spawn2 6358; hail -> [protect the peace] -> [catch the poachers]",
+    "Poacher's Head 13825 drops 100% from the five named poachers in tox (spawn2 7490) and the two in qrg",
+    "13825 -> Copper Band 10004, erudnext/Jras_Solsier.lua:14-16",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable and says the quest can't be done at indifferent; the script has no check.",
+     "cites": [
+      "content/quests/erudnext/Jras_Solsier.lua:14",
+      "wiki:Poacher's_Head_Quest_(Erudin)"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Jras's own faction is Deepwater Knights (242), the Prexus temple, though he speaks for the Peacekeepers of Quellious and raises Peace Keepers (298). So his quest doesn't improve how he sees the player.",
+     "cites": [
+      "npc_faction:2367",
+      "content/quests/erudnext/Jras_Solsier.lua:3",
+      "content/quests/erudnext/Jras_Solsier.lua:18"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki gives one of Copper Band, Malachite, Fishing Spear, Rusty Rapier or Small Lantern, and a little coin. Here it is always the band, without coin.",
+     "cites": [
+      "content/quests/erudnext/Jras_Solsier.lua:16",
+      "wiki:Poacher's_Head_Quest_(Erudin)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require amiable and use the wiki's reward list. Below amiable the head comes back through line 31. The wiki gives no refusal text and no coin amount.",
+     "file": "content/quests/erudnext/Jras_Solsier.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13825})) then -- line 14\n\te.other:SummonItem(eq.ChooseRandom(10004,10015,7017,7008,13003)); -- line 16: Copper Band, Malachite, Fishing Spear, Rusty Rapier, Small Lantern"
+    },
+    {
+     "text": "Put Jras on Peace Keepers, so that the check uses the right faction. Only he uses this faction set.",
+     "sql": "UPDATE npc_faction SET primaryfaction = 298 WHERE id = 2367; UPDATE npc_faction_entries SET faction_id = 298 WHERE npc_faction_id = 2367 AND faction_id = 242;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Poacher_Leader",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:qrg",
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "Talym Shoontar's head can be found in several zones and Jras rewards it.",
+   "verified": [
+    "Jras points to the man behind the poachers after a Poacher's Head: erudnext/Jras_Solsier.lua:15",
+    "Talym_Shoontar spawns in qeytoqrg (npc 4157, 20% of spawn2 8359), qeynos and kaladimb (npc 1166), and qrg (npc 3047)",
+    "Barbarian Head 13913 drops 100% from npc 4157 and 44% from npcs 1166 and 3047",
+    "13913 -> Spell: Holy Armor 15011, erudnext/Jras_Solsier.lua:22-24",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has another line for the head ('It is done! Quellious will look favorably...') and a random low level spell. Here it is always Holy Armor.",
+     "cites": [
+      "content/quests/erudnext/Jras_Solsier.lua:23",
+      "content/quests/erudnext/Jras_Solsier.lua:24",
+      "wiki:Poacher_Leader"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:erudnext/Kordian_Keshalian",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give.",
+   "verified": [
+    "Kordian_Keshalian (npc 24098) spawns: spawn2 6407",
+    "[various items] gives kit 61093 (10 slots); each armor keyword gives its mold 38907-38913: lines 11-42",
+    "Recipes 8792-8805 match his text and are enabled; every component has a working source",
+    "Forge recipes 8793, 8794, 8798, 8800, 8802 and 8804 use the molds he gives; pieces 61144-61150 are paladin, Erudite",
+    "20355, 19660, 9131 and 13825 -> Sentinels Claymore 61098: line 52; all four drop",
+    "Wrong items are returned: line 60",
+    "MED: the wiki has no page for Kordian or the armor, and nothing found shows its era"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The armguards can't be made with the mold Kordian gives (38908). The forge recipe asks for Enchanted Armguard Mold 22613, which only NPCs of other newbie armor quests hand out.",
+     "cites": [
+      "content/quests/erudnext/Kordian_Keshalian.pl:25",
+      "tradeskill_recipe:8796",
+      "tradeskill_recipe_entries:111976",
+      "items:38908"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The sword text is marked as made up, and the hand-in changes no faction.",
+     "cites": [
+      "content/quests/erudnext/Kordian_Keshalian.pl:53"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the armguard recipe use Kordian's own mold, like the other six.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 38908 WHERE id = 111976 AND recipe_id = 8796 AND item_id = 22613;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleanse_the_Ocean",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin.",
+   "verified": [
+    "Laoni_Reista (npc 24054) spawns: spawn2 6366; hail -> [new knight] -> [assist with the cleansing of the ocean]",
+    "Nicked Coin 13881 drops 100% from Lenya_Wisk (24000), Genna_Lostin (24106) and Zip_Fendil (24109); 6 NPCs drop it and all spawn",
+    "13881 is taken at erudnext/Laoni_Reista.lua:14; wrong items are returned",
+    "Factions 242 and 266 up, 265 down, as on the wiki",
+    "Patchwork items 2104, 2106, 2108, 2111 and 2112 exist and fit Erudites"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No reward item or coin: the wiki gives a random piece of Patchwork Armor and 9 copper for 'this small reward'.",
+     "cites": [
+      "content/quests/erudnext/Laoni_Reista.lua:15",
+      "content/quests/erudnext/Laoni_Reista.lua:20",
+      "wiki:Cleanse_the_Ocean"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The swimmers always have the coin; the wiki calls it an uncommon drop.",
+     "cites": [
+      "lootdrop_entries:89056/13881",
+      "wiki:Cleanse_the_Ocean"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the wiki's reward, after line 20.",
+     "file": "content/quests/erudnext/Laoni_Reista.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(2104,2106,2108,2111,2112)); -- Patchwork Tunic, Cloak, Sleeves, Pants, Boots\ne.other:GiveCash(9,0,0,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Kobold_Shaman_Paws",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing.",
+   "verified": [
+    "Leraena_Shelyrak (npc 24081) spawns: spawn2 223330",
+    "Odd Kobold Paw 13883 drops 6.16% from a_kobold_shaman (npc 38145), which has seven spawn points in tox, each shared",
+    "3x 13883 -> Cure Disease 15213 or Holy Armor 15011, erudnext/Leraena_Shelyrak.lua:52-54",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "'I will [slay the kobold shaman]' never gets its answer. 'kobold shaman' is tested first, so she repeats the previous text. The answer with the place and the number of paws only comes if the player says 'slay' without those words.",
+     "cites": [
+      "content/quests/erudnext/Leraena_Shelyrak.lua:16",
+      "content/quests/erudnext/Leraena_Shelyrak.lua:17",
+      "content/quests/erudnext/Leraena_Shelyrak.lua:18"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/erudnext/Leraena_Shelyrak.lua:52",
+      "wiki:Kobold_Shaman_Paws"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also gives 17 silver; here there is no coin.",
+     "cites": [
+      "content/quests/erudnext/Leraena_Shelyrak.lua:54",
+      "wiki:Kobold_Shaman_Paws"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test 'slay' before 'kobold shaman': swap the two branches of lines 16-19.",
+     "file": "content/quests/erudnext/Leraena_Shelyrak.lua",
+     "code": "elseif(e.message:findi(\"slay\")) then\n\te.self:Say(\"You are so young...  Go to Toxxulia and find these kobold shamans.  Cut off their paws and return them to me.  I require three paws as proof of your worth to our temple.\");\nelseif(e.message:findi(\"kobold shaman\")) then\n\te.self:Say(\"The primitive kobold race has begun to show signs of healing ability.  No doubt this was granted by some evil deity.  Since they are of little power compared to a much more superior race such as ours, we only require the talents of young priests to [slay the kobold shaman].\");"
+    },
+    {
+     "text": "Require amiable for the paws. Otherwise line 86 returns them. The silver is from the wiki.",
+     "file": "content/quests/erudnext/Leraena_Shelyrak.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13883,item2 = 13883,item3 = 13883})) then -- line 52\n\te.other:GiveCash(0,17,0,0); -- after line 54"
+    }
+   ]
+  },
+  {
+   "id": "wiki:High_Guard_Battlestaff",
+   "status": "MISSING",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:eastkarana",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken.",
+   "verified": [
+    "Tallus_Holton (npc 15024) spawns in eastkarana and drops H.K. 401 13823 and Staff Segments 13827 and 13828, 12.5% each",
+    "No script takes 13823, 13827 or 13828, and no recipe uses the segments",
+    "Battle Staff 13815 (lore High Guard Battle Staff: CLR PAL, ERU, 5/28, CHA 10) exists and has no source",
+    "Assistant_Kiolna (npc 6057) spawns and takes other strongbox keys: highkeep/Assistant_Kiolna.lua:10 and 13",
+    "Brollus_Hoost (npc 20191) in kithicor tells who stole the staff and names Tallus",
+    "MED: the end of the quest is not known, neither to the wiki nor to the data"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The key H.K. 401 can't be handed in: Jaylin has no trade event and sends players to Kiolna, whose script doesn't know the key.",
+     "cites": [
+      "content/quests/highkeep/Bank_Clerk_Jaylin.lua:3",
+      "content/quests/highkeep/Assistant_Kiolna.lua:10",
+      "content/quests/highkeep/Assistant_Kiolna.lua:13",
+      "items:13823"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Battle Staff 13815 can't be earned: nothing takes or combines the two segments.",
+     "cites": [
+      "items:13815",
+      "items:13827",
+      "items:13828"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Lumi's faction test is upside down. At amiable or better, 'track down the staff' gets the refusal meant for indifferent players. Below that she says nothing at all, not even to [important missions] or [here to pay homage].",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:14",
+      "content/quests/erudnext/Lumi_Stergnon.lua:20",
+      "wiki:High_Guard_Battlestaff"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Lady McCabe doesn't talk: a missing bracket on line 3 disables the file.",
+     "cites": [
+      "content/quests/highkeep/Lady_McCabe.lua:3"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki Tallus has the key and segment A, and the strongbox gives a second segment. Here Tallus drops both segments.",
+     "cites": [
+      "lootdrop_entries:22732/13827",
+      "lootdrop_entries:22732/13828",
+      "wiki:High_Guard_Battlestaff"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Kiolna open strongbox 401, next to the branch of line 13. The 7 gold are from the wiki; 500 experience copies the other key, as the wiki gives no number.",
+     "file": "content/quests/highkeep/Assistant_Kiolna.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 13823})) then -- H.K. 401\n\te.self:Say(\"I am sorry to see you check out. Here is all you had in your box. We hope to serve you again. Have a nice day!! Next!\");\n\te.other:SummonItem(13828); -- Staff Segment B\n\te.other:Ding();\n\te.other:AddEXP(500);\n\te.other:GiveCash(0,0,7,0);"
+    },
+    {
+     "text": "Put Lumi's faction check on the right lines. Replaces lines 8-22; the texts are from the wiki. This also adds the checks for the staff and bone errands.",
+     "file": "content/quests/erudnext/Lumi_Stergnon.lua",
+     "code": "elseif(e.message:findi(\"retrieve the Peacekeeper staffs\")) then\n\tif(fac <= 4) then\n\t\t-- unchanged lines 9 and 10\n\telse\n\t\te.self:Say(\"You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.\");\n\tend\nelseif(e.message:findi(\"battle the undead\")) then\n\tif(fac <= 4) then\n\t\t-- unchanged lines 12 and 13\n\telse\n\t\te.self:Say(\"You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.\");\n\tend\nelseif(e.message:findi(\"important missions\")) then\n\t-- unchanged line 16\nelseif(e.message:findi(\"here to pay homage\")) then\n\t-- unchanged line 18\nelseif(e.message:findi(\"track down the staff\")) then\n\tif(fac <= 4) then\n\t\te.self:Say(\"In the mountain keep called High Hold, we have heard there is a person hiring mercenaries for an attempt to obtain a High Guard battle staff. We are missing one of our staffs and believe this person has it. Go to Highpass Hold and find this person. Return the High Guard battle staff to me!\");\n\telse\n\t\te.self:Say(\"You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.\");\n\tend\nend"
+    },
+    {
+     "text": "Suggested ending, not documented anywhere: Lumi takes both segments and gives the staff. Add it to event_trade. Experience, coin and faction are unknown.",
+     "file": "content/quests/erudnext/Lumi_Stergnon.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 13827, item2 = 13828})) then\n\te.other:SummonItem(13815); -- High Guard Battle Staff\n\te.other:Ding();"
+    },
+    {
+     "text": "Close the bracket on line 3, and let her also answer the wiki's 'staff segments'.",
+     "file": "content/quests/highkeep/Lady_McCabe.lua",
+     "code": "e.self:Say(string.format(\"Pleasure to meet you, %s. What brings you to High Hold? You do not appear to be the gambling type. Then again, you are speaking with me. That is quite a gamble in itself. I just love high rollers. Really, I do!\", e.other:GetName()));\nelseif(e.message:findi(\"battle staff\") or e.message:findi(\"staff segment\")) then -- line 4"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Peacekeeper_Staff_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in.",
+   "verified": [
+    "'retrieve the Peacekeeper staffs' gives letter 18833 (it opens: books row NoteForEmil)",
+    "18833 -> container Peacekeeper Staff 17917 (2 slots), tox/Emil_Parsini.pl:11 (npc 38074, spawn2 7590)",
+    "Pearl of Odus 13878: ground spawns 88, 89 and 90 in erudnext",
+    "4x 13878 -> Wooden Shards 13824, qeynos2/Rodgar_the_Tall.lua:14 (npc 2064, spawn2 15192)",
+    "13824 -> Treant Resin 13822, tox/Emil_Parsini.pl:27",
+    "No recipe uses 17917, 13822 or 13816; the pearl is only in recipe 9852",
+    "13816 would be taken at erudnext/Lumi_Stergnon.lua:37; its stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Peacekeeper Staff 13816 can't be made: there is no recipe for Treant Resin and a Pearl of Odus in container 17917, and it has no other source.",
+     "cites": [
+      "items:13816",
+      "items:17917",
+      "items:13822",
+      "wiki:Peacekeeper_Staff_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Emil keeps every wrong item, and all the shards if more than one is given: EVENT_ITEM never returns items.",
+     "cites": [
+      "content/quests/tox/Emil_Parsini.pl:9",
+      "content/quests/tox/Emil_Parsini.pl:27",
+      "content/quests/tox/Emil_Parsini.pl:43"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Rodgar raises Circle of Unseen Hands (223) by 10. The wiki and the script's own comment say it should drop.",
+     "cites": [
+      "content/quests/qeynos2/Rodgar_the_Tall.lua:19",
+      "wiki:Peacekeeper_Staff_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable for the staff errand; Lumi gives the letter to anyone.",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:8",
+      "wiki:Peacekeeper_Staff_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file.",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:5"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "For the staff Lumi gives a bag, gem, raw-hide piece or weapon. The wiki has Patchwork Armor in one place and a rusty weapon in another.",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:44",
+      "wiki:Peacekeeper_Staff_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the missing recipe. It copies the settings of recipe 9680 (A Box of Bones): can't fail, and the container is used up.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled, must_learn, learned_by_item_id, quest, min_expansion, max_expansion) VALUES ('Peacekeeper Staff', 75, 0, 0, 1, 1, '', 1, 0, 0, 0, -1, -1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17917, 0, 0, 0, 0, 1), (@r, 13822, 0, 1, 1, 0, 0), (@r, 13878, 0, 1, 1, 0, 0), (@r, 13816, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Check the letter like the shards, and return what is left at the end of EVENT_ITEM.",
+     "file": "content/quests/tox/Emil_Parsini.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 18833 => 1)){ # line 11\n...\nplugin::return_items(\\%itemcount); # new last line of EVENT_ITEM, before line 43"
+    },
+    {
+     "text": "Make the Circle of Unseen Hands change negative.",
+     "file": "content/quests/qeynos2/Rodgar_the_Tall.lua",
+     "code": "e.other:Faction(223,-10,0); -- -Circle Of Unseen Hands"
+    },
+    {
+     "text": "Give the letter at amiable or better only, with the wiki's refusal text, and use the player's name in the greeting (line 5).",
+     "file": "content/quests/erudnext/Lumi_Stergnon.lua",
+     "code": "e.self:Say(\"Peace and tranquility be with you, \" .. e.other:GetName() .. \".  Are you a [new acolyte of peace] or are you [here to pay homage] to the child of tranquility?\"); -- line 5\nelseif(e.message:findi(\"retrieve the Peacekeeper staffs\")) then\n\tif(fac <= 4) then\n\t\t-- unchanged lines 9 and 10\n\telse\n\t\te.self:Say(\"You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.\");\n\tend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Skeleton_Killing",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "The box, the combine and the hand-in all work, but the faction requirement is missing.",
+   "verified": [
+    "Lumi_Stergnon (npc 24047) spawns: spawn2 6362; hail -> [new acolyte of peace] -> [battle the undead] gives box 17941",
+    "Bone Chips 13073 drop from skeletons, e.g. a_decaying_skeleton (npc 38009) in tox",
+    "Recipe 9680: 6x 13073 in 17941 (6 slots) -> Box of Bones 13882, can't fail",
+    "13882 -> 3gp 12sp and one of 17 items, erudnext/Lumi_Stergnon.lua:29-36; the list matches the wiki",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires better than indifferent; the script gives the box and takes the bones at any faction.",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:11",
+      "content/quests/erudnext/Lumi_Stergnon.lua:29",
+      "wiki:Skeleton_Killing"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file.",
+     "cites": [
+      "content/quests/erudnext/Lumi_Stergnon.lua:5"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The kaladimb script in the dossier is another bone chip quest and has no part in this one.",
+     "cites": [
+      "content/quests/kaladimb/Gunlok_Jure.pl:19"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require amiable for the box and for the hand-in. The refusal is the wiki's line for indifferent players; a refused box comes back through line 46.",
+     "file": "content/quests/erudnext/Lumi_Stergnon.lua",
+     "code": "elseif(e.message:findi(\"battle the undead\")) then\n\tif(fac <= 4) then\n\t\t-- unchanged lines 12 and 13\n\telse\n\t\te.self:Say(\"You have not done much to upset the Peacekeepers of this temple, but we must ask you to prove yourself to us before we may discuss things such as this.\");\n\tend\n-- line 29:\nif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13882})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:erudnext/Stofo_Olan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Ofala's ring and note for the spell Scryer's Trespass. It can't be done, since neither item has a source. Remove the hand-in and keep the epic part.",
+   "verified": [
+    "Stofo_Olan (npc 24013) spawns: spawn2 6330",
+    "Hand-in at line 31: Dimly Glowing Ring 54008 and Note to Stofo 54007, neither with any source",
+    "Reward 59016 teaches spell 3697; the Trilogy client's spells end at 2010",
+    "The sender Ofala_Olan (npc 224191) belongs to zone 224, the Gulf of Gunthak",
+    "The epic hand-in at line 25 belongs to wiki:Enchanter_Epic_Quest and is not judged here"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The ring and the note can't be obtained, and the client doesn't have the reward's spell. Nothing in Stofo's text starts this step.",
+     "cites": [
+      "content/quests/erudnext/Stofo_Olan.lua:31",
+      "content/quests/erudnext/Stofo_Olan.lua:34",
+      "items:54007",
+      "items:54008",
+      "items:59016"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete lines 31 to 35.",
+     "file": "content/quests/erudnext/Stofo_Olan.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Kobold_Molars_(Good)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:warrens"
+   ],
+   "summary": "Each molar gives coin, faction, experience and a one in four chance of ringmail.",
+   "verified": [
+    "Tiam_Khonsir (npc 24053) spawns: spawn2 223294; hail -> yes -> [come to serve our Lord]",
+    "Kobold Molar 1761 drops in warrens from 89 NPCs, all spawn",
+    "1761 -> 5gp 14sp 12cp and 25% for one of 32 ringmail pieces, erudnext/Tiam_Khonsir.lua:17-26",
+    "Factions 242 and 266 up, 265 down, as on the wiki; unused items are returned",
+    "[quest of greater importance] leads to Breya_Nostulia (wiki:Kobold_Shaman_Artifacts)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Only one molar counts per hand-in. The wiki allows up to four at once; here the other three come back.",
+     "cites": [
+      "content/quests/erudnext/Tiam_Khonsir.lua:17",
+      "wiki:Kobold_Molars_(Good)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's small chance of a minor weapon is missing; it names no weapon.",
+     "cites": [
+      "content/quests/erudnext/Tiam_Khonsir.lua:20",
+      "wiki:Kobold_Molars_(Good)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: reward every molar of one hand-in by making the 'if' of line 17 a loop.",
+     "file": "content/quests/erudnext/Tiam_Khonsir.lua",
+     "code": "while(item_lib.check_turn_in(e.trade, {item1 = 1761})) do"
+    }
+   ]
+  },
+  {
+   "id": "repo:erudnext/Ticar_Lorestring",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward.",
+   "verified": [
+    "Ticar_Lorestring (npc 24097) spawns: spawn2 6406",
+    "'deliver to Qeynos' gives Bardic Letter (Qeynos) 18151: erudnext/Ticar_Lorestring.lua:8-10",
+    "Tralyn_Marsinger (npc 1132) spawns: spawn2 15079; he is the only NPC whose script names 18151",
+    "In Lua (18150 or 18151) is 18150, so 18151 is never matched and return_items gives it back"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Tralyn's test {item1 = (18150 or 18151)} only checks for 18150. Ticar's letter 18151 is returned without pay.",
+     "cites": [
+      "content/quests/qeynos/Tralyn_Marsinger.lua:13",
+      "content/quests/erudnext/Ticar_Lorestring.lua:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The sentence the wiki uses for this step, 'I will deliver mail to Qeynos', only brings back the courier text, since 'mail' is tested first. The letter only comes for the exact words 'deliver to Qeynos'.",
+     "cites": [
+      "content/quests/erudnext/Ticar_Lorestring.lua:4",
+      "content/quests/erudnext/Ticar_Lorestring.lua:8",
+      "wiki:Going_Postal"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test both letter ids. Line 24 has the same mistake with 18153 and 18154.",
+     "file": "content/quests/qeynos/Tralyn_Marsinger.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18150}) or item_lib.check_turn_in(e.trade, {item1 = 18151})) then -- line 13\nelseif(item_lib.check_turn_in(e.trade, {item1 = 18153}) or item_lib.check_turn_in(e.trade, {item1 = 18154})) then -- line 24"
+    },
+    {
+     "text": "Answer 'deliver' before 'mail': make lines 8-10 the first branch after the hail.",
+     "file": "content/quests/erudnext/Ticar_Lorestring.lua",
+     "code": "elseif(e.message:findi(\"deliver\") or e.message:findi(\"qeynos\")) then\n\te.self:Say(\"Take this letter to Tralyn Marsinger in Qeynos.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18151);\nelseif(e.message:findi(\"mail\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:erudnext/Tomekeeper_Danl",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: the missing pages that lead to Vortix and Kaiaren's diary, part of the monk epic 2.0. It can't be done, since the pages have no source. Remove that part.",
+   "verified": [
+    "Tomekeeper_Danl (npc 24034) spawns: spawn2 6350",
+    "Hand-in at line 27: Danl's Missing Book 48132 has no source of any kind",
+    "No NPC named Vortix exists, so the trail ends there",
+    "Era: oot/Kaiaren.pl:59-60 marks the Vortix story as Monk Epic 2.0 in the 'discord-filled lands', and wiki:Monk_Epic_Quest has none of it",
+    "The Immortals hand-in at line 23 belongs to wiki:Monk_Epic_Quest and is not judged here"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Danl's Missing Book 48132 can't be obtained, and the Vortix he sends players to doesn't exist. The keywords for it still answer.",
+     "cites": [
+      "content/quests/erudnext/Tomekeeper_Danl.lua:27",
+      "content/quests/erudnext/Tomekeeper_Danl.lua:12",
+      "items:48132",
+      "content/quests/oot/Kaiaren.pl:60"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete lines 9 to 16 and 27 to 29, and keep the hail, rare finds, Lheao and the Immortals hand-in.",
+     "file": "content/quests/erudnext/Tomekeeper_Danl.lua"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

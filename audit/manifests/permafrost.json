@@ -1,0 +1,371 @@
+{
+ "zone": "permafrost",
+ "long_name": "The Permafrost Caverns",
+ "zone_id": 73,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 7,
+  "scripts": 5,
+  "scripts_by_kind": {
+   "flavour": 3,
+   "handin": 1,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:permafrost/Scout_Janomin",
+   "bucket": "REPO_ONLY",
+   "title": "Scout Janomin (permafrost)",
+   "script": "permafrost/Scout_Janomin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9031,
+     "name": "Official Seal of the Khati Sha"
+    },
+    {
+     "id": 9037,
+     "name": "Wrapped Ice Bear Totem"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 73083,
+     "name": "Scout_Janomin",
+     "level": 15,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 9,
+     "requires": [
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha"
+      }
+     ],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn",
+       "npc_id": 73107
+      }
+     ]
+    },
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 9036,
+       "name": "Totem of the Ice Bear",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9037,
+       "name": "Wrapped Ice Bear Totem"
+      },
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Luclin content: the ice bear totem step of a Shar Vahl quest. It can't run here, because the scout never spawns and his items have no source. Remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Old_Dreams",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "eastwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Robe_of_the_Elements_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Staff_of_Temperate_Flux_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Icestar_Dims",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Summoning_of_Dread",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:White_Dragonscale_Cloak_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Words_of_Darkness_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "permafrost/High_Priest_Zaharn.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "High Priest Zaharn",
+   "npcs": [
+    {
+     "id": 73006,
+     "name": "High_Priest_Zaharn",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "permafrost/Lady_Vox.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Lady Vox",
+   "npcs": [
+    {
+     "id": 73057,
+     "name": "Lady_Vox",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 8
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 18
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 34
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 62
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     30
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "eq.set_timer": 1,
+    "eq.stop_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "permafrost/Scout_Janomin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Scout Janomin",
+   "npcs": [
+    {
+     "id": 73083,
+     "name": "Scout_Janomin",
+     "level": 15,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9031,
+     9036,
+     9037
+    ],
+    "npc_ids": [
+     73107
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 3,
+    "quest::spawn": 1,
+    "quest::summonitem": 3
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "permafrost/The_Icebound_Spirit.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "The Icebound Spirit",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "permafrost/player.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TARGET_CHANGE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     30
+    ]
+   },
+   "api_calls": {
+    "quest::ze": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

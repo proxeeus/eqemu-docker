@@ -1,0 +1,92 @@
+{"zone": "skyshrine", "part": 4,
+ "quests": [
+  {"id": "wiki:Emil's_Report", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:wakening"],
+   "summary": "The note, token and final reward work, but Emil and Eysa each disappear until their zone restarts after one hand-in, Emil gives the note at any faction and Eysa gives no experience.",
+   "verified": ["Sentry Emil (114544) spawns: spawn2 30892, 100%", "Eysa Florawhisper (119081) spawns: spawn2 30508, 100%",
+    "hail -> 'prove my worth' -> 'contact' gives Note to Tunare's Court 29067, Sentry_Emil.pl:13",
+    "Eysa takes 29067 and gives Eysa's Token 29623 and Tunarean Court +10, Eysa_Florawhisper.pl:17-20",
+    "Emil takes 29623 and gives 5000 exp, 7pp 5gp 3sp 2cp, 430 and 436 up, 448 down, Sentry_Emil.pl:18-24",
+    "Both return wrong items"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Emil leaves with quest::depop, which switches off spawn2 30892 until the zone shuts down. Nobody else can start or finish the quest until then.", "cites": ["content/quests/skyshrine/Sentry_Emil.pl:25", "spawn2:30892", "server/zone/spawn2.cpp:357"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Eysa leaves the same way after taking the note, so the next player with a note finds nobody. She is also needed for the Crest of the Wood Nymphs.", "cites": ["content/quests/wakening/Eysa_Florawhisper.pl:21", "spawn2:30508", "wiki:Eysa_Florawhisper"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki says Emil gives the note only at indifferent or better. The script has no check, so apprehensive and dubious players, whom he doesn't attack, get it too.", "cites": ["content/quests/skyshrine/Sentry_Emil.pl:11", "wiki:Emil's_Report", "server/zone/aggro.cpp:526"]},
+    {"category": "Script", "severity": "degrades", "text": "Eysa gives no experience for the note. The wiki shows experience at this step.", "cites": ["content/quests/wakening/Eysa_Florawhisper.pl:17", "wiki:Emil's_Report"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The dialogue is that of Dolvak's Report, the version the wiki calls post-Velious: Eysa asks about Dolvak, whom Emil never mentions and who doesn't spawn. The wiki's 'I am interested in proving my worth' gets no answer, but Emil's own text leads to 'prove my worth'.", "cites": ["content/quests/skyshrine/Sentry_Emil.pl:1", "content/quests/wakening/Eysa_Florawhisper.pl:18", "wiki:Liason_Dolvak", "npc_types:114052"]}],
+   "fixes": [
+    {"text": "Delete the depop. The wiki doesn't mention Emil leaving. If he should leave, use quest::depop_withtimer().", "file": "content/quests/skyshrine/Sentry_Emil.pl", "code": "    quest::faction(448,-30); #Kromzek\n  }"},
+    {"text": "Delete the depop and add experience. The wiki gives no amount; 5000 is what Emil's own step gives here.", "file": "content/quests/wakening/Eysa_Florawhisper.pl", "code": "    quest::summonitem(29623);\n    quest::faction(449,10); #tunarean court\n    quest::ding(); quest::exp(5000);\n  }"},
+    {"text": "Give the note only at indifferent or better; leave the hand-in open. Replace the condition on line 11, and add the wiki's phrase to line 8.", "file": "content/quests/skyshrine/Sentry_Emil.pl", "code": "  if ($text=~/prov(e|ing) my worth/i) {\n...\n  if ($text=~/contact/i && $faction <= 5) {"},
+    {"text": "For the 2001 version, replace the spoken lines of both scripts with those on the wiki page Emil's_Report. There the note comes with the answer to 'proving my worth'; move summonitem(29067) and the faction check to that line."}]},
+
+  {"id": "wiki:Storm_Giant_Toes_to_Sentry_Kcor", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:kael", "CROSS_ZONE:wakening"],
+   "summary": "Kcor takes one Storm Giant Toes at a time and gives the coin, experience and faction changes of the wiki.",
+   "verified": ["Sentry Kcor (114581) spawns: spawn2 30914", "Storm Giant Toes 29124 drop at about 19% in Kael; 216 NPCs that drop them spawn",
+    "29124 -> 2gp 1sp 4cp and 10000 exp, 430 and 436 up, 448 down, Sentry_Kcor.lua:55-60", "No faction check, as on the wiki; extra toes come back, line 62",
+    "The gate talk between Kcor and Enots (114566) works through signals 1 to 3 on both sides"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Claws of Veeshan goes up by 10. The wiki guesses 5.", "cites": ["content/quests/skyshrine/Sentry_Kcor.lua:57", "wiki:Storm_Giant_Toes_to_Sentry_Kcor"]}],
+   "fixes": []},
+
+  {"id": "wiki:Helms_of_Giant_Warriors", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:kael"],
+   "summary": "Kcor takes one to four Giant Warrior Helmets and changes faction once per helmet, with the wiki's amounts.",
+   "verified": ["Sentry Kcor (114581) spawns: spawn2 30914", "Giant Warrior Helmet 29062 has 225 spawning sources, such as Kyenka (113133) in Kael",
+    "Hand-in of 4, 3, 2 or 1 gives 430 +15, 436 +3, 448 -7 per helmet, Sentry_Kcor.lua:14-32", "No experience, as on the wiki", "Other items are returned, line 62"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The wiki says dubious is enough. The script has no check, but he attacks players below dubious.", "cites": ["content/quests/skyshrine/Sentry_Kcor.lua:14", "server/zone/aggro.cpp:526", "npc_faction:18170"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "He says the same line at every faction level. The wiki quotes it for ally and warmly, and has no text for the others.", "cites": ["content/quests/skyshrine/Sentry_Kcor.lua:26", "wiki:Helms_of_Giant_Warriors"]}],
+   "fixes": []},
+
+  {"id": "repo:skyshrine/Sentry_Kcor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:kael"],
+   "summary": "Line 55 also takes Frost Giant Toes for the same reward as Storm Giant Toes. It works; the wiki only has the storm giant half (Storm_Giant_Toes_to_Sentry_Kcor).",
+   "verified": ["Sentry Kcor (114581) spawns: spawn2 30914", "Frost Giant Toes 29125 drop at about 19% in Kael; 196 NPCs that drop them spawn",
+    "29125 -> 2gp 1sp 4cp and 10000 exp, 430 +10, 436 +2, 448 -2, Sentry_Kcor.lua:55-60", "With both kinds in one hand-in, one is taken and the other comes back"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's item page gives Frost Giant Toes only to Loremaster Borannin.", "cites": ["wiki:Frost_Giant_Toes", "content/quests/skyshrine/Sentry_Kcor.lua:55"]}],
+   "fixes": []},
+
+  {"id": "repo:skyshrine/Susarrak_the_Crusader", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: the Crusaders of Veeshan quests of the Skyshrine revamp. The NPC never spawns and none of the components has a source. The script can be removed.",
+   "verified": ["The only NPC is __Susarrak_the_Crusader (114243): no spawnentry, and the script's file name doesn't match its name",
+    "Era: 114243 is in the block of '__' NPCs taken out of skyshrine, with __Liason_Dolvak (114052), whom the wiki calls not classic. That link is an inference",
+    "Era: the text is about the time after the Sleeper woke and about four Ancients (Kildrukaun and others) who are not in npc_types",
+    "Components 9339-9342, 9331-9334, 9297, 9298, 9317 and 9326 have no source",
+    "Rewards 30389, 30390, 30394 and 30395 exist, but come from nothing else"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Susarrak has no spawn point, and his row is renamed so that this script isn't used.", "cites": ["npc_types:114243", "content/quests/skyshrine/Susarrak_the_Crusader.pl:1"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "All twelve components are unobtainable.", "cites": ["items:9339", "items:9331", "items:9297", "items:9317"]},
+    {"category": "Script", "severity": "cosmetic", "text": "EVENT_ITEM never returns wrong items.", "cites": ["content/quests/skyshrine/Susarrak_the_Crusader.pl:40"]}],
+   "fixes": [{"text": "Delete the script.", "file": "content/quests/skyshrine/Susarrak_the_Crusader.pl"}]},
+
+  {"id": "repo:skyshrine/Torm_Wenrar", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: the mercenary bounties of the Skyshrine revamp. The components drop, but Torm never spawns. The script can be removed.",
+   "verified": ["The only NPC is __Torm_Wenrar (114279): no spawnentry, and the script's file name doesn't match its name",
+    "Era: the wiki page Kromzek_Mercenary_Brooch calls this quest 'Post Velious'",
+    "11990 x3 -> 12555, captains' brooches 11991 + 11992 + 11993 -> 12556, heads 11994 to 11997 -> 12557, Torm_Wenrar.pl:21-51",
+    "All eight components drop from NPCs that spawn; nothing else takes them"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Torm has no spawn point, so the brooches and heads that drop in Kael, the Wakening Land and the two Wastes have no use.", "cites": ["npc_types:114279", "items:11990", "wiki:Kromzek_Mercenary_Brooch"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The last keyword test is an empty pattern, so the text about the notorious mercenaries doesn't follow its own keyword.", "cites": ["content/quests/skyshrine/Torm_Wenrar.pl:13"]}],
+   "fixes": [{"text": "Delete the script. The wiki also lists the Kromzek Mercenary Brooch as a Velious drop without a use, so the loot can stay.", "file": "content/quests/skyshrine/Torm_Wenrar.pl"}]},
+
+  {"id": "wiki:Bard_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor", "CROSS_ZONE:sirens", "CROSS_ZONE:cobaltscar", "CROSS_ZONE:wakening"],
+   "summary": "All seven pieces work at ally, but Umykith keeps everything that a player below ally hands him.",
+   "verified": ["Umykith Fe`Dhar (114275) spawns: spawn2 226478, 100%", "Ally gate ($faction < 2) can be met: faction 18170 has primary faction 430",
+    "Helm 24961 + 3x25831 -> 31133, breastplate 24956 + 3x25814 -> 31134, vambraces 24958 + 3x25821 -> 31135",
+    "Bracer 24960 + 3x25838 -> 31136, gauntlets 24962 + 3x25832 -> 31137, greaves 24957 + 3x25825 -> 31138, boots 24959 + 3x25833 -> 31139",
+    "Unadorned pieces drop from 22 spawning NPCs in the Temple of Veeshan; each gem has 33 or more spawning sources",
+    "All keywords of the wiki work; 430 and 436 up, 448 down, 175000 exp", "Stats of the seven rewards match the wiki pages"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally he says he doesn't know the player well enough, but returns nothing. The no-drop armor piece and the gems are lost.", "cites": ["content/quests/skyshrine/Umykith_Fe-Dhar.pl:78", "content/quests/skyshrine/Umykith_Fe-Dhar.pl:79"]}],
+   "fixes": [{"text": "Return the items in the last else of EVENT_ITEM.", "file": "content/quests/skyshrine/Umykith_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Boysenberry_Pie_Quest", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": [],
+   "summary": "The wiki itself says this quest was never implemented, only hinted at in dialogue. Nothing here implements it or mentions the pie.",
+   "verified": ["The wiki quotes a developer: never implemented, and the references were later removed", "Boysenberry pie (29066) exists, but nothing sells, drops, gives or takes it",
+    "Sentry Emil (114544), Grudash the Baker (114467) and Ruru the Cook (114496) spawn", "Grudash and Ruru have no script; Emil's has no pie text"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The old dialogue of Emil, Grudash and Ruru is missing. It led nowhere.", "cites": ["wiki:Boysenberry_Pie_Quest", "items:29066", "content/quests/skyshrine/Sentry_Emil.pl:4"]}],
+   "fixes": []}],
+ "zone_issues": [
+  {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Ruru the Cook doesn't sell his Roasted Walrus with Plum Sauce (29100), which the wiki lists at about 105pp. It has no other source; he sells pottery sketches instead.", "cites": ["merchantlist:182137/1", "items:29100", "wiki:Ruru_the_Cook"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Sentry Enots doesn't answer a hail. The wiki has a short talk between him and Kcor about the cubes.", "cites": ["content/quests/skyshrine/Sentry_Enots.lua:2", "wiki:Sentry_Enots"]}]}

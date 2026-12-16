@@ -1,0 +1,28 @@
+{"zone": "kael", "part": 5,
+ "quests": [
+  {"id": "wiki:Dire_Wolf-Hide_Cloak_Quest", "status": "MISSING", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:westwastes"],
+   "summary": "Captain Bvellos has the 'proof' dialogue and the courier drops the Sealed Letter, but his script has no hand-in for it and gives it back, so the cloak can't be earned.",
+   "verified": [
+    "Captain_Bvellos (npc 113044) spawns in kael: spawn2 27829, 100%, 28 min",
+    "'proof' is answered with the wiki's text: kael/Captain_Bvellos.pl:11; the keyword is led to by line 9 and by the Mask of War hand-in, line 34",
+    "Shardwing_Courier (npc 120052) spawns in westwastes: spawn2 30691, 100%, 28 h, grid 12 exists",
+    "Courier always drops item 1717, lore 'Sealed Letter to Wenglawks': loottable 88411, lootdrop 89410",
+    "EVENT_ITEM accepts only 30081, 4x 25301 and 1718; 1717 reaches the else branch and is returned (lines 22-41)",
+    "Reward 25019 exists and matches the wiki stats (AC 8, STR 6, STA 6, HP 35); no script gives it, it only drops from npcs 113067 and 113044",
+    "Factions 429, 448, 436 and 430 exist under the wiki's names"],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "No hand-in for the Sealed Letter (1717): Bvellos returns it and gives no cloak, text, exp or faction.",
+     "cites": ["content/quests/kael/Captain_Bvellos.pl:22", "content/quests/kael/Captain_Bvellos.pl:38", "items:1717", "wiki:Dire_Wolf-Hide_Cloak_Quest"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Item 1717 is also handed out free by Larn Brugal (meant as a voucher) and Tergon Brenclog (meant as a note to Retlon), and drops from Eichvul. Once the hand-in exists, those copies would earn the cloak without killing the courier.",
+     "cites": ["content/quests/freportw/Larn_Brugal.lua:11", "content/quests/akanon/Tergon_Brenclog.lua:14", "lootdrop_entries:1516/1717"]}],
+   "fixes": [
+    {"text": "Add this branch before the final else of EVENT_ITEM. It returns early because the shared faction lines below it don't match this quest (they raise Kromrif and leave out Yelinak). Text and faction directions are from the wiki, as is the minimum faction (better than amiable), which the wiki itself is unsure about. Exp and faction amounts are unknown: the values are copied from this NPC's Mask of War hand-in, and Yelinak's from Fjokar_Frozenshard.pl:39, which takes the same letter.",
+     "file": "content/quests/kael/Captain_Bvellos.pl",
+     "code": "  elsif ($faction <= 3 && plugin::check_handin(\\%itemcount, 1717 => 1)) {#Sealed Letter to Wenglawks\n    quest::say(\"This will be that fool's downfall. How dare he trade with our enemies! I am sure King Tormax will have him put to death. Take my cloak. It is the last item I have to give. I must see the king immediately about these matters!\");\n    quest::ding(); quest::exp(20000);\n    quest::summonitem(25019);#Dire Wolf-Hide Cloak\n    quest::faction(429,10); #tormax\n    quest::faction(448,40); #kromzek\n    quest::faction(436,-30); #yelinak\n    quest::faction(430,-20); #CoV\n    return 1;\n  }"},
+    {"text": "Give Tergon's note its own item, 18887 (lore 'Note To Retlon Brenclog'), and change the id Retlon accepts at content/quests/crushbone/Retlon_Brenclog.lua:22 from 1717 to 18887 in the same change.",
+     "file": "content/quests/akanon/Tergon_Brenclog.lua",
+     "code": "e.other:SummonItem(18887); -- Note To Retlon Brenclog"}]}],
+ "zone_issues": []}

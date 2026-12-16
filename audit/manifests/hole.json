@@ -1,0 +1,1396 @@
+{
+ "zone": "hole",
+ "long_name": "The Hole",
+ "zone_id": 39,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 6,
+  "scripts": 24,
+  "scripts_by_kind": {
+   "flavour": 17,
+   "handin": 6,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Shiny_Robe_of_the_Underfoot_Quest",
+   "bucket": "MATCHED",
+   "title": "Shiny Robe of the Underfoot Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Shiny_Robe_of_the_Underfoot_Quest",
+   "wiki_revision": 423991,
+   "start_zones": [
+    "hole"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gukbottom"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Hole"
+   ],
+   "era_source": "page",
+   "min_level": 45,
+   "min_level_text": "45",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "The ghoul arch magi",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "gukbottom"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Kejar the Mighty",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "hole"
+     ],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Shining Metallic Robes",
+     "db_ids": [
+      1360
+     ]
+    },
+    {
+     "name": "Shiny Hunk of Metal",
+     "db_ids": [
+      8961
+     ]
+    },
+    {
+     "name": "Shiny Robe of the Underfoot",
+     "db_ids": [
+      8960
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "hole/Kejar_the_Mighty.pl",
+     "npc": "Kejar the Mighty",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 1360,
+         "name": "Shining Metallic Robes",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 8960,
+         "name": "Shiny Robe of the Underfoot",
+         "random": true
+        },
+        {
+         "id": 8961,
+         "name": "Shiny Hunk of Metal",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 369005,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist."
+   },
+   "npcs_not_in_database": [
+    "The ghoul arch magi"
+   ]
+  },
+  {
+   "id": "repo:hole/#Pellillo_Cogswin",
+   "bucket": "REPO_ONLY",
+   "title": "Pellillo Cogswin (hole)",
+   "script": "hole/#Pellillo_Cogswin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 67044,
+     "name": "Restored Page 38"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 39038,
+     "name": "#Pellillo_Cogswin",
+     "level": 75,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 34,
+     "requires": [
+      {
+       "id": 67029,
+       "name": "Outcast's Torn Left Page",
+       "qty": 1
+      },
+      {
+       "id": 67030,
+       "name": "Outcast's Torn Right Page",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 67044,
+       "name": "Restored Page 38"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A later-era page quest. Its items can't be seen by this client and both torn pages are unobtainable; remove the NPC and its scripts."
+   },
+   "chain_links": [
+    {
+     "item_id": 67030,
+     "from": "chardok/#Historian_Silren_Di-zok.pl"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "hole/Polzin_Mrid.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Fusibility_Research",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "westwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "hole/Jaeil_the_Wretched.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shadow_Knight_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "overthere"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "hole/Caradon.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "hole/#High_Scale_Kirn_.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Velium_Focus",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "thurgadina"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "hole/#Ghost_of_Glohnor.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Ghost of Glohnor",
+   "npcs": [
+    {
+     "id": 39082,
+     "name": "#Ghost_of_Glohnor",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "npc_ids": [
+     39165
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/#High_Scale_Kirn_.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "High Scale Kirn",
+   "npcs": [
+    {
+     "id": 39161,
+     "name": "#High_Scale_Kirn_",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1671
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::attack": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::faction": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "hole/#Pellillo_Cogswin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Pellillo Cogswin",
+   "npcs": [
+    {
+     "id": 39038,
+     "name": "#Pellillo_Cogswin",
+     "level": 75,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "What brothers",
+    "What doubt",
+    "What favor",
+    "What goal",
+    "What happened",
+    "What paper",
+    "What party",
+    "Worried"
+   ],
+   "refs": {
+    "item_ids": [
+     67029,
+     67030,
+     67044,
+     67053,
+     67054
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 11,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/#a_temple_researcher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a temple researcher",
+   "npcs": [
+    {
+     "id": 39074,
+     "name": "#a_temple_researcher",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/#an_old_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an old construct",
+   "npcs": [
+    {
+     "id": 39065,
+     "name": "#an_old_construct",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/Caradon.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Caradon",
+   "npcs": [
+    {
+     "id": 39069,
+     "name": "Caradon",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "where is Kyrenna",
+    "who is Kyrenna"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     14373
+    ],
+    "npc_ids": [
+     39155
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::attack": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::say": 4,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shadow_Knight_Epic_Quest"
+   ]
+  },
+  {
+   "path": "hole/Commander_Yarik.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Commander Yarik",
+   "npcs": [
+    {
+     "id": 39141,
+     "name": "Commander_Yarik",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/Irslak_the_Wretched.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Irslak the Wretched",
+   "npcs": [
+    {
+     "id": 39162,
+     "name": "Irslak_the_Wretched",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/Jaeil_the_Wretched.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jaeil the Wretched",
+   "npcs": [
+    {
+     "id": 39041,
+     "name": "Jaeil_the_Wretched",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 12
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 18
+    },
+    {
+     "event": "EVENT_EXIT",
+     "line": 22
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 26
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 33
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 50
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     17860
+    ],
+    "npc_ids": [
+     39154
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::clear_proximity": 2,
+    "quest::depop": 1,
+    "quest::emote": 3,
+    "quest::set_proximity": 1,
+    "quest::settimer": 1,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "hole/Kejar_the_Mighty.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kejar the Mighty",
+   "npcs": [
+    {
+     "id": 39131,
+     "name": "Kejar_the_Mighty",
+     "level": 43,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "lost"
+   ],
+   "refs": {
+    "item_ids": [
+     1360,
+     8960,
+     8961
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::chooserandom": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "unknown_api:quest::chooserandom"
+   ],
+   "wiki_quests": [
+    "Shiny_Robe_of_the_Underfoot_Quest"
+   ]
+  },
+  {
+   "path": "hole/Polzin_Mrid.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Polzin Mrid",
+   "npcs": [
+    {
+     "id": 39063,
+     "name": "Polzin_Mrid",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "essence of a ghost",
+    "essence of a vampire",
+    "hail",
+    "head of a serpent",
+    "ready",
+    "sands of the mystic"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     10604,
+     10613,
+     10638,
+     17861
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 1,
+    "quest::say": 8,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "hole/a_broken_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a broken construct",
+   "npcs": [
+    {
+     "id": 39010,
+     "name": "a_broken_construct",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39013,
+     "name": "a_broken_construct",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39017,
+     "name": "a_broken_construct",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_destroyed_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a destroyed construct",
+   "npcs": [
+    {
+     "id": 39014,
+     "name": "a_destroyed_construct",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39020,
+     "name": "a_destroyed_construct",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39027,
+     "name": "a_destroyed_construct",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_destroyed_gargoyle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a destroyed gargoyle",
+   "npcs": [
+    {
+     "id": 39023,
+     "name": "a_destroyed_gargoyle",
+     "level": 47,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39025,
+     "name": "a_destroyed_gargoyle",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39062,
+     "name": "a_destroyed_gargoyle",
+     "level": 46,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_massive_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a massive construct",
+   "npcs": [
+    {
+     "id": 39105,
+     "name": "a_massive_construct",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_ratman_inhabitant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ratman inhabitant",
+   "npcs": [
+    {
+     "id": 39031,
+     "name": "a_ratman_inhabitant",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39033,
+     "name": "a_ratman_inhabitant",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39055,
+     "name": "a_ratman_inhabitant",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_ratman_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ratman warrior",
+   "npcs": [
+    {
+     "id": 39136,
+     "name": "a_ratman_warrior",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_revenant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a revenant",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_ruined_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ruined construct",
+   "npcs": [
+    {
+     "id": 39019,
+     "name": "a_ruined_construct",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39021,
+     "name": "a_ruined_construct",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39043,
+     "name": "a_ruined_construct",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_spirit_of_the_ruins.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a spirit of the ruins",
+   "npcs": [
+    {
+     "id": 39022,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39026,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39028,
+     "name": "a_spirit_of_the_ruins",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39029,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39035,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39036,
+     "name": "a_spirit_of_the_ruins",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39039,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39040,
+     "name": "a_spirit_of_the_ruins",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39054,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39059,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39060,
+     "name": "a_spirit_of_the_ruins",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39081,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39112,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39113,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39121,
+     "name": "a_spirit_of_the_ruins",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39122,
+     "name": "a_spirit_of_the_ruins",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39125,
+     "name": "a_spirit_of_the_ruins",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/a_wanderer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a wanderer",
+   "npcs": [
+    {
+     "id": 39145,
+     "name": "a_wanderer",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/an_elemental_crusader.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elemental crusader",
+   "npcs": [
+    {
+     "id": 39009,
+     "name": "an_elemental_crusader",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39124,
+     "name": "an_elemental_crusader",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/an_elemental_monstrosity.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elemental monstrosity",
+   "npcs": [
+    {
+     "id": 39002,
+     "name": "an_elemental_monstrosity",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39003,
+     "name": "an_elemental_monstrosity",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39004,
+     "name": "an_elemental_monstrosity",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "hole/an_elemental_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elemental warrior",
+   "npcs": [
+    {
+     "id": 39000,
+     "name": "an_elemental_warrior",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39001,
+     "name": "an_elemental_warrior",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 39005,
+     "name": "an_elemental_warrior",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

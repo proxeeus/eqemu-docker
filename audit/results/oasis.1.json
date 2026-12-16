@@ -1,0 +1,29 @@
+{
+ "zone": "oasis",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "The Barrel Barge is lost when Timorous Deep isn't running, as can happen with dynamic zones (EQ_MODE light). Its next barge exists only if the signals at waypoints 3 and 4 reach npc 96353 there, and world passes them only to running zones. The barge then depops with its spawn point off and stays away until Oasis shuts down, while its passengers land in the open sea of Timorous Deep. The boat needs both zones running all the time, or a watcher that spawns the barge again after a while.",
+   "cites": [
+    "content/quests/oasis/Barrel_Barge.pl:5",
+    "content/quests/oasis/Barrel_Barge.pl:12",
+    "content/quests/oasis/#ZonerToTimorous.pl:14",
+    "content/quests/timorous/96353.pl:50",
+    "spawn2:43377",
+    "server/zone/spawn2.cpp:357",
+    "docker/run-zones.sh:17"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The barge shouts the leftover debug line 'alle salu' to the whole zone each time it leaves. Delete the line.",
+   "cites": [
+    "content/quests/oasis/Barrel_Barge.pl:13"
+   ]
+  }
+ ]
+}

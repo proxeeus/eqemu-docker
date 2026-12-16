@@ -1,0 +1,322 @@
+{
+ "zone": "thurgadina",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Wizard_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly, but players below kindly lose the items they hand in.",
+   "verified": [
+    "Mauren_Frostbeard (npc 115216) spawns: spawn2 29943",
+    "Her second answer names all seven pieces and each name is a working keyword",
+    "Seven hand-ins with 3 gems and 1 silk piece match the wiki and give 31056 to 31062, Mauren_Frostbeard.pl:47 to 113",
+    "Silk pieces 24949 to 24955 drop from giants in kael (lootdrop 89327); all seven gems drop in velketor and other zones",
+    "Reward stats and click effects match the wiki item pages and fit the client (spell ids below 2010)",
+    "Factions 406 and 405 better, 419 and 448 worse, as on the wiki; kindly gate as on the wiki, and primary faction 406 makes it reachable"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below kindly who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Kael piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/thurgadina/Mauren_Frostbeard.pl:128"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Two texts name the piece differently from the item: \"enchanted silk wristguard\" is Torn Enchanted Silk Wristband, \"torn enchanted silk leggings\" is Torn Enchanted Silk Pantaloons.",
+     "cites": [
+      "content/quests/thurgadina/Mauren_Frostbeard.pl:28",
+      "content/quests/thurgadina/Mauren_Frostbeard.pl:31",
+      "items:24953",
+      "items:24950"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Mauren_Frostbeard.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "repo:thurgadina/Meg_Tucter",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:thurgadinb"
+   ],
+   "summary": "One step of the 8th Coldain shawl, which the wiki dates to Luclin: Meg gives Etching Tools when asked, but the line they serve can't be finished here.",
+   "verified": [
+    "Meg_Tucter (npc 115161) spawns: spawn2 29956",
+    "Dain, then Loremaster Solstrin, then Meg: Solstrin names the tools and sends the player to her, thurgadinb/Loremaster_Solstrin.pl:13",
+    "\"I need a set of Etching Tools\" gives 8893; wrong items come back",
+    "The tools are used in and returned by the faceting recipes 2638 to 2640, and those work",
+    "wiki Coldain_Shawl_8: the 8th shawl is Luclin-era"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later-era line. After the gems it stops: every Royal Velium piece needs Soft Fur Padding 8894, which has no source at all. Leave it as it is, or remove the line together with the steps of Dain and Solstrin.",
+     "cites": [
+      "wiki:Coldain_Shawl_8",
+      "items:8894",
+      "tradeskill_recipe:3666",
+      "content/quests/thurgadinb/#Dain_Frostreaver_IV.pl:78"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The trigger is the whole sentence \"I need a set of Etching Tools\"; Solstrin's text only says to ask her for a set, so a shorter question gets no answer.",
+     "cites": [
+      "content/quests/thurgadina/Meg_Tucter.pl:5",
+      "content/quests/thurgadinb/Loremaster_Solstrin.pl:13"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:thurgadina/Pearce_Icefang",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "Seven Beastlord-only armor hand-ins; they work, but the class doesn't exist in this client, so the script can be removed.",
+   "verified": [
+    "Pearce_Icefang (npc 115063) spawns: spawn2 29860",
+    "Rewards 5453 to 5459 are Beastlord only",
+    "The seven hand-ins use eroded leather 24942 to 24948 from kael and gems that drop"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Beastlord is a later class. Another class can still do the hand-ins and gets armor it can't wear in exchange for leather that the Druid and Monk quests need. Remove the script.",
+     "cites": [
+      "content/quests/thurgadina/Pearce_Icefang.pl:9",
+      "content/quests/thurgadina/Pearce_Icefang.pl:46",
+      "items:5454"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Were it kept: below kindly the items are not returned.",
+     "cites": [
+      "content/quests/thurgadina/Pearce_Icefang.pl:120"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:thurgadina/Petcas_Coldbeard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The Icy Mug step of the wiki quest Souvenir_Mugs: 5 gold pieces buy the stein. It works, from Petcas instead of Adia.",
+   "verified": [
+    "Petcas_Coldbeard (npc 115141) spawns: spawn2 29936",
+    "Hail leads to [souvenirs], which names the price of 5 gold pieces",
+    "Exactly 5 gold gives The Icy Mug Souvenir Stein 30145, Petcas_Coldbeard.pl:11",
+    "Wrong items come back, line 15"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki Adia Coldbeard sells the stein and thanks the buyer. Here she has no hand-in, so coin given to her is kept; Petcas is the one who advertises it.",
+     "cites": [
+      "wiki:Souvenir_Mugs",
+      "wiki:The_Icy_Mug",
+      "content/quests/thurgadina/Adia_Coldbeard.lua:1"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His EVENT_SIGNAL is dead code: nothing signals him any more, the ronodun encounter speaks his lines.",
+     "cites": [
+      "content/quests/thurgadina/Petcas_Coldbeard.pl:18",
+      "content/quests/thurgadina/encounters/ronodun.lua:10"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: let Adia take the 5 gold too. The text is from the wiki.",
+     "file": "content/quests/thurgadina/Adia_Coldbeard.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {gold = 5})) then\n\t\te.self:Say(\"Thank ye for yer Patronage. Enjoy yer mug and be sure ta visit us often.\");\n\t\te.other:SummonItem(30145); -- The Icy Mug Souvenir Stein\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shaman's_Velium_Sleeves",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "The vambraces can be earned at kindly, but players below kindly lose the items they hand in.",
+   "verified": [
+    "Terman_Underbelly (npcs 115147 and 115215) shares one spawn point 50/50, spawn2 29942; both use this script",
+    "The dialogue matches the wiki, from hail to \"sleeves\"",
+    "3 Jaundice Gem 25815 + Corroded Chain Sleeves 24937 -> Rune Crafter's Vambraces 31009, Terman_Underbelly.pl:55",
+    "Sleeves drop from giants in kael, the gem in sirens and velketor",
+    "Reward stats and the four faction changes match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below kindly who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Kael piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/thurgadina/Terman_Underbelly.pl:119"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Terman_Underbelly.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shaman_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly, but players below kindly lose the items they hand in.",
+   "verified": [
+    "Terman_Underbelly (npcs 115147 and 115215) shares one spawn point 50/50, spawn2 29942; both use this script",
+    "\"armor\" lists the seven pieces and each name is a working keyword",
+    "Seven hand-ins with 3 gems and 1 corroded chain piece match the wiki and give 31007 to 31013, Terman_Underbelly.pl:45 to 105",
+    "Chain pieces 24935 to 24941 drop from giants in kael (lootdrop 89327); all seven gems drop in velketor and other zones",
+    "Factions 406 and 405 better, 419 and 448 worse, as on the wiki; kindly gate as on the wiki",
+    "Reward stats match the wiki item pages, except the click effect of the boots"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below kindly who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Kael piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/thurgadina/Terman_Underbelly.pl:119"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Rune Crafter's Boots cast Deliriously Nimble (1594); the wiki item page says Extinguish Fatigue (spell 417).",
+     "cites": [
+      "items:31013",
+      "spells_new:1594",
+      "spells_new:417"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Terman_Underbelly.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "repo:thurgadina/encounters/fronden",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Scenery, not a quest: bar talk between Saramor, Rumagur and Fronden. It works.",
+   "verified": [
+    "Saramor 115010, Loremaster_Fronden 115014, Rumagur 115187 and Jorumin 115188 all spawn",
+    "Started by the horasug scene: Saramor walks grid 34, whose last waypoint (9 from 0) signals Fronden, fronden.lua:83",
+    "Fronden handles the signal and his 20 s timer moves the talk on",
+    "Loaded by thurgadina/script_init.lua, which runs before the zone spawns its NPCs; HasQuestSub also looks at encounter handlers"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:thurgadina/encounters/horasug",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Scenery, not a quest: Horasug preaches, is chased out of The Holy Harbinger and ends up at Doogle's. It works and matches his wiki page.",
+   "verified": [
+    "Horasug (npc 115013) spawns on grid 36: spawn2 29805",
+    "Waypoints 1, 2, 19 and 42 (from 0) exist and fit the bar, the flight, Doogle's and the temple bench",
+    "Grids 33, 34 and 35 for the three chasers exist; Rumagur.lua, Jorumin.lua and fronden.lua stop them at waypoint 9",
+    "Both talks end within the 30 s and 38 s pauses at the 9 s timer",
+    "Loaded by thurgadina/script_init.lua, which runs before the zone spawns its NPCs; HasQuestSub also looks at encounter handlers"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Doogle's EVENT_SIGNAL is left over from an older version: nothing signals him, the encounter speaks his lines.",
+     "cites": [
+      "content/quests/thurgadina/Doogle_McBanick.pl:11",
+      "content/quests/thurgadina/encounters/horasug.lua:42"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:thurgadina/encounters/ronodun",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Scenery, not a quest: Ronodun walks to The Icy Mug, talks with Petcas and goes back. It works.",
+   "verified": [
+    "Ronodun (npc 115019) spawns on grid 10: spawn2 29811; Petcas 115141 spawns",
+    "Waypoints 1, 23 and 45 (from 0) exist and fit the bench, the bar and the bench again",
+    "The 8 s timer moves the talk on; the 40 s pause at the bar covers all but Petcas's farewell",
+    "Loaded by thurgadina/script_init.lua, which runs before the zone spawns its NPCs; HasQuestSub also looks at encounter handlers"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:thurgadina/encounters/thoridain",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Scenery, not a quest: Grand Historian Thoridain's sermon, with Doriggan falling asleep and being sent to the corner. It works.",
+   "verified": [
+    "Thoridain 115135, Bintain 115197, Arikain 115194, Doriggan 115191 and Durfa 115021 all spawn",
+    "Every signal in the chain has a handler for its receiver, thoridain.lua:75 to 84",
+    "Grid 11 has six waypoints; Doriggan stops and sits at the last one, 5 from 0",
+    "Thoridain's own hand-in script still runs next to the encounter",
+    "Loaded by thurgadina/script_init.lua, which runs before the zone spawns its NPCs; HasQuestSub also looks at encounter handlers"
+   ],
+   "issues": [],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

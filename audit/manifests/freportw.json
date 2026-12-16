@@ -1,0 +1,10185 @@
+{
+ "zone": "freportw",
+ "long_name": "West Freeport",
+ "zone_id": 9,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 19,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 15,
+  "cross_zone_quests_starting_here": 6,
+  "quests_from_other_zones": 25,
+  "scripts": 87,
+  "scripts_by_kind": {
+   "dialogue": 3,
+   "flavour": 37,
+   "gives_without_handin": 2,
+   "handin": 39,
+   "scripted_event": 6
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Deathfist_Slashed_Belts",
+   "bucket": "MATCHED",
+   "title": "Deathfist Slashed Belts",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Deathfist_Slashed_Belts",
+   "wiki_revision": 464424,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "ecommons"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cain Darkmoore",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Captain Hazran",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mojax Hikspin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Centurion",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "commons",
+      "crushbone",
+      "ecommons",
+      "freporte",
+      "freportw",
+      "gfaydark",
+      "lfaydark",
+      "misty",
+      "sro"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "crushbone",
+      "gfaydark",
+      "lfaydark",
+      "misty",
+      "nro"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Deathfist Slashed Belt",
+     "db_ids": [
+      13916
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Cain_Darkmoore.lua",
+     "npc": "Cain Darkmoore",
+     "dialogue_overlap": 0.88,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "gold": 8
+       },
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Captain_Hazran.lua",
+     "npc": "Captain Hazran",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 5
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": -5
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": -5
+        }
+       ],
+       "exp": 80000,
+       "gives_coin": {
+        "gold": 8
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both versions pay for the belts, but each lacks two of the wiki's faction changes, and Hazran also lowers Steel Warriors."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/10202.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "gfaydark/orc_centurion.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Hogcaller's_Inn",
+   "bucket": "MATCHED",
+   "title": "Hogcaller's Inn",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Hogcaller's_Inn",
+   "wiki_revision": 438386,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 14,
+   "min_level_text": "14",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Hollish Tnoops",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lady Shae",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Plagus Ladeson",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Shintl Lowbrew",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Swin Blackeye",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Toala Nehron",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Box with Two Heads",
+     "db_ids": [
+      12246
+     ]
+    },
+    {
+     "name": "Halfling Head",
+     "db_ids": [
+      12148,
+      13111,
+      13890,
+      14124,
+      14141
+     ]
+    },
+    {
+     "name": "Sealed Letter",
+     "db_ids": [
+      1717,
+      12270,
+      18174,
+      18802,
+      18805,
+      18806,
+      18807,
+      18814,
+      18817,
+      18820,
+      18833,
+      18839
+     ]
+    },
+    {
+     "name": "Toala's Box for heads",
+     "db_ids": [
+      17971
+     ]
+    },
+    {
+     "name": "White Wine",
+     "db_ids": [
+      13031
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Hog Key No 2",
+     "db_ids": [
+      12147
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Soldiers of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      310
+     ]
+    },
+    {
+     "name": "Crushbone Orcs",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      234
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Ill",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Halfling Head"
+   ],
+   "scripts": [
+    {
+     "path": "freportw/Lady_Shae.lua",
+     "npc": "Lady Shae",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13031,
+         "name": "White Wine",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 156,
+         "name": "Fel Guard",
+         "value": 2
+        }
+       ],
+       "exp": 150,
+       "match": "required_only"
+      },
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      },
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      },
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Plagus_Ladeson.lua",
+     "npc": "Plagus Ladeson",
+     "dialogue_overlap": 0.76,
+     "handins": [
+      {
+       "line": 39,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "shared_item_name"
+      },
+      {
+       "line": 44,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "== 5"
+       ],
+       "match": "shared_item_name"
+      },
+      {
+       "line": 48,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "> 5"
+       ],
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Shintl_Lowbrew.lua",
+     "npc": "Shintl Lowbrew",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "freportw/Swin_Blackeye.lua",
+     "npc": "Swin Blackeye",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 12147,
+         "name": "Hog Key # 2",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter"
+        }
+       ],
+       "factions": [
+        {
+         "id": 229,
+         "name": "Coalition of Tradefolk",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 291,
+         "name": "Merchants of Qeynos",
+         "value": 1
+        },
+        {
+         "id": 5017,
+         "name": "Coalition of TradeFolk III",
+         "value": 1
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Toala_Nehron.lua",
+     "npc": "Toala Nehron",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17971,
+         "name": "Toala's Box for heads"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 37,
+       "requires": [
+        {
+         "id": 12246,
+         "name": "Box with Two Heads",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 5
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 5
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": -10
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        }
+       ],
+       "exp": 2000,
+       "gives_coin": {
+        "silver": 10,
+        "gold": 2
+       },
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "required_only"
+      },
+      {
+       "line": 60,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "== 5"
+       ],
+       "match": "shared_item_name"
+      },
+      {
+       "line": 64,
+       "requires": [
+        {
+         "id": 18814,
+         "name": "Sealed Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "> 5"
+       ],
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Everything works up to Toala's Box for heads; the box can't be combined and Hollish drops the wrong head, so the last hand-in can't be done."
+   }
+  },
+  {
+   "id": "wiki:Hopeless_Love,_Part_1",
+   "bucket": "MATCHED",
+   "title": "Hopeless Love, Part 1",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Hopeless_Love,_Part_1",
+   "wiki_revision": 459514,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "eastkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Milea Clothspinner",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "eastkarana"
+     ],
+     "wiki_zones": [
+      "eastkarana"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Plagus Ladeson",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Grizzly Hide Cloak",
+     "db_ids": [
+      2910
+     ]
+    },
+    {
+     "name": "Sealed Note",
+     "db_ids": [
+      14144,
+      18234,
+      18932,
+      18934,
+      18935,
+      18936,
+      18947,
+      18954,
+      18955,
+      67702
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "SteelWarriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "GuardsofQeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "CorruptQeynosGuards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "FreeportMilitia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "KnightsofTruth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "eastkarana/Milea_Clothspinner.lua",
+     "npc": "Milea Clothspinner",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 18934,
+         "name": "Sealed Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3040,
+         "name": "Blackened Iron Coif",
+         "random": true
+        },
+        {
+         "id": 5231,
+         "name": "Black Wolf Crown",
+         "random": true
+        },
+        {
+         "id": 1037,
+         "name": "Fur Lined Shoes",
+         "random": true
+        },
+        {
+         "id": 17005,
+         "name": "Backpack",
+         "random": true
+        },
+        {
+         "id": 13003,
+         "name": "Small Lantern",
+         "random": true
+        },
+        {
+         "id": 10008,
+         "name": "Gold Ring",
+         "random": true
+        },
+        {
+         "id": 1005,
+         "name": "Cloth Shawl",
+         "random": true
+        },
+        {
+         "id": 8791,
+         "name": "Ruined Rawhide Leggings",
+         "random": true
+        },
+        {
+         "id": 1336,
+         "name": "Damask Cape",
+         "random": true
+        },
+        {
+         "id": 2910,
+         "name": "Grizzly Hide Cloak",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": -10
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        }
+       ],
+       "exp": 2000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Plagus_Ladeson.lua",
+     "npc": "Plagus Ladeson",
+     "dialogue_overlap": 0.87,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Plagus never gives his note: the answer that hands it over sits behind a shorter keyword that always matches first. Milea's side works."
+   }
+  },
+  {
+   "id": "wiki:Hopeless_Love,_Part_2",
+   "bucket": "MATCHED",
+   "title": "Hopeless Love, Part 2",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Hopeless_Love,_Part_2",
+   "wiki_revision": 459515,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cain Darkmoore",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Plagus Ladeson",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Toala Nehron",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Toala_Nehron.lua",
+     "npc": "Toala Nehron",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A story told in dialogue, without hand-in or reward on the wiki. Every line of it works."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freportw/Cain_Darkmoore.lua",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "freportw/Plagus_Ladeson.lua",
+     "kind": "handin",
+     "handins": 3,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Illegible_Cantrip_Quest",
+   "bucket": "MATCHED",
+   "title": "Illegible Cantrip Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Illegible_Cantrip_Quest",
+   "wiki_revision": 187368,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "ecommons"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Orc Apprentice",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "ecommons",
+      "misty"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tara Neklene",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Tara Necklene"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Illegible Scroll",
+     "db_ids": [
+      12715,
+      12716,
+      12717,
+      12718,
+      12719,
+      12720,
+      13225
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Illegible Cantrip",
+     "db_ids": [
+      13845
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Arcane Scientists",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      220
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Opal Dark Briar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      296
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Illegible Scroll"
+   ],
+   "scripts": [
+    {
+     "path": "freportw/Tara_Neklene.lua",
+     "npc": "Tara Neklene",
+     "dialogue_overlap": 0.7,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13845,
+         "name": "Illegible Cantrip",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 220,
+         "name": "Arcane Scientists",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 296,
+         "name": "Opal Darkbriar",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        }
+       ],
+       "exp": 25,
+       "gives_coin": {
+        "copper": 3,
+        "silver": 12
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The cantrip hand-in works, but its minor item is missing, and the oracle scroll part with the pet spell reward isn't implemented."
+   }
+  },
+  {
+   "id": "wiki:Journal_Strongbox",
+   "bucket": "MATCHED",
+   "title": "Journal Strongbox",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Journal_Strongbox",
+   "wiki_revision": 452829,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "oot"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Lenka Stoutheart",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nusk Treton",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Nusk_Treton.lua",
+     "npc": "Nusk Treton",
+     "dialogue_overlap": 0.87,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13860,
+         "name": "Strongbox",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 220,
+         "name": "Arcane Scientists",
+         "value": 3
+        },
+        {
+         "id": 220,
+         "name": "Arcane Scientists",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 296,
+         "name": "Opal Darkbriar",
+         "value": -5
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -5
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 2,
+        "silver": 10
+       },
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Nusk, Lenka and the strongbox on the sea floor all work, and Nusk pays a little coin and experience."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/Lenka_Stoutheart.lua",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lenka's_Pouch",
+   "bucket": "MATCHED",
+   "title": "Lenka's Pouch",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Lenka's_Pouch",
+   "wiki_revision": 376774,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bronto Thudfoot",
+     "roles": [
+      "mentioned",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Brunar Rankin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lenka Stoutheart",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Olunea Miltin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Oliunea Miltin"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Toala Nehron",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "L.S. Pouch",
+     "db_ids": [
+      13814
+     ]
+    },
+    {
+     "name": "Snapped Pole",
+     "db_ids": [
+      13922
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Fishing Pole",
+     "db_ids": [
+      13100,
+      84004
+     ]
+    },
+    {
+     "name": "Moggok's Right Eye",
+     "db_ids": [
+      13923
+     ]
+    },
+    {
+     "name": "Snapped Pole",
+     "db_ids": [
+      13922
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Wolves of the North",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      320
+     ]
+    },
+    {
+     "name": "Shamen of Justice",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      327
+     ]
+    },
+    {
+     "name": "Merchants of Halas",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      328
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Ill",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Fishing Pole"
+   ],
+   "scripts": [
+    {
+     "path": "freporte/Lenka_Stoutheart.lua",
+     "npc": "Lenka Stoutheart",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13814,
+         "name": "L.S. Pouch",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13922,
+         "name": "Snapped Pole",
+         "random": true
+        },
+        {
+         "id": 13923,
+         "name": "Moggok's Right Eye",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 320,
+         "name": "Wolves of the North",
+         "value": 2
+        },
+        {
+         "id": 327,
+         "name": "Shamen of Justice",
+         "value": 2
+        },
+        {
+         "id": 328,
+         "name": "Merchants of Halas",
+         "value": 2
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 2
+        },
+        {
+         "id": 305,
+         "name": "Rogues of the White Rose",
+         "value": -2
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "silver": 2
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freporte/Olunea_Miltin.lua",
+     "npc": "Olunea Miltin",
+     "dialogue_overlap": 0.83,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 13922,
+         "name": "Snapped Pole",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 1
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": -1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -1
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 50
+       },
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Toala_Nehron.lua",
+     "npc": "Toala Nehron",
+     "dialogue_overlap": 0.85,
+     "handins": [
+      {
+       "line": 47,
+       "requires": [
+        {
+         "id": 13814,
+         "name": "L.S. Pouch",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13922,
+         "name": "Snapped Pole",
+         "random": true
+        },
+        {
+         "id": 13923,
+         "name": "Moggok's Right Eye",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 320,
+         "name": "Wolves of the North",
+         "value": 2
+        },
+        {
+         "id": 327,
+         "name": "Shamen of Justice",
+         "value": 2
+        },
+        {
+         "id": 328,
+         "name": "Merchants of Halas",
+         "value": 2
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 2
+        },
+        {
+         "id": 305,
+         "name": "Rogues of the White Rose",
+         "value": -2
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "silver": 2
+       },
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The stolen pouch doesn't exist in the world, so the quest can't be finished. Bronto's clue and the Fishing Pole reward are missing too."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "firiona/Bronto_Thudfoot.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "firiona/Lenka_Stoutheart.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "freporte/Bronto_Thudfoot.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lydl_Mastat",
+   "bucket": "MATCHED",
+   "title": "Lydl Mastat",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Lydl_Mastat",
+   "wiki_revision": 326912,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": null,
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Hemia Skemner",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lydl the Great",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freporte",
+      "highpass"
+     ],
+     "wiki_zones": [
+      "freporte",
+      "highpass"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Locked Book",
+     "db_ids": [
+      13863
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Opal Darkbriar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      296
+     ]
+    },
+    {
+     "name": "Arcane Scientists",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      220
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freporte/Lydl_the_Great.lua",
+     "npc": "Lydl the Great",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "freportw/Hemia_Skemner.lua",
+     "npc": "Hemia Skemner",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13863,
+         "name": "Locked Book",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 220,
+         "name": "Arcane Scientists",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 296,
+         "name": "Opal Darkbriar",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "copper": 9,
+        "silver": 9,
+        "gold": 5
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Lydl drops nothing, so the Locked Book that Hemia asks for can't be had."
+   }
+  },
+  {
+   "id": "wiki:Marr_Minnows_for_Palon",
+   "bucket": "MATCHED",
+   "title": "Marr Minnows for Palon",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Marr_Minnows_for_Palon",
+   "wiki_revision": 308982,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freportn"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A minnow",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Palon Deskeb",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rephas",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "qeytoqrg"
+     ],
+     "wiki_zones": [
+      "qeytoqrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tara Neklene",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "A Jar of Liquid",
+     "db_ids": [
+      13861
+     ]
+    },
+    {
+     "name": "Fish in a Jar",
+     "db_ids": [
+      13862
+     ]
+    },
+    {
+     "name": "Ration",
+     "db_ids": [
+      13007
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Arcane Scientists",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      220
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Opal Dark Briar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      296
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/a_minnow.lua",
+     "npc": "a minnow",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 4,
+       "requires": [
+        {
+         "id": 13861,
+         "name": "Jar of Liquid",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13861,
+         "name": "Jar of Liquid",
+         "random": true
+        },
+        {
+         "id": 13862,
+         "name": "Fish in a Jar",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": -2
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": 1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -2
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": -2
+        }
+       ],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Palon_Deskeb.lua",
+     "npc": "Palon Deskeb",
+     "dialogue_overlap": 0.71,
+     "handins": [
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 13862,
+         "name": "Fish in a Jar",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13002,
+         "name": "Torch",
+         "random": true
+        },
+        {
+         "id": 13007,
+         "name": "Ration",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The minnow can be caught and Palon gives an item, but he says nothing and gives none of the faction or coin."
+   }
+  },
+  {
+   "id": "wiki:Monk_Sash_Quests",
+   "bucket": "MATCHED",
+   "title": "Monk Sash Quests",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Monk_Sash_Quests",
+   "wiki_revision": 445771,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "rathemtn"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1-25 (progresses)",
+   "classes": "Monk",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "BoneCracker",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "causeway",
+      "najena"
+     ],
+     "wiki_zones": [
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ekeros",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "najena"
+     ],
+     "wiki_zones": [
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The guard captain",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "najena"
+     ],
+     "wiki_zones": [
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priest Amiaz",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "befallen"
+     ],
+     "wiki_zones": [
+      "befallen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rathyl",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "najena"
+     ],
+     "wiki_zones": [
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Reyia Beslin",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The Thaumaturgist",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "befallen"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Velan Torresk",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Orange Sash of Order",
+     "db_ids": [
+      10132
+     ]
+    },
+    {
+     "name": "Robe of the Lost Circle",
+     "db_ids": [
+      12256
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Orange Sash of Order",
+     "db_ids": [
+      10132
+     ]
+    },
+    {
+     "name": "Red Sash of Order",
+     "db_ids": [
+      10133
+     ]
+    },
+    {
+     "name": "White Training Sash",
+     "db_ids": [
+      10130
+     ]
+    },
+    {
+     "name": "Yellow Sash of Order",
+     "db_ids": [
+      10131
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Blackened Sapphire",
+     "db_ids": [
+      13238
+     ]
+    },
+    {
+     "name": "Blackened Wand",
+     "db_ids": [
+      13237
+     ]
+    },
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ]
+    },
+    {
+     "name": "Cutthroat Insignia Ring",
+     "db_ids": [
+      1903
+     ]
+    },
+    {
+     "name": "Deathfist Pawn Scalp",
+     "db_ids": [
+      13794
+     ]
+    },
+    {
+     "name": "Deathfist Slashed Belt",
+     "db_ids": [
+      13916
+     ]
+    },
+    {
+     "name": "Desert Tarantula Chitin",
+     "db_ids": [
+      20901
+     ]
+    },
+    {
+     "name": "Giant Snake Rattle",
+     "db_ids": [
+      13058
+     ]
+    },
+    {
+     "name": "Greater Lightstone",
+     "db_ids": [
+      10400
+     ]
+    },
+    {
+     "name": "Guard's Keyring",
+     "db_ids": [
+      20443
+     ]
+    },
+    {
+     "name": "Legionnaire's Bracer",
+     "db_ids": [
+      2299
+     ]
+    },
+    {
+     "name": "Snake Fang",
+     "db_ids": [
+      13067
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Ashen Order",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      361
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Silent Fist Clan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      309
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Reyia_Beslin.lua",
+     "npc": "Reyia Beslin",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 10400,
+         "name": "Greater Lightstone",
+         "qty": 1
+        },
+        {
+         "id": 1903,
+         "name": "Cutthroat Insignia Ring",
+         "qty": 1
+        },
+        {
+         "id": 2299,
+         "name": "Legionnaire's Bracer",
+         "qty": 1
+        },
+        {
+         "id": 10131,
+         "name": "Yellow Sash of Order",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10132,
+         "name": "Orange Sash of Order"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 3
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 3
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 3
+        }
+       ],
+       "exp": 300,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13237,
+         "name": "Blackened Wand",
+         "qty": 1
+        },
+        {
+         "id": 13238,
+         "name": "Blackened Sapphire",
+         "qty": 1
+        },
+        {
+         "id": 10132,
+         "name": "Orange Sash of Order",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10133,
+         "name": "Red Sash of Order"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 4
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 4
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 4
+        }
+       ],
+       "exp": 400,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportw/Velan_Torresk.lua",
+     "npc": "Velan Torresk",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13794,
+         "name": "Deathfist Pawn Scalp",
+         "qty": 2
+        },
+        {
+         "id": 13067,
+         "name": "Snake Fang",
+         "qty": 1
+        },
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10130,
+         "name": "White Training Sash"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 2
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 2
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 2
+        }
+       ],
+       "exp": 500,
+       "faction_gate": [
+        "< 4"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 10130,
+         "name": "White Training Sash",
+         "qty": 1
+        },
+        {
+         "id": 13058,
+         "name": "Giant Snake Rattle",
+         "qty": 1
+        },
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 1
+        },
+        {
+         "id": 20901,
+         "name": "Desert Tarantula Chitin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10131,
+         "name": "Yellow Sash of Order"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 5
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 5
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 5
+        }
+       ],
+       "exp": 750,
+       "faction_gate": [
+        "< 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "rathemtn/Brother_Zephyl.pl",
+     "npc": "Brother Zephyl",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 12256,
+         "name": "Robe of the Lost Circle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10133,
+         "name": "Red Sash of Order"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "All four sashes can be earned, but Velan never says what he wants for the white and yellow ones, and the faction checks are wrong."
+   }
+  },
+  {
+   "id": "wiki:Muffin_for_Pandos",
+   "bucket": "MATCHED",
+   "title": "Muffin for Pandos",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Muffin_for_Pandos",
+   "wiki_revision": 387176,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Pandos Flintside",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Pincia Brownloe",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Muffin",
+     "db_ids": [
+      13014,
+      13487
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Soldiers of Tunare",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      310
+     ]
+    },
+    {
+     "name": "Crushbone Orcs",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      234
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Pandos_Flintside.lua",
+     "npc": "Pandos Flintside",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 13014,
+         "name": "Muffin",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13014,
+         "name": "Muffin",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13014,
+         "name": "Muffin",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13014,
+         "name": "Muffin",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Muffins give faction and experience, but the bakery trip is broken: Pandos walks out to the west gate and never comes back."
+   }
+  },
+  {
+   "id": "wiki:Orc_Vest",
+   "bucket": "MATCHED",
+   "title": "Orc Vest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Orc_Vest",
+   "wiki_revision": 461803,
+   "start_zones": [
+    "gfaydark",
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "crushbone",
+    "ecommons",
+    "lfaydark",
+    "misty",
+    "nro"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 12,
+   "min_level_text": "12",
+   "classes": "Bard, Cleric, Paladin, Ranger, Rogue, Shadow Knight, Shaman, Warrior",
+   "required_faction": "Indifferent or better",
+   "npcs": [
+    {
+     "name": "Linadian",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw",
+      "gfaydark"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Centurion",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "commons",
+      "crushbone",
+      "ecommons",
+      "freporte",
+      "freportw",
+      "gfaydark",
+      "lfaydark",
+      "misty",
+      "sro"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "crushbone",
+      "gfaydark",
+      "lfaydark",
+      "misty",
+      "nro"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Legionnaire",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "crushbone",
+      "ecommons",
+      "lfaydark",
+      "misty"
+     ],
+     "wiki_zones": [
+      "commons",
+      "crushbone",
+      "ecommons",
+      "lfaydark",
+      "misty"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Crushbone Belt",
+     "db_ids": [
+      13318
+     ]
+    },
+    {
+     "name": "Crushbone Shoulderpads",
+     "db_ids": [
+      13319
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Deathfist Shoulderpads",
+     "db_ids": [
+      13917
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Deathfist Slashed Belt",
+     "db_ids": [
+      13916
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Banded Orc Vest",
+     "db_ids": [
+      12187
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Anti-Mage",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      5002
+     ]
+    },
+    {
+     "name": "Kelethin Merchants",
+     "change": "better",
+     "amount": 5,
+     "db_ids": [
+      276
+     ]
+    },
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "Emerald Warriors",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      326
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Linadian.lua",
+     "npc": "Linadian",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13917,
+         "name": "Deathfist Shoulderpads",
+         "qty": 2
+        },
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12187,
+         "name": "Banded Orc Vest"
+        }
+       ],
+       "factions": [
+        {
+         "id": 276,
+         "name": "Kelethin Merchants",
+         "value": 1
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 1
+        },
+        {
+         "id": 326,
+         "name": "Emerald Warriors",
+         "value": 1
+        },
+        {
+         "id": 5002,
+         "name": "Anti-Mage",
+         "value": 1
+        }
+       ],
+       "exp": 150,
+       "requires_coin": {
+        "gold": 10
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 13319,
+         "name": "Crushbone Shoulderpads",
+         "qty": 2
+        },
+        {
+         "id": 13318,
+         "name": "Crushbone Belt",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12187,
+         "name": "Banded Orc Vest"
+        }
+       ],
+       "factions": [
+        {
+         "id": 276,
+         "name": "Kelethin Merchants",
+         "value": 1
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 1
+        },
+        {
+         "id": 326,
+         "name": "Emerald Warriors",
+         "value": 1
+        },
+        {
+         "id": 5002,
+         "name": "Anti-Mage",
+         "value": 1
+        }
+       ],
+       "exp": 150,
+       "requires_coin": {
+        "gold": 10
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "gfaydark/Linadian.lua",
+     "npc": "Linadian",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13917,
+         "name": "Deathfist Shoulderpads",
+         "qty": 2
+        },
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12187,
+         "name": "Banded Orc Vest"
+        }
+       ],
+       "factions": [
+        {
+         "id": 276,
+         "name": "Kelethin Merchants",
+         "value": 1
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 1
+        },
+        {
+         "id": 326,
+         "name": "Emerald Warriors",
+         "value": 1
+        },
+        {
+         "id": 5002,
+         "name": "Anti-Mage",
+         "value": 1
+        }
+       ],
+       "exp": 150,
+       "requires_coin": {
+        "gold": 10
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 13319,
+         "name": "Crushbone Shoulderpads",
+         "qty": 2
+        },
+        {
+         "id": 13318,
+         "name": "Crushbone Belt",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12187,
+         "name": "Banded Orc Vest"
+        }
+       ],
+       "factions": [
+        {
+         "id": 276,
+         "name": "Kelethin Merchants",
+         "value": 1
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 1
+        },
+        {
+         "id": 326,
+         "name": "Emerald Warriors",
+         "value": 1
+        },
+        {
+         "id": 5002,
+         "name": "Anti-Mage",
+         "value": 1
+        }
+       ],
+       "exp": 150,
+       "requires_coin": {
+        "gold": 10
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/10202.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "gfaydark/orc_centurion.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Red_Wine_to_Lady_Shae",
+   "bucket": "MATCHED",
+   "title": "Red Wine to Lady Shae",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Red_Wine_to_Lady_Shae",
+   "wiki_revision": 395786,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Dyllin Starsine",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lady Shae",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Red Wine",
+     "db_ids": [
+      13030
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "FelGuard",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      156
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Lady_Shae.lua",
+     "npc": "Lady Shae",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Four red wines give the Dyllin story, Fel Guard faction and experience, as on the wiki."
+   }
+  },
+  {
+   "id": "wiki:Reserve_Militia",
+   "bucket": "MATCHED",
+   "title": "Reserve Militia",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Reserve_Militia",
+   "wiki_revision": 166913,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Melee",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Armorer Dellin",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Guard Valon",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sir Lucan",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Reserve Militia Tunic",
+     "db_ids": [
+      3097
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Militia Armory Token",
+     "db_ids": [
+      12273
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Armorer_Dellin.lua",
+     "npc": "Armorer Dellin",
+     "dialogue_overlap": 0.86,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 12273,
+         "name": "Militia Armory Token",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3097,
+         "name": "Reserve Militia Tunic"
+        }
+       ],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 10
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": -30
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -30
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The token gives the Reserve Militia Tunic, but Dellin takes it at any faction."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "commons/Guard_Valon.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Sir Lucan"
+   ]
+  },
+  {
+   "id": "wiki:The_Test_of_the_Green_and_Blue",
+   "bucket": "MATCHED",
+   "title": "The Test of the Green and Blue",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "The_Test_of_the_Green_and_Blue",
+   "wiki_revision": 457979,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cain Darkmoore",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bunker Battle Blade",
+     "db_ids": [
+      5369
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Bunker Battle Blade"
+   ],
+   "scripts": [
+    {
+     "path": "freportw/Cain_Darkmoore.lua",
+     "npc": "Cain Darkmoore",
+     "dialogue_overlap": 0.63,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "The wiki says this test was withdrawn early in classic, and Cain's own text says no blades are left, so there is nothing to hand in here."
+   }
+  },
+  {
+   "id": "wiki:The_Traitor",
+   "bucket": "MATCHED",
+   "title": "The Traitor",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Traitor",
+   "wiki_revision": 398503,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Guard Alayle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sir Lucan D`Lere",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Slashed Militia Tunic",
+     "db_ids": [
+      13926
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Sir_Lucan_D-Lere.lua",
+     "npc": "Sir Lucan D-Lere",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 50,
+       "requires": [
+        {
+         "id": 13926,
+         "name": "Slashed Militia Tunic",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 10
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": -40
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -40
+        }
+       ],
+       "exp": 7500,
+       "gives_coin": {
+        "platinum": 7
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish: kill Guard Alayle, hand his tunic to Sir Lucan, get coin, experience and the four faction changes."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freportw/#Sir_Lucan_D-Lere.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "freportw/Guard_Alayle.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "unmapped_zone_text": [
+    "Message Intercept"
+   ]
+  },
+  {
+   "id": "wiki:The_Treant_Fists",
+   "bucket": "MATCHED",
+   "title": "The Treant Fists",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Treant_Fists",
+   "wiki_revision": 451129,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "beholder",
+    "kerraridge",
+    "misty",
+    "runnyeye",
+    "tox"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 25,
+   "min_level_text": "25+",
+   "classes": "Monk",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A banished kerran",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kerraridge"
+     ],
+     "wiki_zones": [
+      "kerraridge"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Goblin Captain",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "runnyeye"
+     ],
+     "wiki_zones": [
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Goblin Shaman",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "misty",
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Goblin Warrior",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "butcher",
+      "lakeofillomen",
+      "lavastorm",
+      "misty",
+      "najena",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "lavastorm",
+      "misty",
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mooto",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw bonemender",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "runnyeye"
+     ],
+     "wiki_zones": [
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw Mindripper",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "runnyeye"
+     ],
+     "wiki_zones": [
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Puab Closk",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Box of Cat Bones",
+     "db_ids": [
+      12371
+     ]
+    },
+    {
+     "name": "Box With Pawprints",
+     "db_ids": [
+      17985
+     ]
+    },
+    {
+     "name": "Puab's Token",
+     "db_ids": [
+      12369
+     ]
+    },
+    {
+     "name": "Tattered Parchment",
+     "db_ids": [
+      28055
+     ]
+    },
+    {
+     "name": "Treant Fists",
+     "db_ids": [
+      12344
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "A Box of Cat Bones",
+     "db_ids": [
+      12371
+     ]
+    },
+    {
+     "name": "Box With Pawprints",
+     "db_ids": [
+      17985
+     ]
+    },
+    {
+     "name": "Puab's Token",
+     "db_ids": [
+      12369
+     ]
+    },
+    {
+     "name": "Tattered Parchment",
+     "db_ids": [
+      28055
+     ]
+    },
+    {
+     "name": "Treant Fists",
+     "db_ids": [
+      12344
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Cat Skull Cap",
+     "db_ids": [
+      12372
+     ]
+    },
+    {
+     "name": "Fractured Femur",
+     "db_ids": [
+      12195,
+      12373
+     ]
+    },
+    {
+     "name": "Humerus Handled Mace",
+     "db_ids": [
+      12375
+     ]
+    },
+    {
+     "name": "Ribcage Chest Armor",
+     "db_ids": [
+      12374
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Puab_Closk.lua",
+     "npc": "Puab Closk",
+     "dialogue_overlap": 0.84,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 28055,
+         "name": "Tattered Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12344,
+         "name": "Treant Fists"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 5
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 5
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kerraridge/a_banished_Kerran.pl",
+     "npc": "a banished Kerran",
+     "dialogue_overlap": 0.79,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 12369,
+         "name": "Puab's Token",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17985,
+         "name": "Box With Pawprints"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 12371,
+         "name": "Box of Cat Bones",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28055,
+         "name": "Tattered Parchment"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Every hand-in and the box work, but Puab never mentions the treant fists and the wiki's phrase gets no answer."
+   }
+  },
+  {
+   "id": "wiki:Toxdil's_Poison",
+   "bucket": "MATCHED",
+   "title": "Toxdil's Poison",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Toxdil's_Poison",
+   "wiki_revision": 458765,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "ecommons"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Toxdil",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Snake Venom",
+     "db_ids": [
+      14016
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Toxdil.lua",
+     "npc": "Toxdil",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 14017,
+         "name": "Snake Venom Sac",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 14016,
+         "name": "Snake Venom"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "requires_coin": {
+        "gold": 20
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: two snake venom sacs and 20 gold give Snake Venom and experience."
+   }
+  },
+  {
+   "id": "wiki:Weapons_Delivery",
+   "bucket": "MATCHED",
+   "title": "Weapons Delivery",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Weapons_Delivery",
+   "wiki_revision": 476942,
+   "start_zones": [
+    "freportw"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "ecommons",
+    "freportn"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 9,
+   "min_level_text": "9+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Groflah Steadirt",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freporte",
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Larn Brugal",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Larn Burgal"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Weaponsmith",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "ecommons"
+     ],
+     "wiki_zones": [
+      "ecommons"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Raw Short Sword 1",
+     "db_ids": [
+      12241
+     ]
+    },
+    {
+     "name": "Raw Short Sword 2",
+     "db_ids": [
+      12242
+     ]
+    },
+    {
+     "name": "Raw Short Sword 3",
+     "db_ids": [
+      12243
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Groflah's Stoutbite",
+     "db_ids": [
+      5418
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Raw Short Sword 4",
+     "db_ids": [
+      12244
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Death Fist Orcs",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      375,
+      5026
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Ashen Order",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      361
+     ]
+    },
+    {
+     "name": "Commons Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      346
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportw/Larn_Brugal.lua",
+     "npc": "Larn Brugal",
+     "dialogue_overlap": 0.75,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 12241,
+         "name": "Raw Short Sword 1",
+         "qty": 1
+        },
+        {
+         "id": 12242,
+         "name": "Raw Short Sword 2",
+         "qty": 1
+        },
+        {
+         "id": 12243,
+         "name": "Raw Short Sword 3",
+         "qty": 1
+        },
+        {
+         "id": 12244,
+         "name": "Raw Short Sword 4",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5418,
+         "name": "Groflah's Stoutbite"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "None of the four raw swords exists in the world, and Groflah's two steps are missing, so Groflah's Stoutbite can't be earned."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/Groflah_Steadirt.lua",
+     "kind": "handin",
+     "handins": 5,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "freportn/Groflah_Steadirt.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": 0.19
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Arinna_Trueblade",
+   "bucket": "REPO_ONLY",
+   "title": "Arinna Trueblade (freportw)",
+   "script": "freportw/Arinna_Trueblade.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Arinna_Trueblade",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9940,
+     "name": "Jagged Blade of the Steel Warrior"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9100,
+     "name": "Arinna_Trueblade",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 9919,
+       "name": "Pristine Giant Scarab Leg",
+       "qty": 1
+      },
+      {
+       "id": 9918,
+       "name": "Greater Cat Paw",
+       "qty": 1
+      },
+      {
+       "id": 9923,
+       "name": "Vial of Smoke",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9940,
+       "name": "Jagged Blade of the Steel Warrior"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Steel Warriors newbie armor and the Jagged Blade. Both work in full, but the armor is made from parts the wiki marks \"not classic\". Remove it."
+   }
+  },
+  {
+   "id": "repo:freportw/Cain_Darkmoore",
+   "bucket": "REPO_ONLY",
+   "title": "Cain Darkmoore (freportw)",
+   "script": "freportw/Cain_Darkmoore.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Deathfist_Slashed_Belts",
+    "The_Test_of_the_Green_and_Blue"
+   ],
+   "wiki_npc_page": "Cain_Darkmoore",
+   "wiki_npc_page_quests": [
+    "Deathfist_Slashed_Belts",
+    "The_Test_of_the_Green_and_Blue"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9092,
+     "name": "Cain_Darkmoore",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 18748,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13572,
+       "name": "Dirty Training Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 100
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 20
+      },
+      {
+       "id": 230,
+       "name": "Corrupt Qeynos Guards",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 20
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Steel Warriors in Freeport: the new warrior's note gives the Dirty Training Tunic. It works; the wiki has no page for it."
+   }
+  },
+  {
+   "id": "repo:freportw/Exterminator_Qalantir",
+   "bucket": "REPO_ONLY",
+   "title": "Exterminator Qalantir (freportw)",
+   "script": "freportw/Exterminator_Qalantir.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9128,
+     "name": "Exterminator_Qalantir",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 13071,
+       "name": "Rat Whiskers",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": 1
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": 1
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": -1
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": -1
+      }
+     ],
+     "exp": 50,
+     "gives_coin": {
+      "copper": 1,
+      "silver": 2,
+      "gold": 1
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Four Rat Whiskers give coin, faction and experience. It works; the wiki has no quest for it."
+   }
+  },
+  {
+   "id": "repo:freportw/Guard_Alayle",
+   "bucket": "REPO_ONLY",
+   "title": "Guard Alayle (freportw)",
+   "script": "freportw/Guard_Alayle.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Guard_Alayle",
+   "wiki_npc_page_quests": [
+    "The_Traitor",
+    "Zimel's_Blades_(SoulFire)"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 18818,
+     "name": "Tattered Flier"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9026,
+     "name": "Guard_Alayle",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 9135,
+     "name": "Guard_Alayle",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 9141,
+     "name": "Guard_Alayle",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [
+      {
+       "id": 18817,
+       "name": "Sealed Letter",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 18818,
+       "name": "Tattered Flier"
+      }
+     ],
+     "factions": [
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 1
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 1
+      },
+      {
+       "id": 230,
+       "name": "Corrupt Qeynos Guards",
+       "value": -1
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -1
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 1
+      }
+     ],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "unique_spawn",
+       "npc_id": 9143
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "This is the Alayle step of wiki:Zimel's_Blades_(SoulFire). The letter gives the flier, but the scene in which he is found out and attacked never plays."
+   },
+   "chain_links": [
+    {
+     "item_id": 18818,
+     "to": "freporte/Groflah_Steadirt.lua"
+    },
+    {
+     "item_id": 18818,
+     "to": "freporte/Netuk_Phenzon.lua"
+    },
+    {
+     "item_id": 18818,
+     "to": "freportn/Groflah_Steadirt.lua"
+    },
+    {
+     "item_id": 18818,
+     "to": "freportn/Kalatrina_Plossen.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Guard_Jup",
+   "bucket": "REPO_ONLY",
+   "title": "Guard Jup (freportw)",
+   "script": "freportw/Guard_Jup.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Guard_Jup",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 54024,
+     "name": "Twisted Silver Torque"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9033,
+     "name": "Guard_Jup",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 54010,
+       "name": "Militia Box of Seals",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 54024,
+       "name": "Twisted Silver Torque"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: seals from the pirates of Broken Skull Rock, which came with the Legacy of Ykesha zones. It can't be finished here. Remove it."
+   }
+  },
+  {
+   "id": "repo:freportw/Joffin_Sinclay",
+   "bucket": "REPO_ONLY",
+   "title": "Joffin Sinclay (freportw)",
+   "script": "freportw/Joffin_Sinclay.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Joffin_Sinclay",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9093,
+     "name": "Joffin_Sinclay",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Only offers a task, and tasks don't exist in the Trilogy client. Remove the script; the NPC itself is classic."
+   }
+  },
+  {
+   "id": "repo:freportw/Klom_Jysun",
+   "bucket": "REPO_ONLY",
+   "title": "Klom Jysun (freportw)",
+   "script": "freportw/Klom_Jysun.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9939,
+     "name": "Kloms Brass Knuckles"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9085,
+     "name": "Klom_Jysun",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 9934,
+       "name": "Kloms Blessed Headband",
+       "qty": 1
+      },
+      {
+       "id": 9920,
+       "name": "Orc Toes",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 9939,
+       "name": "Kloms Brass Knuckles"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Stonehand newbie armor for monks and the stolen headband. The headband works, the armor can't be started. The wiki marks the NPC and the armor \"not classic\". Remove it."
+   }
+  },
+  {
+   "id": "repo:freportw/Lorme_Tredore",
+   "bucket": "REPO_ONLY",
+   "title": "Lorme Tredore (freportw)",
+   "script": "freportw/Lorme_Tredore.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Fleshy_Orbs"
+   ],
+   "wiki_npc_page": "Lorme_Tredore",
+   "wiki_npc_page_quests": [
+    "Fleshy_Orbs"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9078,
+     "name": "Lorme_Tredore",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [
+      {
+       "id": 18740,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13559,
+       "name": "Used Violet Robe*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 220,
+       "name": "Arcane Scientists",
+       "value": 100
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 25
+      },
+      {
+       "id": 296,
+       "name": "Opal Darkbriar",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Arcane Scientists for magicians: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster."
+   },
+   "chain_links": [
+    {
+     "item_id": 13951,
+     "from": "qeynos2/Priestess_Caulria.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Lythe_Songbird",
+   "bucket": "REPO_ONLY",
+   "title": "Lythe Songbird (freportw)",
+   "script": "freportw/Lythe_Songbird.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9146,
+     "name": "Lythe_Songbird",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 9590,
+       "name": "Notice to Cease and Desist",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of the rogue's epic 1.5. The NPC never spawns, so nothing happens. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 9590,
+     "from": "overthere/Inem_R-Ker.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Opal_Darkbriar",
+   "bucket": "REPO_ONLY",
+   "title": "Opal Darkbriar (freportw)",
+   "script": "freportw/Opal_Darkbriar.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Opal_Darkbriar",
+   "wiki_npc_page_quests": [
+    "Guild_Summons_-_Dismal_Rage_Necromancer",
+    "The_Burning_Dead"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9073,
+     "name": "Opal_Darkbriar",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [
+      {
+       "id": 18739,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13558,
+       "name": "Patched Violet Robe*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 220,
+       "name": "Arcane Scientists",
+       "value": 100
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 25
+      },
+      {
+       "id": 296,
+       "name": "Opal Darkbriar",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Arcane Scientists for wizards: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster."
+   }
+  },
+  {
+   "id": "repo:freportw/Puab_Closk",
+   "bucket": "REPO_ONLY",
+   "title": "Puab Closk (freportw)",
+   "script": "freportw/Puab_Closk.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "The_Treant_Fists"
+   ],
+   "wiki_npc_page": "Puab_Closk",
+   "wiki_npc_page_quests": [
+    "The_Treant_Fists"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9086,
+     "name": "Puab_Closk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 18746,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13507,
+       "name": "Torn Cloth Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 361,
+       "name": "Ashen Order",
+       "value": 100
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 15
+      },
+      {
+       "id": 309,
+       "name": "Silent Fist Clan",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Ashen Order: the new monk's note gives the Torn Cloth Tunic, faction and experience. It works; the wiki has only the Qeynos version."
+   },
+   "chain_links": [
+    {
+     "item_id": 28055,
+     "from": "kerraridge/a_banished_Kerran.pl"
+    },
+    {
+     "item_id": 28055,
+     "from": "steamfont/Yendar_Starpyre.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Romiak_Jusathorn",
+   "bucket": "REPO_ONLY",
+   "title": "Romiak Jusathorn (freportw)",
+   "script": "freportw/Romiak_Jusathorn.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Romiak_Jusathorn",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9069,
+     "name": "Romiak_Jusathorn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [
+      {
+       "id": 18741,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13560,
+       "name": "Old Violet Robe*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 220,
+       "name": "Arcane Scientists",
+       "value": 100
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 25
+      },
+      {
+       "id": 296,
+       "name": "Opal Darkbriar",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Arcane Scientists for enchanters: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster."
+   }
+  },
+  {
+   "id": "repo:freportw/Shana_Liskia",
+   "bucket": "REPO_ONLY",
+   "title": "Shana Liskia (freportw)",
+   "script": "freportw/Shana_Liskia.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9938,
+     "name": "Dagger of the Academy"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9068,
+     "name": "Shana_Liskia",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 9917,
+       "name": "Greater Cat Tooth",
+       "qty": 2
+      },
+      {
+       "id": 9933,
+       "name": "Shanas Necklace",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9938,
+       "name": "Dagger of the Academy"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Arcane Scientists newbie armor and the Dagger of the Academy. Both can be done, though the bracer's instructions miss an ingredient. Remove it."
+   }
+  },
+  {
+   "id": "repo:freportw/Sir_Lucan_D-Lere",
+   "bucket": "REPO_ONLY",
+   "title": "Sir Lucan D-Lere (freportw)",
+   "script": "freportw/Sir_Lucan_D-Lere.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Message_Intercept",
+    "The_Traitor"
+   ],
+   "wiki_npc_page": "Sir_Lucan_Dlere",
+   "wiki_npc_page_quests": [
+    "Message_Intercept",
+    "The_Traitor",
+    "Zimel's_Blades_(SoulFire)"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 9018,
+     "name": "Sir_Lucan_D`Lere",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 42,
+     "requires": [
+      {
+       "id": 18822,
+       "name": "Note",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": 10
+      },
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": -20
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": -20
+      }
+     ],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "This is the Sir Lucan ending of the wiki quest Message Intercept. The hand-in works and leads to The Traitor."
+   }
+  },
+  {
+   "id": "repo:freportw/Taxonomist_Darwin_Grisk",
+   "bucket": "REPO_ONLY",
+   "title": "Taxonomist Darwin Grisk (freportw)",
+   "script": "freportw/Taxonomist_Darwin_Grisk.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 63050,
+     "name": "Bonebite"
+    },
+    {
+     "id": 63051,
+     "name": "Signet of Grisk"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 9055,
+     "name": "Taxonomist_Darwin_Grisk",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 63009,
+       "name": "Warded Luggald Samples",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 25,
+     "requires": [
+      {
+       "id": 63010,
+       "name": "Chest of Luggald Samples",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 27,
+     "requires": [
+      {
+       "id": 63015,
+       "name": "Fleshless Heart",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 63050,
+       "name": "Bonebite"
+      },
+      {
+       "id": 63051,
+       "name": "Signet of Grisk"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has no files for. The NPC never spawns, so players don't meet it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Assist_the_Great_Xelha",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Behead_the_Freeport_Militia",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Corrupt_Guards_(Cleric_version)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Errand_for_Tonmerk",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Errand_for_Wolten",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Fleshy_Orbs",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Lorme_Tredore.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Gem_Inlaid_Gauntlets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Hollow_Skull_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Hyrill_Pon.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Message_Intercept",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Sir_Lucan_D-Lere.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monks_of_The_Whistling_Fist",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "southkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Note_for_Janam",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Janam_Rekish.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Note_for_Rebby",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Rebby_Willend.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Paladin_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "fearplane"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "freportw/Joshua.lua",
+    "freportw/peasant_woman.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Quellious_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Glyssa_Sonshaw.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rain_Caller_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Jyle_Windshot.lua",
+    "freportw/Ping_Fuzzlecutter.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Toxdil.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Sentry_Xyrin_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oot"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Tergon's_Spellbook_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Acolyte",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Bones_of_Darak_Lightforge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "beholder"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Ping_Fuzzlecutter.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Burning_Dead",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Reyia_Beslin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Trueshot_Longbow_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Jyle_Windshot.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tunic_of_Ridossan_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/Driana_Poxsbourne.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Zimel's_Blades_(SoulFire)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportw/a_prisoner.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "freportw/#Sir_Lucan_D-Lere.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sir Lucan D-Lere",
+   "npcs": [
+    {
+     "id": 9147,
+     "name": "#Sir_Lucan_D`Lere",
+     "level": 48,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Arinna_Trueblade.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Arinna Trueblade",
+   "npcs": [
+    {
+     "id": 9100,
+     "name": "Arinna_Trueblade",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "boots",
+    "bracer",
+    "breastplate",
+    "final task",
+    "gauntlets",
+    "greaves",
+    "hail",
+    "helm",
+    "ready to begin",
+    "warrior"
+   ],
+   "refs": {
+    "item_ids": [
+     9918,
+     9919,
+     9923,
+     9940,
+     17262,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Armorer_Dellin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Armorer Dellin",
+   "npcs": [
+    {
+     "id": 9007,
+     "name": "Armorer_Dellin",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     336,
+     362
+    ],
+    "item_ids": [
+     3097,
+     12273
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Reserve_Militia"
+   ]
+  },
+  {
+   "path": "freportw/Boomba_the_Big.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Boomba the Big",
+   "npcs": [
+    {
+     "id": 9126,
+     "name": "Boomba_the_Big",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Brena_Donyld.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brena Donyld",
+   "npcs": [
+    {
+     "id": 9094,
+     "name": "Brena_Donyld",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Brina_Foxtripper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brina Foxtripper",
+   "npcs": [
+    {
+     "id": 9096,
+     "name": "Brina_Foxtripper",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Brother_Jentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brother Jentry",
+   "npcs": [
+    {
+     "id": 9024,
+     "name": "Brother_Jentry",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Cain_Darkmoore.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Cain Darkmoore",
+   "npcs": [
+    {
+     "id": 9092,
+     "name": "Cain_Darkmoore",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "bigger problem",
+    "clan deathfist",
+    "green and blue",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     262,
+     281,
+     311,
+     330
+    ],
+    "item_ids": [
+     13572,
+     13916,
+     18748
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Deathfist_Slashed_Belts",
+    "The_Test_of_the_Green_and_Blue"
+   ]
+  },
+  {
+   "path": "freportw/Captain_Hazran.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Hazran",
+   "npcs": [
+    {
+     "id": 9109,
+     "name": "Captain_Hazran",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 39
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 46
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "clan deathfist",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     311,
+     330
+    ],
+    "item_ids": [
+     13916
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Deathfist_Slashed_Belts"
+   ]
+  },
+  {
+   "path": "freportw/Deathfist_Pawn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Deathfist Pawn",
+   "npcs": [
+    {
+     "id": 9130,
+     "name": "Deathfist_Pawn",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Dooly_Jonkers.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Dooly Jonkers",
+   "npcs": [
+    {
+     "id": 9076,
+     "name": "Dooly_Jonkers",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "retlon brenclog"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Driana_Poxsbourne.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Driana Poxsbourne",
+   "npcs": [
+    {
+     "id": 9013,
+     "name": "Driana_Poxsbourne",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "lyris moonbane sent me"
+   ],
+   "refs": {
+    "faction_ids": [
+     221,
+     230,
+     262,
+     296,
+     341
+    ],
+    "item_ids": [
+     1793,
+     1797
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Tunic_of_Ridossan_Quest"
+   ]
+  },
+  {
+   "path": "freportw/Exterminator_Qalantir.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Exterminator Qalantir",
+   "npcs": [
+    {
+     "id": 9128,
+     "name": "Exterminator_Qalantir",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     336,
+     362
+    ],
+    "item_ids": [
+     13071
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Ginehl_Wiquar.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Ginehl Wiquar",
+   "npcs": [
+    {
+     "id": 9127,
+     "name": "Ginehl_Wiquar",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 60
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     41000
+    ]
+   },
+   "api_calls": {
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::say": 4,
+    "quest::setglobal": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Glyssa_Sonshaw.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Glyssa Sonshaw",
+   "npcs": [
+    {
+     "id": 9067,
+     "name": "Glyssa_Sonshaw",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     1772,
+     1779,
+     14585
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Quellious_Symbol_Quests"
+   ]
+  },
+  {
+   "path": "freportw/Guard_Alayle.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Guard Alayle",
+   "npcs": [
+    {
+     "id": 9026,
+     "name": "Guard_Alayle",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 9135,
+     "name": "Guard_Alayle",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 9141,
+     "name": "Guard_Alayle",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "truth is good"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     262,
+     281,
+     311,
+     330
+    ],
+    "grid_ids": [
+     103
+    ],
+    "item_ids": [
+     18817,
+     18818
+    ],
+    "npc_ids": [
+     9143
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 1,
+    "eq.unique_spawn": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Bonlo.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Bonlo",
+   "npcs": [
+    {
+     "id": 9034,
+     "name": "Guard_Bonlo",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Corpillius.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Corpillius",
+   "npcs": [
+    {
+     "id": 9036,
+     "name": "Guard_Corpillius",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 9136,
+     "name": "Guard_Corpillius",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 9140,
+     "name": "Guard_Corpillius",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Cozak.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Cozak",
+   "npcs": [
+    {
+     "id": 9020,
+     "name": "Guard_Cozak",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 9134,
+     "name": "Guard_Cozak",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Doolin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Doolin",
+   "npcs": [
+    {
+     "id": 9108,
+     "name": "Guard_Doolin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Drazden.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Drazden",
+   "npcs": [
+    {
+     "id": 9025,
+     "name": "Guard_Drazden",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Dungwatch.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Dungwatch",
+   "npcs": [
+    {
+     "id": 9152,
+     "name": "Guard_Dungwatch",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Effel.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Effel",
+   "npcs": [
+    {
+     "id": 9030,
+     "name": "Guard_Effel",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Fikus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Fikus",
+   "npcs": [
+    {
+     "id": 9023,
+     "name": "Guard_Fikus",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Fralldo.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Fralldo",
+   "npcs": [
+    {
+     "id": 9032,
+     "name": "Guard_Fralldo",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Gollus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Gollus",
+   "npcs": [
+    {
+     "id": 9107,
+     "name": "Guard_Gollus",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Greedin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Greedin",
+   "npcs": [
+    {
+     "id": 9021,
+     "name": "Guard_Greedin",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Hiron.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Hiron",
+   "npcs": [
+    {
+     "id": 9031,
+     "name": "Guard_Hiron",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Hrakin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Hrakin",
+   "npcs": [
+    {
+     "id": 9019,
+     "name": "Guard_Hrakin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Imillin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Imillin",
+   "npcs": [
+    {
+     "id": 9017,
+     "name": "Guard_Imillin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Inofus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Inofus",
+   "npcs": [
+    {
+     "id": 9016,
+     "name": "Guard_Inofus",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Jacsen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Jacsen",
+   "npcs": [
+    {
+     "id": 9125,
+     "name": "Guard_Jacsen",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Jendl.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Jendl",
+   "npcs": [
+    {
+     "id": 9037,
+     "name": "Guard_Jendl",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Jup.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Guard Jup",
+   "npcs": [
+    {
+     "id": 9033,
+     "name": "Guard_Jup",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 28
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 43
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 50
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "duty",
+    "hail",
+    "mission",
+    "reward",
+    "vermin"
+   ],
+   "refs": {
+    "item_ids": [
+     17174,
+     54010,
+     54024
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Kroon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kroon",
+   "npcs": [
+    {
+     "id": 9014,
+     "name": "Guard_Kroon",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Ledshin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Ledshin",
+   "npcs": [
+    {
+     "id": 9029,
+     "name": "Guard_Ledshin",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Lithnon.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Guard Lithnon",
+   "npcs": [
+    {
+     "id": 9106,
+     "name": "Guard_Lithnon",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 13
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 28
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     9026,
+     9135,
+     9141
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "eq.attack_npc_type": 3,
+    "eq.get_entity_list": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Mizraen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Mizraen",
+   "npcs": [
+    {
+     "id": 9015,
+     "name": "Guard_Mizraen",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Munden.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Munden",
+   "npcs": [
+    {
+     "id": 9124,
+     "name": "Guard_Munden",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Guard_Ogo.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Ogo",
+   "npcs": [
+    {
+     "id": 9022,
+     "name": "Guard_Ogo",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Hemia_Skemner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hemia Skemner",
+   "npcs": [
+    {
+     "id": 9071,
+     "name": "Hemia_Skemner",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "fellow scientist",
+    "hail",
+    "lydl mastat",
+    "teach lydl a lesson"
+   ],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     13863
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Lydl_Mastat"
+   ]
+  },
+  {
+   "path": "freportw/Hollish_Tnoops.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hollish Tnoops",
+   "npcs": [
+    {
+     "id": 9144,
+     "name": "Hollish_Tnoops",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Hyrill_Pon.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hyrill Pon",
+   "npcs": [
+    {
+     "id": 9060,
+     "name": "Hyrill_Pon",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     0,
+     281,
+     330,
+     346,
+     362
+    ],
+    "item_ids": [
+     18010
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hollow_Skull_Quest"
+   ]
+  },
+  {
+   "path": "freportw/Janam_Rekish.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Janam Rekish",
+   "npcs": [
+    {
+     "id": 9116,
+     "name": "Janam_Rekish",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     18015,
+     18016
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Note_for_Janam"
+   ]
+  },
+  {
+   "path": "freportw/Joffin_Sinclay.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Joffin Sinclay",
+   "npcs": [
+    {
+     "id": 9093,
+     "name": "Joffin_Sinclay",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "task"
+   ],
+   "refs": {
+    "task_ids": [
+     137
+    ]
+   },
+   "api_calls": {
+    "quest::istaskactive": 1,
+    "quest::say": 2,
+    "quest::taskselector": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Joshua.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Joshua",
+   "npcs": [
+    {
+     "id": 9121,
+     "name": "Joshua",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     29008,
+     29009
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Paladin_Epic_Quest"
+   ]
+  },
+  {
+   "path": "freportw/Jyle_Windshot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jyle Windshot",
+   "npcs": [
+    {
+     "id": 9008,
+     "name": "Jyle_Windshot",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "treant wood"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     234,
+     246,
+     279,
+     310
+    ],
+    "item_ids": [
+     12334,
+     13003,
+     13824
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rain_Caller_Quest",
+    "Trueshot_Longbow_Quest"
+   ]
+  },
+  {
+   "path": "freportw/Klom_Jysun.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Klom Jysun",
+   "npcs": [
+    {
+     "id": 9085,
+     "name": "Klom_Jysun",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bracer",
+    "cap",
+    "favor",
+    "glove",
+    "hail",
+    "interested",
+    "monk",
+    "robe",
+    "sandal",
+    "sleeve",
+    "trouser",
+    "various components"
+   ],
+   "refs": {
+    "item_ids": [
+     9920,
+     9934,
+     9939,
+     17261,
+     22583,
+     22584,
+     22585,
+     22586,
+     22587,
+     22588,
+     22589
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Krazen_Loosh.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Krazen Loosh",
+   "npcs": [
+    {
+     "id": 9143,
+     "name": "Krazen_Loosh",
+     "level": 10,
+     "spawns": false,
+     "spawned_by_script": true
+    },
+    {
+     "id": 9151,
+     "name": "Krazen_Loosh",
+     "level": 10,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     9026,
+     9106,
+     9135,
+     9141
+    ]
+   },
+   "api_calls": {
+    "eq.attack_npc_type": 3,
+    "eq.get_entity_list": 2,
+    "eq.signal": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Lady_Shae.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lady Shae",
+   "npcs": [
+    {
+     "id": 9058,
+     "name": "Lady_Shae",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 57
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "dyllin",
+    "hail",
+    "house of pancakes",
+    "house of style",
+    "no house",
+    "shintl",
+    "steel warriors sent me"
+   ],
+   "refs": {
+    "faction_ids": [
+     156
+    ],
+    "item_ids": [
+     13030,
+     13031
+    ],
+    "npc_ids": [
+     9057
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 1,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hogcaller's_Inn",
+    "Red_Wine_to_Lady_Shae"
+   ]
+  },
+  {
+   "path": "freportw/Larn_Brugal.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Larn Brugal",
+   "npcs": [
+    {
+     "id": 9113,
+     "name": "Larn_Brugal",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "clan deathfist",
+    "hail",
+    "shipment",
+    "war"
+   ],
+   "refs": {
+    "item_ids": [
+     1717,
+     5418,
+     12241,
+     12242,
+     12243,
+     12244
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Weapons_Delivery"
+   ]
+  },
+  {
+   "path": "freportw/Linadian.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Linadian",
+   "npcs": [
+    {
+     "id": 9011,
+     "name": "Linadian",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Banded Orc Vests",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     246,
+     276,
+     326,
+     5002
+    ],
+    "item_ids": [
+     12187,
+     13318,
+     13319,
+     13916,
+     13917
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Orc_Vest"
+   ]
+  },
+  {
+   "path": "freportw/Lorme_Tredore.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lorme Tredore",
+   "npcs": [
+    {
+     "id": 9078,
+     "name": "Lorme_Tredore",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     5353,
+     13559,
+     13951,
+     18740
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Fleshy_Orbs"
+   ]
+  },
+  {
+   "path": "freportw/Lythe_Songbird.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lythe Songbird",
+   "npcs": [
+    {
+     "id": 9146,
+     "name": "Lythe_Songbird",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9590
+    ]
+   },
+   "api_calls": {
+    "eq.attack": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Nusk_Treton.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Nusk Treton",
+   "npcs": [
+    {
+     "id": 9063,
+     "name": "Nusk_Treton",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "arcane scientist",
+    "hail",
+    "locked journal",
+    "seek out Lenka"
+   ],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     13860
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Journal_Strongbox"
+   ]
+  },
+  {
+   "path": "freportw/Opal_Darkbriar.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Opal Darkbriar",
+   "npcs": [
+    {
+     "id": 9073,
+     "name": "Opal_Darkbriar",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     13558,
+     18739
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Orc_Centurion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Orc Centurion",
+   "npcs": [
+    {
+     "id": 9129,
+     "name": "Orc_Centurion",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Palon_Deskeb.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Palon Deskeb",
+   "npcs": [
+    {
+     "id": 9072,
+     "name": "Palon_Deskeb",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "get the minnow",
+    "hail",
+    "marr minnow"
+   ],
+   "refs": {
+    "item_ids": [
+     13002,
+     13007,
+     13861,
+     13862
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Marr_Minnows_for_Palon"
+   ]
+  },
+  {
+   "path": "freportw/Pandos_Flintside.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Pandos Flintside",
+   "npcs": [
+    {
+     "id": 9057,
+     "name": "Pandos_Flintside",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 46
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 62
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "brownloe bakery",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     234,
+     246,
+     279,
+     310
+    ],
+    "grid_ids": [
+     85
+    ],
+    "item_ids": [
+     13014
+    ],
+    "npc_ids": [
+     9058,
+     9088
+    ]
+   },
+   "api_calls": {
+    "eq.pause": 1,
+    "eq.resume": 1,
+    "eq.set_timer": 1,
+    "eq.signal": 3,
+    "eq.start": 1,
+    "eq.stop": 1,
+    "eq.stop_timer": 1,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Muffin_for_Pandos"
+   ]
+  },
+  {
+   "path": "freportw/Pincia_Brownloe.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Pincia Brownloe",
+   "npcs": [
+    {
+     "id": 9088,
+     "name": "Pincia_Brownloe",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     9057
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Ping_Fuzzlecutter.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ping Fuzzlecutter",
+   "npcs": [
+    {
+     "id": 9133,
+     "name": "Ping_Fuzzlecutter",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "certain mermaid",
+    "coffin",
+    "components",
+    "make the mane attraction",
+    "repair the toupee",
+    "special fire emerald",
+    "what is the mane attraction"
+   ],
+   "refs": {
+    "faction_ids": [
+     229,
+     281,
+     291,
+     336
+    ],
+    "item_ids": [
+     6710,
+     12254,
+     12335,
+     12337,
+     12338,
+     17080,
+     17512
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rain_Caller_Quest",
+    "The_Bones_of_Darak_Lightforge"
+   ]
+  },
+  {
+   "path": "freportw/Plagus_Ladeson.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Plagus Ladeson",
+   "npcs": [
+    {
+     "id": 9112,
+     "name": "Plagus_Ladeson",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 34
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Milea",
+    "Toala",
+    "crave battle",
+    "hail",
+    "milea is in east karana",
+    "new warrior",
+    "seek deeds",
+    "veteran"
+   ],
+   "refs": {
+    "item_ids": [
+     18814,
+     18934
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hogcaller's_Inn",
+    "Hopeless_Love,_Part_1"
+   ]
+  },
+  {
+   "path": "freportw/Puab_Closk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Puab Closk",
+   "npcs": [
+    {
+     "id": 9086,
+     "name": "Puab_Closk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "skilled monk of the Ashen House",
+    "treant fists",
+    "where is clawfist",
+    "who is clawfist"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     309,
+     361
+    ],
+    "item_ids": [
+     12344,
+     12369,
+     13507,
+     18746,
+     28055
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Treant_Fists"
+   ]
+  },
+  {
+   "path": "freportw/Raenna_Griff.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Raenna Griff",
+   "npcs": [
+    {
+     "id": 9118,
+     "name": "Raenna_Griff",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Ran-un.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Ran-un",
+   "npcs": [
+    {
+     "id": 9027,
+     "name": "Ran`un",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Ran_Brownloe.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Ran Brownloe",
+   "npcs": [
+    {
+     "id": 9089,
+     "name": "Ran_Brownloe",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Rebby_Willend.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Rebby Willend",
+   "npcs": [
+    {
+     "id": 9115,
+     "name": "Rebby_Willend",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     13158,
+     18923
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Note_for_Rebby"
+   ]
+  },
+  {
+   "path": "freportw/Reyia_Beslin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Reyia Beslin",
+   "npcs": [
+    {
+     "id": 9084,
+     "name": "Reyia_Beslin",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Marnek Jaull",
+    "Marnek's wand",
+    "Sapphire of Souls",
+    "What happened to Toran",
+    "hail",
+    "orange sash",
+    "red sash",
+    "task",
+    "tell me about Kenox",
+    "tell me the legend",
+    "tell you about Kenox",
+    "tell you the legend"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     309,
+     361
+    ],
+    "item_ids": [
+     1903,
+     2299,
+     10131,
+     10132,
+     10133,
+     10400,
+     13237,
+     13238
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Sash_Quests",
+    "The_Burning_Dead"
+   ]
+  },
+  {
+   "path": "freportw/Romiak_Jusathorn.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Romiak Jusathorn",
+   "npcs": [
+    {
+     "id": 9069,
+     "name": "Romiak_Jusathorn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     13560,
+     18741
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Shana_Liskia.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Shana Liskia",
+   "npcs": [
+    {
+     "id": 9068,
+     "name": "Shana_Liskia",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bracer",
+    "cap",
+    "enchanter",
+    "final assignment",
+    "glove",
+    "hail",
+    "magician",
+    "ready to begin",
+    "robe",
+    "sandal",
+    "sleeve",
+    "special sewing kit",
+    "trouser",
+    "wizard"
+   ],
+   "refs": {
+    "item_ids": [
+     9917,
+     9933,
+     9938,
+     17260,
+     22583,
+     22584,
+     22585,
+     22586,
+     22587,
+     22588,
+     22589
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Shintl_Lowbrew.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Shintl Lowbrew",
+   "npcs": [
+    {
+     "id": 9056,
+     "name": "Shintl_Lowbrew",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 20
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "hollish",
+    "opal"
+   ],
+   "refs": {
+    "item_ids": [
+     12147
+    ],
+    "npc_ids": [
+     9103
+    ]
+   },
+   "api_calls": {
+    "eq.create_ground_object": 1,
+    "eq.signal": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hogcaller's_Inn"
+   ]
+  },
+  {
+   "path": "freportw/Sir_Lucan_D-Lere.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sir Lucan D-Lere",
+   "npcs": [
+    {
+     "id": 9018,
+     "name": "Sir_Lucan_D`Lere",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 28
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 35
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 39
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "shrine of innoruuk"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     336,
+     362
+    ],
+    "item_ids": [
+     13926,
+     18822
+    ],
+    "npc_ids": [
+     9147
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Message_Intercept",
+    "The_Traitor"
+   ]
+  },
+  {
+   "path": "freportw/Swin_Blackeye.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Swin Blackeye",
+   "npcs": [
+    {
+     "id": 9103,
+     "name": "Swin_Blackeye",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "mail for room two"
+   ],
+   "refs": {
+    "faction_ids": [
+     229,
+     281,
+     291,
+     5017
+    ],
+    "item_ids": [
+     12147,
+     18814
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hogcaller's_Inn"
+   ]
+  },
+  {
+   "path": "freportw/Tara_Neklene.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tara Neklene",
+   "npcs": [
+    {
+     "id": 9077,
+     "name": "Tara_Neklene",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "assist with the research",
+    "deathfist orcs",
+    "hail",
+    "test the might of the orc oracles"
+   ],
+   "refs": {
+    "faction_ids": [
+     220,
+     281,
+     296,
+     330
+    ],
+    "item_ids": [
+     13845
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Illegible_Cantrip_Quest"
+   ]
+  },
+  {
+   "path": "freportw/Tarsa_Yovar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tarsa Yovar",
+   "npcs": [
+    {
+     "id": 9120,
+     "name": "Tarsa_Yovar",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Taxonomist_Darwin_Grisk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Taxonomist Darwin Grisk",
+   "npcs": [
+    {
+     "id": 9055,
+     "name": "Taxonomist_Darwin_Grisk",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "aid",
+    "hail",
+    "help",
+    "willing"
+   ],
+   "refs": {
+    "item_ids": [
+     17590,
+     17591,
+     63009,
+     63010,
+     63015,
+     63050,
+     63051
+    ]
+   },
+   "api_calls": {
+    "eq.delete_global": 1,
+    "eq.get_qglobals": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Thena_Lonnes.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Thena Lonnes",
+   "npcs": [
+    {
+     "id": 9087,
+     "name": "Thena_Lonnes",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Toala_Nehron.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Toala Nehron",
+   "npcs": [
+    {
+     "id": 9091,
+     "name": "Toala_Nehron",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "cain darkmoore",
+    "hail",
+    "have time",
+    "lenka stoutheart",
+    "opal"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     262,
+     281,
+     305,
+     311,
+     320,
+     327,
+     328,
+     330
+    ],
+    "item_ids": [
+     12246,
+     13814,
+     13922,
+     13923,
+     17971,
+     18814
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hogcaller's_Inn",
+    "Hopeless_Love,_Part_2",
+    "Lenka's_Pouch"
+   ]
+  },
+  {
+   "path": "freportw/Toxdil.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Toxdil",
+   "npcs": [
+    {
+     "id": 9123,
+     "name": "Toxdil",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "deadly liquid",
+    "gem of righteousness",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12351,
+     12353,
+     14016,
+     14017
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Redemption",
+    "Toxdil's_Poison"
+   ]
+  },
+  {
+   "path": "freportw/Trithalis_Leredar.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Trithalis Leredar",
+   "npcs": [
+    {
+     "id": 9114,
+     "name": "Trithalis_Leredar",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "robe pattern"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Ulia_Yovar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ulia Yovar",
+   "npcs": [
+    {
+     "id": 9119,
+     "name": "Ulia_Yovar",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/Velan_Torresk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Velan Torresk",
+   "npcs": [
+    {
+     "id": 9065,
+     "name": "Velan_Torresk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "orcs",
+    "sash",
+    "white training sash",
+    "yellow sash of order"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     309,
+     361
+    ],
+    "item_ids": [
+     10130,
+     10131,
+     13058,
+     13067,
+     13073,
+     13794,
+     13916,
+     20901
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Sash_Quests"
+   ]
+  },
+  {
+   "path": "freportw/Yovik_Splegle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Yovik Splegle",
+   "npcs": [
+    {
+     "id": 9117,
+     "name": "Yovik_Splegle",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/a_deathfist_pawn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a deathfist pawn",
+   "npcs": [
+    {
+     "id": 9001,
+     "name": "a_deathfist_pawn",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 9002,
+     "name": "a_deathfist_pawn",
+     "level": 2,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/a_prisoner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a prisoner",
+   "npcs": [
+    {
+     "id": 9035,
+     "name": "a_prisoner",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 9138,
+     "name": "a_prisoner",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "ariska zimel",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12143,
+     12196,
+     13498,
+     16581
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "freportw/a_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a snake",
+   "npcs": [
+    {
+     "id": 9010,
+     "name": "a_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportw/peasant_woman.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "peasant woman",
+   "npcs": [
+    {
+     "id": 9122,
+     "name": "peasant_woman",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "i will take it",
+    "water"
+   ],
+   "refs": {
+    "item_ids": [
+     29008
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Paladin_Epic_Quest"
+   ]
+  }
+ ]
+}

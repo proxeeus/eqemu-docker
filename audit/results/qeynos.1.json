@@ -1,0 +1,233 @@
+{"zone": "qeynos", "part": 1,
+ "quests": [
+  {"id": "wiki:The_Painting", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:freporte", "CROSS_ZONE:freportn"],
+   "summary": "The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so neither ending can be reached, and Palatos doesn't take the portrait.",
+   "verified": [
+    "Danaria_Hollin (npc 1066), Palatos_Kynarn (10112) and Svinal_Wyspin (8095) spawn; their keywords lead to each other",
+    "4x ale 13817 -> Beacon Mount 12145, freporte/Palatos_Kynarn.lua:14; ale is sold by 63 spawned merchants",
+    "Components exist: Greater Lightstone 10400 (wisps), Metal Disk 13819 (sold by Svinal), Copper Band 10004 (drops)",
+    "tradeskill_recipe_entries has no row for 12145 or 13818, and nothing else gives 13818",
+    "Both beacon hand-ins are scripted: Palatos (1pp, experience) and Lenka (portrait 12146)",
+    "Lenka_Stoutheart (10136) spawns in freporte, 50% shared with Scar"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Boat Beacon 13818 can't be made: there is no recipe for Beacon Mount + Greater Lightstone + Metal Disk + Copper Band, and no other source.", "cites": ["items:13818", "items:12145", "content/quests/freportn/Svinal_Wyspin.lua:5", "wiki:The_Painting"]},
+    {"category": "Script", "severity": "degrades", "text": "Palatos has no hand-in for Ak'Anon's Portrait 12146, the last step of the Lenka branch. He gives it back.", "cites": ["content/quests/freporte/Palatos_Kynarn.lua:25", "items:12146", "wiki:The_Painting"]},
+    {"category": "Faction", "severity": "degrades", "text": "Lenka raises Heretics (265) and High Guard of Erudin (267) for the beacon. The wiki has Merchants of Halas (328) and Steel Warriors (311) in their place.", "cites": ["content/quests/freporte/Lenka_Stoutheart.lua:38", "content/quests/freporte/Lenka_Stoutheart.lua:39", "wiki:The_Painting"]}],
+   "fixes": [
+    {"text": "Add the forge recipe. Trivial 70 is from the wiki. The container rows are the five that the other forge recipes use.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('boat beacon', 63, 0, 70, 0, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 13818, 1, 0, 0, 0, 0), (@r, 12145, 0, 0, 1, 0, 0), (@r, 10400, 0, 0, 1, 0, 0), (@r, 13819, 0, 0, 1, 0, 0), (@r, 10004, 0, 0, 1, 0, 0), (@r, 17, 0, 0, 0, 0, 1), (@r, 32, 0, 0, 0, 0, 1), (@r, 33, 0, 0, 0, 0, 1), (@r, 34, 0, 0, 0, 0, 1), (@r, 48, 0, 0, 0, 0, 1);"},
+    {"text": "Let Palatos take the portrait. The wiki gives the text and factions, but no amounts: the ones here copy his beacon hand-in.", "file": "content/quests/freporte/Palatos_Kynarn.lua", "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 12146})) then -- Ak'Anon's Portrait\n\te.self:Say(\"Wise decision!! Little reward for a large deed. Bye.\");\n\te.other:Ding();\n\te.other:Faction(231,1,0); -- Craftkeepers\n\te.other:Faction(266,1,0); -- High Council of Erudin\n\te.other:Faction(267,1,0); -- High Guard of Erudin\n\te.other:Faction(265,-1,0); -- Heretics\n\te.other:AddEXP(200);"},
+    {"text": "Correct Lenka's two wrong factions in the beacon branch (lines 38 and 39).", "file": "content/quests/freporte/Lenka_Stoutheart.lua", "code": "e.other:Faction(328,1,0); -- Merchants of Halas\ne.other:Faction(311,1,0); -- Steel Warriors"}]},
+
+  {"id": "wiki:Errand_for_Wolten", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qcat", "CROSS_ZONE:freportn"],
+   "summary": "The note can be earned and delivered, but Eestyana always answers with the Paladin Message reward, because both quests use note 18822.",
+   "verified": [
+    "Sealed Letter 18805 drops 100% from a_zombie (npc 45130), which spawns in qcat",
+    "18805 -> Note 18822, qeynos/Wolten_Grafe.lua:37; Wolten_Grafe (npc 1043) spawns",
+    "Eestyana_Naestra (npc 8050) spawns in freportn",
+    "Eestyana_Naestra.lua:12 and :23 test the same item 18822, so the Wolten branch never runs",
+    "Note 18816 has the same name, lore and text as 18822 and is unused",
+    "18822 also drops from Duggin_Scumber (21136) for the Paladin Message quest"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The Wolten branch is dead code: the branch above it takes the same note. The player gets Theron's text, 9 copper and Spell: Courage* instead of the beads or morning star, 1 platinum and 1000 experience.", "cites": ["content/quests/freportn/Eestyana_Naestra.lua:12", "content/quests/freportn/Eestyana_Naestra.lua:23", "items:18816", "items:18822"]},
+    {"category": "Script", "severity": "degrades", "text": "Wolten offers [wish to join our cause] but listens for 'join the cause', so his own keyword gets no answer and [dangerous mission] is never shown.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:3", "content/quests/qeynos/Wolten_Grafe.lua:4"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also lists a Small Lantern as a reward and exactly 1 platinum; the script has no lantern and gives 1pp 7gp 5cp.", "cites": ["content/quests/freportn/Eestyana_Naestra.lua:25", "content/quests/freportn/Eestyana_Naestra.lua:33", "wiki:Errand_for_Wolten"]}],
+   "fixes": [
+    {"text": "Give the unused twin note for Wolten's errand.", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "e.other:SummonItem(18816); -- line 39, was 18822"},
+    {"text": "Take the twin note in the second branch. Raltur Caliskon and Sir Lucan D'Lere take 18822 for the evil version: add the same check for 18816 there if they should accept Wolten's note too.", "file": "content/quests/freportn/Eestyana_Naestra.lua", "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18816})) then -- line 23, was 18822\n\t...\n\te.other:SummonItem(eq.ChooseRandom(6016,13296,13003)); -- line 25, adds the Small Lantern from the wiki"},
+    {"text": "Accept the keyword that Wolten shows.", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "elseif(e.message:findi(\"join our cause\") or e.message:findi(\"join the cause\")) then"}]},
+
+  {"id": "wiki:Hurrieta's_Tunic_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qcat"],
+   "summary": "Both hand-ins and the random reward work, but four faction changes are missing.",
+   "verified": [
+    "Wooden Fishing Tackle 13702 is ground spawn 51 in qeynos -> Hurrieta's Tunic 13129, qeynos/Faren.lua:32",
+    "Ton_Firepride (npc 1119) spawns; 13129 -> Bloody Dress 13134, qeynos/Ton_Firepride.lua:23",
+    "Garuc_Anehm (npc 45069) spawns in qcat; 13134 -> one of 2104, 2106, 2108, 2111, 2112, 13301, qcat/Garuc_Anehm.pl:50",
+    "Rat Shaped Ring 13301 matches the wiki",
+    "Faction ids 273, 221, 296 and 230 exist"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Ton Firepride doesn't raise Kane Bayle (273) or Bloodsabers (221). He lowers Antonius Bayle and Merchants of Qeynos, which the wiki doesn't list.", "cites": ["content/quests/qeynos/Ton_Firepride.lua:28", "content/quests/qeynos/Ton_Firepride.lua:32", "wiki:Hurrieta's_Tunic_Quest"]},
+    {"category": "Faction", "severity": "degrades", "text": "Garuc Anehm doesn't raise Opal Dark Briar (296) or Corrupt Qeynos Guards (230). He lowers Knights of Thunder, which the wiki doesn't list.", "cites": ["content/quests/qcat/Garuc_Anehm.pl:57", "content/quests/qcat/Garuc_Anehm.pl:60", "wiki:Hurrieta's_Tunic_Quest"]}],
+   "fixes": [
+    {"text": "Add the two factions. The wiki gives no amounts; 5 is what the script uses for the others.", "file": "content/quests/qeynos/Ton_Firepride.lua", "code": "e.other:Faction(273,5,0); -- Kane Bayle\ne.other:Faction(221,5,0); -- Bloodsabers"},
+    {"text": "Add the two factions. The wiki gives no amounts; 3 is what the script uses for Bloodsabers.", "file": "content/quests/qcat/Garuc_Anehm.pl", "code": "quest::faction(296,3); #Opal Darkbriar\nquest::faction(230,3); #Corrupt Qeynos Guards"}]},
+
+  {"id": "wiki:Karana's_Blessing", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qey2hh1"],
+   "summary": "Minda refuses the Full Chalice, because her script checks for Pixie Dust. A player who gives her Pixie Dust gets the Empty Chalice and can finish at Gehna, who pays experience, faction and coin but no spell.",
+   "verified": [
+    "Gehna_Solbenya (npc 1076) spawns and gives Full Chalice 12103, qeynos/Gehna_Solbenya.lua:8",
+    "Minda (npcs 12084 and 12151, 50% each) always fills spawn2 7973 in qey2hh1",
+    "Minda.lua:22 takes item 12105, Pixie Dust, and gives the Empty Chalice 12104; no script takes 12103",
+    "Pixie Dust 12105 can be had: sold by Innkeeper_Freegraze (61050) in felwithea, dropped by pixies in gfaydark and lfaydark",
+    "Empty Chalice 12104 -> factions, 500 experience and coin, no item, Gehna_Solbenya.lua:16",
+    "Spells exist: Center 15219, Root 15230, Soothe 15501, Hammer of Wrath 15223"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Minda takes 12105 (Pixie Dust) instead of the Full Chalice 12103, so the chalice comes back. The quest only goes on if the player gives her Pixie Dust, which no text mentions.", "cites": ["content/quests/qey2hh1/Minda.lua:22", "items:12105", "items:12103"]},
+    {"category": "Script", "severity": "degrades", "text": "Gehna says 'Study the words upon this scroll' but gives no scroll. The wiki lists a random Center, Root, Soothe or Hammer of Wrath.", "cites": ["content/quests/qeynos/Gehna_Solbenya.lua:17", "content/quests/qeynos/Gehna_Solbenya.lua:24", "wiki:Karana's_Blessing"]},
+    {"category": "Script", "severity": "degrades", "text": "Minda has no answer to 'require Karana's blessings', the question that Gehna tells the player to ask.", "cites": ["content/quests/qey2hh1/Minda.lua:4", "content/quests/qeynos/Gehna_Solbenya.lua:7"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says Maldin the Old takes the chalice too; he has no script. Gehna also turns away apprehensive players there, and not here.", "cites": ["npc_types:12138", "wiki:Maldin_the_Old", "content/quests/qeynos/Gehna_Solbenya.lua:6"]}],
+   "fixes": [
+    {"text": "Take the right item (line 22).", "file": "content/quests/qey2hh1/Minda.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 12103})) then -- Full Chalice"},
+    {"text": "Add the missing answer to event_say. Text from the wiki.", "file": "content/quests/qey2hh1/Minda.lua", "code": "elseif(e.message:findi(\"blessing\")) then\n\te.self:Say(\"Of the things I desire, I can think of nothing I wish for more than the blessings of Karana. By drinking from the temple chalice of a Karana cleric I can attain this.\");"},
+    {"text": "Give the random spell in the Empty Chalice branch.", "file": "content/quests/qeynos/Gehna_Solbenya.lua", "code": "e.other:SummonItem(eq.ChooseRandom(15219,15230,15501,15223)); -- Center, Root, Soothe, Hammer of Wrath"}]},
+
+  {"id": "wiki:Temple_Blankets_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qey2hh1"],
+   "summary": "The blankets can be delivered to Rongol and Tukk, but the hand-in gives no experience.",
+   "verified": [
+    "Chesgard_Sydwen (npc 1044) spawns; his keywords chain to Temple Blankets 12102, Chesgard_Sydwen.lua:21",
+    "Rongol (npc 12107) and Tukk (npc 12085) spawn 100% in qey2hh1",
+    "12102 -> 12 copper and factions 345, 262, 341, 280 up, Rongol.lua:26 and Tukk.lua:16, as on the wiki",
+    "Both return other items"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives AddEXP(0) at both NPCs. The wiki has an experience gain.", "cites": ["content/quests/qey2hh1/Rongol.lua:33", "content/quests/qey2hh1/Tukk.lua:23", "wiki:Temple_Blankets_Quest"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Below amiable, 'member of Thunder' gets no answer: the refusal waits for the word 'ready', which no text offers. [deliver provisions] itself has no faction check.", "cites": ["content/quests/qeynos/Chesgard_Sydwen.lua:11", "content/quests/qeynos/Chesgard_Sydwen.lua:13"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says Minya Coldtoes takes the blankets too; she has no script.", "cites": ["npc_types:12024", "wiki:Minya_Coldtoes"]}],
+   "fixes": [
+    {"text": "Give experience. The wiki has no amount; Minda's matching errand gives 500.", "file": "content/quests/qey2hh1/Rongol.lua", "code": "e.other:AddEXP(500); -- line 33"},
+    {"text": "Same change for Tukk.", "file": "content/quests/qey2hh1/Tukk.lua", "code": "e.other:AddEXP(500); -- line 23"},
+    {"text": "Make the refusal reachable (line 13).", "file": "content/quests/qeynos/Chesgard_Sydwen.lua", "code": "elseif(e.message:findi(\"member of thunder\")) then"}]},
+
+  {"id": "wiki:The_Donations", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:qeytoqrg"],
+   "summary": "Five of six donations can be collected. Guard Cheslin's script doesn't load, and the Chest of Faith has no recipe to combine them.",
+   "verified": [
+    "Daedet_Losaren (npc 1067) spawns and gives Chest of Faith 17925 (6 slots) at amiable or better, Daedet_Losaren.lua:10",
+    "Donations 13290 Hansl_Bigroon, 13292 Enic_Ruklin, 13293 Kane_Bayle, 13294 Guard_Leopold: all spawn and give on 'donation' or 'donate'",
+    "13291 from #Lanhern_Firepride (npc 1005) for 4x Ogre Swill 13038; she spawns at night (condition 2, events 21 and 22)",
+    "13295 is only in qeytoqrg/Guard_Cheslin.lua:18; luac -p fails on line 100 of that file",
+    "No tradeskill_recipe_entries row has 17925 or 13289",
+    "Filled chest 13289 -> Ward Undead 15218 with the wiki's factions, Daedet_Losaren.lua:47"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "There is no recipe for six donations in Chest of Faith 17925, so the filled chest 13289 can't be made.", "cites": ["items:17925", "items:13289", "content/quests/qeynos/Daedet_Losaren.lua:47"]},
+    {"category": "Script", "severity": "blocks", "text": "Guard_Cheslin.lua has a syntax error (a missing closing bracket), so the whole file is off and donation 13295 can't be had.", "cites": ["content/quests/qeytoqrg/Guard_Cheslin.lua:100", "content/quests/qeytoqrg/Guard_Cheslin.lua:18"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Hansl only hears 'donation' and the other four only 'donate', so a player who uses one word everywhere gets silence from some.", "cites": ["content/quests/qeynos/Hansl_Bigroon.lua:14", "content/quests/qeynos2/Kane_Bayle.lua:4", "content/quests/qeynos2/Enic_Ruklin.lua:12"]}],
+   "fixes": [
+    {"text": "Add the container recipe, built like the working Box of Bones recipe 9680.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Chest of Faith', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17925, 0, 0, 0, 0, 1), (@r, 13290, 0, 0, 1, 0, 0), (@r, 13291, 0, 0, 1, 0, 0), (@r, 13292, 0, 0, 1, 0, 0), (@r, 13293, 0, 0, 1, 0, 0), (@r, 13294, 0, 0, 1, 0, 0), (@r, 13295, 0, 0, 1, 0, 0), (@r, 13289, 1, 0, 0, 0, 0);"},
+    {"text": "Repair line 100.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "e.self:Say(\"Never fear!! Guard Cheslin is here!! Die, foul beast!\");"},
+    {"text": "Let Hansl hear both words (line 14). Do the same for 'donation' at the other four.", "file": "content/quests/qeynos/Hansl_Bigroon.lua", "code": "elseif(e.message:findi(\"donat\")) then"}]},
+
+  {"id": "wiki:Bard_Reports", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "All four reports can be fetched and handed in; only text and coin differ from the wiki.",
+   "verified": [
+    "Jusean_Evanesque (npc 1049) spawns; gives 18021 (docks) and 18020 (north gate), Jusean_Evanesque.lua:8 and :11",
+    "Anehan (1158) or Behroe (1000) always fills spawn2 14931: 18021 -> 18022 or 18023",
+    "Leanon (2123) or Quinon (2027) always fills spawn2 15144: 18020 -> 18024 or 18025",
+    "Jusean takes 18022, 18023, 18024 and 18025 for factions, 500 experience and coin, Jusean_Evanesque.lua:35",
+    "Factions 284, 281, 262 up and 304, 285 down, as on the wiki",
+    "All five scripts return other items"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Anehan, who has the day watch, says Behroe's night text. The wiki has 'Oh, report time already? Yeah, here ya go, ... - give my regards to Jusean!'", "cites": ["content/quests/qeynos/Anehan_Treol.lua:10", "wiki:Bard_Reports"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The requests and reports (18020 to 18025) point to texts Note18020 to Note18025, which are not in the books table, so they can't be read.", "cites": ["items:18020", "items:18021", "items:18022", "items:18023", "items:18024", "items:18025"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Jusean pays 2 silver 10 copper; the wiki has 10 or 11 copper.", "cites": ["content/quests/qeynos/Jusean_Evanesque.lua:57", "wiki:Bard_Reports"]}],
+   "fixes": [
+    {"text": "Use the wiki's text (line 10).", "file": "content/quests/qeynos/Anehan_Treol.lua", "code": "e.self:Say(\"Oh, report time already? Yeah, here ya go, \"..e.other:GetName()..\" - give my regards to Jusean!\");"}]},
+
+  {"id": "wiki:Aenia_and_Behroe", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "The quest works from start to finish. Behroe is a 50% spawn that shares his spot with Anehan, as on the wiki.",
+   "verified": [
+    "Behroe_Dlexon (npc 1000): spawn2 14931, group 13, 50% with Anehan_Treol (1158), 600 s, the same chance and place as on the wiki; Anehan can be killed",
+    "'ballad' -> The Thornless Rose 18026, whose text (books BehroeSong) has the lines that Aenia waits for",
+    "Aenia_Ghenson (npc 2096) spawns in qeynos2; the song -> Letter 18027, Aenia_Ghenson.lua:6",
+    "18027 -> Shawl of the Wind Spirit 1055 and the wiki's factions, Behroe_Dlexon.lua:14; the shawl matches the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Behroe's and Aenia's texts say that he works nights, but he has no spawn condition: each spawn is a 50% roll between him and Anehan at any hour. The wiki has the same 50%.", "cites": ["spawnentry:13/1000", "spawnentry:13/1158", "spawn2:14931", "wiki:Behroe_Dlexon", "content/quests/qeynos2/Aenia_Ghenson.lua:5"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The letter 18027 points to text Note18027, which is not in the books table, so it can't be read.", "cites": ["items:18027"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Aenia has no trade event, so she keeps the ballad if the player hands it over. Behroe gives another one.", "cites": ["content/quests/qeynos2/Aenia_Ghenson.lua:1"]}],
+   "fixes": [
+    {"text": "Return items at Aenia.", "file": "content/quests/qeynos2/Aenia_Ghenson.lua", "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"}]},
+
+  {"id": "wiki:Custom_Naliedin_Lute_(Quest)", "status": "PARTIAL", "confidence": "MED",
+   "tags": ["CROSS_ZONE:rivervale"],
+   "summary": "The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos merchant instead of being sold, and the factions are missing.",
+   "verified": [
+    "Belious_Naliedin (npc 1125) spawns; hail -> working -> building -> parts works",
+    "13775 + 13776 + 13777 + 13778 -> Custom Naliedin Lute 13105, Belious_Naliedin.lua:63",
+    "Lute 13105 is a stringed instrument with the same modifier as the normal Lute 13011",
+    "Neck 13776 is sold by Crista_Tagglefoot in rivervale, strings 13777 by 34 innkeepers, tuners 13778 by Sansa_Nusk and Ghul_Rustem",
+    "Body 13775: only source in play is the loot of Ghul_Rustem (npc 1146), lootdrop 19129, 1.4%",
+    "Inference: the wiki marks the quest as non-P99 content, so whether a 2001 server had it is not established"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "No spawned merchant sells the Unfinished Lute Body 13775. The wiki says Ghul Rustem sells it. Here the player has to kill him about 70 times for one.", "cites": ["merchantlist:500060/3", "lootdrop_entries:19129/13775", "wiki:Unfinished_Lute_Body"]},
+    {"category": "Faction", "severity": "degrades", "text": "The lute hand-in changes no faction. The wiki has League of Antonican Bards +250, Knights of Truth +37, Guards of Qeynos +37, Ring of Scale -12 and Mayong Mistmoore -12.", "cites": ["content/quests/qeynos/Belious_Naliedin.lua:63", "content/quests/qeynos/Belious_Naliedin.lua:67", "wiki:Custom_Naliedin_Lute_(Quest)"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The text at the hand-in differs from the wiki's.", "cites": ["content/quests/qeynos/Belious_Naliedin.lua:64", "wiki:Custom_Naliedin_Lute_(Quest)"]}],
+   "fixes": [
+    {"text": "Sell the lute body at Ghul Rustem. Slot 7 is free.", "sql": "INSERT INTO merchantlist (merchantid, slot, item, faction_required, classes_required, probability) VALUES (500060, 7, 13775, -1100, 65535, 100);"},
+    {"text": "Add the factions to the lute branch. Amounts from the wiki.", "file": "content/quests/qeynos/Belious_Naliedin.lua", "code": "e.other:Faction(284,250,0); -- League of Antonican Bards\ne.other:Faction(281,37,0); -- Knights of Truth\ne.other:Faction(262,37,0); -- Guards of Qeynos\ne.other:Faction(304,-12,0); -- Ring of Scale\ne.other:Faction(285,-12,0); -- Mayong Mistmoore"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Wind_Spirit's_Song", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": [],
+   "summary": "New bards get the note, and Belious takes it for the tunic, factions and experience.",
+   "verified": [
+    "Tattered Note 18717 is starting item 54 for human and half-elf bards in qeynos",
+    "The note's text (books bard01) names Belious Naliedin and matches the wiki",
+    "Belious_Naliedin (npc 1125) spawns at (-141, 509), next to the bards' start point (-141, 527)",
+    "18717 -> Brown Tunic* 13502, Belious_Naliedin.lua:44; AC 2, bard only, as on the wiki",
+    "Factions 284, 281, 262 up and 304, 285 down, as on the wiki; other items come back"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The welcome text goes on about Sollari Bekines and [trades], which the wiki's version doesn't have.", "cites": ["content/quests/qeynos/Belious_Naliedin.lua:45", "wiki:Guild_Summons_-_The_Wind_Spirit's_Song"]}],
+   "fixes": []},
+
+  {"id": "wiki:Steel_Warrior_Initiation", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "It stops at the first step, because the Arena Sack has no recipe, and again at the last, because the lion with the skin doesn't exist.",
+   "verified": [
+    "Brin_Stolunger (1063), Grahan_Rothkar (1064) and Axe_Broadsmith (4038) spawn; the sack 17935 needs amiable",
+    "Bat Wing 13068 and Snake Scales 13070 drop widely; 17935 has 10 slots",
+    "No tradeskill_recipe_entries row has 17935 or 13399, and nothing else gives 13399",
+    "Middle part works: 18893 -> Axe spawns a_strange_skeleton 4197, which drops Skull 13397 100% -> 18895 -> Brin -> 18894",
+    "Grahan takes 18894, gives key 20029 and spawns npc 1303: 'Aspen', race 7, loottable 0",
+    "Nothing drops Arena Lion Skin 13398; no NPC is called a_young_lion",
+    "13398 -> Steel Warrior Bracer 13229, Grahan_Rothkar.lua:40; the bracer matches the wiki"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "There is no recipe for 5 Bat Wings and 5 Snake Scales in the Empty Arena Sack 17935, so the Full Arena Sack 13399 can't be made.", "cites": ["items:17935", "items:13399", "content/quests/qeynos/Brin_Stolunger.lua:24"]},
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "The final fight spawns 'Aspen', a half-elf without loot or faction, instead of a young lion. Arena Lion Skin 13398 has no source, so the bracer can't be earned.", "cites": ["content/quests/qeynos/Grahan_Rothkar.lua:53", "npc_types:1303", "items:13398"]},
+    {"category": "Script", "severity": "degrades", "text": "The 10 minute limit does nothing: Grahan signals npc 1303, which has no script, and his timer is never stopped, so it repeats.", "cites": ["content/quests/qeynos/Grahan_Rothkar.lua:54", "content/quests/qeynos/Grahan_Rothkar.lua:63"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "Grahan gives no faction for the sealed letter; the wiki has the usual five changes there.", "cites": ["content/quests/qeynos/Grahan_Rothkar.lua:50", "wiki:Steel_Warrior_Initiation"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "No door in the zone asks for Pen Key #5; the pen doors just open. I didn't check that the spawn point (-520, -120) lies inside the pen.", "cites": ["items:20029", "doors:1316", "content/quests/qeynos/Grahan_Rothkar.lua:53"]}],
+   "fixes": [
+    {"text": "Add the sack recipe, built like the working Box of Bones recipe 9680.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Full Arena Sack', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17935, 0, 0, 0, 0, 1), (@r, 13068, 0, 0, 5, 0, 0), (@r, 13070, 0, 0, 5, 0, 0), (@r, 13399, 1, 0, 0, 0, 0);"},
+    {"text": "Turn npc 1303, which only this quest uses, into the lion. Race, size, body type and damage are those of a_young_plains_lion 12035; faction 19471 is that of Axe's skeleton.", "sql": "INSERT INTO loottable (name) VALUES ('a_young_lion_arena'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('a_young_lion_arena_skin'); SET @ld = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13398, 1, 0, 100); UPDATE npc_types SET name = 'a_young_lion', race = 50, gender = 0, size = 7, bodytype = 21, mindmg = 1, maxdmg = 10, d_melee_texture1 = 0, d_melee_texture2 = 0, loottable_id = @lt, npc_faction_id = 19471 WHERE id = 1303;"},
+    {"text": "Make the lion leave when Grahan signals.", "file": "content/quests/qeynos/1303.lua", "new": true, "code": "function event_signal(e)\n\tif(e.signal == 1) then\n\t\teq.depop();\n\tend\nend"},
+    {"text": "Stop the timer after it fires, and add the missing factions to the 18894 branch (amounts as in his other branches).", "file": "content/quests/qeynos/Grahan_Rothkar.lua", "code": "-- event_timer, before eq.signal(1303,1)\neq.stop_timer(\"goaway\");\n\n-- 18894 branch, after e.other:Ding()\ne.other:Faction(311,1,0); -- Steel Warriors\ne.other:Faction(262,1,0); -- Guards of Qeynos\ne.other:Faction(230,-5,0); -- Corrupt Qeynos Guards\ne.other:Faction(330,-5,0); -- Freeport Militia\ne.other:Faction(281,1,0); -- Knights of Truth"}]},
+
+  {"id": "wiki:Bat_Fur_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": [],
+   "summary": "The hand-in works for anyone, but Caleah turns away indifferent players who ask about it.",
+   "verified": [
+    "Caleah_Herblender (npc 1118) and Drawna_Opimsor (npc 1051) spawn and signal each other every 350 s",
+    "Rat Whiskers 13071, Bat Fur 13069 and Fire Beetle Eye 10307 drop from common low-level monsters",
+    "One of each -> 8 copper, 200 experience, factions 342 and 262 up, 221 and 296 down, Caleah_Herblender.lua:16, as on the wiki",
+    "Faction test is fac < 5, so amiable or better; indifferent is 5",
+    "Other items come back"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Indifferent players are told 'we are appalled by you', although the wiki only needs indifferent. The hand-in itself checks no faction at all, so even hated players are paid.", "cites": ["content/quests/qeynos/Caleah_Herblender.lua:6", "content/quests/qeynos/Caleah_Herblender.lua:16", "wiki:Bat_Fur_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "An incomplete hand-in should get 'Remember, I need all three ingredients'; here the items just come back.", "cites": ["content/quests/qeynos/Caleah_Herblender.lua:26", "wiki:Bat_Fur_Quest"]}],
+   "fixes": [
+    {"text": "Let indifferent players in (line 6), and use the same test for the hand-in (line 16).", "file": "content/quests/qeynos/Caleah_Herblender.lua", "code": "if(fac <= 5) then\n\n-- event_trade\nif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13071, item2 = 13069, item3 = 10307})) then"}]},
+
+  {"id": "wiki:Rohand's_Brandy", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": [],
+   "summary": "Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong id.",
+   "verified": [
+    "Captain_Rohand (npc 1101) spawns; story, Odus, Faydwer and Kunark answer",
+    "Brandy 13034 is sold by 107 spawned merchants, three of them in qeynos",
+    "13034 -> factions 262, 219, 291 up, 223 down, 8000 experience, Captain_Rohand.lua:27",
+    "Faction 5017 is 'Coalition of TradeFolk III'; no NPC of the three Freeport zones has it as primary faction, and 95 have 229",
+    "Other items come back"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The hand-in raises faction 5017 (Coalition of TradeFolk III) instead of 229 (Coalition of Tradefolk), so it doesn't help with the Freeport merchants, which is what the wiki describes.", "cites": ["content/quests/qeynos/Captain_Rohand.lua:32", "faction_list:5017", "faction_list:229", "wiki:Rohand's_Brandy"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Circle of Unseen Hands falls by 20 and Tradefolk rises by 10; the wiki estimates 30 and 2.", "cites": ["content/quests/qeynos/Captain_Rohand.lua:32", "content/quests/qeynos/Captain_Rohand.lua:33", "wiki:Rohand's_Brandy"]},
+    {"category": "Script", "severity": "cosmetic", "text": "One cheap brandy gives 8000 experience and can be repeated. Most other errands in this part give 100 to 500. The wiki has no amount.", "cites": ["content/quests/qeynos/Captain_Rohand.lua:35"]}],
+   "fixes": [
+    {"text": "Use the right faction (line 32). 2 is the wiki's estimate.", "file": "content/quests/qeynos/Captain_Rohand.lua", "code": "e.other:Faction(229,2,0); -- Coalition of Tradefolk"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "Captain Rohand and the city guards with this script don't check e.joined in event_combat, so they say their battle line again, with 'Scums', when the fight ends.", "cites": ["content/quests/qeynos/Captain_Rohand.lua:42", "content/quests/qeynos/Guard_Corshin.lua:18", "content/quests/qeynos/Guard_Phaeton.lua:5", "server/zone/mob_ai.cpp:2102"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Five merchants (npcs 1078, 1094, 1095, 1115, 1120) should close shop on the signal from campnight and reopen on the one from campday, but no NPCs with those names exist, so the shops stay open.", "cites": ["content/quests/qeynos/campnight.lua:6", "content/quests/qeynos/campday.lua:6", "content/quests/qeynos/Bassanio_Weekin.lua:1"]}
+ ]}

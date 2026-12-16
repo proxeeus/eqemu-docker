@@ -1,0 +1,696 @@
+{
+ "zone": "rivervale",
+ "part": 2,
+ "quests": [
+  {
+   "id": "repo:rivervale/Bodbin_Gimple",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: last step of the Storm Reaper newbie weapons. The script never runs, because the smith is called Bodbin_Gimble. Remove it.",
+   "verified": [
+    "MED: the era is inferred from the parts: the druid scimitar needs a large fruit bat wing, and the wiki dates Misty Thicket's new fruit bats to April 2002 and the armor line of the same trainees to about Ykesha",
+    "Bodbin_Gimble (npc 19074) spawns: spawn2 15349; no npc_types row is called Bodbin_Gimple",
+    "Recipes 9542, 8571 and 9794 make the sharpened blades 19661, 19663, 19662 in a forge",
+    "Scales 19612 and wing 19616 drop in misty, Large Snake Skin 13060 in nektulos",
+    "Rewards 19687 (ranger), 19686 (druid), 19685 (paladin), all halfling only, have no other source"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: this ends the newbie weapon errands of Megosh, Hibbs and Kaya. Two of the three rewards are for halfling rangers and paladins, which this client doesn't allow.",
+     "cites": [
+      "wiki:A_giant_fruit_bat",
+      "wiki:Jimji_Bottletoe",
+      "items:19687",
+      "items:19685"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The file name has a p where the NPC has a b, so the script is never loaded. The NPC has no hand-in event and keeps the blade and the scales or skin; only the fruit bat wing is no-drop and comes back.",
+     "cites": [
+      "content/quests/rivervale/Bodbin_Gimple.lua:1",
+      "npc_types:19074",
+      "server/zone/trading.cpp:785"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script together with the weapon errands of Megosh, Hibbs and Kaya.",
+     "file": "content/quests/rivervale/Bodbin_Gimple.lua"
+    },
+    {
+     "text": "If the weapons are kept: rename the file to content/quests/rivervale/Bodbin_Gimble.lua; its content needs no change.",
+     "file": "content/quests/rivervale/Bodbin_Gimple.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Dalorio_Blistbobble",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: Proudfoot Platemail newbie armor and a sword for halfling warriors. All of it works. Remove it.",
+   "verified": [
+    "MED: the era is inferred from the parts and the sister sets: the wiki calls the rogue twin 'Newbie armor not in game' and dates the giant fruit bat, whose parts the breastplate needs, to April 2002",
+    "Dalorio_Blistbobble (npc 19018) spawns: spawn2 15276",
+    "Kit 17248 and molds 22610 to 22616 come from his keywords, lines 12-33",
+    "Recipes 9324-9330 (kit) and 9331-9337 (forge) match his lists and give 22926-22932",
+    "Every component has a working source",
+    "War Documents 22940-22943 drop at 22% each from orc centurions in misty; all four -> Edge of the Proudfoot 22945: line 43",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the rogue twin of this set is marked 'not in game' on the wiki, and the giant fruit bat for the breastplate came with the April 2002 update.",
+     "cites": [
+      "wiki:Slickfinger_Bracer",
+      "wiki:A_giant_fruit_bat",
+      "tradeskill_recipe:9330"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed words [Helms], [Bracers] and so on get no answer: only whole phrases such as 'I want to make a helm' do. His text gives the [want] but not the phrase.",
+     "cites": [
+      "content/quests/rivervale/Dalorio_Blistbobble.lua:11",
+      "content/quests/rivervale/Dalorio_Blistbobble.lua:13"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script.",
+     "file": "content/quests/rivervale/Dalorio_Blistbobble.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Exterminator_Sutten",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin, faction and a little experience. It works; the wiki has no quest for it.",
+   "verified": [
+    "Exterminator_Sutten (npc 19019) spawns: spawn2 15277",
+    "The hail text names the task and the four whiskers: line 3",
+    "4x Rat Whiskers 13071 -> 1 copper, 1 silver, 1 gold, 5 exp: lines 9-17",
+    "Rat Whiskers drop from 103 NPCs that spawn",
+    "Factions 263, 286, 355, 292 up and 334 down match those of other Rivervale quests",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for it, and nothing found shows its era.",
+     "cites": [
+      "content/quests/rivervale/Exterminator_Sutten.lua:9"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Fishslayers",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless.",
+   "verified": [
+    "Marshal_Lanena (npc 19057) spawns: spawn2 15332; Fiddy_Bobick (npc 19083): spawn2 15358, sharing the spot with a killable rodent",
+    "Piranha Tooth 13870 drops from a_large_piranha (19000, 19118) in rivervale, about 6% a kill",
+    "Tooth -> Fiddy: 1 gold 8 silver, 15 exp, factions as on the wiki: Fiddy_Bobick.lua:24-32",
+    "Tooth -> Lanena: Piranha Bag 17968, 1 silver, factions as on the wiki: Marshal_Lanena.lua:22-32",
+    "Recipe 9803: 4x 13870 in bag 17968 -> Bag of Piranha Teeth 12155, can't fail",
+    "12155 -> Rantho Rapier 5423 (4/24, WAR PAL ROG): Marshal_Lanena.lua:33-43",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Fiddy's whole explanation needs 'marshall lanena sent me' with a double l. Lanena only says 'Tell him I sent you', her name has one l, and the wiki's 'Wickystick sent me' gets no answer.",
+     "cites": [
+      "content/quests/rivervale/Fiddy_Bobick.lua:16",
+      "content/quests/rivervale/Marshal_Lanena.lua:13",
+      "wiki:The_Fishslayers"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "'new deputy' is only answered at kindly, amiable or indifferent. Allies and warmly regarded players get silence and never see [small problem].",
+     "cites": [
+      "content/quests/rivervale/Marshal_Lanena.lua:6",
+      "content/quests/rivervale/Marshal_Lanena.lua:8"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back.",
+     "cites": [
+      "lootdrop_entries:20876/13929",
+      "lootdrop_entries:20876/13870",
+      "items:13929",
+      "wiki:Piranha_Tooth",
+      "tradeskill_recipe:9803"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Fiddy's line 'When will Wickystick send help?!' is never said: the handler tests 'wp', which is undefined, in place of e.wp.",
+     "cites": [
+      "content/quests/rivervale/Fiddy_Bobick.lua:8"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Extra teeth handed to Fiddy together with a good one are lost: he returns items only when nothing matched.",
+     "cites": [
+      "content/quests/rivervale/Fiddy_Bobick.lua:33"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the marshal's name in either spelling, and her surname.",
+     "file": "content/quests/rivervale/Fiddy_Bobick.lua",
+     "code": "\telseif(e.message:findi(\"sent me\") and (e.message:findi(\"lanena\") or e.message:findi(\"wickystick\"))) then"
+    },
+    {
+     "text": "Let every standing better than indifferent get the job (line 6).",
+     "file": "content/quests/rivervale/Marshal_Lanena.lua",
+     "code": "\telseif(e.message:findi(\"new deputy\") and fac < 5) then"
+    },
+    {
+     "text": "Let the piranhas drop only the tooth that the quests take, at the combined chance.",
+     "sql": "UPDATE lootdrop_entries SET chance = 66 WHERE item_id = 13870 AND lootdrop_id IN (20876,20880,20884,20888,20892,20896); UPDATE lootdrop_entries SET chance = 100 WHERE item_id = 13870 AND lootdrop_id = 22796; DELETE FROM lootdrop_entries WHERE item_id = 13929 AND lootdrop_id IN (20876,20880,20884,20888,20892,20896,22796);"
+    },
+    {
+     "text": "Use the event's waypoint (line 8).",
+     "file": "content/quests/rivervale/Fiddy_Bobick.lua",
+     "code": "\tif(e.wp == 6) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Acolyte",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudsxing",
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives.",
+   "verified": [
+    "Gapeers_Johhanis (npc 19065) spawns: spawn2 15340",
+    "Algae Covered Flesh 1736: a_zombie_sailor (98000, 98012, 98013) in erudsxing, 19%",
+    "Swollen Flesh 1737: Greenblood_zombie (47156, 47159, 47162) in feerrott, 19%",
+    "Waterlogged Flesh 1735: a_drowned_citizen (9012) in freportw, 19%",
+    "1736 + 1737 + 1735 -> Acolyte's Anklet 1731, stats as on the wiki: line 26",
+    "Factions 300, 286, 263 go up, as on the wiki; wrong items are returned: line 35"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "He offers [special samples], but only 'what three special samples' is answered. 'special samples' and the wiki's 'What special samples?' get nothing, so the player isn't told which creatures to hunt.",
+     "cites": [
+      "content/quests/rivervale/Gapeers_Johhanis.lua:14",
+      "content/quests/rivervale/Gapeers_Johhanis.lua:15",
+      "wiki:The_Acolyte"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The words [specimens] and [owe] also need the full phrases 'what specimens' and 'what do I owe'.",
+     "cites": [
+      "content/quests/rivervale/Gapeers_Johhanis.lua:11",
+      "content/quests/rivervale/Gapeers_Johhanis.lua:13"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also gives 13 silver and 18 copper, which the wiki doesn't list.",
+     "cites": [
+      "content/quests/rivervale/Gapeers_Johhanis.lua:32",
+      "wiki:The_Acolyte"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Match the bracketed words alone (lines 11, 13 and 15).",
+     "file": "content/quests/rivervale/Gapeers_Johhanis.lua",
+     "code": "\telseif(e.message:findi(\"specimens\")) then -- line 11\n\telseif(e.message:findi(\"owe\")) then -- line 13\n\telseif(e.message:findi(\"special samples\")) then -- line 15"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Healing_Spells_from_Hendi",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "All three services work, but half of the piranha teeth that drop are refused for the healing.",
+   "verified": [
+    "Hendi_Mrubble (npc 19063) spawns: spawn2 15338",
+    "Piranha Tooth 13870 -> Healing (spell 12): lines 22-24",
+    "3x Bixie Stinger 14029 -> Cure Poison (203): lines 19-21; stingers drop in misty from 33002, 33019, 33099, 33149",
+    "10 gold -> Cure Disease (213): lines 16-18",
+    "eq.SelfCast casts the spell on the player: lua_modules/general_ext.lua:6",
+    "Wrong items and wrong coin are returned: line 26"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back.",
+     "cites": [
+      "lootdrop_entries:20876/13929",
+      "lootdrop_entries:20876/13870",
+      "items:13929",
+      "wiki:Piranha_Tooth",
+      "tradeskill_recipe:9803"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Items or coin above the price are lost on a successful hand-in: she returns things only when nothing matched.",
+     "cites": [
+      "content/quests/rivervale/Hendi_Mrubble.lua:25"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the piranhas drop only the tooth that the quests take, at the combined chance.",
+     "sql": "UPDATE lootdrop_entries SET chance = 66 WHERE item_id = 13870 AND lootdrop_id IN (20876,20880,20884,20888,20892,20896); UPDATE lootdrop_entries SET chance = 100 WHERE item_id = 13870 AND lootdrop_id = 22796; DELETE FROM lootdrop_entries WHERE item_id = 13929 AND lootdrop_id IN (20876,20880,20884,20888,20892,20896,22796);"
+    },
+    {
+     "text": "Return what is left after every hand-in: call it after the if block instead of in the else branch.",
+     "file": "content/quests/rivervale/Hendi_Mrubble.lua",
+     "code": "\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wall_Squad_Ring",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring.",
+   "verified": [
+    "Marshal_Ghobber (npc 19056) spawns: spawn2 15331; Hendi_Mrubble (npc 19063): spawn2 15338",
+    "'one with the wall' at ally -> Squad Ring 13936 and Guardians of the Vale (263) -500, as on the wiki: Marshal_Ghobber.lua:12-15",
+    "13936: one charge of Healing (spell 12), all classes, as on wiki:Squad_Ring",
+    "No script takes 13936; Hendi hands it back as it was: Hendi_Mrubble.lua:26",
+    "MED: that she refills the ring rests on the wiki; its walkthrough says only that she gives the ring back, the item page calls the heal rechargeable"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Hendi has no branch for the ring, so once its single charge is used it never works again. Ghobber promises healing 'at any time'.",
+     "cites": [
+      "content/quests/rivervale/Hendi_Mrubble.lua:22",
+      "content/quests/rivervale/Hendi_Mrubble.lua:26",
+      "content/quests/rivervale/Marshal_Ghobber.lua:13",
+      "wiki:Squad_Ring"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The question 'Am I one with the Wall?' is only told by Deputy Budo after a belt hand-in, and his script stops at string.Format, which doesn't exist, before he says it. See wiki:Orc_Belts.",
+     "cites": [
+      "content/quests/misty/Deputy_Budo.lua:33"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "'new to the squad' gets no answer from allies and warmly regarded players, so they are never sent to Budo.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Ghobber.lua:8"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The ring needs ally here. The wiki says warmly or better, but also that dropping to warmly ends the dialogue.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Ghobber.lua:12",
+      "wiki:Wall_Squad_Ring"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a branch before the else: at amiable or better (from the wiki) take the ring and give a fresh one with its charge.",
+     "file": "content/quests/rivervale/Hendi_Mrubble.lua",
+     "code": "\telseif (e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13936})) then\n\t\te.self:Say(\"May the swift and silent spirit of Fizzlethorpe Bristlebane smile upon your frail soul.\");\n\t\te.other:SummonItem(13936); -- Squad Ring, charged"
+    },
+    {
+     "text": "Use string.format in all three places (lines 13, 19 and 33).",
+     "file": "content/quests/misty/Deputy_Budo.lua",
+     "code": "e.self:Say(string.format("
+    },
+    {
+     "text": "Answer every standing better than indifferent (line 8).",
+     "file": "content/quests/rivervale/Marshal_Ghobber.lua",
+     "code": "\telseif(e.message:findi(\"new to the squad\") and fac < 5) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Newbie_Quest:_Halfling_Druid",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, the factions and experience.",
+   "verified": [
+    "Tattered Note 18734 is a starting item of halfling druids: starting_items 69; its text is in books (RivrDruGM01)",
+    "Hibbs_Rootenpaw (npc 19054) spawns: spawn2 15329",
+    "18734 -> Jumjum Sack Tunic 13541 (AC 2, chest), 100 exp: Hibbs_Rootenpaw.lua:35-43",
+    "Factions 355, 286, 292 up and 324 down, as on the wiki",
+    "Wrong items are returned: line 54"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His greeting after the note adds a pointer to Reebo and to [trades], which the wiki text doesn't have, and the tunic is also open to paladins and rangers.",
+     "cites": [
+      "content/quests/rivervale/Hibbs_Rootenpaw.lua:36",
+      "items:13541",
+      "wiki:Jumjum_Sack_Tunic"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Hibbs_Rootenpaw",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: the druid's newbie armor letter and scimitar errand. Rusbek's head gives the dull scimitar, but the last smith never finishes it. Remove it.",
+   "verified": [
+    "MED: the era is inferred from the parts: the scimitar needs a fruit bat wing, and the wiki dates Misty Thicket's new fruit bats to April 2002 and the sister armor line to about Ykesha",
+    "Hibbs_Rootenpaw (npc 19054) spawns: spawn2 15329",
+    "Rusbek_the_Inhospitable (npc 33093) spawns in misty (spawn2 12139) and always drops head 19689",
+    "19689 -> Dull Storm Reaper Scimitar 19626, 100 exp, factions: lines 44-52",
+    "19626 + Sharpening Stone 12056 in a forge -> 19663: recipe 8571; the forge is object 53",
+    "Letter 19629 -> Bartle Barnick gives kit 17124: Bartle_Barnick.lua:47"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: Storm Reaper newbie armor and weapon.",
+     "cites": [
+      "wiki:A_giant_fruit_bat",
+      "wiki:Jimji_Bottletoe",
+      "content/quests/rivervale/Hibbs_Rootenpaw.lua:44"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The errand can't be finished: the script for the last smith is named Bodbin_Gimple, the NPC Bodbin_Gimble, so he keeps the sharpened scimitar and the Storm Reaper Initiate Scimitar 19686 can't be got.",
+     "cites": [
+      "content/quests/rivervale/Bodbin_Gimple.lua:13",
+      "npc_types:19074",
+      "items:19686"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the [dangers], [further instruction] and [investigation] replies with letter 19629 (lines 16-22) and the head hand-in (lines 44-52). Keep the starting note.",
+     "file": "content/quests/rivervale/Hibbs_Rootenpaw.lua"
+    },
+    {
+     "text": "If it is kept: rename Bodbin_Gimple.lua to Bodbin_Gimble.lua.",
+     "file": "content/quests/rivervale/Bodbin_Gimple.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Ilscent_Tagglefoot",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana"
+   ],
+   "summary": "First step of the wiki quest The Bind: Ilscent gives the Case of Jumjum Juice for Xanuusus. It works.",
+   "verified": [
+    "Ilscent_Tagglefoot (npc 19102) spawns: spawn2 15381",
+    "hail -> [bind] -> [jumjum juice] -> Case of Jumjum Juice 13411: lines 2-8; each reply names the next word",
+    "The wiki's 'I will take the Jumjum Juice' also matches: line 6",
+    "Xanuusus (npc 13061) spawns in northkarana (spawn2 9839) and takes 13411: Xanuusus.lua:23",
+    "The script has no hand-in event: normal items are kept, no-drop items come back; no quest asks to give him anything"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "This is a step of wiki:The_Bind, not a quest of its own.",
+     "cites": [
+      "wiki:The_Bind",
+      "content/quests/rivervale/Ilscent_Tagglefoot.lua:8"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Jimji_Bottletoe",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Bravefoot Mail, the newbie armor of halfling paladins. All seven pieces can be made. Remove it.",
+   "verified": [
+    "The wiki marks Jimji 'not classic' and says he was added around Ykesha; this client has no halfling paladins",
+    "Jimji_Bottletoe (npc 19042) spawns: spawn2 15315",
+    "Letter 19628 from Kaya -> Mail Assembly Kit 17124: lines 31-34",
+    "Molds 19631-19637 come from his keywords: lines 2-24",
+    "Forge recipes 8614-8620 and kit recipes 9787-9793 match his lists and give 19671-19677",
+    "Every component has a working source; wrong items are returned: line 36"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era, and for a class that halflings can't be here.",
+     "cites": [
+      "wiki:Jimji_Bottletoe",
+      "content/quests/rivervale/Jimji_Bottletoe.lua:31"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for Low and Medium Quality Wolf Pelts; the items are called Wolf Skins (13753, 13754).",
+     "cites": [
+      "content/quests/rivervale/Jimji_Bottletoe.lua:14",
+      "content/quests/rivervale/Jimji_Bottletoe.lua:20",
+      "items:13753",
+      "items:13754"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. He stays a smithing merchant.",
+     "file": "content/quests/rivervale/Jimji_Bottletoe.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Kaya_Cloudfoot",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "Later era: guild master of the halfling paladins, a class this client doesn't allow. Note and letter work, the sword can't be finished. Remove it.",
+   "verified": [
+    "Kaya_Cloudfoot (npc 19044) spawns: spawn2 15317",
+    "Note 18431 is a starting item of halfling paladins only (starting_items 31) and gives tunic 13541: line 39",
+    "[commoners] gives letter 19628 for Jimji: line 20",
+    "a_teir`dal_assassin (npc 20056) spawns in kithicor (spawn2 585) and always drops hands 19688",
+    "19688 -> Dull Bravefoot Short Sword 19625: line 48; recipe 9794 sharpens it to 19662",
+    "Wrong items are returned: line 58"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: everything here is for halfling paladins, and the wiki dates the armor smith she sends them to to about Ykesha.",
+     "cites": [
+      "starting_items:31",
+      "items:19685",
+      "wiki:Jimji_Bottletoe",
+      "content/quests/rivervale/Kaya_Cloudfoot.lua:39"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The sword ends at a script that never loads: the file is Bodbin_Gimple.lua, the NPC Bodbin_Gimble, so the Bravefoot Short Sword 19685 can't be got.",
+     "cites": [
+      "content/quests/rivervale/Bodbin_Gimple.lua:23",
+      "npc_types:19074"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script.",
+     "file": "content/quests/rivervale/Kaya_Cloudfoot.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Laryen_Lycanthrope",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "Later era: a Halloween task for curing werewolves in Kithicor. It never runs, because the NPC and the tasks don't exist. Remove it.",
+   "verified": [
+    "No npc_types row is called Laryen_Lycanthrope",
+    "Tasks 213 and 219 are not in the tasks table",
+    "Items 87310 and 87318 have ids above 65535, which the client never sees",
+    "The script itself refuses clients up to Titanium: lines 7 and 49"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Dead holiday-event code: the NPC and tasks 213 and 219 are missing, and the client has no task window.",
+     "cites": [
+      "content/quests/rivervale/Laryen_Lycanthrope.pl:38",
+      "tasks:213 absent",
+      "tasks:219 absent"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The wand 87310 and the reward 87318 can't be seen by this client.",
+     "cites": [
+      "content/quests/rivervale/Laryen_Lycanthrope.pl:40",
+      "items:87310",
+      "items:87318"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script.",
+     "file": "content/quests/rivervale/Laryen_Lycanthrope.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Lendel_Deeppockets",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "The halfling rogue's starting note works and has no wiki page. The rest is later era: newbie armor and a dirk, which work except for the bracer, and a dead Rogue 1.5 step.",
+   "verified": [
+    "Lendel_Deeppockets (npc 19062) spawns: spawn2 15337",
+    "Tattered Note 18732 is a starting item of halfling rogues (starting_items 67) and names Lendel -> Old Brown Vest 13539, 100 exp: lines 66-75",
+    "He then names Toelia and [new dishwasher], which her script answers: Toelia_Snuckery.lua:9 (wiki:The_Torn_Pouch)",
+    "Kit 17247 and patterns 22671-22677: lines 29-50; recipes 9339-9352 match his lists",
+    "22693 + 22694 -> Dirk of the Slickfinger 22695: line 76; both drop at 44% from orc_oracle in misty",
+    "Global Fatestealer, needed for lines 16, 80 and 84, is set by no script",
+    "Wrong items are returned: line 90"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for the starting note. The Slickfinger armor is later era: the wiki calls its bracer 'Newbie armor not in game'.",
+     "cites": [
+      "content/quests/rivervale/Lendel_Deeppockets.lua:66",
+      "wiki:Slickfinger_Bracer",
+      "content/quests/rivervale/Lendel_Deeppockets.lua:27"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Slickfinger bracer can't be made: recipe 9340 wants Milk 61011, which has no source. Bottle of Milk 13087 is the older item.",
+     "cites": [
+      "tradeskill_recipe:9340",
+      "items:61011",
+      "items:13087"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The Rogue 1.5 branches are later era and can't start: nothing sets Fatestealer, and Jumjum Twist 9475 and Pouch of Gems 52353 have no source.",
+     "cites": [
+      "content/quests/rivervale/Lendel_Deeppockets.lua:16",
+      "content/quests/rivervale/Lendel_Deeppockets.lua:80",
+      "items:9475",
+      "items:52353"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the Rogue 1.5 branches (lines 16-22, 80-88) and, if later newbie armor isn't wanted, the armor and dirk (lines 25-52, 76-79). Keep the starting note.",
+     "file": "content/quests/rivervale/Lendel_Deeppockets.lua"
+    },
+    {
+     "text": "If the armor is kept, let the bracer use the Bottle of Milk.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 13087 WHERE recipe_id = 9340 AND item_id = 61011;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

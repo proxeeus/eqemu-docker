@@ -1,0 +1,122 @@
+{"zone": "qeynos2", "part": 3,
+ "quests": [
+  {"id": "wiki:Package_from_Lomarc", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "It can't be started: Renux's answer about Lomarc stops on a function that doesn't exist. Lomarc doesn't take the payment or carry the doll, and Renux has no hand-in for it.",
+   "verified": ["Renux_Herkanor (npc 2033) spawns: spawn2 15161; her talk with Hanns runs at waypoint 3 of grid 115", "Lomarc's Payment 18793 exists and its text is in books (QEYLomarc01), but nothing gives it", "Lomarc (npc 1190) spawns: spawn2 25605, all day, with no path and no loot table", "qeynos/Lomarc.lua only sells blank scroll sheets for 2 gold; no script takes 18793 or Kerran Doll 13716", "Lomarc's faction 20066 has the wiki's hits for killing him"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "The 'Lomarc' and 'meet him behind the Mermaid's Lure' answers call GetFactionValue, and the payment is given with SummonCursorItem. Neither exists, so Renux says nothing and gives nothing.", "cites": ["content/quests/qeynos2/Renux_Herkanor.lua:27", "content/quests/qeynos2/Renux_Herkanor.lua:35", "content/quests/qeynos2/Renux_Herkanor.lua:37"]},
+    {"category": "Script", "severity": "blocks", "text": "Renux has no hand-in for the Kerran Doll. She gives everything back.", "cites": ["content/quests/qeynos2/Renux_Herkanor.lua:1", "items:13716", "wiki:Package_from_Lomarc"]},
+    {"category": "Script", "severity": "degrades", "text": "Lomarc hands the payment back. On the wiki he gets angry and attacks.", "cites": ["content/quests/qeynos/Lomarc.lua:17", "items:18793"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "Lomarc has no loot table, so he never drops the Kerran Doll. Today it only drops in Kerra Ridge.", "cites": ["npc_types:1190", "wiki:Kerran_Doll"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Lomarc stands at one spot day and night. The wiki has him at night only, walking Den Magason's route.", "cites": ["spawn2:25605", "spawn2:223974", "wiki:Lomarc"]}],
+   "fixes": [
+    {"text": "Replace both faction blocks in event_say (lines 26-43). Renux has no primary faction, so GetFaction is always 5 and the gate lets everyone in, as on the wiki. Put her on faction 20065 (as Hanns is) if the gate should count.", "file": "content/quests/qeynos2/Renux_Herkanor.lua", "code": "elseif(e.message:findi(\"lomarc\")) then\n\tif(e.other:GetFaction(e.self) <= 5) then\n\t\te.self:Say(\"Lomarc? He's a small time smuggler who runs from here to Odus. He got sloppy on his last run, and now the guards are on to him. We need to have someone [meet him behind the Mermaid's Lure] tonight to pick up a package.\");\n\telse\n\t\te.self:Say(\"Heh...  With all you've done, I'm surprised you're still alive.\");\n\tend\nelseif(e.message:findi(\"him.* mermaid\")) then\n\tif(e.other:GetFaction(e.self) <= 5) then\n\t\te.self:Say(\"Hmm, you think you can handle it? Eh, Lomarc is nothing but a two-bit smuggler anyway. Take this payment to him for the package, and don't let him give you any grief. Got it?\");\n\t\te.other:SummonItem(18793); -- Lomarc's Payment\n\telse\n\t\te.self:Say(\"Heh...  With all you've done, I'm surprised you're still alive.\");\n\tend\nend"},
+    {"text": "Add the doll hand-in to event_trade before return_items. Directions and text are from the wiki. It gives no amounts: these are the ones of Knargon's hand-in in the same guild.", "file": "content/quests/qeynos2/Renux_Herkanor.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13716})) then -- Kerran Doll\n\te.self:Say(\"Yes, I see you aim to please. I hope you gave Lomarc the payment he deserved? Heh, that punk had no idea of the value of this shipment. The emerald inside this doll will fetch a pretty penny from those greedy merchants.\");\n\te.other:Ding();\n\te.other:Faction(223,5,0);\n\te.other:Faction(291,-10,0);\n\te.other:Faction(230,5,0);\n\te.other:Faction(262,-10,0);\n\te.other:Faction(273,5,0);\n\te.other:AddEXP(500);\nend"},
+    {"text": "Add the payment to Lomarc's event_trade, as an elseif before its end (text from the wiki).", "file": "content/quests/qeynos/Lomarc.lua", "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18793})) then -- Lomarc's Payment\n\te.self:Say(\"What the heck is this?!? No money at all? You'll pay for this you back-stabbing punk!\");\n\te.self:Say(\"Fishbait is about all you'll be good for, after I'm finished with you!\");\n\te.self:AddToHateList(e.other,1);"},
+    {"text": "Give Lomarc the doll as loot.", "sql": "INSERT INTO loottable (name, mincash, maxcash, avgcoin) VALUES ('Lomarc', 0, 0, 0); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('Lomarc_Kerran_Doll'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13716, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); UPDATE npc_types SET loottable_id = @lt WHERE id = 1190;"},
+    {"text": "Optional: let Lomarc come at night only (condition 2 is 1 from 21:00 to 7:00) and walk Den Magason's grid 52.", "sql": "UPDATE spawn2 SET _condition = 2, cond_value = 1, pathgrid = 52 WHERE id = 25605;"}]},
+
+  {"id": "wiki:Rogue_Errands", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:highpass"],
+   "summary": "The cloak can be earned, but only by a player who knows what to tell Hanns or Zannsin: the first half stops at Jracol, who never takes the Bent Playing Card.",
+   "verified": ["Knargon (npc 2072) gives Bent Playing Card 13903 on 'shipment', Knargon_Lanenda.lua:33", "Jracol (npc 2029) spawns: 50% at spawn2 15158; his card hand-in needs proof == 2, but the script only ever sets 1", "Zannsin (npc 2085) gives Letter for Prak 18795 on 'men to Prak in Highpass' without any earlier step, Zannsin_Resdinet.lua:23", "Prak (npc 5054) takes 18795, then Stald's Badge 13793 -> Message to Zannsin 18028, highpass/Prak.lua:12 and :22", "Guard_Stald (npc 5119) spawns: spawn2 6245, and drops the badge about 22% of the time", "18028 -> Black Leather Cloak 1048, Zannsin_Resdinet.lua:34; stats match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Jracol's hand-in asks for proof == 2, a value that is never set. He gives the card back and the Sealed Note For Knargon 18722 can't be had, so no NPC tells the player what to say to Hanns.", "cites": ["content/quests/qeynos2/Jracol_Brestiage.lua:18", "content/quests/qeynos2/Jracol_Brestiage.lua:11", "items:18722"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Jracol's line for the card is empty.", "cites": ["content/quests/qeynos2/Jracol_Brestiage.lua:19"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "Zannsin has no path, so his waypoint 10 line never comes and he never talks with Hanns about the spy.", "cites": ["content/quests/qeynos2/Zannsin_Resdinet.lua:2", "spawn2:15213"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Message to Zannsin opens blank: there is no books row Note18028. Prak says where to take it.", "cites": ["items:18028", "content/quests/highpass/Prak.lua:23"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Jracol is there day and night. The wiki has him from 8 PM to 5 AM only.", "cites": ["spawn2:15158", "wiki:Jracol_Brestiage"]}],
+   "fixes": [{"text": "Drop the proof test (the card is proof enough) and fill in the line from the wiki. Replace lines 18 and 19.", "file": "content/quests/qeynos2/Jracol_Brestiage.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13903})) then -- Bent Playing Card\n\te.self:Say(\"Ah, good, it seems we have much in common after all. Take this back to the Circle, before the city guards come nosing around over here.\");"}]},
+
+  {"id": "repo:qeynos2/Hanns_Krieghor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "EPIC", "CROSS_ZONE:highpass"],
+   "summary": "Head of Stanos for the Fanged Skull Stiletto: works. The wiki only knows the head as the hand-in for General V`ghera.",
+   "verified": ["Hanns_Krieghor (npc 2074) spawns: spawn2 15202", "Anson_McBale (npc 5037) calls Stanos (npc 5088) on 'see Stanos' at indifferent or better, highpass/Anson_McBale.lua:11", "Stanos drops his head 28058 at 100%: loottable 11908, lootdrop 88282", "28058 -> Fanged Skull Stiletto 7501 and 50000 exp, Hanns_Krieghor.lua:55; wrong items are returned", "Renux's and Hanns's talk at waypoint 4 of grid 115 hints at it: kill Stanos and bring what is on his carcass"],
+   "issues": [{"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki has the stiletto from Mayong Mistmoore and no quest. Here this hand-in is its only source.", "cites": ["wiki:Fanged_Skull_Stiletto", "content/quests/qeynos2/Hanns_Krieghor.lua:63"]}],
+   "fixes": []},
+
+  {"id": "repo:qeynos2/Kane_Bayle", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "Kane's part of wiki:The_Donations works: he gives his donation. The quest itself is broken elsewhere (see wiki:The_Donations, South Qeynos).",
+   "verified": ["Kane_Bayle (npc 2006) spawns: spawn2 15106", "'donate' gives Donation 13293 (lore, no drop), Kane_Bayle.lua:6", "Wrong items are returned, Kane_Bayle.lua:12", "The wiki page of The Donations lists him as one of the six donors"],
+   "issues": [{"category": "Script", "severity": "cosmetic", "text": "He answers to 'donate' but not to 'donation', the word that Hansl Bigroon needs.", "cites": ["content/quests/qeynos2/Kane_Bayle.lua:4", "content/quests/qeynos/Hansl_Bigroon.lua:14"]}],
+   "fixes": [{"text": "Accept both words.", "file": "content/quests/qeynos2/Kane_Bayle.lua", "code": "elseif(e.message:findi(\"donat\")) then"}]},
+
+  {"id": "repo:qeynos2/Knargon_Lanenda", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get the note, because Jracol never takes the card.",
+   "verified": ["Knargon_Lanenda (npc 2072) spawns: spawn2 15200", "18722 -> faction and exp with the wiki's directions, Knargon_Lanenda.lua:42", "The only source of 18722 is Jracol_Brestiage.lua:20, behind proof == 2, which is never set"],
+   "issues": [{"category": "Items/Obtainability", "severity": "blocks", "text": "Sealed Note For Knargon 18722 can't be had: Jracol's hand-in needs proof == 2 and the script only sets 1.", "cites": ["content/quests/qeynos2/Jracol_Brestiage.lua:18", "items:18722"]}],
+   "fixes": [{"text": "Same fix as wiki:Rogue_Errands: drop the proof test in Jracol's hand-in.", "file": "content/quests/qeynos2/Jracol_Brestiage.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13903})) then -- Bent Playing Card"}]},
+
+  {"id": "wiki:Bone_Chips_Qeynos", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Bone chips or 2 gold for a heal, faction and exp: works.",
+   "verified": ["Lashun_Novashine (npc 2032) spawns: spawn2 15160, walks grid 76", "1 to 4 Bone Chips 13073 each give faction and exp, Lashun_Novashine.lua:28-58", "2 gold works in any coin and change comes back, content/lua_modules/items.lua:40", "Casts Light Healing (17); he is a cleric and has mana", "Factions 341, 280, 262, 219 up and 221 down, as on the wiki; no faction gate"],
+   "issues": [{"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "One chip is enough here. On the wiki he asks for a second one first.", "cites": ["content/quests/qeynos2/Lashun_Novashine.lua:34", "wiki:Bone_Chips_Qeynos"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Order_of_the_Silent_Fist", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The note for the guild tunic works.",
+   "verified": ["Note with Fist Insignia 18712 is a starting item of human monks in North Qeynos (starting_items 49)", "LuSun (npc 2077) spawns: spawn2 15205", "18712 -> Torn Cloth Tunic* 13507, LuSun.lua:24; stats match the wiki", "Silent Fist Clan 309 and Ashen Order 361 go up; wrong items are returned"],
+   "issues": [{"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script raises Guards of Qeynos (262). The wiki has Knights of Thunder (280).", "cites": ["content/quests/qeynos2/LuSun.lua:29", "wiki:Guild_Summons_-_Order_of_the_Silent_Fist"]}],
+   "fixes": []},
+
+  {"id": "repo:qeynos2/Moodoro_Finharn", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The card game of wiki:Testament_of_Vanear_Quest works: 4 gold for one of four cards.",
+   "verified": ["Moodoro_Finharn (npc 2040) spawns: spawn2 15168, walks grid 80", "4 gold -> one of 13992, 13993, 13994, 13995, Moodoro_Finharn.lua:46-50; all four exist", "Jester 13994 -> Page 34 13836, line 42", "'page 34' explains the game and its price, line 9; extra coin comes back"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Monk_Headband_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg", "CROSS_ZONE:blackburrow", "CROSS_ZONE:southkarana", "CROSS_ZONE:lakerathe", "CROSS_ZONE:befallen", "CROSS_ZONE:permafrost"],
+   "summary": "All five headbands can be earned. At worse than indifferent faction Phin keeps the four gnoll pup scalps and gives nothing.",
+   "verified": ["Phin_Esrinap (npc 2075) and Togahn_Sorast (npc 2087) spawn: spawn2 15203 and 15215", "White 10110, Yellow 10111 and Orange 10112: ids and counts match the wiki, Phin_Esrinap.lua:36, :48, :60", "Scalps 13789, rib bones 13722 (npc 4137 and 4148 in qeytoqrg), pelts 13027 and skins 13028 all drop", "Red 10113: 13165 from Ghanex_Drah (14116), 13166 from #High_Shaman_Phido (14124), 13167 from #High_Shaman_Grisok (14011), each at 100%; all three spawn", "Purple 10114: 13168 from a_gnoll_embalmer (51131), 13169 from #the_thaumaturgist (36097), 3000 from High_Priest_Zaharn (73006); all three spawn", "Togahn's hand-ins have no faction gate, Togahn_Sorast.lua:50 and :59; only his hints need kindly", "Rewards match the wiki's stats"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Phin takes the four scalps out of the trade before he looks at faction. At apprehensive or worse they are gone, with no reward and no word. Non-monks of most races start at -25 or lower with Silent Fist Clan (309), and the wiki says this quest is open to them.", "cites": ["content/quests/qeynos2/Phin_Esrinap.lua:36", "content/lua_modules/items.lua:65", "faction_list_mod:9909"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The yellow, orange, red and purple hand-ins work at any faction. The wiki wants amiable or better.", "cites": ["content/quests/qeynos2/Phin_Esrinap.lua:48", "content/quests/qeynos2/Togahn_Sorast.lua:50", "wiki:Monk_Headband_Quests"]}],
+   "fixes": [{"text": "Look at faction first, so that return_items at the end gives the scalps back.", "file": "content/quests/qeynos2/Phin_Esrinap.lua", "code": "if(fac <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13789,item2 = 13789, item3 = 13789,item4 = 13789})) then"}]},
+
+  {"id": "wiki:Note_for_Konem", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, and neither he nor Konem says it.",
+   "verified": ["'Konem Matse' and then 'supplies' give Message to Konem 18921, Phin_Esrinap.lua:10-15", "Konem_Matse (npc 4072) spawns: spawn2 8358", "18921 -> Grathin's Invoice 18922, qeytoqrg/Konem_Matse.lua:22", "18922 -> Water Flask 13006, Phin_Esrinap.lua:72", "Factions 309, 262 and 361 go up, as on the wiki; both notes have their text in books"],
+   "issues": [{"category": "Script", "severity": "degrades", "text": "Phin only reacts to 'Konem Matse'. The wiki's question 'Where is Konem?' gets no answer. The full name is only in Seta Bakindo's talk about another quest.", "cites": ["content/quests/qeynos2/Phin_Esrinap.lua:10", "content/quests/qeynos2/Seta_Bakindo.pl:100", "wiki:Note_for_Konem"]}],
+   "fixes": [{"text": "React to the first name. His answer then leads to [supplies] and the note.", "file": "content/quests/qeynos2/Phin_Esrinap.lua", "code": "elseif(e.message:findi(\"konem\")) then"}]},
+
+  {"id": "wiki:Rabid_Grizzlies", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience or coin.",
+   "verified": ["Priestess_Caulria (npc 2090) spawns: spawn2 15218", "a_rabid_grizzly (npc 4136) spawns: spawn2 8392 in qeytoqrg, and drops Putrid Bear Hide 13298 about 50% of the time", "13298 -> Endure Disease 15226, Cure Disease cast and faction, Priestess_Caulria.lua:37-47", "When she refuses, the hide comes back, line 50", "Factions 219, 262, 280, 341 up and 221 down, as on the wiki"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The hide is refused at indifferent or worse. The wiki confirms that it works at dubious. Priests of Life starts at 0, and most races get less, so only followers of Rodcet Nife (+100) reach amiable from the start.", "cites": ["content/quests/qeynos2/Priestess_Caulria.lua:38", "faction_list:341", "faction_list_mod:4314", "faction_list_mod:11101", "wiki:Rabid_Grizzlies"]},
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives no experience and no coin. The wiki has experience and 2 platinum, 1 gold, 1 copper.", "cites": ["content/quests/qeynos2/Priestess_Caulria.lua:42", "wiki:Rabid_Grizzlies"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Rabid grizzlies spawn only in Qeynos Hills, at one spot. The wiki also has them in West and North Karana.", "cites": ["spawn2:8392", "wiki:A_Rabid_Grizzly"]}],
+   "fixes": [
+    {"text": "Accept the hide down to dubious (line 38).", "file": "content/quests/qeynos2/Priestess_Caulria.lua", "code": "if(fac <= 7) then"},
+    {"text": "Add experience and coin after line 47. Coin is from the wiki; 21600 is the wiki's estimate per hand-in at level 10. Lower it if it is too much here.", "file": "content/quests/qeynos2/Priestess_Caulria.lua", "code": "e.other:AddEXP(21600);\ne.other:GiveCash(1,0,1,2); -- copper, silver, gold, platinum"}]},
+
+  {"id": "wiki:Rabid_Wolves", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience.",
+   "verified": ["a_rabid_wolf (npc 4019 and 4040) spawns: spawn2 8260 and 8316 in qeytoqrg, and drops Diseased Wolf Pelt 13949 about 84% of the time", "13949 -> Cure Disease cast and faction, Priestess_Caulria.lua:23-32", "When she refuses, the pelt comes back, line 35", "Factions 341, 280, 262, 219 up and 221 down, as on the wiki"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The pelt is refused at indifferent or worse. The wiki says it works at apprehensive and dubious. Astaed Wemor also sends players he doesn't trust yet to Caulria, who 'will accept all pelts'.", "cites": ["content/quests/qeynos2/Priestess_Caulria.lua:24", "content/quests/qeynos2/Astaed_Wemor.lua:14", "wiki:Rabid_Wolves"]},
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives no experience, which is its main reward on the wiki.", "cites": ["content/quests/qeynos2/Priestess_Caulria.lua:27", "wiki:Rabid_Wolves"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "No coin. The wiki has a small amount early on and none by the end of Velious.", "cites": ["content/quests/qeynos2/Priestess_Caulria.lua:23", "wiki:Rabid_Wolves"]}],
+   "fixes": [
+    {"text": "Accept the pelt down to dubious (line 24).", "file": "content/quests/qeynos2/Priestess_Caulria.lua", "code": "if(fac <= 7) then"},
+    {"text": "Add experience after line 32. 13600 is the wiki's estimate per hand-in at level 10. Lower it if it is too much here.", "file": "content/quests/qeynos2/Priestess_Caulria.lua", "code": "e.other:AddEXP(13600);"}]},
+
+  {"id": "repo:qeynos2/Reldin_Harkolis", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:qey2hh1", "CROSS_ZONE:qeytoqrg"],
+   "summary": "Later era (June 2002): the Sturdy Workmans newbie armor and Dagger of Unseen Hands for Qeynos rogues. All of it works.",
+   "verified": ["Reldin_Harkolis (npc 2056) spawns: spawn2 15184", "Message in Thieves Cant 19942 drops at 100% from Guard_Gregor (npc 12116), spawn2 8011 in qey2hh1", "19942 -> 19943; recipe 9940 (forge) with Sharpening Stone 12056 -> 19944", "19944 + Gnoll Fang 13915 + Large King Snake Skin 19945 -> Dagger of Unseen Hands 20266, Reldin_Harkolis.lua:42", "Armor recipes 8914 to 8920 in Curing Kit 17125 match his instructions, and every ingredient can be had"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the wiki says Guard Gregor came with the June 2002 Qeynos armor quests.", "cites": ["wiki:Guard_Gregor", "content/quests/qeynos2/Reldin_Harkolis.lua:31"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He has no answer to [silk thread], which he offers as a keyword in every recipe.", "cites": ["content/quests/qeynos2/Reldin_Harkolis.lua:10"]}],
+   "fixes": []},
+
+  {"id": "wiki:Tomer's_Rescue", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, but both NPCs have them switched off in the database.",
+   "verified": ["Seta_Bakindo (npc 2086) and Tomer_Instogle (npc 2030) spawn: spawn2 15214 and 15159", "npc_types.qglobal is 0 for both, and Perl only gets $FindTomer and $SetaTomer when it is 1 (zone/embparser.cpp:1337)", "All of Tomer's talk is behind $FindTomer == 1 or 2, and his hand-in behind 2", "Seta sets the flag right on 'find him', Seta_Bakindo.pl:108; targlobal, follow and sfollow exist with these arguments", "Factions 309, 262 and 361 go up, as on the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "qglobal is 0 on Tomer and Seta, so $FindTomer and $SetaTomer are always empty. Tomer ignores everything, and Seta never confirms the rescue.", "cites": ["npc_types:2030", "npc_types:2086", "content/quests/qeynos2/Tomer_Instogle.pl:32", "content/quests/qeynos2/Seta_Bakindo.pl:112", "server/zone/embparser.cpp:1337"]},
+    {"category": "Script", "severity": "degrades", "text": "Tomer's EVENT_ITEM has no return_items, so he keeps everything given to him, also the bag itself if the player hasn't talked to Seta yet.", "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:67"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "He gives Bag of Provisions 20459, a lore item of a Felwithe quest. A player can't hold both, and the bag also works for that quest. The right item, Ruined Backpack 13769, exists but nothing gives it.", "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:49", "content/quests/felwitheb/Farios_Elianos.lua:12", "items:13769", "wiki:Ruined_Backpack"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Tomer is silent until Seta has sent the player, and there is no faction gate. On the wiki he talks to anyone and refuses the job at indifferent.", "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:32", "wiki:Tomer's_Rescue"]}],
+   "fixes": [
+    {"text": "Switch quest globals on for both NPCs.", "sql": "UPDATE npc_types SET qglobal = 1 WHERE id IN (2030, 2086);"},
+    {"text": "Give back what isn't used: last line of EVENT_ITEM.", "file": "content/quests/qeynos2/Tomer_Instogle.pl", "code": "plugin::return_items(\\%itemcount);"},
+    {"text": "Use the Ruined Backpack: line 49, and the hand-in at line 69.", "file": "content/quests/qeynos2/Tomer_Instogle.pl", "code": "quest::summonitem(13769); # line 49, Ruined Backpack\nif($FindTomer == 2 && plugin::check_handin(\\%itemcount, 13769 => 1)) { # line 69"}]}
+ ],
+ "zone_issues": []}

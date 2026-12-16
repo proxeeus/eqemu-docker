@@ -1,0 +1,8074 @@
+{
+ "zone": "freportn",
+ "long_name": "North Freeport",
+ "zone_id": 8,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 12,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 19,
+  "cross_zone_quests_starting_here": 2,
+  "quests_from_other_zones": 12,
+  "scripts": 66,
+  "scripts_by_kind": {
+   "dialogue": 5,
+   "flavour": 26,
+   "gives_without_handin": 2,
+   "handin": 32,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Behead_the_Freeport_Militia",
+   "bucket": "MATCHED",
+   "title": "Behead the Freeport Militia",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Behead_the_Freeport_Militia",
+   "wiki_revision": 450697,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freportw"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Captain Hazran",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Captain Hazran's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Jemoz Lerkarson",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Human Head",
+     "db_ids": [
+      12142,
+      13396,
+      13867,
+      13892,
+      13896,
+      14115
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Jemoz_Lerkarson.lua",
+     "npc": "Jemoz Lerkarson",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13921,
+         "name": "Damaged Militia Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 3
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 3
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -10
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 5000,
+       "match": "named_in_text"
+      },
+      {
+       "line": 38,
+       "requires": [
+        {
+         "id": 12142,
+         "name": "Human Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15560,
+         "name": "Spell: Furor",
+         "random": true
+        },
+        {
+         "id": 15230,
+         "name": "Spell: Root",
+         "random": true
+        },
+        {
+         "id": 15219,
+         "name": "Spell: Center",
+         "random": true
+        },
+        {
+         "id": 15229,
+         "name": "Spell: Fear",
+         "random": true
+        },
+        {
+         "id": 15222,
+         "name": "Spell: Invigor",
+         "random": true
+        },
+        {
+         "id": 15012,
+         "name": "Spell: Healing",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 3
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 3
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -10
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 5000,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freportw/Captain_Hazran.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Captain Hazran's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Corrupt_Guards_(Cleric_version)",
+   "bucket": "MATCHED",
+   "title": "Corrupt Guards (Cleric version)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Corrupt_Guards_(Cleric_version)",
+   "wiki_revision": 323148,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freportw"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Jemoz Lerkarson",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Militia guards",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Damaged Militia Helm",
+     "db_ids": [
+      13921
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Jemoz_Lerkarson.lua",
+     "npc": "Jemoz Lerkarson",
+     "dialogue_overlap": 0.89,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13921,
+         "name": "Damaged Militia Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 3
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 3
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -10
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 5000,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction."
+   },
+   "npcs_not_in_database": [
+    "Militia guards"
+   ]
+  },
+  {
+   "id": "wiki:Corrupt_Guards_(Paladin_Version)",
+   "bucket": "MATCHED",
+   "title": "Corrupt Guards (Paladin Version)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Corrupt_Guards_(Paladin_Version)",
+   "wiki_revision": 462937,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 15,
+   "min_level_text": "15",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Theron Rolius",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Damaged Militia Helm",
+     "db_ids": [
+      13921
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Theron_Rolius.lua",
+     "npc": "Theron Rolius",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 13921,
+         "name": "Damaged Militia Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -30
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -30
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "platinum": 3
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: one Damaged Militia Helm gives 3 platinum, experience and the five faction changes."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Truth_Cleric",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Hall of Truth Cleric",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Hall_of_Truth_Cleric",
+   "wiki_revision": 460026,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Eestyana Naestra",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Faded Purple Tunic*",
+     "db_ids": [
+      13554
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Eestyana_Naestra.lua",
+     "npc": "Eestyana Naestra",
+     "dialogue_overlap": 0.68,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 18735,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": 5,
+        "gold": 7,
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Valeron_Dushire.lua",
+     "npc": "Valeron Dushire",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 18737,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 100
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 20
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new cleric of Mithaniel Marr gets the note, hands it in and gets the tunic."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Truth_Paladin",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Hall of Truth Paladin",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Hall_of_Truth_Paladin",
+   "wiki_revision": 459786,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Valeron Dushire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Faded Purple Tunic*",
+     "db_ids": [
+      13554
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Eestyana_Naestra.lua",
+     "npc": "Eestyana Naestra",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 18735,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": 5,
+        "gold": 7,
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Valeron_Dushire.lua",
+     "npc": "Valeron Dushire",
+     "dialogue_overlap": 0.91,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 18737,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 100
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 20
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new paladin of Mithaniel Marr gets the note, hands it in and gets the tunic."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Marsheart's_Chords",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Marsheart's Chords",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Marsheart's_Chords",
+   "wiki_revision": 459757,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Bard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Caskin Marsheart",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freporte",
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Colorfully Patched Tunic*",
+     "db_ids": [
+      13571
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "League of Antonican Bards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      284
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Ring of Scale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      304
+     ]
+    },
+    {
+     "name": "Mayong Mistmoore",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      285
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Caskin_Marsheart.lua",
+     "npc": "Caskin Marsheart",
+     "dialogue_overlap": 0.5,
+     "handins": [
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 18747,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13571,
+         "name": "Colorfully Patched Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 284,
+         "name": "League of Antonican Bards",
+         "value": 100
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 15
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 15
+        },
+        {
+         "id": 304,
+         "name": "Ring of Scale",
+         "value": -5
+        },
+        {
+         "id": 285,
+         "name": "Mayong Mistmoore",
+         "value": -5
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new Freeport bard gets the note, hands it in and gets the tunic."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Temple_of_Marr_Cleric",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Temple of Marr Cleric",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Temple_of_Marr_Cleric",
+   "wiki_revision": 460039,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Tholius Quey",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "White and Blue Tunic*",
+     "db_ids": [
+      13556
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Gygus_Remnara.lua",
+     "npc": "Gygus Remnara",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 18738,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13556,
+         "name": "White and Blue Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 100
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Tholius_Quey.lua",
+     "npc": "Tholius Quey",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 18736,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13556,
+         "name": "White and Blue Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 100
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new cleric of Erollisi Marr gets the note, hands it in and gets the tunic."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Temple_of_Marr_Paladin",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Temple of Marr Paladin",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Temple_of_Marr_Paladin",
+   "wiki_revision": 460032,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Gygus Remnara",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Faded Purple Tunic*",
+     "db_ids": [
+      13554
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freportn/Eestyana_Naestra.lua",
+     "npc": "Eestyana Naestra",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 18735,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": 5,
+        "gold": 7,
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Gygus_Remnara.lua",
+     "npc": "Gygus Remnara",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 18738,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13556,
+         "name": "White and Blue Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 100
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Valeron_Dushire.lua",
+     "npc": "Valeron Dushire",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 18737,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13554,
+         "name": "Faded Purple Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 100
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -15
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 20
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new paladin of Erollisi Marr gets the note, hands it in and gets a tunic, though not the one that the wiki names."
+   }
+  },
+  {
+   "id": "wiki:Paladin_Message",
+   "bucket": "MATCHED",
+   "title": "Paladin Message",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Paladin_Message",
+   "wiki_revision": 461843,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Duggin Scumber",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Dugin Scumber's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Eestyana Naestra",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mojax Hikspin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Theron Rolius",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Theron Rollius"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bottle of Milk",
+     "db_ids": [
+      13087
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Buckler",
+     "db_ids": [
+      9001,
+      23357
+     ]
+    },
+    {
+     "name": "Marr's Sustenance",
+     "db_ids": [
+      13869
+     ]
+    },
+    {
+     "name": "Potion of Disease Warding",
+     "db_ids": [
+      14003
+     ]
+    },
+    {
+     "name": "Wrist Pouch",
+     "db_ids": [
+      17001
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Note",
+     "db_ids": [
+      18013,
+      18200,
+      18201,
+      18776,
+      18816,
+      18822,
+      18896,
+      18937,
+      18944,
+      18945
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      311
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Buckler",
+    "Marr's Sustenance",
+    "Potion of Disease Warding",
+    "Wrist Pouch"
+   ],
+   "scripts": [
+    {
+     "path": "commons/Duggin_Scumber.pl",
+     "npc": "Duggin Scumber",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "commons/Mojax_Hikspin.pl",
+     "npc": "Mojax Hikspin",
+     "dialogue_overlap": 0.91,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 13087,
+         "name": "Bottle of Milk",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 1
+        }
+       ],
+       "exp": 0,
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 21136
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Eestyana_Naestra.lua",
+     "npc": "Eestyana Naestra",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "freportn/Theron_Rolius.lua",
+     "npc": "Theron Rolius",
+     "dialogue_overlap": 0.98,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone."
+   },
+   "npcs_not_in_database": [
+    "Dugin Scumber's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Piranha_Hunting",
+   "bucket": "MATCHED",
+   "title": "Piranha Hunting",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Piranha_Hunting",
+   "wiki_revision": 330540,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 2,
+   "min_level_text": "2",
+   "classes": "All (Good)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Celsar Vestagon",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A piranha",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportn",
+      "qcat",
+      "qrg",
+      "tox"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Sack of Piranha",
+     "db_ids": [
+      13872
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Empty Fish Sack",
+     "db_ids": [
+      17936
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Fresh Piranha",
+     "db_ids": [
+      13871
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "Opal Dark Briar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      296
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": 20,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": 4,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Steel Warriors",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      311
+     ]
+    },
+    {
+     "name": "Dismal Rage",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      271
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Empty Fish Sack"
+   ],
+   "scripts": [
+    {
+     "path": "freportn/Celsar_Vestagon.lua",
+     "npc": "Celsar Vestagon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 13872,
+         "name": "Sack of Piranha",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": 1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "copper": 23
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made."
+   }
+  },
+  {
+   "id": "wiki:Shark_Hunting",
+   "bucket": "MATCHED",
+   "title": "Shark Hunting",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Shark_Hunting",
+   "wiki_revision": 394880,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte",
+    "oot"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Shark",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "cobaltscar",
+      "dulak",
+      "erudnext",
+      "erudsxing",
+      "freporte",
+      "oot",
+      "qcat"
+     ],
+     "wiki_zones": [
+      "erudnext",
+      "freporte",
+      "oot",
+      "qcat"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Theron Rolius",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Sack of Sharkskins",
+     "db_ids": [
+      13873
+     ]
+    },
+    {
+     "name": "Shark Skin",
+     "db_ids": [
+      13075,
+      13875
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Sharkskin Shield",
+     "db_ids": [
+      13868
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Shark Skin"
+   ],
+   "scripts": [
+    {
+     "path": "freportn/Theron_Rolius.lua",
+     "npc": "Theron Rolius",
+     "dialogue_overlap": 0.89,
+     "handins": [
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 13873,
+         "name": "Sack of Sharkskins",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13868,
+         "name": "Sharkskin Shield"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 10
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -30
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -30
+        }
+       ],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The talk, the sack and the hand-in exist, but no recipe turns two shark skins into the Sack of Sharkskins, so the shield can't be earned."
+   }
+  },
+  {
+   "id": "wiki:Zimel's_Blades_(SoulFire)",
+   "bucket": "MATCHED",
+   "title": "Zimel's Blades (SoulFire)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Zimel's_Blades_(SoulFire)",
+   "wiki_revision": 464558,
+   "start_zones": [
+    "freportn"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "ecommons",
+    "freporte",
+    "freportw",
+    "highkeep",
+    "paw"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1, but 50 for killing NPCs",
+   "classes": "ALL (designed for Paladin)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Altunic Jartin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "ecommons"
+     ],
+     "wiki_zones": [
+      "ecommons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Bank Clerk Jaylin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Brother Hayle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "paw"
+     ],
+     "wiki_zones": [
+      "paw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Guard Willia",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kalatrina Plossen",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Merko Quetalis",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A prisoner",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportw",
+      "grobb",
+      "highkeep",
+      "sharvahl"
+     ],
+     "wiki_zones": [
+      "freportw",
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sir Lucan D`Lere",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tykar Renlin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Valeron Dushire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Xicotl",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Spider Venom Sac",
+     "db_ids": [
+      14018
+     ]
+    },
+    {
+     "name": "Bog Juice",
+     "db_ids": [
+      16581
+     ]
+    },
+    {
+     "name": "Brilliant Sword of Faith",
+     "db_ids": [
+      13947
+     ]
+    },
+    {
+     "name": "Bunker Cell No 1",
+     "db_ids": [
+      12196
+     ]
+    },
+    {
+     "name": "Cloth Shirt",
+     "db_ids": [
+      1004,
+      94000
+     ]
+    },
+    {
+     "name": "Drom's Champagne",
+     "db_ids": [
+      13829
+     ],
+     "qty": 4
+    },
+    {
+     "name": "Edible Goo",
+     "db_ids": [
+      13498
+     ]
+    },
+    {
+     "name": "Glowing Sword Hilt",
+     "db_ids": [
+      12197
+     ]
+    },
+    {
+     "name": "H. K. 102",
+     "db_ids": [
+      12143
+     ]
+    },
+    {
+     "name": "Sealed Note",
+     "db_ids": [
+      14144,
+      18234,
+      18932,
+      18934,
+      18935,
+      18936,
+      18947,
+      18954,
+      18955,
+      67702
+     ]
+    },
+    {
+     "name": "Testimony",
+     "db_ids": [
+      18828
+     ]
+    },
+    {
+     "name": "Testimony of Truth",
+     "db_ids": [
+      18827
+     ]
+    },
+    {
+     "name": "Token of Bravery",
+     "db_ids": [
+      12144
+     ]
+    },
+    {
+     "name": "Token of Generosity",
+     "db_ids": [
+      13865
+     ]
+    },
+    {
+     "name": "Token of Truth",
+     "db_ids": [
+      13866
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bunker Cell No 1",
+     "db_ids": [
+      12196
+     ]
+    },
+    {
+     "name": "Sealed Note",
+     "db_ids": [
+      14144,
+      18234,
+      18932,
+      18934,
+      18935,
+      18936,
+      18947,
+      18954,
+      18955,
+      67702
+     ]
+    },
+    {
+     "name": "SoulFire",
+     "db_ids": [
+      5504
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Bottle",
+     "db_ids": [
+      16598,
+      51130
+     ]
+    },
+    {
+     "name": "Fire Beetle Eye",
+     "db_ids": [
+      10307
+     ]
+    },
+    {
+     "name": "Rat Ears",
+     "db_ids": [
+      13072
+     ]
+    },
+    {
+     "name": "Snake Scales",
+     "db_ids": [
+      13070
+     ]
+    },
+    {
+     "name": "Water Flask",
+     "db_ids": [
+      13006,
+      94227
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "ecommons/Altunic_Jartin.pl",
+     "npc": "Altunic Jartin",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 49,
+       "requires": [
+        {
+         "id": 1004,
+         "name": "Cloth Shirt",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13865,
+         "name": "Token of Generosity"
+        }
+       ],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        }
+       ],
+       "exp": 5000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freporte/Tykar_Renlin.lua",
+     "npc": "Tykar Renlin",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13829,
+         "name": "Drom's Champagne",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 13829,
+         "name": "Drom's Champagne",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 13829,
+         "name": "Drom's Champagne",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 13829,
+         "name": "Drom's Champagne",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Kalatrina_Plossen.lua",
+     "npc": "Kalatrina Plossen",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 18818,
+         "name": "Tattered Flier",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18818,
+         "name": "Tattered Flier"
+        }
+       ],
+       "factions": [
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        }
+       ],
+       "exp": 0,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Merko_Quetalis.lua",
+     "npc": "Merko Quetalis",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 14018,
+         "name": "Spider Venom Sac",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12144,
+         "name": "Token of Bravery"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 12144,
+         "name": "Token of Bravery",
+         "qty": 1
+        },
+        {
+         "id": 13865,
+         "name": "Token of Generosity",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        }
+       ],
+       "exp": 100,
+       "npc_refs": [
+        {
+         "call": "unique_spawn",
+         "npc_id": 8110
+        }
+       ],
+       "match": "required_only"
+      },
+      {
+       "line": 43,
+       "requires": [
+        {
+         "id": 13866,
+         "name": "Token of Truth",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18828,
+         "name": "Testimony"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 1
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -1
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -1
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 1
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 1
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "gold": 6
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportn/Valeron_Dushire.lua",
+     "npc": "Valeron Dushire",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 18827,
+         "name": "Testimony of Truth",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13947,
+         "name": "Brilliant Sword of Faith"
+        }
+       ],
+       "factions": [
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 300
+        },
+        {
+         "id": 271,
+         "name": "Dismal Rage",
+         "value": -200
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": -200
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 120
+        },
+        {
+         "id": 311,
+         "name": "Steel Warriors",
+         "value": 10
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "freportw/a_prisoner.lua",
+     "npc": "a prisoner",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12196,
+         "name": "Bunker Cell #1",
+         "qty": 1
+        },
+        {
+         "id": 16581,
+         "name": "Bog Juice",
+         "qty": 1
+        },
+        {
+         "id": 13498,
+         "name": "Edible Goo",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12143,
+         "name": "H. K. 102"
+        }
+       ],
+       "factions": [],
+       "exp": 10,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "highkeep/Assistant_Kiolna.lua",
+     "npc": "Assistant Kiolna",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 12143,
+         "name": "H. K. 102",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18936,
+         "name": "Sealed Note"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "paw/Brother_Hayle.pl",
+     "npc": "Brother Hayle",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 18936,
+         "name": "Sealed Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18937,
+         "name": "Note"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 5
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 5
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -5
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 5
+        }
+       ],
+       "exp": 200,
+       "match": "shared_item_name"
+      },
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 18937,
+         "name": "Note",
+         "qty": 1
+        },
+        {
+         "id": 13947,
+         "name": "Brilliant Sword of Faith",
+         "qty": 1
+        },
+        {
+         "id": 18828,
+         "name": "Testimony",
+         "qty": 1
+        },
+        {
+         "id": 12197,
+         "name": "Glowing Sword Hilt",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5504,
+         "name": "SoulFire"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 5
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 5
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -5
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 5
+        }
+       ],
+       "exp": 200,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freportn/Guard_Willia.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "freportw/Sir_Lucan_D-Lere.lua",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "grobb/a_prisoner.lua",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "highkeep/a_prisoner.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "same_npc_other_zones": [
+    "southkarana/#Brother_Hayle.lua"
+   ]
+  },
+  {
+   "id": "repo:freportn/#Elder_Spirit_of_Enlightenment",
+   "bucket": "REPO_ONLY",
+   "title": "Elder Spirit of Enlightenment (freportn)",
+   "script": "freportn/#Elder_Spirit_of_Enlightenment.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8115,
+     "name": "#Elder_Spirit_of_Enlightenment",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 138,
+     "requires": [
+      {
+       "id": 52921,
+       "name": "Distilled Potion of Endurance",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 143,
+     "requires": [
+      {
+       "id": 57083,
+       "name": "Blessed Talisman of Wisdom",
+       "qty": 1
+      },
+      {
+       "id": 57084,
+       "name": "Blessed Talisman of Patience",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 147,
+     "requires": [
+      {
+       "id": 57614,
+       "name": "Runed Purse of the McShannels",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Start of the shaman epic 1.5 from after this client; it can't run because the NPC never spawns."
+   },
+   "chain_links": [
+    {
+     "item_id": 52921,
+     "from": "warrens/#Wilslik_Gissu.pl"
+    },
+    {
+     "item_id": 57083,
+     "from": "airplane/Eternal_Spirit.lua"
+    },
+    {
+     "item_id": 57614,
+     "from": "lakerathe/Kimm_McShannel.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/#Gubbly_Gippledo",
+   "bucket": "REPO_ONLY",
+   "title": "Gubbly Gippledo (freportn)",
+   "script": "freportn/#Gubbly_Gippledo.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55031,
+     "name": "Note to Bibsy"
+    },
+    {
+     "id": 55032,
+     "name": "Marr's Ring"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8017,
+     "name": "#Gubbly_Gippledo",
+     "level": 36,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 8111,
+     "name": "#Gubbly_Gippledo",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 18,
+     "requires": [
+      {
+       "id": 55030,
+       "name": "Truthbringer Gem",
+       "qty": 1
+      },
+      {
+       "id": 55029,
+       "name": "Unadorned Ring of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55032,
+       "name": "Marr's Ring"
+      },
+      {
+       "id": 55031,
+       "name": "Note to Bibsy"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1719,
+       "name": "Citizens of Gukta",
+       "value": 2
+      },
+      {
+       "id": 1718,
+       "name": "Guktan Elders",
+       "value": 2
+      },
+      {
+       "id": 1716,
+       "name": "High Council of Gukta",
+       "value": 2
+      },
+      {
+       "id": 1717,
+       "name": "Lorekeepers of Gukta",
+       "value": 2
+      },
+      {
+       "id": 1709,
+       "name": "Protectors of Gukta",
+       "value": 2
+      }
+     ],
+     "exp": 4000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Marr's Ring quest of the playable frogloks, from after this client; it can't run because the NPC never spawns."
+   },
+   "chain_links": [
+    {
+     "item_id": 55031,
+     "to": "rathemtn/Bibsy_Gakdoo.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Edwardian_Holyblade",
+   "bucket": "REPO_ONLY",
+   "title": "Edwardian Holyblade (freportn)",
+   "script": "freportn/Edwardian_Holyblade.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Edwardian_Holyblade",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9936,
+     "name": "Longsword of Marr"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8015,
+     "name": "Edwardian_Holyblade",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 9927,
+       "name": "Fefslans Bracer",
+       "qty": 1
+      },
+      {
+       "id": 9928,
+       "name": "Gnoosals Bracer",
+       "qty": 1
+      },
+      {
+       "id": 9929,
+       "name": "Walorinags Bracer",
+       "qty": 1
+      },
+      {
+       "id": 9930,
+       "name": "Eridals Bracer",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9936,
+       "name": "Longsword of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 100
+      },
+      {
+       "id": 271,
+       "name": "Dismal Rage",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 20
+      },
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Truthbringer newbie armor from after this client: the four-bracer hand-in for the Longsword of Marr works, the armor part can't be done."
+   }
+  },
+  {
+   "id": "repo:freportn/Eestyana_Naestra",
+   "bucket": "REPO_ONLY",
+   "title": "Eestyana Naestra (freportn)",
+   "script": "freportn/Eestyana_Naestra.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Errand_for_Wolten",
+    "Guild_Summons_-_Hall_of_Truth_Cleric",
+    "Guild_Summons_-_Hall_of_Truth_Paladin",
+    "Guild_Summons_-_Temple_of_Marr_Paladin",
+    "Paladin_Message"
+   ],
+   "wiki_npc_page": "Eestyana_Naestra",
+   "wiki_npc_page_quests": [
+    "Errand_for_Wolten",
+    "Guild_Summons_-_Hall_of_Truth_Cleric",
+    "Paladin_Message"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8050,
+     "name": "Eestyana_Naestra",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [
+      {
+       "id": 18822,
+       "name": "Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9985,
+       "name": "Spell: Courage*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 271,
+       "name": "Dismal Rage",
+       "value": -15
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -15
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 10
+      },
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 10
+      }
+     ],
+     "exp": 500,
+     "gives_coin": {
+      "copper": 9
+     }
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "This hand-in is the last step of wiki:Paladin_Message: the note is taken and the reward is given."
+   }
+  },
+  {
+   "id": "repo:freportn/Felisity_Starbright",
+   "bucket": "REPO_ONLY",
+   "title": "Felisity Starbright (freportn)",
+   "script": "freportn/Felisity_Starbright.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Felisity_Starbright",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8102,
+     "name": "Felisity_Starbright",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 18158,
+       "name": "Bardic Letter (Freeport)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -30
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -30
+      }
+     ],
+     "exp": 80,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 18157,
+       "name": "Bardic Letter (Freeport)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -30
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -30
+      }
+     ],
+     "exp": 80,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    },
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 18159,
+       "name": "Bardic Letter (Freeport)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -30
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -30
+      }
+     ],
+     "exp": 100,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    },
+    {
+     "line": 30,
+     "requires": [
+      {
+       "id": 18155,
+       "name": "Bardic Letter (Freeport)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -30
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -30
+      }
+     ],
+     "exp": 150,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Freeport end of the bard mail (wiki:Going_Postal): the letters from Nektulos, Feerrott and Innothule are taken and paid."
+   },
+   "chain_links": [
+    {
+     "item_id": 18155,
+     "from": "innothule/Dark_Deathsinger.lua"
+    },
+    {
+     "item_id": 18157,
+     "from": "feerrott/Drizda_Tunesinger.lua"
+    },
+    {
+     "item_id": 18158,
+     "from": "nektulos/Travis_Two_Tone.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Palious_Jarten",
+   "bucket": "REPO_ONLY",
+   "title": "Palious Jarten (freportn)",
+   "script": "freportn/Palious_Jarten.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Palious_Jarten",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8043,
+     "name": "Palious_Jarten",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "requires_coin": {
+      "gold": 10
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Works: 10 gold for a Cure Disease. The wiki has the NPC but not this service."
+   }
+  },
+  {
+   "id": "repo:freportn/Plur_Etinu",
+   "bucket": "REPO_ONLY",
+   "title": "Plur Etinu (freportn)",
+   "script": "freportn/Plur_Etinu.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8040,
+     "name": "Plur_Etinu",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 13074,
+       "name": "Zombie Skin",
+       "qty": 2
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 14029,
+       "name": "Bixie Stinger",
+       "qty": 3
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 24,
+     "requires": [],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "requires_coin": {
+      "gold": 10
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Three temple services (cure disease, cure poison, light healing) that all work; the wiki has no page for the NPC."
+   },
+   "chain_links": [
+    {
+     "item_id": 13074,
+     "from": "tox/a_skeleton.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Salinsa_Delfdosan",
+   "bucket": "REPO_ONLY",
+   "title": "Salinsa Delfdosan (freportn)",
+   "script": "freportn/Salinsa_Delfdosan.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9937,
+     "name": "Mace of the Ordained"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8016,
+     "name": "Salinsa_Delfdosan",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 9931,
+       "name": "Torn Qeynos Newsletter",
+       "qty": 1
+      },
+      {
+       "id": 9932,
+       "name": "Pristine Scarab Eye",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 9937,
+       "name": "Mace of the Ordained"
+      }
+     ],
+     "factions": [
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 1
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 1
+      },
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": -2
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -2
+      },
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 1
+      }
+     ],
+     "exp": 2000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Ordained newbie armor and mace for human clerics. All of it works. Remove it if later newbie armor isn't wanted."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Andlin",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Andlin (freportn)",
+   "script": "freportn/Sentry_Andlin.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Andlin",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8058,
+     "name": "Sentry_Andlin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12127,
+       "name": "Full Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12128,
+       "name": "Part of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 1 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Boris",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Boris (freportn)",
+   "script": "freportn/Sentry_Boris.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Sentry_Boris",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8057,
+     "name": "Sentry_Boris",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12128,
+       "name": "Part of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12129,
+       "name": "Part of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 2 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Gallius",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Gallius (freportn)",
+   "script": "freportn/Sentry_Gallius.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Gallius",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8055,
+     "name": "Sentry_Gallius",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12129,
+       "name": "Part of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12130,
+       "name": "Part of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 3 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Janeal",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Janeal (freportn)",
+   "script": "freportn/Sentry_Janeal.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Janeal",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8056,
+     "name": "Sentry_Janeal",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12130,
+       "name": "Part of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12131,
+       "name": "Half of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 4 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Meighan",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Meighan (freportn)",
+   "script": "freportn/Sentry_Meighan.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Meighan",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8054,
+     "name": "Sentry_Meighan",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12131,
+       "name": "Half of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12132,
+       "name": "Part of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 5 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Theo",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Theo (freportn)",
+   "script": "freportn/Sentry_Theo.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Theo",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8053,
+     "name": "Sentry_Theo",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12132,
+       "name": "Part of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12133,
+       "name": "Part of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 6 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:freportn/Sentry_Warren",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Warren (freportn)",
+   "script": "freportn/Sentry_Warren.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Warren",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8052,
+     "name": "Sentry_Warren",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [
+      {
+       "id": 12133,
+       "name": "Part of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12134,
+       "name": "Last of Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Step 7 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here."
+   },
+   "chain_links": [
+    {
+     "item_id": 12134,
+     "to": "oot/Sentry_Xyrin.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Serna_Tasknon",
+   "bucket": "REPO_ONLY",
+   "title": "Serna Tasknon (freportn)",
+   "script": "freportn/Serna_Tasknon.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Errand_for_Tonmerk",
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Serna_Tasknon",
+   "wiki_npc_page_quests": [
+    "Errand_for_Tonmerk",
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 15207,
+     "name": "Spell: Divine Aura"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8038,
+     "name": "Serna_Tasknon",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 39,
+     "requires": [
+      {
+       "id": 12135,
+       "name": "Empty Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 15207,
+       "name": "Spell: Divine Aura"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The return of the empty bottle, the last step of the wiki quest Sentry Xyrin Quest, works and gives a Divine Aura scroll. Only this step is judged here."
+   },
+   "chain_links": [
+    {
+     "item_id": 12125,
+     "to": "qeynos2/Tonmerk_Plorsin.lua"
+    },
+    {
+     "item_id": 12135,
+     "from": "oot/Sentry_Xyrin.lua"
+    },
+    {
+     "item_id": 13983,
+     "from": "erudnint/Toresian_Fhabel.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Sir_Artanis",
+   "bucket": "REPO_ONLY",
+   "title": "Sir Artanis (freportn)",
+   "script": "freportn/Sir_Artanis.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Sir_Artanis",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 31496,
+     "name": "Bridle of Sir Ariam"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8074,
+     "name": "Sir_Artanis",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 13,
+     "requires": [
+      {
+       "id": 31492,
+       "name": "Ghostly Bridle",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 31496,
+       "name": "Bridle of Sir Ariam"
+      }
+     ],
+     "factions": [
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 1
+      },
+      {
+       "id": 271,
+       "name": "Dismal Rage",
+       "value": -3
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -3
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 1
+      },
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 1
+      }
+     ],
+     "exp": 6400
+    },
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 18474,
+       "name": "Scroll of the Burning Dead",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 1
+      },
+      {
+       "id": 271,
+       "name": "Dismal Rage",
+       "value": -3
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -3
+      },
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 1
+      },
+      {
+       "id": 311,
+       "name": "Steel Warriors",
+       "value": 1
+      }
+     ],
+     "exp": 6400,
+     "gives_coin": {
+      "copper": 10,
+      "silver": 6
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A quest from after this client: Sir Ariam's scroll and horse bridle from Befallen. Both hand-ins work, but the horse doesn't exist in this client."
+   }
+  },
+  {
+   "id": "repo:freportn/Sten_Harnak",
+   "bucket": "REPO_ONLY",
+   "title": "Sten Harnak (freportn)",
+   "script": "freportn/Sten_Harnak.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9935,
+     "name": "Etched Songweavers Longsword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 8067,
+     "name": "Sten_Harnak",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 42,
+     "requires": [
+      {
+       "id": 9924,
+       "name": "Chief Fosloas Warbeads",
+       "qty": 1
+      },
+      {
+       "id": 9925,
+       "name": "Chief Diedridans Warbeads",
+       "qty": 1
+      },
+      {
+       "id": 9926,
+       "name": "Chief Kellerus Warbeads",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9935,
+       "name": "Etched Songweavers Longsword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -10
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven pieces and the sword can be made, and the wiki has no page for it."
+   }
+  },
+  {
+   "id": "repo:freportn/Ton_Twostring",
+   "bucket": "REPO_ONLY",
+   "title": "Ton Twostring (freportn)",
+   "script": "freportn/Ton_Twostring.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Ton_Twostring",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 8101,
+     "name": "Ton_Twostring",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 18164,
+       "name": "Pouch of Mail (Freeport)",
+       "qty": 1
+      },
+      {
+       "id": 18166,
+       "name": "Pouch of Mail (Freeport)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -30
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -30
+      }
+     ],
+     "exp": 100,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Freeport end of the wiki quest Going Postal: his own three pouches can be delivered, but he takes the mail that other bards send him only when both pouches, 18164 and 18166, are handed in together."
+   },
+   "chain_links": [
+    {
+     "item_id": 18164,
+     "from": "rivervale/Silna_Songsmith.lua"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Errand_for_Tonmerk",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Serna_Tasknon.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Errand_for_Wolten",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Eestyana_Naestra.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Gem_Inlaid_Gauntlets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Groflah_Steadirt's_Death",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Groflah_Steadirt.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Marr_Minnows_for_Palon",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportw"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/a_minnow.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monks_of_The_Whistling_Fist",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "southkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sentry_Xyrin_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oot"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Sentry_Andlin.lua",
+    "freportn/Sentry_Gallius.lua",
+    "freportn/Sentry_Janeal.lua",
+    "freportn/Sentry_Meighan.lua",
+    "freportn/Sentry_Theo.lua",
+    "freportn/Sentry_Warren.lua",
+    "freportn/Serna_Tasknon.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "freportn/Bondl_Felligan.lua",
+    "freportn/a_greater_spirit.lua",
+    "freportn/a_greater_spirit_.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Bones_of_Darak_Lightforge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "beholder"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Valeron_Dushire.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Frikniller_Family",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Falia_Frikniller.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Painting",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "freportn/Svinal_Wyspin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Weapons_Delivery",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportw"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "freportn/#Elder_Spirit_of_Enlightenment.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Elder Spirit of Enlightenment",
+   "npcs": [
+    {
+     "id": 8115,
+     "name": "#Elder_Spirit_of_Enlightenment",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 137
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Veshtaq",
+    "acknowledge",
+    "blow away",
+    "business with Wunshi is finished",
+    "dark creatures",
+    "find the will",
+    "great heyokah",
+    "hail",
+    "i will take part",
+    "it is so",
+    "meaningful way",
+    "rare gift",
+    "ritual",
+    "shaman",
+    "still more",
+    "stolen",
+    "streams of the spirit world",
+    "succeeded",
+    "trials of justice",
+    "troubled",
+    "wasichu",
+    "watched",
+    "wise"
+   ],
+   "refs": {
+    "item_ids": [
+     10651,
+     52921,
+     57081,
+     57083,
+     57084,
+     57088,
+     57400,
+     57614
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::check_hasitem": 1,
+    "quest::delglobal": 1,
+    "quest::emote": 2,
+    "quest::say": 28,
+    "quest::setglobal": 5,
+    "quest::summonitem": 3
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/#Gubbly_Gippledo.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gubbly Gippledo",
+   "npcs": [
+    {
+     "id": 8017,
+     "name": "#Gubbly_Gippledo",
+     "level": 36,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 8111,
+     "name": "#Gubbly_Gippledo",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "help",
+    "story",
+    "trouble",
+    "went terribly wrong"
+   ],
+   "refs": {
+    "faction_ids": [
+     1709,
+     1716,
+     1717,
+     1718,
+     1719
+    ],
+    "item_ids": [
+     55029,
+     55030,
+     55031,
+     55032
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Arem_Ulosia.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Arem Ulosia",
+   "npcs": [
+    {
+     "id": 8034,
+     "name": "Arem_Ulosia",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Bondl_Felligan.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bondl Felligan",
+   "npcs": [
+    {
+     "id": 8003,
+     "name": "Bondl_Felligan",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "you can buy booze"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "grid_ids": [
+     14
+    ],
+    "item_ids": [
+     1665
+    ],
+    "npc_ids": [
+     8117,
+     8124
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 4,
+    "eq.start": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Caskin_Marsheart.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Caskin Marsheart",
+   "npcs": [
+    {
+     "id": 8068,
+     "name": "Caskin_Marsheart",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 32
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [
+    "Soulbinder Grunson sent me",
+    "mad",
+    "problems",
+    "research",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     281,
+     284,
+     285,
+     304
+    ],
+    "item_ids": [
+     13571,
+     18747,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.get_qglobals": 1,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Marsheart's_Chords"
+   ]
+  },
+  {
+   "path": "freportn/Celsar_Vestagon.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Celsar Vestagon",
+   "npcs": [
+    {
+     "id": 8042,
+     "name": "Celsar_Vestagon",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "minnows of marr",
+    "piranha"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     13872,
+     17936
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Piranha_Hunting"
+   ]
+  },
+  {
+   "path": "freportn/Edwardian_Holyblade.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Edwardian Holyblade",
+   "npcs": [
+    {
+     "id": 8015,
+     "name": "Edwardian_Holyblade",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguard",
+    "boot",
+    "bracer",
+    "breastplate",
+    "final test",
+    "gauntlet",
+    "greave",
+    "hail",
+    "helm",
+    "ready to begin your tests",
+    "recipe",
+    "training"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     9927,
+     9928,
+     9929,
+     9930,
+     9936,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616,
+     119465
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Eestyana_Naestra.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Eestyana Naestra",
+   "npcs": [
+    {
+     "id": 8050,
+     "name": "Eestyana_Naestra",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "hail",
+    "militia"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     6016,
+     9985,
+     13296,
+     13554,
+     18735,
+     18822
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Errand_for_Wolten",
+    "Guild_Summons_-_Hall_of_Truth_Cleric",
+    "Guild_Summons_-_Hall_of_Truth_Paladin",
+    "Guild_Summons_-_Temple_of_Marr_Paladin",
+    "Paladin_Message"
+   ]
+  },
+  {
+   "path": "freportn/Falia_Frikniller.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Falia Frikniller",
+   "npcs": [
+    {
+     "id": 8103,
+     "name": "Falia_Frikniller",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     13159,
+     18925
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Frikniller_Family"
+   ]
+  },
+  {
+   "path": "freportn/Felisity_Starbright.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Felisity Starbright",
+   "npcs": [
+    {
+     "id": 8102,
+     "name": "Felisity_Starbright",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     281,
+     284,
+     285,
+     304
+    ],
+    "item_ids": [
+     18155,
+     18157,
+     18158,
+     18159
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Genniau_Noghce.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Genniau Noghce",
+   "npcs": [
+    {
+     "id": 8104,
+     "name": "Genniau_Noghce",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Ghonic_Erharn.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Ghonic Erharn",
+   "npcs": [
+    {
+     "id": 8039,
+     "name": "Ghonic_Erharn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "healing"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Groflah_Steadirt.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Groflah Steadirt",
+   "npcs": [
+    {
+     "id": 8001,
+     "name": "Groflah_Steadirt",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "ariska zimel",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     18818
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Groflah_Steadirt's_Death"
+   ]
+  },
+  {
+   "path": "freportn/Guard_Willia.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Willia",
+   "npcs": [
+    {
+     "id": 8110,
+     "name": "Guard_Willia",
+     "level": 6,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "freeport militia",
+    "hail",
+    "merko to forgive",
+    "why are you here"
+   ],
+   "refs": {
+    "grid_ids": [
+     14
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.depop": 1,
+    "eq.set_timer": 3,
+    "eq.start": 1,
+    "eq.stop_timer": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Gygus_Remnara.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gygus Remnara",
+   "npcs": [
+    {
+     "id": 8037,
+     "name": "Gygus_Remnara",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     13556,
+     18738
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Temple_of_Marr_Cleric",
+    "Guild_Summons_-_Temple_of_Marr_Paladin"
+   ]
+  },
+  {
+   "path": "freportn/Jemoz_Lerkarson.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jemoz Lerkarson",
+   "npcs": [
+    {
+     "id": 8049,
+     "name": "Jemoz_Lerkarson",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "crush the freeport militia",
+    "devoted to truth",
+    "fallen knight",
+    "hail",
+    "true organizer"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     311,
+     330,
+     336,
+     362
+    ],
+    "item_ids": [
+     12142,
+     13921,
+     15012,
+     15219,
+     15222,
+     15229,
+     15230,
+     15560
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Behead_the_Freeport_Militia",
+    "Corrupt_Guards_(Cleric_version)"
+   ]
+  },
+  {
+   "path": "freportn/Kalatrina_Plossen.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Kalatrina Plossen",
+   "npcs": [
+    {
+     "id": 8076,
+     "name": "Kalatrina_Plossen",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "i serve the will of the truthbringer",
+    "who is the truthbringer",
+    "will serve the will of the truthbringer",
+    "zimel's blades was condemned"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     311,
+     330
+    ],
+    "item_ids": [
+     18817,
+     18818
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "freportn/Lanis_Herion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Lanis Herion",
+   "npcs": [
+    {
+     "id": 8035,
+     "name": "Lanis_Herion",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Marus_Kemson.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Marus Kemson",
+   "npcs": [
+    {
+     "id": 8066,
+     "name": "Marus_Kemson",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Merko_Quetalis.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Merko Quetalis",
+   "npcs": [
+    {
+     "id": 8044,
+     "name": "Merko_Quetalis",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Who is willia",
+    "hail",
+    "small task",
+    "squire",
+    "summoned to the hall of truth",
+    "test of truth",
+    "token of generosity"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     12144,
+     13865,
+     13866,
+     14018,
+     18828,
+     18896
+    ],
+    "npc_ids": [
+     8110
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "freportn/Nashia_Lanseb.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nashia Lanseb",
+   "npcs": [
+    {
+     "id": 8032,
+     "name": "Nashia_Lanseb",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Onytir_Seavin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Onytir Seavin",
+   "npcs": [
+    {
+     "id": 8109,
+     "name": "Onytir_Seavin",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "common goal",
+    "hail",
+    "participants",
+    "riddles",
+    "story"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Palious_Jarten.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Palious Jarten",
+   "npcs": [
+    {
+     "id": 8043,
+     "name": "Palious_Jarten",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "cure disease",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Plur_Etinu.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Plur Etinu",
+   "npcs": [
+    {
+     "id": 8040,
+     "name": "Plur_Etinu",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "cure disease",
+    "cure poison",
+    "hail",
+    "healing"
+   ],
+   "refs": {
+    "item_ids": [
+     13074,
+     14029
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Rashinda_Elore.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Rashinda Elore",
+   "npcs": [
+    {
+     "id": 8002,
+     "name": "Rashinda_Elore",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "ariska zimel",
+    "blades",
+    "condemned",
+    "groflah steadirt",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Salinsa_Delfdosan.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Salinsa Delfdosan",
+   "npcs": [
+    {
+     "id": 8016,
+     "name": "Salinsa_Delfdosan",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguard",
+    "boot",
+    "bracer",
+    "breastplate",
+    "deisnak",
+    "final mission",
+    "gauntlet",
+    "greave",
+    "hail",
+    "helm",
+    "recipe components",
+    "recruits",
+    "young cleric of house marr"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     311,
+     330,
+     336,
+     362
+    ],
+    "item_ids": [
+     9931,
+     9932,
+     9937,
+     17259,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sentry_Andlin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Andlin",
+   "npcs": [
+    {
+     "id": 8058,
+     "name": "Sentry_Andlin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12127,
+     12128
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sentry_Boris.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Boris",
+   "npcs": [
+    {
+     "id": 8057,
+     "name": "Sentry_Boris",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12128,
+     12129
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sentry_Gallius.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Gallius",
+   "npcs": [
+    {
+     "id": 8055,
+     "name": "Sentry_Gallius",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12129,
+     12130
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sentry_Janeal.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Janeal",
+   "npcs": [
+    {
+     "id": 8056,
+     "name": "Sentry_Janeal",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12130,
+     12131
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sentry_Meighan.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Meighan",
+   "npcs": [
+    {
+     "id": 8054,
+     "name": "Sentry_Meighan",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12131,
+     12132
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sentry_Theo.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Theo",
+   "npcs": [
+    {
+     "id": 8053,
+     "name": "Sentry_Theo",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12132,
+     12133
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sentry_Warren.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Warren",
+   "npcs": [
+    {
+     "id": 8052,
+     "name": "Sentry_Warren",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "sisterhood of erollisi"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12133,
+     12134
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Serna_Tasknon.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Serna Tasknon",
+   "npcs": [
+    {
+     "id": 8038,
+     "name": "Serna_Tasknon",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "assist",
+    "hail",
+    "join the fight"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     12125,
+     12126,
+     12127,
+     12135,
+     13983,
+     15207
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Errand_for_Tonmerk",
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "freportn/Sir_Ackmin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Ackmin",
+   "npcs": [
+    {
+     "id": 8045,
+     "name": "Sir_Ackmin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Arlin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Arlin",
+   "npcs": [
+    {
+     "id": 8005,
+     "name": "Sir_Arlin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Artanis.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sir Artanis",
+   "npcs": [
+    {
+     "id": 8074,
+     "name": "Sir_Artanis",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "befallen",
+    "received your summons"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     18474,
+     31492,
+     31496,
+     55274
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Breel.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Breel",
+   "npcs": [
+    {
+     "id": 8011,
+     "name": "Sir_Breel",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Costkin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Costkin",
+   "npcs": [
+    {
+     "id": 8010,
+     "name": "Sir_Costkin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Drolfis.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Drolfis",
+   "npcs": [
+    {
+     "id": 8009,
+     "name": "Sir_Drolfis",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Folon.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Folon",
+   "npcs": [
+    {
+     "id": 8083,
+     "name": "Sir_Folon",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Fosco.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Fosco",
+   "npcs": [
+    {
+     "id": 8080,
+     "name": "Sir_Fosco",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Glimmon.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Glimmon",
+   "npcs": [
+    {
+     "id": 8082,
+     "name": "Sir_Glimmon",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Hallis.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Hallis",
+   "npcs": [
+    {
+     "id": 8004,
+     "name": "Sir_Hallis",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Hogo.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Hogo",
+   "npcs": [
+    {
+     "id": 8081,
+     "name": "Sir_Hogo",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Iot.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Iot",
+   "npcs": [
+    {
+     "id": 8079,
+     "name": "Sir_Iot",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Lishmin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Lishmin",
+   "npcs": [
+    {
+     "id": 8006,
+     "name": "Sir_Lishmin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Mollin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Mollin",
+   "npcs": [
+    {
+     "id": 8071,
+     "name": "Sir_Mollin",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Noshon.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Noshon",
+   "npcs": [
+    {
+     "id": 8063,
+     "name": "Sir_Noshon",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Ollin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Ollin",
+   "npcs": [
+    {
+     "id": 8062,
+     "name": "Sir_Ollin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Penan.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Penan",
+   "npcs": [
+    {
+     "id": 8061,
+     "name": "Sir_Penan",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Phallin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Phallin",
+   "npcs": [
+    {
+     "id": 8059,
+     "name": "Sir_Phallin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Rophol.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Rophol",
+   "npcs": [
+    {
+     "id": 8060,
+     "name": "Sir_Rophol",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Shalint.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Shalint",
+   "npcs": [
+    {
+     "id": 8007,
+     "name": "Sir_Shalint",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Willam.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Sir Willam",
+   "npcs": [
+    {
+     "id": 8008,
+     "name": "Sir_Willam",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sir_Xantille.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sir Xantille",
+   "npcs": [
+    {
+     "id": 8046,
+     "name": "Sir_Xantille",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 10
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Sten_Harnak.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sten Harnak",
+   "npcs": [
+    {
+     "id": 8067,
+     "name": "Sten_Harnak",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 39
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguard",
+    "boot",
+    "bracer",
+    "breastplate",
+    "collect some warbead",
+    "gauntlet",
+    "greave",
+    "hail",
+    "helm",
+    "important task",
+    "recipe",
+    "specific test",
+    "work"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     281,
+     284,
+     285,
+     304
+    ],
+    "item_ids": [
+     9924,
+     9925,
+     9926,
+     9935,
+     17257,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Svinal_Wyspin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Svinal Wyspin",
+   "npcs": [
+    {
+     "id": 8095,
+     "name": "Svinal_Wyspin",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "boat beacon",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Painting"
+   ]
+  },
+  {
+   "path": "freportn/Theron_Rolius.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Theron Rolius",
+   "npcs": [
+    {
+     "id": 8075,
+     "name": "Theron_Rolius",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "assist in other areas",
+    "fishing duties",
+    "hail",
+    "hunt",
+    "join the crusade",
+    "reef shark",
+    "retrieve the message"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     13868,
+     13873,
+     13921,
+     17937
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Corrupt_Guards_(Paladin_Version)",
+    "Paladin_Message",
+    "Shark_Hunting"
+   ]
+  },
+  {
+   "path": "freportn/Tholius_Quey.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tholius Quey",
+   "npcs": [
+    {
+     "id": 8051,
+     "name": "Tholius_Quey",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "crusade",
+    "hail",
+    "knight"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "item_ids": [
+     13556,
+     18736
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Temple_of_Marr_Cleric"
+   ]
+  },
+  {
+   "path": "freportn/Thurion_Desius.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Thurion Desius",
+   "npcs": [
+    {
+     "id": 8036,
+     "name": "Thurion_Desius",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Ton_Twostring.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ton Twostring",
+   "npcs": [
+    {
+     "id": 8101,
+     "name": "Ton_Twostring",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "deliver to highpass",
+    "deliver to kelethin",
+    "deliver to qeynos",
+    "i am interested",
+    "what mail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     281,
+     284,
+     285,
+     304
+    ],
+    "item_ids": [
+     18156,
+     18164,
+     18165,
+     18166,
+     18167
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "freportn/Valeron_Dushire.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Valeron Dushire",
+   "npcs": [
+    {
+     "id": 8077,
+     "name": "Valeron_Dushire",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "freeport militia",
+    "hail",
+    "have all the bones",
+    "hero",
+    "him",
+    "i accept",
+    "stop sir lucan",
+    "went awry",
+    "who is sir lucan"
+   ],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     6701,
+     13554,
+     13947,
+     18737,
+     18827
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Hall_of_Truth_Cleric",
+    "Guild_Summons_-_Hall_of_Truth_Paladin",
+    "Guild_Summons_-_Temple_of_Marr_Paladin",
+    "The_Bones_of_Darak_Lightforge",
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "freportn/a_greater_spirit.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "a greater spirit",
+   "npcs": [
+    {
+     "id": 8117,
+     "name": "a_greater_spirit",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "heyokah",
+    "i follow fear",
+    "i follow hate",
+    "i follow honor",
+    "i follow justice",
+    "i follow war",
+    "i will walk the path",
+    "true spirits",
+    "trust",
+    "very few",
+    "wisps of consciousness"
+   ],
+   "refs": {
+    "item_ids": [
+     1666
+    ],
+    "npc_ids": [
+     8003,
+     8124
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.signal": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "freportn/a_greater_spirit_.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "a greater spirit",
+   "npcs": [
+    {
+     "id": 8124,
+     "name": "a_greater_spirit_",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "heyokah",
+    "i will walk the path",
+    "true spirits",
+    "trust",
+    "very few",
+    "wisps of consciousness"
+   ],
+   "refs": {
+    "item_ids": [
+     1666
+    ],
+    "npc_ids": [
+     8003,
+     8117
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.signal": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "freportn/a_minnow.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a minnow",
+   "npcs": [
+    {
+     "id": 8000,
+     "name": "a_minnow",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     271,
+     281,
+     311,
+     330,
+     362
+    ],
+    "item_ids": [
+     13861,
+     13862
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Marr_Minnows_for_Palon"
+   ]
+  }
+ ]
+}

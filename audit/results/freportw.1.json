@@ -1,0 +1,677 @@
+{
+ "zone": "freportw",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Hopeless_Love,_Part_1",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastkarana"
+   ],
+   "summary": "Plagus never gives his note: the answer that hands it over sits behind a shorter keyword that always matches first. Milea's side works.",
+   "verified": [
+    "Plagus_Ladeson (npc 9112) spawns: spawn2 13626, 100%",
+    "Note 18934 has one source in the scripts and the database: Plagus_Ladeson.lua:12",
+    "Milea_Clothspinner (npc 15055) spawns in eastkarana: spawn2 13165, 100%",
+    "18934 -> one of ten random items (Grizzly Hide Cloak 2910 among them), 2000 exp and five factions as on the wiki, Milea_Clothspinner.lua:22-31; all ten exist",
+    "The note's text is in books as LoveToMilea, so it opens",
+    "Wrong items are returned: Plagus_Ladeson.lua:52, Milea_Clothspinner.lua:33"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "'Milea is in East Karana' always gets the answer to [Milea]. The test for 'Milea' on line 6 comes before the full sentence on line 10, so the note is never handed out.",
+     "cites": [
+      "content/quests/freportw/Plagus_Ladeson.lua:6",
+      "content/quests/freportw/Plagus_Ladeson.lua:10",
+      "content/quests/freportw/Plagus_Ladeson.lua:12",
+      "items:18934"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Milea gives no coin; the wiki lists 2 gold.",
+     "cites": [
+      "content/quests/eastkarana/Milea_Clothspinner.lua:24",
+      "wiki:Hopeless_Love,_Part_1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test the full sentence before the single word, and drop the old branch on lines 10-12.",
+     "file": "content/quests/freportw/Plagus_Ladeson.lua",
+     "code": "\tif(e.message:findi(\"hail\")) then\n\t\t-- unchanged\n\telseif(e.message:findi(\"east karana\")) then\n\t\t-- the Say from line 11, unchanged\n\t\te.other:SummonItem(18934); -- Sealed Note 'LoveToMilea'\n\telseif(e.message:findi(\"Milea\")) then\n\t\t-- unchanged"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lenka's_Pouch",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "The stolen pouch doesn't exist in the world, so the quest can't be finished. Bronto's clue and the Fishing Pole reward are missing too.",
+   "verified": [
+    "Toala_Nehron (npc 9091) spawns: spawn2 13605, 100%; [have time] needs amiable with Steel Warriors",
+    "Lenka_Stoutheart (npc 10136) spawns in freporte: spawn2 6847, 50%, shared with Scar",
+    "Pouch 13814 -> Snapped Pole 13922 or Moggok's Right Eye 13923, exp, factions 320, 327, 328, 311 up, Lenka_Stoutheart.lua:41-51",
+    "13814 is in no ground spawn, loot drop, merchant, recipe or script",
+    "Olunea_Miltin (npc 10016) spawns: spawn2 6853; takes 13922, Olunea_Miltin.lua:14",
+    "Wrong items are returned: Lenka_Stoutheart.lua:53, Olunea_Miltin.lua:24"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "L.S. Pouch has no source. The wiki has it as a ground spawn in the storeroom under the Seafarer's Roost.",
+     "cites": [
+      "items:13814",
+      "wiki:L.S._Pouch",
+      "content/quests/freporte/Lenka_Stoutheart.lua:41"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Lenka sends the player to ask Bronto about the rogue, but Bronto's script has no dialogue, so the clue to the fish-smelling thief is missing. Her signal to him on a hail is lost as well.",
+     "cites": [
+      "content/quests/freporte/Lenka_Stoutheart.lua:12",
+      "content/quests/freporte/Lenka_Stoutheart.lua:16",
+      "content/quests/freporte/Bronto_Thudfoot.lua:1"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Olunea says she can repair the pole and then gives 50 copper. The wiki reward, the Fishing Pole, is missing.",
+     "cites": [
+      "content/quests/freporte/Olunea_Miltin.lua:14-22",
+      "items:13100"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "[Beast] only answers to 'what beast'; 'What is the Beast?' gets nothing.",
+     "cites": [
+      "content/quests/freporte/Lenka_Stoutheart.lua:17"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Brunar Rankin has no script, so he neither answers a hail nor denies the theft. The pouch can be found without him.",
+     "cites": [
+      "npc_types:10026",
+      "npc_types:10173"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the pouch as a ground spawn. Place (-230, -873, -95) and the 30 minutes are from the wiki, which writes y before x.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES (10, 0, -873, -230, -95, -873, -230, 0, 'IT63', 13814, 1, 'L.S. Pouch for Lenka''s Pouch', 1800, 1);"
+    },
+    {
+     "text": "Give Bronto his lines (text from the wiki).",
+     "file": "content/quests/freporte/Bronto_Thudfoot.lua",
+     "code": "function event_signal(e)\n\tif(e.signal == 10) then\n\t\te.self:Say(\"You said it, boss! Stay clear of taking sides and you should be just fine, young one.\");\n\tend\nend\n\nfunction event_say(e)\n\tif(e.message:findi(\"silhouette\")) then\n\t\te.self:Say(\"Yeah!! The silhouette looked like a very brawny woman. It had to be a woman. The silhouette was surely that of one with a short skirt and long hair.\");\n\telseif(e.message:findi(\"rogue\")) then\n\t\te.self:Say(\"I had quite a bit of grog that night and it was very dark. What I do remember was seeing a tall woman in a dress run from the docks. She sort of smelled, too. Like fish. I know it was the docks, but this woman had a real stench to her. Like dried fish baking in the sun. That is all I remember. It was too dark to see anything but her [silhouette].\");\n\tend\nend"
+    },
+    {
+     "text": "Give the Fishing Pole in place of the copper on line 22.",
+     "file": "content/quests/freporte/Olunea_Miltin.lua",
+     "code": "e.other:SummonItem(13100); -- Fishing Pole"
+    },
+    {
+     "text": "Let [Beast] answer on its own.",
+     "file": "content/quests/freporte/Lenka_Stoutheart.lua",
+     "code": "elseif(e.message:findi(\"beast\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lydl_Mastat",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "Lydl drops nothing, so the Locked Book that Hemia asks for can't be had.",
+   "verified": [
+    "Hemia_Skemner (npc 9071) spawns: spawn2 13585, 100%; her keywords lead to [teach Lydl a lesson]",
+    "Lydl_the_Great (npcs 10162, 10178, 10181) spawns in freporte: spawn2 6991, 20% each, the rest orc centurions; 10162 also in highpass, spawn2 6144",
+    "All three have loottable_id 0; 13863 is in no loot drop, ground spawn, merchant or script reward",
+    "13863 -> coin, 500 exp, factions 220 and 281 up, 296 and 330 down as on the wiki, Hemia_Skemner.lua:16-24",
+    "Killing Lydl: 271 and 296 down, 281 up (npc_faction 7328), as on the wiki",
+    "Wrong items are returned: Hemia_Skemner.lua:26"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Locked Book has no source: none of the three Lydls has a loot table. The wiki lists it as a certain drop.",
+     "cites": [
+      "items:13863",
+      "npc_types:10162",
+      "npc_types:10178",
+      "npc_types:10181",
+      "wiki:Lydl_the_Great"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Hemia takes the book at any faction; the wiki asks for amiable or better.",
+     "cites": [
+      "content/quests/freportw/Hemia_Skemner.lua:16",
+      "wiki:Lydl_Mastat"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Any weapon can hurt Lydl, though Hemia and his own shout say only magic can. His special abilities hold 10 (magical attack) but not 23 (immune to non-magical melee).",
+     "cites": [
+      "npc_types:10162",
+      "server/common/emu_constants.h:550",
+      "content/quests/freporte/Lydl_the_Great.lua:3"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give all three Lydls the book as certain loot.",
+     "sql": "INSERT INTO loottable (name, mincash, maxcash, avgcoin, done) VALUES ('Lydl_the_Great', 0, 0, 0, 0);\nSET @lt = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Lydl_the_Great_book');\nSET @ld = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100);\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13863, 1, 0, 100);\nUPDATE npc_types SET loottable_id = @lt WHERE id IN (10162, 10178, 10181);"
+    },
+    {
+     "text": "Check for amiable before the hand-in, so that return_items gives the book back below it.",
+     "file": "content/quests/freportw/Hemia_Skemner.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13863})) then -- A Locked Book"
+    },
+    {
+     "text": "Make Lydl immune to non-magical melee.",
+     "sql": "UPDATE npc_types SET special_abilities = '10,1^23,1' WHERE id IN (10162, 10178, 10181);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Marr_Minnows_for_Palon",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The minnow can be caught and Palon gives an item, but he says nothing and gives none of the faction or coin.",
+   "verified": [
+    "Palon_Deskeb (npc 9072) spawns: spawn2 13586, 100%; 'get the minnow' gives Jar of Liquid 13861, line 8",
+    "a_minnow (npc 8000) spawns in freportn: spawn2 13348 (50%) and 13361 (100%)",
+    "13861 -> Fish in a Jar 13862 or the empty jar again, so a failed try can be repeated, a_minnow.lua:4-6",
+    "Minnow factions match the wiki: 281, 362, 311 down, 271, 330 up, lines 8-12",
+    "13862 -> Torch 13002 or Ration 13007 and 100 exp, Palon_Deskeb.lua:15-19",
+    "Wrong items are returned: Palon_Deskeb.lua:21, a_minnow.lua:14"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in gives no faction. The wiki has Arcane Scientists and Knights of Truth up, Opal Darkbriar and the Freeport Militia down.",
+     "cites": [
+      "content/quests/freportw/Palon_Deskeb.lua:15-19",
+      "wiki:Marr_Minnows_for_Palon"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Palon answers the hand-in with an empty line, and the coin (10 silver 6 copper on the wiki) is missing.",
+     "cites": [
+      "content/quests/freportw/Palon_Deskeb.lua:16"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "He gives the jar at any faction. The wiki says amiable isn't enough.",
+     "cites": [
+      "content/quests/freportw/Palon_Deskeb.lua:6-8",
+      "wiki:Marr_Minnows_for_Palon"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Finish the hand-in. Text and coin are from the wiki; the wiki doesn't give faction amounts, so these copy Hemia Skemner's hand-in for the same guild.",
+     "file": "content/quests/freportw/Palon_Deskeb.lua",
+     "code": "\t\te.self:Say(\"Oh!! A beautiful Marr Minnow. This shall look grand in my aquarium!! How lucky that you are a friend to the Academy of Arcane Science. Take your reward.\");\n\t\te.other:SummonItem(eq.ChooseRandom(13002,13007));\n\t\te.other:Ding();\n\t\te.other:Faction(220,1,0); -- Arcane Scientists\n\t\te.other:Faction(281,1,0); -- Knights of Truth\n\t\te.other:Faction(296,-1,0); -- Opal Darkbriar\n\t\te.other:Faction(330,-1,0); -- The Freeport Militia\n\t\te.other:AddEXP(100);\n\t\te.other:GiveCash(6,10,0,0);"
+    },
+    {
+     "text": "Give the jar at kindly or better, the next level above amiable. The wiki has no refusal text; take one from another Academy NPC.",
+     "file": "content/quests/freportw/Palon_Deskeb.lua",
+     "code": "\telseif(e.message:findi(\"get the minnow\") and e.other:GetFaction(e.self) <= 3) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Arinna_Trueblade",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: Steel Warriors newbie armor and the Jagged Blade. Both work in full, but the armor is made from parts the wiki marks \"not classic\". Remove it.",
+   "verified": [
+    "Arinna_Trueblade (npc 9100) spawns: spawn2 13614, 100%",
+    "Kit 17262 (10 slots) and molds 22610-22616 come from her replies, lines 8-29",
+    "Her lists match the kit recipes 8630, 8632, 8635, 8637, 8639, 8640, 8643; forge recipes 8631, 8633, 8634, 8636, 8638, 8641, 8642 give 9886-9892",
+    "Each of the 24 components has a working source",
+    "Scarab leg 9919 (misty, ecommons), cat paw 9918 (pumas in nro) and Vial of Smoke 9923 (willowisps in ecommons) -> Jagged Blade 9940 and 1000 exp, lines 38-42",
+    "Wrong items are returned: line 44",
+    "Era: four of the parts (9906, 9905, 9916, 9914) are newbie armor items marked \"not classic\" on the wiki; it dates the zombie skull to March 2002 at the earliest"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks the armor's parts as added after its timeline and lists no quest for this NPC.",
+     "cites": [
+      "wiki:Young_Puma_Skin",
+      "wiki:Rotting_Zombie_Skull",
+      "wiki:Young_Plains_Cat_Scalp",
+      "wiki:Woven_Spider_Silk",
+      "wiki:Arinna_Trueblade",
+      "tradeskill_recipe:8639"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She asks for a Lion Paw; the item is called Greater Cat Paw.",
+     "cites": [
+      "content/quests/freportw/Arinna_Trueblade.lua:31",
+      "items:9918"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. The guildmaster herself is classic and stays.",
+     "file": "content/quests/freportw/Arinna_Trueblade.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Reserve_Militia",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "The token gives the Reserve Militia Tunic, but Dellin takes it at any faction.",
+   "verified": [
+    "Armorer_Dellin (npc 9007) spawns: spawn2 13470, 100%; grid 7 keeps him upstairs",
+    "Guard_Valon (npcs 21086, 21109) shares spawn2 9637 in commons, 50% each",
+    "Bag 17975 + 8 Cutthroat Insignia Rings 1903 -> 12272 (recipe 8606) -> token 12273, Guard_Valon.pl:15-31",
+    "12273 -> tunic 3097 (AC 9, DEX 3, as on the wiki) and 10000 exp, Armorer_Dellin.lua:10-18",
+    "Factions as on the wiki: 330 and 336 up, 281 and 362 down",
+    "Wrong items are returned: line 20"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction check. The wiki wants at least amiable with the Freeport Militia before Dellin takes the token.",
+     "cites": [
+      "content/quests/freportw/Armorer_Dellin.lua:10",
+      "npc_faction:16625",
+      "wiki:Reserve_Militia"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check for amiable before the hand-in, so that return_items gives the token back below it.",
+     "file": "content/quests/freportw/Armorer_Dellin.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 12273})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Deathfist_Slashed_Belts",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Both versions pay for the belts, but each lacks two of the wiki's faction changes, and Hazran also lowers Steel Warriors.",
+   "verified": [
+    "Cain_Darkmoore (npc 9092) spawns: spawn2 13606; Captain_Hazran (npc 9109): spawn2 13623, both 100%",
+    "Belt 13916 drops from orc_pawn 22005 in ecommons (22%) and orc_centurion 21026, 21038 in commons (14.1%)",
+    "Cain: 2 belts -> 8 gold, 100 exp, 311 and 281 up, 330 down, line 18",
+    "Hazran: 1 belt -> 8 gold, 80000 exp, 330 up, 281 and 311 down, line 12",
+    "Extra belts and wrong items are returned: Cain_Darkmoore.lua:37, Captain_Hazran.lua:21",
+    "[bigger problem] has its answer, Cain_Darkmoore.lua:6"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Cain's belt hand-in leaves out Guards of Qeynos (up) and Corrupt Qeynos Guards (down). His note hand-in has both.",
+     "cites": [
+      "content/quests/freportw/Cain_Darkmoore.lua:21-23",
+      "content/quests/freportw/Cain_Darkmoore.lua:31-32",
+      "wiki:Deathfist_Slashed_Belts"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Hazran leaves out Priests of Marr (down) and Coalition of Tradefolk Underground (up), and lowers Steel Warriors, which the wiki doesn't have.",
+     "cites": [
+      "content/quests/freportw/Captain_Hazran.lua:15-17",
+      "wiki:Deathfist_Slashed_Belts"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki asks for dubious or better with Cain and the script has no check. Below that he attacks on sight.",
+     "cites": [
+      "content/quests/freportw/Cain_Darkmoore.lua:18",
+      "server/zone/aggro.cpp:531"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The experience is far apart: 100 from Cain for two belts, 80000 from Hazran for one. The wiki shows a few percent of a level for both at level 10.",
+     "cites": [
+      "content/quests/freportw/Cain_Darkmoore.lua:24",
+      "content/quests/freportw/Captain_Hazran.lua:18",
+      "wiki:Deathfist_Slashed_Belts"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the two missing changes after line 23, at the size of the others there.",
+     "file": "content/quests/freportw/Cain_Darkmoore.lua",
+     "code": "\t\te.other:Faction(262,1,0); -- Guards of Qeynos\n\t\te.other:Faction(230,-1,0); -- Corrupt Qeynos Guards"
+    },
+    {
+     "text": "Replace lines 15-17.",
+     "file": "content/quests/freportw/Captain_Hazran.lua",
+     "code": "\t\te.other:Faction(330,5,0); -- Freeport Militia\n\t\te.other:Faction(336,5,0); -- Coalition of Tradefolk Underground\n\t\te.other:Faction(281,-5,0); -- Knights of Truth\n\t\te.other:Faction(362,-5,0); -- Priests of Marr"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Test_of_the_Green_and_Blue",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "MED",
+   "tags": [],
+   "summary": "The wiki says this test was withdrawn early in classic, and Cain's own text says no blades are left, so there is nothing to hand in here.",
+   "verified": [
+    "Cain's answer to [the green and blue] tells the old task and that it is over, Cain_Darkmoore.lua:10",
+    "Bunker Battle Blade 5369 comes from Capt_Linarius in northkarana for Guard Bracelet 13303, as the wiki says",
+    "MED: the withdrawal rests on the wiki page alone"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Cain offers [the green and blue] to everyone but answers only warriors, and 'bunker battle blade' gets no answer.",
+     "cites": [
+      "content/quests/freportw/Cain_Darkmoore.lua:5",
+      "content/quests/freportw/Cain_Darkmoore.lua:8-12",
+      "wiki:The_Test_of_the_Green_and_Blue"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: answer all classes and add the blade's line (text from the wiki). Put both before the class check.",
+     "file": "content/quests/freportw/Cain_Darkmoore.lua",
+     "code": "\telseif(e.message:findi(\"bunker battle blade\")) then\n\t\te.self:Say(\"The bunker battle blade was crafted and enchanted for use by warriors only. It has the power to strike down those creatures which hide behind their magic. Once bestowed upon a warrior, it cannot leave your side or it shall vanish from this realm forever. One must perform the [green and blue] to earn such a blade.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Cain_Darkmoore",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Steel Warriors in Freeport: the new warrior's note gives the Dirty Training Tunic. It works; the wiki has no page for it.",
+   "verified": [
+    "Tattered Note 18748 is a starting item of human and half-elf warriors in freportw (starting_items 83)",
+    "Its text (books FreeWarGM01) sends the player to Cain Darkmoore",
+    "Cain_Darkmoore (npc 9092) spawns: spawn2 13606, 100%",
+    "18748 -> tunic 13572 (AC 3, WAR, as on the wiki), 100 exp, factions 311, 262, 281 up, 230, 330 down, lines 26-35",
+    "Wrong items are returned: line 37"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportw/Exterminator_Qalantir",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin, faction and experience. It works; the wiki has no quest for it.",
+   "verified": [
+    "Exterminator_Qalantir (npc 9128) spawns: spawn2 13642, 100%; the hail names the four whiskers",
+    "Rat Whiskers 13071 drop 88% from a_rodent (npc 10013) in freporte",
+    "4x 13071 -> 1 gold 2 silver 1 copper, 50 exp, 336 and 330 up, 281 and 362 down, lines 10-19",
+    "Wrong or missing items are returned: line 21"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "SummonItem(0) prints a red 'Item 0 does not exist.' to the player with each reward.",
+     "cites": [
+      "content/quests/freportw/Exterminator_Qalantir.lua:12",
+      "server/zone/inventory.cpp:190"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete line 12, e.other:SummonItem(0).",
+     "file": "content/quests/freportw/Exterminator_Qalantir.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Guard_Alayle",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "This is the Alayle step of wiki:Zimel's_Blades_(SoulFire). The letter gives the flier, but the scene in which he is found out and attacked never plays.",
+   "verified": [
+    "Guard_Alayle (npcs 9026, 9135, 9141) fills spawn2 13525; all three use the script",
+    "Letter 18817 comes from Kalatrina_Plossen.lua:11 at amiable or better; 'truth is good' is answered, line 4",
+    "18817 -> Tattered Flier 18818, factions 311, 262, 281 up, 230, 330 down, lines 12-20",
+    "Kalatrina and Groflah take the flier and hand it back, Kalatrina_Plossen.lua:27-33, freportn/Groflah_Steadirt.lua:12-14",
+    "Krazen_Loosh (npc 9143) spawns on grid 103, which exists with 2 waypoints",
+    "Wrong items are returned: line 23"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Krazen speaks and signals at waypoint 2, but the server counts waypoints from 0 and grid 103 has two, so only 0 and 1 arrive. He never speaks, Alayle never calls out and nobody attacks him.",
+     "cites": [
+      "content/quests/freportw/Krazen_Loosh.lua:12",
+      "server/zone/waypoints.cpp:277",
+      "server/zone/mob_ai.cpp:1810",
+      "grid:103/9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Nothing removes Krazen, so he walks the yard until somebody kills him.",
+     "cites": [
+      "content/quests/freportw/Guard_Alayle.lua:21",
+      "content/quests/freportw/Krazen_Loosh.lua:1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use waypoint 1, play the scene once per spawn, and let him leave afterwards. Keep the signal lines 14-24 as they are.",
+     "file": "content/quests/freportw/Krazen_Loosh.lua",
+     "code": "function event_spawn(e)\n\te.self:SetRunning(false);\n\teq.set_timer(\"leave\", 180000);\nend\n\nfunction event_timer(e)\n\tif(e.timer == \"leave\") then\n\t\teq.stop_timer(\"leave\");\n\t\teq.depop();\n\tend\nend\n\nfunction event_waypoint_arrive(e)\n\tif(e.wp == 1 and e.self:GetEntityVariable(\"met\") == \"\") then\n\t\te.self:SetEntityVariable(\"met\", \"1\");\n\t\t-- lines 13-24 unchanged\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Guard_Jup",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: seals from the pirates of Broken Skull Rock, which came with the Legacy of Ykesha zones. It can't be finished here. Remove it.",
+   "verified": [
+    "Guard_Jup (npc 9033) spawns: spawn2 13548, 100%",
+    "Era: the Broken Skull Rock zones gunthak, dulak, nadox, torgiran and hatesfury carry expansion 5 in the zone table, after this client",
+    "[reward] gives Militia Crate 17174, line 12; no recipe uses it",
+    "The box he wants, 54010, has no source, so Twisted Silver Torque 54024 can't be had"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: the Militia Box of Seals has no source, and no recipe makes it from ten seals in the crate.",
+     "cites": [
+      "content/quests/freportw/Guard_Jup.lua:19",
+      "items:54010",
+      "items:17174"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove event_say lines 4-13 and event_trade. Keep the hail, combat and death lines; the guard himself is classic.",
+     "file": "content/quests/freportw/Guard_Jup.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Joffin_Sinclay",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Only offers a task, and tasks don't exist in the Trilogy client. Remove the script; the NPC itself is classic.",
+   "verified": [
+    "Joffin_Sinclay (npc 9093) spawns: spawn2 13607, 100%",
+    "[task] calls taskselector(137), line 6; the client has no task window",
+    "Task 137 isn't in the tasks table either"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Asking for a [task] does nothing: the task packets are dropped for this client, and task 137 doesn't exist.",
+     "cites": [
+      "content/quests/freportw/Joffin_Sinclay.pl:6",
+      "tasks:137 absent"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script.",
+     "file": "content/quests/freportw/Joffin_Sinclay.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Klom_Jysun",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "Later era: Stonehand newbie armor for monks and the stolen headband. The headband works, the armor can't be started. The wiki marks the NPC and the armor \"not classic\". Remove it.",
+   "verified": [
+    "Klom_Jysun (npc 9085) spawns: spawn2 13599, 100%",
+    "Era: the wiki calls him a monk guildmaster added after classic, and Stonehand a post-classic armor set",
+    "Initiate_Firansad (npc 22060, 33% of spawn2 11075 in ecommons) drops headband 9934 at 100%",
+    "9934 + 2 Orc Toes 9920 -> Kloms Brass Knuckles 9939 and 1000 exp, lines 40-44",
+    "Kit recipes 9545-9557 and loom recipes 9544-9556 exist, but only Klom hands out kit 17261",
+    "Wrong items are returned: line 46"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The kit and the seven patterns are never given: the script calls e.self:SummonItem, which only a client has, so each of those replies ends in a script error.",
+     "cites": [
+      "content/quests/freportw/Klom_Jysun.lua:8",
+      "content/quests/freportw/Klom_Jysun.lua:13",
+      "content/quests/freportw/Klom_Jysun.lua:31",
+      "server/zone/lua_client.cpp:3961"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks the NPC and the armor as added after its timeline.",
+     "cites": [
+      "wiki:Klom_Jysun",
+      "wiki:Trousers_of_the_Stonehand"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. If the armor is wanted, change e.self:SummonItem to e.other:SummonItem on lines 8, 13, 16, 19, 22, 25, 28 and 31.",
+     "file": "content/quests/freportw/Klom_Jysun.lua"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Trithalis says 'here is the pattern to tailor the robe' and gives nothing. The Antonican Robe Pattern is only in his shop.",
+   "cites": [
+    "content/quests/freportw/Trithalis_Leredar.lua:4-6",
+    "merchantlist:9034/8"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "a_deathfist_pawn.lua never runs: npcs 9001 and 9002 don't spawn. The zone's pawns are Deathfist_Pawn (npc 9130), with the same text in their own script.",
+   "cites": [
+    "content/quests/freportw/a_deathfist_pawn.lua:1",
+    "content/quests/freportw/Deathfist_Pawn.lua:1",
+    "npc_types:9001"
+   ]
+  }
+ ]
+}

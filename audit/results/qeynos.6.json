@@ -1,0 +1,170 @@
+{"zone": "qeynos", "part": 6,
+ "quests": [
+  {"id": "wiki:Unsar's_Glory", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: whiskers, scales and two bat wings give the four faction changes and experience.",
+   "verified": [
+    "Unsar_Koldhagon (npc 1057) spawns: spawn2 15005, chance 100",
+    "The hail shows [Unsar's Glory], which is the keyword on line 4",
+    "13071 + 13070 + 2x 13068 -> experience, Unsar_Koldhagon.lua:11; other items are returned, line 20",
+    "All three items drop from newbie monsters (rat whiskers and bat wings in qeynos2) and are sold by spawned merchants",
+    "Factions 342 and 262 up, 221 and 296 down, as on the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "On the wiki he casts a buff on himself after the hand-in, and answers an incomplete one with a reminder that he needs all four items. Here he does neither. The wiki doesn't name the spell.", "cites": ["content/quests/qeynos/Unsar_Koldhagon.lua:12", "content/quests/qeynos/Unsar_Koldhagon.lua:20", "wiki:Unsar's_Glory"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "The wiki asks for dubious or better with Order of Three; the script has no check. Below dubious, NPCs of his faction attack anyway: always at scowling, by chance at threatening.", "cites": ["content/quests/qeynos/Unsar_Koldhagon.lua:11", "npc_faction:20067", "server/zone/aggro.cpp:526"]}],
+   "fixes": []},
+
+  {"id": "wiki:Unser's_Call", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The same quest as Unsar's Glory under a second wiki page. It works.",
+   "verified": [
+    "Unsar_Koldhagon (npc 1057) spawns: spawn2 15005, chance 100",
+    "13071 + 13070 + 2x 13068 -> experience, Unsar_Koldhagon.lua:11",
+    "Order of Three 342 +5, the amount on the wiki; 262 up, 221 and 296 down",
+    "Jeena_Firechaser (npc 20080) sells whiskers and wings, Pardor_the_Blessed (npc 22074) the scales, as on the wiki; both spawn"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The buff he casts on himself and the reminder for an incomplete hand-in are missing.", "cites": ["content/quests/qeynos/Unsar_Koldhagon.lua:12", "wiki:Unser's_Call"]}],
+   "fixes": []},
+
+  {"id": "repo:qeynos/Vansted_Rohenga", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:blackburrow"],
+   "summary": "Later era: Stormhealer newbie armor and a mace for clerics. It doesn't work, because a syntax error disables the whole script. Remove the script.",
+   "verified": [
+    "Vansted_Rohenga (npc 1127) spawns: spawn2 15074",
+    "luac rejects the file at line 46: the bracket of string.format is never closed, so he says nothing and gives neither kit nor molds",
+    "Assembly Kit 17265 and Stormhealers Mace 27489 have no other source",
+    "The seven material recipes 9962 to 9968 for kit 17265 exist",
+    "Battle Plans 27416 and Gnoll Backbone 27405 drop in blackburrow and qeytoqrg"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: this is one of the newbie armor sets, which the wiki calls 'not classic'. The wiki page of the NPC lists no quest.", "cites": ["wiki:Pristine_Scarab_Eye", "wiki:Vansted_Rohenga"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Syntax error: a bracket is missing at the end of line 46, so the server can't load the file.", "cites": ["content/quests/qeynos/Vansted_Rohenga.lua:46", "items:17265", "items:27489"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Runethar Hamest still sends new paladins to Vansted for training.", "cites": ["content/quests/qeynos/Runethar_Hamest.lua:43"]}],
+   "fixes": [
+    {"text": "Recommended: delete the file and the sentence about Vansted in Runethar_Hamest.lua:43. If the set is wanted, replace line 46 with this.", "file": "content/quests/qeynos/Vansted_Rohenga.lua", "code": "\t\te.self:Say(string.format(\"These are exactly what I was looking for %s! I am very proud to have one as noble as yourself amongst our ranks! Please take this mace as a token of my appreciation. I bid you farewell, and safe travels.\", e.other:GetName()));"}]},
+
+  {"id": "wiki:Drosco_the_Zombie_(good)", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qcat"],
+   "summary": "The note and the Sealed Letter work, but the medal hand-in stops with a script error: the player loses the Order of Thunder and gets no Thunder Staff.",
+   "verified": [
+    "Wolten_Grafe (npc 1043) spawns: spawn2 14991; 'dangerous mission' gives Tattered Note 18804, line 11, and its text opens",
+    "Drosco is a_zombie (npc 45130) in qcat, 8 spawn points at 34 to 50%; his lines match the wiki",
+    "He always drops Sealed Letter 18805 and Order of Thunder 13288: loottable 87841",
+    "18805 -> Note 18822, factions and experience, Wolten_Grafe.lua:37",
+    "13288 -> line 59 calls e.other.SummonItem with a dot; the binding in lua_client.cpp:923 needs the player as first argument, so the handler ends there",
+    "Thunder Staff 6357 matches the wiki and has no other source"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "'e.other.SummonItem(6357)' has a dot where a colon belongs. The script stops: no staff, no factions, no experience, no coin, and the medal is gone. The Bonethunder staff needs this staff too.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:59", "server/zone/lua_client.cpp:923", "items:6357", "items:13288"]},
+    {"category": "Script", "severity": "degrades", "text": "Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [dangerous mission] is never shown.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:3", "content/quests/qeynos/Wolten_Grafe.lua:4"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki asks for warmly or better (amiable for the letter). The script has no faction check, so anyone gets the staff.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:37", "content/quests/qeynos/Wolten_Grafe.lua:57", "wiki:Drosco_the_Zombie_(good)"]},
+    {"category": "Faction", "severity": "degrades", "text": "Killing Drosco changes no faction: his faction entry has no rows. On the wiki Bloodsabers, Opal Dark Briar and Corrupt Qeynos Guards get worse, Guards of Qeynos and Priests of Life better.", "cites": ["npc_faction:19983", "npc_types:45130", "wiki:Drosco"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "He is named 'a zombie', not Drosco, and drops the medal and the letter every time; on the wiki the letter is occasional and the medal rare.", "cites": ["npc_types:45130", "lootdrop_entries:88914/13288", "lootdrop_entries:88186/18805", "wiki:Drosco"]}],
+   "fixes": [
+    {"text": "Use a colon at line 59, and take the medal only at warmly or better (line 57). Below that it is returned at line 67. For the letter, the same check with <= 4 fits the wiki's note.", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "elseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 13288})) then -- line 57, Drosco's Medal\n\te.other:SummonItem(6357); -- line 59, Thunder Staff"},
+    {"text": "Accept the keyword that Wolten shows (line 4).", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "elseif(e.message:findi(\"join our cause\") or e.message:findi(\"join the cause\")) then"},
+    {"text": "Give Drosco the five faction changes. The directions are from the wiki, which has no amounts; these are the ones of Garuc Anehm (npc_faction 1821), a Bloodsaber in the same zone. primaryfaction stays 0, so he still doesn't attack and can take the note.", "sql": "INSERT INTO npc_faction_entries (npc_faction_id, faction_id, value, npc_value, temp) VALUES (19983, 221, -30, 0, 0), (19983, 230, -30, 0, 0), (19983, 296, -30, 0, 0), (19983, 262, 1, 0, 0), (19983, 341, 1, 0, 0);"}]},
+
+  {"id": "wiki:The_Rat_King", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qcat"],
+   "summary": "The head hand-in works in full, but Wolten doesn't react to the keyword that should lead to the quest.",
+   "verified": [
+    "Wolten_Grafe (npc 1043) spawns: spawn2 14991",
+    "Beggar_Wyllin (npc 45115) spawns in qcat: spawn2 1016, 34%, shared with two sewer rats that can be killed",
+    "He always drops Human Head 13396 (lootdrop 284, mindrop 1) and the note 18892",
+    "13396 -> a random patchwork piece (2104, 2106, 2108, 2111, 2112), coin and experience, Wolten_Grafe.lua:47",
+    "Factions 280, 341 and 262 up, 221 down, as on the wiki; the note is returned"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [Rat King] is never shown.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:3", "content/quests/qeynos/Wolten_Grafe.lua:4"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "His words about the Rat King and his thanks for the head are shorter and different from the wiki. They still send the player to the sewers.", "cites": ["content/quests/qeynos/Wolten_Grafe.lua:13", "content/quests/qeynos/Wolten_Grafe.lua:48", "wiki:The_Rat_King"]}],
+   "fixes": [
+    {"text": "Accept the keyword that Wolten shows (line 4).", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "elseif(e.message:findi(\"join our cause\") or e.message:findi(\"join the cause\")) then"},
+    {"text": "Optional: the wiki's text (lines 13 and 48).", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "e.self:Say(\"Under this city lie the catacombs of Qeynos. Somewhere down there lurks the Rat King. None have truly seen him, but we know of him. It is he who plagues us with the recent infestation of rats. Why? Who knows? We need a brave member to [hunt the Rat King].\"); -- line 13\ne.self:Say(\"We have finally destroyed the Rat King. You have performed a great service to Qeynos. Here is a small reward. Please continue with the work of the Rainkeeper.\"); -- line 48"}]},
+
+  {"id": "repo:qeynos/Yakem_Oreslinger", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:permafrost", "CROSS_ZONE:runnyeye", "CROSS_ZONE:soldunga"],
+   "summary": "Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipments work, but the wiki marks the NPC and the bricks \"not classic\". Remove it, as its twin Harnoff Splitrock in Kaladim.",
+   "verified": [
+    "Yakem_Oreslinger (npc 1030) spawns: spawn2 14979",
+    "'looking for a job' gives Empty Ore Crate 17814, line 6",
+    "Recipes 9005 (4x 10396) and 9004 (4x 10397) use the crate as container and can't fail",
+    "Small brick 10396 drops in permafrost and runnyeye, large brick 10397 in soldunga",
+    "10952 -> 1 to 7pp, 10953 -> 1 to 15pp, with experience, lines 13 and 20; other items are returned"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the wiki calls Yakem a non-classic merchant and marks both bricks 'not classic'.", "cites": ["wiki:Yakem_Oreslinger", "wiki:Small_Brick_of_Unrefined_Ore", "wiki:Large_Brick_of_Unrefined_Ore"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "Both hand-ins raise Qeynos Citizens (121), which no NPC has. Yakem himself is on Merchants of Qeynos (291).", "cites": ["content/quests/qeynos/Yakem_Oreslinger.lua:17", "content/quests/qeynos/Yakem_Oreslinger.lua:24", "faction_list:121", "npc_faction:1315"]},
+    {"category": "Script", "severity": "cosmetic", "text": "His text says 'Small Bracks' and sends the player to Permafrost for both sizes, where only the small brick drops.", "cites": ["content/quests/qeynos/Yakem_Oreslinger.lua:5", "items:10397"]}],
+   "fixes": [
+    {"text": "Recommended: delete the script. If the errand is wanted, raise the merchants instead (lines 17 and 24).", "file": "content/quests/qeynos/Yakem_Oreslinger.lua", "code": "e.other:Faction(291,10,0); -- Merchants of Qeynos"}]},
+
+  {"id": "repo:qeynos/encounters/trumpy", "status": "PARTIAL", "confidence": "MED", "tags": ["WIKI_GAP"],
+   "summary": "Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot.",
+   "verified": [
+    "qeynos/script_init.lua:1 loads the encounter before the NPCs spawn (zone.cpp:1179, 1194)",
+    "Trumpy_Irontoe (npc 1042) walks grid 23, which has 36 waypoints, back and forth; e.wp is 0 to 35",
+    "e.wp 2 and 4 are next to Sunsa (1074) and at Bruno (1075), so those two scenes fit",
+    "Sunsa, Bruno, Beren (1090), Corshin (1091) and Faren (1159) spawn at 100%",
+    "Trumpy's hand-ins are in his own script and belong to wiki:Honey_Mead_for_Trumpy",
+    "MED: where each scene belongs is inferred from the positions and from the two waypoints with a pause, 15 at Beren and 36 at Faren"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Both scenes with Guard Beren test for x == -145 and y == -247, but his spawn point and his waypoint are -144.88 and -246.88. The test is never true: the first scene is silent and only Trumpy's half of the last one plays.", "cites": ["content/quests/qeynos/encounters/trumpy.lua:36", "content/quests/qeynos/encounters/trumpy.lua:92", "spawn2:15038", "grid_entries:50/1"]},
+    {"category": "Grid", "severity": "degrades", "text": "The waypoint numbers don't fit the grid. 'Hey, Fishboy!' comes at e.wp 12, (-176, -223), about 300 units from Faren at (120, -173), while speech carries 200. Trumpy stops beside Faren at e.wp 35 and says nothing. The Beren scene is set at e.wp 7, though he stops beside Beren at 14.", "cites": ["content/quests/qeynos/encounters/trumpy.lua:106", "content/quests/qeynos/encounters/trumpy.lua:110", "grid:23/1", "spawn2:15100", "server/zone/mob.cpp:5092"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He walks the same way back, so he repeats the lines to Bruno and Sunsa about having to go out.", "cites": ["content/quests/qeynos/encounters/trumpy.lua:102", "grid:23/1"]}],
+   "fixes": [
+    {"text": "Replace TrumpyWaypoint: the scenes play beside their listeners, and Beren's second one and no bar scene on the way back.", "file": "content/quests/qeynos/encounters/trumpy.lua", "code": "local going_home = false;\n\nfunction TrumpyWaypoint(e)\n\ttrumpy = e.self;\n\tif(e.wp == 0) then\n\t\tgoing_home = false;\n\telseif(e.wp == 2 and not going_home) then\n\t\tThreadManager:Create(\"SunsaConversation\", SunsaConversation);\n\telseif(e.wp == 4 and not going_home) then\n\t\tThreadManager:Create(\"BrunoConversation\", BrunoConversation);\n\telseif(e.wp == 14 and not going_home) then\n\t\tThreadManager:Create(\"GuardBerenConversationOne\", GuardBerenConversationOne);\n\telseif(e.wp == 14) then\n\t\tThreadManager:Create(\"GuardBerenConversationTwo\", GuardBerenConversationTwo);\n\telseif(e.wp == 35) then\n\t\tgoing_home = true;\n\t\te.self:DoAnim(1);\n\t\tThreadManager:Create(\"FarenConversation\", FarenConversation);\n\tend\nend"},
+    {"text": "Test Beren's position with a margin (lines 36 and 92).", "file": "content/quests/qeynos/encounters/trumpy.lua", "code": "if(beren.valid and math.abs(beren:GetX() + 145) < 2 and math.abs(beren:GetY() + 247) < 2) then"}]},
+
+  {"id": "wiki:Fresh_Baked_Muffins_(Qeynos)", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:kaladima"],
+   "summary": "Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no source, the full crate has no recipe, and nobody takes it.",
+   "verified": [
+    "Karn_Tassen (npc 1110) and Voleen_Tassen (npc 1111) spawn: spawn2 15058 and 15059",
+    "Both have scripts with a hail and return_items only; Voleen also has the tax collection",
+    "Muffin Crate 17881 and Full Muffin Crate 1839 have no source, also not from Gretta Mottle in kaladima",
+    "Muffins can be baked: recipe 1048, trivial 135, gives 6x 13014",
+    "Era: the wiki dates the quest to spring 2001"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Karn and Voleen have no muffin dialogue, give no crate and have no hand-in for the full one.", "cites": ["content/quests/qeynos/Karn_Tassen.lua:6", "content/quests/qeynos/Karn_Tassen.lua:12", "content/quests/qeynos/Voleen_Tassen.lua:5", "items:17881", "wiki:Fresh_Baked_Muffins_(Qeynos)"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "No recipe turns ten muffins in the Muffin Crate into a Full Muffin Crate.", "cites": ["items:1839", "items:17881"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "Baked muffins are the same item as the ones merchants sell. The wiki says only baked ones fit the crate.", "cites": ["tradeskill_recipe:1048", "items:13014", "items:13487", "wiki:Muffin_Quests"]}],
+   "fixes": [
+    {"text": "Replace Karn's script; it covers this quest and wiki:The_Bread_Shipment_(Qeynos). Text, coin and muffin faction amounts are from the wiki (Muffin_Quests: 7 gold; its older notes say 2 or 4). Unknown: the answer to [know], the bread faction amounts (the muffin ones are used) and the muffin exp (the bread's is used: 1.5 to 2% at level 20, about 20000, doubled because Character:ExpMultiplier is 0.5).", "file": "content/quests/qeynos/Karn_Tassen.lua", "code": "function event_signal(e)\n\te.self:Say(\"Ooh yeah! So would I, honey.\");\n\teq.signal(1066,1);\nend\n\nfunction event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Bah, I told Voleen it would happen and it finally did! Food is becoming so scarce that I'm starting to run out of stock. You wouldn't happen to [be a baker] yourself or maybe you [know] someone who bakes?\");\n\telseif(e.message:findi(\"muffin supply\")) then\n\t\te.self:Say(\"Thanks, you're a pal. Take this crate and fill it with muffins, then seal it up and bring the Full Muffin Crate back to me. Don't go trying to pass off that store bought stuff on me either, I need fresh baked muffins. The ones in the stores are already too old and will get moldy too fast, so I don't want those.\");\n\t\te.other:SummonItem(17881); -- Muffin Crate\n\telseif(e.message:findi(\"shipment of bread\")) then\n\t\te.self:Say(\"There is a guy that lives in the plains to the south. I guess the plague hasn't hit that area too bad. Anyway, he's one heck of a baker and makes some quality bread. Go look him up and tell him you want a bag of bread loaves. He's one of those fellas that goes by the name of Meadowgreen.\");\n\telseif(e.message:findi(\"baker\")) then\n\t\te.self:Say(\"Well good! Maybe you can help me restock. If you are a baker you could help me out by restocking my [muffin supply]. Or if you don't mind a little travel, you can pick up a [shipment of bread] for me.\");\n\tend\nend\n\nlocal function reward(e)\n\te.other:Ding();\n\te.other:Faction(291,2,0); -- Merchants of Qeynos\n\te.other:Faction(223,-1,0); -- Circle of Unseen Hands\n\te.other:Faction(219,1,0); -- Antonius Bayle\n\te.other:Faction(229,1,0); -- Coalition of Tradefolk\n\te.other:Faction(262,1,0); -- Guards of Qeynos\n\te.other:AddEXP(40000);\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1839})) then -- Full Muffin Crate\n\t\te.self:Say(\"Hey, thanks kid! You are one top notch baker! Here's some coin for your trouble.\");\n\t\treward(e);\n\t\te.other:GiveCash(0,0,7,0);\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"Ah finally, fresh bread! All right let me get this on the shelves right away. Here is your payment.\");\n\t\treward(e);\n\t\te.other:GiveCash(0,0,0,1);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Add the same to Voleen and keep her tax branch. Her crate pays 6 gold and +5 with the merchants. Text from wiki:Muffin_Quests; [can travel] uses Karn's directions, since the wiki says hers are almost the same.", "file": "content/quests/qeynos/Voleen_Tassen.lua", "code": "-- event_say: replace the hail branch and add, before the tax branch\nif(e.message:findi(\"hail\")) then\n\te.self:Say(string.format(\"Hi %s. Times are tough these days. It looks like Karn's fears have come to pass. We are finding ourselves running short on baked goods lately. Would you be [willing to help] us out?\", e.other:GetName()));\nelseif(e.message:findi(\"willing to help\")) then\n\te.self:Say(\"You'd help us? Oh, you are such a dear! Well, there are two ways you can help us and our little business. If you [can bake] you can make us some muffins so we don't run out. Otherwise, you [can travel] a little way for us and pick up some bread.\");\nelseif(e.message:findi(\"can bake\")) then\n\te.self:Say(\"A free lance baker, well that is nice. Here. Take this crate and make some of your muffins. Bring the Full Muffin Crate back to me when you are done. I'll pay you the same as we pay our regular suppliers. Make sure you bake them fresh yourself, we only sell quality muffins here.\");\n\te.other:SummonItem(17881); -- Muffin Crate\nelseif(e.message:findi(\"can travel\")) then\n\te.self:Say(\"There is a man that lives in the plains to the south, Jarlen Meadowgreen. He makes some quality bread. Tell him you want a bag of bread loaves.\");\n\n-- event_trade: before return_items\nif(item_lib.check_turn_in(e.trade, {item1 = 1839})) then -- Full Muffin Crate\n\te.self:Say(\"Oh my! Smell those muffins, fresh from the oven and ready to serve! They look delicious dear. Here is some money for your trouble.\");\n\te.other:Ding();\n\te.other:Faction(291,5,0); -- Merchants of Qeynos\n\te.other:Faction(229,1,0); -- Coalition of Tradefolk\n\te.other:Faction(219,1,0); -- Antonius Bayle\n\te.other:Faction(262,1,0); -- Guards of Qeynos\n\te.other:Faction(223,-1,0); -- Circle of Unseen Hands\n\te.other:AddEXP(40000);\n\te.other:GiveCash(0,0,6,0);\nelseif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\te.self:Say(\"Ah finally, fresh bread! Here is your payment.\");\n\te.other:Ding();\n\te.other:Faction(291,2,0);\n\te.other:Faction(229,1,0);\n\te.other:Faction(219,1,0);\n\te.other:Faction(262,1,0);\n\te.other:Faction(223,-1,0);\n\te.other:AddEXP(40000);\n\te.other:GiveCash(0,0,0,1);\nend"},
+    {"text": "Add the crate recipe and let baking make Muffin 13487, so that bought muffins don't fit. The same statements as for wiki:Fresh_Baked_Muffins_(Kaladim): run them once. That 13487 is the baked one is an inference (same name, no merchant sells it).", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('full muffin crate', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17881, 0, 0, 0, 0, 1), (@r, 13487, 0, 0, 10, 0, 0), (@r, 1839, 1, 0, 0, 0, 0); UPDATE tradeskill_recipe_entries SET item_id = 13487 WHERE recipe_id = 1048 AND item_id = 13014 AND successcount = 6;"}]},
+
+  {"id": "wiki:Madame_Serena_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Quellious's riddle, agnostics get nothing, and Innoruuk's is locked behind amiable faction.",
+   "verified": [
+    "Madame_Serena (npc 1092) spawns: spawn2 15040, chance 100",
+    "The script exists, though the dossier lists none: content/quests/qeynos/Madame_Serena.lua",
+    "13 riddles follow the wiki in substance: Bristlebane, Bertoxxulous, Brell, Cazic-Thule, Karana, both Marrs, Prexus, Quellious, Rodcet Nife, Tunare, Veeshan, Zek, plus Solusek Ro at line 44",
+    "Her other use, 50 gold for a rune (lines 54 to 59), belongs to wiki:Incandescent_Mask_quest"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "'I follow the Tribunal' gets the text of Quellious, copied by mistake. The wiki's riddle about justice and Freeport is missing.", "cites": ["content/quests/qeynos/Madame_Serena.lua:33", "content/quests/qeynos/Madame_Serena.lua:37", "wiki:Madame_Serena_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "'I follow no one' gets no answer. The wiki has a riddle for agnostics.", "cites": ["content/quests/qeynos/Madame_Serena.lua:3", "wiki:Madame_Serena_Quest"]},
+    {"category": "Faction", "severity": "degrades", "text": "Innoruuk's riddle needs amiable or better with Merchants of Qeynos. The wiki names no condition, and followers of Innoruuk start well below that.", "cites": ["content/quests/qeynos/Madame_Serena.lua:13", "npc_faction:1315", "faction_list:291", "wiki:Madame_Serena_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The riddles are only hints; the wiki knows of no use for them either. One points to Sragg Bloodheart in the catacombs, another to Jaggedpine, which this client doesn't have.", "cites": ["npc_types:45091", "content/quests/qeynos/Madame_Serena.lua:31", "wiki:Madame_Serena_Quest"]}],
+   "fixes": [
+    {"text": "Add the agnostic riddle as the first branch under 'follow' (line 4), correct the Tribunal's (line 37) and drop the check for Innoruuk (lines 12 to 17). Text from the wiki, whose 'Now power holds sway' is read as 'No power'.", "file": "content/quests/qeynos/Madame_Serena.lua", "code": "if(e.message:findi(\"no one\") or e.message:findi(\"agnostic\")) then\n\te.self:Say(\"To be agnostic now is your chosen path. No power holds sway but home and hearth.\");\nelseif(e.message:findi(\"bristlebane\")) then -- was 'if'\n...\nelseif(e.message:findi(\"innoruuk\")) then\n\te.self:Say(\"To hate is your way. Just as the father of the dark race. To Nektulos is where you should head at good pace.\");\n...\nelseif(e.message:findi(\"tribunal\")) then\n\te.self:Say(\"You wish to bring the land of justice for all crimes which are unpaid. Start your mission in Freeport, where crime is unafraid.\");"}]},
+
+  {"id": "wiki:The_Blessed_Ring", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "MED", "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "Only the two items exist. The wiki calls the ring a GM event item that was removed from live, and has no dialogue or location, so it can't be shown to belong here.",
+   "verified": [
+    "No npc_types name contains Athrin, and no script takes or gives 8941 or 8942",
+    "Sacred Scroll of Nife 8941 and Blessed Ring of Nife 8942 exist in items without a source",
+    "Ring 8942 matches the wiki: AC 1, WIS 2, one charge of Greater Healing",
+    "The wiki marks the page 'not classic' and gives no date"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Athrin, the quest giver, doesn't exist, and no thief outside North Qeynos drops the scroll.", "cites": ["items:8941", "items:8942", "wiki:The_Blessed_Ring"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki calls the ring a GM event item and says the quest was removed on live at an unknown time. Dialogue, places and factions are not recorded.", "cites": ["wiki:Blessed_Ring_of_Nife", "wiki:The_Blessed_Ring"]}],
+   "fixes": [
+    {"text": "Recommended: leave it out. If it is wanted: add an NPC Athrin in the Lion's Mane Tavern and a level 9 'a thief' outside the North Qeynos gate that drops 8941, plus this hand-in. Unknown: Athrin's looks and dialogue, both locations, experience and factions.", "file": "content/quests/qeynos/Athrin.lua", "new": true, "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 8941})) then -- Sacred Scroll of Nife\n\t\te.other:SummonItem(8942); -- Blessed Ring of Nife\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"}]},
+
+  {"id": "wiki:The_Bread_Shipment_(Qeynos)", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:southkarana", "CROSS_ZONE:runnyeye"],
+   "summary": "Nothing of this quest exists except the bread: Karn and Voleen never ask for it, and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Karn_Tassen (npc 1110) and Voleen_Tassen (npc 1111) spawn: spawn2 15058 and 15059",
+    "Neither script has bread dialogue or a hand-in, and no script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn is npc 14075",
+    "Bag of Bread Loaves 1838 drops at 22% in runnyeye (17 NPCs, all spawn), as the wiki says",
+    "Era: the wiki dates the quest to spring 2001"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Karn and Voleen don't offer the job and have no hand-in. The bread comes back without a reward.", "cites": ["content/quests/qeynos/Karn_Tassen.lua:6", "content/quests/qeynos/Karn_Tassen.lua:14", "content/quests/qeynos/Voleen_Tassen.lua:18", "items:1838", "wiki:The_Bread_Shipment_(Qeynos)"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.", "cites": ["wiki:Jarlen_Meadowgreen", "npc_types:14075", "lootdrop_entries:1732/1838"]}],
+   "fixes": [
+    {"text": "Replace Karn's script and extend Voleen's with the versions given for wiki:Fresh_Baked_Muffins_(Qeynos); they include the bread. This is Karn's hand-in. Text, 1 platinum and factions are from the wiki. Unknown: the faction amounts (these are the wiki's for his muffins, which change the same five). Exp: the wiki says 1.5 to 2% at level 20, about 20000, doubled because Character:ExpMultiplier is 0.5.", "file": "content/quests/qeynos/Karn_Tassen.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\te.self:Say(\"Ah finally, fresh bread! All right let me get this on the shelves right away. Here is your payment.\");\n\te.other:Ding();\n\te.other:Faction(291,2,0); -- Merchants of Qeynos\n\te.other:Faction(223,-1,0); -- Circle of Unseen Hands\n\te.other:Faction(219,1,0); -- Antonius Bayle\n\te.other:Faction(229,1,0); -- Coalition of Tradefolk\n\te.other:Faction(262,1,0); -- Guards of Qeynos\n\te.other:AddEXP(40000);\n\te.other:GiveCash(0,0,0,1);\nend"},
+    {"text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.", "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"},
+    {"text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.", "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua", "new": true, "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"}]}
+ ],
+ "zone_issues": []}

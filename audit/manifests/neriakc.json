@@ -1,0 +1,7687 @@
+{
+ "zone": "neriakc",
+ "long_name": "Neriak - 3rd Gate",
+ "zone_id": 42,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 16,
+  "WIKI_ONLY": 3,
+  "REPO_ONLY": 12,
+  "cross_zone_quests_starting_here": 6,
+  "quests_from_other_zones": 9,
+  "scripts": 48,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 22,
+   "gives_without_handin": 3,
+   "handin": 21,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Beta_Neutral",
+   "bucket": "MATCHED",
+   "title": "Beta Neutral",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Beta_Neutral",
+   "wiki_revision": 368170,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Merchant Edina",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mizr N`Mar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tarn Visilin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Bloodstone",
+     "db_ids": [
+      10019
+     ]
+    },
+    {
+     "name": "Rune of Fortune",
+     "db_ids": [
+      10530,
+      10531,
+      10532
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakc/Mizr_N-Mar.pl",
+     "npc": "Mizr N-Mar",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [],
+       "gives": [
+        {
+         "id": 10531,
+         "name": "Rune of Fortune"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 50
+       },
+       "match": "coin_handin"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too."
+   }
+  },
+  {
+   "id": "wiki:Book_of_Turmoil_Quest",
+   "bucket": "MATCHED",
+   "title": "Book of Turmoil Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Book_of_Turmoil_Quest",
+   "wiki_revision": 451044,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "neriakb",
+    "oot"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 40,
+   "min_level_text": "40",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Lokar To`Biath",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lokar To`Biath's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Oracle of K`Arnon",
+     "roles": [
+      "mentioned",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rysva To`Biath",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakb"
+     ],
+     "wiki_zones": [
+      "neriakb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Book of Turmoil",
+     "db_ids": [
+      18202
+     ]
+    },
+    {
+     "name": "Glowing Torch",
+     "db_ids": [
+      10071
+     ]
+    },
+    {
+     "name": "Note",
+     "db_ids": [
+      18013,
+      18200,
+      18201,
+      18776,
+      18816,
+      18822,
+      18896,
+      18937,
+      18944,
+      18945
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Dark Elf Decapitated Head",
+     "db_ids": [
+      13846
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Dark Bargainers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      236
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "Dreadguard Inner",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      370
+     ]
+    },
+    {
+     "name": "Dark Bargainers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      236
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "Dreadguard Inner",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      370
+     ]
+    },
+    {
+     "name": "Oracle Of Karnon",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      402
+     ]
+    },
+    {
+     "name": "Oracle Of Marud",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      403
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakb/Rysva_To-Biath.pl",
+     "npc": "Rysva To-Biath",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 18200,
+         "name": "Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18201,
+         "name": "Note"
+        }
+       ],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "match": "shared_item_name"
+      },
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13846,
+         "name": "Dark Elf Decapitated Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18202,
+         "name": "Book of Turmoil"
+        }
+       ],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 72900,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "neriakc/Lokar_To-Biath.pl",
+     "npc": "Lokar To-Biath",
+     "dialogue_overlap": 0.86,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 2000,
+       "match": "named_in_text"
+      },
+      {
+       "line": 23,
+       "requires": [],
+       "gives": [
+        {
+         "id": 18200,
+         "name": "Note"
+        }
+       ],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "requires_coin": {
+        "copper": 7000,
+        "silver": 700,
+        "gold": 70,
+        "platinum": 7
+       },
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "oot/Oracle_of_K-Arnon.pl",
+     "npc": "Oracle of K-Arnon",
+     "dialogue_overlap": 0.87,
+     "handins": [
+      {
+       "line": 83,
+       "requires": [
+        {
+         "id": 18202,
+         "name": "Book of Turmoil",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10071,
+         "name": "Glowing Torch"
+        }
+       ],
+       "factions": [
+        {
+         "id": 402,
+         "name": "Oracle of K`Arnon",
+         "value": 5
+        },
+        {
+         "id": 403,
+         "name": "Oracle of Marud",
+         "value": -10
+        }
+       ],
+       "exp": 72900,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned."
+   },
+   "npcs_not_in_database": [
+    "Lokar To`Biath's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Bottle_of_Red_Wine",
+   "bucket": "MATCHED",
+   "title": "Bottle of Red Wine",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Bottle_of_Red_Wine",
+   "wiki_revision": 441752,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Lokar To`Biath",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Red Wine",
+     "db_ids": [
+      13030
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Ball of Golem Clay",
+     "db_ids": [
+      14315,
+      20505
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Dreadguard Outer",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "Dreadguard Inner",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      370
+     ]
+    },
+    {
+     "name": "Dark Bargainers",
+     "change": "better",
+     "amount": 10,
+     "db_ids": [
+      236
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakc/Lokar_To-Biath.pl",
+     "npc": "Lokar To-Biath",
+     "dialogue_overlap": 0.88,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13030,
+         "name": "Red Wine",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 2000,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a Red Wine gives faction, experience and the hint about the barkeep."
+   }
+  },
+  {
+   "id": "wiki:Death_of_Lyda_Nasin",
+   "bucket": "MATCHED",
+   "title": "Death of Lyda Nasin",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Death_of_Lyda_Nasin",
+   "wiki_revision": 368705,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 4,
+   "min_level_text": "4",
+   "classes": "Bard, Rogue, Shadow Knight",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Giz Dinree",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lyda Nasin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lyda Nasin's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Tani N`Mar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Tani N"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Cinctured Whip",
+     "db_ids": [
+      5066
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Human Head",
+     "db_ids": [
+      12142,
+      13396,
+      13867,
+      13892,
+      13896,
+      14115
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Coalition of Tradefolk",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Merchants of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Ebon Mask",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      244
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Wolves of the North",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      320
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freporte/Giz_Dinree.lua",
+     "npc": "Giz Dinree",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "neriakc/Tani_N-Mar.pl",
+     "npc": "Tani N-Mar",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13892,
+         "name": "Human Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5066,
+         "name": "Cinctured Whip"
+        }
+       ],
+       "factions": [
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": -5
+        },
+        {
+         "id": 320,
+         "name": "Wolves of the North",
+         "value": -5
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": -5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": -5
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "silver": 8
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked."
+   },
+   "npcs_not_in_database": [
+    "Lyda Nasin's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Divine_Duty",
+   "bucket": "WIKI_ONLY",
+   "title": "Divine Duty",
+   "match": {
+    "confidence": null,
+    "reason": "npc_has_no_script"
+   },
+   "wiki_page": "Divine_Duty",
+   "wiki_revision": 420778,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": null,
+   "min_level_text": "-",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ulazia W`Selo",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist."
+   }
+  },
+  {
+   "id": "wiki:Fire_Beetle_Eyes",
+   "bucket": "MATCHED",
+   "title": "Fire Beetle Eyes",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Fire_Beetle_Eyes",
+   "wiki_revision": 336454,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "nektulos"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "A Fire Beetle",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "freporte",
+      "freportw",
+      "kithicor",
+      "misty",
+      "nro",
+      "paineel",
+      "qcat",
+      "qey2hh1",
+      "qeynos2",
+      "qeytoqrg",
+      "qrgtoqrg",
+      "rathemtn",
+      "sro",
+      "tox"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Noxhil V`Sek",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Box of Beetle Eyes",
+     "db_ids": [
+      13389
+     ]
+    },
+    {
+     "name": "Fire Beetle Eye",
+     "db_ids": [
+      10307
+     ],
+     "qty": 10
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Fire Beetle Eye Box",
+     "db_ids": []
+    },
+    {
+     "name": "Neriak Nectar",
+     "db_ids": [
+      13021
+     ]
+    },
+    {
+     "name": "Rotgrub Rye",
+     "db_ids": [
+      13022
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Naythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      278
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Fire Beetle Eye",
+    "Fire Beetle Eye Box"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Noxhil_V-Sek.pl",
+     "npc": "Noxhil V-Sek",
+     "dialogue_overlap": 0.84,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13389,
+         "name": "Box of Beetle Eyes",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13021,
+         "name": "Neriak Nectar",
+         "random": true
+        },
+        {
+         "id": 13022,
+         "name": "Rotgrub Rye",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 5
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 5
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -10
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -10
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -10
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -10
+        }
+       ],
+       "exp": 17150,
+       "gives_coin": {
+        "silver": 16
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Hall of the Ebon Mask",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Hall_of_the_Ebon_Mask",
+   "wiki_revision": 392980,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Eolorn J`Axx",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Old Black Tunic*",
+     "db_ids": [
+      13581
+     ]
+    },
+    {
+     "name": "Old Gray Tunic*",
+     "db_ids": [
+      13505
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Wolves of the North",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      320
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Old Gray Tunic*"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Eolorn_J-Axx.pl",
+     "npc": "Eolorn J-Axx",
+     "dialogue_overlap": 0.84,
+     "handins": [
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 18752,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13581,
+         "name": "Old Black Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": 100
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": -5
+        },
+        {
+         "id": 320,
+         "name": "Wolves of the North",
+         "value": -25
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": -10
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": -25
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The starting note gives the tunic and experience, but the guild's own faction isn't raised."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Priests_of_Innoruuk",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Priests of Innoruuk",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Priests_of_Innoruuk",
+   "wiki_revision": 392925,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Perrir Zexus",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Crimson Training Tunic*",
+     "db_ids": [
+      13585
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Innoruuk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      340
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakc/Perrir_Zexus.pl",
+     "npc": "Perrir Zexus",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 18756,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13585,
+         "name": "Crimson Training Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 340,
+         "name": "Priests of Innoruuk",
+         "value": 100
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": 15
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -35
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": -25
+        },
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": -15
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -400
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the tunic, all six faction changes and experience."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_The_Dead_Necromancer",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - The Dead Necromancer",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_The_Dead_Necromancer",
+   "wiki_revision": 392971,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Xon Quexill",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Dark Stained Training Robe*",
+     "db_ids": [
+      13587
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakc/Xon_Quexill.pl",
+     "npc": "Xon Quexill",
+     "dialogue_overlap": 0.82,
+     "handins": [
+      {
+       "line": 55,
+       "requires": [
+        {
+         "id": 18758,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13587,
+         "name": "Dark Stained Training Robe*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 100
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 15
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -15
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -15
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -15
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -200
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the robe, all six faction changes and experience."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_The_Dead_Shadowknight",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - The Dead Shadowknight",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_The_Dead_Shadowknight",
+   "wiki_revision": 392987,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Shadowknight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Nezzka Tolax",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Black Training Tunic*",
+     "db_ids": [
+      13586
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "neriakc/Nezzka_Tolax.pl",
+     "npc": "Nezzka Tolax",
+     "dialogue_overlap": 0.86,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 18757,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13586,
+         "name": "Black Training Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 100
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 15
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -15
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -15
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -15
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -200
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the tunic, all six faction changes and experience."
+   }
+  },
+  {
+   "id": "wiki:Honeybugger_Assassin",
+   "bucket": "WIKI_ONLY",
+   "title": "Honeybugger Assassin",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_has_other_handins"
+   },
+   "wiki_page": "Honeybugger_Assassin",
+   "wiki_revision": 368707,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 15,
+   "min_level_text": "15",
+   "classes": "Rogue (Only?)",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Lil Honeybugger",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Pazin Punox",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Case of Jumjum Juice",
+     "db_ids": [
+      13411
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bandages",
+     "db_ids": [
+      13009,
+      21779
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Halfling Head",
+     "db_ids": [
+      12148,
+      13111,
+      13890,
+      14124,
+      14141
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "misty/Lil_Honeybugger.pl",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "neriakc/Pazin_Punox.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Innoruuk_Symbol_Quests",
+   "bucket": "MATCHED",
+   "title": "Innoruuk Symbol Quests",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Innoruuk_Symbol_Quests",
+   "wiki_revision": 436617,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "lfaydark",
+    "neriaka",
+    "neriakb"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5+",
+   "classes": "Cleric, Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Crusader Swiftmoon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "steamfont"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Dragoon Szorn",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Dran `slug` Rembor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "neriaka"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Draxiz N'Ryt",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakb"
+     ],
+     "wiki_zones": [
+      "neriakb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ennixy Frennor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "steamfont"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ithvol K`Jasn",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Leatherfoot Spy",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "neriakb"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Master Whoopal",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "nektulos"
+     ],
+     "wiki_zones": [
+      "nektulos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Perrir Zexus",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Quester Dunden",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "nektulos"
+     ],
+     "wiki_zones": [
+      "nektulos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Saxarivza Zaxun",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Wallin Slyfoot",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Crate of teir'dal provisions",
+     "db_ids": [
+      19030
+     ]
+    },
+    {
+     "name": "Disciple Symbol of Innoruuk",
+     "db_ids": [
+      1370
+     ]
+    },
+    {
+     "name": "Halfling Druid Master's Head",
+     "db_ids": [
+      12807
+     ]
+    },
+    {
+     "name": "Head of a Halfling Spy",
+     "db_ids": [
+      12497
+     ]
+    },
+    {
+     "name": "Initiate Symbol of Innoruuk",
+     "db_ids": [
+      1369
+     ]
+    },
+    {
+     "name": "Leatherfoot Raider Orders",
+     "db_ids": [
+      18957
+     ]
+    },
+    {
+     "name": "Missing Teir`Dal Crate",
+     "db_ids": [
+      19028
+     ]
+    },
+    {
+     "name": "Receipt for Provisions Crate",
+     "db_ids": [
+      19029
+     ]
+    },
+    {
+     "name": "Regent Symbol of Innoruuk",
+     "db_ids": [
+      1371
+     ]
+    },
+    {
+     "name": "Skinned Halfling Face Mask",
+     "db_ids": [
+      2284
+     ]
+    },
+    {
+     "name": "Steel Boning",
+     "db_ids": [
+      12073
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Swiftmoon's Head",
+     "db_ids": [
+      12498
+     ]
+    },
+    {
+     "name": "Voucher of Service to Naythox",
+     "db_ids": [
+      12499
+     ]
+    },
+    {
+     "name": "Woven Grass Amulet",
+     "db_ids": [
+      14550
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Disciple Symbol of Innoruuk",
+     "db_ids": [
+      1370
+     ]
+    },
+    {
+     "name": "Initiate Symbol of Innoruuk",
+     "db_ids": [
+      1369
+     ]
+    },
+    {
+     "name": "Leatherfoot Raider Orders",
+     "db_ids": [
+      18957
+     ]
+    },
+    {
+     "name": "Note of recommendation",
+     "db_ids": [
+      18148
+     ]
+    },
+    {
+     "name": "Regent Symbol of Innoruuk",
+     "db_ids": [
+      1371
+     ]
+    },
+    {
+     "name": "Skinned Halfling Face Mask",
+     "db_ids": [
+      2284
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "King Naythox Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      278
+     ]
+    },
+    {
+     "name": "Priests of Innoruuk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      340
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "The Spurned",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      363
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Note of recommendation"
+   ],
+   "scripts": [
+    {
+     "path": "commons/Wallin_Slyfoot.pl",
+     "npc": "Wallin Slyfoot",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "lfaydark/Dragoon_Szorn.pl",
+     "npc": "Dragoon Szorn",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 19030,
+         "name": "Crate of Teir`Dal Provisions",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19029,
+         "name": "Receipt for Provisions Crate"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "gives_coin": {
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 19028,
+         "name": "Missing Teir`Dal Crate",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12499,
+         "name": "Voucher of Service to Naythox"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "gives_coin": {
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "neriaka/Dran_-Slug-_Rembor.pl",
+     "npc": "Dran -Slug- Rembor",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 12073,
+         "name": "Steel Boning",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 19030,
+         "name": "Crate of Teir`Dal Provisions"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 12073,
+         "name": "Steel Boning",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "neriakb/#a_leatherfoot_spy.pl",
+     "npc": "a leatherfoot spy",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "neriakb/Draxiz_N-Ryt.pl",
+     "npc": "Draxiz N-Ryt",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 5,
+       "requires": [
+        {
+         "id": 12807,
+         "name": "Halfling Druid Master's Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2284,
+         "name": "Skinned Halfling Face Mask"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": -30
+        },
+        {
+         "id": 363,
+         "name": "The Spurned",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 18957,
+         "name": "Leatherfoot Raider Orders",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": -30
+        },
+        {
+         "id": 363,
+         "name": "The Spurned",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "npc_refs": [
+        {
+         "call": "unique_spawn",
+         "npc_id": 41104
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "neriakc/Ithvol_K-Jasn.pl",
+     "npc": "Ithvol K-Jasn",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 12497,
+         "name": "Head of a Halfling Spy",
+         "qty": 1
+        },
+        {
+         "id": 1369,
+         "name": "Initiate Symbol of Innoruuk",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 1370,
+         "name": "Disciple Symbol of Innoruuk"
+        }
+       ],
+       "factions": [
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": 10
+        },
+        {
+         "id": 340,
+         "name": "Priests of Innoruuk",
+         "value": 10
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": -30
+        },
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": -30
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -30
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -30
+        }
+       ],
+       "exp": 4000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 38,
+       "requires": [
+        {
+         "id": 12499,
+         "name": "Voucher of Service to Naythox",
+         "qty": 1
+        },
+        {
+         "id": 12498,
+         "name": "Swiftmoon's Head",
+         "qty": 1
+        },
+        {
+         "id": 19029,
+         "name": "Receipt for Provisions Crate",
+         "qty": 1
+        },
+        {
+         "id": 1370,
+         "name": "Disciple Symbol of Innoruuk",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 1371,
+         "name": "Regent Symbol of Innoruuk"
+        }
+       ],
+       "factions": [
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": 10
+        },
+        {
+         "id": 340,
+         "name": "Priests of Innoruuk",
+         "value": 10
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": -30
+        },
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": -30
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -30
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -30
+        }
+       ],
+       "exp": 8000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "neriakc/Perrir_Zexus.pl",
+     "npc": "Perrir Zexus",
+     "dialogue_overlap": 0.68,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 14550,
+         "name": "Woven Grass Amulet",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 1369,
+         "name": "Initiate Symbol of Innoruuk"
+        }
+       ],
+       "factions": [
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": 10
+        },
+        {
+         "id": 340,
+         "name": "Priests of Innoruuk",
+         "value": 10
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": -30
+        },
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": -30
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": -30
+        }
+       ],
+       "exp": 2000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "steamfont/Crusader_Swiftmoon.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "steamfont/Ennixy_Frennor.pl",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "A Leatherfoot Spy"
+   ]
+  },
+  {
+   "id": "wiki:Mammoth_Tusks_Quest",
+   "bucket": "MATCHED",
+   "title": "Mammoth Tusks Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Mammoth_Tusks_Quest",
+   "wiki_revision": 292230,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "erudsxing",
+    "everfrost"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": "Necromancer, Shadowknight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Kerra Isle beetle",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "erudsxing"
+     ],
+     "wiki_zones": [
+      "erudsxing"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Noxhil V`Sek",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A wooly mammoth",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "eastwastes",
+      "everfrost"
+     ],
+     "wiki_zones": [
+      "eastwastes",
+      "everfrost"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Beetle Eye Chest",
+     "db_ids": [
+      13395,
+      17934
+     ]
+    },
+    {
+     "name": "Mammoth Tusks",
+     "db_ids": [
+      10124
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "TheDead",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "QueenCristanosThex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "KingAythoxThex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "KeepersoftheArt",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "EldritchCollective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "PrimordialMalice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Beetle Eye Chest"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Noxhil_V-Sek.pl",
+     "npc": "Noxhil V-Sek",
+     "dialogue_overlap": 0.44,
+     "handins": [
+      {
+       "line": 42,
+       "requires": [
+        {
+         "id": 10124,
+         "name": "Mammoth Tusks",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 15035,
+         "name": "Spell: Bind Affinity",
+         "random": true
+        },
+        {
+         "id": 15362,
+         "name": "Spell: Convoke Shadow",
+         "random": true
+        },
+        {
+         "id": 15445,
+         "name": "Spell: Lifedraw",
+         "random": true
+        },
+        {
+         "id": 28216,
+         "name": "Spell: Lesser Summon Corpse",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 5
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 5
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -10
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -10
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -10
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -10
+        }
+       ],
+       "exp": 17150,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used."
+   }
+  },
+  {
+   "id": "wiki:Messages_For_Neriak",
+   "bucket": "MATCHED",
+   "title": "Messages For Neriak",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Messages_For_Neriak",
+   "wiki_revision": 327199,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "highpass"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 15,
+   "min_level_text": "15",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Cytodl Krish",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kizdean Gix",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Loveal S`Nez",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Noxhil V`Sek",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "A Sealed Letter",
+     "db_ids": [
+      1717,
+      12270,
+      18174,
+      18802,
+      18805,
+      18806,
+      18807,
+      18814,
+      18817,
+      18820,
+      18833,
+      18839
+     ]
+    },
+    {
+     "name": "A Sealed List",
+     "db_ids": [
+      18835,
+      18890
+     ]
+    },
+    {
+     "name": "Bandages",
+     "db_ids": [
+      13009,
+      21779
+     ]
+    },
+    {
+     "name": "Iron Ration",
+     "db_ids": [
+      13005
+     ]
+    },
+    {
+     "name": "Torch",
+     "db_ids": [
+      13002,
+      16546
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "A Sealed Letter",
+    "A Sealed List",
+    "Bandages",
+    "Iron Ration",
+    "Torch"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Loveal_S-Nez.pl",
+     "npc": "Loveal S-Nez",
+     "dialogue_overlap": 0.32,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 13390,
+         "name": "Thex Mallet",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5374,
+         "name": "Reaper of the Dead"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 5
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 5
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -10
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -10
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -10
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -10
+        }
+       ],
+       "exp": 33750,
+       "gives_coin": {
+        "silver": 14
+       },
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "neriakc/Noxhil_V-Sek.pl",
+     "npc": "Noxhil V-Sek",
+     "dialogue_overlap": 0.52,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "commons/Kizdean_Gix.pl",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": 0.15
+    }
+   ]
+  },
+  {
+   "id": "wiki:Moss_Snakes",
+   "bucket": "MATCHED",
+   "title": "Moss Snakes",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Moss_Snakes",
+   "wiki_revision": 369275,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "nektulos"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Warrior, Cleric, Shadow Knight, Rogue (DE)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hekzin G`Zule",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Moss Snake",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "nro",
+      "paineel",
+      "sro",
+      "tox"
+     ],
+     "wiki_zones": [
+      "ecommons",
+      "kithicor",
+      "misty",
+      "sro",
+      "tox"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bag of Snake Parts",
+     "db_ids": [
+      13889
+     ]
+    },
+    {
+     "name": "Snake Fang",
+     "db_ids": [
+      13067
+     ],
+     "qty": 3
+    },
+    {
+     "name": "Snake Scales",
+     "db_ids": [
+      13070
+     ],
+     "qty": 3
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dark Shield of Ebon",
+     "db_ids": [
+      12258
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Ebon Mask",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      244
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Wolves of the North",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      320
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Snake Fang",
+    "Snake Scales"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Hekzin_G-Zule.pl",
+     "npc": "Hekzin G-Zule",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13889,
+         "name": "Bag of Snake Parts",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12258,
+         "name": "Dark Shield of Ebon"
+        }
+       ],
+       "factions": [
+        {
+         "id": 320,
+         "name": "Wolves of the North",
+         "value": -1
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": -1
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": 2
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": -1
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": -1
+        }
+       ],
+       "exp": 0,
+       "gives_coin": {
+        "silver": 4
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer."
+   }
+  },
+  {
+   "id": "wiki:Scroll_of_G'han",
+   "bucket": "WIKI_ONLY",
+   "title": "Scroll of G'han",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_has_other_handins"
+   },
+   "wiki_page": "Scroll_of_G'han",
+   "wiki_revision": 356441,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "npc_home",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Noxhil V`Sek",
+     "roles": [
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "The wiki calls it unsolved and not implemented until long after classic; there is no hand-in or reward to build, and the short background dialogue is missing here."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriakc/Noxhil_V-Sek.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Sir_Lindeal's_Testimony",
+   "bucket": "MATCHED",
+   "title": "Sir Lindeal's Testimony",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Sir_Lindeal's_Testimony",
+   "wiki_revision": 384192,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "lavastorm"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 15,
+   "min_level_text": "15",
+   "classes": "Cleric, Shadow Knight, Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Loveal S`Nez",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sir Lindeal",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "lavastorm"
+     ],
+     "wiki_zones": [
+      "lavastorm"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sir Lindeal's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Testimony",
+     "db_ids": [
+      18828
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Cloak of the Undead Eye",
+     "db_ids": [
+      2317
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Bloodsabers",
+     "change": "better",
+     "amount": 50,
+     "db_ids": [
+      221
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": 37,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Knights of Thunder",
+     "change": "worse",
+     "amount": 50,
+     "db_ids": [
+      280
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": 37,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": 25,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": 50,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "lavastorm/Sir_Lindeal.lua",
+     "npc": "Sir Lindeal",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "neriakc/Loveal_S-Nez.pl",
+     "npc": "Loveal S-Nez",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 18828,
+         "name": "Testimony",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2317,
+         "name": "Cloak of the Undead Eye"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 5
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 5
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -10
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -10
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -10
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -10
+        }
+       ],
+       "exp": 33750,
+       "gives_coin": {
+        "silver": 14
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing."
+   },
+   "npcs_not_in_database": [
+    "Sir Lindeal's corpse"
+   ]
+  },
+  {
+   "id": "wiki:The_Rogue_Take",
+   "bucket": "MATCHED",
+   "title": "The Rogue Take",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "The_Rogue_Take",
+   "wiki_revision": 368706,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Eolorn J`Axx",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Giz Dinree",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Locked Chest",
+     "db_ids": [
+      12995,
+      13891
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rat Pelt Cape",
+     "db_ids": [
+      1051
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Ebon Mask",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      244
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Wolves of the North",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      320
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "A Locked Chest",
+    "Rat Pelt Cape"
+   ],
+   "scripts": [
+    {
+     "path": "neriakc/Eolorn_J-Axx.pl",
+     "npc": "Eolorn J-Axx",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/Giz_Dinree.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Thex_Mallet_Quest",
+   "bucket": "MATCHED",
+   "title": "Thex Mallet Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Thex_Mallet_Quest",
+   "wiki_revision": 389965,
+   "start_zones": [
+    "neriakc"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "befallen",
+    "commons"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 20,
+   "min_level_text": "20+",
+   "classes": "Necromancer, Shadow Knight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cmdr Windstream",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "befallen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Elf Skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "befallen"
+     ],
+     "wiki_zones": [
+      "befallen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kizdean Gix",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "commons"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Linara Parlone",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "najena"
+     ],
+     "wiki_zones": [
+      "najena"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Loveal S`Nez",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Retlon Brenclog",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "crushbone"
+     ],
+     "wiki_zones": [
+      "crushbone"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Skeleton Lrodd",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "befallen"
+     ],
+     "wiki_zones": [
+      "befallen"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Guise of the Deceiver",
+     "db_ids": [
+      2469
+     ]
+    },
+    {
+     "name": "Mallet Stem",
+     "db_ids": [
+      17933
+     ]
+    },
+    {
+     "name": "Reaper of the Dead",
+     "db_ids": [
+      5374
+     ]
+    },
+    {
+     "name": "Thex Mallet",
+     "db_ids": [
+      13390
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Fine Steel Short Sword",
+     "db_ids": [
+      5352
+     ]
+    },
+    {
+     "name": "Reaper of the Dead",
+     "db_ids": [
+      5374
+     ]
+    },
+    {
+     "name": "Ring of the Dead",
+     "db_ids": [
+      13393,
+      13394
+     ]
+    },
+    {
+     "name": "Tattered Cloth Note",
+     "db_ids": [
+      18885,
+      18891,
+      18892,
+      18903,
+      18911,
+      18912
+     ]
+    },
+    {
+     "name": "Thex Mallet",
+     "db_ids": [
+      13390
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Mallet Head",
+     "db_ids": [
+      13392
+     ]
+    },
+    {
+     "name": "Mallet Hilt",
+     "db_ids": [
+      13391
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Burning Dead",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1630
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    },
+    {
+     "name": "Queen Cristanos Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      303
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Keepers of the Art",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Fine Steel Short Sword",
+    "Guise of the Deceiver",
+    "Mallet Stem",
+    "Ring of the Dead"
+   ],
+   "scripts": [
+    {
+     "path": "befallen/skeleton_Lrodd.lua",
+     "npc": "skeleton Lrodd",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 4,
+       "requires": [
+        {
+         "id": 18891,
+         "name": "Tattered Cloth Note",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 36096
+        }
+       ],
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "commons/Kizdean_Gix.pl",
+     "npc": "Kizdean Gix",
+     "dialogue_overlap": 0.66,
+     "handins": []
+    },
+    {
+     "path": "neriakc/Loveal_S-Nez.pl",
+     "npc": "Loveal S-Nez",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 13390,
+         "name": "Thex Mallet",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5374,
+         "name": "Reaper of the Dead"
+        }
+       ],
+       "factions": [
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": 5
+        },
+        {
+         "id": 303,
+         "name": "Queen Cristanos Thex",
+         "value": 5
+        },
+        {
+         "id": 278,
+         "name": "King Naythox Thex",
+         "value": -10
+        },
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": -10
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": -10
+        },
+        {
+         "id": 1522,
+         "name": "Primordial Malice",
+         "value": -10
+        }
+       ],
+       "exp": 33750,
+       "gives_coin": {
+        "silver": 14
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing."
+   }
+  },
+  {
+   "id": "repo:neriakc/#a_spectral_shimmer",
+   "bucket": "REPO_ONLY",
+   "title": "a spectral shimmer (neriakc)",
+   "script": "neriakc/#a_spectral_shimmer.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: last step of the Guktan illusion quest for enchanters. It never appears and its item is invisible to this client. Remove it."
+   }
+  },
+  {
+   "id": "repo:neriakc/Exterminator_Gilea",
+   "bucket": "REPO_ONLY",
+   "title": "Exterminator Gilea (neriakc)",
+   "script": "neriakc/Exterminator_Gilea.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 42021,
+     "name": "Exterminator_Gilea",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 9,
+     "requires": [
+      {
+       "id": 13071,
+       "name": "Rat Whiskers",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 370,
+       "name": "Dreadguard Inner",
+       "value": 10
+      },
+      {
+       "id": 236,
+       "name": "Dark Bargainers",
+       "value": 10
+      },
+      {
+       "id": 270,
+       "name": "Indigo Brotherhood",
+       "value": 10
+      },
+      {
+       "id": 1522,
+       "name": "Primordial Malice",
+       "value": -10
+      }
+     ],
+     "exp": 5,
+     "gives_coin": {
+      "copper": 1,
+      "silver": 1,
+      "gold": 1
+     }
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items."
+   }
+  },
+  {
+   "id": "repo:neriakc/High_Priestess_Alexandria",
+   "bucket": "REPO_ONLY",
+   "title": "High Priestess Alexandria (neriakc)",
+   "script": "neriakc/High_Priestess_Alexandria.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 22698,
+     "name": "Mace of the Darkpriest"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42019,
+     "name": "High_Priestess_Alexandria",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 65,
+     "requires": [
+      {
+       "id": 22617,
+       "name": "Tattered Journal Page 1",
+       "qty": 1
+      },
+      {
+       "id": 22618,
+       "name": "Tattered Journal Page 2",
+       "qty": 1
+      },
+      {
+       "id": 22619,
+       "name": "Tattered Journal Page 3",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 22698,
+       "name": "Mace of the Darkpriest"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Initiate Darkpriest newbie armor and mace for dark elf clerics. All of it works. Remove it if later newbie armor isn't wanted."
+   }
+  },
+  {
+   "id": "repo:neriakc/Kanthu_M-Rekkor",
+   "bucket": "REPO_ONLY",
+   "title": "Kanthu M-Rekkor (neriakc)",
+   "script": "neriakc/Kanthu_M-Rekkor.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Kanthu_M`Rekkor",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 17124,
+     "name": "Mail Assembly Kit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42075,
+     "name": "Kanthu_M`Rekkor",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 42,
+     "requires": [
+      {
+       "id": 2416,
+       "name": "Note to Kanthuk",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 17124,
+       "name": "Mail Assembly Kit"
+      }
+     ],
+     "factions": [],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Ashen Bone Mail, the newbie armor of dark elf rogues. Six of seven pieces can be made; the tunic can't, and Kanthu keeps wrong items. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 2416,
+     "from": "qey2hh1/Ryshon_Hunsti.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/Medron_Y-Lask",
+   "bucket": "REPO_ONLY",
+   "title": "Medron Y-Lask (neriakc)",
+   "script": "neriakc/Medron_Y-Lask.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Medron_Y`Lask",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19610,
+     "name": "Scaled Femur Shield"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42014,
+     "name": "Medron_Y`Lask",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 16170,
+       "name": "Basilisk Hatchling Hide",
+       "qty": 2
+      },
+      {
+       "id": 19571,
+       "name": "Petrified Femur Shield Frame",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19610,
+       "name": "Scaled Femur Shield"
+      }
+     ],
+     "factions": [
+      {
+       "id": 236,
+       "name": "Dark Bargainers",
+       "value": 10
+      },
+      {
+       "id": 370,
+       "name": "Dreadguard Inner",
+       "value": 10
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": 10
+      }
+     ],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the last step of Ulraz S`Lon's shadowknight shield. It works, but Medron keeps wrong items. Remove it together with Ulraz's line."
+   }
+  },
+  {
+   "id": "repo:neriakc/Pazin_Punox",
+   "bucket": "REPO_ONLY",
+   "title": "Pazin Punox (neriakc)",
+   "script": "neriakc/Pazin_Punox.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Pazin_Punox",
+   "wiki_npc_page_quests": [
+    "Honeybugger_Assassin"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 24095,
+     "name": "Vein Rot Sketch"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42073,
+     "name": "Pazin_Punox",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 17,
+     "requires": [
+      {
+       "id": 7041,
+       "name": "Burning Rapier",
+       "qty": 1
+      },
+      {
+       "id": 9438,
+       "name": "Lon's Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 24095,
+       "name": "Vein Rot Sketch"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Vein Rot Sketch for later rogue poisons. It can't be done now, since the Burning Rapier can't be earned. Remove lines 8-14 and 17-20."
+   },
+   "chain_links": [
+    {
+     "item_id": 7041,
+     "from": "sro/Ortallius.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/Qrixat_Du-voy",
+   "bucket": "REPO_ONLY",
+   "title": "Qrixat Du-voy (neriakc)",
+   "script": "neriakc/Qrixat_Du-voy.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 42090,
+     "name": "Qrixat_Du`voy",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Neriak start of 'Phylactery Will Get You Nowhere', whose later steps need the Planes of Power. He gives the letter. Remove the script."
+   },
+   "chain_links": [
+    {
+     "item_id": 55274,
+     "to": "oot/Oracle_of_K-Arnon.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/Sazan_K-Jartan",
+   "bucket": "REPO_ONLY",
+   "title": "Sazan K-Jartan (neriakc)",
+   "script": "neriakc/Sazan_K-Jartan.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Sazan_K`Jartan",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 67001,
+     "name": "Vial of Froglok's Bane"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42076,
+     "name": "Sazan_K`Jartan",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 41,
+     "requires": [
+      {
+       "id": 67007,
+       "name": "Bubbling Concoction",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 67001,
+       "name": "Vial of Froglok's Bane"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a poison against the Guktan frogloks. It can't be done, since this client never sees any of its items. Remove it."
+   }
+  },
+  {
+   "id": "repo:neriakc/Selzar_L-Crit",
+   "bucket": "REPO_ONLY",
+   "title": "Selzar L-Crit (neriakc)",
+   "script": "neriakc/Selzar_L-Crit.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19608,
+     "name": "Scaled Bone Rapier"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42085,
+     "name": "Selzar_L`Crit",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 19578,
+       "name": "Halfling Clavicle",
+       "qty": 1
+      },
+      {
+       "id": 19577,
+       "name": "Halfling Fibula",
+       "qty": 1
+      },
+      {
+       "id": 13060,
+       "name": "Large Snake Skin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19608,
+       "name": "Scaled Bone Rapier"
+      }
+     ],
+     "factions": [],
+     "exp": 15000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: start of the Ebon Mask newbie armor line for rogues, and its rapier. The rapier works, the bow can't be done. Remove it."
+   }
+  },
+  {
+   "id": "repo:neriakc/Talorial_D-Estalian",
+   "bucket": "REPO_ONLY",
+   "title": "Talorial D-Estalian (neriakc)",
+   "script": "neriakc/Talorial_D-Estalian.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 42020,
+     "name": "Talorial_D`Estalian",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Unholy Silk newbie armor and the Writ of the Fallen for dark elf necromancers. All of it works. Remove it."
+   }
+  },
+  {
+   "id": "repo:neriakc/Ulraz_S-Lon",
+   "bucket": "REPO_ONLY",
+   "title": "Ulraz S-Lon (neriakc)",
+   "script": "neriakc/Ulraz_S-Lon.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Ulraz_S`Lon",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19571,
+     "name": "Petrified Femur Shield Frame"
+    },
+    {
+     "id": 19572,
+     "name": "Rough Sword Blade"
+    },
+    {
+     "id": 19607,
+     "name": "Bone Hilted Long Sword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42064,
+     "name": "Ulraz_S`Lon",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 24,
+     "requires": [
+      {
+       "id": 19574,
+       "name": "Leathered Zombie Flesh",
+       "qty": 1
+      },
+      {
+       "id": 16197,
+       "name": "Petrified Humerus",
+       "qty": 1
+      },
+      {
+       "id": 19554,
+       "name": "Petrified Rib",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19572,
+       "name": "Rough Sword Blade"
+      }
+     ],
+     "factions": [
+      {
+       "id": 236,
+       "name": "Dark Bargainers",
+       "value": 10
+      },
+      {
+       "id": 370,
+       "name": "Dreadguard Inner",
+       "value": 10
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": 10
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 10
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -20
+      }
+     ],
+     "exp": 10000
+    },
+    {
+     "line": 35,
+     "requires": [
+      {
+       "id": 19573,
+       "name": "Sharpened Sword Blade",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19607,
+       "name": "Bone Hilted Long Sword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 236,
+       "name": "Dark Bargainers",
+       "value": 10
+      },
+      {
+       "id": 370,
+       "name": "Dreadguard Inner",
+       "value": 10
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": 10
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 10
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -20
+      }
+     ],
+     "exp": 10000
+    },
+    {
+     "line": 46,
+     "requires": [
+      {
+       "id": 19570,
+       "name": "Petrified Femur",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 19571,
+       "name": "Petrified Femur Shield Frame"
+      }
+     ],
+     "factions": [
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 10
+      },
+      {
+       "id": 303,
+       "name": "Queen Cristanos Thex",
+       "value": 10
+      },
+      {
+       "id": 278,
+       "name": "King Naythox Thex",
+       "value": -20
+      },
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": -20
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -20
+      },
+      {
+       "id": 1522,
+       "name": "Primordial Malice",
+       "value": -20
+      }
+     ],
+     "exp": 1000
+    },
+    {
+     "line": 58,
+     "requires": [
+      {
+       "id": 18757,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13586,
+       "name": "Black Training Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 10
+      },
+      {
+       "id": 303,
+       "name": "Queen Cristanos Thex",
+       "value": 10
+      },
+      {
+       "id": 278,
+       "name": "King Naythox Thex",
+       "value": -20
+      },
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": -20
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -20
+      },
+      {
+       "id": 1522,
+       "name": "Primordial Malice",
+       "value": -20
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: start of the Lodge of the Dead newbie armor for shadowknights, with a sword and a shield. Sword, shield and the starting note all work. Remove it if later newbie armor isn't wanted."
+   }
+  },
+  {
+   "id": "repo:neriakc/Xon_Quexill",
+   "bucket": "REPO_ONLY",
+   "title": "Xon Quexill (neriakc)",
+   "script": "neriakc/Xon_Quexill.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Guild_Summons_-_The_Dead_Necromancer"
+   ],
+   "wiki_npc_page": "Xon_Quexill",
+   "wiki_npc_page_quests": [
+    "Guild_Summons_-_The_Dead_Necromancer"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 31496,
+     "name": "Bridle of Sir Ariam"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 42063,
+     "name": "Xon_Quexill",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 31,
+     "requires": [
+      {
+       "id": 18474,
+       "name": "Scroll of the Burning Dead",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 1
+      },
+      {
+       "id": 303,
+       "name": "Queen Cristanos Thex",
+       "value": 1
+      },
+      {
+       "id": 278,
+       "name": "King Naythox Thex",
+       "value": -3
+      },
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": -3
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -3
+      },
+      {
+       "id": 1522,
+       "name": "Primordial Malice",
+       "value": -3
+      }
+     ],
+     "exp": 6400,
+     "gives_coin": {
+      "silver": 8
+     }
+    },
+    {
+     "line": 43,
+     "requires": [
+      {
+       "id": 31492,
+       "name": "Ghostly Bridle",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 31496,
+       "name": "Bridle of Sir Ariam"
+      }
+     ],
+     "factions": [
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": 1
+      },
+      {
+       "id": 303,
+       "name": "Queen Cristanos Thex",
+       "value": 1
+      },
+      {
+       "id": 278,
+       "name": "King Naythox Thex",
+       "value": -3
+      },
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": -3
+      },
+      {
+       "id": 245,
+       "name": "Eldritch Collective",
+       "value": -3
+      },
+      {
+       "id": 1522,
+       "name": "Primordial Malice",
+       "value": -3
+      }
+     ],
+     "exp": 6400
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridle hand-ins work, but the horse doesn't exist in this client."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "neriakc/Mizr_N-Mar.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Hukulk's_Love",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Incandescent_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "neriakc/Mizr_N-Mar.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Incandescent_Mask_quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Innoruuk_Recommendation",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "neriakc/Tani_N-Mar.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tarton's_Wheel",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Tayla_Ironforge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "neriakc/Mare_X-Lottl.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Visiting_Priestess",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "najena"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "neriakc/Nallar_Q-Tentu.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "neriakc/#Gribnor_the_Small.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Gribnor the Small",
+   "npcs": [
+    {
+     "id": 42018,
+     "name": "#Gribnor_the_Small",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     42115
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/#a_spectral_shimmer.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "a spectral shimmer",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 9
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 26
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 31
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     67014
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop": 2,
+    "quest::emote": 2,
+    "quest::say": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Ambassador_Rylan.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ambassador Rylan",
+   "npcs": [
+    {
+     "id": 42092,
+     "name": "Ambassador_Rylan",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 42093,
+     "name": "Ambassador_Rylan",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/DeGarran_Kixl.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "DeGarran Kixl",
+   "npcs": [
+    {
+     "id": 42037,
+     "name": "DeGarran_Kixl",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Dizra_To-Biath.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dizra To-Biath",
+   "npcs": [
+    {
+     "id": 42050,
+     "name": "Dizra_To`Biath",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Draan_N-Ryt.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Draan N-Ryt",
+   "npcs": [
+    {
+     "id": 42086,
+     "name": "Draan_N`Ryt",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "adamantite chainmail",
+    "adamantite ore",
+    "enchanted adamantite",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Eolorn_J-Axx.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Eolorn J-Axx",
+   "npcs": [
+    {
+     "id": 42072,
+     "name": "Eolorn_J`Axx",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 34
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [
+    "chest",
+    "hail",
+    "second book",
+    "take",
+    "trade"
+   ],
+   "refs": {
+    "faction_ids": [
+     244,
+     262,
+     263,
+     320,
+     329
+    ],
+    "item_ids": [
+     13581,
+     18752,
+     18844,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::say": 6,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 4
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Guild_Summons_-_Hall_of_the_Ebon_Mask",
+    "The_Rogue_Take"
+   ]
+  },
+  {
+   "path": "neriakc/Eruvin_T-Kix.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Eruvin T-Kix",
+   "npcs": [
+    {
+     "id": 42082,
+     "name": "Eruvin_T`Kix",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Exterminator_Gilea.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Exterminator Gilea",
+   "npcs": [
+    {
+     "id": 42021,
+     "name": "Exterminator_Gilea",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     270,
+     370,
+     1522
+    ],
+    "item_ids": [
+     13071
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::exp": 1,
+    "quest::faction": 4,
+    "quest::givecash": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Guard_D-Bious.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard D-Bious",
+   "npcs": [
+    {
+     "id": 42114,
+     "name": "Guard_D`Bious",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Guard_Din-a.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Din-a",
+   "npcs": [
+    {
+     "id": 42100,
+     "name": "Guard_Din`a",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Guard_K-Jartan.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard K-Jartan",
+   "npcs": [
+    {
+     "id": 42095,
+     "name": "Guard_K`Jartan",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Guard_L-Crit.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard L-Crit",
+   "npcs": [
+    {
+     "id": 42110,
+     "name": "Guard_L`Crit",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Guard_V-Lask.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard V-Lask",
+   "npcs": [
+    {
+     "id": 42094,
+     "name": "Guard_V`Lask",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Hekzin_G-Zule.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Hekzin G-Zule",
+   "npcs": [
+    {
+     "id": 42045,
+     "name": "Hekzin_G`Zule",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "i am a new rogue",
+    "i am joining this house of rogues",
+    "what dark shield of ebon"
+   ],
+   "refs": {
+    "faction_ids": [
+     244,
+     262,
+     263,
+     320,
+     329
+    ],
+    "item_ids": [
+     12258,
+     13889,
+     17943
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::faction": 5,
+    "quest::givecash": 1,
+    "quest::say": 5,
+    "quest::summonitem": 3
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Moss_Snakes"
+   ]
+  },
+  {
+   "path": "neriakc/High_Priestess_Alexandria.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "High Priestess Alexandria",
+   "npcs": [
+    {
+     "id": 42019,
+     "name": "High_Priestess_Alexandria",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 54
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 60
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 64
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "armor recipes",
+    "boots",
+    "bracer",
+    "breastplate",
+    "cleric of innoruuk",
+    "final test",
+    "gauntlets",
+    "greaves",
+    "hail",
+    "helm",
+    "important items",
+    "interested in proving myself",
+    "magical relic"
+   ],
+   "refs": {
+    "item_ids": [
+     17245,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616,
+     22617,
+     22618,
+     22619,
+     22698
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 17,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Ithvol_K-Jasn.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ithvol K-Jasn",
+   "npcs": [
+    {
+     "id": 42043,
+     "name": "Ithvol_K`Jasn",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "deliver the provisions",
+    "disciple",
+    "hail",
+    "initiate",
+    "willing"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     278,
+     340,
+     341,
+     362,
+     1522
+    ],
+    "item_ids": [
+     1369,
+     1370,
+     1371,
+     12497,
+     12498,
+     12499,
+     19029
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::check_hasitem": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::exp": 2,
+    "quest::faction": 12,
+    "quest::say": 6,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Innoruuk_Symbol_Quests"
+   ]
+  },
+  {
+   "path": "neriakc/Jacum_C-Luzz.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jacum C-Luzz",
+   "npcs": [
+    {
+     "id": 42083,
+     "name": "Jacum_C`Luzz",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Jsvan_Zexus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jsvan Zexus",
+   "npcs": [
+    {
+     "id": 42084,
+     "name": "Jsvan_Zexus",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Kanthu_M-Rekkor.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kanthu M-Rekkor",
+   "npcs": [
+    {
+     "id": 42075,
+     "name": "Kanthu_M`Rekkor",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "boots",
+    "bracer",
+    "coif",
+    "gloves",
+    "hail",
+    "leggings",
+    "materials",
+    "sleeves",
+    "tunic"
+   ],
+   "refs": {
+    "item_ids": [
+     2416,
+     17124,
+     19555,
+     19556,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "quest::exp": 1,
+    "quest::say": 11,
+    "quest::summonitem": 8
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Krizin_J-Narus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Krizin J-Narus",
+   "npcs": [
+    {
+     "id": 42049,
+     "name": "Krizin_J`Narus",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Krizon_G-Noir.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Krizon G-Noir",
+   "npcs": [
+    {
+     "id": 42078,
+     "name": "Krizon_G`Noir",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Kszan_Punox.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Kszan Punox",
+   "npcs": [
+    {
+     "id": 42006,
+     "name": "Kszan_Punox",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Lokar_To-Biath.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Lokar To-Biath",
+   "npcs": [
+    {
+     "id": 42036,
+     "name": "Lokar_To`Biath",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 42098,
+     "name": "Lokar_To`Biath",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 33
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 39
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 43
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "dead",
+    "scribe of Dal",
+    "vow"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     334,
+     370
+    ],
+    "item_ids": [
+     13030,
+     18200
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 6,
+    "quest::say": 8,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Book_of_Turmoil_Quest",
+    "Bottle_of_Red_Wine"
+   ]
+  },
+  {
+   "path": "neriakc/Loveal_S-Nez.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Loveal S-Nez",
+   "npcs": [
+    {
+     "id": 42042,
+     "name": "Loveal_S`Nez",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "King Naythox Thex",
+    "Queen Cristanos Thex",
+    "Thex Mallet",
+    "appointed tasks",
+    "delegated duties",
+    "perform a test"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     245,
+     275,
+     278,
+     303,
+     1522
+    ],
+    "item_ids": [
+     2317,
+     5374,
+     13390,
+     18828
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::exp": 2,
+    "quest::faction": 12,
+    "quest::givecash": 2,
+    "quest::say": 9,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Messages_For_Neriak",
+    "Sir_Lindeal's_Testimony",
+    "Thex_Mallet_Quest"
+   ]
+  },
+  {
+   "path": "neriakc/Mare_X-Lottl.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Mare X-Lottl",
+   "npcs": [
+    {
+     "id": 42051,
+     "name": "Mare_X`Lottl",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "tayla"
+   ],
+   "refs": {
+    "item_ids": [
+     10020,
+     54026
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Tayla_Ironforge"
+   ]
+  },
+  {
+   "path": "neriakc/Medron_Y-Lask.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Medron Y-Lask",
+   "npcs": [
+    {
+     "id": 42014,
+     "name": "Medron_Y`Lask",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     334,
+     370
+    ],
+    "item_ids": [
+     16170,
+     19571,
+     19610
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Mizr_N-Mar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Mizr N-Mar",
+   "npcs": [
+    {
+     "id": 42011,
+     "name": "Mizr_N`Mar",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "coin"
+   ],
+   "refs": {
+    "faction_ids": [
+     416,
+     5031
+    ],
+    "item_ids": [
+     10531,
+     10791,
+     10792
+    ]
+   },
+   "api_calls": {
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Beta_Neutral",
+    "Coin_of_Tash_(Tashania)",
+    "Incandescent_Armor_Quests"
+   ]
+  },
+  {
+   "path": "neriakc/Molon_T-Plth.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Molon T-Plth",
+   "npcs": [
+    {
+     "id": 42039,
+     "name": "Molon_T`plth",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 42097,
+     "name": "Molon_T`plth",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Nallar_Q-Tentu.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nallar Q-Tentu",
+   "npcs": [
+    {
+     "id": 42058,
+     "name": "Nallar_Q`Tentu",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 30
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 36
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 40
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 44
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "blue flame",
+    "denouncer ixtaz sent me",
+    "flayed",
+    "here for the ritual",
+    "summon",
+    "vengeance",
+    "yes"
+   ],
+   "refs": {
+    "item_ids": [
+     10032,
+     18401
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 3,
+    "quest::exp": 1,
+    "quest::say": 8,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Visiting_Priestess"
+   ]
+  },
+  {
+   "path": "neriakc/Nezzka_Tolax.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nezzka Tolax",
+   "npcs": [
+    {
+     "id": 42066,
+     "name": "Nezzka_Tolax",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     239,
+     245,
+     275,
+     278,
+     303,
+     1522
+    ],
+    "item_ids": [
+     13586,
+     18757
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 6,
+    "quest::say": 1,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Guild_Summons_-_The_Dead_Shadowknight"
+   ]
+  },
+  {
+   "path": "neriakc/Noxhil_V-Sek.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Noxhil V-Sek",
+   "npcs": [
+    {
+     "id": 42041,
+     "name": "Noxhil_V`Sek",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "collecting beetle eyes",
+    "menial tasks",
+    "other components"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     245,
+     275,
+     278,
+     303,
+     1522
+    ],
+    "item_ids": [
+     10124,
+     13021,
+     13022,
+     13389,
+     15035,
+     15362,
+     15445,
+     17930,
+     28216
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 2,
+    "quest::exp": 2,
+    "quest::faction": 12,
+    "quest::givecash": 1,
+    "quest::say": 6,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Fire_Beetle_Eyes",
+    "Mammoth_Tusks_Quest",
+    "Messages_For_Neriak"
+   ]
+  },
+  {
+   "path": "neriakc/Pazin_Punox.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Pazin Punox",
+   "npcs": [
+    {
+     "id": 42073,
+     "name": "Pazin_Punox",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "dark assassin",
+    "vexing you"
+   ],
+   "refs": {
+    "item_ids": [
+     7041,
+     9438,
+     24095
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::emote": 2,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Perrir_Zexus.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Perrir Zexus",
+   "npcs": [
+    {
+     "id": 42081,
+     "name": "Perrir_Zexus",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "hematite symbol of Innoruuk",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     278,
+     340,
+     341,
+     362,
+     1522
+    ],
+    "item_ids": [
+     1369,
+     13585,
+     14550,
+     18756,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 2,
+    "quest::faction": 11,
+    "quest::say": 5,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Priests_of_Innoruuk",
+    "Innoruuk_Symbol_Quests"
+   ]
+  },
+  {
+   "path": "neriakc/Qrixat_Du-voy.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Qrixat Du-voy",
+   "npcs": [
+    {
+     "id": 42090,
+     "name": "Qrixat_Du`voy",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "received your summons"
+   ],
+   "refs": {
+    "item_ids": [
+     55274
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Ratraz.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Ratraz",
+   "npcs": [
+    {
+     "id": 42002,
+     "name": "Ratraz",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Sazan_K-Jartan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Sazan K-Jartan",
+   "npcs": [
+    {
+     "id": 42076,
+     "name": "Sazan_K`Jartan",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 30
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 36
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 40
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "necessary materials",
+    "need new mortar",
+    "need new note",
+    "potent poison",
+    "special ingredients"
+   ],
+   "refs": {
+    "item_ids": [
+     67001,
+     67002,
+     67003,
+     67007
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::emote": 2,
+    "quest::say": 9,
+    "quest::summonitem": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Selzar_L-Crit.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Selzar L-Crit",
+   "npcs": [
+    {
+     "id": 42085,
+     "name": "Selzar_L`Crit",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "another task",
+    "armor",
+    "bow",
+    "hail",
+    "weapon"
+   ],
+   "refs": {
+    "item_ids": [
+     2416,
+     13060,
+     19577,
+     19578,
+     19608
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::exp": 1,
+    "quest::say": 6,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Talorial_D-Estalian.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Talorial D-Estalian",
+   "npcs": [
+    {
+     "id": 42020,
+     "name": "Talorial_D`Estalian",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 51
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "bracers",
+    "final test",
+    "gather some items",
+    "gloves",
+    "ready",
+    "robe",
+    "skullcap",
+    "sleeves",
+    "slippers",
+    "tasks",
+    "trousers",
+    "worthy"
+   ],
+   "refs": {
+    "item_ids": [
+     17243,
+     17244,
+     22583,
+     22584,
+     22586,
+     22587,
+     22588,
+     22589,
+     22630
+    ]
+   },
+   "api_calls": {
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Tani_N-Mar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Tani N-Mar",
+   "npcs": [
+    {
+     "id": 42000,
+     "name": "Tani_N`Mar",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 26
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 32
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 36
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 40
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "book of souls",
+    "hail",
+    "i am new to the hall",
+    "i am ready to venture to freeport",
+    "note",
+    "stanos"
+   ],
+   "refs": {
+    "faction_ids": [
+     244,
+     262,
+     263,
+     320,
+     329
+    ],
+    "item_ids": [
+     5066,
+     13892
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::givecash": 1,
+    "quest::say": 10,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Death_of_Lyda_Nasin",
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "neriakc/Torxal_Smalane.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Torxal Smalane",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Tralon_Din-a.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Tralon Din-a",
+   "npcs": [
+    {
+     "id": 42065,
+     "name": "Tralon_Din`a",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Ulraz_S-Lon.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ulraz S-Lon",
+   "npcs": [
+    {
+     "id": 42064,
+     "name": "Ulraz_S`Lon",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Ultricle",
+    "armor",
+    "hail",
+    "shield",
+    "task",
+    "weapon"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     239,
+     245,
+     275,
+     278,
+     303,
+     334,
+     370,
+     1522
+    ],
+    "item_ids": [
+     13586,
+     16197,
+     18757,
+     19554,
+     19570,
+     19571,
+     19572,
+     19573,
+     19574,
+     19584,
+     19607
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 4,
+    "quest::emote": 1,
+    "quest::exp": 4,
+    "quest::faction": 22,
+    "quest::say": 9,
+    "quest::summonitem": 5
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Verina_Tomb.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Verina Tomb",
+   "npcs": [
+    {
+     "id": 42112,
+     "name": "Verina_Tomb",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Vivish_S-Lon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vivish S-Lon",
+   "npcs": [
+    {
+     "id": 42074,
+     "name": "Vivish_S`Lon",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 42103,
+     "name": "Vivish_S`Lon",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Xantis_Ixtax.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Xantis Ixtax",
+   "npcs": [
+    {
+     "id": 42060,
+     "name": "Xantis_Ixtax",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "neriakc/Xon_Quexill.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Xon Quexill",
+   "npcs": [
+    {
+     "id": 42063,
+     "name": "Xon_Quexill",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": true,
+   "handin_count": 3,
+   "triggers": [
+    "befallen",
+    "hail",
+    "second book",
+    "trade"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     245,
+     275,
+     278,
+     303,
+     1522
+    ],
+    "item_ids": [
+     13587,
+     18474,
+     18758,
+     31492,
+     31496,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::exp": 3,
+    "quest::faction": 18,
+    "quest::givecash": 1,
+    "quest::say": 7,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_The_Dead_Necromancer"
+   ]
+  },
+  {
+   "path": "neriakc/Yaz_Tolax.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Yaz Tolax",
+   "npcs": [
+    {
+     "id": 42015,
+     "name": "Yaz_Tolax",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

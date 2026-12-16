@@ -1,0 +1,7012 @@
+{
+ "zone": "kaladimb",
+ "long_name": "North Kaladim",
+ "zone_id": 67,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 18,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 8,
+  "cross_zone_quests_starting_here": 4,
+  "quests_from_other_zones": 18,
+  "scripts": 37,
+  "scripts_by_kind": {
+   "dialogue": 3,
+   "flavour": 10,
+   "gives_without_handin": 1,
+   "handin": 20,
+   "scripted_event": 3
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Aviak_Chicks",
+   "bucket": "MATCHED",
+   "title": "Aviak Chicks",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Aviak_Chicks",
+   "wiki_revision": 394688,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 4,
+   "min_level_text": "4",
+   "classes": "Bard, Cleric, Druid, Paladin, Ranger, Rogue, Shadow Knight, Shaman, Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An aviak chick",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Bumle Reminjar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Krag Chick",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Aviak Chick Talon",
+     "db_ids": [
+      12157
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Small Patchwork Boots",
+     "db_ids": [
+      2124
+     ]
+    },
+    {
+     "name": "Small Patchwork Cloak",
+     "db_ids": [
+      2118
+     ]
+    },
+    {
+     "name": "Small Patchwork Pants",
+     "db_ids": [
+      2123
+     ]
+    },
+    {
+     "name": "Small Patchwork Sleeves",
+     "db_ids": [
+      2120
+     ]
+    },
+    {
+     "name": "Small Patchwork Tunic",
+     "db_ids": [
+      2116
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Krag",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      412
+     ]
+    },
+    {
+     "name": "Storm Guard",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      312
+     ]
+    },
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Bumle_Reminjar.pl",
+     "npc": "Bumle Reminjar",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 12157,
+         "name": "Aviak Chick Talon",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2118,
+         "name": "Small Patchwork Cloak",
+         "random": true
+        },
+        {
+         "id": 2120,
+         "name": "Small Patchwork Sleeves",
+         "random": true
+        },
+        {
+         "id": 2123,
+         "name": "Small Patchwork Pants",
+         "random": true
+        },
+        {
+         "id": 2124,
+         "name": "Small Patchwork Boots",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 20
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 20
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 20
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 12158,
+         "name": "Aviak Talon",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 40
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 40
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 40
+        }
+       ],
+       "exp": 80000,
+       "gives_coin": {
+        "silver": 4,
+        "gold": 5,
+        "platinum": 2
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: four Aviak Chick Talons give a random piece of small patchwork armor at amiable faction."
+   },
+   "npcs_not_in_database": [
+    "An aviak chick"
+   ]
+  },
+  {
+   "id": "wiki:Aviak_Talons",
+   "bucket": "MATCHED",
+   "title": "Aviak Talons",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Aviak_Talons",
+   "wiki_revision": 368703,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 15,
+   "min_level_text": "15",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bumle Reminjar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Krag Elder",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Aviak Chick Talon",
+     "db_ids": [
+      12157
+     ]
+    },
+    {
+     "name": "Aviak Talon",
+     "db_ids": [
+      12158
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Bumle_Reminjar.pl",
+     "npc": "Bumle Reminjar",
+     "dialogue_overlap": 0.06,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 12157,
+         "name": "Aviak Chick Talon",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2118,
+         "name": "Small Patchwork Cloak",
+         "random": true
+        },
+        {
+         "id": 2120,
+         "name": "Small Patchwork Sleeves",
+         "random": true
+        },
+        {
+         "id": 2123,
+         "name": "Small Patchwork Pants",
+         "random": true
+        },
+        {
+         "id": 2124,
+         "name": "Small Patchwork Boots",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 20
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 20
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 20
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_only"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 12158,
+         "name": "Aviak Talon",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 40
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 40
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 40
+        }
+       ],
+       "exp": 80000,
+       "gives_coin": {
+        "silver": 4,
+        "gold": 5,
+        "platinum": 2
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: four Aviak Talons give 2 platinum, 5 gold, 4 silver, faction and experience."
+   }
+  },
+  {
+   "id": "wiki:Bone_Chips_(Kaladim)",
+   "bucket": "MATCHED",
+   "title": "Bone Chips (Kaladim)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Bone_Chips_(Kaladim)",
+   "wiki_revision": 434897,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher",
+    "grobb"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Decaying Dwarf Skeleton",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Dwarf Skeleton",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "southkarana"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "southkarana"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gunlok Jure",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rusty Axe",
+     "db_ids": [
+      5014,
+      94170
+     ]
+    },
+    {
+     "name": "Rusty Broad Sword",
+     "db_ids": [
+      5016
+     ]
+    },
+    {
+     "name": "Rusty Mace",
+     "db_ids": [
+      6011
+     ]
+    },
+    {
+     "name": "Rusty Two Handed Sword",
+     "db_ids": [
+      5023
+     ]
+    },
+    {
+     "name": "Small Lantern",
+     "db_ids": [
+      13003
+     ]
+    },
+    {
+     "name": "Small Patchwork Boots",
+     "db_ids": [
+      2124
+     ]
+    },
+    {
+     "name": "Small Patchwork Cloak",
+     "db_ids": [
+      2118
+     ]
+    },
+    {
+     "name": "Small Patchwork Pants",
+     "db_ids": [
+      2123
+     ]
+    },
+    {
+     "name": "Small Patchwork Sleeves",
+     "db_ids": [
+      2120
+     ]
+    },
+    {
+     "name": "Small Patchwork Tunic",
+     "db_ids": [
+      2116
+     ]
+    },
+    {
+     "name": "Small Tattered Belt",
+     "db_ids": [
+      2119
+     ]
+    },
+    {
+     "name": "Small Tattered Gloves",
+     "db_ids": [
+      2122
+     ]
+    },
+    {
+     "name": "Small Tattered Gorget",
+     "db_ids": [
+      2115
+     ]
+    },
+    {
+     "name": "Small Tattered Mask",
+     "db_ids": [
+      2114
+     ]
+    },
+    {
+     "name": "Small Tattered Shoulderpads",
+     "db_ids": [
+      2117
+     ]
+    },
+    {
+     "name": "Small Tattered Skullcap",
+     "db_ids": [
+      2113
+     ]
+    },
+    {
+     "name": "Small Tattered Wristbands",
+     "db_ids": [
+      2121
+     ]
+    },
+    {
+     "name": "Torch",
+     "db_ids": [
+      13002,
+      16546
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Small Patchwork Boots",
+    "Small Patchwork Cloak",
+    "Small Patchwork Pants",
+    "Small Patchwork Sleeves",
+    "Small Tattered Belt",
+    "Small Tattered Gorget",
+    "Small Tattered Mask",
+    "Small Tattered Shoulderpads",
+    "Small Tattered Skullcap",
+    "Small Tattered Wristbands"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Hukulk.lua",
+     "npc": "Hukulk",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword"
+        }
+       ],
+       "factions": [
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 10
+        },
+        {
+         "id": 261,
+         "name": "Green Blood Knights",
+         "value": -10
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -25
+        },
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kaladimb/Gunlok_Jure.pl",
+     "npc": "Gunlok Jure",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2122,
+         "name": "Small Tattered Gloves",
+         "random": true
+        },
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 6011,
+         "name": "Rusty Mace",
+         "random": true
+        },
+        {
+         "id": 13002,
+         "name": "Torch",
+         "random": true
+        },
+        {
+         "id": 13003,
+         "name": "Small Lantern",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 10
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 10
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 10
+        }
+       ],
+       "exp": 25700,
+       "gives_coin": {
+        "copper": 7,
+        "silver": 10
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: four Bone Chips give coin, a random item, faction and experience."
+   }
+  },
+  {
+   "id": "wiki:Cromil's_Remains",
+   "bucket": "MATCHED",
+   "title": "Cromil's Remains",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Cromil's_Remains",
+   "wiki_revision": 423725,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "southkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 7,
+   "min_level_text": "7",
+   "classes": "All (Paladin?)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Dwarf Skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "butcher",
+      "southkarana"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "southkarana"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gunlok Jure",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Putrid Skeleton",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "befallen",
+      "qeytoqrg",
+      "southkarana"
+     ],
+     "wiki_zones": [
+      "befallen",
+      "qeytoqrg",
+      "southkarana"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Dwarf Bones",
+     "db_ids": [
+      13332
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Gunlok_Jure.pl",
+     "npc": "Gunlok Jure",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2122,
+         "name": "Small Tattered Gloves",
+         "random": true
+        },
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 6011,
+         "name": "Rusty Mace",
+         "random": true
+        },
+        {
+         "id": 13002,
+         "name": "Torch",
+         "random": true
+        },
+        {
+         "id": 13003,
+         "name": "Small Lantern",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 10
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 10
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 10
+        }
+       ],
+       "exp": 25700,
+       "gives_coin": {
+        "copper": 7,
+        "silver": 10
+       },
+       "match": "required_only"
+      },
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13332,
+         "name": "Dwarf Bones",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15201,
+         "name": "Spell: Flash of Light"
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 25
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 25
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 25
+        }
+       ],
+       "exp": 10000,
+       "gives_coin": {
+        "gold": 2
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "befallen/a_putrid_skeleton.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Church_of_Underfoot",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Church of Underfoot",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Church_of_Underfoot",
+   "wiki_revision": 211339,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Priestess Ghalea",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Dirt Covered Letter",
+     "db_ids": [
+      18765
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dusty Tunic*",
+     "db_ids": [
+      13514
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Priestess_Ghalea.pl",
+     "npc": "Priestess Ghalea",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 18765,
+         "name": "Dirt Covered Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13514,
+         "name": "Dusty Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 100
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 100
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 75
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting letter gives the tunic, experience and all three faction changes."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Miners_Guild_628",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Miners Guild 628",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Miners_Guild_628",
+   "wiki_revision": 211338,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Mater",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Small, Folded Note",
+     "db_ids": [
+      18767
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Ruined Miner's Tunic*",
+     "db_ids": [
+      13516
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Mater.pl",
+     "npc": "Mater",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 74,
+       "requires": [
+        {
+         "id": 18767,
+         "name": "Small, Folded Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13516,
+         "name": "Ruined Miner's Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 100
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -5
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -5
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 5
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Paladins_of_the_Underfoot",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Paladins of the Underfoot",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Paladins_of_the_Underfoot",
+   "wiki_revision": 211340,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Datur Nightseer",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Folded Parchment",
+     "db_ids": [
+      18768
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dusty Tunic*",
+     "db_ids": [
+      13514
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Datur_Nightseer.pl",
+     "npc": "Datur Nightseer",
+     "dialogue_overlap": 0.9,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 18768,
+         "name": "Folded Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13514,
+         "name": "Dusty Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 100
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 100
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 75
+        }
+       ],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time."
+   }
+  },
+  {
+   "id": "wiki:Healing_Quest",
+   "bucket": "MATCHED",
+   "title": "Healing Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Healing_Quest",
+   "wiki_revision": 368710,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Nultal Malfoot",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Nultal_Malfoot.pl",
+     "npc": "Nultal Malfoot",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 3
+       },
+       "match": "coin_handin"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: Nultal heals for 3 gold, though with a weaker spell than on the wiki."
+   }
+  },
+  {
+   "id": "wiki:Miner's_Cap",
+   "bucket": "MATCHED",
+   "title": "Miner's Cap",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Miner's_Cap",
+   "wiki_revision": 451402,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 4,
+   "min_level_text": "4",
+   "classes": "Rogue",
+   "required_faction": "Indifferent",
+   "npcs": [
+    {
+     "name": "Cleaner VII",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jeet",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Scrap Metal",
+     "db_ids": [
+      13198,
+      13216,
+      13217,
+      13282
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Miners Cap 628",
+     "db_ids": [
+      12165
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Jeet.pl",
+     "npc": "Jeet",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 79,
+       "requires": [
+        {
+         "id": 13282,
+         "name": "Scrap Metal",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12165,
+         "name": "Miners Cap 628"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "kaladimb/Cleaner_VII.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Miners_Pick",
+   "bucket": "MATCHED",
+   "title": "Miners Pick",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Miners_Pick",
+   "wiki_revision": 311517,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher",
+    "oot"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 18,
+   "min_level_text": "18",
+   "classes": "Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Boog Mudtoe",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Diggins",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Glorin Binfurr",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mater",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Ogre Head",
+     "db_ids": [
+      13316,
+      13317,
+      13378,
+      13740,
+      13741,
+      14121
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Mining Pick 628",
+     "db_ids": [
+      12161
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clurg",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      228
+     ]
+    },
+    {
+     "name": "Craknek Warriors",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      232
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "butcher/Glorin_Binfurr.lua",
+     "npc": "Glorin Binfurr",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "kaladimb/Mater.pl",
+     "npc": "Mater",
+     "dialogue_overlap": 0.89,
+     "handins": [
+      {
+       "line": 58,
+       "requires": [
+        {
+         "id": 13316,
+         "name": "Ogre Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12161,
+         "name": "Mining Pick 628"
+        },
+        {
+         "id": 13316,
+         "name": "Ogre Head"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "kaladimb/Diggins.pl",
+     "kind": "handin",
+     "handins": 3,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Parrying_Pick_Quest",
+   "bucket": "MATCHED",
+   "title": "Parrying Pick Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Parrying_Pick_Quest",
+   "wiki_revision": 451401,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher",
+    "crushbone"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 13,
+   "min_level_text": "13",
+   "classes": "Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Barma Dunfire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Crytil Dunfire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Diggins",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Keldyn Dunfire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mater",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rondo Dunfire",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "crushbone"
+     ],
+     "wiki_zones": [
+      "crushbone"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Brass Earring",
+     "db_ids": [
+      10351
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Parrying Pick 628",
+     "db_ids": [
+      12166
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Barma's Tongue",
+     "db_ids": [
+      12174
+     ]
+    },
+    {
+     "name": "Crytil's Tongue",
+     "db_ids": [
+      12170
+     ]
+    },
+    {
+     "name": "Keldyn's Tongue",
+     "db_ids": [
+      12172
+     ]
+    },
+    {
+     "name": "Rondo's Tongue",
+     "db_ids": [
+      12178
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Storm Guard",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      312
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Brass Earring"
+   ],
+   "scripts": [
+    {
+     "path": "kaladimb/Diggins.pl",
+     "npc": "Diggins",
+     "dialogue_overlap": 0.52,
+     "handins": [
+      {
+       "line": 68,
+       "requires": [
+        {
+         "id": 13931,
+         "name": "RunnyEye Warbeads",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 7007,
+         "name": "Rusty Dagger",
+         "random": true
+        },
+        {
+         "id": 7008,
+         "name": "Rusty Rapier",
+         "random": true
+        },
+        {
+         "id": 7009,
+         "name": "Rusty Spear",
+         "random": true
+        },
+        {
+         "id": 7010,
+         "name": "Rusty Shortened Spear",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "silver": 4
+       },
+       "match": "named_in_text"
+      },
+      {
+       "line": 79,
+       "requires": [
+        {
+         "id": 12170,
+         "name": "Crytil's Tongue",
+         "qty": 1
+        },
+        {
+         "id": 12172,
+         "name": "Keldyn's Tongue",
+         "qty": 1
+        },
+        {
+         "id": 12174,
+         "name": "Barma's Tongue",
+         "qty": 1
+        },
+        {
+         "id": 12178,
+         "name": "Rondo's Tongue",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12166,
+         "name": "Parrying Pick 628"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back."
+   }
+  },
+  {
+   "id": "wiki:Rat_Patrol",
+   "bucket": "MATCHED",
+   "title": "Rat Patrol",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Rat_Patrol",
+   "wiki_revision": 439306,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Bard, Cleric, Druid, Paladin, Ranger, Rogue, Shadow Knight, Shaman, Warrior",
+   "required_faction": "Indifferent",
+   "npcs": [
+    {
+     "name": "Giant Rat",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "befallen",
+      "innothule",
+      "kaladimb",
+      "qeytoqrg",
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jeet",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Giant Rat Pelt",
+     "db_ids": [
+      13054
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Small Tattered Belt",
+     "db_ids": [
+      2119
+     ]
+    },
+    {
+     "name": "Small Tattered Gloves",
+     "db_ids": [
+      2122
+     ]
+    },
+    {
+     "name": "Small Tattered Mask",
+     "db_ids": [
+      2114
+     ]
+    },
+    {
+     "name": "Small Tattered Skullcap",
+     "db_ids": [
+      2113
+     ]
+    },
+    {
+     "name": "Small Tattered Wristbands",
+     "db_ids": [
+      2121
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Small Tattered Belt",
+    "Small Tattered Gloves",
+    "Small Tattered Mask",
+    "Small Tattered Skullcap",
+    "Small Tattered Wristbands"
+   ],
+   "scripts": [
+    {
+     "path": "kaladimb/Jeet.pl",
+     "npc": "Jeet",
+     "dialogue_overlap": 0.86,
+     "handins": [
+      {
+       "line": 69,
+       "requires": [
+        {
+         "id": 13054,
+         "name": "Giant Rat Pelt",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2108,
+         "name": "Patchwork Sleeves",
+         "random": true
+        },
+        {
+         "id": 2124,
+         "name": "Small Patchwork Boots",
+         "random": true
+        },
+        {
+         "id": 2118,
+         "name": "Small Patchwork Cloak",
+         "random": true
+        },
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2120,
+         "name": "Small Patchwork Sleeves",
+         "random": true
+        },
+        {
+         "id": 2123,
+         "name": "Small Patchwork Pants",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "match": "required_only"
+      },
+      {
+       "line": 89,
+       "requires": [
+        {
+         "id": 12167,
+         "name": "Gnome Take",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10009,
+         "name": "Bead Necklace",
+         "random": true
+        },
+        {
+         "id": 10015,
+         "name": "Malachite",
+         "random": true
+        },
+        {
+         "id": 10500,
+         "name": "Small Piece of Ore",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "silver": 2
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "named_in_text"
+      },
+      {
+       "line": 100,
+       "requires": [
+        {
+         "id": 12162,
+         "name": "Gnome Take",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10005,
+         "name": "Silver Stud"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "befallen/a_giant_rat.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "kaladimb/Giant_Rat.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Runnyeye_Warbeads_(Kaladim_Rogue)",
+   "bucket": "MATCHED",
+   "title": "Runnyeye Warbeads (Kaladim Rogue)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Runnyeye_Warbeads_(Kaladim_Rogue)",
+   "wiki_revision": 211296,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 9,
+   "min_level_text": "9",
+   "classes": "Bard, Enchanter, Magician, Necromancer, Ranger, Rogue, Shadow Knight, Shaman, Warrior, Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Diggins",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Goblin Warrior",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "lakeofillomen",
+      "lavastorm",
+      "misty",
+      "najena",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "lavastorm",
+      "misty",
+      "najena"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "RunnyEye Warbeads",
+     "db_ids": [
+      13931
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rusty Dagger",
+     "db_ids": [
+      7007,
+      13346,
+      94100
+     ]
+    },
+    {
+     "name": "Rusty Rapier",
+     "db_ids": [
+      7008
+     ]
+    },
+    {
+     "name": "Rusty Shortened Spear",
+     "db_ids": [
+      7010
+     ]
+    },
+    {
+     "name": "Rusty Spear",
+     "db_ids": [
+      7009
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Diggins.pl",
+     "npc": "Diggins",
+     "dialogue_overlap": 0.9,
+     "handins": [
+      {
+       "line": 68,
+       "requires": [
+        {
+         "id": 13931,
+         "name": "RunnyEye Warbeads",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 7007,
+         "name": "Rusty Dagger",
+         "random": true
+        },
+        {
+         "id": 7008,
+         "name": "Rusty Rapier",
+         "random": true
+        },
+        {
+         "id": 7009,
+         "name": "Rusty Spear",
+         "random": true
+        },
+        {
+         "id": 7010,
+         "name": "Rusty Shortened Spear",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "silver": 4
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent."
+   }
+  },
+  {
+   "id": "wiki:Skunk_Hunting",
+   "bucket": "MATCHED",
+   "title": "Skunk Hunting",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Skunk_Hunting",
+   "wiki_revision": 212380,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 2,
+   "min_level_text": "2",
+   "classes": "Cleric, Druid, Enchanter, Magician, Necromancer, Paladin, Ranger, Shadow Knight, Shaman, Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Large Skunk",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "tox"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nultal Malfoot",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Skunk Scent Gland",
+     "db_ids": [
+      14030
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Nultal_Malfoot.pl",
+     "npc": "Nultal Malfoot",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 3
+       },
+       "match": "coin_handin"
+      },
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 14030,
+         "name": "Skunk Scent Gland",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 15203,
+         "name": "Spell: Cure Poison",
+         "random": true
+        },
+        {
+         "id": 15229,
+         "name": "Spell: Fear",
+         "random": true
+        },
+        {
+         "id": 15560,
+         "name": "Spell: Furor",
+         "random": true
+        },
+        {
+         "id": 15036,
+         "name": "Spell: Gate",
+         "random": true
+        },
+        {
+         "id": 15216,
+         "name": "Spell: Stun",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 5
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 5
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 5
+        }
+       ],
+       "exp": 2000,
+       "gives_coin": {
+        "silver": 5
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked."
+   }
+  },
+  {
+   "id": "wiki:Soil_of_Underfoot",
+   "bucket": "MATCHED",
+   "title": "Soil of Underfoot",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Soil_of_Underfoot",
+   "wiki_revision": 461361,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark",
+    "lfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 35,
+   "min_level_text": "35",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Priestess Ghalea",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Priestess_Ghalea.pl",
+     "npc": "Priestess Ghalea",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 48,
+       "requires": [
+        {
+         "id": 12106,
+         "name": "Fairy Dust",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 12282,
+         "name": "Soil of Underfoot"
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 2
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 2
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 2
+        }
+       ],
+       "exp": 0,
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing."
+   }
+  },
+  {
+   "id": "wiki:Soil_of_Underfoot_Quest",
+   "bucket": "MATCHED",
+   "title": "Soil of Underfoot Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Soil_of_Underfoot_Quest",
+   "wiki_revision": 211694,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark",
+    "lfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Faerie",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Faerie Courtier",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark",
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Faerie Duchess",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Faerie Maiden",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark",
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark",
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Faerie Noble",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Faerie Royal Guard",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priestess Ghalea",
+     "roles": [
+      "giver",
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Fairy Dust",
+     "db_ids": [
+      12106
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Clerics of Underfoot",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      227
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladimb/Priestess_Ghalea.pl",
+     "npc": "Priestess Ghalea",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 48,
+       "requires": [
+        {
+         "id": 12106,
+         "name": "Fairy Dust",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 12282,
+         "name": "Soil of Underfoot"
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 2
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 2
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 2
+        }
+       ],
+       "exp": 0,
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing."
+   }
+  },
+  {
+   "id": "wiki:The_Gnome_Take",
+   "bucket": "MATCHED",
+   "title": "The Gnome Take",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Gnome_Take",
+   "wiki_revision": 269995,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "akanon"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Clockwork Scrubber",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "akanon"
+     ],
+     "wiki_zones": [
+      "akanon"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jeet",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Gnome Take",
+     "db_ids": [
+      12162,
+      12167
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bloodstone",
+     "db_ids": [
+      10019
+     ]
+    },
+    {
+     "name": "Copper Amulet",
+     "db_ids": [
+      10010
+     ]
+    },
+    {
+     "name": "Copper Band",
+     "db_ids": [
+      10004
+     ]
+    },
+    {
+     "name": "Gnome Take",
+     "db_ids": [
+      12162,
+      12167
+     ]
+    },
+    {
+     "name": "Golden Ear Stud",
+     "db_ids": [
+      10320
+     ]
+    },
+    {
+     "name": "Lapis Lazuli",
+     "db_ids": [
+      10016
+     ]
+    },
+    {
+     "name": "Malachite",
+     "db_ids": [
+      10015
+     ]
+    },
+    {
+     "name": "Silver Earring",
+     "db_ids": [
+      10006
+     ]
+    },
+    {
+     "name": "Silver Stud",
+     "db_ids": [
+      10005
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Miners Guild 628",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      322
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Butcherblock Bandits",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      379
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Hall of the Ebon Mask",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5008
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Bloodstone",
+    "Copper Amulet",
+    "Copper Band",
+    "Golden Ear Stud",
+    "Lapis Lazuli",
+    "Silver Earring"
+   ],
+   "scripts": [
+    {
+     "path": "akanon/clockwork_scrubber.lua",
+     "npc": "clockwork scrubber",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 12164,
+         "name": "Scrubber Key",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12162,
+         "name": "Gnome Take",
+         "random": true
+        },
+        {
+         "id": 12167,
+         "name": "Gnome Take",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 695,
+         "name": "Clockwork Gnome (Race)",
+         "value": -10
+        }
+       ],
+       "exp": 500,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "kaladimb/Jeet.pl",
+     "npc": "Jeet",
+     "dialogue_overlap": 0.9,
+     "handins": [
+      {
+       "line": 89,
+       "requires": [
+        {
+         "id": 12167,
+         "name": "Gnome Take",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10009,
+         "name": "Bead Necklace",
+         "random": true
+        },
+        {
+         "id": 10015,
+         "name": "Malachite",
+         "random": true
+        },
+        {
+         "id": 10500,
+         "name": "Small Piece of Ore",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "gives_coin": {
+        "silver": 2
+       },
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 100,
+       "requires": [
+        {
+         "id": 12162,
+         "name": "Gnome Take",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10005,
+         "name": "Silver Stud"
+        }
+       ],
+       "factions": [
+        {
+         "id": 322,
+         "name": "Miners Guild 628",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 379,
+         "name": "Butcherblock Bandits",
+         "value": -10
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 244,
+         "name": "Ebon Mask",
+         "value": -10
+        }
+       ],
+       "exp": 5000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628."
+   }
+  },
+  {
+   "id": "wiki:Tumpy_Tonics",
+   "bucket": "MATCHED",
+   "title": "Tumpy Tonics",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Tumpy_Tonics",
+   "wiki_revision": 336566,
+   "start_zones": [
+    "kaladimb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "kaladima",
+    "oot"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cleonae Kalen",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Trantor Everhot",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tumpy Irontoe",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaladima"
+     ],
+     "wiki_zones": [
+      "kaladima"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Kiola Nut",
+     "db_ids": [
+      13340
+     ],
+     "qty": 1
+    },
+    {
+     "name": "Tumpy Tonic",
+     "db_ids": [
+      12114
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Water Flask",
+     "db_ids": [
+      13006,
+      94227
+     ],
+     "qty": 1
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dwarven Wire",
+     "db_ids": [
+      12111
+     ]
+    },
+    {
+     "name": "Tumpy Tonic",
+     "db_ids": [
+      12114
+     ],
+     "qty": 2
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Storm Guard",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      312
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Miners Guild 249",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      293
+     ]
+    },
+    {
+     "name": "Merchants of Kaladim",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      290
+     ]
+    },
+    {
+     "name": "Craknek Warriors",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      232
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kaladima/Tumpy_Irontoe.pl",
+     "npc": "Tumpy Irontoe",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 13340,
+         "name": "Kiola Nut",
+         "qty": 1
+        },
+        {
+         "id": 13006,
+         "name": "Water Flask",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12114,
+         "name": "Tumpy Tonic"
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kaladimb/Trantor_Everhot.pl",
+     "npc": "Trantor Everhot",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 12114,
+         "name": "Tumpy Tonic",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12111,
+         "name": "Dwarven Wire"
+        }
+       ],
+       "factions": [
+        {
+         "id": 312,
+         "name": "Storm Guard",
+         "value": 5
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 5
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 5
+        },
+        {
+         "id": 290,
+         "name": "Merchants of Kaladim",
+         "value": 5
+        },
+        {
+         "id": 232,
+         "name": "Craknek Warriors",
+         "value": -5
+        }
+       ],
+       "exp": 1000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 12114,
+         "name": "Tumpy Tonic",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12111,
+         "name": "Dwarven Wire"
+        }
+       ],
+       "factions": [
+        {
+         "id": 312,
+         "name": "Storm Guard",
+         "value": 5
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 5
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 5
+        },
+        {
+         "id": 290,
+         "name": "Merchants of Kaladim",
+         "value": 5
+        },
+        {
+         "id": 232,
+         "name": "Craknek Warriors",
+         "value": -5
+        }
+       ],
+       "exp": 1000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Brenthalion_Aleslammer",
+   "bucket": "REPO_ONLY",
+   "title": "Brenthalion Aleslammer (kaladimb)",
+   "script": "kaladimb/Brenthalion_Aleslammer.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 26077,
+     "name": "Underfoot Defenders Claymore"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 67004,
+     "name": "Brenthalion_Aleslammer",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 52,
+     "requires": [
+      {
+       "id": 2396,
+       "name": "Enraged Goblin Beads",
+       "qty": 1
+      },
+      {
+       "id": 28065,
+       "name": "Green Goblin Head",
+       "qty": 1
+      },
+      {
+       "id": 28066,
+       "name": "Aqua Goblin Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 26077,
+       "name": "Underfoot Defenders Claymore"
+      }
+     ],
+     "factions": [
+      {
+       "id": 227,
+       "name": "Clerics of Underfoot",
+       "value": 100
+      },
+      {
+       "id": 274,
+       "name": "Kazon Stormhammer",
+       "value": 15
+      },
+      {
+       "id": 293,
+       "name": "Miners Guild 249",
+       "value": 10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Underfoot Defenders newbie armor and claymore for dwarven paladins. All of it works. Remove it: he also takes Datur Nightseer's place half the time."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Crovsar_Dirkbringer",
+   "bucket": "REPO_ONLY",
+   "title": "Crovsar Dirkbringer (kaladimb)",
+   "script": "kaladimb/Crovsar_Dirkbringer.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 26078,
+     "name": "Sharpened Mining Pick"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 67003,
+     "name": "Crovsar_Dirkbringer",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 60,
+     "requires": [
+      {
+       "id": 28067,
+       "name": "Aqua Goblin Backbone",
+       "qty": 1
+      },
+      {
+       "id": 28068,
+       "name": "Pristine Skunk Claws",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 26078,
+       "name": "Sharpened Mining Pick"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Apprentice Miners newbie armor and a pick for dwarven rogues. All of it works. Remove it."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Diggins",
+   "bucket": "REPO_ONLY",
+   "title": "Diggins (kaladimb)",
+   "script": "kaladimb/Diggins.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Parrying_Pick_Quest",
+    "Runnyeye_Warbeads_(Kaladim_Rogue)"
+   ],
+   "wiki_npc_page": "Diggins",
+   "wiki_npc_page_quests": [
+    "Miners_Pick",
+    "Parrying_Pick_Quest",
+    "Runnyeye_Warbeads_(Kaladim_Rogue)"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 67017,
+     "name": "Diggins",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 89,
+     "requires": [
+      {
+       "id": 9813,
+       "name": "Satchel of Smithed Relics",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of the Rogue Epic 1.5. It can't be finished, since the Satchel of Smithed Relics has no source. Remove it."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Dravel_Axethrasher",
+   "bucket": "REPO_ONLY",
+   "title": "Dravel Axethrasher (kaladimb)",
+   "script": "kaladimb/Dravel_Axethrasher.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 67087,
+     "name": "Dravel_Axethrasher",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 36,
+     "requires": [
+      {
+       "id": 36000,
+       "name": "Blood-Smeared Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 36006,
+       "name": "Tattered Miner's Tunic*"
+      }
+     ],
+     "factions": [],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Berserker guild summons. The hand-in works, but Berserker is not a class of this client. Remove it."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Exterminator_Vin",
+   "bucket": "REPO_ONLY",
+   "title": "Exterminator Vin (kaladimb)",
+   "script": "kaladimb/Exterminator_Vin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 67006,
+     "name": "Exterminator_Vin",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 13071,
+       "name": "Rat Whiskers",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 312,
+       "name": "Storm Guard",
+       "value": 5
+      },
+      {
+       "id": 274,
+       "name": "Kazon Stormhammer",
+       "value": 5
+      },
+      {
+       "id": 293,
+       "name": "Miners Guild 249",
+       "value": 5
+      },
+      {
+       "id": 290,
+       "name": "Merchants of Kaladim",
+       "value": 5
+      },
+      {
+       "id": 232,
+       "name": "Craknek Warriors",
+       "value": -5
+      }
+     ],
+     "exp": 0,
+     "gives_coin": {
+      "copper": 1,
+      "silver": 1,
+      "gold": 1
+     }
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Goriba_Thurgorson",
+   "bucket": "REPO_ONLY",
+   "title": "Goriba Thurgorson (kaladimb)",
+   "script": "kaladimb/Goriba_Thurgorson.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55493,
+     "name": "Stonewrath Axe"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 67059,
+     "name": "Goriba_Thurgorson",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 56,
+     "requires": [
+      {
+       "id": 55470,
+       "name": "Scalded Rat Skin",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 55493,
+       "name": "Stonewrath Axe"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Berserker newbie armor and the Stonewrath Axe. The armor can be made and the axe hand-in works, but no class of this client can use them. Remove it."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Haldorak_Foamymugs",
+   "bucket": "REPO_ONLY",
+   "title": "Haldorak Foamymugs (kaladimb)",
+   "script": "kaladimb/Haldorak_Foamymugs.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 26075,
+     "name": "Blessed Brellium Warhammer"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 67005,
+     "name": "Haldorak_Foamymugs",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 72,
+     "requires": [
+      {
+       "id": 28062,
+       "name": "Aqua Goblin Blood Vial",
+       "qty": 2
+      },
+      {
+       "id": 28061,
+       "name": "Green Goblin Blood Vial",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 26075,
+       "name": "Blessed Brellium Warhammer"
+      }
+     ],
+     "factions": [
+      {
+       "id": 312,
+       "name": "Storm Guard",
+       "value": 5
+      },
+      {
+       "id": 274,
+       "name": "Kazon Stormhammer",
+       "value": 5
+      },
+      {
+       "id": 293,
+       "name": "Miners Guild 249",
+       "value": 5
+      },
+      {
+       "id": 290,
+       "name": "Merchants of Kaladim",
+       "value": 5
+      },
+      {
+       "id": 232,
+       "name": "Craknek Warriors",
+       "value": -5
+      }
+     ],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Brells Blessed newbie armor and the Blessed Brellium Warhammer for dwarf clerics. All of it works. Remove it if later newbie armor isn't wanted."
+   }
+  },
+  {
+   "id": "repo:kaladimb/Harnoff_Splitrock",
+   "bucket": "REPO_ONLY",
+   "title": "Harnoff Splitrock (kaladimb)",
+   "script": "kaladimb/Harnoff_Splitrock.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 67057,
+     "name": "Harnoff_Splitrock",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 10952,
+       "name": "Small Shipment of High Quality Ore",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 274,
+       "name": "Kazon Stormhammer",
+       "value": 5
+      },
+      {
+       "id": 290,
+       "name": "Merchants of Kaladim",
+       "value": 5
+      },
+      {
+       "id": 322,
+       "name": "Miners Guild 628",
+       "value": -5
+      },
+      {
+       "id": 293,
+       "name": "Miners Guild 249",
+       "value": 5
+      },
+      {
+       "id": 312,
+       "name": "Storm Guard",
+       "value": 5
+      }
+     ],
+     "exp": 2000,
+     "gives_coin": {
+      "platinum": 8
+     }
+    },
+    {
+     "line": 29,
+     "requires": [
+      {
+       "id": 10953,
+       "name": "Large Shipment of High Quality Ore",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 274,
+       "name": "Kazon Stormhammer",
+       "value": 5
+      },
+      {
+       "id": 290,
+       "name": "Merchants of Kaladim",
+       "value": 5
+      },
+      {
+       "id": 322,
+       "name": "Miners Guild 628",
+       "value": -5
+      },
+      {
+       "id": 293,
+       "name": "Miners Guild 249",
+       "value": 5
+      },
+      {
+       "id": 312,
+       "name": "Storm Guard",
+       "value": 5
+      }
+     ],
+     "exp": 3500,
+     "gives_coin": {
+      "platinum": 14
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments work, but the wiki marks the bricks \"not classic\". Remove it if that isn't wanted."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Armor_of_Ro_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Priestess_Ghalea.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bone_Chips_Grobb",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Gunlok_Jure.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bozinite_Pestle_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Call_of_Flame_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Aanina_Rockfinder.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Chalice_of_Conquest_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "butcher"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Datur_Nightseer.pl",
+    "kaladimb/Priestess_Ghalea.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Cleaner_Clockwork",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kaladimb/Kinlo_Strongarm.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Emerald_Warriors'_Items",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Gunlok_Jure.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Paladin_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "fearplane"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kaladimb/Jark.pl",
+    "kaladimb/Nella_Stonebraids.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kaladimb/Kinlo_Strongarm.pl",
+    "kaladimb/Usbak_the_Old.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rat_Ear_Pie_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeytoqrg"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rat_Pelts",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kaladimb/Founy_Jestands.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Skeleton_Killing",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Gunlok_Jure.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Taskmaster_Earring",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "crushbone"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Bridge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Trantor_Everhot.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Trueshot_Longbow_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Trantor_Everhot.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Yegek's_Test,_Part_1",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kaladimb/Gunlok_Jure.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "kaladimb/Aanina_Rockfinder.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Aanina Rockfinder",
+   "npcs": [
+    {
+     "id": 67043,
+     "name": "Aanina_Rockfinder",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     20879,
+     20880
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Call_of_Flame_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Bndainy_Everhot.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Bndainy Everhot",
+   "npcs": [
+    {
+     "id": 67045,
+     "name": "Bndainy_Everhot",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Brenthalion_Aleslammer.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Brenthalion Aleslammer",
+   "npcs": [
+    {
+     "id": 67004,
+     "name": "Brenthalion_Aleslammer",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 51
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "boots",
+    "bracer",
+    "breastplate",
+    "final task",
+    "gauntlets",
+    "greaves",
+    "hail",
+    "helm",
+    "paladin",
+    "ready to begin",
+    "training",
+    "valuable trophies"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     2396,
+     17249,
+     19631,
+     19632,
+     19633,
+     19634,
+     19635,
+     19636,
+     19637,
+     26077,
+     28065,
+     28066
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 1,
+    "quest::faction": 3,
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Bumle_Reminjar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Bumle Reminjar",
+   "npcs": [
+    {
+     "id": 67026,
+     "name": "Bumle_Reminjar",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "birdmen",
+    "destroy the krag chicks",
+    "elders",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     2116,
+     2118,
+     2120,
+     2123,
+     2124,
+     12157,
+     12158
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ChooseRandom": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 6,
+    "quest::givecash": 1,
+    "quest::say": 8,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Aviak_Chicks",
+    "Aviak_Talons"
+   ]
+  },
+  {
+   "path": "kaladimb/Cleaner_VII.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Cleaner VII",
+   "npcs": [
+    {
+     "id": 67088,
+     "name": "Cleaner_VII",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::SetRunning": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Crovsar_Dirkbringer.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Crovsar Dirkbringer",
+   "npcs": [
+    {
+     "id": 67003,
+     "name": "Crovsar_Dirkbringer",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 59
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "assignment",
+    "boots",
+    "bracers",
+    "coifs",
+    "collect",
+    "gauntlets",
+    "hail",
+    "legplates",
+    "materials",
+    "rogue",
+    "sleeves",
+    "training",
+    "tunics"
+   ],
+   "refs": {
+    "item_ids": [
+     17247,
+     19631,
+     19632,
+     19633,
+     19634,
+     19635,
+     19636,
+     19637,
+     26078,
+     28067,
+     28068
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Datur_Nightseer.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Datur Nightseer",
+   "npcs": [
+    {
+     "id": 67029,
+     "name": "Datur_Nightseer",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     12279,
+     12281,
+     13514,
+     18768
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::exp": 1,
+    "quest::faction": 6,
+    "quest::givecash": 1,
+    "quest::say": 3,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Chalice_of_Conquest_Quest",
+    "Guild_Summons_-_Paladins_of_the_Underfoot"
+   ]
+  },
+  {
+   "path": "kaladimb/Diggins.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Diggins",
+   "npcs": [
+    {
+     "id": 67017,
+     "name": "Diggins",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 67
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "earn a parrying pick",
+    "great favor",
+    "guild tasks",
+    "hail",
+    "member of 628",
+    "small job"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     244,
+     322,
+     379
+    ],
+    "item_ids": [
+     7007,
+     7008,
+     7009,
+     7010,
+     8775,
+     9813,
+     12166,
+     12170,
+     12172,
+     12174,
+     12178,
+     13931,
+     52331
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ChooseRandom": 1,
+    "quest::emote": 2,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::givecash": 1,
+    "quest::say": 18,
+    "quest::summonitem": 4
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Parrying_Pick_Quest",
+    "Runnyeye_Warbeads_(Kaladim_Rogue)"
+   ]
+  },
+  {
+   "path": "kaladimb/Dravel_Axethrasher.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dravel Axethrasher",
+   "npcs": [
+    {
+     "id": 67087,
+     "name": "Dravel_Axethrasher",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 35
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "tome"
+   ],
+   "refs": {
+    "item_ids": [
+     36000,
+     36006
+    ]
+   },
+   "api_calls": {
+    "plugin::PWColor": 2,
+    "plugin::PWIndent": 1,
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::popup": 1,
+    "quest::say": 2,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Dunony_Chestire.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dunony Chestire",
+   "npcs": [
+    {
+     "id": 67027,
+     "name": "Dunony_Chestire",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Exterminator_Vin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Exterminator Vin",
+   "npcs": [
+    {
+     "id": 67006,
+     "name": "Exterminator_Vin",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 18
+    },
+    {
+     "event": "EVENT_NPC_SLAY",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     232,
+     274,
+     290,
+     293,
+     312
+    ],
+    "item_ids": [
+     13071
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::faction": 5,
+    "quest::givecash": 1,
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Founy_Jestands.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Founy Jestands",
+   "npcs": [
+    {
+     "id": 67000,
+     "name": "Founy_Jestands",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 21
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 27
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 31
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "note",
+    "stanos"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::emote": 1,
+    "quest::say": 6
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Giant_Rat.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Giant Rat",
+   "npcs": [
+    {
+     "id": 67002,
+     "name": "Giant_Rat",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 67061,
+     "name": "Giant_Rat",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::SetRunning": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Goriba_Thurgorson.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Goriba Thurgorson",
+   "npcs": [
+    {
+     "id": 67059,
+     "name": "Goriba_Thurgorson",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 54
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "berserker",
+    "boots",
+    "bracer",
+    "coif",
+    "gloves",
+    "gorget",
+    "hail",
+    "interested",
+    "leggings",
+    "task",
+    "tunic"
+   ],
+   "refs": {
+    "item_ids": [
+     55470,
+     55485,
+     55486,
+     55487,
+     55488,
+     55489,
+     55490,
+     55491,
+     55492,
+     55493
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::emote": 1,
+    "quest::say": 12,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Guard_Ainamar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Ainamar",
+   "npcs": [
+    {
+     "id": 67034,
+     "name": "Guard_Ainamar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5000093,
+     "name": "Guard_Ainamar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Guard_Dalammer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Dalammer",
+   "npcs": [
+    {
+     "id": 67035,
+     "name": "Guard_Dalammer",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 67072,
+     "name": "Guard_Dalammer",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Guard_Dalthur.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Dalthur",
+   "npcs": [
+    {
+     "id": 67038,
+     "name": "Guard_Dalthur",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Guard_Doradek.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Doradek",
+   "npcs": [
+    {
+     "id": 67037,
+     "name": "Guard_Doradek",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 67074,
+     "name": "Guard_Doradek",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Guard_Kaldolar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kaldolar",
+   "npcs": [
+    {
+     "id": 67036,
+     "name": "Guard_Kaldolar",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Gunlok_Jure.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Gunlok Jure",
+   "npcs": [
+    {
+     "id": 67028,
+     "name": "Gunlok_Jure",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "courage",
+    "hail",
+    "remains of cromil"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     2116,
+     2122,
+     5013,
+     5014,
+     5016,
+     5023,
+     6011,
+     13002,
+     13003,
+     13073,
+     13332,
+     15201
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ChooseRandom": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 6,
+    "quest::givecash": 2,
+    "quest::say": 6,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Bone_Chips_(Kaladim)",
+    "Bone_Chips_Grobb",
+    "Cromil's_Remains",
+    "Emerald_Warriors'_Items",
+    "Skeleton_Killing",
+    "Yegek's_Test,_Part_1"
+   ]
+  },
+  {
+   "path": "kaladimb/Haldorak_Foamymugs.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Haldorak Foamymugs",
+   "npcs": [
+    {
+     "id": 67005,
+     "name": "Haldorak_Foamymugs",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 70
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "boots",
+    "bracer",
+    "breastplate",
+    "cleric",
+    "gauntlets",
+    "greaves",
+    "hail",
+    "helm",
+    "help",
+    "items",
+    "recipes",
+    "tests"
+   ],
+   "refs": {
+    "faction_ids": [
+     232,
+     274,
+     290,
+     293,
+     312
+    ],
+    "item_ids": [
+     17253,
+     19631,
+     19632,
+     19633,
+     19634,
+     19635,
+     19636,
+     19637,
+     26075,
+     28061,
+     28062
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Halthar_Mowestone.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Halthar Mowestone",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Harnoff_Splitrock.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Harnoff Splitrock",
+   "npcs": [
+    {
+     "id": 67057,
+     "name": "Harnoff_Splitrock",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "run an errand"
+   ],
+   "refs": {
+    "faction_ids": [
+     274,
+     290,
+     293,
+     312,
+     322
+    ],
+    "item_ids": [
+     10952,
+     10953,
+     17814
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::givecash": 2,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Infected_Rat.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Infected Rat",
+   "npcs": [
+    {
+     "id": 67062,
+     "name": "Infected_Rat",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::SetRunning": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Jark.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jark",
+   "npcs": [
+    {
+     "id": 67056,
+     "name": "Jark",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 23
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "dinner",
+    "something"
+   ],
+   "refs": {
+    "item_ids": [
+     29006,
+     29007
+    ],
+    "npc_ids": [
+     67090
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 2,
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 3,
+    "quest::settimer": 4,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Paladin_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Jeet.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jeet",
+   "npcs": [
+    {
+     "id": 67018,
+     "name": "Jeet",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 68
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 116
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "cleaner",
+    "collect the gnome profit",
+    "hail",
+    "member of miner's guild 628",
+    "run to the gnome city",
+    "volunteer to exterminate the rats"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     244,
+     322,
+     379
+    ],
+    "item_ids": [
+     2108,
+     2116,
+     2118,
+     2120,
+     2123,
+     2124,
+     10005,
+     10009,
+     10015,
+     10500,
+     12162,
+     12164,
+     12165,
+     12167,
+     13054,
+     13282
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ChooseRandom": 2,
+    "quest::exp": 4,
+    "quest::faction": 20,
+    "quest::givecash": 1,
+    "quest::say": 22,
+    "quest::summonitem": 5
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Miner's_Cap",
+    "Rat_Patrol",
+    "The_Gnome_Take"
+   ]
+  },
+  {
+   "path": "kaladimb/Kinlo_Strongarm.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kinlo Strongarm",
+   "npcs": [
+    {
+     "id": 67030,
+     "name": "Kinlo_Strongarm",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 8
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 46
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "ancient longsword",
+    "arrrr",
+    "do it for me",
+    "gem",
+    "hammers",
+    "metal",
+    "mud",
+    "necromancer and enchanter",
+    "rock",
+    "tales"
+   ],
+   "refs": {
+    "item_ids": [
+     5664,
+     20455,
+     20478,
+     20482,
+     20483,
+     20485
+    ],
+    "npc_ids": [
+     67089
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 4,
+    "quest::emote": 3,
+    "quest::exp": 4,
+    "quest::say": 11,
+    "quest::settimer": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Marsha_Stonepenner.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Marsha Stonepenner",
+   "npcs": [
+    {
+     "id": 67058,
+     "name": "Marsha_Stonepenner",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Mater.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Mater",
+   "npcs": [
+    {
+     "id": 67019,
+     "name": "Mater",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 8
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 55
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 91
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "boog mudtoe",
+    "hail",
+    "ready to earn mining pick 628",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     244,
+     322,
+     379
+    ],
+    "item_ids": [
+     12161,
+     13316,
+     13516,
+     18767,
+     51121,
+     51122
+    ],
+    "npc_ids": [
+     67018
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::ding": 1,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::givecash": 1,
+    "quest::say": 13,
+    "quest::set_proximity": 1,
+    "quest::settimer": 1,
+    "quest::signal": 1,
+    "quest::summonitem": 5
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Guild_Summons_-_Miners_Guild_628",
+    "Miners_Pick"
+   ]
+  },
+  {
+   "path": "kaladimb/Murlond_Everhot.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Murlond Everhot",
+   "npcs": [
+    {
+     "id": 67079,
+     "name": "Murlond_Everhot",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "brellium weapons",
+    "hail",
+    "imbued weapons"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Myre.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Myre",
+   "npcs": [
+    {
+     "id": 67016,
+     "name": "Myre",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Nella_Stonebraids.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Nella Stonebraids",
+   "npcs": [
+    {
+     "id": 67090,
+     "name": "Nella_Stonebraids",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "dinner",
+    "hail",
+    "jark"
+   ],
+   "refs": {
+    "item_ids": [
+     29007
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Paladin_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Nultal_Malfoot.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nultal Malfoot",
+   "npcs": [
+    {
+     "id": 67023,
+     "name": "Nultal_Malfoot",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5000094,
+     "name": "Nultal_Malfoot",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "need healing",
+    "return skunk glands"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     14030,
+     15036,
+     15203,
+     15216,
+     15229,
+     15560
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::givecash": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Healing_Quest",
+    "Skunk_Hunting"
+   ]
+  },
+  {
+   "path": "kaladimb/Priestess_Ghalea.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Priestess Ghalea",
+   "npcs": [
+    {
+     "id": 67024,
+     "name": "Priestess_Ghalea",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 18
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 40
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "candle of bravery",
+    "hail",
+    "second book",
+    "soil of underfoot",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     227,
+     274,
+     293
+    ],
+    "item_ids": [
+     12106,
+     12282,
+     13514,
+     18765,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 6,
+    "quest::say": 8,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Armor_of_Ro_Quests",
+    "Chalice_of_Conquest_Quest",
+    "Guild_Summons_-_Church_of_Underfoot",
+    "Soil_of_Underfoot",
+    "Soil_of_Underfoot_Quest"
+   ]
+  },
+  {
+   "path": "kaladimb/Tortuk_Everhot.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Tortuk Everhot",
+   "npcs": [
+    {
+     "id": 67047,
+     "name": "Tortuk_Everhot",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 67080,
+     "name": "Tortuk_Everhot",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "dwarven plate",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaladimb/Trantor_Everhot.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Trantor Everhot",
+   "npcs": [
+    {
+     "id": 67033,
+     "name": "Trantor_Everhot",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "dwarven wire",
+    "hail",
+    "tumpy tonics"
+   ],
+   "refs": {
+    "faction_ids": [
+     232,
+     274,
+     290,
+     293,
+     312
+    ],
+    "item_ids": [
+     12111,
+     12114
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Bridge",
+    "Trueshot_Longbow_Quest",
+    "Tumpy_Tonics"
+   ]
+  },
+  {
+   "path": "kaladimb/Usbak_the_Old.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Usbak the Old",
+   "npcs": [
+    {
+     "id": 67089,
+     "name": "Usbak_the_Old",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     20477,
+     20481
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ranger_Epic_Quest"
+   ]
+  }
+ ]
+}

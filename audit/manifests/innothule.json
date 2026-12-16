@@ -1,0 +1,1642 @@
+{
+ "zone": "innothule",
+ "long_name": "Innothule Swamp",
+ "zone_id": 46,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 3,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 20,
+  "scripts": 30,
+  "scripts_by_kind": {
+   "flavour": 25,
+   "gives_without_handin": 1,
+   "handin": 3,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Lynuga's_Gem_Collection",
+   "bucket": "MATCHED",
+   "title": "Lynuga's Gem Collection",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Lynuga's_Gem_Collection",
+   "wiki_revision": 291298,
+   "start_zones": [
+    "innothule"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Lynuga",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Brutechopper",
+     "db_ids": [
+      10080
+     ]
+    },
+    {
+     "name": "Ivandyr's Hoop",
+     "db_ids": [
+      10082
+     ]
+    },
+    {
+     "name": "Midnight Mallet",
+     "db_ids": [
+      10081
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Ruby",
+     "db_ids": [
+      10035,
+      12896
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Broken Skull Clan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "innothule/Lynuga.lua",
+     "npc": "Lynuga",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 10035,
+         "name": "Ruby",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10080,
+         "name": "Brutechopper",
+         "random": true
+        },
+        {
+         "id": 10081,
+         "name": "Midnight Mallet",
+         "random": true
+        },
+        {
+         "id": 10082,
+         "name": "Ivandyr's Hoop",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": 5
+        },
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": -5
+        },
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": -5
+        }
+       ],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A Ruby gives one of the three rewards, with faction and exp; only the odds differ from the wiki."
+   }
+  },
+  {
+   "id": "repo:innothule/Dark_Deathsinger",
+   "bucket": "REPO_ONLY",
+   "title": "Dark Deathsinger (innothule)",
+   "script": "innothule/Dark_Deathsinger.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Dark_Deathsinger",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 46007,
+     "name": "Dark_Deathsinger",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist."
+   },
+   "chain_links": [
+    {
+     "item_id": 18155,
+     "to": "freportn/Felisity_Starbright.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:innothule/Forager_Grik",
+   "bucket": "REPO_ONLY",
+   "title": "Forager Grik (innothule)",
+   "script": "innothule/Forager_Grik.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 13376,
+     "name": "Ochre Liquid"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 13375,
+       "name": "Empty Vial",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13376,
+       "name": "Ochre Liquid"
+      }
+     ],
+     "factions": [
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": 20
+      }
+     ],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here."
+   },
+   "chain_links": [
+    {
+     "item_id": 13375,
+     "from": "grobb/a_prisoner.lua"
+    },
+    {
+     "item_id": 13376,
+     "to": "grobb/a_prisoner.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:innothule/Kor_Trainer_Galdok",
+   "bucket": "REPO_ONLY",
+   "title": "Kor Trainer Galdok (innothule)",
+   "script": "innothule/Kor_Trainer_Galdok.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 51116,
+     "name": "Leathery Girdle"
+    },
+    {
+     "id": 51117,
+     "name": "Reinforced Leathery Girdle"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 46047,
+     "name": "Kor_Trainer_Galdok",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 27427,
+       "name": "High Quality Gnoll Fur",
+       "qty": 1
+      },
+      {
+       "id": 16542,
+       "name": "Mermaid Scale",
+       "qty": 1
+      },
+      {
+       "id": 5017,
+       "name": "Minotaur Battle Axe",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 51116,
+       "name": "Leathery Girdle"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    },
+    {
+     "line": 29,
+     "requires": [
+      {
+       "id": 1594,
+       "name": "Pouch of Red Dust",
+       "qty": 1
+      },
+      {
+       "id": 2283,
+       "name": "Split Paw Hide Belt",
+       "qty": 1
+      },
+      {
+       "id": 51119,
+       "name": "Large Section of Kobold Bone",
+       "qty": 1
+      },
+      {
+       "id": 51116,
+       "name": "Leathery Girdle",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 51117,
+       "name": "Reinforced Leathery Girdle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) that this client doesn't have. Remove it with its NPC."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Bone_Chips_Grobb",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Collect_Drops_of_Shadow",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "mistmoore"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Crude_Stein_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Feeding_Dooga",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Froglock_Tadpole_Fleshies",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Froglok_Skin_Mask_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Greenblood_Tunics",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Help_Hergor_Get_Fatter",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Hollow_Skull_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Hukulk's_Love",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "innothule/Lynuga.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Leatherfoot_Raiders",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Majik_Power",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Marda's_Secret_Mission",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Noble_Hunters",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Oven_Mittens",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Pickled_Frogloks",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Princess_Lenya_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ranjor's_Test",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Emissary",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Urako's_Big_Mistake",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "innothule/#Basher_Kazrak.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Kazrak",
+   "npcs": [
+    {
+     "id": 46060,
+     "name": "#Basher_Kazrak",
+     "level": 25,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Basher_Nkekta.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Nkekta",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Basher_Oggrik.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Oggrik",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Basher_Sklama.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Basher Sklama",
+   "npcs": [
+    {
+     "id": 46002,
+     "name": "Basher_Sklama",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Basher_Smag.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Smag",
+   "npcs": [
+    {
+     "id": 46003,
+     "name": "Basher_Smag",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Basher_Trak.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Trak",
+   "npcs": [
+    {
+     "id": 46004,
+     "name": "Basher_Trak",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Bunk_Odon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bunk Odon",
+   "npcs": [
+    {
+     "id": 46006,
+     "name": "Bunk_Odon",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Dark_Deathsinger.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Dark Deathsinger",
+   "npcs": [
+    {
+     "id": 46007,
+     "name": "Dark_Deathsinger",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "deliver to freeport",
+    "deliver to qeynos",
+    "hail",
+    "interested",
+    "mail"
+   ],
+   "refs": {
+    "item_ids": [
+     18154,
+     18155
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Deblik_Grumblok.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Deblik Grumblok",
+   "npcs": [
+    {
+     "id": 46097,
+     "name": "Deblik_Grumblok",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 96
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     41000
+    ]
+   },
+   "api_calls": {
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::say": 8,
+    "quest::setglobal": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Fandl_Arathin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Fandl Arathin",
+   "npcs": [
+    {
+     "id": 46009,
+     "name": "Fandl_Arathin",
+     "level": 11,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Forager_Grik.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Forager Grik",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     251
+    ],
+    "item_ids": [
+     13375,
+     13376
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Gwynn_Marthank.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gwynn Marthank",
+   "npcs": [
+    {
+     "id": 46020,
+     "name": "Gwynn_Marthank",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Hogus_Durmas.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hogus Durmas",
+   "npcs": [
+    {
+     "id": 46021,
+     "name": "Hogus_Durmas",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Jars_Legola.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jars Legola",
+   "npcs": [
+    {
+     "id": 46022,
+     "name": "Jars_Legola",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Jojongua.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jojongua",
+   "npcs": [
+    {
+     "id": 46053,
+     "name": "Jojongua",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Jyle_Windstorm.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jyle Windstorm",
+   "npcs": [
+    {
+     "id": 46023,
+     "name": "Jyle_Windstorm",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Kor_Trainer_Galdok.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kor Trainer Galdok",
+   "npcs": [
+    {
+     "id": 46047,
+     "name": "Kor_Trainer_Galdok",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "leathery girdle",
+    "personal nature",
+    "reinforcing"
+   ],
+   "refs": {
+    "item_ids": [
+     1594,
+     2283,
+     5017,
+     16542,
+     27427,
+     51116,
+     51117,
+     51119
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Lynuga.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lynuga",
+   "npcs": [
+    {
+     "id": 46028,
+     "name": "Lynuga",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "collecting",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235,
+     308
+    ],
+    "item_ids": [
+     10035,
+     10080,
+     10081,
+     10082
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hukulk's_Love",
+    "Lynuga's_Gem_Collection"
+   ]
+  },
+  {
+   "path": "innothule/Peltin_Funter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Peltin Funter",
+   "npcs": [
+    {
+     "id": 46029,
+     "name": "Peltin_Funter",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Rell_Ostodl.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Rell Ostodl",
+   "npcs": [
+    {
+     "id": 46030,
+     "name": "Rell_Ostodl",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Sylp_Tyanathin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sylp Tyanathin",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Tal_Godin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tal Godin",
+   "npcs": [
+    {
+     "id": 46038,
+     "name": "Tal_Godin",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Tann_Cellus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tann Cellus",
+   "npcs": [
+    {
+     "id": 46039,
+     "name": "Tann_Cellus",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/Zepin_Winsle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Zepin Winsle",
+   "npcs": [
+    {
+     "id": 46043,
+     "name": "Zepin_Winsle",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_fallen_froglok.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a fallen froglok",
+   "npcs": [
+    {
+     "id": 46092,
+     "name": "a_fallen_froglok",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::settimer": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_froglok_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a froglok guard",
+   "npcs": [
+    {
+     "id": 65031,
+     "name": "a_froglok_guard",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_kobold_hunter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold hunter",
+   "npcs": [
+    {
+     "id": 46024,
+     "name": "a_kobold_hunter",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_lesser_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lesser kobold",
+   "npcs": [
+    {
+     "id": 46026,
+     "name": "a_lesser_kobold",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a snake",
+   "npcs": [
+    {
+     "id": 46035,
+     "name": "a_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "innothule/a_troll_slayer.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a troll slayer",
+   "npcs": [
+    {
+     "id": 46040,
+     "name": "a_troll_slayer",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

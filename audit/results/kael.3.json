@@ -1,0 +1,761 @@
+{
+ "zone": "kael",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Rogue_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven Deceiver pieces can be earned at ally with Kromzek, but a player below ally loses everything he hands in.",
+   "verified": [
+    "Kelenek_Bluadfeth (npc 113157) spawns: spawn2 27965, primary faction 448 Kromzek",
+    "Seven hand-ins, one armor piece (24907-24913) and 3 gems each, give 25377-25383, Kelenek_Bluadfeth.pl:48-117",
+    "Armor pieces: about 0.7% each from 34 spawning Temple of Veeshan NPCs (20% for one of 28 pieces, lootdrops 80308, 80309)",
+    "All seven gems (25814, 25821, 25825, 25831, 25832, 25833, 25838) drop in Velketor's Labyrinth and other Velious zones",
+    "Reward stats match the wiki item pages; the click spell 1825 is within the client's spell list",
+    "Wrong items are returned at ally, line 119"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below ally with Kromzek every hand-in is kept: the faction branch only speaks and never returns items. The armor piece is no drop and drops at about 0.7% in the Temple of Veeshan.",
+     "cites": [
+      "content/quests/kael/Kelenek_Bluadfeth.pl:124",
+      "content/quests/kael/Kelenek_Bluadfeth.pl:47"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No Kromrif gain. The rogue page lists no factions, but the pages for the other classes have Kromrif better. The script also lowers Coldain by 60, which no page mentions.",
+     "cites": [
+      "content/quests/kael/Kelenek_Bluadfeth.pl:51",
+      "wiki:Warrior_Kael_Armor_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items to players below ally.",
+     "file": "content/quests/kael/Kelenek_Bluadfeth.pl",
+     "code": "else {\n  quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add Kromrif to each of the seven rewards, next to the Kromzek line.",
+     "file": "content/quests/kael/Kelenek_Bluadfeth.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  },
+  {
+   "id": "repo:kael/Kellek_Felhammer",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "These two hand-ins are steps of the wiki quests Toolset_Delivery (line 14) and Spear_Delivery (line 18); both vouchers work.",
+   "verified": [
+    "Kellek_Felhammer (npc 113150) spawns: spawn2 27958",
+    "Voucher 25279 from Wenglawks_Kkeak.lua:15 -> Coldain Toolset 25104, which Sojan_the_Sleepless.lua:4 takes",
+    "Voucher 25280 from Wenglawks_Kkeak.lua:19 -> Bekerak's New Spear 25106, which Bekerak_Coldbones.pl:8 takes",
+    "Wenglawks (113551), Sojan (110066) and Bekerak (118011) spawn",
+    "Other items are returned, line 28"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The toolset page says more than dubious faction is needed at this point; the net page says Kellek takes vouchers at any standing. The script has no check.",
+     "cites": [
+      "content/quests/kael/Kellek_Felhammer.lua:14",
+      "wiki:Toolset_Delivery",
+      "wiki:Mechanical_Net_Delivery"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wenglawks gives the toolset voucher only for a sentence with 'deliver good', while his last line offers the word 'package'. Judged with Toolset_Delivery.",
+     "cites": [
+      "content/quests/kael/Wenglawks_Kkeak.lua:11",
+      "content/quests/kael/Wenglawks_Kkeak.lua:12"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Dain's_Head",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:thurgadinb"
+   ],
+   "summary": "The Dain's head gives the Belt of Dwarf Slaying, but the faction check is looser than the wiki's and a player below it loses the head.",
+   "verified": [
+    "King_Tormax (npc 113215) spawns: spawn2 28005, 7 day respawn, primary faction 429",
+    "#Dain_Frostreaver_IV (npc 129003) spawns: spawn2 29976 in thurgadinb; head 30501 drops 100% (lootdrop 30776)",
+    "Head 30501 -> belt 25858 and 500000 exp, King_Tormax.lua:52-59",
+    "Factions 429 and 448 up, 436 and 405 down, as on the wiki",
+    "Belt 25858 matches the wiki; Aura of Battle is stored as regen 2, the same 2 hp per tick as spell 1327"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "At threatening or scowls the head is taken and nothing is given back: check_turn_in removes it before the faction test. Dain Frostreaver's Head is no drop. He doesn't attack threatening players every time, so the trade can go through.",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:52",
+      "content/quests/kael/King_Tormax.lua:53",
+      "server/zone/aggro.cpp:533"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs indifferent or better for the hand-in. The script also rewards apprehensive and dubious players (below 8).",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:53",
+      "wiki:Yelinak's_Head_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The talk checks compare the earned points with 100 and leave out the racial -800, so he tells his tasks to players he is still threatening to. The wiki says amiable.",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:6",
+      "server/zone/client.cpp:8327",
+      "faction_list:429"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test the faction before taking a head, and use the wiki's minimum (indifferent). The return_items call at the end then gives the head back. Do the same for both heads.",
+     "file": "content/quests/kael/King_Tormax.lua",
+     "code": "local ok = e.other:GetFaction(e.self) <= 5;\nif(ok and item_lib.check_turn_in(e.trade, {item1 = 30501}, 0)) then -- Dain head\n  -- factions, reward and emote as now\nelseif(ok and item_lib.check_turn_in(e.trade, {item1 = 24984}, 0)) then -- Yelinak head\n  -- factions, reward and emote as now\nend\nitem_lib.return_items(e.self, e.other, e.trade)"
+    },
+    {
+     "text": "Use the real standing for the talk: amiable or better instead of 100 points.",
+     "file": "content/quests/kael/King_Tormax.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Yelinak's_Head_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "Yelinak's head gives the Gauntlets of Dragon Slaying, but the faction check is looser than the wiki's and a player below it loses the head.",
+   "verified": [
+    "King_Tormax (npc 113215) spawns: spawn2 28005",
+    "Lord_Yelinak (npc 114106) spawns: spawn2 29110 in skyshrine; head 24984 drops 100% (only entry of lootdrop 89318, mindrop 1)",
+    "Head 24984 -> gauntlets 25857 and 500000 exp, King_Tormax.lua:61-68",
+    "Factions 429 and 448 up, 436 and 405 down, as on the wiki",
+    "Gauntlets 25857 match the wiki, 41% haste included"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "At threatening or scowls the head is taken and nothing is given back: check_turn_in removes it before the faction test. Yelinak's Head is no drop. He doesn't attack threatening players every time, so the trade can go through.",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:61",
+      "content/quests/kael/King_Tormax.lua:62",
+      "server/zone/aggro.cpp:533"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs indifferent or better for the hand-in. The script also rewards apprehensive and dubious players (below 8).",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:62",
+      "wiki:Yelinak's_Head_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The talk checks compare the earned points with 100 and leave out the racial -800, so he tells his tasks to players he is still threatening to. The wiki says amiable.",
+     "cites": [
+      "content/quests/kael/King_Tormax.lua:6",
+      "server/zone/client.cpp:8327",
+      "faction_list:429"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test the faction before taking a head, and use the wiki's minimum (indifferent). The return_items call at the end then gives the head back. Do the same for both heads.",
+     "file": "content/quests/kael/King_Tormax.lua",
+     "code": "local ok = e.other:GetFaction(e.self) <= 5;\nif(ok and item_lib.check_turn_in(e.trade, {item1 = 30501}, 0)) then -- Dain head\n  -- factions, reward and emote as now\nelseif(ok and item_lib.check_turn_in(e.trade, {item1 = 24984}, 0)) then -- Yelinak head\n  -- factions, reward and emote as now\nend\nitem_lib.return_items(e.self, e.other, e.trade)"
+    },
+    {
+     "text": "Use the real standing for the talk: amiable or better instead of 100 points.",
+     "file": "content/quests/kael/King_Tormax.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Warrior_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven Warlord pieces can be earned at ally with Kromzek, but a player below ally loses the items and the Kromrif gain is missing.",
+   "verified": [
+    "Kragek_Thunderforge (npc 113158) spawns: spawn2 27966, primary faction 448 Kromzek",
+    "Seven hand-ins, one armor piece (24900-24906) and 3 gems each, give 25433-25439, Kragek_Thunderforge.pl:48-117",
+    "Armor pieces: about 0.7% each from 34 spawning Temple of Veeshan NPCs (20% for one of 28 pieces, lootdrops 80308, 80309)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Reward stats match the wiki item pages",
+    "Wrong items are returned at ally, line 119"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below ally with Kromzek every hand-in is kept: the faction branch only speaks and never returns items. The armor piece is no drop and drops at about 0.7% in the Temple of Veeshan.",
+     "cites": [
+      "content/quests/kael/Kragek_Thunderforge.pl:124",
+      "content/quests/kael/Kragek_Thunderforge.pl:47"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "None of the seven rewards raises Kromrif (419). The wiki has Kromzek, Kromrif and King Tormax better.",
+     "cites": [
+      "content/quests/kael/Kragek_Thunderforge.pl:51",
+      "content/quests/kael/Kragek_Thunderforge.pl:52",
+      "wiki:Warrior_Kael_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each reward also lowers Coldain by 60, which the wiki doesn't list.",
+     "cites": [
+      "content/quests/kael/Kragek_Thunderforge.pl:54",
+      "wiki:Warrior_Kael_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He says 'Life is but a series of battles', but only 'life is a series of battles' brings the list of pieces. The piece names also work without it.",
+     "cites": [
+      "content/quests/kael/Kragek_Thunderforge.pl:14",
+      "content/quests/kael/Kragek_Thunderforge.pl:16"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items to players below ally.",
+     "file": "content/quests/kael/Kragek_Thunderforge.pl",
+     "code": "else {\n  quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add Kromrif to each of the seven rewards, next to the Kromzek line.",
+     "file": "content/quests/kael/Kragek_Thunderforge.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Living_Dragons",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:westwastes"
+   ],
+   "summary": "Both dragon heads give their rewards, but a player below the faction check loses the head and the check is one step too low.",
+   "verified": [
+    "Kyenka (npc 113133) spawns: spawn2 27938, 50%, primary faction 448 Kromzek",
+    "Great Dragon's Head 25119 -> boots 25029, Kyenka.pl:28; drops from Ionat (120017) 34% and #Nintal (120041) 4.25%",
+    "Greater Dragon's Head 25118 -> pauldrons 25028, Kyenka.pl:34; 10 spawning dragons drop it, Harla_Dar (120057) at 100%",
+    "Factions 448, 419, 429 up and 430 down, as on the wiki",
+    "Rewards match the wiki item pages"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly the head is kept: the faction branch only speaks and never returns items. The heads are no drop.",
+     "cites": [
+      "content/quests/kael/Kyenka.pl:52",
+      "content/quests/kael/Kyenka.pl:53",
+      "items:25118"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The check is <= 3 (kindly), although its own comment and the wiki say warmly (2).",
+     "cites": [
+      "content/quests/kael/Kyenka.pl:4",
+      "content/quests/kael/Kyenka.pl:5",
+      "content/quests/kael/Kyenka.pl:26",
+      "wiki:Living_Dragons"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Great head drops from only two spawning dragons here; the wiki names twelve.",
+     "cites": [
+      "lootdrop_entries:29172/25119",
+      "lootdrop_entries:81983/25119",
+      "wiki:Great_Dragon's_Head"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items to players below the minimum.",
+     "file": "content/quests/kael/Kyenka.pl",
+     "code": "else {\n  quest::say(\"I will do nothing to aid the likes of you.\");\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Ask for warmly in both events (lines 5 and 26).",
+     "file": "content/quests/kael/Kyenka.pl",
+     "code": "if ($faction <= 2) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Magician_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven Summoner pieces can be earned at ally with Kromzek, but a player below ally loses everything he hands in.",
+   "verified": [
+    "Mjeldor_Felstorm (npc 113161) spawns: spawn2 27969, primary faction 448 Kromzek",
+    "Seven hand-ins, one armor piece (24921-24927) and 3 gems each, give 25419-25425, Mjeldor_Felstorm.pl:45-114",
+    "Armor pieces: about 0.7% each from 34 spawning Temple of Veeshan NPCs (20% for one of 28 pieces, lootdrops 80308, 80309)",
+    "Gems 25807, 25816, 25818, 25829, 25832, 25837, 25841 drop in Velketor's Labyrinth, Siren's Grotto, The Wakening Land or Dragon Necropolis",
+    "Reward stats match the wiki; click spells 412, 331, 107 and 318 are within the client's spell list",
+    "Wrong items are returned at ally, line 116"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below ally with Kromzek every hand-in is kept: the faction branch only speaks and never returns items. The armor piece is no drop and drops at about 0.7% in the Temple of Veeshan.",
+     "cites": [
+      "content/quests/kael/Mjeldor_Felstorm.pl:121",
+      "content/quests/kael/Mjeldor_Felstorm.pl:44"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the gloves he asks for 'a crushed topaz', but the hand-in needs three, as on the wiki.",
+     "cites": [
+      "content/quests/kael/Mjeldor_Felstorm.pl:29",
+      "content/quests/kael/Mjeldor_Felstorm.pl:85"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No Kromrif gain. The magician page lists no factions, but the pages for the other classes have Kromrif better. The script also lowers Coldain by 60, which no page mentions.",
+     "cites": [
+      "content/quests/kael/Mjeldor_Felstorm.pl:48",
+      "wiki:Warrior_Kael_Armor_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items to players below ally.",
+     "file": "content/quests/kael/Mjeldor_Felstorm.pl",
+     "code": "else {\n  quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add Kromrif to each of the seven rewards, next to the Kromzek line.",
+     "file": "content/quests/kael/Mjeldor_Felstorm.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    },
+    {
+     "text": "Name the right number of gems.",
+     "file": "content/quests/kael/Mjeldor_Felstorm.pl",
+     "code": "quest::say(\"For this fine pair of gloves you must seek out and return to me a pair of ancient silk gloves and three crushed topazes.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:kael/Nerik_Wolfsoul",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "The Beastlord version of the Kael armor quests. It works at ally with Kromzek, but the class came with Luclin, so the rewards are of no use here.",
+   "verified": [
+    "Nerik_Wolfsoul (npc 113146) spawns: spawn2 27954",
+    "Seven hand-ins give 5439-5445, Nerik_Wolfsoul.pl:48-117",
+    "All seven rewards are for class Beastlord only",
+    "He greets players by looking for a beastlord, line 14"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Beastlord-only content. A 2001 character can't wear the rewards and would waste no drop Temple of Veeshan pieces that the monk and druid quests need. Remove the NPC, or keep him without the trade.",
+     "cites": [
+      "content/quests/kael/Nerik_Wolfsoul.pl:14",
+      "items:5439",
+      "items:5445"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "If he stays: items are kept below ally, and for the boots he asks for 'ancient tarnished boots' while the hand-in takes Ancient Leather Boots (24917).",
+     "cites": [
+      "content/quests/kael/Nerik_Wolfsoul.pl:124",
+      "content/quests/kael/Nerik_Wolfsoul.pl:38",
+      "content/quests/kael/Nerik_Wolfsoul.pl:108"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take him out of the zone. The script file can then be deleted.",
+     "sql": "DELETE FROM spawnentry WHERE npcID = 113146;\nDELETE FROM spawn2 WHERE id = 27954;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Field_Supplies_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening"
+   ],
+   "summary": "Helssen's supplies can be delivered to every kind of mercenary for coin and faction, but the Wakening Land mercenaries give no King Tormax faction and most are on the wrong faction.",
+   "verified": [
+    "Noble_Helssen (npc 113108) spawns: spawn2 27898; 'i am interested' gives Field Supplies 1724, line 8",
+    "a_barbarian_mercenary (113117) spawns in Kael: spawn2 27907; takes 1724, pays coin, all four factions, line 15",
+    "In wakening, spawning: barbarian 119022, gnome 119114/119139/119140, human 119004/119038/119056/119136, ogre 119042, teir'dal 119030/119108/119109, troll 119003/119005/119006/119054",
+    "Their scripts take 1724, pay 1pp 2gp 5sp 5cp, give 1000 exp, change 448, 419 and 430, and depop",
+    "GiveCash, Faction and Ding exist in content/lua_modules/client_ext.lua; GetSingle and GetPlural in races_plural.lua",
+    "Wrong items are returned by all of them"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The Wakening Land mercenaries never raise King Tormax (429). The wiki has him better for all but the male troll.",
+     "cites": [
+      "content/quests/wakening/Gnome_Mercenary.lua:31",
+      "content/quests/wakening/Ogre_Mercenary.lua:31",
+      "content/quests/wakening/Teir-Dal_Mercenary.lua:24",
+      "content/quests/wakening/Troll_Mercenary.lua:31",
+      "content/quests/wakening/barbarian_mercenary.lua:31",
+      "content/quests/wakening/human_mercenary.lua:31",
+      "wiki:Field_Supplies_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The gnome, human, teir'dal and troll mercenaries and the Kael barbarian have King Tormax as primary faction. The wiki says they are on Kromzek. Every race starts at -800 with Tormax, so they scowl and attack on sight, and refuse the trade, even when Kromzek is fine.",
+     "cites": [
+      "npc_faction:4437",
+      "npc_faction:5079",
+      "npc_faction:4383",
+      "npc_faction:5085",
+      "npc_faction:11189",
+      "npc_faction:10911",
+      "faction_list:429",
+      "wiki:Human_Mercenary",
+      "wiki:Gnome_Mercenary"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "troll_mercenary 119143, the one with its own script and the wiki's troll dialogue, has no spawn point.",
+     "cites": [
+      "content/quests/wakening/119143.pl:6",
+      "npc_types:119143"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add King Tormax after the Kromzek line in the hand-in of Gnome_Mercenary, Ogre_Mercenary, Teir-Dal_Mercenary, Troll_Mercenary, barbarian_mercenary and human_mercenary. The amount copies their other gains; the wiki only says it is less.",
+     "file": "content/quests/wakening/human_mercenary.lua",
+     "code": "e.other:Faction(429,10,0); -- King Tormax"
+    },
+    {
+     "text": "Put the mercenaries on the Kromzek faction, like barbarian_mercenary (4382). Only mercenaries use these rows.",
+     "sql": "UPDATE npc_faction SET primaryfaction = 448 WHERE id IN (4437, 5079, 4383, 5085, 11189, 10911);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Sifaye_Abominations",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening"
+   ],
+   "summary": "The Wings of a Sifaye Knight don't drop anywhere, so the Silver Dragon Tattoo can't be earned.",
+   "verified": [
+    "Nojas_Blackfist (npcs 113194 and 113282) spawns: spawn2 27798, 20% each",
+    "The dialogue leads to the task, Nojas_Blackfist.lua:3-7",
+    "Hand-in 25112 + 3x 25113 -> tattoo 25056, lines 17-24; other items are returned",
+    "Sifaye Head 25113 drops 19% from a_sifaye_thane (119045, 119067, 119068)",
+    "a_sifaye_knight 119092, 119093, 119131 spawn but have no loot table",
+    "Tattoo 25056 matches the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Wings of a Sifaye Knight (25112) has no source. The wiki has it as a rare drop from the Sifaye knights, but all three knights have loottable 0.",
+     "cites": [
+      "items:25112",
+      "npc_types:119092",
+      "npc_types:119093",
+      "npc_types:119131",
+      "wiki:Sifaye_Abominations"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The loss marked 'CoV' goes to faction 436, which is Yelinak. Claws of Veeshan is 430.",
+     "cites": [
+      "content/quests/kael/Nojas_Blackfist.lua:23",
+      "faction_list:436",
+      "faction_list:430"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the knights a loot table with the wings. The wiki says only 'rarely': choose @wing_chance (percent) first, no source here has the number.",
+     "sql": "INSERT INTO lootdrop (name, min_expansion, max_expansion) VALUES ('A_Sifaye_Knight_Wings', -1, -1);\nSET @ld := LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 25112, 1, 0, 100, 1);\nINSERT INTO loottable (name, mincash, maxcash, avgcoin, done, min_expansion, max_expansion) VALUES ('A_Sifaye_Knight', 0, 0, 0, 0, -1, -1);\nSET @lt := LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, @wing_chance);\nUPDATE npc_types SET loottable_id = @lt WHERE id IN (119092, 119093, 119131);"
+    },
+    {
+     "text": "Lower Claws of Veeshan.",
+     "file": "content/quests/kael/Nojas_Blackfist.lua",
+     "code": "e.other:Faction(430, -30); --CoV"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Blizzent's_Fang_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide"
+   ],
+   "summary": "The fang gives the Vehement Sword of Reivaj, but only at ally instead of amiable, and Reivaj keeps everything else he is given.",
+   "verified": [
+    "Reivaj_the_Battlerager (npc 113248) spawns: spawn2 27805, 34%, primary faction 419 Kromrif",
+    "Blizzent (npc 118110) spawns in greatdivide: spawn2 27089-27091, 17% each; fang 25117 drops 100% (lootdrop 80310)",
+    "Fang 25117 -> sword 25083, Reivaj_the_Battlerager.lua:32-34",
+    "Sword 25083 matches the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The trade handler never returns items. Below ally it takes the no drop fang without a word, and at ally it keeps any wrong item.",
+     "cites": [
+      "content/quests/kael/Reivaj_the_Battlerager.lua:31",
+      "content/quests/kael/Reivaj_the_Battlerager.lua:41",
+      "content/quests/kael/Reivaj_the_Battlerager.lua:43"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "He talks and rewards only at ally (1). The wiki says amiable. Below ally he is silent.",
+     "cites": [
+      "content/quests/kael/Reivaj_the_Battlerager.lua:3",
+      "content/quests/kael/Reivaj_the_Battlerager.lua:31",
+      "wiki:Blizzent's_Fang_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The loss marked 'CoV' goes to faction 436, which is Yelinak. The wiki has Claws of Veeshan (430) worse.",
+     "cites": [
+      "content/quests/kael/Reivaj_the_Battlerager.lua:39",
+      "faction_list:436",
+      "wiki:Blizzent's_Fang_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The next line needs the word 'plan', but his text only speaks of something 'mapped out'. The wiki has the same gap, and the fang can be handed in without it.",
+     "cites": [
+      "content/quests/kael/Reivaj_the_Battlerager.lua:11",
+      "content/quests/kael/Reivaj_the_Battlerager.lua:12",
+      "wiki:Blizzent's_Fang_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable in both events, lower Claws of Veeshan and return the rest.",
+     "file": "content/quests/kael/Reivaj_the_Battlerager.lua",
+     "code": "-- line 3 and line 31\nif (e.other:GetFaction(e.self) <= 4) then --amiable or better\n-- line 39\ne.other:Faction(430, -30); --CoV\n-- before the end of event_trade\nitem_lib.return_items(e.self, e.other, e.trade);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Strategies_of_the_Ancient_Dragons",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:necropolis"
+   ],
+   "summary": "Works from start to finish: the tablet or the scroll gives one of the four rewards.",
+   "verified": [
+    "Semkak_Prophet_of_Vallon (npc 113152) spawns: spawn2 27960, 50%",
+    "Dialogue: hail, teach, serve, Semkak_Prophet_of_Vallon.pl:5-13",
+    "Tablet 24986 (45%) and scroll 24985 (16.5%) drop from a_dragon_construct (123015, 123097, 123100) in necropolis",
+    "Either one -> random 25034, 25035, 25036 or 25040, lines 30 and 39",
+    "Factions 419, 448, 429 up and 430 down, as on the wiki",
+    "All four rewards match the wiki",
+    "Other items are returned, line 43"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki gives the Book of Strategy for the tablet and isn't sure about the scroll. The script picks one of four at random for both.",
+     "cites": [
+      "content/quests/kael/Semkak_Prophet_of_Vallon.pl:30",
+      "content/quests/kael/Semkak_Prophet_of_Vallon.pl:39",
+      "wiki:Strategies_of_the_Ancient_Dragons"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Coldain_Skulls",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes",
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:thurgadina"
+   ],
+   "summary": "Four Coldain heads give a random Giant Scalemail piece, but a player below indifferent loses the heads.",
+   "verified": [
+    "Slaggak_the_Trainer (npcs 113295 and 113359) spawns: spawn2 27830, 67% together, primary faction 419 Kromrif",
+    "4x Coldain Head 30081 -> one of 13 pieces 25005-25018, Slaggak_the_Trainer.pl:40-44",
+    "160 spawning NPCs drop the head",
+    "Factions 419, 448 up and 406, 430 down, as on the wiki",
+    "Fewer than four heads are returned, line 61"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below indifferent every hand-in is kept: the faction branch only speaks and never returns items.",
+     "cites": [
+      "content/quests/kael/Slaggak_the_Trainer.pl:73",
+      "content/quests/kael/Slaggak_the_Trainer.pl:74"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items to players below indifferent.",
+     "file": "content/quests/kael/Slaggak_the_Trainer.pl",
+     "code": "else {\n  quest::say(\"I will do nothing to aid the likes of you.\");\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Slaggak's_Bounty",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:cobaltscar"
+   ],
+   "summary": "The fangs give the Cerulean Greaves and the stingers the Vambraces, but the stingers drop about twenty times less often than on the wiki.",
+   "verified": [
+    "Slaggak_the_Trainer (npcs 113295 and 113359) spawns: spawn2 27830, 67% together",
+    "4x Shard Wurm Fang 25100 -> greaves 25071, line 48; 15 spawning Great Divide shardwurms drop it at 9.5-19%",
+    "4x Ice Wyvern Stinger 25101 -> vambraces 25070, line 54; a_wyvern (117000-117004) and #Yvolcarn (117014) drop it",
+    "Factions 419, 448 up and 406, 430 down, as on the wiki",
+    "Rewards 25070 and 25071 match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "A Cobalt Scar wyvern drops the stinger at 0.36% (9% table, 4% entry), #Yvolcarn at 1.32%. The wiki has 7%. Four stingers need over a thousand wyverns.",
+     "cites": [
+      "lootdrop_entries:27363/25101",
+      "loottable_entries:6841/27363",
+      "lootdrop_entries:87941/25101",
+      "wiki:A_wyvern_(Cobalt_Scar)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below indifferent every hand-in is kept: the faction branch only speaks and never returns items.",
+     "cites": [
+      "content/quests/kael/Slaggak_the_Trainer.pl:73",
+      "content/quests/kael/Slaggak_the_Trainer.pl:74"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Asking only about the wyverns gets no answer; the bounty is explained under 'shard wurm'.",
+     "cites": [
+      "content/quests/kael/Slaggak_the_Trainer.pl:16",
+      "content/quests/kael/Slaggak_the_Trainer.pl:24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the stinger its own 7% roll on the wyverns (rate from the wiki).",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 27363 AND item_id = 25101;\nINSERT INTO lootdrop (name, min_expansion, max_expansion) VALUES ('6841_A_Wyvern_Stinger', -1, -1);\nSET @ld := LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 25101, 1, 0, 100, 1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (6841, @ld, 1, 1, 1, 7);"
+    },
+    {
+     "text": "Return the items to players below indifferent.",
+     "file": "content/quests/kael/Slaggak_the_Trainer.pl",
+     "code": "else {\n  quest::say(\"I will do nothing to aid the likes of you.\");\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

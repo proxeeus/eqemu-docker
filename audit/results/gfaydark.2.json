@@ -1,0 +1,635 @@
+{
+ "zone": "gfaydark",
+ "part": 2,
+ "quests": [
+  {
+   "id": "repo:gfaydark/Faerik_Windrunner",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Later era: the search for Gandak on the Broken Skull isle. It can't be finished, because Gandak's zone isn't in this world. Remove it.",
+   "verified": [
+    "Faerik_Windrunner (npc 54065) spawns: spawn2 13790",
+    "He gives medallion 21986: Faerik_Windrunner.pl:19",
+    "Gandak_Whisperwind (npc 226070) exists only in torgiran (spawn2 3469), which is not in the Trilogy world",
+    "Reward 61004 is a charm slot item"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Later era: the story leads to the Broken Skull pirates (Gulf of Gunthak, expansion 5 in the zone table) and Gandak never spawns. Nothing takes the medallion or gives the Elven Medicine Bag 21987, so the antidote 21988 and the charm can't be had.",
+     "cites": [
+      "content/quests/gfaydark/Faerik_Windrunner.pl:18",
+      "spawn2:3469",
+      "items:21987",
+      "content/quests/qey2hh1/Tarnic_McWillows.lua:4"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "EVENT_ITEM doesn't return wrong items.",
+     "cites": [
+      "content/quests/gfaydark/Faerik_Windrunner.pl:27"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete Faerik_Windrunner.pl and the matching content/quests/qey2hh1/Tarnic_McWillows.lua.",
+     "file": "content/quests/gfaydark/Faerik_Windrunner.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shark_Meat_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Works from start to finish, but the coins are in the wrong order: 23 platinum 7 silver instead of 7 gold 23 copper.",
+   "verified": [
+    "Gallin_Woodwind (npc 54106) spawns: spawn2 13831",
+    "'hunt for meat' gives Pack for Shark 17953 (4 slots): Gallin_Woodwind.pl:7",
+    "Shark Meat 13420 drops from reef sharks (33% x 90%, loottable 2657) and sharks (17% x 90%, loottable 2651) in oot",
+    "Recipe 9916: 4 Shark Meat in 17953 -> Pack of Meat 12121, no fail",
+    "12121 -> Cast-Iron Rapier 7032, 150 exp and factions 326, 325, 276 up, 270 down: lines 13-21",
+    "Wrong items are returned: line 25"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "givecash(0,7,0,23) pays 7 silver and 23 platinum, since the order is copper, silver, gold, platinum. The wiki has 7 gold 23 copper. The hand-in can be repeated, so it is a platinum farm at level 5.",
+     "cites": [
+      "content/quests/gfaydark/Gallin_Woodwind.pl:20",
+      "server/zone/questmgr.cpp:1655",
+      "wiki:Shark_Meat_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the coins in the right order.",
+     "file": "content/quests/gfaydark/Gallin_Woodwind.pl",
+     "code": "quest::givecash(23,0,7,0);"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Guard_Orcflayer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Only offers a task, and tasks don't exist in the Trilogy client. Remove the task offer; the guard himself is classic.",
+   "verified": [
+    "Guard_Orcflayer (npc 54062, 54212, 54242) spawns: spawn2 13767",
+    "The only quest content is quest::taskselector(166): Guard_Orcflayer.pl:11",
+    "tasks has no row 166",
+    "The wiki page of the NPC lists no related quest"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "[tasks] leads to a task selector that the Trilogy client has no packet for, and task 166 isn't in the database either. The player gets a line of text and nothing else.",
+     "cites": [
+      "content/quests/gfaydark/Guard_Orcflayer.pl:11",
+      "tasks:166 absent",
+      "wiki:Guard_Orcflayer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete EVENT_SAY (lines 5-13). Keep the combat and death lines.",
+     "file": "content/quests/gfaydark/Guard_Orcflayer.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bladed_Weapons",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, no faction changes, and there is no faction check.",
+   "verified": [
+    "Heartwood_Master (npc 54087) spawns: spawn2 13812",
+    "The hail names all four swords: Heartwood_Master.pl:15",
+    "5013, 5016, 5019 and 5022 all drop in quantity; 5022 from 184 spawning NPCs",
+    "Hand-in gives Tarnished Scimitar 5047 and 250 exp: lines 37-41",
+    "Perl strings are cast to numbers here (PERLBIND_NO_STRICT_SCALAR_TYPES), so \"0,0,6,0\" becomes 0 copper",
+    "Wrong items are returned: line 43"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "givecash(\"0,0,6,0\") passes one string, which turns into 0 copper. The player gets no money instead of 6 gold.",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:40",
+      "server/zone/questmgr.cpp:1655",
+      "server/CMakeLists.txt:411"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in changes no faction. The wiki has Soldiers of Tunare (310), King Tearis Thex (279) and Faydarks Champions (246) better.",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:37",
+      "wiki:Bladed_Weapons"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable or better; the script has no check, and he doesn't attack on sight (npc_aggro 0).",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:37",
+      "npc_types:54087",
+      "wiki:Bladed_Weapons"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Worn Great Staff, the other reward on the wiki, is never given.",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:39",
+      "items:6012",
+      "wiki:Bladed_Weapons"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The greeting skips the [errands] step, and the four sword names in brackets get no answer.",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:15",
+      "wiki:Bladed_Weapons"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 37-42. The faction amount 10 is the one the other Kelethin hand-ins use; the wiki gives none. The wiki lists both rewards and its notes speak of one weapon per hand-in, so one is picked at random.",
+     "file": "content/quests/gfaydark/Heartwood_Master.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 5013 => 1, 5016 => 1, 5019 => 1, 5022 => 1)) {\n\tquest::say(\"You have done well, child! Take this as a blessing from Tunare for doing her will.\");\n\tquest::summonitem(quest::ChooseRandom(5047, 6012)); #Tarnished Scimitar, Worn Great Staff\n\tquest::givecash(0,0,6,0);\n\tquest::faction(310,10); #Soldiers of Tunare\n\tquest::faction(279,10); #King Tearis Thex\n\tquest::faction(246,10); #Faydarks Champions\n\tquest::exp(250);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Soldiers_of_Tunare",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, all three faction changes and experience.",
+   "verified": [
+    "New wood elf and half elf druids start with Tattered Note 18786: starting_items 117; its text is books 388",
+    "Heartwood_Master (npc 54087) spawns: spawn2 13812",
+    "18786 -> Green and Tan Tunic* 13537, 100 exp, factions 310, 279, 246 up: Heartwood_Master.pl:28-35",
+    "Wrong items are returned: line 43"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His hand-in text sends the player to Aliafya Mistrunner for training, which the wiki's text doesn't.",
+     "cites": [
+      "content/quests/gfaydark/Heartwood_Master.pl:29",
+      "wiki:Guild_Summons_-_Soldiers_of_Tunare"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:gfaydark/Idia",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pays, but her own offer doesn't answer natural wording, and Ton refuses her pouch.",
+   "verified": [
+    "Idia (npc 54180) spawns: spawn2 13904",
+    "Pouch 18167 comes from Ton_Twostring (npc 8101, spawn2 13450): freportn/Ton_Twostring.lua:10",
+    "18167 -> 8-12 gold, 100 exp, factions 284, 281, 262 up and 304, 285 down, as on the wiki: Idia.pl:34-42",
+    "'deliver to freeport' gives pouch 18166: Idia.pl:25-27",
+    "Wrong items are returned: line 44"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She asks 'Will you [deliver] mail to [Freeport] for me?', but only the exact words 'deliver to freeport' work. 'I will deliver mail to Freeport' or 'Freeport' gets no answer.",
+     "cites": [
+      "content/quests/gfaydark/Idia.pl:14",
+      "content/quests/gfaydark/Idia.pl:25",
+      "wiki:Going_Postal"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Her pouch 18166 can't be delivered alone: Ton only accepts 18166 and 18164 together and hands a single one back. Also counted in the Going Postal and Ton Twostring entries.",
+     "cites": [
+      "content/quests/freportn/Ton_Twostring.lua:23",
+      "content/quests/gfaydark/Idia.pl:27"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki her mail goes to Felisity Starbright, not to Ton Twostring.",
+     "cites": [
+      "content/quests/gfaydark/Idia.pl:26",
+      "wiki:Going_Postal"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Answer to the city name (line 25).",
+     "file": "content/quests/gfaydark/Idia.pl",
+     "code": "if($text=~/freeport/i){"
+    },
+    {
+     "text": "Ton: accept either pouch (line 23).",
+     "file": "content/quests/freportn/Ton_Twostring.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18164}) or item_lib.check_turn_in(e.trade, {item1 = 18166})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Josylyn_Greenblade",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Emerald Novice armor and long sword for Kelethin warriors. All of it works. Remove it.",
+   "verified": [
+    "Era: the wiki marks Josylyn Greenblade and an orc arsonist not classic, the arsonist as added in July 2002",
+    "Josylyn_Greenblade (npc 54127) spawns: spawn2 13851",
+    "Kit 17124 and molds 19631-19637 come from her replies; forge recipes 8922-8934 make the bronze parts, 9265-9272 the armor, and they match her text",
+    "an_orc_arsonist (npc 54039, spawn2 13677) drops torch 20281 at 100%; 20281 -> dull sword 20294: line 49",
+    "Recipe 9273 makes 20298; with 20274 and 20271 it gives Emerald Novice Long Sword 20331: line 54",
+    "Wrong items are returned: line 61"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: her page on the wiki is marked not classic, and the torch comes from an orc of the July 2002 update.",
+     "cites": [
+      "wiki:Josylyn_Greenblade",
+      "wiki:An_orc_arsonist",
+      "content/quests/gfaydark/Josylyn_Greenblade.pl:49"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "EVENT_ITEM is written inside the braces of EVENT_SAY. Perl still defines it, so it works. Nothing checks for a warrior.",
+     "cites": [
+      "content/quests/gfaydark/Josylyn_Greenblade.pl:47",
+      "content/quests/gfaydark/Josylyn_Greenblade.pl:63"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the quest parts of the script. She is a warrior guildmaster, so keep the tome hand-in and the item return.",
+     "file": "content/quests/gfaydark/Josylyn_Greenblade.pl",
+     "code": "sub EVENT_ITEM {\n  plugin::try_tome_handins(\\%itemcount, $class, 'Warrior');\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Scout_Blade",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:highkeep"
+   ],
+   "summary": "Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the player, Fenn stands a floor below the roof, and Xentil's script doesn't load.",
+   "verified": [
+    "Laren (npc 54089) spawns: spawn2 13814. 'avenge the craftsman' gives token 12185: Laren.pl:9-11",
+    "Rodrick_Marslett (npc 6056, spawn2 14563) spawns Fenn 6185 on 'fenn kaedrick': Rodrick_Marslett.lua:8-10",
+    "12185 -> 2000 exp and global FennKaedrick (npc 6185 has qglobal 1); 'xentil herkanon' then spawns 6186, 6187, 6188: Fenn_Kaedrick.pl:9-24",
+    "Xentil_Herkanon drops Half Elf Head 12186 at 100%: loottable 88243, lootdrop 88937; this needs no script",
+    "12186 -> Scouts Blade 7321, 20000 exp, 28 gold, Tunare's Scouts 316 up: Laren.pl:21-26",
+    "Zone geometry (content/maps/base/highkeep.map): floors at z 62 and roof at z 80 at Fenn's spot; the script uses z 66",
+    "Wrong items are returned in both hand-in scripts"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Kelynn tells the player about the [Scout Blade] from Laren, and the wiki uses 'The Scout Blade', but Laren only reacts to 'scouts blade'. Nothing in the game says that wording.",
+     "cites": [
+      "content/quests/gfaydark/Laren.pl:6",
+      "content/quests/crushbone/Kelynn.lua:11",
+      "wiki:Scout_Blade"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Rodrick sends the player to the roof, but Fenn appears at (-87, 2, 66), on the fourth floor next to the McCabe rooms. The wiki has him on the roof at (x -84, y 25, z 83).",
+     "cites": [
+      "content/quests/highkeep/Rodrick_Marslett.lua:10",
+      "npc_types:6185",
+      "wiki:Scout_Blade",
+      "wiki:Fenn_Kaedrick"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Xentil_Herkanon.lua has a syntax error ('e.self::Say') on lines 14 and 32, so the file doesn't load. He says nothing, never leaves after 30 minutes, and never signals Lartin and Grex to leave.",
+     "cites": [
+      "content/quests/highkeep/Xentil_Herkanon.lua:14",
+      "content/quests/highkeep/Xentil_Herkanon.lua:32",
+      "content/quests/highkeep/Lartin.lua:13"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Killing Xentil raises Corrupt Qeynos Guards (230). On the wiki it gets worse, and the 16 other Circle of Unseen Hands faction sets with it lower it by 30.",
+     "cites": [
+      "npc_faction_entries:20145/230",
+      "wiki:Scout_Blade"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Laren only talks to allies of Tunare's Scouts and pays 28 gold; the wiki names neither.",
+     "cites": [
+      "content/quests/gfaydark/Laren.pl:2",
+      "content/quests/gfaydark/Laren.pl:25",
+      "wiki:Scout_Blade"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Laren: accept both forms of the name (line 6).",
+     "file": "content/quests/gfaydark/Laren.pl",
+     "code": "if($text=~/scouts? blade/i) {"
+    },
+    {
+     "text": "Rodrick: put Fenn on the roof (line 10). Place from the wiki; the map has the roof at z 80 there.",
+     "file": "content/quests/highkeep/Rodrick_Marslett.lua",
+     "code": "eq.unique_spawn(6185,0,0,-84,25,83,256);"
+    },
+    {
+     "text": "Xentil: use one colon on lines 14 and 32, and speak only when the fight starts.",
+     "file": "content/quests/highkeep/Xentil_Herkanon.lua",
+     "code": "-- line 14\n\te.self:Say(\"Big mistake, my friend!! The Circle of Unseen Hands shall surely find and cut you down for the death of the nephew of Renux Herkanor. My bodyguards will be waiting for you!!\");\n-- lines 31-33\nfunction event_combat(e)\n\tif(e.joined) then\n\t\te.self:Say(\"You have made a big mistake choosing to battle a high member of the Circle of Unseen Hands. Now you shall pay!!\");\n\tend\nend"
+    },
+    {
+     "text": "Xentil: lower Corrupt Qeynos Guards, as the other Circle NPCs do.",
+     "sql": "UPDATE npc_faction_entries SET value = -30, npc_value = 1 WHERE npc_faction_id = 20145 AND faction_id = 230;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Faydark's_Champions",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, all five faction changes and experience.",
+   "verified": [
+    "New wood elf and half elf rangers start with Tattered Note 18785: starting_items 116; its text is books 389",
+    "Maesyn_Trueshot (npc 54088) spawns: spawn2 13813",
+    "18785 -> Dirty Green Tunic* 13536, 100 exp, factions 246, 279, 226, 310 up, 234 down: Maesyn_Trueshot.pl:57-66",
+    "Wrong items are returned: line 70"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His text sends the player to Samatansyn Flamecaller and the [trades] books. The wiki calls that text wrong for the era; here both work.",
+     "cites": [
+      "content/quests/gfaydark/Maesyn_Trueshot.pl:58",
+      "content/quests/gfaydark/Maesyn_Trueshot.pl:36",
+      "wiki:Guild_Summons_-_Faydark's_Champions"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:gfaydark/Merchant_Iludarae",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives a leather piece and exp, but she keeps any other item.",
+   "verified": [
+    "Merchant_Iludarae (npc 54159) spawns: spawn2 13883",
+    "Faded Wedding Cloth 18904 comes from the female wood elf slave for Brass Earring 10351: crushbone/58007.pl:30-32",
+    "18904 has its text: books 180",
+    "18904 -> 30000 exp and one of 2012, 2004, 2006, 2005, 2011: Merchant_Iludarae.pl:2-16"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She only looks at $item1 and returns nothing. Wrong items are lost, and so is the cloth if it lies in another trade slot.",
+     "cites": [
+      "content/quests/gfaydark/Merchant_Iludarae.pl:2",
+      "content/quests/gfaydark/Merchant_Iludarae.pl:18"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Her thanks differ from the wiki, and the wiki doesn't list the Leather Tunic among her rewards.",
+     "cites": [
+      "content/quests/gfaydark/Merchant_Iludarae.pl:3",
+      "content/quests/gfaydark/Merchant_Iludarae.pl:10",
+      "wiki:Taskmaster_Earring"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the cloth in any slot and return the rest. Text and the four rewards are from the wiki.",
+     "file": "content/quests/gfaydark/Merchant_Iludarae.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 18904 => 1)) {\n    quest::say(\"I have no words for the gratitude I feel. So many of our young ones have been captured by the filthy orcs. Please, take this for saving my sister.\");\n    quest::exp(30000);\n    quest::ding();\n    quest::summonitem(quest::ChooseRandom(2011,2005,2012,2006)); #Leggings, Shoulderpads, Boots, Cloak\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Pixie_Dust_(Kelethin_Ranger)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works from start to finish, but it raises the rogues' guild faction instead of the five factions of the ranger guild.",
+   "verified": [
+    "Ran_Sunfire (npc 54108) spawns: spawn2 13830",
+    "'exterminate the pixies' gives Empty Pouch 17957 (6 slots): Ran_Sunfire.pl:22-24",
+    "Pixie Dust 12105 drops from a_pixie_trickster (npc 54022) in gfaydark at 100%",
+    "Recipe 9134: 6 Pixie Dust in 17957 -> Pouch of Pixie Dust 12109, no fail",
+    "12109 -> a random patchwork piece, 2 silver, 800 exp: lines 28-33",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in raises only Tunare's Scouts (316), the same line as in the rogue version at Expin. The wiki has Faydarks Champions (246), King Tearis Thex (279), Clerics of Tunare (226) and Soldiers of Tunare (310) better and Crushbone Orcs (234) worse, the set Ran himself uses.",
+     "cites": [
+      "content/quests/gfaydark/Ran_Sunfire.pl:32",
+      "content/quests/gfaydark/Expin.pl:39",
+      "npc_faction_entries:2818/246",
+      "wiki:Pixie_Dust_(Kelethin_Ranger)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script gives a Patchwork Tunic (2104) where the wiki has a Leather Skullcap (2001), pays 2 silver instead of 6 copper, and says 'young ranger' to every class.",
+     "cites": [
+      "content/quests/gfaydark/Ran_Sunfire.pl:7",
+      "content/quests/gfaydark/Ran_Sunfire.pl:29",
+      "content/quests/gfaydark/Ran_Sunfire.pl:31",
+      "wiki:Pixie_Dust_(Kelethin_Ranger)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace line 32 with the ranger guild's factions. Amounts as in Maesyn Trueshot's hand-in; the wiki gives none.",
+     "file": "content/quests/gfaydark/Ran_Sunfire.pl",
+     "code": "quest::faction(246,10); #Faydarks Champions\nquest::faction(279,10); #King Tearis Thex\nquest::faction(226,10); #Clerics of Tunare\nquest::faction(310,10); #Soldiers of Tunare\nquest::faction(234,-10); #Crushbone Orcs"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Emerald_Warriors'_Items",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The four items give a random rusty or tarnished weapon, exp and the right factions, but the amiable faction requirement isn't checked.",
+   "verified": [
+    "Regren (npc 54093) spawns: spawn2 13818",
+    "Ruined Wolf Pelt 13782, Bat Fur 13069, Bone Chips 13073 and Spiderling Eye 13253 are obtainable",
+    "Hand-in gives one of 38 rusty or tarnished weapons, 500 exp, factions 326, 276, 325 up, 270 down: Regren.pl:38-47",
+    "All 38 reward ids exist and fit the client",
+    "Wrong items are returned: line 50"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable or better. The script has no check, and Regren doesn't attack on sight (npc_aggro 0).",
+     "cites": [
+      "content/quests/gfaydark/Regren.pl:38",
+      "npc_types:54093",
+      "wiki:Emerald_Warriors'_Items"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists 2 silver 2 copper; the script pays no coin.",
+     "cites": [
+      "content/quests/gfaydark/Regren.pl:42",
+      "wiki:Emerald_Warriors'_Items"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the faction on line 38; items are then handed back by line 50.",
+     "file": "content/quests/gfaydark/Regren.pl",
+     "code": "if ($faction <= 4 && plugin::check_handin(\\%itemcount,13073=>1,13782=>1,13253=>1,13069=>1)) {"
+    },
+    {
+     "text": "Add the coins after line 42 (from the wiki).",
+     "file": "content/quests/gfaydark/Regren.pl",
+     "code": "quest::givecash(2,2,0,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Emerald_Warriors",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting letter gives the tunic, all four faction changes and experience.",
+   "verified": [
+    "New wood elf and half elf warriors start with Recruitment Letter 18782: starting_items 113; its text is books 391",
+    "Regren (npc 54093) spawns: spawn2 13818",
+    "18782 -> Old Green Tunic* 13533, 100 exp, factions 326, 325, 276 up, 270 down: Regren.pl:28-36",
+    "Wrong items are returned: line 50"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His text sends the player to Josylyn Greenblade, whom the wiki marks not classic.",
+     "cites": [
+      "content/quests/gfaydark/Regren.pl:29",
+      "wiki:Josylyn_Greenblade"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:gfaydark/Samatansyn_Flamecaller",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Later era: Trueshot Chainmail and long sword for Kelethin rangers. All of it works. Remove it.",
+   "verified": [
+    "Era: the wiki marks Samatansyn Flamecaller not classic, and its ranger guild summons page calls the text that names him wrong for the era",
+    "Samatansyn_Flamecaller (npc 54071) spawns: spawn2 13796",
+    "Kit 17367 and patterns 22671-22677 come from his replies: lines 18-46",
+    "Recipes 8936-8948 (even ids) in the kit match his text, 8937-8949 (odd ids) in a forge make the armor 27509-27515; all parts drop",
+    "#Orc_Warden (npc 58047, spawn2 118) drops cell key 27539 at 100%; Orc Eye 13266 drops from crushbone orcs",
+    "27539 + 2 Orc Eye -> Faydark Champions Long Sword 27532, 7000 exp: lines 57-61",
+    "Wrong items are returned: line 65"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: his wiki page is marked not classic, as is the text on the ranger guild summons page that sends players to him.",
+     "cites": [
+      "wiki:Samatansyn_Flamecaller",
+      "wiki:Guild_Summons_-_Faydark's_Champions",
+      "content/quests/gfaydark/Samatansyn_Flamecaller.pl:17"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the quest parts of the script. He is a ranger guildmaster, so keep the tome hand-in and the item return. Also drop the sentence about him from Maesyn_Trueshot.pl:58.",
+     "file": "content/quests/gfaydark/Samatansyn_Flamecaller.pl",
+     "code": "sub EVENT_ITEM {\n  plugin::try_tome_handins(\\%itemcount, $class, 'Ranger');\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

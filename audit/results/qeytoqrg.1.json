@@ -1,0 +1,133 @@
+{"zone": "qeytoqrg", "part": 1,
+ "quests": [
+  {"id": "wiki:Wolf_Hide_Armor", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "All three pieces can be had, but Baobob never charges the gold he asks for.",
+   "verified": [
+     "Baobob_Miller (npc 4055) always spawns: spawn2 8341",
+     "Keywords [sister], [garment], [boots], [cloaks] and [belts] lead to each other, Baobob_Miller.lua:29-40",
+     "Skins 13755 -> cape 2905, 13754 -> boots 2906, 13753 -> belt 2907; the rewards match the wiki",
+     "The skins drop from wolves, for example gray wolf 4000 in this zone",
+     "Factions 345, 262, 341 and 280 get better, as on the wiki",
+     "The script's test: check_turn_in only reads trade_check['gold'], items.lua:42"],
+   "issues": [
+     {"category": "Script", "severity": "degrades", "text": "The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back.", "cites": ["content/quests/qeytoqrg/Baobob_Miller.lua:50", "content/quests/qeytoqrg/Baobob_Miller.lua:60", "content/quests/qeytoqrg/Baobob_Miller.lua:70", "content/lua_modules/items.lua:42"]},
+     {"category": "Script", "severity": "cosmetic", "text": "Each success also says 'Now have you the rest of what I require?', a line for half a hand-in.", "cites": ["content/quests/qeytoqrg/Baobob_Miller.lua:51"]}],
+   "fixes": [
+     {"text": "Write the price as a value in lines 50, 60 and 70, and delete the 'rest of what I require' lines 51, 61 and 71.", "file": "content/quests/qeytoqrg/Baobob_Miller.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13755, gold = 21})) then     -- line 50\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13754, gold = 15})) then -- line 60\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13753, gold = 5})) then  -- line 70"}]},
+
+  {"id": "wiki:Bear_Hide_Armor", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "All three pieces can be had, but Chanda never charges the gold she asks for.",
+   "verified": [
+     "Chanda_Miller (npc 4052) always spawns: spawn2 8338, grid 81",
+     "Baobob's text gives 'Baobob sent you'; 'Baobob sent me' leads to [clothes] and the three pieces, Chanda_Miller.lua:30-41",
+     "Skins 13752 -> cape 2902, 13751 -> boots 2903, 13750 -> belt 2904; the rewards match the wiki",
+     "The skins drop from bears here and in Surefall Glade, Everfrost and West Karana",
+     "Factions 345, 262, 341 and 280 get better, as on the wiki",
+     "The hand-in has no faction test, so it works at apprehensive as the wiki says"],
+   "issues": [
+     {"category": "Script", "severity": "degrades", "text": "The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back.", "cites": ["content/quests/qeytoqrg/Chanda_Miller.lua:51", "content/quests/qeytoqrg/Chanda_Miller.lua:61", "content/quests/qeytoqrg/Chanda_Miller.lua:71", "content/lua_modules/items.lua:42"]},
+     {"category": "Script", "severity": "cosmetic", "text": "Each success also says 'I still need the other thing before I can make anything', a line for half a hand-in.", "cites": ["content/quests/qeytoqrg/Chanda_Miller.lua:52"]}],
+   "fixes": [
+     {"text": "Write the price as a value in lines 51, 61 and 71, and delete the 'still need the other thing' lines 52, 62 and 72.", "file": "content/quests/qeytoqrg/Chanda_Miller.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13752, gold = 21})) then     -- line 51\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13751, gold = 15})) then -- line 61\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13750, gold = 5})) then  -- line 71"}]},
+
+  {"id": "repo:qeytoqrg/Guard_Cheslin", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can't be done: the script doesn't load and the cards never drop.",
+   "verified": [
+     "Guard_Cheslin (npc 4004, 4076 or 4081) always spawns: spawn2 8364, pathgrid 0",
+     "luac stops at Guard_Cheslin.lua:100",
+     "The cards 13904 to 13907 come only from his waypoint event",
+     "The letter 18839 comes only from this hand-in; Chesgard takes it, qeynos/Chesgard_Sydwen.lua:39",
+     "Hefax (4142) and Mogan (4069) spawn and answer his signal"],
+   "issues": [
+     {"category": "Script", "severity": "blocks", "text": "Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in, and no donation 13295 for wiki:The_Donations.", "cites": ["content/quests/qeytoqrg/Guard_Cheslin.lua:100", "content/quests/qeytoqrg/Guard_Cheslin.lua:18"]},
+     {"category": "Grid", "severity": "blocks", "text": "His spawn point has no grid, so the waypoints 1 to 11 that drop the four cards never come.", "cites": ["spawn2:8364", "content/quests/qeytoqrg/Guard_Cheslin.lua:73"]},
+     {"category": "Script", "severity": "degrades", "text": "The 'card returned' flags are never cleared. After one success any hand-in to him, from anyone, gives letter, coin and experience again. 'Wow!! I thought I lost this' is also said for items that aren't cards.", "cites": ["content/quests/qeytoqrg/Guard_Cheslin.lua:54", "content/quests/qeytoqrg/Guard_Cheslin.lua:33"]}],
+   "fixes": [
+     {"text": "Repair line 100.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "e.self:Say(\"Never fear!! Guard Cheslin is here!! Die, foul beast!\");"},
+     {"text": "Give him a patrol of 12 waypoints that fits the script. It is the same grid as in the qeynos report for wiki:Cheslin's_Illusion_Cards: add it once. The cards fall at numbers 4, 5, 8 and 10, near the four places on the wiki. The points come from existing grids of the zone; the route between them is a choice, so walk it once in game.", "sql": "SET @g = (SELECT MAX(id) + 1 FROM grid WHERE zoneid = 4); INSERT INTO grid (id, zoneid, type, type2) VALUES (@g, 4, 0, 0); INSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) VALUES (@g, 4, 1, -873, 1037, 34, -1, 60), (@g, 4, 2, -848.88, 1056, 34.1, -1, 20), (@g, 4, 3, -754.88, 1053.75, 0.4, -1, 0), (@g, 4, 4, -172, 1788, 115.75, -1, 20), (@g, 4, 5, -944.25, 3361.38, -3.8, -1, 20), (@g, 4, 6, 97.42, 2891.03, 3.64, -1, 0), (@g, 4, 7, 354.19, 3504.53, -1.71, -1, 0), (@g, 4, 8, 688.91, 4836.89, 0.58, -1, 20), (@g, 4, 9, 385.52, 1374.99, -2.18, -1, 0), (@g, 4, 10, -739.5, 1031.38, 0.75, -1, 20), (@g, 4, 11, -754.88, 1053.75, -0.5, -1, 0), (@g, 4, 12, -848.88, 1056, 32.75, -1, 60); UPDATE spawn2 SET pathgrid = @g WHERE id = 8364;"},
+     {"text": "Clear the flags and say 'Wow!!' only for a card. Replace lines 5 to 8 with the first line below, lines 32 to 53 with the loop, and start the reward block (line 54) as shown. After the reward block add the elseif with the 'Wow!!' text of line 33.", "file": "content/quests/qeytoqrg/Guard_Cheslin.lua", "code": "local returned = {};\n\n\tlocal got_card = false;\n\tfor _, card in ipairs({chrono, diamond, ebon, library}) do\n\t\tif(item_lib.check_turn_in(e.trade, {item1 = card})) then\n\t\t\treturned[card] = true;\n\t\t\tgot_card = true;\n\t\tend\n\tend\n\tif(returned[chrono] and returned[diamond] and returned[ebon] and returned[library]) then\n\t\treturned = {};\n\t\t-- lines 55 to 64 unchanged\n\telseif(got_card) then\n\t\te.self:Say(\"...\"); -- the text of line 33\n\tend"}]},
+
+  {"id": "repo:qeytoqrg/Guard_Leopold", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "A step of wiki:The_Donations, and it works: asked to donate, Leopold gives his Donation.",
+   "verified": [
+     "Guard_Leopold (npc 4061) always spawns: spawn2 8347, grid 83 with 42 waypoints",
+     "'donate' gives Donation 13294 (lore, no-drop), Guard_Leopold.lua:6",
+     "The rest of the quest is judged under wiki:The_Donations: the chest that should hold the six donations has no recipe"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "He hears 'donate' but not 'donation'.", "cites": ["content/quests/qeytoqrg/Guard_Leopold.lua:4"]}],
+   "fixes": []},
+
+  {"id": "wiki:The_Gnoll_Slayer", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:blackburrow", "CROSS_ZONE:paw"],
+   "summary": "Baby Joseph Sayer gets the Gnoll Slayer. The later second part, which upgrades the sword, works too.",
+   "verified": [
+     "Marton_Sayer (npc 4065) always spawns: spawn2 8351",
+     "Lord_Elgnub (npc 17029 or 17032) always spawns in Blackburrow: spawn2 12562; he drops Baby Joseph 12204 at about 88%",
+     "12204 -> Gnoll Slayer 5416 and experience, Marton_Sayer.lua:16; the sword matches the wiki",
+     "Factions 291, 219, 229 and 262 get better and 223 worse, as on the wiki",
+     "No faction test, so it works at dubious as the wiki says",
+     "Second part: eye 8357 (npc 18101) and journal 8356 (npc 18076) drop in paw; with 5416 they give 5417, Marton_Sayer.lua:26",
+     "Wrong items come back, Marton_Sayer.lua:37"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also gives 1 or 2 platinum. The script gives no coin.", "cites": ["content/quests/qeytoqrg/Marton_Sayer.lua:18", "wiki:The_Gnoll_Slayer"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Faction changes are 10 each; the wiki has +20, -4, +3, +2 and +4.", "cites": ["content/quests/qeytoqrg/Marton_Sayer.lua:20", "wiki:The_Gnoll_Slayer"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The second part ([true potential] and sword 5417) is from the Planes of Power expansion, says the wiki.", "cites": ["content/quests/qeytoqrg/Marton_Sayer.lua:26", "items:5417", "wiki:The_Gnoll_Slayer"]}],
+   "fixes": [
+     {"text": "Optional: pay the coin after line 18. 1 platinum is the lower value from the wiki.", "file": "content/quests/qeytoqrg/Marton_Sayer.lua", "code": "e.other:GiveCash(0,0,0,1);"}]},
+
+  {"id": "wiki:Rat_Ear_Pie_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos", "CROSS_ZONE:qey2hh1"],
+   "summary": "All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the recipe he gives.",
+   "verified": [
+     "Rephas (npc 4037) always spawns: spawn2 8312",
+     "Rat Ears 13072 -> Grilled Rat Ears 13719 -> Fish Scales 13076, Rephas.lua:16 and 25",
+     "Giant Rat Ears 13050 -> recipe note 18103, Rephas.lua:34; its text is books row 661",
+     "Giant Rat Ears drop from giant rats here, in qcat, steamfont and cauldron",
+     "Recipes 1095 and 1096 make the uncooked pie 13191, recipe 9901 bakes it to 13192",
+     "Factions 220 and 281 get better, 330 and 296 worse, as on the wiki"],
+   "issues": [
+     {"category": "Items/Obtainability", "severity": "degrades", "text": "There are two items named Cup of Flour. The pie needs 13193. Karn and Voleen Tassen in Qeynos, where the wiki sends the player, sell 13089, which no recipe uses. Near Qeynos only Cleet Miller Jr in West Karana sells 13193. This hits all baking: 93 recipe entries use 13193.", "cites": ["tradeskill_recipe:1096", "merchantlist:500044/2", "merchantlist:500045/1", "merchantlist:182141/5", "items:13089", "items:13193"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The recipe takes 4 Giant Rat Ears in one hand-in; the wiki says 3. He keeps one ear of a smaller hand-in and only asks for 'a few more'.", "cites": ["content/quests/qeytoqrg/Rephas.lua:34", "content/quests/qeytoqrg/Rephas.lua:44", "wiki:Rat_Ear_Pie_Quest"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Faction changes are +2/+2/-3/-3, and four times that for the recipe; the wiki has +5/+1/-1/-1.", "cites": ["content/quests/qeytoqrg/Rephas.lua:20", "wiki:Rat_Ear_Pie_Quest"]}],
+   "fixes": [
+     {"text": "Let all merchants sell the flour that recipes use. Merchants that already sell both, such as Cleet Miller Jr, then list it twice, which does no harm.", "sql": "UPDATE merchantlist SET item = 13193 WHERE item = 13089;"},
+     {"text": "Optional: ask for 3 ears as on the wiki (line 34).", "file": "content/quests/qeytoqrg/Rephas.lua", "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 13050,item2 = 13050,item3 = 13050})) then"}]},
+
+  {"id": "repo:qeytoqrg/Rephas", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeynos", "CROSS_ZONE:blackburrow"],
+   "summary": "Later era: the three research pages are the last task of the Arcane Order newbie armor from Juegile in Qeynos. It works.",
+   "verified": [
+     "Pages 27428, 27429 and 27430 drop from gnoll commanders and tacticians in Blackburrow",
+     "The three pages -> Enchanted Book 27431, Rephas.lua:51",
+     "Juegile_Sohgohm (npc 1061) sends the player and takes the book for dagger 27495, qeynos/Juegile_Sohgohm.lua:46"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the wiki calls the Arcane Order set a Ykesha-era newbie armor quest. If Juegile's script goes, remove lines 51 to 55 here and the three pages from the gnoll loot.", "cites": ["wiki:Cap_of_the_Arcane_Order_Quest", "content/quests/qeynos/Juegile_Sohgohm.lua:39", "content/quests/qeytoqrg/Rephas.lua:51"]}],
+   "fixes": []},
+
+  {"id": "repo:qeytoqrg/Rilca_Leafrunner", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being reopened. It can't be done, since none of the papers has a source. Remove it.",
+   "verified": [
+     "Rilca_Leafrunner (npc 4054) spawns: spawn2 8340; she leaves after 20 to 60 minutes and respawns",
+     "Her text speaks of reopening the entrance to Jaggedpine, a zone this client doesn't have, Rilca_Leafrunner.lua:17",
+     "Papers 15931, 15932, 15933 and 15934 have no drop, vendor, ground spawn or script",
+     "The reward, Club of Gnoll Bashing 15935, also drops from Nixx_Darkpaw (npc 2127) in qeynos2"],
+   "issues": [
+     {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Marching Orders, Invasion Plans, Area Maps and Encryption Key have no source, so the hand-in can't be met.", "cites": ["items:15931", "items:15932", "items:15933", "items:15934", "content/quests/qeytoqrg/Rilca_Leafrunner.lua:24"]},
+     {"category": "Script", "severity": "cosmetic", "text": "Her text offers [for me], but she only hears 'for you' or 'invasion'.", "cites": ["content/quests/qeytoqrg/Rilca_Leafrunner.lua:13", "content/quests/qeytoqrg/Rilca_Leafrunner.lua:14"]}],
+   "fixes": [
+     {"text": "Take Rilca out of the world, since her whole text is about Jaggedpine. Delete content/quests/qeytoqrg/Rilca_Leafrunner.lua as well.", "sql": "DELETE FROM spawn2 WHERE id = 8340;"}]},
+
+  {"id": "wiki:Varsoon_the_Undying_Quest", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": [],
+   "summary": "Not a quest: the wiki quotes a developer that it was never finished. The NPCs and their drops are here.",
+   "verified": [
+     "Varsoon (npc 4171) spawns: spawn2 8303, 50%, shared with a grizzly bear",
+     "His death spawns Varsoon_the_Undying (npc 4190) on the spot, Varsoon.lua:15",
+     "Varsoon the Undying always drops the Velvet Choker 1316",
+     "Pyzjn (npc 4147) is 10% of spawn2 224164, by night, and always drops the Glowing Black Stone 10404",
+     "No script takes the stone"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki page itself says this is not a quest and has no reward. There is nothing to build.", "cites": ["wiki:Varsoon_the_Undying_Quest"]},
+     {"category": "Grid", "severity": "cosmetic", "text": "Varsoon the Undying is spawned on grid 105, which doesn't exist in this zone, so he stays where he appears. The wiki has him roaming the hills.", "cites": ["content/quests/qeytoqrg/Varsoon.lua:15", "grid:4/105 absent", "wiki:Varsoon_the_Undying"]}],
+   "fixes": []}
+ ],
+ "zone_issues": [
+   {"category": "Grid", "severity": "cosmetic", "text": "Baobob Miller has no grid, so his walk along the road, his visits to Chanda and the talk between them never happen. The wiki says he roams toward Qeynos.", "cites": ["spawn2:8341", "content/quests/qeytoqrg/Baobob_Miller.lua:2", "wiki:Baobob_Miller"]},
+   {"category": "Grid", "severity": "cosmetic", "text": "Chanda Miller's grid 81 has 4 waypoints, but her script waits for 5, 9 and 12. Konem Matse's grid 88 has 3, and his script waits for 3 and 5 (counted from 0). Those poses and runs never come.", "cites": ["grid:4/81", "content/quests/qeytoqrg/Chanda_Miller.lua:8", "grid:4/88", "content/quests/qeytoqrg/Konem_Matse.lua:4"]}
+ ]}

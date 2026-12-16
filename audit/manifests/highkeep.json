@@ -1,0 +1,5433 @@
+{
+ "zone": "highkeep",
+ "long_name": "High Keep",
+ "zone_id": 6,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 3,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 13,
+  "scripts": 85,
+  "scripts_by_kind": {
+   "dialogue": 44,
+   "flavour": 27,
+   "handin": 10,
+   "scripted_event": 4
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Illegible_Scrolls",
+   "bucket": "MATCHED",
+   "title": "Illegible Scrolls",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Illegible_Scrolls",
+   "wiki_revision": 358513,
+   "start_zones": [
+    "highkeep"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "crushbone",
+    "ecommons"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "Casters and Priests",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Lozani",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "freporte",
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "freporte",
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Apprentice",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "ecommons",
+      "misty"
+     ],
+     "wiki_zones": [
+      "commons"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Orc Oracle",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "commons",
+      "crushbone",
+      "ecommons",
+      "gfaydark",
+      "lfaydark",
+      "misty",
+      "sro"
+     ],
+     "wiki_zones": [
+      "commons",
+      "crushbone",
+      "ecommons"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Illegible Cantrip",
+     "db_ids": [
+      13845
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Illegible Scroll",
+     "db_ids": [
+      12715,
+      12716,
+      12717,
+      12718,
+      12719,
+      12720,
+      13225
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "freporte/Lozani.lua",
+     "npc": "Lozani",
+     "dialogue_overlap": 0.93,
+     "handins": []
+    },
+    {
+     "path": "highkeep/Lozani.lua",
+     "npc": "Lozani",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13225,
+         "name": "Illegible Scroll",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 4
+       },
+       "match": "required_only"
+      },
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 13845,
+         "name": "Illegible Cantrip",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "gfaydark/orc_oracle.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Left_Goblin_Ears",
+   "bucket": "MATCHED",
+   "title": "Left Goblin Ears",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Left_Goblin_Ears",
+   "wiki_revision": 435226,
+   "start_zones": [
+    "highkeep"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 9,
+   "min_level_text": "9 (9/30/2024)",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bank Clerk Jaylin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Captain Bosec",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw Cabalist",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw Lookout",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw Raider",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw seer",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Pickclaw Visionary",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A pickclaw warrior",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Left Goblin Ear",
+     "db_ids": [
+      13790
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Highpass Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      332
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "Merchants of Highpass",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      331
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "highkeep/Captain_Bosec.lua",
+     "npc": "Captain Bosec",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 13790,
+         "name": "Left Goblin Ear",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13790,
+         "name": "Left Goblin Ear",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 13790,
+         "name": "Left Goblin Ear",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 13790,
+         "name": "Left Goblin Ear",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Captain Bosec takes one to four ears at once and pays coin, experience and the five factions for each."
+   }
+  },
+  {
+   "id": "wiki:The_Bloody_Shank",
+   "bucket": "MATCHED",
+   "title": "The Bloody Shank",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Bloody_Shank",
+   "wiki_revision": 365142,
+   "start_zones": [
+    "highkeep"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty",
+    "rivervale"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 18,
+   "min_level_text": "18",
+   "classes": "Rogue",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Bronin Higginsbot",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Captain Boshinko",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Shayde Higginsbot",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Slaythe",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bloody Shank",
+     "db_ids": [
+      13110
+     ]
+    },
+    {
+     "name": "Scouts Blade",
+     "db_ids": [
+      7321
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Halfling Head",
+     "db_ids": [
+      12148,
+      13111,
+      13890,
+      14124,
+      14141
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "DeepPockets",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Highpass Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      332
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "Merchants of Highpass",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      331
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Bloody Shank"
+   ],
+   "scripts": [
+    {
+     "path": "highkeep/Captain_Boshinko.lua",
+     "npc": "Captain Boshinko",
+     "dialogue_overlap": 0.91,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 13111,
+         "name": "Halfling Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2314,
+         "name": "Bearskin Gloves",
+         "random": true
+        },
+        {
+         "id": 2314,
+         "name": "Bearskin Gloves",
+         "random": true
+        },
+        {
+         "id": 2314,
+         "name": "Bearskin Gloves",
+         "random": true
+        },
+        {
+         "id": 7321,
+         "name": "Scouts Blade",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 332,
+         "name": "Highpass Guards",
+         "value": 25
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 25
+        },
+        {
+         "id": 331,
+         "name": "Merchants of Highpass",
+         "value": 25
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": 25
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 25
+        }
+       ],
+       "exp": 250,
+       "gives_coin": {
+        "platinum": 4
+       },
+       "faction_gate": [
+        "< 5"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "misty/Bronin_Higginsbot.pl",
+     "npc": "Bronin Higginsbot",
+     "dialogue_overlap": 0.73,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head."
+   }
+  },
+  {
+   "id": "wiki:Thex_Dagger_Quest",
+   "bucket": "WIKI_ONLY",
+   "title": "Thex Dagger Quest",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_has_other_handins"
+   },
+   "wiki_page": "Thex_Dagger_Quest",
+   "wiki_revision": 405947,
+   "start_zones": [
+    "highkeep"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "felwithea",
+    "felwitheb"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Inkeeper Freegraze",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "felwithea"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Princess Lenya",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Tearon Bleanix",
+     "roles": [
+      "giver",
+      "mentioned"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tolon Nurbyte",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "A Sealed Letter (Thex Dagger Quest)",
+     "db_ids": []
+    },
+    {
+     "name": "Tearon's Bracer",
+     "db_ids": [
+      13108,
+      13112
+     ]
+    },
+    {
+     "name": "Thex Dagger",
+     "db_ids": [
+      13353
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "A Sealed Letter",
+     "db_ids": [
+      1717,
+      12270,
+      18174,
+      18802,
+      18805,
+      18806,
+      18807,
+      18814,
+      18817,
+      18820,
+      18833,
+      18839
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "Mayong Mistmoore",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      285
+     ]
+    },
+    {
+     "name": "Ring of Scale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      304
+     ]
+    },
+    {
+     "name": "King Aythox Thex",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      5021
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Anti-Mage",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5002
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Not implemented. The wiki says this quest was removed in October 1999, before this server's 2001 era; the later Princess Lenya quest uses the same NPCs."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "felwithea/#Tolon_Nurbyte.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "highkeep/Tearon_Bleanix.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Inkeeper Freegraze",
+    "Princess Lenya"
+   ]
+  },
+  {
+   "id": "repo:highkeep/Lislia_Goldtune",
+   "bucket": "REPO_ONLY",
+   "title": "Lislia Goldtune (highkeep)",
+   "script": "highkeep/Lislia_Goldtune.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Lislia_Goldtune",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 6036,
+     "name": "Lislia_Goldtune",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 18,
+     "requires": [
+      {
+       "id": 18152,
+       "name": "Pouch of Mail (Highpass)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 5
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 5
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -15
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -15
+      }
+     ],
+     "exp": 200,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    },
+    {
+     "line": 18,
+     "requires": [
+      {
+       "id": 18156,
+       "name": "Pouch of Mail (Highpass)",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 284,
+       "name": "League of Antonican Bards",
+       "value": 5
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 5
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -15
+      },
+      {
+       "id": 285,
+       "name": "Mayong Mistmoore",
+       "value": -15
+      }
+     ],
+     "exp": 200,
+     "gives_coin": {
+      "gold": "variable"
+     }
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos and from Freeport and pays for it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Tarn_Visilin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Eye_of_Stormhammer",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Assistant_Kiolna.lua",
+    "highkeep/Jail_Clerk_Maryl.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:High_Guard_Battlestaff",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Bank_Clerk_Jaylin.lua",
+    "highkeep/Lady_McCabe.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Incandescent_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Tarn_Visilin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Library_Book",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Ran_Flamespinner.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Princess_Lenya_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Guard_Mytin.lua",
+    "highkeep/Mistress_Anna.lua",
+    "highkeep/Tearon_Bleanix.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rod_of_Insidious_Glamour_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Tarn_Visilin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Scout_Blade",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Fenn_Kaedrick.pl",
+    "highkeep/Jail_Clerk_Maryl.lua",
+    "highkeep/Rodrick_Marslett.lua",
+    "highkeep/Xentil_Herkanon.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Testament_of_Vanear_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Ran_Flamespinner.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Bridge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Purchin_Oddsbot.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Lottery_Ticket",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Jail_Clerk_Maryl.lua",
+    "highkeep/Treasurer_Lynn.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Sword_of_Nobility",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Zimel's_Blades_(SoulFire)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highkeep/Assistant_Kiolna.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "highkeep/Aeris_Greymalkyn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Aeris Greymalkyn",
+   "npcs": [
+    {
+     "id": 6063,
+     "name": "Aeris_Greymalkyn",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Assistant_Kiolna.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Assistant Kiolna",
+   "npcs": [
+    {
+     "id": 6057,
+     "name": "Assistant_Kiolna",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 23
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12143,
+     12193,
+     13323,
+     18936
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Eye_of_Stormhammer",
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "highkeep/Bank_Clerk_Jaylin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bank Clerk Jaylin",
+   "npcs": [
+    {
+     "id": 6059,
+     "name": "Bank_Clerk_Jaylin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "High_Guard_Battlestaff"
+   ]
+  },
+  {
+   "path": "highkeep/Captain_Bosec.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Bosec",
+   "npcs": [
+    {
+     "id": 6034,
+     "name": "Captain_Bosec",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 42
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 51
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "goblin",
+    "hail",
+    "pickclaw"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     329,
+     330,
+     331,
+     332
+    ],
+    "item_ids": [
+     13790
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Left_Goblin_Ears"
+   ]
+  },
+  {
+   "path": "highkeep/Captain_Boshinko.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Boshinko",
+   "npcs": [
+    {
+     "id": 6042,
+     "name": "Captain_Boshinko",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 43
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 52
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "about the job",
+    "bounty hunter you requested",
+    "hail",
+    "like to know more",
+    "reputation"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     329,
+     330,
+     331,
+     332
+    ],
+    "item_ids": [
+     2314,
+     7321,
+     13110,
+     13111
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 2,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Bloody_Shank"
+   ]
+  },
+  {
+   "path": "highkeep/Carson_McCabe.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Carson McCabe",
+   "npcs": [
+    {
+     "id": 6181,
+     "name": "Carson_McCabe",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Dealer_Shonta.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dealer Shonta",
+   "npcs": [
+    {
+     "id": 6064,
+     "name": "Dealer_Shonta",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Dyrna_Nlith.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dyrna Nlith",
+   "npcs": [
+    {
+     "id": 6047,
+     "name": "Dyrna_Nlith",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6134,
+     "name": "Dyrna_Nlith",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Fenn_Kaedrick.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Fenn Kaedrick",
+   "npcs": [
+    {
+     "id": 6185,
+     "name": "Fenn_Kaedrick",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "xentil herkanon"
+   ],
+   "refs": {
+    "item_ids": [
+     12185
+    ],
+    "npc_ids": [
+     6186,
+     6187,
+     6188
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::delglobal": 1,
+    "quest::depop": 2,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::setglobal": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 2,
+    "quest::unique_spawn": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Scout_Blade"
+   ]
+  },
+  {
+   "path": "highkeep/Flayer_Hopkins.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Flayer Hopkins",
+   "npcs": [
+    {
+     "id": 6048,
+     "name": "Flayer_Hopkins",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Grex.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Grex",
+   "npcs": [
+    {
+     "id": 6188,
+     "name": "Grex",
+     "level": 11,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Anleal.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Anleal",
+   "npcs": [
+    {
+     "id": 6011,
+     "name": "Guard_Anleal",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6130,
+     "name": "Guard_Anleal",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6163,
+     "name": "Guard_Anleal",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Antilles.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Antilles",
+   "npcs": [
+    {
+     "id": 6024,
+     "name": "Guard_Antilles",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6100,
+     "name": "Guard_Antilles",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6162,
+     "name": "Guard_Antilles",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Bach.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Bach",
+   "npcs": [
+    {
+     "id": 6081,
+     "name": "Guard_Bach",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6114,
+     "name": "Guard_Bach",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Bicker.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Bicker",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Blayle.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Blayle",
+   "npcs": [
+    {
+     "id": 6002,
+     "name": "Guard_Blayle",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Bolton.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Bolton",
+   "npcs": [
+    {
+     "id": 6033,
+     "name": "Guard_Bolton",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6118,
+     "name": "Guard_Bolton",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6155,
+     "name": "Guard_Bolton",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Bonner.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Bonner",
+   "npcs": [
+    {
+     "id": 6025,
+     "name": "Guard_Bonner",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6101,
+     "name": "Guard_Bonner",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Chin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Chin",
+   "npcs": [
+    {
+     "id": 6031,
+     "name": "Guard_Chin",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Chopin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Chopin",
+   "npcs": [
+    {
+     "id": 6090,
+     "name": "Guard_Chopin",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6125,
+     "name": "Guard_Chopin",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6164,
+     "name": "Guard_Chopin",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Clyzen.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Clyzen",
+   "npcs": [
+    {
+     "id": 6026,
+     "name": "Guard_Clyzen",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6102,
+     "name": "Guard_Clyzen",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6161,
+     "name": "Guard_Clyzen",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Diff.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Diff",
+   "npcs": [
+    {
+     "id": 6085,
+     "name": "Guard_Diff",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6145,
+     "name": "Guard_Diff",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Dister.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Dister",
+   "npcs": [
+    {
+     "id": 6122,
+     "name": "Guard_Dister",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6165,
+     "name": "Guard_Dister",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Drugan.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Drugan",
+   "npcs": [
+    {
+     "id": 6009,
+     "name": "Guard_Drugan",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6112,
+     "name": "Guard_Drugan",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Duras.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Duras",
+   "npcs": [
+    {
+     "id": 6006,
+     "name": "Guard_Duras",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6110,
+     "name": "Guard_Duras",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6151,
+     "name": "Guard_Duras",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Dwight.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Dwight",
+   "npcs": [
+    {
+     "id": 6012,
+     "name": "Guard_Dwight",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6160,
+     "name": "Guard_Dwight",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Folton.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Folton",
+   "npcs": [
+    {
+     "id": 6003,
+     "name": "Guard_Folton",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6105,
+     "name": "Guard_Folton",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Gechop.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Gechop",
+   "npcs": [
+    {
+     "id": 6023,
+     "name": "Guard_Gechop",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Golgon.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Golgon",
+   "npcs": [
+    {
+     "id": 6001,
+     "name": "Guard_Golgon",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6107,
+     "name": "Guard_Golgon",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Handy.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Handy",
+   "npcs": [
+    {
+     "id": 6032,
+     "name": "Guard_Handy",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6171,
+     "name": "Guard_Handy",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Heltch.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Heltch",
+   "npcs": [
+    {
+     "id": 6000,
+     "name": "Guard_Heltch",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6106,
+     "name": "Guard_Heltch",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Jaxon.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Jaxon",
+   "npcs": [
+    {
+     "id": 6022,
+     "name": "Guard_Jaxon",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6099,
+     "name": "Guard_Jaxon",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Kheb.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Kheb",
+   "npcs": [
+    {
+     "id": 6018,
+     "name": "Guard_Kheb",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6170,
+     "name": "Guard_Kheb",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Kovan.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Kovan",
+   "npcs": [
+    {
+     "id": 6035,
+     "name": "Guard_Kovan",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6123,
+     "name": "Guard_Kovan",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Lancel.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Lancel",
+   "npcs": [
+    {
+     "id": 6007,
+     "name": "Guard_Lancel",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6154,
+     "name": "Guard_Lancel",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Lorton.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Lorton",
+   "npcs": [
+    {
+     "id": 6113,
+     "name": "Guard_Lorton",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Mytin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Mytin",
+   "npcs": [
+    {
+     "id": 6021,
+     "name": "Guard_Mytin",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6115,
+     "name": "Guard_Mytin",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6159,
+     "name": "Guard_Mytin",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Princess_Lenya_(Quest)"
+   ]
+  },
+  {
+   "path": "highkeep/Guard_Onto.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Onto",
+   "npcs": [
+    {
+     "id": 6030,
+     "name": "Guard_Onto",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6127,
+     "name": "Guard_Onto",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Qanyl.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Qanyl",
+   "npcs": [
+    {
+     "id": 6020,
+     "name": "Guard_Qanyl",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6128,
+     "name": "Guard_Qanyl",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6166,
+     "name": "Guard_Qanyl",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Queztin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Queztin",
+   "npcs": [
+    {
+     "id": 6027,
+     "name": "Guard_Queztin",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6103,
+     "name": "Guard_Queztin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6148,
+     "name": "Guard_Queztin",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Rance.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Rance",
+   "npcs": [
+    {
+     "id": 6005,
+     "name": "Guard_Rance",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6109,
+     "name": "Guard_Rance",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6152,
+     "name": "Guard_Rance",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Ruan.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Ruan",
+   "npcs": [
+    {
+     "id": 6004,
+     "name": "Guard_Ruan",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6129,
+     "name": "Guard_Ruan",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Sintra.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Sintra",
+   "npcs": [
+    {
+     "id": 6019,
+     "name": "Guard_Sintra",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6121,
+     "name": "Guard_Sintra",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Sydl.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Sydl",
+   "npcs": [
+    {
+     "id": 6013,
+     "name": "Guard_Sydl",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6131,
+     "name": "Guard_Sydl",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6158,
+     "name": "Guard_Sydl",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Wextr.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Wextr",
+   "npcs": [
+    {
+     "id": 6083,
+     "name": "Guard_Wextr",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6108,
+     "name": "Guard_Wextr",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6177,
+     "name": "Guard_Wextr",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Xantar.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Xantar",
+   "npcs": [
+    {
+     "id": 6079,
+     "name": "Guard_Xantar",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6117,
+     "name": "Guard_Xantar",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6178,
+     "name": "Guard_Xantar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Guard_Yeltin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Guard Yeltin",
+   "npcs": [
+    {
+     "id": 6084,
+     "name": "Guard_Yeltin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6104,
+     "name": "Guard_Yeltin",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Isabella_Cellus.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Isabella Cellus",
+   "npcs": [
+    {
+     "id": 6082,
+     "name": "Isabella_Cellus",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6092,
+     "name": "Isabella_Cellus",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6167,
+     "name": "Isabella_Cellus",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Jail_Clerk_Maryl.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jail Clerk Maryl",
+   "npcs": [
+    {
+     "id": 6058,
+     "name": "Jail_Clerk_Maryl",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 23
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "fenn kaedrick",
+    "hail",
+    "highpass lottery"
+   ],
+   "refs": {
+    "item_ids": [
+     17927,
+     18935
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Eye_of_Stormhammer",
+    "Scout_Blade",
+    "The_Lottery_Ticket"
+   ]
+  },
+  {
+   "path": "highkeep/Lady_McCabe.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Lady McCabe",
+   "npcs": [
+    {
+     "id": 6067,
+     "name": "Lady_McCabe",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "battle staff",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "High_Guard_Battlestaff"
+   ]
+  },
+  {
+   "path": "highkeep/Lartin.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Lartin",
+   "npcs": [
+    {
+     "id": 6187,
+     "name": "Lartin",
+     "level": 11,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Lislia_Goldtune.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lislia Goldtune",
+   "npcs": [
+    {
+     "id": 6036,
+     "name": "Lislia_Goldtune",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 32
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 38
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "I am interested in delivering mail",
+    "deliver to freeport",
+    "deliver to qeynos",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     281,
+     284,
+     285,
+     304
+    ],
+    "item_ids": [
+     18152,
+     18154,
+     18156,
+     18164
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Lozani.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lozani",
+   "npcs": [
+    {
+     "id": 6029,
+     "name": "Lozani",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 38
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 44
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "apprentice cantrips",
+    "hail",
+    "oracle scroll",
+    "orc oracles"
+   ],
+   "refs": {
+    "faction_ids": [
+     238,
+     239,
+     255,
+     288,
+     333
+    ],
+    "item_ids": [
+     13225,
+     13360,
+     13845,
+     15042,
+     15200,
+     15226,
+     15246,
+     15276
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Illegible_Scrolls"
+   ]
+  },
+  {
+   "path": "highkeep/Lucky_the_Beggar.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Lucky the Beggar",
+   "npcs": [
+    {
+     "id": 6010,
+     "name": "Lucky_the_Beggar",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6157,
+     "name": "Lucky_the_Beggar",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Merchant_Dominik.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Merchant Dominik",
+   "npcs": [
+    {
+     "id": 6050,
+     "name": "Merchant_Dominik",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Mistress_Anna.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Mistress Anna",
+   "npcs": [
+    {
+     "id": 6068,
+     "name": "Mistress_Anna",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 20
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "carson mccabe",
+    "hail",
+    "highpass hussy",
+    "princess lenya",
+    "sent by someone else",
+    "who is lady mccabe",
+    "working for lady mccabe"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.attack": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Princess_Lenya_(Quest)"
+   ]
+  },
+  {
+   "path": "highkeep/Osargen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Osargen",
+   "npcs": [
+    {
+     "id": 6051,
+     "name": "Osargen",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Princess_Lenia.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Princess Lenia",
+   "npcs": [
+    {
+     "id": 6046,
+     "name": "Princess_Lenia",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6135,
+     "name": "Princess_Lenia",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6172,
+     "name": "Princess_Lenia",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Purchin_Oddsbot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Purchin Oddsbot",
+   "npcs": [
+    {
+     "id": 6074,
+     "name": "Purchin_Oddsbot",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "The_Bridge"
+   ]
+  },
+  {
+   "path": "highkeep/Ran_Flamespinner.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Ran Flamespinner",
+   "npcs": [
+    {
+     "id": 6066,
+     "name": "Ran_Flamespinner",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "testament of vanear"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Library_Book",
+    "Testament_of_Vanear_Quest"
+   ]
+  },
+  {
+   "path": "highkeep/Rodrick_Marslett.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Rodrick Marslett",
+   "npcs": [
+    {
+     "id": 6056,
+     "name": "Rodrick_Marslett",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 19
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "fenn kaedrick",
+    "guard",
+    "hail",
+    "teir'dal"
+   ],
+   "refs": {
+    "npc_ids": [
+     6185
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Scout_Blade"
+   ]
+  },
+  {
+   "path": "highkeep/Starr_DreamSpinner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Starr DreamSpinner",
+   "npcs": [
+    {
+     "id": 6140,
+     "name": "Starr_DreamSpinner",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Storm_Dragonchaser.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Storm Dragonchaser",
+   "npcs": [
+    {
+     "id": 6141,
+     "name": "Storm_Dragonchaser",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Tarn_Visilin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tarn Visilin",
+   "npcs": [
+    {
+     "id": 6061,
+     "name": "Tarn_Visilin",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     416,
+     5031
+    ],
+    "item_ids": [
+     2355,
+     10019,
+     10086,
+     10087,
+     10790,
+     10791
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Coin_of_Tash_(Tashania)",
+    "Incandescent_Armor_Quests",
+    "Rod_of_Insidious_Glamour_Quest"
+   ]
+  },
+  {
+   "path": "highkeep/Tearon_Bleanix.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tearon Bleanix",
+   "npcs": [
+    {
+     "id": 6078,
+     "name": "Tearon_Bleanix",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 35
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "all is not bright above the clouds",
+    "hail",
+    "princess lenya thex"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     279,
+     5002
+    ],
+    "item_ids": [
+     9312,
+     12267,
+     13108,
+     13109
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Princess_Lenya_(Quest)"
+   ]
+  },
+  {
+   "path": "highkeep/Treasurer_Lynn.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Treasurer Lynn",
+   "npcs": [
+    {
+     "id": 6077,
+     "name": "Treasurer_Lynn",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "highpass lottery",
+    "last season"
+   ],
+   "refs": {
+    "item_ids": [
+     12261,
+     12266,
+     12267
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Lottery_Ticket"
+   ]
+  },
+  {
+   "path": "highkeep/Tyrana_Slil.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tyrana Slil",
+   "npcs": [
+    {
+     "id": 6044,
+     "name": "Tyrana_Slil",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6132,
+     "name": "Tyrana_Slil",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/Xentil_Herkanon.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Xentil Herkanon",
+   "npcs": [
+    {
+     "id": 6186,
+     "name": "Xentil_Herkanon",
+     "level": 12,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 17
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 25
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 31
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     6187,
+     6188
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1,
+    "eq.signal": 4,
+    "eq.stop_timer": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Scout_Blade"
+   ]
+  },
+  {
+   "path": "highkeep/a_Pickclaw_seer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Pickclaw seer",
+   "npcs": [
+    {
+     "id": 6038,
+     "name": "a_Pickclaw_seer",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6039,
+     "name": "a_Pickclaw_seer",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_Pickclaw_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Pickclaw warrior",
+   "npcs": [
+    {
+     "id": 6037,
+     "name": "a_Pickclaw_warrior",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6041,
+     "name": "a_Pickclaw_warrior",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_crazed_goblin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a crazed goblin",
+   "npcs": [
+    {
+     "id": 6097,
+     "name": "a_crazed_goblin",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6116,
+     "name": "a_crazed_goblin",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_goblin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a goblin",
+   "npcs": [
+    {
+     "id": 6087,
+     "name": "a_goblin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_goblin_thief.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a goblin thief",
+   "npcs": [
+    {
+     "id": 6040,
+     "name": "a_goblin_thief",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6144,
+     "name": "a_goblin_thief",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6150,
+     "name": "a_goblin_thief",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6176,
+     "name": "a_goblin_thief",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_guard.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "a guard",
+   "npcs": [
+    {
+     "id": 6014,
+     "name": "a_guard",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6015,
+     "name": "a_guard",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6016,
+     "name": "a_guard",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6017,
+     "name": "a_guard",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6175,
+     "name": "a_guard",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_kitchen_drudge.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kitchen drudge",
+   "npcs": [
+    {
+     "id": 6071,
+     "name": "a_kitchen_drudge",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6072,
+     "name": "a_kitchen_drudge",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6073,
+     "name": "a_kitchen_drudge",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6136,
+     "name": "a_kitchen_drudge",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6137,
+     "name": "a_kitchen_drudge",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6173,
+     "name": "a_kitchen_drudge",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6174,
+     "name": "a_kitchen_drudge",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_lady_in_waiting.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lady in waiting",
+   "npcs": [
+    {
+     "id": 6069,
+     "name": "a_lady_in_waiting",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6070,
+     "name": "a_lady_in_waiting",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6133,
+     "name": "a_lady_in_waiting",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6169,
+     "name": "a_lady_in_waiting",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_maid.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a maid",
+   "npcs": [
+    {
+     "id": 6124,
+     "name": "a_maid",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6168,
+     "name": "a_maid",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_noble.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a noble",
+   "npcs": [
+    {
+     "id": 6086,
+     "name": "a_noble",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6089,
+     "name": "a_noble",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6094,
+     "name": "a_noble",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6096,
+     "name": "a_noble",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6142,
+     "name": "a_noble",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6143,
+     "name": "a_noble",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6146,
+     "name": "a_noble",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 15
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_cabalist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw cabalist",
+   "npcs": [
+    {
+     "id": 6088,
+     "name": "a_pickclaw_cabalist",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6138,
+     "name": "a_pickclaw_cabalist",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6147,
+     "name": "a_pickclaw_cabalist",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw guard",
+   "npcs": [
+    {
+     "id": 6098,
+     "name": "a_pickclaw_guard",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6139,
+     "name": "a_Pickclaw_guard",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6156,
+     "name": "a_Pickclaw_guard",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_lookout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw lookout",
+   "npcs": [
+    {
+     "id": 6080,
+     "name": "a_pickclaw_lookout",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6091,
+     "name": "a_pickclaw_lookout",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6095,
+     "name": "a_pickclaw_lookout",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_raider.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw raider",
+   "npcs": [
+    {
+     "id": 6119,
+     "name": "a_pickclaw_raider",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6120,
+     "name": "a_pickclaw_raider",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_spiritist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw spiritist",
+   "npcs": [
+    {
+     "id": 6093,
+     "name": "a_pickclaw_spiritist",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6179,
+     "name": "a_pickclaw_spiritist",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_pickclaw_visionary.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pickclaw visionary",
+   "npcs": [
+    {
+     "id": 6149,
+     "name": "a_pickclaw_visionary",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highkeep/a_prisoner.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "a prisoner",
+   "npcs": [
+    {
+     "id": 6043,
+     "name": "a_prisoner",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6045,
+     "name": "a_prisoner",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6053,
+     "name": "a_prisoner",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6054,
+     "name": "a_prisoner",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6126,
+     "name": "a_prisoner",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "fenn kaedrick"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

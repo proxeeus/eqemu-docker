@@ -1,0 +1,40 @@
+{
+ "zone": "kedge",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Every dead spinereef seahorse has a 6% chance to spawn The Fabled Undertow, level 65, in Undertow's temple. He is above the level cap of 60 and of a later era: his main drop, the Fabled Squallsurge Shawl (68238, 75%), has an id the 2001 client can't see. Delete a_spinereef_seahorse.pl and Undertow.pl; Undertow has his own spawn point.",
+   "cites": [
+    "content/quests/kedge/a_spinereef_seahorse.pl:6",
+    "npc_types:64099",
+    "lootdrop_entries:87368/68238",
+    "server/zone/trilogy_client.cpp:8055"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The same script adds another Undertow at 5% per dead spinereef, even if he is already up, as the 'towss' check that should prevent it is commented out. Undertow also has his own spawn point, so several can be up at once. Removing the two scripts solves this too.",
+   "cites": [
+    "content/quests/kedge/a_spinereef_seahorse.pl:12",
+    "content/quests/kedge/a_spinereef_seahorse.pl:14",
+    "content/quests/kedge/Undertow.pl:7",
+    "spawn2:226280"
+   ]
+  },
+  {
+   "category": "Wiki Discrepancy",
+   "severity": "cosmetic",
+   "text": "Undertow always spawns and returns after 10 minutes. The wiki says 8 hours and 50% with a placeholder. He drops the Blazing Wand of the magician epic.",
+   "cites": [
+    "spawn2:226280",
+    "spawnentry:242846/64087",
+    "lootdrop_entries:1813/10376",
+    "wiki:Undertow"
+   ]
+  }
+ ]
+}

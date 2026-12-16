@@ -1,0 +1,62 @@
+{"zone": "kithicor", "part": 2,
+ "quests": [
+  {"id": "repo:kithicor/player", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Player-side half of two Halloween tasks (212 and 213); it never fires because the tasks, their targets and the quest giver are not in the database.",
+   "verified": [
+    "Tasks 212 and 213 are not in the tasks table, so EVENT_TASK_STAGE_COMPLETE for task 212 can't happen",
+    "Signals 666/667 come from the Halloween spell scripts global/spells/3089.pl and 11658.pl; their targets 20284 and 20286 are not in npc_types",
+    "Reward 87319 has an id above 65535, which the Trilogy client never sees",
+    "rivervale/Laryen_Lycanthrope.pl assigns task 213, but no such NPC exists in npc_types"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Dead holiday-event code: tasks 212 and 213 and the target NPCs 20284 and 20286 don't exist, and the client has no task window. The file can be removed.",
+     "cites": ["content/quests/kithicor/player.pl:2", "content/quests/kithicor/player.pl:12", "tasks:212 absent", "tasks:213 absent", "npc_types:20284 absent", "npc_types:20286 absent", "content/quests/global/spells/3089.pl:8"]},
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "The reward, Crystallized Candy Corn 87319, can't be seen by the Trilogy client (id above 65535).",
+     "cites": ["content/quests/kithicor/player.pl:3", "items:87319"]}
+   ],
+   "fixes": []},
+  {"id": "wiki:The_Orc_Impaler", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:lfaydark"],
+   "summary": "Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained.",
+   "verified": [
+    "Morin_Shadowbane (npc 20071), Bryn_Fynndel (57075) and Glidara_Myllar (57058) always spawn: spawn2 599, 10375, 10351",
+    "Shadowed Code Book 20636 drops 100% from Shadowman_Leader 57125 (spawn2 45636-45638, 16% each)",
+    "Ghoul Boss' Log Book 20637 drops 22% from ghoul_boss 57107 and 57111 (spawn2 10318, 10285)",
+    "Quest items 20635, 20638, 20639, 20640 and reward 7330 exist, fit the client, and no script or table gives them",
+    "Orc Impaler 7330 stats match the wiki; its only extra race is the Drakkin bit",
+    "Bryn and Glidara have no EVENT_ITEM, so the no-drop books come back to the player"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "Bryn Fynndel has only combat and death lines. He doesn't answer 'Morin sent me', and takes neither the code book 20636 nor the orders 20639, so the Warning to Glidara 20635 and the Orc Impaler 7330 are never given.",
+     "cites": ["content/quests/lfaydark/Bryn_Fynndel.lua:1", "content/quests/lfaydark/Bryn_Fynndel.lua:7", "items:20635", "items:7330", "wiki:The_Orc_Impaler"]},
+    {"category": "Script", "severity": "blocks",
+     "text": "Glidara Myllar has no script at all. She should trade the warning 20635 for her ring 20640, and the ring with the log book 20637 for the sealed log book 20638.",
+     "cites": ["npc_types:57058", "items:20640", "items:20638", "wiki:The_Orc_Impaler"]},
+    {"category": "Script", "severity": "blocks",
+     "text": "Morin's hand-in of the sealed log book 20638 is commented out, with 0000 as the id of the orders. The item is 20639, Orders for Bryn.",
+     "cites": ["content/quests/kithicor/Morin_Shadowbane.pl:31", "content/quests/kithicor/Morin_Shadowbane.pl:33", "items:20639"]},
+    {"category": "Script", "severity": "degrades",
+     "text": "Morin sends the player to Bryn only on the words 'another service', and none of his lines mention them.",
+     "cites": ["content/quests/kithicor/Morin_Shadowbane.pl:14", "content/quests/kithicor/Morin_Shadowbane.pl:22", "content/quests/kithicor/Morin_Shadowbane.pl:27"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The quest page says Glidara appears when Bryn gets the code book. Here she is always up, as the wiki's own page for her suggests (6:40 respawn).",
+     "cites": ["spawn2:10351", "wiki:The_Orc_Impaler", "wiki:Glidara_Myllar"]}
+   ],
+   "fixes": [
+    {"text": "Add these handlers to Bryn's file and keep the two that are there. Dialogue is from the wiki. The wiki gives experience for the orders but no amount: replace the 0 in the last QuestReward when the amount is decided.",
+     "file": "content/quests/lfaydark/Bryn_Fynndel.lua",
+     "code": "function event_say(e)\n\tif e.message:findi(\"morin sent me\") then\n\t\te.self:Say(\"Morin Shadowbane, the great ranger, sent you to assist us? A strong ranger you must be if he has sent you personally. There is a great evil shaking the land, and it has spread its tendrils into Kithicor Forest. We believe the [shadowed men] are involved with this, somehow.\");\n\telseif e.message:findi(\"shadowed men\") then\n\t\te.self:Say(\"The shadowed men have recently begun to appear with vile purposes unknown to us. Their leader wanders these woods with a contingent of guards. Bring us his code book, and we may learn more of their plans.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif item_lib.check_turn_in(e.trade, {item1 = 20636}) then\n\t\te.self:Say(\"Excellent work, \" .. e.other:GetCleanName() .. \"! According to these codes, it seems the Ghoul Boss has been alerted to our probes now that his messenger is missing. We have a scout, Glidara Myllar, that may be in danger. Give her this note as soon as you can, she is in grave danger!\");\n\t\te.other:QuestReward(e.self,0,0,0,0,20635,0); -- Warning to Glidara\n\telseif item_lib.check_turn_in(e.trade, {item1 = 20639}) then\n\t\te.self:Say(\"The vile Ghoul Boss has been defeated! My new orders state to arm you with our finest weaponry. Take this, the mighty Orc Impaler. Safe journeys, brave adventurer.\");\n\t\te.other:QuestReward(e.self,0,0,0,0,7330,0); -- Orc Impaler; last value is exp\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Add a script for Glidara. Dialogue is from the wiki.",
+     "file": "content/quests/lfaydark/Glidara_Myllar.lua", "new": true,
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif item_lib.check_turn_in(e.trade, {item1 = 20635}) then\n\t\te.self:Say(\"So the Ghoul Boss knows of our inquiries? I fear that villain not! In fact, we must find out how much information he has received. Invade the undead ruins nearby and retrieve his log. Take this ring, it will protect you from his spells. Return my ring with his log book and we will hopefully crack the mystery of Kithicor.\");\n\t\te.other:QuestReward(e.self,0,0,0,0,20640,0); -- Glidara's Ring\n\telseif item_lib.check_turn_in(e.trade, {item1 = 20640, item2 = 20637}) then\n\t\te.self:Say(\"Daring work, \" .. e.other:GetCleanName() .. \". I have imprinted my seal on this log so that only Morin may open it. Deliver the log to Morin.\");\n\t\te.other:QuestReward(e.self,0,0,0,0,20638,0); -- Sealed Ghoul Boss' Log Book\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Replace the commented lines 31-34 with the live hand-in. The wiki also gives experience here without an amount: add quest::exp(<amount>) when it is decided.",
+     "file": "content/quests/kithicor/Morin_Shadowbane.pl",
+     "code": " elsif(plugin::check_handin(\\%itemcount, 20638 => 1)){\n  quest::say(\"We meet again, $name. This log reveals much of the machinations of our dark oppressors, but not enough. Deliver these orders to Bryn in Lesser Faydark, and he will provide you with another weapon to aid in our defense of Kithicor.\");\n  quest::summonitem(20639); #Orders for Bryn\n }"},
+    {"text": "Lead the player to the keyword after both sword hand-ins: add this line after lines 22 and 27. The wording is new; the wiki doesn't have Morin's original line.",
+     "file": "content/quests/kithicor/Morin_Shadowbane.pl",
+     "code": "  quest::say(\"Should you wish to aid us further, there is [another service] you could perform.\");"}
+   ]}
+ ],
+ "zone_issues": []}

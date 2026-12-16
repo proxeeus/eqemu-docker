@@ -1,0 +1,380 @@
+{
+ "zone": "cabeast",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:cabeast/#Prime_Patriarch_Vuzx",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Beastlord guildmaster with the newbie tunic, the Patriarch's armor and Claw of the Cub: every hand-in works, but the class is from after this client.",
+   "verified": [
+    "#Prime_Patriarch_Vuzx (npc 106084, class 34, Beastlord guildmaster) spawns: spawn2 16223",
+    "The seven hand-ins at lines 29-77 use check_handin and return wrong items at line 86",
+    "All ingredients drop from spawned NPCs (12686, 13099, 13849, 12441, 14599, 12432, 8999, 12409, 12431, 12428, 12727); note 18848 is the Beastlord starting item",
+    "The rewards 7827-7831, 13577 and 48045 exist, have ids below 65536 and are Beastlord only"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: Beastlord isn't a class of the 2001 client (its tables stop at class 14), and every reward is Beastlord only. The NPC can be removed, or kept if Beastlords are wanted.",
+     "cites": [
+      "server/zone/trilogy_client.cpp:591",
+      "items:7827",
+      "npc_types:106084"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The text for the tattered note is a stand-in: the script says the proper text is still needed.",
+     "cites": [
+      "content/quests/cabeast/#Prime_Patriarch_Vuzx.pl:78"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Crusader's_Tests",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:kurn",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:firiona",
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:droga",
+    "CROSS_ZONE:chardok",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:karnor",
+    "CROSS_ZONE:charasis"
+   ],
+   "summary": "All nine khukris can be earned from start to finish, but Azeal never kneels, the second use of Dalnir's mirror spawns the wrong NPC and two faction rewards are wrong.",
+   "verified": [
+    "Tests 0-3: note 18205 -> 5120; 12381+5120 -> 5121; 12382+5121 -> 5122; 12401+5122 -> 5123. Recipes 9135 and 9136 match their bags, and all ten pages (18220-18229) have a source",
+    "Test 4: #a_forest_giant (npc 79128, spawn2 24878) spawns #an_Iksar_knight 79112, who takes 12492+12493+12494+6026 -> 12496; 12496+5123 -> 5124",
+    "Test 5: an_Iksar_crusader (106136, spawn2 226316) -> Coin 12691 -> Tracker_Azeal_ 84028 (spawned at 21:00) -> Hero_Goxnok 84319 on grid 215 -> spy 84410 (Tome 1729, 100%) -> #Hero_Goxnok 84411 (copy 1730, 100%)",
+    "Test 6: dagger 7324 can be made (recipe 9382, judged under Visceral Dagger); 7324+5125 -> 5126",
+    "Test 7: scrolls 12715-12720 drop (V 22% from 59019; VI always from librarian 59093, 33% of spawn2 11809 every 640 s), three keys -> needle 12714 from an_enslaved_iksar (81291), recipe 9709 in the contraption (object 211, 10 slots); 18051+5126 -> 5128",
+    "Test 8: 3887 -> 3895 -> 3892 -> golem 93304 -> 3886 (100%) -> 3893 -> 18320; 3889 -> Haggle Baron 104078 -> 3890; recipes 9712 and 9713 in Dalnir's forge (object 535) -> Greenmist 5127; Hammer 3891 always drops from 85188",
+    "Inference: Piza`tak and Kino stand among 27 other library spawns in chardok; that this room exists in the 2001 client's map wasn't checked"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Using the Cracked Mirror again spawns The Kly (104075), a sarnak, instead of Haggle Baron Dalnir (104078). The Baron tells the player to come back this way, so it fails whenever the first Baron is gone.",
+     "cites": [
+      "content/quests/dalnir/a_tormented_tradesman.pl:22",
+      "content/quests/dalnir/Haggle_Baron_Dalnir.pl:5",
+      "npc_types:104075"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tracker Azeal never kneels, the sign the player is told to watch for: the script asks for 'crouch', which SetAnim doesn't know, so he stands. The Coin is accepted anyway.",
+     "cites": [
+      "content/quests/firiona/Tracker_Azeal_.pl:39",
+      "content/plugins/anim.pl:84",
+      "content/quests/cabeast/an_Iksar_crusader.pl:23"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Librarian Zimor raises Crusaders of Greenmist (442) in both hand-ins where the wiki has Brood of Kotiz (443). Hierophant Oxyn does the same for the ore where the wiki has Scaled Mystics (445).",
+     "cites": [
+      "content/quests/cabeast/Librarian_Zimor.pl:15",
+      "content/quests/cabeast/Librarian_Zimor.pl:23",
+      "content/quests/cabeast/Hierophant_Oxyn.pl:57",
+      "faction_list:443",
+      "faction_list:445",
+      "wiki:Crusader's_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lord Qyzar says the 'You disappoint me' and 'I am saddened by your failure' lines on successful hand-ins.",
+     "cites": [
+      "content/quests/cabeast/Lord_Qyzar.pl:39",
+      "content/quests/cabeast/Lord_Qyzar.pl:50"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "[matter of betrayal] spawns NPC 106301, which doesn't exist. Harmless: an_Iksar_crusader (106136) always stands in the lower temple.",
+     "cites": [
+      "content/quests/cabeast/Lord_Qyzar.pl:21",
+      "npc_types:106301 absent",
+      "spawn2:226316"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Each morning the patrolling Azeal spawns a new Tracker Azeal although the normal spawn has already come back, so one more is added per unused night while the zone stays up.",
+     "cites": [
+      "content/quests/firiona/Tracker_Azeal_.pl:30",
+      "content/quests/firiona/Tracker_Azeal.pl:21",
+      "spawn2:19265"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Drusella Sathir drops either the Mirror of Self-loathing (51%) or the Spirit Wracked Urn; the wiki says she always has the mirror. Scroll V drops 22%; the wiki has 35%.",
+     "cites": [
+      "lootdrop_entries:4068/3889",
+      "lootdrop_entries:4068/6477",
+      "wiki:Drusella_Sathir",
+      "loottable_entries:87695/87711",
+      "wiki:A_Dark_Librarian"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki dates the last test (Crusaders of Greenmist) to the Chardok revamp of late 2001, after this client. It works here without the revamp.",
+     "cites": [
+      "wiki:Crusader's_Tests",
+      "wiki:Loremaster_Piza`tak"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names a minimum faction of 'amiable?', with a question mark. The scripts have no faction check.",
+     "cites": [
+      "wiki:Crusader's_Tests",
+      "content/quests/cabeast/Lord_Gikzic.pl:24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Spawn the Haggle Baron for the cracked mirror too (line 22).",
+     "file": "content/quests/dalnir/a_tormented_tradesman.pl",
+     "code": "quest::spawn2(104078,0,0,$x,$y,$z,$h);"
+    },
+    {
+     "text": "Let Azeal kneel. He has to leave the grid first: at its last waypoint the server stands him up again on every tick.",
+     "file": "content/quests/firiona/Tracker_Azeal_.pl",
+     "code": "if($wp == 2)\n{\n\tquest::stop();\n\tplugin::SetAnim(\"kneel\");\n}"
+    },
+    {
+     "text": "Correct the factions: both Zimor hand-ins (lines 15 and 23).",
+     "file": "content/quests/cabeast/Librarian_Zimor.pl",
+     "code": "quest::faction(443,20); # Brood of Kotiz"
+    },
+    {
+     "text": "Correct the faction of the ore hand-in (line 57).",
+     "file": "content/quests/cabeast/Hierophant_Oxyn.pl",
+     "code": "quest::faction(445,20); # Scaled Mystics"
+    },
+    {
+     "text": "Optional: remove the failure lines 39, 40 and 50 and the spawn at line 21.",
+     "file": "content/quests/cabeast/Lord_Qyzar.pl"
+    },
+    {
+     "text": "Optional: remove the morning spawn of 84277 at line 30; spawn2 19265 brings Azeal back by itself.",
+     "file": "content/quests/firiona/Tracker_Azeal_.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Iksar_Prisoner_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:dalnir"
+   ],
+   "summary": "The opening with Drixiv and the Arch Duke works, but the prisoner has no script: he can't be freed, the Greenmist Icon can't be had and the Arch Duke doesn't know it.",
+   "verified": [
+    "Drixiv_Arcut (npc 93091) spawns: spawn2 22273; [bracers] gives note 14791",
+    "14791 -> the Geanik story, [strange Iksar] and [test], Arch_Duke_Xog.pl:29-34 and :55",
+    "an_Iksar_prisoner (npc 104053) spawns: spawn2 17128. content/quests has no script for him",
+    "Serrated Wire 14812 drops 5.17% from a_coerced_dwarf (104019, 104044, 104045, 104049, 104054), which spawn; no script takes it",
+    "Greenmist Icon 14814 exists, but nothing gives or takes it",
+    "The other ending works: Traitor's Heart 14807 (22%) + 2 sapphires -> 14808, Arch_Duke_Xog.pl:60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The Iksar prisoner doesn't answer and doesn't take the Serrated Wire (it comes back as a no-drop item), so the Greenmist Icon can't be obtained.",
+     "cites": [
+      "npc_types:104053",
+      "items:14812",
+      "items:14814",
+      "wiki:Iksar_Prisoner_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Arch Duke Xog has no hand-in for the Greenmist Icon, the end of the quest.",
+     "cites": [
+      "content/quests/cabeast/Arch_Duke_Xog.pl:66",
+      "items:14814",
+      "wiki:Iksar_Prisoner_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the prisoner. Text and the indifferent limit are from the wiki. The wiki doesn't give the experience amount: 500 copies the Arch Duke's note hand-in.",
+     "file": "content/quests/dalnir/an_Iksar_prisoner.pl",
+     "new": true,
+     "code": "sub EVENT_SAY {\n  if($text=~/hail/i) {\n    quest::emote(\"squints at you and gasps when he recognizes notoriety within Iksar society. He scrambles to his feet and says, 'Please, brother! Get me out of these chains so that I may escape back to Cabilis! They intend to coerce me like the others. A more tragic fate no Iksar should endure. I implore you to [help] me!'\");\n  }\n  elsif($text=~/help/i) {\n    quest::say(\"Well some of the brainwashed short ones seem to know much of mechanical devices and such. Perhaps they have a tool that can get me out of these chains. If they have anything that looks useful bring it to me. I'm sure your help will be rewarded once I reach Cabilis.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if($faction <= 5 && plugin::check_handin(\\%itemcount, 14812 => 1)) { #Serrated Wire\n    quest::emote(\"takes the wire and quickly saws through the rusted shackles. He hands you an icon and says as he runs off, 'Show that to the Arch Duke in Cabilis! He will reward you. Now I'm off to escape!'\");\n    quest::summonitem(14814); #Greenmist Icon\n    quest::ding();\n    quest::exp(500);\n    quest::depop_withtimer();\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Take the icon, before the final else at line 75. The wiki gives the text and the two factions as worse, but no amounts: the ones here mirror the Arch Duke's khukri hand-in.",
+     "file": "content/quests/cabeast/Arch_Duke_Xog.pl",
+     "code": "elsif (plugin::check_handin(\\%itemcount, 14814 => 1)) { #Greenmist Icon\n\tquest::emote(\"takes the icon and stares at it. His face twists into a look of disdain and he suddenly throws the icon off the balcony. It lands in the water some distance away. Without even a glance at you he says in disgust, 'You're an idiot, $name. You fit your profession well. Leave my sight.'\");\n\tquest::faction(442,-20); #Crusaders of Greenmist\n\tquest::faction(441,-10); #Legion of Cabilis\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Restraining_Order",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:cabwest",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "The order stops at three signatures: Trooper Inkin and Trooper Ogmire have no hand-in, so Clerk Doval's reward can't be reached.",
+   "verified": [
+    "Clerk_Doval (npc 106122) and all ten troopers spawn; Doval in the daytime (spawn condition 1), Selbat 50% shared with Trooper Larrin",
+    "Signatures 1-3 work: Frogzin 18240 -> 18241, Fryp +Quill 13051 -> 18242, Gummin +Legion Lager 12463 (recipe 1342) -> 18243",
+    "Inkin (83063) should turn 18243 + Skipping Stone 12425 into 18244; his script only has a hail. 12425 drops 22% from a_froglok_skipper",
+    "Ogmire (82022) should turn 18245 into 18246; his script only has a hail",
+    "Nishnish, Ozlot, Roklon, Selbat and Taer have correct hand-ins (18244 -> 18245, 18246 -> 18250), and their items drop",
+    "The order texts Restraint0 to Restraint10 exist in books",
+    "18250 -> The Book of Knowledge 12460 or The Code of Combat 12461, Clerk_Doval.pl:15"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Trooper Inkin doesn't react to the order and has no hand-in, so the fourth signature (18244) doesn't exist.",
+     "cites": [
+      "content/quests/swampofnohope/Trooper_Inkin.pl:1",
+      "items:18244",
+      "items:12425",
+      "wiki:The_Restraining_Order"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Trooper Ogmire doesn't react to the order and has no hand-in, so the sixth signature (18246) doesn't exist.",
+     "cites": [
+      "content/quests/cabwest/Trooper_Ogmire.pl:1",
+      "items:18246",
+      "wiki:The_Restraining_Order"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Stacked items are lost on a wrong hand-in. Teeth, canines and lagers stack to 20, but the refusal branches of Nishnish, Ozlot and Gummin give back one item or none: a stack of two teeth with the order returns only the order.",
+     "cites": [
+      "content/quests/cabeast/Trooper_Nishnish.pl:23",
+      "content/quests/cabeast/Trooper_Nishnish.pl:31",
+      "content/quests/cabwest/Trooper_Ozlot.lua:25",
+      "content/quests/fieldofbone/Trooper_Gummin.pl:41",
+      "items:12465",
+      "items:12670",
+      "items:12463"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Clerk Doval raises Cabilis Residents by 440, the faction's own id. It looks like a typing error; Legion of Cabilis gets 30.",
+     "cites": [
+      "content/quests/cabeast/Clerk_Doval.pl:19"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has about 17 silver 4 copper and four books. The script gives 5 silver and two books: The History of Combat and The Tome of Combat aren't in the items table.",
+     "cites": [
+      "content/quests/cabeast/Clerk_Doval.pl:17",
+      "content/quests/cabeast/Clerk_Doval.pl:18",
+      "wiki:The_Restraining_Order"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Trooper Selbat should replace Trooper Larrin at night. Here they share the spot 50/50 at any hour.",
+     "cites": [
+      "spawnentry:84015/85170",
+      "spawnentry:84015/85007",
+      "wiki:Trooper_Selbat"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Inkin the order. Text and factions are from the wiki; it gives no amounts, so they copy Trooper Nishnish. EVENT_SAY replaces lines 1-4.",
+     "file": "content/quests/swampofnohope/Trooper_Inkin.pl",
+     "code": "sub EVENT_SAY {\n  if($text=~/hail/i) {\n    quest::say(\"Many frogloks in here.  Beware!  They can be a sneaky bunch. I hear tales of a froglok village nearby.\");\n  }\n  if($text=~/sign the restraining order/i) {\n    quest::say(\"I have been expecting this. Oh, well... Can't argue with the Baron or he will have both our heads. Keeping that in mind, I will make you a deal. I will sign the order if you bring me one of those grand skipping stones these frogloks are said to have. Bring me the stone and the order and I shall sign.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 18243 => 1, 12425 => 1)) { #Legion Order (3 signed), Skipping Stone\n    quest::say(\"So smooth. I shall be the skipping stone champion!! Here. You may have my autograph.\");\n    quest::summonitem(18244); #Legion Order (4 signed)\n    quest::faction(441,5); #Legion of Cabilis\n    quest::faction(440,5); #Cabilis Residents\n    quest::faction(445,5); #Scaled Mystics\n    quest::faction(442,5); #Crusaders of Greenmist\n    quest::faction(444,5); #Swift Tails\n    quest::exp(800);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Give Ogmire the order. Text is from the wiki; the experience copies Trooper Frogzin, who also just signs. EVENT_SAY replaces lines 1-4.",
+     "file": "content/quests/cabwest/Trooper_Ogmire.pl",
+     "code": "sub EVENT_SAY {\n  if($text=~/hail/i) {\n    quest::say(\"Greetings, citizen.  Looking for healing or other such services?  If so, then I urge you to seek out the Temple of Terror.  The hierophants will see to it for you.\");\n  }\n  if($text=~/sign the restraining order/i) {\n    quest::say(\"I knew my wicked ways would eventually come to an end. Very well, then. Hand me the legion order and I shall sign it.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 18245 => 1)) { #Legion Order (5 signed)\n    quest::emote(\"signs the order and hands it back to you.\");\n    quest::summonitem(18246); #Legion Order (6 signed)\n    quest::exp(200);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Nishnish: replace the three refusal branches (lines 21-32) with one that only speaks. return_items then gives everything back with its stack size.",
+     "file": "content/quests/cabeast/Trooper_Nishnish.pl",
+     "code": "elsif ($itemcount{18244} || $itemcount{12465}) {\n    quest::say(\"You shall get my signature when I have the legion order and two barracuda teeth.\");\n  }"
+    },
+    {
+     "text": "Gummin: the same for lines 35-42.",
+     "file": "content/quests/fieldofbone/Trooper_Gummin.pl",
+     "code": "elsif ($itemcount{18242} || $itemcount{12463}) {\n    quest::say(\"What?! I need the Legion Lager and the legion order.\");\n  }"
+    },
+    {
+     "text": "Ozlot: replace the three refusal branches (lines 19-29) the same way.",
+     "file": "content/quests/cabwest/Trooper_Ozlot.lua",
+     "code": "else\n\t\te.self:Say(\"I told you that I need two sabertooth kitten canines and the legion order.\");"
+    },
+    {
+     "text": "Optional: lower the Cabilis Residents reward (line 19). The wiki gives no amount; 30 copies the line below it.",
+     "file": "content/quests/cabeast/Clerk_Doval.pl",
+     "code": "quest::faction(440,30); #Cabilis Residents"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Smithy Xzatik offers [work Skyiron] but has no answer to it. The other two keywords work.",
+   "cites": [
+    "content/quests/cabeast/Smithy_Xzatik.pl:3"
+   ]
+  }
+ ]
+}

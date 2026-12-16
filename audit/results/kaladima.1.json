@@ -1,0 +1,633 @@
+{
+ "zone": "kaladima",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Mudtoes",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends the player to ignores the word Mudtoe.",
+   "verified": [
+    "Furtog_Ogrebane (npc 60023) spawns: spawn2 15615",
+    "Glorin_Binfurr (npc 68054) spawns: spawn2 9410",
+    "Boog_Mudtoe (69090, 14% of spawn2 12325) drops head 13316 at 50%; Goob_Mudtoe (69125, always up, spawn2 12339) drops head 13317 at 50%",
+    "The other 50% is Tattered Note 18865 or 18866; both have their text in books",
+    "13316 + 13317 -> Ogre War Maul 6302, factions 312/274/293/290 up and 232 down, kaladima/Furtog_Ogrebane.pl:48"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Glorin gives his Mudtoe answer only to 'fishing spot', which only another dock NPC, Dru Razbind, mentions. Furtog tells the player to ask the dock hands about [Mudtoe], which gets no reply, so the pointer to the Ocean of Tears is lost.",
+     "cites": [
+      "content/quests/butcher/Glorin_Binfurr.lua:18",
+      "content/quests/kaladima/Furtog_Ogrebane.pl:24",
+      "content/quests/butcher/Dru_Razbind.lua:5"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Furtog's thank-you text differs from the wiki.",
+     "cites": [
+      "content/quests/kaladima/Furtog_Ogrebane.pl:49",
+      "wiki:The_Mudtoes"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Glorin answer to the keyword Furtog gives.",
+     "file": "content/quests/butcher/Glorin_Binfurr.lua",
+     "code": "elseif(e.message:findi(\"mudtoe\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ogre_Heads",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Works: Corflunk's and Zarchoomi's heads give a random piece of Bloodforge armor.",
+   "verified": [
+    "Byzar_Bloodforge (npc 60024) spawns: spawn2 15616, grid 9",
+    "Corflunk (68146, spawn2 9549) drops head 13740 at 100%; Zarchoomi (68185, spawn2 9513) drops head 13741 at 100%; each is 20% of its spawn",
+    "13740 + 13741 -> random 3090-3096, kaladima/Byzar_Bloodforge.pl:31",
+    "Rewards 3090-3096 match the wiki item pages",
+    "Factions 312/274/293/290 up, 232 down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Asking for Zarchoomi gets no answer: the script looks for 'Zachoomi'. 'Corflunk' works.",
+     "cites": [
+      "content/quests/kaladima/Byzar_Bloodforge.pl:11"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "No NPC names the two ogres first. The wiki says Furtog gives a lead after The Mudtoes, but doesn't have its text; his script has none.",
+     "cites": [
+      "content/quests/kaladima/Furtog_Ogrebane.pl:49",
+      "wiki:Ogre_Heads"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Half of the reward rolls are the Lore helm, which is lost if the player already has one. The wiki gives no odds, but warns of the same loss.",
+     "cites": [
+      "content/quests/kaladima/Byzar_Bloodforge.pl:40",
+      "items:3090"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Correct the name.",
+     "file": "content/quests/kaladima/Byzar_Bloodforge.pl",
+     "code": "if(($text=~/Zarchoomi/i) || ($text=~/Corflunk/i)){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Eye_of_Stormhammer",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:cauldron",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his shard, and no recipe joins the two shards into the Eye.",
+   "verified": [
+    "Beno_Targnarle (60022, spawn2 15614) gives Sealed Note 18935 at amiable, kaladima/Beno_Targnarle.pl:41",
+    "Jail_Clerk_Maryl (6058, spawn2 14565): 18935 -> Cracked Emerald 17927 (2 slots), highkeep/Jail_Clerk_Maryl.lua:14",
+    "Bronin_Higginsbot (33079, spawn2 12125) spawns Slaythe (33146) on 'small favor'",
+    "Assistant_Kiolna (6057) takes key 12193 for shard 13323, highkeep/Assistant_Kiolna.lua:13",
+    "Tylfon and Elmion_Hendrys (70005) point to Faldor_Hendrys (2140, spawn2 26155), who drops shard 13322 at 100%",
+    "Beno: Eye 13321 -> Avenger Battle Axe 5415, stats as on the wiki, kaladima/Beno_Targnarle.pl:92"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Slaythe has no loot table and nothing else gives the Froglok Leg (12192) Bronin wants, so shard 13323 is out of reach.",
+     "cites": [
+      "npc_types:33146",
+      "items:12192",
+      "content/quests/misty/Bronin_Higginsbot.pl:30"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "No recipe uses the Cracked Emerald or the shards, and nothing else makes the Eye (13321), so Beno's last hand-in can't happen.",
+     "cites": [
+      "items:17927",
+      "items:13321",
+      "content/quests/kaladima/Beno_Targnarle.pl:92"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Bronin gives the shard himself and doesn't mention the second one. On the wiki he gives key H.K. 106 for the strongbox and points to Kelethin. Kiolna's branch for that key is never used, and the player loses the lead to the other shard.",
+     "cites": [
+      "content/quests/misty/Bronin_Higginsbot.pl:33",
+      "content/quests/highkeep/Assistant_Kiolna.lua:13",
+      "items:12193"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Bronin's hand-in moves four factions the wrong way: the wiki has Merchants of Rivervale worse, and Carson McCabe, Circle of Unseen Hands and Coalition of Tradefolk Underground better.",
+     "cites": [
+      "content/quests/misty/Bronin_Higginsbot.pl:35",
+      "content/quests/misty/Bronin_Higginsbot.pl:36",
+      "content/quests/misty/Bronin_Higginsbot.pl:37",
+      "content/quests/misty/Bronin_Higginsbot.pl:38",
+      "wiki:Eye_of_Stormhammer"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'$faction =>4' is always true, so his refusal text never shows. Each 'small favor' also spawns one more Slaythe.",
+     "cites": [
+      "content/quests/misty/Bronin_Higginsbot.pl:15",
+      "content/quests/misty/Bronin_Higginsbot.pl:32",
+      "content/quests/misty/Bronin_Higginsbot.pl:18"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "A script comment says Beno's final text, exp and coin were made up. The wiki has the real text.",
+     "cites": [
+      "content/quests/kaladima/Beno_Targnarle.pl:93"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Slaythe the Froglok Leg (always, from the wiki). The wiki also lists Bloodstone and Lapis Lazuli at 10%.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Slaythe_misty'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 12192, 1, 0, 100); INSERT INTO loottable (name) VALUES ('Slaythe_misty'); SET @lt = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); UPDATE npc_types SET loottable_id = @lt WHERE id = 33146;"
+    },
+    {
+     "text": "Add the combine in the Cracked Emerald, set up like recipe 9446.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('eye of stormhammer', 75, 0, 21, 1, 1, 'Eye of Stormhammer quest', 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17927, 0, 0, 0, 0, 1), (@r, 13322, 0, 0, 1, 0, 0), (@r, 13323, 0, 0, 1, 0, 0), (@r, 13321, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Give the key instead of the shard, with the wiki's factions and text; amounts stay as they are. Add the second line to EVENT_SAY. Kiolna then gives the shard.",
+     "file": "content/quests/misty/Bronin_Higginsbot.pl",
+     "code": "quest::say(\"So I see you have defeated Slaythe. I shall sleep much better now that he is gone. I placed the Emerald Shard in one of the Highkeep Strongboxes in Highpass. Give the Bank Clerk this key. There is a [second piece of the gem] which I hid near Kelethin. You will need it to complete the gem. I hope it brings you better luck than I.\");\nquest::faction(241, 3); quest::faction(223, 2); quest::faction(292, -3); quest::faction(336, 2); quest::faction(329, 2);\nquest::ding(); quest::exp(2000);\nquest::summonitem(12193); # H.K. 106\n\n# EVENT_SAY\nif($text=~/second piece/i) { quest::say(\"The second emerald shard was hidden in the forest near Kelethin. I have heard one of the local guilds have found it and now call it the Gem of Tunare. You will have to ask around in Kelethin about it. Good luck.\"); }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Going_Postal_(Kaladim_to_Kelethin)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.",
+   "verified": [
+    "Kilam_Oresinger (npc 60001) spawns: spawn2 15593",
+    "'deliver to Kelethin' -> Bardic Letter 18162, kaladima/Kilam_Oresinger.pl:18",
+    "Jakum_Webdancer (npc 54181) spawns: spawn2 13905",
+    "18162 -> 6-9 gold, factions 284/281/262 up, 304/285 down, gfaydark/Jakum_Webdancer.pl:25"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Kilam asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply, and the wiki's answer 'I will deliver mail to Kelethin' doesn't match either.",
+     "cites": [
+      "content/quests/kaladima/Kilam_Oresinger.pl:16",
+      "content/quests/kaladima/Kilam_Oresinger.pl:18"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'mail' and 'interested' alone do nothing; he wants 'what mail' and 'I am interested'.",
+     "cites": [
+      "content/quests/kaladima/Kilam_Oresinger.pl:12",
+      "content/quests/kaladima/Kilam_Oresinger.pl:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Answer to his own keywords.",
+     "file": "content/quests/kaladima/Kilam_Oresinger.pl",
+     "code": "if($text=~/deliver/i || $text=~/kelethin/i){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Become_PvP_(Kaladim)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion.",
+   "verified": [
+    "Priest_of_Discord (npc 60049) spawns: spawn2 15636",
+    "Kaladim has no script of its own for him, so global/Priest_of_Discord.lua runs",
+    "'tome', then 'like to read' -> Tome 18700, global/Priest_of_Discord.lua:54",
+    "18700 -> SetPVP(true), global/Priest_of_Discord.lua:68"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from a later expansion. 'wish' only refuses.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:41",
+      "content/quests/global/Priest_of_Discord.lua:43"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Bloodfields hand-in is later-era too: its items have ids above 65535 and nothing that spawns drops them.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:70",
+      "items:77765",
+      "items:77766"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the 2001 greeting from the wiki and remove the Kuua and Bloodfields branches.",
+     "file": "content/quests/global/Priest_of_Discord.lua",
+     "code": "e.self:Say(string.format(\"Greetings, %s. Are you a child of Order? If you have come seeking the path of Discord, I require only that you give me your [Tome of Order and Discord] and I shall show you the way. Only then will you be freed from Order's confining restraints.\", e.other:GetName()));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleaner_Clockwork",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kaladimb"
+   ],
+   "summary": "Works: the Scrap Metal from Cleaner VII gives the Knight card.",
+   "verified": [
+    "Beno_Targnarle (60022) spawns: spawn2 15614, sharing the spot 50/50 with Guard_Hinolmer (60028), who can be killed",
+    "Cleaner_VII (67088, 25% of spawn2 15694) drops Scrap Metal 13282 at 100%",
+    "13282 -> Knight 13995, 4 copper, 500 exp at amiable or better, kaladima/Beno_Targnarle.pl:80",
+    "Factions 312/274/293/290 up, 232 down",
+    "The text names [metal rat], [Doran Vargnus] and [important Stormguard matter]; all three answer"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Knight Card page matches item 22299 (Magic, weight 0.1). Beno gives 13995 'Knight', which Doran accepts, so it makes no difference here.",
+     "cites": [
+      "items:13995",
+      "items:22299",
+      "wiki:Knight_Card"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Scrap Metal 13282 also drops from clockworks in Steamfont.",
+     "cites": [
+      "lootdrop_entries:12288/13282"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Knight_Card_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Works: Doran takes the Knight card and gives a random piece of armor or a weapon.",
+   "verified": [
+    "Doran_Vargnus (npc 69074) spawns: spawn2 12280",
+    "Beno answers 'Doran Vargnus' with the island, kaladima/Beno_Targnarle.pl:58",
+    "Knight 13995 -> one of 14 items, 5000 exp, oot/Doran_Vargnus.lua:4",
+    "All 14 reward ids exist and fit the client",
+    "Factions 312/274/293/290 up, 232 down",
+    "The amiable requirement is at Beno, who only gives the card at amiable or better"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists about 50 possible rewards, including bronze, cloth and ringmail. The script has the Blackened Iron pieces plus Dwarven Ringmail Tunic, Blackened Iron Bastard Sword, Bronze Dagger and Bronze Main Gauche.",
+     "cites": [
+      "content/quests/oot/Doran_Vargnus.lua:6",
+      "wiki:Knight_Card_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Doran has no reply to a hail; the wiki has one.",
+     "cites": [
+      "content/quests/oot/Doran_Vargnus.lua:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Moodoro Finharn's 4 gold card game in North Qeynos can give the same item 13995, so a player can skip Beno and his faction gate.",
+     "cites": [
+      "content/quests/qeynos2/Moodoro_Finharn.lua:47"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hail reply from the wiki.",
+     "file": "content/quests/oot/Doran_Vargnus.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Well 'ello thar! I'm Doran Vargnus, chief armor smith to the court 'o Kaladim.\");\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rat_Pelts",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:kaladimb"
+   ],
+   "summary": "The hand-in works, but Beno pays 3 silver and never gives the items the wiki lists as rewards.",
+   "verified": [
+    "Beno_Targnarle (60022) spawns: spawn2 15614",
+    "Giant_Rat (67002, spawn2 15641 and others) drops Giant Rat Pelt 13054 at 25%; Giant_Rat (67061) at 100%",
+    "4x 13054 at amiable or better -> 3 silver, 500 exp, kaladima/Beno_Targnarle.pl:69",
+    "Factions 312/274/293/290 up, 232 down",
+    "Dialogue runs ponder -> exterminate the rats -> metal rat without gaps",
+    "MED: the wiki lists the rewards but not whether one is random or several are given"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No item reward. The wiki lists Rat Pelt Cape (1051), Small Lantern (13003), Torch (13002) and Malachite (10015).",
+     "cites": [
+      "content/quests/kaladima/Beno_Targnarle.pl:78",
+      "wiki:Rat_Pelts",
+      "items:1051"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a random item from the wiki's list. The wiki doesn't give the odds; equal odds are a choice.",
+     "file": "content/quests/kaladima/Beno_Targnarle.pl",
+     "code": "quest::summonitem(quest::ChooseRandom(1051, 13003, 13002, 10015)); # Rat Pelt Cape, Small Lantern, Torch, Malachite"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Brell_Serilis_Symbol_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:oasis",
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlor never offers the task and Taldrik in Oasis only answers a hail.",
+   "verified": [
+    "Bronlor_Lightblade (60026, spawn2 15618)",
+    "an_enraged_goblin (68086, 68163, 68203; spawn2 9470-9472) drops beads 2396 at 100%",
+    "4x 2396 -> Initiate Symbol 1430, kaladima/Bronlor_Lightblade.pl:18",
+    "Taldrik_Stumpystout (37061) spawns only in oasis: spawn2 15832; oasis/Taldrik_Stumpystout.pl has only a hail",
+    "Recipe 9446 in Holy Cask 17070 makes the Keg 2440; hops 2427 and canteen 2409 drop in unrest, barley 2428 is sold by Clomen_Walker (20089), water 13079 is summoned",
+    "Symbols 1430 and 1431 match the wiki; click spells 40 and 1382 exist in the client"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Disciple Symbol: Taldrik's dialogue, Holy Cask and both hand-ins are in the kaladima folder, but he stands in Oasis, where his script has only a hail. The cask (17070) and the symbol (1431) can't be obtained, and he keeps tradeable items given to him.",
+     "cites": [
+      "content/quests/kaladima/Taldrik_Stumpystout.pl:17",
+      "content/quests/kaladima/Taldrik_Stumpystout.pl:28",
+      "content/quests/oasis/Taldrik_Stumpystout.pl:3",
+      "spawn2:15832"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Disciple Symbol: Bronlor has no 'task', 'deliver' or 'drinks' replies, so nobody points to Taldrik and the Note To Taldrik (2429) can't be obtained.",
+     "cites": [
+      "content/quests/kaladima/Bronlor_Lightblade.pl:14",
+      "items:2429"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Initiate Symbol: Bronlor gives the item without a word or exp; the wiki has both, and the text leads to the next [task].",
+     "cites": [
+      "content/quests/kaladima/Bronlor_Lightblade.pl:18",
+      "wiki:Brell_Serilis_Symbol_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Initiate Symbol: he keeps wrong items and a wrong number of beads, because EVENT_ITEM returns nothing.",
+     "cites": [
+      "content/quests/kaladima/Bronlor_Lightblade.pl:17",
+      "content/quests/kaladima/Bronlor_Lightblade.pl:23"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Initiate Symbol: the faction calls use 10803, which doesn't exist, and the text 'Not_Found'. Clerics of Underfoot (227), Kazon Stormhammer (274) and Miners Guild 249 (293) should go up.",
+     "cites": [
+      "content/quests/kaladima/Bronlor_Lightblade.pl:20",
+      "content/quests/kaladima/Bronlor_Lightblade.pl:21",
+      "content/quests/kaladima/Bronlor_Lightblade.pl:22",
+      "faction_list:10803 absent"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Initiate Symbol: he asks 'Will ye [help] us ... [goblins]' but only answers 'I will help goblins' or 'I will help you to find the goblins', so most players never hear what to bring.",
+     "cites": [
+      "content/quests/kaladima/Bronlor_Lightblade.pl:9",
+      "content/quests/kaladima/Bronlor_Lightblade.pl:11",
+      "content/quests/kaladima/Bronlor_Lightblade.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace oasis/Taldrik_Stumpystout.pl with the kaladima file, delete that one, and add this as the last line of EVENT_ITEM. The wiki also gives exp for both hand-ins, without amounts.",
+     "file": "content/quests/oasis/Taldrik_Stumpystout.pl",
+     "code": "# after: mv content/quests/kaladima/Taldrik_Stumpystout.pl content/quests/oasis/Taldrik_Stumpystout.pl\nplugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Add Bronlor's second task (text from the wiki) and loosen the goblin keyword in place of lines 11 to 15.",
+     "file": "content/quests/kaladima/Bronlor_Lightblade.pl",
+     "code": "if($text=~/help/i || $text=~/goblins/i){\n  quest::say(\"Dats great to hear $name! To prove to me that you have found and slain these beasts bring 4 sets of the beads that dey carry around their necks. I don't know much about dem but id reckon dey have set up camp close bye ere. The night watch that haulted the first attack by these goblins described the fighting style to be of the highest goblin caliber. I hope this helps. Good luck to ye.\");\n}\nelsif($text=~/task/i){\n  quest::say(\"Ah ye are ready fer yer task are ya $name. I must say dat I am quite impressed with the excellent job dat ya did taking care of those strong goblins. Ok well ye came for yer task so here it tis. I need to get this note to me friend Taldrik, however he has told me that he was heading to the Oasis that is the finest in norrath for sum relaxin time. Although I would love to go myself but I'm afraid I hab many duties to uphold here. Will you [deliver] my note to Taldrik?\");\n}\nelsif($text=~/deliver/i){\n  quest::say(\"Fantastic $name! I knew that ye would be able to help me. Please take this note to Taldrik, whereber he may be and be sure to give him his favorite [drinks] or he may be very grumpy.\");\n  quest::summonitem(2429); # Note To Taldrik\n}\nelsif($text=~/drinks/i){\n  quest::say(\"Oh yes of course. Taldrik's favorites if I can remembur correctly be Elven wine, Freeport stout and of course Dwarven ale! Bring these drinks to him with your note and after ye tell him you are sent from muh to continue your training i'm shure he will warm up to ye fer sure.\");\n}"
+    },
+    {
+     "text": "Rewrite Bronlor's EVENT_ITEM. The faction and exp amounts aren't on the wiki; these are copied from Beno's hand-ins.",
+     "file": "content/quests/kaladima/Bronlor_Lightblade.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 2396 => 4)) { # Enraged Goblin Beads\n    quest::say(\"I knew that I was able to trust ye to help me rid the land of these nasty goblins! The Bloodforge Brigade salutes ye $name. Ye will be well known in our city for being the young one that helped rid our mountains of these goblins. Please take this as a Symbol of your devotion to your faith and your God and return to me when ye are ready for yer next [task].\");\n    quest::summonitem(1430); # Initiate Symbol of Brell Serilis\n    quest::faction(227, 10); # Clerics of Underfoot\n    quest::faction(274, 10); # Kazon Stormhammer\n    quest::faction(293, 10); # Miners Guild 249\n    quest::ding(); quest::exp(500);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gretta's_Baking_Supplies_Quest",
+   "status": "MISSING",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies.",
+   "verified": [
+    "Gretta_Mottle (60000) and Buggle_Palkin (60084) share spawn2 15592 at 50% each",
+    "Gretta's Baking Supplies 2050 exists and is sold by Buggle (merchantlist 500846 slot 2)",
+    "No script takes or gives item 2050",
+    "MED: the wiki dates the quest to spring 2001 and says it was later removed from the game. The item and both NPCs' plague dialogue are here, so it is judged in-era"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Gretta has no EVENT_ITEM, so she keeps the supplies and gives nothing. The wiki has 7 gold, exp and factions.",
+     "cites": [
+      "content/quests/kaladima/Gretta_Mottle.pl:1",
+      "items:2050"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Gretta and Buggle should swap by day and night. Here it is 50/50 at each spawn and only changes when one is killed, though the zone has unused day and night conditions.",
+     "cites": [
+      "spawnentry:59013/60000",
+      "spawnentry:59013/60084",
+      "spawn2:15592"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki Buggle drops the supplies on the Butcherblock road by day. Here he has no such walk and sells them for next to nothing, so with the hand-in added they can be bought and turned into 7 gold each.",
+     "cites": [
+      "merchantlist:500846/2",
+      "wiki:Gretta's_Baking_Supplies_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hand-in. Text and 7 gold are from the wiki; faction and exp amounts aren't there, so these are examples.",
+     "file": "content/quests/kaladima/Gretta_Mottle.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 2050 => 1)) { # Gretta's Baking Supplies\n    quest::say(\"Me bakin' supplies! Thank ye very much for bringin' em back to me. Buggle sure can be a clumsy fellow. Now I can get back to me bakin'.\");\n    quest::faction(290, 10); # Merchants of Kaladim\n    quest::faction(312, 10); # Storm Guard\n    quest::faction(322, -10); # Miners Guild 628\n    quest::faction(293, 10); # Miners Guild 249\n    quest::faction(274, 10); # Kazon Stormhammer\n    quest::ding(); quest::exp(500);\n    quest::givecash(0, 0, 7, 0);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Put Gretta on condition 1 (on from 7 to 21, day) and Buggle on condition 2 (on from 21 to 7, night). The names of the conditions say the opposite, but spawn_events 199-202 set them this way. The wiki has 6 and 20 o'clock.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('kaladima_buggle_night'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 60084, 100); INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid, _condition, cond_value) VALUES (@sg, 'kaladima', 0, 299, 196, 2.5, 151, 600, 0, 0, 2, 1); DELETE FROM spawnentry WHERE spawngroupID = 59013 AND npcID = 60084; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 59013 AND npcID = 60000; UPDATE spawn2 SET _condition = 1, cond_value = 1 WHERE id = 15592;"
+    },
+    {
+     "text": "Optional: move the supplies from Buggle's shop to a ground spawn on the road between Kaladim and the docks. The coordinates have to be recorded in game."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Runnyeye_Warbeads_(Kaladim_Warrior)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Works: four RunnyEye Warbeads give a random piece of small tattered armor.",
+   "verified": [
+    "Byzar_Bloodforge (npc 60024) spawns: spawn2 15616",
+    "RunnyEye Warbeads 13931 drop from goblins in butcher, such as a_goblin_warrior (68141, lootdrop 73)",
+    "'return goblin beads' is in his greeting and answers",
+    "4x 13931 -> random 2113, 2114, 2115, 2117, 2119, 2121 or 2122, kaladima/Byzar_Bloodforge.pl:20",
+    "Factions 312/274/293/290 up, 232 down; other items are returned"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Trumpy_Irontoe",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable faction the wiki requires.",
+   "verified": [
+    "Byzar_Bloodforge (npc 60024) spawns: spawn2 15616",
+    "Trumpy_Irontoe (1042, spawn2 14990) drops Dwarf Head 12136 (No Drop) at 88%",
+    "His grid 23 takes him out of the bar, pausing 45 s at waypoint 15",
+    "12136 -> Bloodforge Hammer 13314, stats as on the wiki, kaladima/Byzar_Bloodforge.pl:42",
+    "Factions 312/274/293/290 up, 232 down",
+    "'take a little trip' is offered after the Ogre Heads hand-in and answers"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Byzar takes the head at any faction, and greets and answers everybody the same. The wiki requires amiable.",
+     "cites": [
+      "content/quests/kaladima/Byzar_Bloodforge.pl:42",
+      "content/quests/kaladima/Byzar_Bloodforge.pl:8",
+      "wiki:Trumpy_Irontoe"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki, asking Trumpy about Sragg makes him walk out of the bar. Here he only talks, but he leaves on his own patrol anyway.",
+     "cites": [
+      "content/quests/qeynos/Trumpy_Irontoe.lua:16",
+      "grid:23/1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the faction for the head; it is then returned below amiable.",
+     "file": "content/quests/kaladima/Byzar_Bloodforge.pl",
+     "code": "elsif(($faction <= 4) && plugin::check_handin(\\%itemcount, 12136 => 1)){"
+    },
+    {
+     "text": "Refuse on the beads question below amiable. The wiki only paraphrases the line; this wording is Beno's.",
+     "file": "content/quests/kaladima/Byzar_Bloodforge.pl",
+     "code": "if($text=~/return goblin beads/i){\n  if($faction <= 4){\n    quest::say(\"If you wish to return Runnyeye Warbeads you best have at least four of them.  Do not waste my time with any less.  If I am in a good mood I just may reward you with some trash, err..  I mean equipment from our armory.\");\n  }\n  else {\n    quest::say(\"Your shifty eyes tell me that you are no ally of the Stormguard.\");\n  }\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,27 @@
+{
+ "zone": "soldungb",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Zordak Ragefire leaves with quest::depop() when he takes the Shimmering Pearl. That switches off spawn2 223888, so the next cleric finds nobody until the zone restarts, instead of after 24 hours. Use quest::depop_withtimer(). Part of wiki:Cleric_Epic_Quest.",
+   "cites": [
+    "content/quests/soldungb/Zordak_Ragefire.pl:16",
+    "spawn2:223888",
+    "server/zone/spawn2.cpp:357"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Lord Nagafen ruins the bind point of a player above level 52 who is bound in this zone and gets on his hate list. SetBindPoint(27,534,913,55) lacks the instance id, so the bind is saved in Lavastorm, instance 534, at (913, 55, 0). Use SetBindPoint(27,0,534,913,55).",
+   "cites": [
+    "content/quests/soldungb/Lord_Nagafen.lua:43",
+    "server/zone/lua_client.cpp:298",
+    "server/zone/zoning.cpp:1369"
+   ]
+  }
+ ]
+}

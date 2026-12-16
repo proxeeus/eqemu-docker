@@ -1,0 +1,217 @@
+{
+ "zone": "kedge",
+ "long_name": "Kedge Keep",
+ "zone_id": 64,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 3,
+  "scripts": 3,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "scripted_event": 2
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Fusibility_Research",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "westwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rain_Caller_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Family_Chest_Straps",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "kedge/Undertow.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Undertow",
+   "npcs": [
+    {
+     "id": 64087,
+     "name": "Undertow",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::setglobal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kedge/a_spinereef_seahorse.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a spinereef seahorse",
+   "npcs": [
+    {
+     "id": 64004,
+     "name": "a_spinereef_seahorse",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64006,
+     "name": "a_spinereef_seahorse",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64055,
+     "name": "a_spinereef_seahorse",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64061,
+     "name": "a_spinereef_seahorse",
+     "level": 44,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64071,
+     "name": "a_spinereef_seahorse",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64081,
+     "name": "a_spinereef_seahorse",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64082,
+     "name": "a_spinereef_seahorse",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64084,
+     "name": "a_spinereef_seahorse",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     64087,
+     64099
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 2,
+    "quest::setglobal": 2,
+    "quest::spawn2": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kedge/tainted_seahorse.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "tainted seahorse",
+   "npcs": [
+    {
+     "id": 64048,
+     "name": "tainted_seahorse",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 64095,
+     "name": "tainted_seahorse",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     64050
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

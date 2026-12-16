@@ -1,0 +1,3660 @@
+{
+ "zone": "westwastes",
+ "long_name": "The Western Wastes",
+ "zone_id": 120,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 6,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 9,
+  "scripts": 58,
+  "scripts_by_kind": {
+   "dialogue": 3,
+   "encounter": 1,
+   "flavour": 41,
+   "handin": 12,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Aid_the_Dar_Brood",
+   "bucket": "MATCHED",
+   "title": "Aid the Dar Brood",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Aid_the_Dar_Brood",
+   "wiki_revision": 461903,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "necropolis"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 60,
+   "min_level_text": "60+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Harla Dar",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Klandicar",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Zlandicar",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Frakadar's Talisman",
+     "db_ids": [
+      27260
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Shroud of the Dar Brood",
+     "db_ids": [
+      27261
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Claws of Veeshan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      430
+     ]
+    },
+    {
+     "name": "Yelinak",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      436
+     ]
+    },
+    {
+     "name": "Kromzek",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      448
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "westwastes/Harla_Dar.pl",
+     "npc": "Harla Dar",
+     "dialogue_overlap": 0.51,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 27260,
+         "name": "Frakadar's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27261,
+         "name": "Shroud of the Dar Brood"
+        }
+       ],
+       "factions": [
+        {
+         "id": 430,
+         "name": "Claws of Veeshan",
+         "value": 10
+        },
+        {
+         "id": 436,
+         "name": "Yelinak",
+         "value": 10
+        },
+        {
+         "id": 448,
+         "name": "Kromzek",
+         "value": -30
+        }
+       ],
+       "exp": 150000,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish at amiable or better, as on the wiki."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "necropolis/Zlandicar.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Essence_Lens_Quest",
+   "bucket": "MATCHED",
+   "title": "Essence Lens Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Essence_Lens_Quest",
+   "wiki_revision": 448176,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "sleeper"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Post-Velious",
+   "era_tags": [
+    "Chardok Revamp"
+   ],
+   "era_source": "page",
+   "min_level": 58,
+   "min_level_text": "58",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "The Final Arbiter",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "sleeper"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Kerafyrm",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "sleeper"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master of the Guard",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "sleeper"
+     ],
+     "wiki_zones": [
+      "sleeper"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Melalafen",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The Progenitor",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "sleeper"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Essence Blade",
+     "db_ids": [
+      2700
+     ]
+    },
+    {
+     "name": "Essence Lens",
+     "db_ids": [
+      2698
+     ]
+    },
+    {
+     "name": "Essence Mace",
+     "db_ids": [
+      2699
+     ]
+    },
+    {
+     "name": "Essence Pearl",
+     "db_ids": [
+      2748
+     ]
+    },
+    {
+     "name": "Essence Ring",
+     "db_ids": [
+      2842
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Prismatic Dragon Scale",
+     "db_ids": [
+      27329
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Disciples of Kerafyrm",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      1623
+     ]
+    },
+    {
+     "name": "Claws of Veeshan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      430
+     ]
+    },
+    {
+     "name": "Ring of Scale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      304
+     ]
+    },
+    {
+     "name": "Kromzek",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      448
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "westwastes/Melalafen.pl",
+     "npc": "Melalafen",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 25,
+       "requires": [
+        {
+         "id": 27329,
+         "name": "Prismatic Dragon Scale",
+         "qty": 1
+        },
+        {
+         "id": 27265,
+         "name": "Sleeper's Key",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2698,
+         "name": "Essence Lens"
+        }
+       ],
+       "factions": [
+        {
+         "id": 1623,
+         "name": "Disciples of Kerafyrm",
+         "value": 10
+        },
+        {
+         "id": 430,
+         "name": "Claws of Veeshan",
+         "value": 10
+        },
+        {
+         "id": 304,
+         "name": "Ring of Scale",
+         "value": 10
+        },
+        {
+         "id": 448,
+         "name": "Kromzek",
+         "value": -30
+        }
+       ],
+       "exp": 5000000,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 2698,
+         "name": "Essence Lens",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2699,
+         "name": "Essence Mace"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 37,
+       "requires": [
+        {
+         "id": 2699,
+         "name": "Essence Mace",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2700,
+         "name": "Essence Blade"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 2700,
+         "name": "Essence Blade",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2748,
+         "name": "Essence Pearl"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 43,
+       "requires": [
+        {
+         "id": 2748,
+         "name": "Essence Pearl",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2842,
+         "name": "Essence Ring"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 46,
+       "requires": [
+        {
+         "id": 2842,
+         "name": "Essence Ring",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2698,
+         "name": "Essence Lens"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Later era: the wiki dates it to the Chardok Revamp (late 2001). The script is there and works from start to finish; whether to keep it is a choice."
+   },
+   "npcs_not_in_database": [
+    "The Final Arbiter",
+    "The Progenitor"
+   ]
+  },
+  {
+   "id": "wiki:Fusibility_Research",
+   "bucket": "MATCHED",
+   "title": "Fusibility Research",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Fusibility_Research",
+   "wiki_revision": 469657,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "hole",
+    "kedge",
+    "skyfire"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Jul 2001",
+    "Warrens"
+   ],
+   "era_source": "page",
+   "min_level": 55,
+   "min_level_text": "55",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Guardian Kozzalym",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Makil Rargon",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Yael",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "hole"
+     ],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Phinigel Autropos",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "kedge"
+     ],
+     "wiki_zones": [
+      "kedge"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Fusible Coral Ore",
+     "db_ids": [
+      2447
+     ]
+    },
+    {
+     "name": "Fusible Earthen Ore",
+     "db_ids": [
+      2449
+     ]
+    },
+    {
+     "name": "Fusible Igneous Ore",
+     "db_ids": [
+      2448
+     ]
+    },
+    {
+     "name": "Fusible Velium Ore",
+     "db_ids": [
+      2450
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Empty Fusible Ore Crate",
+     "db_ids": [
+      17408
+     ]
+    },
+    {
+     "name": "Full Crate of Fusible Ore",
+     "db_ids": [
+      24069
+     ]
+    },
+    {
+     "name": "Fusibility Study: Part 1",
+     "db_ids": [
+      18290
+     ]
+    },
+    {
+     "name": "Fusibility Study: Part 2",
+     "db_ids": [
+      18293
+     ]
+    },
+    {
+     "name": "Fusibility Study: Part 3",
+     "db_ids": [
+      18294
+     ]
+    },
+    {
+     "name": "Strength of the Elements",
+     "db_ids": [
+      24070
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Temple Of Sol Ro",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5031
+     ]
+    },
+    {
+     "name": "Shadowed Men",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      416
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Empty Fusible Ore Crate",
+    "Fusibility Study: Part 1",
+    "Fusibility Study: Part 2",
+    "Fusibility Study: Part 3",
+    "Fusible Coral Ore",
+    "Fusible Earthen Ore",
+    "Fusible Igneous Ore",
+    "Fusible Velium Ore"
+   ],
+   "scripts": [
+    {
+     "path": "westwastes/Makil_Rargon.pl",
+     "npc": "Makil Rargon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 24069,
+         "name": "Full Crate of Fusible Ore",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 24070,
+         "name": "Strength of the Elements"
+        }
+       ],
+       "factions": [],
+       "exp": 500000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be finished and gives the right reward, but no faction changes, and most of the igneous ore in Skyfire lies underground or hangs in the air."
+   }
+  },
+  {
+   "id": "wiki:Porlos'_Fury_Quest",
+   "bucket": "MATCHED",
+   "title": "Porlos' Fury Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Porlos'_Fury_Quest",
+   "wiki_revision": 356751,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "sirens",
+    "wakening"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 60,
+   "min_level_text": "60",
+   "classes": "Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Coldspine Seahorse",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "sirens"
+     ],
+     "wiki_zones": [
+      "sirens"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The Dragon Sage",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Myga",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tomekeeper Bjordnessin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "wakening"
+     ],
+     "wiki_zones": [
+      "wakening"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Dragon Blood",
+     "db_ids": [
+      1784
+     ]
+    },
+    {
+     "name": "Dragonbane Herb",
+     "db_ids": [
+      1785
+     ]
+    },
+    {
+     "name": "Giant Loyalist Token",
+     "db_ids": [
+      1782
+     ]
+    },
+    {
+     "name": "Giant Scalebound Tome",
+     "db_ids": [
+      1783
+     ]
+    },
+    {
+     "name": "Ornate Reagent Box",
+     "db_ids": [
+      17059
+     ]
+    },
+    {
+     "name": "Sealed Reagent Box",
+     "db_ids": [
+      1786
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Giant Loyalist Token",
+     "db_ids": [
+      1782
+     ]
+    },
+    {
+     "name": "Giant Scalebound Tome",
+     "db_ids": [
+      1783
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Dragon Blood",
+    "Dragonbane Herb"
+   ],
+   "scripts": [
+    {
+     "path": "wakening/Tomekeeper_Bjordnessin.pl",
+     "npc": "Tomekeeper Bjordnessin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 3,
+       "requires": [
+        {
+         "id": 1782,
+         "name": "Giant Loyalist Token",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 1783,
+         "name": "Giant Scalebound Tome"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "westwastes/The_Dragon_Sage.pl",
+     "npc": "The Dragon Sage",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 1783,
+         "name": "Giant Scalebound Tome",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17059,
+         "name": "Ornate Reagent Box"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 1786,
+         "name": "Sealed Reagent Box",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19469,
+         "name": "Spell: Porlos' Fury"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be finished and gives the spell, but Tomekeeper Bjordnessin keeps every wrong item."
+   }
+  },
+  {
+   "id": "wiki:Sad_Klandicar",
+   "bucket": "MATCHED",
+   "title": "Sad Klandicar",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Sad_Klandicar",
+   "wiki_revision": 362666,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "Unknown",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Klandicar",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "westwastes/Klandicar.lua",
+     "npc": "Klandicar",
+     "dialogue_overlap": 0.99,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "All of the dialogue on the wiki works. The wiki calls the quest unsolved or broken and knows no hand-in or reward, so there is nothing more to build."
+   }
+  },
+  {
+   "id": "wiki:The_Pirate_Ship",
+   "bucket": "MATCHED",
+   "title": "The Pirate Ship",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Pirate_Ship",
+   "wiki_revision": 373362,
+   "start_zones": [
+    "westwastes"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "cobaltscar",
+    "iceclad"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 50,
+   "min_level_text": "50",
+   "classes": "Paladin, Ranger, Rogue, Shadow Knight, Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Breezeboot Swordrattler",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Haunted Seachest",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "cobaltscar"
+     ],
+     "wiki_zones": [
+      "cobaltscar"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tranala",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Travala",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "100' of Waterproofed Rope",
+     "db_ids": [
+      27263
+     ]
+    },
+    {
+     "name": "Huge Drake Wing",
+     "db_ids": [
+      27264
+     ]
+    },
+    {
+     "name": "Seaworthy Planking",
+     "db_ids": [
+      27262
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Breezeboot's Frigid Gnasher",
+     "db_ids": [
+      27310
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "westwastes/Breezeboot_Swordrattler.pl",
+     "npc": "Breezeboot Swordrattler",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 27264,
+         "name": "Huge Drake Wing",
+         "qty": 1
+        },
+        {
+         "id": 27263,
+         "name": "100' of Waterproofed Rope",
+         "qty": 1
+        },
+        {
+         "id": 27262,
+         "name": "Seaworthy Planking",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27310,
+         "name": "Breezeboot's Frigid Gnasher"
+        }
+       ],
+       "factions": [],
+       "exp": 60000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish, including the Seaworthy Planking that P99 removed."
+   },
+   "flags": [
+    "legacy_item"
+   ]
+  },
+  {
+   "id": "repo:westwastes/#Diddugu",
+   "bucket": "REPO_ONLY",
+   "title": "Diddugu (westwastes)",
+   "script": "westwastes/#Diddugu.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 13,
+     "requires": [
+      {
+       "id": 57008,
+       "name": "Letter from Muada",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: one step of a Beastlord quest about Muada. Its NPC doesn't exist, so nothing runs. Remove it."
+   }
+  },
+  {
+   "id": "repo:westwastes/encounters/Scout_Charisa",
+   "bucket": "REPO_ONLY",
+   "title": "Scout Charisa (westwastes)",
+   "script": "westwastes/encounters/Scout_Charisa.lua",
+   "kind": "encounter",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Scout_Charisa",
+   "wiki_npc_page_quests": [
+    "Leuz's_Task"
+   ],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A step of the wiki quest Leuz's Task: it spawns the Kromzek captain and seven warriors, and works."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Dire_Wolf-Hide_Cloak_Quest",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Dragon_Heads",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Hsagra's_Wrath_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "westwastes/Derasinal.pl",
+    "westwastes/Draazak.pl",
+    "westwastes/Entariz.pl",
+    "westwastes/Ionat.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Key_to_Sleeper's_Tomb",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "necropolis"
+   ],
+   "chain": "sleepers_tomb_key",
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Leuz's_Task",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "westwastes/#Scout_Charisa.pl",
+    "westwastes/Scout_Charisa.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Living_Dragons",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Ancient_Tomes",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "growthplane"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Vkjor's_Major_Task",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Wenglawks_The_Traitor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "westwastes/#Amcilla.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Amcilla",
+   "npcs": [
+    {
+     "id": 120061,
+     "name": "#Amcilla",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Cargalia.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Cargalia",
+   "npcs": [
+    {
+     "id": 120065,
+     "name": "#Cargalia",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Diddugu.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Diddugu",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "mastodon"
+   ],
+   "refs": {
+    "item_ids": [
+     57008
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 2,
+    "quest::setglobal": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Mraaka.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Mraaka",
+   "npcs": [
+    {
+     "id": 120064,
+     "name": "#Mraaka",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Nintal.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nintal",
+   "npcs": [
+    {
+     "id": 120041,
+     "name": "#Nintal",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Scout_Charisa.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Scout Charisa",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     29683,
+     29684,
+     29685,
+     29686,
+     29687,
+     29688
+    ],
+    "npc_ids": [
+     120115,
+     120121
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 5,
+    "plugin::return_items": 1,
+    "quest::exp": 2,
+    "quest::faction": 6,
+    "quest::say": 1,
+    "quest::spawn": 7,
+    "quest::summonitem": 5,
+    "quest::unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": [
+    "Leuz's_Task"
+   ]
+  },
+  {
+   "path": "westwastes/#Travala.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Travala",
+   "npcs": [
+    {
+     "id": 120063,
+     "name": "#Travala",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Von.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Von",
+   "npcs": [
+    {
+     "id": 120046,
+     "name": "#Von",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/#Zil_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Zil Sapara",
+   "npcs": [
+    {
+     "id": 120093,
+     "name": "#Zil_Sapara",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/A_sentinel-s_voice.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "A sentinel-s voice",
+   "npcs": [
+    {
+     "id": 120116,
+     "name": "A_sentinel`s_voice",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Atpaev.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Atpaev",
+   "npcs": [
+    {
+     "id": 120122,
+     "name": "Atpaev",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Ayillish.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ayillish",
+   "npcs": [
+    {
+     "id": 120015,
+     "name": "Ayillish",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Bratavar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bratavar",
+   "npcs": [
+    {
+     "id": 120004,
+     "name": "Bratavar",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Breezeboot_Swordrattler.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Breezeboot Swordrattler",
+   "npcs": [
+    {
+     "id": 120069,
+     "name": "Breezeboot_Swordrattler",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "help",
+    "long story"
+   ],
+   "refs": {
+    "item_ids": [
+     27262,
+     27263,
+     27264,
+     27310
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Pirate_Ship"
+   ]
+  },
+  {
+   "path": "westwastes/Bufa.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bufa",
+   "npcs": [
+    {
+     "id": 120088,
+     "name": "Bufa",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Crial.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crial",
+   "npcs": [
+    {
+     "id": 120100,
+     "name": "Crial",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Del_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Del Sapara",
+   "npcs": [
+    {
+     "id": 120125,
+     "name": "Del_Sapara",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Derasinal.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Derasinal",
+   "npcs": [
+    {
+     "id": 120014,
+     "name": "Derasinal",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     1893,
+     1894,
+     1895,
+     1896,
+     1908
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 3,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hsagra's_Wrath_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Draazak.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Draazak",
+   "npcs": [
+    {
+     "id": 120019,
+     "name": "Draazak",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     1893,
+     1894,
+     1895,
+     1896,
+     1908
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 3,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 2,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hsagra's_Wrath_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Entariz.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Entariz",
+   "npcs": [
+    {
+     "id": 120018,
+     "name": "Entariz",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     1893,
+     1894,
+     1895,
+     1896,
+     1908
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 3,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hsagra's_Wrath_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Esorpa_of_the_Ring.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Esorpa of the Ring",
+   "npcs": [
+    {
+     "id": 120086,
+     "name": "Esorpa_of_the_Ring",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 22
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "claws of veeshan",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Gafala.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gafala",
+   "npcs": [
+    {
+     "id": 120024,
+     "name": "Gafala",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Gangel.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gangel",
+   "npcs": [
+    {
+     "id": 120120,
+     "name": "Gangel",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Glati.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Glati",
+   "npcs": [
+    {
+     "id": 120007,
+     "name": "Glati",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Grenth_Drakebane.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Grenth Drakebane",
+   "npcs": [
+    {
+     "id": 120030,
+     "name": "Grenth_Drakebane",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Guardian_Kozzalym.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guardian Kozzalym",
+   "npcs": [
+    {
+     "id": 120035,
+     "name": "Guardian_Kozzalym",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Harla_Dar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Harla Dar",
+   "npcs": [
+    {
+     "id": 120057,
+     "name": "Harla_Dar",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 29
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "son"
+   ],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     27260,
+     27261
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Aid_the_Dar_Brood"
+   ]
+  },
+  {
+   "path": "westwastes/Hechaeva.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hechaeva",
+   "npcs": [
+    {
+     "id": 120043,
+     "name": "Hechaeva",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Honvar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Honvar",
+   "npcs": [
+    {
+     "id": 120053,
+     "name": "Honvar",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Ionat.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ionat",
+   "npcs": [
+    {
+     "id": 120017,
+     "name": "Ionat",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     430,
+     436,
+     448
+    ],
+    "item_ids": [
+     1893,
+     1894,
+     1895,
+     1896,
+     1908
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 3,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hsagra's_Wrath_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Jen_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jen Sapara",
+   "npcs": [
+    {
+     "id": 120056,
+     "name": "Jen_Sapara",
+     "level": 62,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Julius_Oresko.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Julius Oresko",
+   "npcs": [
+    {
+     "id": 120031,
+     "name": "Julius_Oresko",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Kar_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Kar Sapara",
+   "npcs": [
+    {
+     "id": 120055,
+     "name": "Kar_Sapara",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Karkona.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Karkona",
+   "npcs": [
+    {
+     "id": 120016,
+     "name": "Karkona",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Klandicar.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Klandicar",
+   "npcs": [
+    {
+     "id": 120084,
+     "name": "Klandicar",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "be around",
+    "cast off the shackles",
+    "coldain",
+    "flood",
+    "fly free",
+    "hail",
+    "kromzek",
+    "long past"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Sad_Klandicar"
+   ]
+  },
+  {
+   "path": "westwastes/Makala.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Makala",
+   "npcs": [
+    {
+     "id": 120108,
+     "name": "Makala",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Makil_Rargon.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Makil Rargon",
+   "npcs": [
+    {
+     "id": 120079,
+     "name": "Makil_Rargon",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "al'kabor",
+    "experiments",
+    "fusibility test",
+    "fusible ores",
+    "hail",
+    "research"
+   ],
+   "refs": {
+    "item_ids": [
+     17408,
+     18290,
+     18293,
+     18294,
+     24069,
+     24070
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::say": 7,
+    "quest::summonitem": 5
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Fusibility_Research"
+   ]
+  },
+  {
+   "path": "westwastes/Mav_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Mav Sapara",
+   "npcs": [
+    {
+     "id": 120111,
+     "name": "Mav_Sapara",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Mazi.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Mazi",
+   "npcs": [
+    {
+     "id": 120073,
+     "name": "Mazi",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Melalafen.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Melalafen",
+   "npcs": [
+    {
+     "id": 120126,
+     "name": "Melalafen",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 6,
+   "triggers": [
+    "hail",
+    "master",
+    "prismatic dragon scale",
+    "where",
+    "who"
+   ],
+   "refs": {
+    "faction_ids": [
+     304,
+     430,
+     448,
+     1623
+    ],
+    "item_ids": [
+     2698,
+     2699,
+     2700,
+     2748,
+     2842,
+     27265,
+     27329
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 6,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 4,
+    "quest::say": 6,
+    "quest::summonitem": 6
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Essence_Lens_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Myga.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Myga",
+   "npcs": [
+    {
+     "id": 120087,
+     "name": "Myga",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Neordla.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Neordla",
+   "npcs": [
+    {
+     "id": 120114,
+     "name": "Neordla",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Onava.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Onava",
+   "npcs": [
+    {
+     "id": 120107,
+     "name": "Onava",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Pantrilla.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Pantrilla",
+   "npcs": [
+    {
+     "id": 120006,
+     "name": "Pantrilla",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Quoza.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Quoza",
+   "npcs": [
+    {
+     "id": 120123,
+     "name": "Quoza",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Rak_Sapara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Rak Sapara",
+   "npcs": [
+    {
+     "id": 120105,
+     "name": "Rak_Sapara",
+     "level": 59,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Rontar_O-Karn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Rontar O-Karn",
+   "npcs": [
+    {
+     "id": 120028,
+     "name": "Rontar_O`Karn",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Sadeem_Oujva.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sadeem Oujva",
+   "npcs": [
+    {
+     "id": 120029,
+     "name": "Sadeem_Oujva",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Scout_Charisa.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Scout Charisa",
+   "npcs": [
+    {
+     "id": 120000,
+     "name": "Scout_Charisa",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 44
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     362,
+     430,
+     448
+    ],
+    "item_ids": [
+     29683,
+     29684,
+     29685,
+     29686,
+     29687,
+     29688
+    ],
+    "npc_ids": [
+     120115,
+     120121
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.depop_all": 2,
+    "eq.depop_with_timer": 2,
+    "eq.load_encounter": 1,
+    "eq.set_timer": 1,
+    "eq.stop_timer": 2,
+    "eq.unload_encounter": 2,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Leuz's_Task"
+   ]
+  },
+  {
+   "path": "westwastes/Sontalak.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Sontalak",
+   "npcs": [
+    {
+     "id": 120005,
+     "name": "Sontalak",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "prove worth",
+    "the king is dead"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/The_Dragon_Sage.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "The Dragon Sage",
+   "npcs": [
+    {
+     "id": 120066,
+     "name": "The_Dragon_Sage",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 34
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 39
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "age of scale",
+    "danger",
+    "elder age",
+    "hail",
+    "observations",
+    "other gods",
+    "plant",
+    "who are you"
+   ],
+   "refs": {
+    "item_ids": [
+     1782,
+     1783,
+     1786,
+     17059,
+     19469
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 6,
+    "quest::say": 13,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Porlos'_Fury_Quest"
+   ]
+  },
+  {
+   "path": "westwastes/Tranala.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tranala",
+   "npcs": [
+    {
+     "id": 120076,
+     "name": "Tranala",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Uiliak.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Uiliak",
+   "npcs": [
+    {
+     "id": 120117,
+     "name": "Uiliak",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Vitaela.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vitaela",
+   "npcs": [
+    {
+     "id": 120042,
+     "name": "Vitaela",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/Yeldema.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Yeldema",
+   "npcs": [
+    {
+     "id": 120025,
+     "name": "Yeldema",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/a_shipwrecked_pirate.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shipwrecked pirate",
+   "npcs": [
+    {
+     "id": 120067,
+     "name": "a_shipwrecked_pirate",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/a_slain_dragon.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a slain dragon",
+   "npcs": [
+    {
+     "id": 120077,
+     "name": "a_slain_dragon",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 120078,
+     "name": "a_slain_dragon",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "westwastes/encounters/Scout_Charisa.lua",
+   "lang": "lua",
+   "kind": "encounter",
+   "npc_name": "Scout Charisa",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_ENCOUNTER_LOAD",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     120115,
+     120121
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 8
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

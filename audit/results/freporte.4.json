@@ -1,0 +1,280 @@
+{
+ "zone": "freporte",
+ "part": 4,
+ "quests": [
+  {
+   "id": "wiki:Xelha's_Cyclops_Eye",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastkarana",
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim Energy instead of one of the wiki's six spells, with no coin and no faction check.",
+   "verified": [
+    "Xelha_Nevagon (npc 10093) spawns: spawn2 6948, chance 100",
+    "Cyclops Eye 13927 drops from 19 NPCs that spawn, such as Droon (npc 15138) 44%, Choon (npc 12033) 25% and a_cyclops (npc 14163) 4.4%",
+    "She names the eye after each of the three small hand-ins: lines 13, 22, 31",
+    "13927 -> 15331, factions 271 +1, 281 -1, 296 +1, 1000 exp: lines 38-45; directions match the wiki",
+    "Wrong items are returned: line 47",
+    "The six spells of the wiki exist as items 15197, 15643, 15494, 15066, 15063 and 15435, each with its own scroll effect below 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong reward: the eye always gives Spell: Reclaim Energy (15331), which the wiki lists for the fire beetle eyes. For the eye it lists Beguile Undead, Call of Bones, Invoke Shadow, Greater Shielding, Resist Disease and Venom of the Snake.",
+     "cites": [
+      "content/quests/freporte/Xelha_Nevagon.lua:40",
+      "items:15331",
+      "wiki:Xelha's_Cyclops_Eye",
+      "wiki:Assist_the_Great_Xelha"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires kindly or better; the script has no check.",
+     "cites": [
+      "content/quests/freporte/Xelha_Nevagon.lua:38",
+      "wiki:Xelha's_Cyclops_Eye"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No coin is given; the wiki shows 7 gold 12 silver.",
+     "cites": [
+      "content/quests/freporte/Xelha_Nevagon.lua:38-45",
+      "wiki:Xelha's_Cyclops_Eye"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says the eyes never drop on P99 and were bugged on live until 2003. Here they drop, so the quest can be done.",
+     "cites": [
+      "wiki:Xelha's_Cyclops_Eye",
+      "wiki:Cyclops_Eye",
+      "lootdrop_entries:17663/13927"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require kindly, give one of the wiki's spells and add the coin (replace lines 38 to 45). That it is one spell at random is inferred: the wiki lists six, and she hands over a single thing from her shelves. An eye given below kindly comes back through line 47.",
+     "file": "content/quests/freporte/Xelha_Nevagon.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 3 and item_lib.check_turn_in(e.trade, {item1 = 13927})) then -- Cyclops Eye\n\t\te.self:Say(\"...\"); -- keep the text of line 39\n\t\te.other:SummonItem(eq.ChooseRandom(15197,15643,15494,15066,15063,15435)); -- Beguile Undead, Call of Bones, Invoke Shadow, Greater Shielding, Resist Disease, Venom of the Snake\n\t\te.other:Ding();\n\t\te.other:Faction(271,1,0); -- Dismal Rage\n\t\te.other:Faction(281,-1,0); -- Knights of Truth\n\t\te.other:Faction(296,1,0); -- Opal Dark Briar\n\t\te.other:AddEXP(1000);\n\t\te.other:GiveCash(0,12,7,0);"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Zenita_D-Rin",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The losing cards of Zenita's game, a step of wiki:Telescope_Lenses: a loss costs the player only the bottle. Four of the six losing cards get no reply of their own.",
+   "verified": [
+    "Zenita_D`Rin (npc 10113 or 10153) is always up: spawn2 6967, 50% each",
+    "Innoruuk's Kiss of Death 13121 -> one of the cards 22293 to 22299: lines 26-28; sold by Nesin_Tapper (npc 10051)",
+    "Knight Card 22299 is taken with the 'bad luck' line: lines 29-30; Joker Card 22295: lines 31-32",
+    "Castle 22293, Beggar 22294, Wild 22296 and Queen 22297 fall through and are returned: line 34",
+    "King Card 22298 is checked first and gives the lens: line 21"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'{..} or {..}' checks only its first entry, 22299. The cards 22293, 22294, 22296 and 22297 are handed back with 'I have no need for this' instead of the losing line. The game can still be played on.",
+     "cites": [
+      "content/quests/freporte/Zenita_D-Rin.lua:29",
+      "content/quests/freporte/Zenita_D-Rin.lua:34"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She speaks of five cards, but seven can be drawn, so the King comes up one time in seven.",
+     "cites": [
+      "content/quests/freporte/Zenita_D-Rin.lua:11",
+      "content/quests/freporte/Zenita_D-Rin.lua:28"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check each losing card by itself (line 29).",
+     "file": "content/quests/freporte/Zenita_D-Rin.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 22299}) or item_lib.check_turn_in(e.trade, {item1 = 22297}) or item_lib.check_turn_in(e.trade, {item1 = 22296}) or item_lib.check_turn_in(e.trade, {item1 = 22294}) or item_lib.check_turn_in(e.trade, {item1 = 22293})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Zhem_Xecia",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head hand-in works, but the flail can't be finished, since its forge recipe is set to alchemy. Remove it.",
+   "verified": [
+    "Era: the wiki page of Zhem Xecia says his quest looks like the start of a post-Luclin newbie armor line and that Jerra takes the note in silence; the wiki words this as a guess, hence MED",
+    "Zhem_Xecia (npc 10095) spawns: spawn2 6950; Jerra_Renlock (npc 10126): spawn2 6980",
+    "Note 19844 (line 12) -> Jerra gives Mail Assembly Kit 17124: Jerra_Renlock.lua:31-34",
+    "Ulia_Yovar (npc 9119) spawns in freportw: spawn2 13633, drops head 19933 100%",
+    "19933 -> Rough Dismal Flail 19922, 1000 exp, factions 271 +100, 281 -15, 296 +20: lines 21-29",
+    "Recipe 10038 (19922 + Sharpening Stone 12056 in a forge -> 19927) has tradeskill 59, alchemy: the server refuses everyone but shamans",
+    "19927 + Giant Rattlesnake Skin 19852 -> Dismal Rage Flail 19939 (CLR, HUM): Jerra_Renlock.lua:35-38"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the note and the flail belong to a newbie armor line that the wiki places after Luclin.",
+     "cites": [
+      "wiki:Zhem_Xecia",
+      "content/quests/freporte/Zhem_Xecia.lua:10-14",
+      "content/quests/freporte/Zhem_Xecia.lua:21"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "A cleric can't make the Refined Dismal Flail: recipe 10038 is an alchemy recipe, and alchemy is refused to any class but shaman. The sister weapon recipes 10074 and 10082 are blacksmithing (63).",
+     "cites": [
+      "tradeskill_recipe:10038",
+      "tradeskill_recipe:10074",
+      "server/zone/tradeskills.cpp:451",
+      "items:19927"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the note (line 12), the mission text and the hand-in (lines 13-14, 21-29), together with Jerra Renlock's script.",
+     "file": "content/quests/freporte/Zhem_Xecia.lua"
+    },
+    {
+     "text": "If the quest stays, make the recipe blacksmithing.",
+     "sql": "UPDATE tradeskill_recipe SET tradeskill = 63 WHERE id = 10038;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Become_PvP_(Freeport)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion.",
+   "verified": [
+    "Priest_of_Discord (npc 10132) spawns: spawn2 6986, chance 100, at the wiki's spot; freporte has no script of its own for him, so global/Priest_of_Discord.lua is used",
+    "'tome', then 'like to read' gives 18700: lines 50-54; its text discord01 is in books",
+    "18700 -> SetPVP(true): lines 66-69; the server saves the flag and sends message 552 (server/zone/client.cpp:3476-3489)",
+    "The client gets the text (server/zone/trilogy_client.cpp:4264) and the flag (server/zone/trilogy_zone.cpp:14577)",
+    "Other items are returned: line 84"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from a later expansion. 'wish' only refuses.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:41-49",
+      "content/quests/global/Priest_of_Discord.lua:55-56",
+      "wiki:Become_PvP_(Freeport)"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Bloodfields hand-in is later-era too: its items have ids above 65535 and nothing that spawns drops them.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:70-82",
+      "items:77765",
+      "items:77766"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the 2001 greeting (from the wiki) in line 41, and delete the Kuua branches (lines 42-49 and 55-59) and the Bloodfields branch (lines 70-82).",
+     "file": "content/quests/global/Priest_of_Discord.lua",
+     "code": "e.self:Say(\"Greetings, \" .. e.other:GetName() .. \". Are you a child of Order? If you have come seeking the path of Discord, I require only that you give me your [Tome of Order and Discord] and I shall show you the way. Only then will you be freed from Order's confining restraints.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(East_Freeport)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Innkeep Nasumi has no script and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Innkeep_Nasumi (npc 10058) spawns: spawn2 6913, chance 100, and works as a merchant",
+    "No file for Nasumi in content/quests/freporte, and no script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn (npc 14075) spawns in southkarana: spawn2 42547",
+    "Bag of Bread Loaves 1838 exists and drops at 22% in runnyeye (17 NPCs, all spawn)",
+    "Era: the wiki dates the quest to spring 2001",
+    "The wiki's four factions are ids 291, 229, 281 and 336"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Innkeep Nasumi has no script: no dialogue, and the no-drop bread comes back without a reward.",
+     "cites": [
+      "npc_types:10058",
+      "spawn2:6913",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(East_Freeport)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Her other offer, [can bake], is missing too: nothing gives the Muffin Crate (17881) and nobody takes the Full Muffin Crate (1839). That quest is wiki:Muffin_Quests; here it only matters for her dialogue.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:17881",
+      "items:1839"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Nasumi's script. Text, factions and coin are from the wiki. Unknown: the faction amounts (these are the wiki's for Gern Tassel's muffins, which change the same four) and the exp (115000 is the value worked out for the same quest in audit/results/feerrott.1.json). [can bake] has no answer until the muffin quest exists.",
+     "file": "content/quests/freporte/Innkeep_Nasumi.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hi \" .. e.other:GetName() .. \". Times are tough these days. We are finding ourselves running short on baked goods lately. Would you be [willing to help] us out?\");\n\telseif(e.message:findi(\"willing to help\")) then\n\t\te.self:Say(\"You'd help us? Oh, you are such a dear! Well, there are two ways you can help us and our little business. If you [can bake] you can make us some muffins so we don't run out. Otherwise, you [can travel] a little way for us and pick up some bread.\");\n\telseif(e.message:findi(\"can travel\")) then\n\t\te.self:Say(\"How nice of you! There is a man who lives in the plains to the south. I believe his name is Jarlen Meadowgreen. I guess the plague hasn't hit that area too hard. Anyway, he's a talented baker and makes some delicious bread. Just let him know that you want a bag of bread loaves.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"Oh, wonderful fresh bread! Thank you for making the trip, that is such a long way. Here, I hope this covers your travel expenses. You have my deepest thanks.\");\n\t\te.other:Ding();\n\t\te.other:Faction(291,1,0); -- Merchants of Qeynos\n\t\te.other:Faction(229,2,0); -- Coalition of Tradefolk\n\t\te.other:Faction(281,2,0); -- Knights of Truth\n\t\te.other:Faction(336,2,0); -- Coalition of Tradefolk Underground\n\t\te.other:AddEXP(115000);\n\t\te.other:GiveCash(0,0,2,3);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

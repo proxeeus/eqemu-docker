@@ -1,0 +1,183 @@
+{"zone": "erudnext", "part": 2,
+ "quests": [
+  {"id": "wiki:Kobold_Shaman_Artifacts", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:warrens"],
+   "summary": "Tiam sends the player to Breya, who takes the pouch and the bowl and gives the leggings.",
+   "verified": [
+    "Tiam_Khonsir (npc 24053) and Breya_Nostulia (npc 24055) spawn in erudnext",
+    "Tiam's molar hand-in (1761) shows [quest of greater importance], which leads to 'Tiam sent me'",
+    "Kobold Shaman's Pouch 17056 drops from greater shamans and wanderers; 23 NPCs, all spawn",
+    "Diviner's Bowl 1766 drops 50% from Krode_the_Diviner (npc 101063), spawn2 24703 in warrens",
+    "17056 + 1766 -> Midnight Sea Mail Leggings 1762, erudnext/Breya_Nostulia.lua:16; stats match the wiki",
+    "Factions 242 and 266 up, 265 down, as on the wiki; unused items are returned"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Breya speaks her own narration on a hail (Say instead of an emote), and has no line for a hand-in with only one of the two items; the item comes back.", "cites": ["content/quests/erudnext/Breya_Nostulia.lua:3", "content/quests/erudnext/Breya_Nostulia.lua:25", "wiki:Kobold_Shaman_Artifacts"]}],
+   "fixes": []},
+
+  {"id": "repo:erudnext/Brianna_Falsruinay", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeynos", "CROSS_ZONE:nadox"],
+   "summary": "The search for Elisi Nasin is a Legacy of Ykesha quest. It can't be finished here and should be removed.",
+   "verified": [
+    "Brianna_Falsruinay (npc 24095) and Jalorin (npc 1034) spawn, and the notes 21971, 21699 and 21969 can be passed between them",
+    "Erudin Defenders Blade 21697 only drops from crewmen of zone 227 (nadox), who never spawn",
+    "The other source of Runed Brooch 61001 is an NPC of zone 225 (dulak)",
+    "Runed Brooch 61001 goes in the charm slot only (slots = 1)",
+    "Nothing gives Faded Map 21970 or Talisman 21698"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Later-era quest that can't be finished: Jalorin has no loot, so the map 21970 is never found, and the talisman 21698 and the blades 21697 have no working source. Remove the script, or at least its offers, so that players don't start it.", "cites": ["content/quests/erudnext/Brianna_Falsruinay.pl:21", "content/quests/erudnext/Brianna_Falsruinay.pl:25", "npc_types:1034", "npc_types:227012", "items:21697", "items:21698", "items:21970", "items:61001"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The text offers [travel] and [someone to Qeynos], but the script only listens for 'travel Qeynos'.", "cites": ["content/quests/erudnext/Brianna_Falsruinay.pl:6", "content/quests/erudnext/Brianna_Falsruinay.pl:8"]}],
+   "fixes": []},
+
+  {"id": "wiki:Erudin_Cures", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "The three paid spells work, but Cipse keeps any item he is given and any extra coin.",
+   "verified": [
+    "Cipse_Tospyr (npc 24046) spawns: spawn2 6361",
+    "[bind wounds], [cure disease] and [cure poison] are in his hail and all answer",
+    "4 gold -> spell 12 Healing, 2 gold -> 213 Cure Disease, 3 gold -> 203 Cure Poison",
+    "He is a cleric guildmaster (class 21), so he has mana for them (server/zone/npc.cpp:2842)",
+    "A wrong amount of gold is given back by givecash, in the right order"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Items handed to him are lost: EVENT_ITEM never calls return_items.", "cites": ["content/quests/erudnext/Cipse_Tospyr.pl:26", "content/quests/erudnext/Cipse_Tospyr.pl:39"]},
+    {"category": "Script", "severity": "degrades", "text": "Only the gold is checked, so platinum, silver or copper given with 2, 3 or 4 gold is kept.", "cites": ["content/quests/erudnext/Cipse_Tospyr.pl:27", "content/quests/erudnext/Cipse_Tospyr.pl:31", "content/quests/erudnext/Cipse_Tospyr.pl:35"]}],
+   "fixes": [
+    {"text": "Take only the exact donation and return everything else. Replaces lines 26 to 43.", "file": "content/quests/erudnext/Cipse_Tospyr.pl", "code": "sub EVENT_ITEM {\n  my %service = (2 => 213, 3 => 203, 4 => 12);\n  if ($platinum == 0 && $silver == 0 && $copper == 0 && $service{$gold + 0}) {\n    $npc->CastSpell($service{$gold + 0}, $userid);\n  }\n  elsif ($platinum > 0 || $gold > 0 || $silver > 0 || $copper > 0) {\n    quest::say(\"We don't offer any services at that price\");\n    quest::givecash($copper, $silver, $gold, $platinum);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "repo:erudnext/Cipse_Tospyr", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept.",
+   "verified": [
+    "Line 27: 3 gold -> spell 203 Cure Poison",
+    "Line 31: 2 gold -> spell 213 Cure Disease",
+    "Line 35: 4 gold -> spell 12 Healing",
+    "Cipse_Tospyr (npc 24046) spawns: spawn2 6361"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Same defect as wiki:Erudin_Cures: items are never returned, and platinum, silver or copper given with the right gold is kept.", "cites": ["content/quests/erudnext/Cipse_Tospyr.pl:26", "content/quests/erudnext/Cipse_Tospyr.pl:27", "content/quests/erudnext/Cipse_Tospyr.pl:39"]}],
+   "fixes": [
+    {"text": "Use the EVENT_ITEM given for wiki:Erudin_Cures. The essential parts are the exact-coin test and the item return.", "file": "content/quests/erudnext/Cipse_Tospyr.pl", "code": "if ($platinum == 0 && $silver == 0 && $copper == 0 && $service{$gold + 0}) { ... }\nplugin::return_items(\\%itemcount); # last line of EVENT_ITEM"}]},
+
+  {"id": "wiki:Collier's_Weapon_Treatment", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:stonebrunt", "CROSS_ZONE:kerraridge", "CROSS_ZONE:befallen"],
+   "summary": "The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing.",
+   "verified": [
+    "Collier (npc 24102) spawns: spawn2 6411",
+    "Ancient Venom Sack 6949 (6%) and Ancient Snake Fang 6950 (50%) drop from #Slyder_the_Ancient (npc 100076) in stonebrunt",
+    "Spikefish sac 31828 drops from Spikefish (npc 74029) in kerraridge; Necromancer Blood 22570 from 36 NPCs, all spawn",
+    "All four items -> Thick Caustic Liquid 22571, erudnext/Collier.lua:14; unused items are returned",
+    "Recipes 9707 and 9708: 22571 + Long Sword 5002 or Scimitar 5009 in a forge -> 2567 or 2565",
+    "Bloodclaw items 2560, 2561, 2563 and 2566 exist, fit the wiki stats and have no source",
+    "All six forged weapons (21500, 21501, 21503, 21505, 21506, 21511) can be smithed"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "Bloodclaw Battle Axe 2563, Dagger 2560, Mace 2566 and Rapier 2561 can't be made: they have no recipe.", "cites": ["items:2563", "items:2560", "items:2566", "items:2561", "wiki:Collier's_Weapon_Treatment"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "The two recipes that exist take a plain Long Sword 5002 and Scimitar 5009. The wiki uses the Forged Long Sword 21511 and Forged Scimitar 21505, and those don't combine here. Collier's text was changed to fit.", "cites": ["tradeskill_recipe:9707", "tradeskill_recipe:9708", "items:21511", "items:21505", "content/quests/erudnext/Collier.lua:15", "wiki:Bloodclaw_Long_Sword"]},
+    {"category": "Faction", "severity": "degrades", "text": "The hand-in changes no faction. The wiki has Circle of Unseen Hands +2, Corrupt Qeynos Guards +1, Kane Bayle +1, Merchants of Qeynos -1 and Guards of Qeynos -1.", "cites": ["content/quests/erudnext/Collier.lua:14", "wiki:Collier's_Weapon_Treatment"]},
+    {"category": "Faction", "severity": "degrades", "text": "Collier tells everyone his proposition. The wiki asks for indifferent or better and gives a refusal line.", "cites": ["content/quests/erudnext/Collier.lua:4", "wiki:Collier's_Weapon_Treatment"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Collier doesn't leave after the hand-in. The venomous spikefish has no loot, so the sac comes from the level 5 Spikefish (also a source on the wiki), and the heretic invader doesn't drop Necromancer Blood, which Befallen does.", "cites": ["content/quests/erudnext/Collier.lua:19", "npc_types:74083", "npc_types:100188", "wiki:Venomous_Spikefish_Poison_Sac"]}],
+   "fixes": [
+    {"text": "Make the two recipes take the forged weapons.", "sql": "UPDATE tradeskill_recipe_entries SET item_id = 21511 WHERE recipe_id = 9707 AND item_id = 5002; UPDATE tradeskill_recipe_entries SET item_id = 21505 WHERE recipe_id = 9708 AND item_id = 5009;"},
+    {"text": "Add the four missing recipes, with the settings of 9707 (forge, can't fail).", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Bloodclaw Battle Axe', 63, 0, 0, 1, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 2563, 1, 0, 0, 0, 0), (@r, 22571, 0, 0, 1, 0, 0), (@r, 21503, 0, 0, 1, 0, 0), (@r, 17, 0, 0, 0, 0, 1); INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Bloodclaw Dagger', 63, 0, 0, 1, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 2560, 1, 0, 0, 0, 0), (@r, 22571, 0, 0, 1, 0, 0), (@r, 21500, 0, 0, 1, 0, 0), (@r, 17, 0, 0, 0, 0, 1); INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Bloodclaw Mace', 63, 0, 0, 1, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 2566, 1, 0, 0, 0, 0), (@r, 22571, 0, 0, 1, 0, 0), (@r, 21506, 0, 0, 1, 0, 0), (@r, 17, 0, 0, 0, 0, 1); INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Bloodclaw Rapier', 63, 0, 0, 1, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 2561, 1, 0, 0, 0, 0), (@r, 22571, 0, 0, 1, 0, 0), (@r, 21501, 0, 0, 1, 0, 0), (@r, 17, 0, 0, 0, 0, 1);"},
+    {"text": "Add the faction check. The refusal line is from the wiki.", "file": "content/quests/erudnext/Collier.lua", "code": "elseif(e.message:findi(\"proposition\")) then\n\tif(e.other:GetFaction(e.self) > 5) then\n\t\te.self:Say(\"You need to prove your dedication to our cause before I can discuss such matters with you.\");\n\telse\n\t\te.self:Say(\"I'm in the employment of an alchemist ...\"); -- unchanged line 5\n\tend"},
+    {"text": "Add the wiki's text and factions to the hand-in, and let Collier leave (line 15 and after line 18).", "file": "content/quests/erudnext/Collier.lua", "code": "e.self:Say(\"Here is the weapon treatment that I have promised you. Use it with any standard forged weapon. Choose your preferred weapon carefully as there is only enough of the substance for a single treatment.\");\n...\ne.other:Faction(223,2,0); -- Circle of Unseen Hands\ne.other:Faction(291,-1,0); -- Merchants of Qeynos\ne.other:Faction(230,1,0); -- Corrupt Qeynos Guards\ne.other:Faction(262,-1,0); -- Guards of Qeynos\ne.other:Faction(273,1,0); -- Kane Bayle\n...\neq.depop_with_timer(); -- last line inside the if"}]},
+
+  {"id": "wiki:Guild_Summons_-_Temple_of_Divine_Light_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new cleric of Quellious gets the note and trades it for the guild tunic.",
+   "verified": [
+    "Note 18723 is starting item row 59: Erudite cleric of Quellious (deity 210) starting in erudnext",
+    "The note opens: books row ErudClrGM01, with the wiki's text",
+    "Leraena_Shelyrak (npc 24081) spawns: spawn2 223330",
+    "18723 -> Faded Silver Tunic* 13546, erudnext/Leraena_Shelyrak.lua:37; stats match the wiki",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Temple_of_Divine_Light_Paladin", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new paladin of Quellious gets the note and trades it for the guild tunic.",
+   "verified": [
+    "Note 18726 is starting item row 62: Erudite paladin of Quellious (deity 210) starting in erudnext",
+    "The note opens: books row ErudPalGM02, with the wiki's text",
+    "Depnar_Bulrious (npc 24064) spawns: spawn2 224061",
+    "18726 -> Faded Silver Tunic* 13546, erudnext/Depnar_Bulrious.lua:24",
+    "Factions 298 and 266 up, 265 down, as on the wiki; wrong items are returned"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "'joined' has no brackets in Depnar's hail, though the script answers it.", "cites": ["content/quests/erudnext/Depnar_Bulrious.lua:15", "content/quests/erudnext/Depnar_Bulrious.lua:16"]}],
+   "fixes": []},
+
+  {"id": "wiki:Fisherman_Convert", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos", "CROSS_ZONE:qcat"],
+   "summary": "Bait Masterson takes the guild tunic and gives the Snapped Pole, and Dleria rewards it.",
+   "verified": [
+    "Dleria_Mausrel (npc 24050) spawns; hail -> [new priest] -> [convert fishermen in Qeynos]",
+    "Marlin_Bizmite (npc 1003) spawns in qeynos, 33% shared, and points to the north pond",
+    "Bait_Masterson (npc 45094) spawns in qcat, 50% shared with a level 1 skeleton",
+    "Old Blue Tunic* 13544 comes from the Deepwater notes 18724 and 18725",
+    "13544 -> Snapped Pole 13922, qcat/Bait_Masterson.pl:24",
+    "13922 -> 5gp 14sp and one of 2144, 2146, 2147, 17005, erudnext/Dleria_Mausrel.lua:17",
+    "Factions 242 and 266 up, 265 down in both hand-ins, as on the wiki"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Zombie_Flesh_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing.",
+   "verified": [
+    "Dleria_Mausrel (npc 24050) spawns; [protect the depths] gives Empty Bag 17939",
+    "Zombie Skin 13074 drops from 94 spawned NPCs",
+    "Recipe 9856: 4x 13074 in bag 17939 -> Bag of Zombie Flesh 13880, can't fail",
+    "13880 -> 4gp 12sp and experience, erudnext/Dleria_Mausrel.lua:26",
+    "Factions 242 and 266 up, 265 down, as on the wiki; wrong items are returned"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "No item is given. The wiki has one of Backpack, Belt Pouch, Raw-hide Sleeves or the spells Divine Aura, Flash of Light, Lull and Spook the Dead.", "cites": ["content/quests/erudnext/Dleria_Mausrel.lua:26", "content/quests/erudnext/Dleria_Mausrel.lua:33", "wiki:Zombie_Flesh_Quest"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires amiable or better; the script has no check.", "cites": ["content/quests/erudnext/Dleria_Mausrel.lua:6", "wiki:Zombie_Flesh_Quest"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "Dleria's own faction is Peace Keepers (298), the Quellious temple. The wiki has Deepwater Knights (242), like the other Deepwater guildmasters, so this quest doesn't improve how she sees the player.", "cites": ["npc_faction:1658", "npc_faction:1814", "wiki:Dleria_Mausrel"]}],
+   "fixes": [
+    {"text": "Give one of the wiki's items, after line 27.", "file": "content/quests/erudnext/Dleria_Mausrel.lua", "code": "e.other:SummonItem(eq.ChooseRandom(17005,17002,2144,15207,15201,15208,15209)); -- Backpack, Belt Pouch, Raw-hide Sleeves, Divine Aura, Flash of Light, Lull, Spook the Dead"},
+    {"text": "Check for amiable before giving the bag. The wiki has no refusal text: this line copies Weligon_Steelherder.lua:22.", "file": "content/quests/erudnext/Dleria_Mausrel.lua", "code": "elseif(e.message:findi(\"protect the depth\")) then\n\tif(e.other:GetFaction(e.self) > 4) then\n\t\te.self:Say(\"There is no reason to dislike you, but we of the Deepwater Knights must see more done for our cause before we truly accept you.\");\n\telse\n\t\te.self:Say(\"We have heard of zombies inhabiting the depths of Erud's Crossing. ...\"); -- unchanged line 7\n\t\te.other:SummonItem(17939);\n\tend"},
+    {"text": "Put Dleria on Deepwater Knights, so that the check uses the right faction. Only she uses this faction set.", "sql": "UPDATE npc_faction SET primaryfaction = 242 WHERE id = 1658; UPDATE npc_faction_entries SET faction_id = 242 WHERE npc_faction_id = 1658 AND faction_id = 298;"}]},
+
+  {"id": "wiki:Guild_Summons_-_Deepwater_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new cleric of Prexus gets the note and trades it for the guild tunic.",
+   "verified": [
+    "Note 18724 is starting item row 60: Erudite cleric of Prexus (deity 209) starting in erudnext",
+    "The note opens: books row ErudClrGM02, with the wiki's text",
+    "Gans_Paust (npc 24063) spawns: spawn2 6377",
+    "18724 -> Old Blue Tunic* 13544, erudnext/Gans_Paust.lua:33; stats match the wiki",
+    "Factions 242 and 266 up, 265 down, as on the wiki; wrong items are returned"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Deepwater_Paladin", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new paladin of Prexus gets the note and trades it for the guild tunic.",
+   "verified": [
+    "Note 18725 is starting item row 61: Erudite paladin of Prexus (deity 209) starting in erudnext",
+    "The note opens: books row ErudPalGM01, with the wiki's text",
+    "Weligon_Steelherder (npc 24065) spawns: spawn2 6378",
+    "18725 -> Old Blue Tunic* 13544, erudnext/Weligon_Steelherder.lua:70",
+    "Factions 242 and 266 up, 265 down, as on the wiki; wrong items are returned"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:The_Geologist's_Purloined_Tools", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:erudsxing"],
+   "summary": "Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned.",
+   "verified": [
+    "Gans_Paust (npc 24063) spawns; 'your brother' -> [check on him] gives note 18173, which opens (books row ERUGansQ)",
+    "Yelesom_Paust (npc 98044) spawns in erudsxing, spawn2 6507; no script by name or id in erudsxing or global",
+    "Hammer 1769 and Magnifying Glass 1770 are ground spawns 108 and 109 at the wiki's spots",
+    "Incomplete Tool Kit 17057 drops 55% from a_frantic_kerran (npc 98022), spawn2 6461",
+    "Both tools fit the kit (2 slots, size small), but no recipe uses 17057, 1768, 1769 or 1770",
+    "Reports 1771 -> Midnight Sea Mail Sleeves 1763, erudnext/Gans_Paust.lua:41; stats match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Yelesom Paust has no script: he doesn't talk, and hands back the note 18173 and the tools. Nothing else gives Yelesom's Reports 1771.", "cites": ["npc_types:98044", "items:1771", "wiki:The_Geologist's_Purloined_Tools"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Yelesom's Tools 1768 can't be made: there is no recipe for the hammer and the glass in the Incomplete Tool Kit.", "cites": ["items:1768", "items:17057", "items:1769", "items:1770", "wiki:The_Geologist's_Purloined_Tools"]},
+    {"category": "Faction", "severity": "degrades", "text": "The final hand-in changes no faction. The wiki has Deepwater Knights and High Council of Erudin up, Heretics down.", "cites": ["content/quests/erudnext/Gans_Paust.lua:41", "wiki:The_Geologist's_Purloined_Tools"]}],
+   "fixes": [
+    {"text": "Add Yelesom's script. The text is from the wiki, which gives experience but no amounts: 300 copies Gans's hand-in.", "file": "content/quests/erudsxing/Yelesom_Paust.lua", "new": true, "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Ahh salutations young adventurer. I'd love to chat, but I have much studying to do. Farewell.\");\n\telseif(e.message:findi(\"help\")) then\n\t\te.self:Say(\"Wonderful. The beast took my tool kit whilst I slept at camp. I awoke only to see him paddling frantically out into the ocean in a small boat. He couldn't have gone very far. If you stand at my [camp] and look towards the next closest head stone, you will be facing the direction in which the Kerran thief fled. Swim straight out from there and you should see his cunning little boat.\");\n\telseif(e.message:findi(\"camp\")) then\n\t\te.self:Say(\"My camp is next to the head stone on the eastern most portion of this island. The Kerran may have dropped some of my tools into the ocean as it fled. Please return the complete tool kit and I'll make sure my brother rewards you.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18173})) then -- Gans's note to Yelesom\n\t\te.self:Say(\"Gans sent you to check on me did he? Well you can tell my dear brother that the surveying has been halted. One of those furballs has stolen my tools, making my job impossible. Kerrans, kobolds, gnolls - we're constantly under siege by these primitives... Anyway, perhaps you could [help me]?\");\n\t\te.other:Ding();\n\t\te.other:AddEXP(300);\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1768})) then -- Yelesom's Tools\n\t\te.self:Say(\"You got it! And found the missing pieces! Now, I can finally get back to my studies. Thank you, \" .. e.other:GetName() .. \". Please take these reports to my brother, Gans. Your valiant deed will surely win you a reward.\");\n\t\te.other:SummonItem(1771); -- Yelesom's Reports\n\t\te.other:Ding();\n\t\te.other:AddEXP(300);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Add the combine in the tool kit. The kit becomes the finished tools, so it is replaced.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Yelesom''s Tools', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 1768, 1, 0, 0, 0, 0), (@r, 1769, 0, 0, 1, 0, 0), (@r, 1770, 0, 0, 1, 0, 0), (@r, 17057, 0, 0, 0, 0, 1);"},
+    {"text": "Add the factions after line 43. The wiki gives no amounts: these copy Breya_Nostulia.lua:20, the quest before this one.", "file": "content/quests/erudnext/Gans_Paust.lua", "code": "e.other:Faction(242,2,0); -- Deepwater Knights\ne.other:Faction(266,2,0); -- High Council of Erudin\ne.other:Faction(265,-2,0); -- Heretics"}]},
+
+  {"id": "wiki:Erud's_Tonic_Quest", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Geoard and Phloatin give the hints, and Sinnkin trades the tonic for Innoruuk's Kiss of Death.",
+   "verified": [
+    "Geoard_BlueHawk (npc 24068) spawns, 50% shared with Helia, and sells 13121: merchantlist 500439 slot 5",
+    "'have some Erud's Tonic' signals Phloatin_Highbrow (npc 24039), who says the KISS hint",
+    "Sinnkin_Highbrow (npc 24038) spawns: spawn2 6353",
+    "13121 -> Erud's Tonic 13118, erudnext/Sinnkin_Highbrow.lua:12; flags match the wiki",
+    "Faction 694 Erudite Citizen goes up; wrong items are returned"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Helia's reply to Phloatin is never heard: she and Geoard share one spawn point, so she is away whenever Geoard can start the exchange.", "cites": ["spawnentry:23076/24067", "spawnentry:23076/24068", "content/quests/erudnext/Phloatin_Highbrow.lua:9"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Erudite Citizen rises by 1 here and by 5 on the wiki.", "cites": ["content/quests/erudnext/Sinnkin_Highbrow.lua:16", "wiki:Erud's_Tonic_Quest"]}],
+   "fixes": []}],
+ "zone_issues": []}

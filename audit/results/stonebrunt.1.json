@@ -1,0 +1,682 @@
+{
+ "zone": "stonebrunt",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Spirit_Aid",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:frozenshadow"
+   ],
+   "summary": "The Soulforge Hammer can be earned, but it purifies nothing: no recipe uses it, so there are no purified items and no soul orbs.",
+   "verified": [
+    "Emylie_Steelclaws (npc 100134/100195) spawns: spawn2 23325; ore 10469 + oak shaft 10456 -> hammer 6981, Emylie_Steelclaws.pl:14",
+    "6981 -> Soulforge Hammer 6979 works at #Slyder_the_Ancient (npc 100076, spawn2 23155) and #Snowbeast (npc 100097, spawn2 23213)",
+    "Kejek has a forge: object 234, type 17",
+    "No tradeskill_recipe_entries row has item 6979, 6977, 6978, 29220-29227 or 29231-29278",
+    "Fading Shadow weapons 29231-29240 and Crystallized Shadow armor 29220-29227 drop in frozenshadow",
+    "Saemey (npc 100135, spawn2 23326) and Mrowro (npc 100130, spawn2 23321) spawn; their soul orb hand-ins are coded",
+    "Mountain Spiritling Stone 6972 drops; 6970 and 6971 have no source"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "No forge recipe for the Soulforge Hammer exists. All 27 purified items, the Soul Orb (6977) and the Fading Soul Orb (6978) have no source.",
+     "cites": [
+      "items:6979",
+      "items:6977",
+      "items:6978",
+      "items:29251",
+      "items:29274",
+      "wiki:Soul_Orb"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Valley and Jungle Spiritling Stones drop from nothing: their spiritlings only carry a Burned Out Lightstone. So no spirit powder can be made.",
+     "cites": [
+      "items:6970",
+      "items:6971",
+      "lootdrop_entries:46081/10299",
+      "lootdrop_entries:46085/10299",
+      "wiki:A_jungle_spiritling",
+      "wiki:A_valley_spiritling"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The powder loop compares the wrong way (>=). One hand-in in three loops forever and hangs the zone; the other two take the stones and give no powder. It can't be reached today because the stones don't drop, so fix it before adding them.",
+     "cites": [
+      "content/quests/stonebrunt/Saemey_Wirewhisker.pl:27",
+      "content/quests/stonebrunt/Saemey_Wirewhisker.pl:28"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Giang Yin, the only titan the wiki confirms for the blessing, never spawns. Neither do Old Ghostback and Prowler of the Jungle.",
+     "cites": [
+      "npc_types:100208",
+      "npc_types:100209",
+      "npc_types:100205",
+      "wiki:Spirit_Aid"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Neither hammer hand-in raises Kejek Village and Peace Keepers, and Emylie gives no experience.",
+     "cites": [
+      "content/quests/stonebrunt/Emylie_Steelclaws.pl:14",
+      "content/quests/stonebrunt/#Giang_Yin.pl:10",
+      "content/quests/stonebrunt/#Slyder_the_Ancient.pl:4",
+      "content/quests/stonebrunt/#Snowbeast.pl:4",
+      "wiki:Spirit_Aid"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No apparition appears after the ritual: the spawn lines are commented out and NPCs 100223-100225 don't exist. On the wiki they walk off and give nothing.",
+     "cites": [
+      "content/quests/stonebrunt/Saemey_Wirewhisker.pl:36",
+      "content/quests/stonebrunt/Mrowro_Wirewhisker.pl:6",
+      "npc_types:100223 absent"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Seven Crystallized Shadow weapons have no drop (29241, 29243-29246, 29248, 29250), so their purified forms stay out of reach even with the recipes.",
+     "cites": [
+      "items:29241",
+      "items:29243",
+      "items:29250"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "First repair the powder loop: 1 to 4 powders, as on the wiki.",
+     "file": "content/quests/stonebrunt/Saemey_Wirewhisker.pl",
+     "code": "my $count = int(rand(4)) + 1;\nfor (my $i = 0; $i < $count; $i++) {\n  quest::summonitem(6980); #Kejek Spirit Powder\n}"
+    },
+    {
+     "text": "Add the 27 purification recipes (blacksmithing, trivial 15, no-fail, hammer returned; from the wiki).",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled)\nSELECT CONCAT('Soulforge ', Name), 63, 0, 15, 1, 0, '', 1 FROM items\nWHERE id BETWEEN 29220 AND 29227 OR id BETWEEN 29231 AND 29246 OR id BETWEEN 29248 AND 29250;\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer)\nSELECT r.id, i.id, 0, 0, 1, 0, 0 FROM tradeskill_recipe r JOIN items i ON r.name = CONCAT('Soulforge ', i.Name) WHERE i.id BETWEEN 29220 AND 29250\nUNION ALL SELECT id, 6979, 0, 0, 1, 0, 0 FROM tradeskill_recipe WHERE name LIKE 'Soulforge %'\nUNION ALL SELECT id, 6979, 1, 1, 0, 0, 0 FROM tradeskill_recipe WHERE name LIKE 'Soulforge %'\nUNION ALL SELECT id, 17, 0, 0, 0, 0, 1 FROM tradeskill_recipe WHERE name LIKE 'Soulforge %'\nUNION ALL SELECT id, IF(name LIKE 'Soulforge Fading%', 6978, 6977), 1, 0, 0, 0, 0 FROM tradeskill_recipe WHERE name LIKE 'Soulforge %'\nUNION ALL SELECT r.id, p.id, 1, 0, 0, 0, 0 FROM tradeskill_recipe r JOIN items i ON r.name = CONCAT('Soulforge ', i.Name)\nJOIN items p ON p.id BETWEEN 29251 AND 29278 AND p.Name = CASE\nWHEN i.id <= 29227 THEN REPLACE(i.Name, 'Crystallized Shadow', 'Purified Spirit')\nWHEN i.id <= 29240 THEN REPLACE(i.Name, 'Fading Shadow', 'Purified')\nELSE REPLACE(i.Name, 'Crystallized Shadow', 'Purified Crystal') END\nWHERE i.id BETWEEN 29220 AND 29250;"
+    },
+    {
+     "text": "Then let the spiritlings drop their stones: 75% jungle, 34% valley, 25% lightstone (rates from the wiki).",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (46081, 6971, 1, 0, 75), (46085, 6970, 1, 0, 58);\nUPDATE lootdrop_entries SET chance = 25 WHERE lootdrop_id = 46081 AND item_id = 10299;\nUPDATE lootdrop_entries SET chance = 42 WHERE lootdrop_id = 46085 AND item_id = 10299;\nUPDATE loottable_entries SET probability = 100 WHERE loottable_id = 11521 AND lootdrop_id = 46081;\nUPDATE loottable_entries SET probability = 59 WHERE loottable_id = 11522 AND lootdrop_id = 46085;"
+    },
+    {
+     "text": "Let Giang Yin take the place of a mature panda (group 99107, 3 roaming points), with his existing loot table 652. The wiki says pandas are his placeholders and gives 34%. His npc_types.spawn_limit of 1 keeps him unique; faction list 6049 is Slyder's and has the wiki's kill hits. The same fix stands under Titan Samples (good) in erudnint: run only one of the two. Old Ghostback and Prowler: see the zone issues.",
+     "sql": "UPDATE npc_types SET loottable_id = 652, npc_faction_id = 6049 WHERE id = 100208; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99107, 100208, 34);"
+    },
+    {
+     "text": "Add factions and experience to Emylie's hand-in, and the two faction lines to the five titan scripts. The wiki gives no amounts; 10 is what Saemey's ritual uses, and the experience value is to be chosen.",
+     "file": "content/quests/stonebrunt/Emylie_Steelclaws.pl",
+     "code": "quest::faction(473,10); #Kejek Village\nquest::faction(298,10); #Peace Keepers"
+    }
+   ]
+  },
+  {
+   "id": "repo:stonebrunt/Cedric_Trallus",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later-era quest about Brokenskull Island (Legacy of Ykesha). None of its items can be obtained. Remove it.",
+   "verified": [
+    "Cedric_Trallus (npc 100129) spawns: spawn2 23320; npc_types.qglobal is 1",
+    "2x Luggald Organs 59035 -> spell 59019 or 59006, Cedric_Trallus.pl:32; bile, blood and saliva -> potion 59037, line 48",
+    "Era: the luggald items drop only in dulak (zone 225, expansion 5 in the zone table), a zone this client lacks and no zone line reaches",
+    "Rewards cast spells 3702, 3686 and 3494; the client's spells end at 2010"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Luggald Organs, bile, blood and saliva have no source on this server, so neither hand-in can be done.",
+     "cites": [
+      "items:59035",
+      "items:59050",
+      "items:59036",
+      "items:59051"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The reward spells and the potion's effect are unknown to this client.",
+     "cites": [
+      "items:59019",
+      "items:59006",
+      "items:59037"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His dialogue sends players to an island that doesn't exist for them.",
+     "cites": [
+      "content/quests/stonebrunt/Cedric_Trallus.pl:8",
+      "content/quests/stonebrunt/Cedric_Trallus.pl:23"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take him out of the world.",
+     "sql": "DELETE FROM spawn2 WHERE id = 23320;"
+    },
+    {
+     "text": "Delete the script.",
+     "file": "content/quests/stonebrunt/Cedric_Trallus.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ridossan's_Spirit",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "The spirit takes the Grimy Lance and gives the idol, then nothing follows: Ridossan and his ghost don't exist, so the Soulfiend Lance can't be had.",
+   "verified": [
+    "a_spirit (npc 100029) spawns: spawn2 23029; every keyword follows from the text",
+    "Grimy Lance 2100 drops from a_Tae_Ew_Spiritualist (npc 47182, spawn2 9186) in feerrott",
+    "2100 -> Idol of Fear 2297, a_spirit.pl:17-21; then unique_spawn(100221) of a missing NPC",
+    "Disciple_Okarote (npc 100133) spawns: spawn2 23324; his death spawns missing NPC 100222, Disciple_Okarote.pl:11",
+    "Ghost_of_Ridossan.pl:11 would trade 2297 for 2099; Soulfiend Lance 2099 has no other source",
+    "Grid 323 has no row in grid or grid_entries for zone 100"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Ridossan the Unliving (100221) and Ghost of Ridossan (100222) are not in npc_types. The ghost is the only one who gives the Soulfiend Lance. The Grimy Lance is lost.",
+     "cites": [
+      "npc_types:100221 absent",
+      "npc_types:100222 absent",
+      "content/quests/stonebrunt/a_spirit.pl:22",
+      "content/quests/stonebrunt/Disciple_Okarote.pl:11"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "degrades",
+     "text": "Ridossan's path, grid 323, doesn't exist, so he would stand still. His script waits for waypoint 6, which needs at least seven waypoints.",
+     "cites": [
+      "grid:100/323 absent",
+      "content/quests/stonebrunt/a_spirit.pl:22",
+      "content/quests/stonebrunt/Ridossan_the_Unliving.pl:7"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Disciple Okarote leaves 5 minutes after he spawns and his spawn point stays off until the zone restarts. After that only Ridossan's script could bring him back.",
+     "cites": [
+      "content/quests/stonebrunt/Disciple_Okarote.pl:2",
+      "content/quests/stonebrunt/Disciple_Okarote.pl:7",
+      "spawn2:23324"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The ghost's hand-in gives no experience and none of the five faction changes: Heretics up; Deepwater Knights, Gate Callers, Craftkeepers and Crimson Hands down.",
+     "cites": [
+      "content/quests/stonebrunt/Ghost_of_Ridossan.pl:11",
+      "wiki:Ridossan's_Spirit"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable Heretics standing. The script has no check, and the spirit has no faction of its own, so $faction is always 5.",
+     "cites": [
+      "content/quests/stonebrunt/a_spirit.pl:17",
+      "npc_faction:6087"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Killing Okarote costs no Kejek Village or Peace Keepers standing: his faction has no primary faction and no hits.",
+     "cites": [
+      "npc_faction:6140",
+      "wiki:Disciple_Okarote"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Grimy Lance drops in the Feerrott, not from the lizard ritualist in Cazic-Thule, who does spawn (npcs 48227, 48289).",
+     "cites": [
+      "lootdrop_entries:87644/2100",
+      "npc_types:48227",
+      "wiki:A_lizard_ritualist"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The ghost's speech is invented (the script says so) and prints an empty player name. He stays 5 minutes; the wiki says about one.",
+     "cites": [
+      "content/quests/stonebrunt/Ghost_of_Ridossan.pl:6",
+      "content/quests/stonebrunt/Ghost_of_Ridossan.pl:7"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create both NPCs. Level, hp and damage from the wiki; faction 6107 is the Heretics row of Jelquar. Alternative: copy npc 100203 and change these columns.",
+     "sql": "INSERT INTO npc_types (id, name, level, race, class, bodytype, hp, gender, size, mindmg, maxdmg, AC, npc_faction_id, runspeed) VALUES\n(100221, 'Ridossan_the_Unliving', 50, 3, 5, 1, 8500, 0, 6, 35, 104, 213, 6107, 1.325),\n(100222, 'Ghost_of_Ridossan', 35, 118, 5, 3, 8000, 0, 6, 25, 104, 344, 6107, 1.325);"
+    },
+    {
+     "text": "Create grid 323 with seven waypoints; the last one is where Okarote stands. Waypoints 2 to 6 are unknown: take them with /loc on the walk from the spirit up into the village, and add them before use. Type 6 makes him leave at the end.",
+     "sql": "INSERT INTO grid (id, zoneid, type, type2) VALUES (323, 100, 6, 0);\nINSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) VALUES (323, 100, 1, -70, 474, 509, 67, 0), (323, 100, 7, -629, 1219, 1028, 79, 300);"
+    },
+    {
+     "text": "Keep Okarote in the village: delete EVENT_SPAWN and EVENT_TIMER and keep only the death event.",
+     "file": "content/quests/stonebrunt/Disciple_Okarote.pl",
+     "code": "sub EVENT_DEATH_COMPLETE {\n  quest::unique_spawn(100222, 0, 0, $x, $y, $z, $h); #Ghost_of_Ridossan\n}"
+    },
+    {
+     "text": "Give Okarote the faction hits (-30 each, from the wiki).",
+     "sql": "UPDATE npc_faction SET primaryfaction = 298 WHERE id = 6140;\nINSERT INTO npc_faction_entries (npc_faction_id, faction_id, value, npc_value, temp) VALUES (6140, 473, -30, 1, 0), (6140, 298, -30, 1, 0);"
+    },
+    {
+     "text": "Add the factions before the depop in EVENT_ITEM, plus quest::exp. The wiki gives directions only; the amounts here are a suggestion and the experience value is to be chosen.",
+     "file": "content/quests/stonebrunt/Ghost_of_Ridossan.pl",
+     "code": "quest::faction(265,10);  #Heretics\nquest::faction(242,-10); #Deepwater Knights\nquest::faction(254,-10); #Gate Callers\nquest::faction(231,-10); #Craftkeepers\nquest::faction(233,-10); #Crimson Hands"
+    },
+    {
+     "text": "Give the spirit the Heretics as primary faction, without hits, then ask for amiable or better in the script.",
+     "sql": "UPDATE npc_faction SET primaryfaction = 265 WHERE id = 6087;"
+    },
+    {
+     "text": "The gate itself.",
+     "file": "content/quests/stonebrunt/a_spirit.pl",
+     "code": "if ($faction <= 4 && plugin::check_handin(\\%itemcount, 2100 => 1)) { #Grimy Lance"
+    },
+    {
+     "text": "Optional: let the lizard ritualists drop the lance. Loottable 9692 is shared by 44 lizards, so they need a loottable of their own first."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Yuio's_Illness",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oasis"
+   ],
+   "summary": "Works from the first hail to the Wakizashi of the Frozen Skies.",
+   "verified": [
+    "Jali_Kaliio (npc 100132) spawns: spawn2 23323; Khonza_Ayssla (npc 100149): spawn2 23366",
+    "'fetch them' -> Burlap Satchel 17884 (8 slots), Khonza_Ayssla.pl:25-27",
+    "Recipe 9833 in container 17884: 2x 6961, 2x 13762, 2x 16984, 1x 6973, 1x 6974 -> 6975",
+    "6961 drops from pandas and 13762 from a_kejek_tiger in stonebrunt; 16984 from a_cistern_asp in oasis and sro; 6973 and 6974 are foraged (forage 321, 430)",
+    "6975 -> vial 6976 with Kejek Village and Peace Keepers up, Khonza_Ayssla.pl:32-38",
+    "6976 -> Wakizashi 6952, Jali_Kaliio.pl:31-35; stats match the wiki",
+    "Both return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Bamboo Shoots come only from foraging; on the wiki pandas drop them too.",
+     "cites": [
+      "forage:321",
+      "items:6973",
+      "wiki:Yuio's_Illness"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Miranda's_Chocolate",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "One cherry gives the catnip, but the second faction is wrong, and two or more cherries, or any other item, are lost.",
+   "verified": [
+    "Miranda (npc 100143) spawns: spawn2 23339",
+    "19992 -> Pouch of Kejek Catnip 20115 + 50 exp, Miranda.pl:24-29; stats match the wiki",
+    "Recipe 866: 3x Marr Cherries 14969 + Winter Chocolate 16570, trivial 128",
+    "14969 is foraged in oot (forage 192); 16570 comes from recipe 981 with Brownie Parts 16579 and Frosting 13429, both obtainable"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "It raises Riptide Goblins (398) instead of Peace Keepers (298); the digits are swapped.",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:31",
+      "faction_list:398",
+      "faction_list:298",
+      "wiki:Miranda's_Chocolate"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: there is no return_items. Two to four cherries at once fail the '== 1' test, so she keeps them and gives nothing; on the wiki she gives one catnip.",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:24",
+      "content/quests/stonebrunt/Miranda.pl:41"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kejek Village rises by 5, on the wiki by 1.",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:30",
+      "wiki:Miranda's_Chocolate"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_ITEM. This also repairs Miranda's Dice.",
+     "file": "content/quests/stonebrunt/Miranda.pl",
+     "code": "sub EVENT_ITEM\n{\n if(plugin::check_handin(\\%itemcount, 19992 => 1)) #Chocolate Marr Cherries\n {\n  quest::emote(\"claps her hands with excitement.\");\n  quest::say(\"Chocolate cherries!! My favorite!! Here try some of this!!\");\n  quest::exp(50);\n  quest::summonitem(20115);\n  quest::faction(473,5); #Kejek Village\n  quest::faction(298,2); #Peace Keepers\n }\n if(plugin::check_handin(\\%itemcount, 2088 => 1)) #Tiny Pouch of Bone Dice\n {\n  quest::summonitem(20116);\n  quest::say(\"You found my dice!!! Thank you $name!!\");\n  quest::exp(120);\n  quest::faction(473,5); #Kejek Village\n  quest::faction(298,2); #Peace Keepers\n }\n plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Miranda's_Dice",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:warrens"
+   ],
+   "summary": "The dice give the Ball of Burlap Yarn, but the second faction is wrong and other items handed in are lost.",
+   "verified": [
+    "Miranda (npc 100143) spawns: spawn2 23339",
+    "Prince_Bragnar (npc 101070) spawns in warrens: spawn2 24711; drops dice 2088 at 25% (lootdrop 1148)",
+    "2088 -> Ball of Burlap Yarn 20116 + 120 exp, Miranda.pl:33-37; Snare (242), 4 charges, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "It raises Riptide Goblins (398) instead of Peace Keepers (298).",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:39",
+      "faction_list:398",
+      "faction_list:298",
+      "wiki:Miranda's_Dice"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:22",
+      "content/quests/stonebrunt/Miranda.pl:41"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "She doesn't say the player's name when she thanks them.",
+     "cites": [
+      "content/quests/stonebrunt/Miranda.pl:36",
+      "wiki:Miranda's_Dice"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_ITEM with the version given under Miranda's Chocolate. The part for the dice:",
+     "file": "content/quests/stonebrunt/Miranda.pl",
+     "code": " if(plugin::check_handin(\\%itemcount, 2088 => 1)) #Tiny Pouch of Bone Dice\n {\n  quest::summonitem(20116);\n  quest::say(\"You found my dice!!! Thank you $name!!\");\n  quest::exp(120);\n  quest::faction(473,5); #Kejek Village\n  quest::faction(298,2); #Peace Keepers\n }\n plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:stonebrunt/Scout_Malom",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Luclin content: a spirit-totem errand for Shar Vahl. It can't be started or finished here. Remove it.",
+   "verified": [
+    "Scout_Malom (npc 100171, race 130 Vah Shir) spawns: spawn2 23422",
+    "Era: the text sends the player to Shar Vahl, zone 155, expansion 3 in the zone table",
+    "Official Seal 9031 only comes from scouts who first need a seal or totem; nothing starts the chain",
+    "Seal 9031 and totems 9040, 9041 have class mask 0 and race mask 0"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Official Seal of the Khati Sha (9031) and the Totem of the Watcher (9040) have no source.",
+     "cites": [
+      "items:9031",
+      "items:9040"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The script spawns NPC 100220, which doesn't exist.",
+     "cites": [
+      "content/quests/stonebrunt/Scout_Malom.pl:11",
+      "npc_types:100220 absent"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take him out of the world.",
+     "sql": "DELETE FROM spawn2 WHERE id = 23422;"
+    },
+    {
+     "text": "Delete the script, and The_Spirit_of_Torment.pl, whose NPC doesn't exist either.",
+     "file": "content/quests/stonebrunt/Scout_Malom.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Heretic_Heads",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The satchel of heads gives the headband or the sash, but no faction, experience or coin, and wrong items are lost.",
+   "verified": [
+    "Shazda_Kaekwon (npc 100150) spawns: spawn2 23367",
+    "'heretics' -> Burlap Satchel 17883 (4 slots), Shazda_Kaekwon.pl:22-24",
+    "a_heretic_invader (npc 100188) spawns: spawn2 23424; heads 6966 / 6967 at 9.5% each",
+    "Recipes 8372-8376 cover every mix of four heads in 17883 -> 6969",
+    "6969 -> 6955 or 6953, Shazda_Kaekwon.pl:32-34; both match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in gives no Kejek Village or Peace Keepers standing.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:32",
+      "wiki:Heretic_Heads"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience and no coin (about 2 platinum on the wiki).",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:34",
+      "wiki:Heretic_Heads"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:31",
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:40"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jelquar the Soulslayer, who shares the invader's spawn and always carries a head on the wiki, never spawns. The second heretic spawn point is missing too, and the one that exists has no path.",
+     "cites": [
+      "npc_types:100203",
+      "spawn2:23424",
+      "spawnentry:99451/100188",
+      "wiki:Jelquar_the_Soulslayer",
+      "wiki:A_heretic_invader"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The haste sash comes half the time; the wiki's count of turn-ins gives about 10%.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:34",
+      "wiki:Heretic_Heads"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the first block of EVENT_ITEM and end the sub with return_items. Faction amounts are not on the wiki (10 is what Saemey_Wirewhisker.pl uses); add quest::exp with a value of your choice.",
+     "file": "content/quests/stonebrunt/Shazda_Kaekwon.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 6969 => 1)) { #Satchel of Heretic Heads\n    quest::say(\"Less heretics to defile the lands and spirits. You have the gratitude of Kejek for your assistance in repelling the heretic threat.\");\n    quest::summonitem(quest::ChooseRandom(6955,6955,6955,6955,6955,6955,6955,6955,6955,6953)); #Headband 90%, Swiftclaw Sash 10%\n    quest::givecash(0,0,0,2);\n    quest::faction(473,10); #Kejek Village\n    quest::faction(298,10); #Peace Keepers\n  }\n  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Let Jelquar share the spawn at 20% and always drop a head (both from the wiki).",
+     "sql": "INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99451, 100203, 20);\nUPDATE spawnentry SET chance = 80 WHERE spawngroupID = 99451 AND npcID = 100188;\nUPDATE npc_types SET unique_spawn_by_name = 1 WHERE id = 100203;\nUPDATE loottable_entries SET probability = 100 WHERE loottable_id = 653 AND lootdrop_id = 2612;"
+    },
+    {
+     "text": "Add the second heretic spawn at wiki location (-1879, 2064), which is x 2064, y -1879 here. Its z is unknown: take it in game with /loc. Give both points a roaming grid."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rognarog's_Head",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Rognarog never spawns, so his head can't be had. Shazda's hand-in for it is coded, without faction, experience or coin.",
+   "verified": [
+    "Shazda_Kaekwon (npc 100150) spawns: spawn2 23367; 'trying times' leads to 'Rognarog'",
+    "#Rognarog_the_Infuriated (npc 100201) is in no spawnentry and no script spawns him",
+    "Kobold Head 6968 drops only from him (loottable 284, lootdrop 80027, 100%)",
+    "6968 -> 6982, 6983 or 6984, Shazda_Kaekwon.pl:36-38; all three match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Rognarog the Infuriated has no spawn point and no script spawns him. Nothing else drops the Kobold Head.",
+     "cites": [
+      "npc_types:100201",
+      "lootdrop_entries:80027/6968",
+      "items:6968"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in gives no Kejek Village or Peace Keepers standing, no experience and no coin.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:36",
+      "wiki:Rognarog's_Head"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:31",
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:40"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "His npc_faction_id is 0, so killing him changes no standing; on the wiki Clan Kolbok falls.",
+     "cites": [
+      "npc_types:100201",
+      "wiki:Rognarog_the_Infuriated"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Shazda thanks the player for a message to the heretics, which doesn't fit Rognarog.",
+     "cites": [
+      "content/quests/stonebrunt/Shazda_Kaekwon.pl:37",
+      "wiki:Rognarog's_Head"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let him take the place of a roaming hunting kobold (group 99218, 7 points). The wiki says nearly any kobold is a placeholder but gives no rate; 5 is a suggestion.",
+     "sql": "INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99218, 100201, 5);\nUPDATE npc_types SET unique_spawn_by_name = 1 WHERE id = 100201;"
+    },
+    {
+     "text": "Replace the second block of EVENT_ITEM. Faction amounts are not on the wiki (10 is what Saemey_Wirewhisker.pl uses); add quest::exp and a little quest::givecash with values of your choice.",
+     "file": "content/quests/stonebrunt/Shazda_Kaekwon.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 6968 => 1)) { #Kobold Head\n    quest::say(\"By slaying Rognarog you have spared the lives of those who would have crossed his path. I thank you for your assistance, the spirits have noticed your actions and are pleased.\");\n    quest::summonitem(quest::ChooseRandom(6982,6983,6984)); #Titan Blessed Tanto, Tachi, Bokken\n    quest::faction(473,10); #Kejek Village\n    quest::faction(298,10); #Peace Keepers\n  }\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Old Ghostback and Prowler of the Jungle have no spawn point, and like Giang Yin they have loottable_id 0, although their loot tables exist unused: 2469, 651 and 652 (Giang Yin). The Titan Samples quests and Spirit Aid need them. The fixes are under Titan Samples (good) in erudnint (all three): gorilla group 99391, leopard group 99058, panda group 99107. Titan Samples (evil) in paineel and Spirit Aid repeat parts of them: run each only once.",
+   "cites": [
+    "npc_types:100209",
+    "npc_types:100205",
+    "npc_types:100208",
+    "loottable:2469",
+    "loottable:651",
+    "loottable:652",
+    "spawnentry:99391/100060",
+    "spawnentry:99058/100039",
+    "wiki:Old_Ghostback",
+    "wiki:Prowler_of_the_Jungle"
+   ]
+  },
+  {
+   "category": "Faction",
+   "severity": "degrades",
+   "text": "The named villagers of Kejek have no primary faction and no hits. Killing them costs nothing and they ignore every race, while the guards are on Peace Keepers (298). On the wiki Shazda and Okarote cost 30 Kejek Village and 30 Peace Keepers.",
+   "cites": [
+    "npc_faction:6139",
+    "npc_faction:6140",
+    "npc_faction:6138",
+    "npc_faction:6061",
+    "wiki:Shazda_Kaekwon",
+    "wiki:Disciple_Okarote"
+   ]
+  }
+ ]
+}

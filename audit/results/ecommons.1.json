@@ -1,0 +1,92 @@
+{"zone": "ecommons", "part": 1,
+ "quests": [
+  {"id": "repo:ecommons/Altunic_Jartin", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:freportn"],
+   "summary": "The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth errand) work from Merko's note to the Token of Generosity, but Altunic keeps any wrong item.",
+   "verified": [
+    "Altunic_Jartin (npc 22069) spawns: spawn2 11084, walking grid 116",
+    "Note 18896 comes from Merko_Quetalis (npc 8044, spawn2 13393) at 'small task'; its text exists (books 544)",
+    "18896 -> text with [house], Altunic_Jartin.pl:20; 'house' walks him home and spawns Squire_Narl (npc 22196), line 13",
+    "After the moveto he goes back to his grid (waypoints.cpp:150)",
+    "Narl always drops Human Head 13867 (loottable 5698) -> 7 copper, factions, 5000 exp, line 33",
+    "Cloth Shirt 1004 is sold by 24 spawned merchants -> Token of Generosity 13865, line 49, which Merko takes",
+    "Factions 330 down, 311 and 281 up; all three ids exist"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "EVENT_ITEM has no return_items: Altunic keeps every item that isn't one of the three he wants, no-drop items too.", "cites": ["content/quests/ecommons/Altunic_Jartin.pl:17", "content/quests/ecommons/Altunic_Jartin.pl:64"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki tells this errand inside the Zimel's Blades (SoulFire) page. The note and the head are optional there too: the shirt alone gives the token.", "cites": ["wiki:Zimel's_Blades_(SoulFire)", "content/quests/ecommons/Altunic_Jartin.pl:49"]}],
+   "fixes": [
+    {"text": "Return unused items as the last line of EVENT_ITEM, after the Cloth Shirt block (after line 64).", "file": "content/quests/ecommons/Altunic_Jartin.pl", "code": "\tplugin::return_items(\\%itemcount);"}]},
+
+  {"id": "repo:ecommons/Kayci_Strahtin", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:everfrost", "CROSS_ZONE:nro", "CROSS_ZONE:butcher", "CROSS_ZONE:sro"],
+   "summary": "Later era: the second step of the Reinforced Satchel of Abu-Kar upgrade from the Lost Dungeons camps. It can't run, because Kayci never spawns. Remove the chain.",
+   "verified": [
+    "Kizpi_Taelwx (npc 30079) spawns in everfrost and gives Kizpi's Note 55268 to owners of Satchel 40900",
+    "Kayci_Strahtin (npc 22107) has no spawn point and no script spawns him",
+    "He is the only source of Kayci's Note 55269 and Rujarkian Orc Hide 55265",
+    "Shelie_Dikop (34131), Jilsuia_Lluarea (68124) and Dahdd_Jonne (35060) spawn, but need items that start with Kayci",
+    "Era: the script names the Rujarkian Hills and an Adventurer's Camp; zone ruja has expansion 6 in the database"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Kayci never spawns, so Kizpi's Note has no taker and the Reinforced Satchel 40901 can't be made.", "cites": ["npc_types:22107", "content/quests/ecommons/Kayci_Strahtin.pl:2", "content/quests/sro/Dahdd_Jonne.pl:7"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Kizpi does spawn and sends players who own the Satchel of Abu-Kar to this dead end.", "cites": ["content/quests/everfrost/Kizpi_Taelwx.pl:7", "content/quests/everfrost/Kizpi_Taelwx.pl:8"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later-era content: the materials come from the Rujarkian Hills, an expansion 6 zone.", "cites": ["content/quests/ecommons/Kayci_Strahtin.pl:3", "items:55265"]}],
+   "fixes": [
+    {"text": "Remove the chain: delete Kayci_Strahtin.pl here, everfrost/Kizpi_Taelwx.pl, nro/Shelie_Dikop.pl, butcher/Jilsuia_Lluarea.pl and sro/Dahdd_Jonne.pl, and take the spawn points of those four NPCs out (spawn2 223401, 223403, 223404, 10823)."}]},
+
+  {"id": "repo:ecommons/Loric_Weaver", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: offers the task 'Clearing The Mines' to levels 35-56. The Trilogy client has no task window, so nothing happens. Remove the dialogue; he stays a merchant.",
+   "verified": [
+    "Loric_Weaver (npc 22094) spawns: spawn2 11109, merchant 500374",
+    "Task 14 exists and is enabled, levels 35-56",
+    "The offer is sent as OP_TaskSelectWindow (task_manager.cpp:842), which the Trilogy client code has no case for",
+    "Wrong items are returned, Loric_Weaver.pl:25",
+    "The wiki page of Loric Weaver shows a plain merchant with no quests"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The task offer is dropped before it reaches the client. The player says [enemies] and gets no answer, and can't accept the task.", "cites": ["content/quests/ecommons/Loric_Weaver.pl:14", "server/zone/task_manager.cpp:842", "server/zone/trilogy_client.cpp:912", "tasks:14"]}],
+   "fixes": [
+    {"text": "Remove the script. He then works as the plain merchant the wiki shows.", "file": "content/quests/ecommons/Loric_Weaver.pl"}]},
+
+  {"id": "repo:ecommons/Merra_Clayfinger", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client has no task window, so nothing happens. Remove the dialogue; she stays a merchant.",
+   "verified": [
+    "Merra_Clayfinger (npc 22077) spawns: spawn2 11092, merchant 500367",
+    "Task 13 exists and is enabled, levels 20-30",
+    "The offer is sent as OP_TaskSelectWindow (task_manager.cpp:842), which the Trilogy client code has no case for",
+    "The wiki page of Merra Clayfinger shows a plain merchant with no quests"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The task offer is dropped before it reaches the client. The player says [hunt] and gets no answer, and can't accept the task.", "cites": ["content/quests/ecommons/Merra_Clayfinger.pl:13", "server/zone/task_manager.cpp:842", "server/zone/trilogy_client.cpp:912", "tasks:13"]}],
+   "fixes": [
+    {"text": "Remove the script. She then works as the plain merchant the wiki shows.", "file": "content/quests/ecommons/Merra_Clayfinger.pl"}]},
+
+  {"id": "wiki:How_the_Goblins_Stole_Frostmas", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:runnyeye"],
+   "summary": "P99-only: a side quest of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed.",
+   "verified": [
+    "The page names the GM event The Cracking of the Icestar; that page dates it to 21 December 2025 - 4 January",
+    "No npc_types row for Merry Snowgleam",
+    "No item named Frostmas Baubles or Holiday Gift",
+    "No script mentions Frostmas, Icestar or Snowdrift"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "A P99 staff event from 2025, not 2001 content. The era 'Classic' in the index is wrong.", "cites": ["wiki:How_the_Goblins_Stole_Frostmas", "wiki:The_Cracking_of_the_Icestar"]}],
+   "fixes": []},
+
+  {"id": "wiki:Scholar_Darnath's_Help", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "P99-only: the main quest of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed.",
+   "verified": [
+    "The page names the GM event The Cracking of the Icestar; that page dates it to 21 December 2025 - 4 January",
+    "No npc_types row for Scholar Darnath, the six chapter elves or Kirvil Snowstring",
+    "No item for the six chapters, Whispers of the Icestar or the resonance crystals",
+    "No script mentions Darnath, Icestar or Snowdrift",
+    "The gear rewards are ordinary items with their own drops here, except Paebala Fetish 26000, which has no source"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "A P99 staff event from 2025, not 2001 content. The era 'Classic' in the index is wrong.", "cites": ["wiki:Scholar_Darnath's_Help", "wiki:The_Cracking_of_the_Icestar"]}],
+   "fixes": []},
+
+  {"id": "wiki:The_Cracking_of_the_Icestar", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "P99-only: the overview page of P99's Christmas 2025 GM event, not a quest of its own. Nothing is needed here.",
+   "verified": [
+    "The page gives the timeline Christmas 2025, with a P99 staff announcement dated 12/21/2025",
+    "None of the nine event NPCs is in npc_types",
+    "No item named Holiday Gift",
+    "No script mentions Icestar or Snowdrift"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "A P99 staff event from 2025, not 2001 content. The era 'Classic' in the index is wrong.", "cites": ["wiki:The_Cracking_of_the_Icestar"]}],
+   "fixes": []}],
+ "zone_issues": []}

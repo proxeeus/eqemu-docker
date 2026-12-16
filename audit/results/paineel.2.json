@@ -1,0 +1,541 @@
+{
+ "zone": "paineel",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Azraxs'_Legacy",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:halas",
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Only the start works: Ernax gives the book and the Soul Trap bag. The potion, the crystal, the combine and the Mantle of Souls turn-in don't exist.",
+   "verified": [
+    "Ernax_the_Scholar (npc 75029) spawns: spawn2 22422; phrase -> Tattered Book 18956 -> Soul Trap 17803, Ernax_the_Scholar.pl:11-21",
+    "The book opens with its text: books 615 (PNSpirT)",
+    "Bloody Mantle 7110 drops from Dark_Assassin (npc 47172, about 20%), up in feerrott at 12 spawn points",
+    "Heart of the Pure Druid 14113 drops from Alania_Peaceheart (npc 54221, 100%), spawn2 224102 in gfaydark",
+    "Gorth_Bearsoul (29012), Jalen_Goldsinger (38066) and Tormented_Soul (75030) all spawn, but none takes anything",
+    "Potion 7113, crystal 7112 and mantle 7105 exist as items, but no script, drop or merchant gives them",
+    "Mantle of Souls 7105 matches the wiki: AC 1, STR -5, STA -5, INT 10, mana 75, NEC, ERU"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Gorth Bearsoul only answers a hail. He has no text about the Potion of Sorrow and no hand-in for 500 gold, so potion 7113 can't be had.",
+     "cites": [
+      "content/quests/halas/Gorth_Bearsoul.lua:1",
+      "items:7113"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Jalen Goldsinger has no script in tox. She should give the Empty Crystal Sphere for the Potion of Sorrow and 1000 gold.",
+     "cites": [
+      "npc_types:38066",
+      "items:7112",
+      "wiki:Azraxs'_Legacy"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Completed Soul Trap isn't in the items table, and no recipe uses the Soul Trap bag (17803), so the final combine does nothing.",
+     "cites": [
+      "items:7114 absent",
+      "items:17803",
+      "wiki:Completed_Soul_Trap"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The Tormented Soul has only a combat line. It doesn't take the Completed Soul Trap, so the Mantle of Souls is never given.",
+     "cites": [
+      "content/quests/paineel/Tormented_Soul.pl:1",
+      "items:7105"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Ernax doesn't answer \"crystal of capturing\". That is the only line that sends the player to Jalen Goldsinger.",
+     "cites": [
+      "content/quests/paineel/Ernax_the_Scholar.pl:7",
+      "wiki:Azraxs'_Legacy"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Ernax keeps wrong items: the else branch says he doesn't need them but calls check_handin, which returns nothing.",
+     "cites": [
+      "content/quests/paineel/Ernax_the_Scholar.pl:24"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for kindly or better with Heretics; Ernax's script has no faction check.",
+     "cites": [
+      "content/quests/paineel/Ernax_the_Scholar.pl:11",
+      "wiki:Azraxs'_Legacy"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Jalen has no faction, so she always cons indifferent. The wiki asks for dubious or better with Gate Callers.",
+     "cites": [
+      "npc_faction:17524",
+      "npc_types:38066",
+      "wiki:Azraxs'_Legacy"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Dark Assassin spawns only in feerrott; the wiki also lists Everfrost Peaks.",
+     "cites": [
+      "spawnentry:46444/47172",
+      "wiki:Dark_Assassin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Rewrite Ernax's EVENT_SAY and EVENT_ITEM: faction check (3 = kindly), the crystal answer (content from the wiki) and item return.",
+     "file": "content/quests/paineel/Ernax_the_Scholar.pl",
+     "code": "sub EVENT_SAY {\n  if($text=~/hail/i) {\n    quest::say(\"Hello. Please leave me be. I am studying several interesting essays on mana storage devices.\");\n  }\n  elsif($text=~/matter of the soul/i) {\n    if($faction <= 3) {\n      quest::say(\"I haven't heard anyone say that in a while. I am surprised that you want to follow the legacy of Azraxs. Take this book and write down the instructions on how to complete your soul trap and then give the book back to me.\");\n      quest::summonitem(18956); #Tattered Book\n    }\n    else {\n      quest::say(\"I have nothing to discuss with you.\");\n    }\n  }\n  elsif($text=~/crystal of capturing/i) {\n    quest::say(\"Few know how it is made. Find the enchanter Jalen Goldsinger. Often he roams the misty forests of Tox.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if($faction <= 3 && plugin::check_handin(\\%itemcount, 18956 => 1)) { #Tattered Book\n    quest::say(\"Here is the first part. Now, go and gather the components from the list. Once your trap is ready, you will know what to do.\");\n    quest::summonitem(17803); #Soul Trap\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Give Gorth his potion dialogue and the 500 gold hand-in. The wiki asks for dubious or better with Wolves of the North; his faction here is Shamen of Justice (327). The experience amount is unknown: the wiki only says there is some.",
+     "file": "content/quests/halas/Gorth_Bearsoul.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hail. yerself.  I'm sure ye've better things to do than to bother a man makin' his potions. then. eh?\");\n\telseif(e.other:GetFaction(e.self) <= 7) then\n\t\tif(e.message:findi(\"potion of sorrow\")) then\n\t\t\te.self:Say(\"Only those of dark magicks require such a thing. If yer soul be clean, then put yer [money] in this enchanted pouch and I will know yer intent.\");\n\t\telseif(e.message:findi(\"money\")) then\n\t\t\te.self:Say(\"I'll be needin' five hundred gold coins to make such an item.\");\n\t\tend\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 7 and item_lib.check_turn_in(e.trade, {gold = 500})) then\n\t\te.self:Say(\"Aye. I guess ye truly are a good soul.\");\n\t\te.other:SummonItem(7113); -- Potion of Sorrow\n\t\te.other:Ding();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Add a script for Jalen Goldsinger. The experience amount is unknown: the wiki only says there is some.",
+     "file": "content/quests/tox/Jalen_Goldsinger.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.other:GetFaction(e.self) <= 7) then\n\t\tif(e.message:findi(\"hail\")) then\n\t\t\te.self:Say(\"A fine day. Quite murky and quiet is it not? Be well.\");\n\t\telseif(e.message:findi(\"crystal of capturing\")) then\n\t\t\te.self:Say(\"I do know the secret of their making. I will create one for you, if you bring me a [Potion of Sorrow] and 1000 gold coins.\");\n\t\telseif(e.message:findi(\"potion of sorrow\")) then\n\t\t\te.self:Say(\"Gorth Bearsoul is the only alchemist I know of who can make it. He calls the icy city of Halas home.\");\n\t\tend\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 7 and item_lib.check_turn_in(e.trade, {item1 = 7113, gold = 1000})) then\n\t\te.self:Say(\"You surprise me. I need not know what you intend, as was our bargain. Here.\");\n\t\te.other:SummonItem(7112); -- Empty Crystal Sphere\n\t\te.other:Ding();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Put Jalen on the Gate Callers faction (npc_faction 20171), so the check means something.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 20171 WHERE id = 38066 AND npc_faction_id = 17524;"
+    },
+    {
+     "text": "Create the Completed Soul Trap and its combine. Item id 7114 is free in the snapshot and fits the client. Flags, weight and size are from the wiki. Its icon isn't known: 608 is the Soul Trap's. The combine uses up the bag and can't fail, like recipe 9878.",
+     "sql": "INSERT INTO items (id, Name, lore, idfile, icon, itemclass, itemtype, magic, nodrop, norent, loregroup, weight, size, classes, races, slots, stacksize) VALUES (7114, 'Completed Soul Trap', 'Completed Soul Trap', 'IT63', 608, 0, 11, 1, 0, 1, -1, 0, 1, 0, 0, 0, 1); INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('Completed Soul Trap', 75, 0, 0, 1, 1, 'Azraxs Legacy (Paineel)', 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17803, 0, 0, 0, 0, 1), (@r, 7110, 0, 0, 1, 0, 0), (@r, 14113, 0, 0, 1, 0, 0), (@r, 7112, 0, 0, 1, 0, 0), (@r, 7114, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Add the final hand-in. The wiki gives only the direction of the faction changes: the amounts here are those of Faratain.pl:47-51. The experience amount is unknown too.",
+     "file": "content/quests/paineel/Tormented_Soul.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 7114 => 1)) { #Completed Soul Trap\n    quest::say(\"Ahhh, sweet release. Wait.. what is this? No! Do not bind me to this filthy bit of leather!\");\n    quest::summonitem(7105); #Mantle of Souls\n    quest::ding();\n    quest::faction(265, 1);  #Heretics\n    quest::faction(242, -3); #Deepwater Knights\n    quest::faction(254, -3); #Gate Callers\n    quest::faction(231, -3); #Craftkeepers\n    quest::faction(233, -3); #Crimson Hands\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:paineel/Faratain",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:warrens",
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Later era: the Fell Blade Cutlass, last step of the Fell Blade newbie armor for Erudite shadowknights. It works, but wrong items are lost. Remove it.",
+   "verified": [
+    "Faratain (npc 75046) spawns: spawn2 22439; hail -> [armaments] -> [task] leads to the hand-in",
+    "Traditions 20421 drops 100% from a_kobold_master_blacksmith (npc 101061, spawn2 24701, warrens) -> Dull Cutlass 20403, line 43",
+    "Recipe 9795 (forge): 20403 + Sharpening Stone 12056 -> Sharp Cutlass 20404",
+    "20404 + Large Briar Snake Skin 20355 + Petrified Eyeball 20402 -> Fell Blade Cutlass 20416, line 53",
+    "20355 drops from tox snakes (npc 38034 and others), 20402 100% from a_fading_spectre (npc 38025, spawn2 7389, tox)",
+    "Cutlass 20416 is for SHD, ERU only; its id fits the client",
+    "Era: the wiki page Fell_Blade_Quests is marked not classic"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: this is the last part of the Fell Blade newbie armor, and the wiki marks that quest page not classic.",
+     "cites": [
+      "wiki:Fell_Blade_Quests",
+      "content/quests/paineel/Faratain.pl:44"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/paineel/Faratain.pl:42"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The last line puts his speech inside the emote, so he never says it.",
+     "cites": [
+      "content/quests/paineel/Faratain.pl:54"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script if the later newbie armor isn't wanted. Faratain stays as a merchant.",
+     "file": "content/quests/paineel/Faratain.pl"
+    },
+    {
+     "text": "If it is kept, return unused items at the end of EVENT_ITEM.",
+     "file": "content/quests/paineel/Faratain.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:paineel/Guard_Abbilash",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Abbilash (npc 75037) spawns: spawn2 22430, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Abbilash.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Abbilash.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Abrebla",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Abrebla (npc 75056, 75134, 75142) spawns: spawn2 22449, three level variants",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Abrebla.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Abrebla.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Ackin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Ackin (npc 75061, 75138) spawns: spawn2 22454, two level variants",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Ackin.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Ackin.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Buldoral",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Buldoral (npc 75031, 75147) spawns: spawn2 22424 (grid 13) and 22513, 100% each",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Buldoral.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Buldoral.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Exclorpt",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Exclorpt (npc 75026, 75141, 75151) spawns: spawn2 22419, three level variants",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Exclorpt.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Exclorpt.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Ezrothe",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Ezrothe (npc 75027, 75122, 75152) spawns: spawn2 22420, three level variants",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Ezrothe.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Ezrothe.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Heridion",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki describes it on the item page, without a quest page.",
+   "verified": [
+    "Guard_Heridion (npc 75048) spawns: spawn2 22441, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Heridion.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki item page says to say \"need\"; the script answers to \"keyz\", which the guard's hail text gives.",
+     "cites": [
+      "content/quests/paineel/Guard_Heridion.lua:5",
+      "content/quests/paineel/Guard_Heridion.lua:7",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Hetorzuz",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Hetorzuz (npc 75034) spawns: spawn2 22427, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Hetorzuz.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Hetorzuz.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Ishvlor",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Ishvlor (npc 75058, 75148, 75155) spawns: spawn2 22451, three level variants",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Ishvlor.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Ishvlor.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Kellolonren",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver.",
+   "verified": [
+    "Guard_Kellolonren (npc 75008) spawns: spawn2 22402, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Kellolonren.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names only four guards that hand out the key (Heridion, Menbuknar, Korlack, Lecknar). This guard gives it too. Harmless: same key, same faction gate.",
+     "cites": [
+      "content/quests/paineel/Guard_Kellolonren.lua:10",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Korlack",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki describes it on the item page, without a quest page.",
+   "verified": [
+    "Guard_Korlack (npc 75041) spawns: spawn2 22434, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Korlack.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki item page says to say \"need\"; the script answers to \"keyz\", which the guard's hail text gives.",
+     "cites": [
+      "content/quests/paineel/Guard_Korlack.lua:5",
+      "content/quests/paineel/Guard_Korlack.lua:7",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:paineel/Guard_Lecknar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki describes it on the item page, without a quest page.",
+   "verified": [
+    "Guard_Lecknar (npc 75040) spawns: spawn2 22433, 100%",
+    "Hail at amiable or better offers [keyz]; 'keyz' gives Bone Crafted Key 6378, content/quests/paineel/Guard_Lecknar.lua:3-10",
+    "npc_faction 17039 has primary faction 265 (Heretics), base 0: followers of Cazic-Thule get +100, and others can raise it",
+    "Key 6378 is the keyitem of doors 2973 and 2974, which trigger the lift (door 25, doors:2946)",
+    "Key is LORE: a second request is refused with a message and costs nothing, server/zone/inventory.cpp:214"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki item page says to say \"need\"; the script answers to \"keyz\", which the guard's hail text gives.",
+     "cites": [
+      "content/quests/paineel/Guard_Lecknar.lua:5",
+      "content/quests/paineel/Guard_Lecknar.lua:7",
+      "wiki:Bone_Crafted_Key"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

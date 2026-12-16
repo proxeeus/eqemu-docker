@@ -1,0 +1,511 @@
+{
+ "zone": "qcat",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Bayle_List",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:highpass",
+    "CROSS_ZONE:qrg",
+    "CROSS_ZONE:akanon",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:sro",
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "All three lists can be found and traded for the Rage War Maul, but Rathmana hands out the rogue epic's note instead of the decoded list, and Commander Kane's stout errand is missing.",
+   "verified": [
+    "List I 18808: ~85% from Mutt_Rootlit (npc 5026, spawn2 6164, 50% of the spot)",
+    "List II 18809: 100% from Mammoth (npc 3050, spawn2 6796, 20%) or for Regurgitonic 12140, qrg/Mammoth.lua:4; the Regurgitonic quest works",
+    "List III 18810: ~50% from Dyllin_Starsine (npc 5015, spawn2 6151)",
+    "18808 + 18809 + 18810 + 20 gold -> 18961, sro/Rathmana_Allin.lua:30 (npc 35056, spawn2 10819)",
+    "18961 -> Rage War Maul 12153, freporte/Pietro_Zarn.lua:18 (npc 10102, spawn2 6957)",
+    "All four NPCs that take items return wrong ones",
+    "MED: the wiki's 'Warmly faction required' doesn't name the NPC; its last part points to Pietro, the stout quest's page to Kane"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Rathmana gives Translated Parchment 18961, the V'ghera note of the rogue epic, and Pietro takes it. The real Bayle List 18825 with the decoded text is never given. So the player reads the wrong text, a rogue can give this note to Stanos and skip most of the epic, and Renux's note buys the maul.",
+     "cites": [
+      "content/quests/sro/Rathmana_Allin.lua:34",
+      "content/quests/freporte/Pietro_Zarn.lua:18",
+      "items:18825",
+      "items:18961",
+      "content/quests/highpass/Stanos_Herkanor.lua:62"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The way to List I without killing anyone is missing: Kane doesn't answer 'The disease is spreading', nothing gives the no-drop Blackburrow Stout 13130, and Barn has no hand-in. Only killing Mutt is left.",
+     "cites": [
+      "content/quests/qcat/Commander_Kane.pl:1",
+      "content/quests/highpass/Barn_Bloodstone.lua:1",
+      "items:13130",
+      "wiki:Blackburrow_Stout_Delivery"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for Warmly faction. Pietro gives the maul without a check.",
+     "cites": [
+      "content/quests/freporte/Pietro_Zarn.lua:18",
+      "wiki:The_Bayle_List"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Raltur offers a [mission] after his hand-in, but the reply about Lady Shae isn't there. Dyllin doesn't hand over the list to players with high faction; the wiki's own page for him has him refuse.",
+     "cites": [
+      "content/quests/freporte/Raltur_Caliskon.lua:13",
+      "content/quests/highpass/Dyllin_Starsine.lua:1",
+      "wiki:Dyllin_Starshine"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the decoded list: replace line 34.",
+     "file": "content/quests/sro/Rathmana_Allin.lua",
+     "code": "\t\te.other:SummonItem(18825); -- Bayle List (decoded)"
+    },
+    {
+     "text": "Take the decoded list at line 18, with the faction gate (Warmly, from the wiki). Below that the list is returned.",
+     "file": "content/quests/freporte/Pietro_Zarn.lua",
+     "code": "\telseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 18825})) then -- Bayle List (decoded)"
+    },
+    {
+     "text": "Kane hands out the stout. Phrase and faction are from the wiki; his original answer isn't known, the line below is a stand-in.",
+     "file": "content/quests/qcat/Commander_Kane.pl",
+     "code": "  if($text=~/disease is spreading/i && $faction <= 2) {\n    quest::say('Good. Take this Blackburrow Stout to Barn Bloodstone. He stands outside the Golden Rooster in Highpass.');\n    quest::summonitem(13130); # Blackburrow Stout (no drop)\n  }"
+    },
+    {
+     "text": "Barn trades the stout for List I. Faction (Indifferent) is from the wiki, his original text isn't known.",
+     "file": "content/quests/highpass/Barn_Bloodstone.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13130})) then\n\t\te.other:SummonItem(18808); -- Bayle List I\n\t\te.other:Ding();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:kaladimb",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:highpass",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:hateplane",
+    "CROSS_ZONE:kithicor",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Ragebringer can be earned from start to finish, but Yendar disappears until the zone restarts after he calls Renux, two other Renux spawns let a rogue skip half the epic, and the rapier errand can't be done.",
+   "verified": [
+    "Malka_Rale (npc 45095, spawn2 1019, 34%) gives pouch 28014 for 'help'; 28014 -> Anson (npc 5037) calls Stanos 5088, Anson_McBale.lua:27",
+    "Parchments 28010 (Founy 67000) and 28011 (Tani 42000): always carried and allowed by the pickpocket code (npc.cpp:1720); both -> 28012, Stanos_Herkanor.lua:40",
+    "28012 + 2 milk 13087 + 100 pp -> 28053, Eldreth.pl:22 (npc 51025, 8 h respawn); 28053 -> 28055, Yendar_Starpyre.pl:24",
+    "28055 + Book of Souls 28016 (ground spawn 107) -> Renux 12032, who carries 18961 and the Jagged Diamond Dagger 7506 (100%)",
+    "18961 -> Sealed Box 28057 -> any aide in Kithicor spawns the general 20252; the aides are up from 21:00 to 7:00 and attack on sight, but sneaking from behind without hide works (mob.cpp:735, client_process.cpp:1251)",
+    "The general drops pouch 28013 and Cazic Quill 7505 (100%); 28013 + 7506 + 7505 -> Ragebringer 11057, Stanos_Herkanor.lua:51; stats match the wiki",
+    "Vilnius (npc 12019, up at night): four swords -> 7506, four robes -> 7505, Vilnius_the_Small.lua:27 and :33; all eight items drop",
+    "Stanos leaves after each hand-in; he is script-spawned, so eq.depop is right, and Anson calls him again"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Yendar leaves with quest::depop() when he calls Renux. He is placed by spawn2 7017, so he stays away until Steamfont shuts down and the next rogue can't go on.",
+     "cites": [
+      "content/quests/steamfont/Yendar_Starpyre.pl:42",
+      "spawn2:7017",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The guildmaster Renux in North Qeynos and the Renux in West Karana share the epic's loot table, so both always drop the Translated Parchment and the dagger. Killing one skips the parchments, Eldreth, Yendar and the Book of Souls. On the wiki only the Steamfont spawn has this loot.",
+     "cites": [
+      "npc_types:2033",
+      "spawn2:7769",
+      "loottable_entries:888/3552",
+      "loottable_entries:888/89440",
+      "wiki:Renux_Herkanor"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Yendar returns nothing when a right item comes with extra ones. Giving the Scribbled Parchment and the Book of Souls together loses the book.",
+     "cites": [
+      "content/quests/steamfont/Yendar_Starpyre.pl:24",
+      "items:28016"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Vilnius's optional third errand can't be done. The Burning Rapier needs two gems: Lendel's Grand Lager 12331 for the first and Noresa's Sparkling Sapphire 12353 for the second have no source.",
+     "cites": [
+      "content/quests/qey2hh1/Vilnius_the_Small.lua:39",
+      "content/quests/sro/Ortallius.lua:23",
+      "items:12331",
+      "items:12353",
+      "wiki:Rogue_Redemption"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Eldreth raises Opal Dark Briar by 10. On the wiki it gets worse.",
+     "cites": [
+      "content/quests/lakerathe/Eldreth.pl:31",
+      "wiki:Rogue_Epic_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The Renux that Yendar calls (12032) changes no faction when killed. The unused Steamfont Renux 56172 has the five changes of the wiki.",
+     "cites": [
+      "npc_faction:16954",
+      "npc_faction:3980",
+      "content/quests/steamfont/Yendar_Starpyre.pl:41"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Eldreth asks about forgotten milk after a correct hand-in. 'Who is Joren?' gets Stanos's answer about himself, because 'who' is tested first. Each 'see Stanos' to Anson spawns one more Stanos.",
+     "cites": [
+      "content/quests/lakerathe/Eldreth.pl:23",
+      "content/quests/highpass/Stanos_Herkanor.lua:14",
+      "content/quests/highpass/Anson_McBale.lua:11"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Malka has no level 50 check and Ragebringer no required level (wiki: 46).",
+     "cites": [
+      "content/quests/qcat/Malka_Rale.pl:10",
+      "items:11057",
+      "wiki:Ragebringer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lines 24, 33, 41 and 42: take items with check_handin, give extras back, call the Steamfont Renux and keep Yendar's respawn. In the 28053 branch the loop goes before quest::summonitem(28055), because plugin::return_items gives nothing right after a reward.",
+     "file": "content/quests/steamfont/Yendar_Starpyre.pl",
+     "code": "# line 24\nif (plugin::check_handin(\\%itemcount, 28053 => 1)) {\n# before line 30 (and before line 41)\nforeach my $id (grep { $_ > 0 } keys %itemcount) { quest::summonitem($id) for (1 .. $itemcount{$id}); }\n# line 33\nelsif (plugin::check_handin(\\%itemcount, 28055 => 1, 28016 => 1)) {\n# lines 41 and 42\nquest::spawn2(56172,0,0,$x - 10,$y + 10,$z,$h);\nquest::depop_withtimer();"
+    },
+    {
+     "text": "Take the epic loot from the two other Renux spawns. Do it together with the Yendar change, so that only 56172 has it. 56172 has 20750 hp; the wiki gives 10000 for the triggered Renux.",
+     "sql": "UPDATE npc_types SET loottable_id=0 WHERE id IN (2033,12032);\nUPDATE npc_types SET hp=10000 WHERE id=56172;"
+    },
+    {
+     "text": "Opal Dark Briar goes down; the amount is the script's own.",
+     "file": "content/quests/lakerathe/Eldreth.pl",
+     "code": "    quest::faction(296,-10);#Opal Dark Briar"
+    },
+    {
+     "text": "Sell the two missing items where the wiki has them: the sapphire at Noresa Sparkle, the lager at Mac Deeppockets. The sapphire's price in the items table is 5 pp; the wiki says 500 pp and more.",
+     "sql": "INSERT INTO merchantlist (merchantid,slot,item,faction_required,classes_required,probability) VALUES (500360,20,12353,-1100,65535,100),(500332,15,12331,-1100,65535,100);"
+    }
+   ]
+  },
+  {
+   "id": "repo:qcat/Bruax_Grengar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "Later era: Scourge Sorcerer newbie armor and the Staff of the Bloodsabers. The armor can be made, but the staff needs five items in one hand-in. Remove it.",
+   "verified": [
+    "Era: the wiki marks Larkin Tolman, who is the target of the staff quest, 'not classic'",
+    "Bruax_Grengar (npc 45064) spawns: spawn2 1128, chance 100",
+    "Curing Kit 17125 and patterns 11395, 19555, 19557-19561 come from his replies; recipes 9969-9975 match the parts he names",
+    "The biles, snake skins, whiskers and bat fur drop in qeynos2, qeytoqrg and qcat; Silk Thread is recipe 5926",
+    "Larkin_Tolman (npc 12115, spawn2 8010) drops head 20204 -> Rough Bloodsaber Staff 20203, line 46",
+    "Wrong items are returned, line 60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The staff can't be finished: line 50 wants two Gnoll Fangs, a snake skin, a beetle eye and the rough staff. That is five trade slots, and a hand-in has four.",
+     "cites": [
+      "content/quests/qcat/Bruax_Grengar.pl:50"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki has no quest for this hand-in, calls Larkin Tolman not classic and says he was removed for that reason.",
+     "cites": [
+      "wiki:Larkin_Tolman",
+      "wiki:Bruax_Grengar"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete this script and Larkin Tolman's spawn (spawn2 8010). Keep Bruax: he is the necromancer guildmaster. If it stays, ask for one Gnoll Fang, here and in the text of line 47.",
+     "file": "content/quests/qcat/Bruax_Grengar.pl",
+     "code": "  elsif (plugin::check_handin(\\%itemcount, 13915 => 1, 19946 => 1, 13251 => 1, 20203 => 1)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Paladin_Hunting",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Garuc tells the whole story, but he takes neither the medals nor the beads, so there is no reward. Most of the paladins carry nothing either.",
+   "verified": [
+    "Garuc_Anehm (npc 45069) spawns: spawn2 1133; his text leads up to 'loathe paladins' and to Commander Kane",
+    "Commander_Kane (npc 45114, spawn2 25713) answers 'i am a bloodsaber' and 'new information'",
+    "Garuc's only own hand-in is Hurrieta's Bloody Dress 13134, Garuc_Anehm.pl:50; the medal and beads come back, line 65",
+    "All ten paladins spawn at spawn2 8021 in qey2hh1, 10% each",
+    "Order of Thunder 13287 (the wiki's stats) drops only from Kobot_Dellin (npc 12165, ~11%); 13288 is Drosco's medal",
+    "Brother_Trintle (npc 12057) drops his Busted Prayer Beads 13908"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "No hand-in for Order of Thunder 13287 or Prayer Beads 13296, so no reward, faction or experience. Trintle's beads 13908 don't anger Garuc either.",
+     "cites": [
+      "content/quests/qcat/Garuc_Anehm.pl:49",
+      "items:13287",
+      "items:13296",
+      "wiki:Paladin_Hunting"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Eight of the ten paladins have no loot table. On the wiki seven drop the medal, and Kobot and Parcil the Prayer Beads, which no paladin has here. Kobot drops Drosco's medal 13288 instead, which Garuc must not take.",
+     "cites": [
+      "npc_types:12155",
+      "npc_types:12171",
+      "lootdrop_entries:21841/13288",
+      "wiki:Parcil_Vinder",
+      "wiki:Kobot_Dellin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the three hand-ins before the tome line (64). Text, items, faction amounts and the Indifferent gate are from the wiki. The wiki gives no experience amount: 1000 copies Kurne Rextula's letter hand-in.",
+     "file": "content/quests/qcat/Garuc_Anehm.pl",
+     "code": "  if($faction <= 5 && plugin::check_handin(\\%itemcount, 13287 => 1)) { # Order of Thunder\n    quest::say(\"Ha! You must have slain a member of the Knights of Thunder. These pitiful knights have been a thorn in our side for far too long. Take this reward and continue the work of Bertoxxulous.\");\n    quest::summonitem(5013); # Rusty Short Sword\n    quest::ding();\n    quest::exp(1000);\n    quest::faction(221,10); quest::faction(262,-1); quest::faction(296,1); quest::faction(341,-2); quest::faction(230,1);\n  }\n  elsif($faction <= 5 && plugin::check_handin(\\%itemcount, 13296 => 1)) { # Prayer Beads\n    quest::say(\"Fine work! One less threat to our shrine. Take this. It shall help you become a greater asset to our shrine. Go forth and spread the disease.\");\n    quest::summonitem(17001); # Wrist Pouch\n    quest::ding();\n    quest::exp(1000);\n    quest::faction(221,10); quest::faction(262,-1); quest::faction(296,1); quest::faction(341,-2); quest::faction(230,1);\n  }\n  elsif(plugin::check_handin(\\%itemcount, 13908 => 1)) { # Trintle's Busted Prayer Beads\n    quest::say(\"You fool! Brother Trintle was our mole within the Priests of Life. Now you have killed him. For this you shall die!\");\n    quest::faction(221,-50); quest::faction(262,7); quest::faction(296,-5); quest::faction(341,12); quest::faction(230,-2);\n    quest::attack($name);\n  }"
+    },
+    {
+     "text": "Give the paladins the wiki's loot: medal and beads for Kobot and Parcil, the medal for Gomo, Lander, Grebin, Quegin and Tolony (about 12.5% each).",
+     "sql": "UPDATE lootdrop_entries SET item_id=13296 WHERE lootdrop_id=21841 AND item_id=13288;\nUPDATE npc_types SET loottable_id=5461 WHERE id=12171;\nINSERT INTO lootdrop (name) VALUES ('Order_of_Thunder');\nSET @ld = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id,item_id,item_charges,equip_item,chance) VALUES (@ld,13287,1,1,100);\nINSERT INTO loottable (name,mincash,maxcash) VALUES ('Thunder_Paladins',1,100);\nSET @lt = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id,lootdrop_id,multiplier,droplimit,mindrop,probability) VALUES (@lt,@ld,1,1,1,12.5);\nUPDATE npc_types SET loottable_id=@lt WHERE id IN (12155,12166,12130,12164,12162);"
+    }
+   ]
+  },
+  {
+   "id": "repo:qcat/Illie_Roln",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Later era: Scourge Warrior newbie armor and broadsword. Both hand-ins and five of seven pieces work; the helm can't be made and the boots recipe is wrong. Remove it.",
+   "verified": [
+    "Era: the wiki marks Lukas Hergo, whose head starts the sword, 'not classic'",
+    "Illie_Roln (npc 45076) spawns: spawn2 1140, chance 100",
+    "Note 20205 (Rocthar_Bekesna.pl:22, npc 45080) -> Mail Assembly Kit 17124, line 42; molds 19631-19637 from her replies, forge recipes 8614-8620",
+    "Recipes 9998 and 10000-10003 in the kit match her text; gnoll bones drop from gnolls in qeynos2, qeytoqrg and blackburrow",
+    "Lukas_Hergo (npc 12114, spawn2 8009) drops 20175 -> 20176 (Rocthar_Bekesna.pl:49) -> recipe 9997 -> 20177",
+    "20177 + Giant King Snake Skin 19946 -> Scourge Warrior Broadsword 20262, line 46",
+    "Wrong items are returned, line 57"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "No recipe makes the Helm of the Scourge Warrior 20222. The boots recipe takes the Crude Iron Gauntlets 19642 and not the Crude Iron Boots 19644 that she asks for.",
+     "cites": [
+      "items:20222",
+      "tradeskill_recipe:9999",
+      "content/quests/qcat/Illie_Roln.pl:11",
+      "content/quests/qcat/Illie_Roln.pl:21"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki lists no quest for her and calls Lukas Hergo not classic.",
+     "cites": [
+      "wiki:Lukas_Hergo",
+      "wiki:Illie_Roln"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete this script, Rocthar_Bekesna.pl:20-26 and :49-59, and Lukas Hergo's spawn (spawn2 8009). Keep Illie: she is on the wiki. If the set stays, correct the boots recipe and add a helm recipe by copying 9998 with 19638, 13782 and 20180 -> 20222.",
+     "file": "content/quests/qcat/Illie_Roln.pl",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id=19644 WHERE recipe_id=9999 AND item_id=19642;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Drosco_the_Zombie_(evil)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works from Kurne's story to the reward, but one of the five faction changes goes the wrong way.",
+   "verified": [
+    "Kurne_Rextula (npc 45066) spawns: spawn2 1130; pets, Drosco and compromise lead to each other",
+    "Drosco is a_zombie (npc 45130): eight spawn points in qcat, among them spawn2 1053 at 50%; it speaks his lines",
+    "He drops Sealed Letter 18805 at 100% (lootdrop 88186); the letter has its text in books (CATDroscoDd)",
+    "18805 -> Belt Pouch 17002, 3 silver, 1000 experience, Kurne_Rextula.pl:26; leads on to 'new task'",
+    "Factions 221 and 230 up, 262 and 341 down, as on the wiki; wrong items are returned, line 50"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Opal Dark Briar goes down by 1. On the wiki it gets better.",
+     "cites": [
+      "content/quests/qcat/Kurne_Rextula.pl:33",
+      "wiki:Drosco_the_Zombie_(evil)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Drosco is called 'a zombie', so only his words in a fight give him away. Killing him changes no faction; the wiki lists five changes.",
+     "cites": [
+      "npc_types:45130",
+      "npc_faction:19983",
+      "wiki:Drosco"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Correct line 33.",
+     "file": "content/quests/qcat/Kurne_Rextula.pl",
+     "code": "    quest::faction(296,1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Trumpy's_Head",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers, and keeps wrong items; Opal Dark Briar also goes the wrong way.",
+   "verified": [
+    "Kurne_Rextula.pl:14-22: new task -> retrieve the commander -> Irontoe Brigade lead to each other",
+    "Trumpy_Irontoe (npc 1042) spawns: spawn2 14990; drops Dwarf Head 12136 at 88%",
+    "12136 -> Dwarf Skull 12137 and 10000 experience, Kurne_Rextula.pl:38",
+    "Lord_Grimrot (npcs 14134 and 14143) spawns: spawn2 8545 in southkarana, 67% together",
+    "12137 -> 75000 experience and coin, Lord_Grimrot.lua:30",
+    "Grimrot's faction 5015 starts at -1500 for all; opening the trade breaks invisibility (client_packet.cpp:15859) and a hand-in is refused in a fight",
+    "MED: that a quick or lulled hand-in still works is read from the code, not tried"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Both Grimrots are on General KOS, so they attack every player on sight, and the skull can only be handed in before they notice or under a lull. On the wiki he belongs to the Bloodsabers and cons amiably to the player who brings the skull.",
+     "cites": [
+      "npc_faction:17",
+      "npc_faction_entries:17/5015",
+      "wiki:Trumpy's_Head",
+      "wiki:Lord_Grimrot"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Kurne and Grimrot lower Opal Dark Briar by 10. On the wiki it gets better at both.",
+     "cites": [
+      "content/quests/qcat/Kurne_Rextula.pl:45",
+      "content/quests/southkarana/Lord_Grimrot.lua:36",
+      "wiki:Trumpy's_Head"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Grimrot keeps wrong items: no return_items in event_trade.",
+     "cites": [
+      "content/quests/southkarana/Lord_Grimrot.lua:27"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put Grimrot on the Bloodsabers. Faction list and values are from the wiki; it gives -900 Bloodsabers for killing the living Grimrot and -30 for the undead one, and both share this entry.",
+     "sql": "UPDATE npc_faction SET primaryfaction=221 WHERE id=17;\nDELETE FROM npc_faction_entries WHERE npc_faction_id=17 AND faction_id=5015;\nINSERT INTO npc_faction_entries (npc_faction_id,faction_id,value,npc_value,temp) VALUES (17,221,-30,1,0),(17,296,-30,1,0),(17,262,10,0,0),(17,280,10,0,0),(17,341,10,0,0);"
+    },
+    {
+     "text": "Raise Opal Dark Briar at line 45.",
+     "file": "content/quests/qcat/Kurne_Rextula.pl",
+     "code": "\t\tquest::faction(296,10);"
+    },
+    {
+     "text": "Raise Opal Dark Briar at lines 36 and 46, and return unused items after line 51, at the end of event_trade.",
+     "file": "content/quests/southkarana/Lord_Grimrot.lua",
+     "code": "\t\te.other:Faction(296,10,0);   -- lines 36 and 46\n\titem_lib.return_items(e.self, e.other, e.trade);   -- after the if block"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Necromancer",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the robe, all five faction changes and experience.",
+   "verified": [
+    "Blood Stained Note 18721 is starting item 58 (necromancer, human, zone 45); start_zones 51 puts them in qcat",
+    "The note has its text in books (necro01) and names Lyris Moonbane",
+    "Lyris_Moonbane (npc 45090) spawns: spawn2 1152, chance 100",
+    "18721 -> Dark Stained Purple Robe* 13552 (NEC, HUM), 100 experience, Lyris_Moonbane.pl:3",
+    "Factions 221, 296 and 230 up, 262 and 341 down, as on the wiki",
+    "Wrong items are returned, line 14"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Her words at the hand-in differ: she sends the player on to Brother Bruax.",
+     "cites": [
+      "content/quests/qcat/Lyris_Moonbane.pl:4",
+      "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Necromancer"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

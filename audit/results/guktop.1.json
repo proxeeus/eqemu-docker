@@ -1,0 +1,51 @@
+{
+ "zone": "guktop",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:guktop/an_old_froglok",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "ERA_MISMATCH"
+   ],
+   "summary": "Crown of Deceit quest from after this client: its required Reet Froglok Crown is marked not classic on the wiki. It can't be finished here anyway, because the Picturebook that starts it has no source.",
+   "verified": [
+    "an_old_froglok (npc 65089) spawns: spawn2 13966, 34% of group 64014, 600 s",
+    "Picturebook 11275 -> Elf Essence Recipe 18499, an_old_froglok.lua:20-25; nothing in the database or scripts gives 11275",
+    "Elf Essence 11274 comes only from recipe 3033, which needs the recipe scroll 18499",
+    "Elf Essence 11274 + Reet Froglok Crown 11276 + Vial of Purified Mana 10254 + Velium Mastodon Fur Cloak 26999 -> Crown of Deceit 11277, lines 26-31",
+    "Crown 11276 drops from the froglok reets in sebilis; 10254 comes from spell 696; 26999 from recipe 6111",
+    "Faction gate < 3 reads Frogloks of Guk (251), the NPC's own primary faction; both hand-ins raise 251",
+    "Wrong items are returned, line 34",
+    "The era rests on the wiki note for item 11276; no date is given there"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Picturebook has no drop, merchant, ground spawn, recipe or script, so nobody can get the Elf Essence Recipe, the Elf Essence or the Crown of Deceit.",
+     "cites": [
+      "content/quests/guktop/an_old_froglok.lua:20",
+      "items:11275",
+      "items:18499",
+      "items:11277"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks the required Reet Froglok Crown as not classic and has no page for this quest or its reward. The script can be removed, or left in place since it can't be completed.",
+     "cites": [
+      "wiki:Reet_Froglok_Crown",
+      "items:11276",
+      "content/quests/guktop/an_old_froglok.lua:26"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

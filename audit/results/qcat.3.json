@@ -1,0 +1,64 @@
+{"zone": "qcat", "part": 3,
+ "quests": [
+  {"id": "repo:qcat/Xeture_Demiagar", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeynos2", "CROSS_ZONE:qeytoqrg"],
+   "summary": "Later era: the mace quest of the Pestilence Priest newbie armor for human clerics. Rolon's head, the forge step and the finished mace all work. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "MED: the era is inferred from the design (armor note, molds, kit and a weapon errand, like the sets the wiki calls not classic); the wiki pages of Xeture and Rolon don't have the quest",
+    "Xeture_Demiagar (npc 45089) spawns: spawn2 224823, chance 100; his text leads from the greeting to Rolon Banari, lines 15-25",
+    "Rolon_Banari (npc 2037) spawns in qeynos2: spawn2 15165; drops head 20197 at 100%",
+    "Head 20197 -> Rusty Bloodsaber Mace 20198, 1000 exp, faction as in the Guild Summons hand-in: lines 41-51",
+    "Recipe 8628: 20198 + Sharpening Stone 12056 in a forge -> 20199; a failure returns the mace; forges are in qeynos and qeynos2",
+    "Giant King Snake Skin 19946 drops from a_giant_king_snake (npc 4044) in qeytoqrg",
+    "Torin_Krentar (npc 45074) spawns: spawn2 1138; 20199 + 19946 -> Pestilence Priest Mace 20261, 15000 exp: Torin_Krentar.pl:44-48",
+    "Wrong items are returned by both NPCs: lines 52 and 49"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: one of the newbie armor lines. The wiki calls parts of such sets 'not classic', and Xeture's page lists only the Guild Summons quest.",
+     "cites": ["content/quests/qcat/Xeture_Demiagar.pl:41", "wiki:Xeture_Demiagar", "wiki:Pristine_Scarab_Eye", "items:20261"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Torin's line for the finished mace is a stand-in; the script's own note says the right text is missing.",
+     "cites": ["content/quests/qcat/Torin_Krentar.pl:3", "content/quests/qcat/Torin_Krentar.pl:45"]}],
+   "fixes": [{"text": "To remove the quest, delete lines 17-26 (its dialogue and the armor note) and lines 41-51 (the head). Keep the rest: it is the wiki quest Guild Summons.", "file": "content/quests/qcat/Xeture_Demiagar.pl"}]},
+
+  {"id": "repo:qcat/a_zombie", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wolten's note works: he answers and keeps it.",
+   "verified": [
+    "a_zombie (npc 45130) spawns at 8 points in qcat, 34-50% each, sharing them with rats, beetles and spiders that can be killed",
+    "He doesn't attack on sight (npc_aggro 0, no primary faction), so the note can be handed over",
+    "Tattered Note 18804 comes from Wolten_Grafe on 'dangerous mission', Wolten_Grafe.lua:9-11; its text opens (books 655)",
+    "Note 18804 -> his line from the wiki, lines 12-14; other items are returned, line 15",
+    "His fight and death lines match the wiki: lines 3 and 19",
+    "He drops Sealed Letter 18805 and Order of Thunder 13288, which the wiki quests need next: loottable 87841"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki calls him Drosco and has him walk from one spot (412, -24). Here he is named 'a zombie' and has 8 spots. Kurne Rextula's text says that Drosco was made a zombie, so a player can work it out.",
+     "cites": ["wiki:Drosco", "npc_types:45130", "content/quests/qcat/Kurne_Rextula.pl:9"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Before this step: Wolten offers [wish to join our cause] but answers only to 'join the cause', so his own words don't lead to the note. This belongs to the wiki quest Drosco the Zombie (good).",
+     "cites": ["content/quests/qeynos/Wolten_Grafe.lua:3", "content/quests/qeynos/Wolten_Grafe.lua:4", "wiki:Drosco_the_Zombie_(good)"]}],
+   "fixes": [{"text": "Let Wolten accept his own keyword as well.", "file": "content/quests/qeynos/Wolten_Grafe.lua", "code": "elseif(e.message:findi(\"join the cause\") or e.message:findi(\"join our cause\")) then"}]},
+
+  {"id": "wiki:Blackburrow_Stout_Delivery", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:highpass"],
+   "summary": "Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The delivery itself is missing: Kane never gives the stout and Barn doesn't take it.",
+   "verified": [
+    "Mutt_Rootlit (npc 5026) spawns in highpass: spawn2 6164, 50%, sharing the spot with Barn",
+    "Mutt drops Bayle List I 18808 at 85% (loottable 6481, lootdrop 25924); its text opens (books 86)",
+    "Commander_Kane (npc 45114) spawns: spawn2 25713; his script has no stout, no 'disease is spreading' and no summonitem",
+    "Barn_Bloodstone (npc 5031) spawns in highpass: spawn2 6164, 50%; his script has no trade event",
+    "Blackburrow Stout 13130 (no drop, lore text 'Marked Blackburrow Stout') exists but has no source and no script uses it",
+    "Barn's own faction hits (npc_faction 1281) match his wiki page"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The delivery without a faction loss is missing at both ends. Kane doesn't react to 'The disease is spreading' or hand out stout 13130, and Barn has no hand-in for it, so a player must kill Mutt.",
+     "cites": ["content/quests/qcat/Commander_Kane.pl:1", "content/quests/highpass/Barn_Bloodstone.lua:1", "items:13130", "wiki:Blackburrow_Stout_Delivery"]},
+    {"category": "Faction", "severity": "degrades", "text": "Killing Mutt lowers only Carson McCabe of the five factions on the wiki. The Freeport Militia, Corrupt Qeynos Guards, Coalition of Tradefolk and Coalition of TradeFolk III don't change.",
+     "cites": ["npc_types:5026", "npc_faction:2649", "npc_faction_entries:2649/329", "wiki:Blackburrow_Stout_Delivery"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Killing Mutt also lowers Circle of Unseen Hands and slightly raises Highpass Guards and Merchants of Highpass, which the wiki doesn't list.",
+     "cites": ["npc_faction_entries:2649/223", "npc_faction_entries:2649/332", "npc_faction_entries:2649/331"]}],
+   "fixes": [
+    {"text": "Let Kane hand out the marked stout at warmly or better. The phrase, the item and the faction are from the wiki; his real words are not known, so the line here only states the errand.",
+     "file": "content/quests/qcat/Commander_Kane.pl",
+     "code": "  if($text=~/disease is spreading/i) {\n    if($faction <= 2) {\n      quest::say('Take this Blackburrow Stout to Barn Bloodstone. You will find him outside the Golden Rooster in Highpass.');\n      quest::summonitem(13130); # Blackburrow Stout (no drop)\n    }\n    else {\n      quest::say('Do you know who I am?!! I am the Commander of the Qeynos Guard!!');\n    }\n  }"},
+    {"text": "Let Barn trade the stout for Bayle List I at indifferent or better (faction from the wiki). The wiki doesn't give his words, exp or faction for this hand-in.",
+     "file": "content/quests/highpass/Barn_Bloodstone.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13130})) then\n\t\te.other:SummonItem(18808); -- Bayle List I\n\t\te.other:Ding();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"},
+    {"text": "Add Mutt's missing faction hits. Only Mutt uses npc_faction 2649. The amount is the one Barn has; the wiki gives none for Mutt.",
+     "sql": "INSERT INTO npc_faction_entries (npc_faction_id, faction_id, value, npc_value, temp) VALUES (2649, 330, -30, 1, 0), (2649, 230, -30, 1, 0), (2649, 229, -30, 1, 0), (2649, 5017, -30, 1, 0);"}]}],
+ "zone_issues": [
+  {"category": "Faction", "severity": "degrades", "text": "Killing Drosco (a_zombie, npc 45130) changes no faction: npc_faction 19983 has no entries, and only he uses it. The wiki says Bloodsabers 221, Opal Darkbriar 296 and Corrupt Qeynos Guards 230 get worse, and Guards of Qeynos 262 and Priests of Life 341 get better. Add them to npc_faction_entries; the wiki gives no amounts. It touches the wiki quests Drosco the Zombie (good) and (evil).",
+   "cites": ["npc_types:45130", "npc_faction:19983", "wiki:Drosco"]}]}

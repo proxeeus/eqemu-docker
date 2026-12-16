@@ -1,0 +1,28 @@
+{
+ "zone": "karnor",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Venril Sathirs remains leaves with quest::depop after the firefly globe, which switches off spawn2 21140 until the zone shuts down, instead of the 24 h respawn. The next druid or ranger can't do this epic step. Use quest::depop_withtimer(). Also reported with the Druid and Ranger epics.",
+   "cites": [
+    "content/quests/karnor/Venril_Sathirs_remains.pl:23",
+    "spawn2:21140",
+    "server/zone/spawn2.cpp:357"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "a_human_skeleton (Brain Bite) leaves with quest::depop, which switches off spawn2 21010 until the zone shuts down. The sentry and guardians that share the point stay away too. Use quest::depop_withtimer(). Also reported with Brain Bite (Evil).",
+   "cites": [
+    "content/quests/karnor/a_human_skeleton.pl:22",
+    "spawn2:21010",
+    "spawnentry:101016/102097",
+    "server/zone/spawn2.cpp:357"
+   ]
+  }
+ ]
+}

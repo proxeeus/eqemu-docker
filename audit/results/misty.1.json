@@ -1,0 +1,84 @@
+{"zone": "misty", "part": 1,
+ "quests": [
+  {"id": "repo:misty/#a_tired_farmer", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "A step of the Ranger epic 1.5 pre-quest, which is later than this client; it can't run because the farmer never spawns.",
+   "verified": ["Script header names 'Ranger Epic 1.5 Pre-Quest'", "#a_tired_farmer (npc 33150) is in no spawn group and no script spawns it", "Poem of the Storms 62632 has no source"],
+   "issues": [{"category": "Script", "severity": "cosmetic", "text": "Later-era content that does nothing: the farmer never spawns, plugin::hasitem doesn't exist, and the 'faithful farmer' id 33159 is an orc lumberjack here. Remove the script.",
+     "cites": ["content/quests/misty/#a_tired_farmer.pl:2", "content/quests/misty/#a_tired_farmer.pl:11", "content/quests/misty/#a_tired_farmer.pl:27", "npc_types:33150", "npc_types:33159"]}],
+   "fixes": []},
+
+  {"id": "wiki:Bug_Collection", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:kithicor", "CROSS_ZONE:qey2hh1", "CROSS_ZONE:qeynos2"],
+   "summary": "The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops from nothing, so the collection can't be completed.",
+   "verified": ["Blixkin_Entopop (npc 33066) spawns: spawn2 12095, grid 138", "Box 17922 and Want List 18011 are given, Blixkin_Entopop.pl:28 and :32; the list's book text MISWant1 exists", "Recipe 8402 makes 13268 in box 17922 from the six parts on the list", "The other five parts drop: 13252, 13262, 10307, 13099, 13253", "13268 + 18011 -> random 14010/13281/13280/14015/16875, as on the wiki, Blixkin_Entopop.pl:37", "Factions 292, 241, 263, 286 up and 336 down, as on the wiki"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Giant Wasp Wing (13259) can't be obtained: it is only in lootdrop 26279 of loot table 6570 'A_Giant_Yellowjacket', which no NPC uses. On the wiki it drops from 'a giant wasp' (level 8-10) in Misty Thicket. That NPC doesn't exist here; a giant yellowjacket (33154 and 33155, level 8-9, same wasp race 109) is the closest, but uses loot table 87802, which has the stinger and no wing.",
+     "cites": ["items:13259", "tradeskill_recipe_entries:62520", "wiki:Giant_Wasp_Wing", "wiki:A_giant_wasp", "npc_types:33154", "lootdrop_entries:88578/13261", "lootdrop_entries:26279/13259", "loottable:6570", "loottable:87802"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The hail text offers [swarm], but the script only answers 'swarms'.", "cites": ["content/quests/misty/Blixkin_Entopop.pl:12", "content/quests/misty/Blixkin_Entopop.pl:20"]},
+    {"category": "Script", "severity": "cosmetic", "text": "'Bug collection' hands out the box at once, so his explanation of the collection on the wiki is never said.", "cites": ["content/quests/misty/Blixkin_Entopop.pl:26", "wiki:Bug_Collection"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Ember appears twice: from her own spawn point and again each time Blixkin spawns.", "cites": ["spawn2:12093", "content/quests/misty/Blixkin_Entopop.pl:60"]}],
+   "fixes": [
+    {"text": "Add the existing lootdrop 26279 to the giant yellowjackets' loot table 87802, at the 9% it has on table 6570; the wing then drops at about 3% (the wiki says 'Uncommon'). Moving them to table 6570 would give the same 3%, but cut the Pristine Stinger (22696, three needed for the Mace of the Stoutdeacon in Rivervale) from 44% to under 3%.", "sql": "INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (87802, 26279, 1, 1, 1, 9);"},
+    {"text": "Answer 'swarm' as well.", "file": "content/quests/misty/Blixkin_Entopop.pl", "code": "if($text=~/swarm/i) {"},
+    {"text": "Explain the collection first and give the box only for 'collection box' (text from the wiki).", "file": "content/quests/misty/Blixkin_Entopop.pl", "code": "if($text=~/collection box/i) {\n    quest::say(\"Here you go. Just follow the instructions on the [list] so you know what to collect and how to prepare the collection for me.\");\n    quest::summonitem(17922);\n  }\n  elsif($text=~/collection/i) {\n    quest::say(\"I collect all kinds of bugs but most of the ones I have are dead. [Ember] is the only exception. I just like them for their pretty colors and I kind of admire how loyal they are to each other. If you want to, you can help me fill out my collection and I will reward you for your time. If you [don't have a bug collection box] to collect the bug parts, just ask me for one. I think I have some extras.\");\n  }"},
+    {"text": "Remove one of the two Embers, for example her own spawn point; the one from the script walks Blixkin's grid.", "sql": "DELETE FROM spawn2 WHERE id = 12093;"}]},
+
+  {"id": "wiki:Orc_Belts", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:commons"],
+   "summary": "Deputy Budo takes the belt and gives nothing: his script calls string.Format, which doesn't exist, before the reward.",
+   "verified": ["Deputy_Budo (npc 33068) spawns: spawn2 12103", "Deathfist Slashed Belt 13916 drops, also in misty (an_orc_lumberjack, npc 33159)", "string.Format is defined nowhere: Lua has string.format, and lua_modules/string_ext.lua adds only findi, gmatchi, gsubi and matchi", "The belt is taken at line 32 and the call fails at line 33, before faction, exp and coin", "Faction ids 263, 286, 355, 292 up and 334 down match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "event_trade stops at string.Format, so the belt is lost and no faction, exp or coin is given.", "cites": ["content/quests/misty/Deputy_Budo.lua:33", "content/lua_modules/string_ext.lua:12"]},
+    {"category": "Script", "severity": "degrades", "text": "The same error silences his answers to 'hail' and 'reporting for duty', the only texts that lead to [Clan Runnyeye] and ask for the belts.", "cites": ["content/quests/misty/Deputy_Budo.lua:13", "content/quests/misty/Deputy_Budo.lua:19"]},
+    {"category": "Script", "severity": "degrades", "text": "Wrong or extra items are kept: event_trade has no return_items. The wiki says belts go in one at a time, so extra belts are lost too.", "cites": ["content/quests/misty/Deputy_Budo.lua:25", "content/quests/misty/Deputy_Budo.lua:44"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "The Tagglefoot Tingle Drink (13024) of the wiki's reward is not given.", "cites": ["content/quests/misty/Deputy_Budo.lua:43", "items:13024", "wiki:Orc_Belts"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Coin is random, 1-10 of each kind up to 10 platinum; the wiki has 9 gold.", "cites": ["content/quests/misty/Deputy_Budo.lua:27", "wiki:Orc_Belts"]}],
+   "fixes": [
+    {"text": "Use string.format in all three places (lines 13, 19 and 33).", "file": "content/quests/misty/Deputy_Budo.lua", "code": "e.self:Say(string.format("},
+    {"text": "Give the drink with the coin, and return unused items at the end of event_trade.", "file": "content/quests/misty/Deputy_Budo.lua", "code": "    e.other:SummonItem(13024); -- Tagglefoot Tingle Drink\n    e.other:GiveCash(random_copper,random_silver,random_gold,random_planinum);\n  end\n  item_lib.return_items(e.self, e.other, e.trade);\nend"}]},
+
+  {"id": "repo:misty/Deputy_Tagil", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:rivervale"],
+   "summary": "This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives the payment, but wrong items are lost.",
+   "verified": ["Deputy_Tagil (npc 33090) spawns: spawn2 12136", "Note 18013 comes from Uner Gnarltrunk, rivervale/Uner_Gnarltrunk.lua:6; its book text RIVHiltop1 exists", "18013 -> Deputy Tagil's Payment 13240 and exp, misty/Deputy_Tagil.lua:4", "13240 is taken by Uner, rivervale/Uner_Gnarltrunk.lua:13"],
+   "issues": [{"category": "Script", "severity": "degrades", "text": "Wrong or extra items are kept: event_trade has no return_items.", "cites": ["content/quests/misty/Deputy_Tagil.lua:1", "content/quests/misty/Deputy_Tagil.lua:10"]}],
+   "fixes": [{"text": "Return unused items at the end of event_trade.", "file": "content/quests/misty/Deputy_Tagil.lua", "code": "    item_lib.return_items(e.self, e.other, e.trade)"}]},
+
+  {"id": "repo:misty/Gunrich", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:rivervale"],
+   "summary": "This is the pick-up step of the wiki's Blackburrow Stout Quest. The password gives the case, but only to players who are kindly or better with Deeppockets, which the wiki doesn't ask for.",
+   "verified": ["Gunrich (npc 33135) spawns: spawn2 12041, 50% with a large fruit bat, grid 94", "'Dark rivers flow east' is given word for word by Rueppy_Kutpurse.lua:11", "Case of Blackburrow Stout 13131 is given at Gunrich.pl:8 and taken by Rueppy, rivervale/Rueppy_Kutpurse.lua:23", "His primary faction is Deeppockets (241): base 0, and a halfling (+50) rogue (+50) of deity 205 (+25) starts at 125", "Kindly starts at 500 (rule Faction:KindlyFactionMinimum), reachable with Joogl's bandages at +10 each"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Gunrich refuses everybody below kindly with Deeppockets. No starting character reaches that, while Rueppy sends any stranger and the wiki lists the quest for level 1 without a faction. That the check is unintended is an inference from the wiki.", "cites": ["content/quests/misty/Gunrich.pl:2", "content/quests/rivervale/Rueppy_Kutpurse.lua:11", "server/common/ruletypes.h:1023", "wiki:Blackburrow_Stout_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "His answer to the password differs from the wiki's goblin speech ('Tell Rueppy hellos from Gunrich').", "cites": ["content/quests/misty/Gunrich.pl:7", "wiki:Blackburrow_Stout_Quest"]}],
+   "fixes": [{"text": "Drop the faction check on the password. Gunrich still attacks players his faction hates.", "file": "content/quests/misty/Gunrich.pl", "code": "sub EVENT_SAY {\n  if($text=~/hail/i) {\n    quest::say(\"Hello, $name. What can I do for you?\");\n  }\n  if($text=~/dark rivers flow east/i) {\n    quest::say(\"Heh! Here, here, here. Tell Rueppy hellos from Gunrich. She am so perties. Heh, heh.\");\n    quest::summonitem(13131); #Case of Blackburrow Stout\n  }\n}"}]},
+
+  {"id": "wiki:Bandages_for_Honeybugger", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "One to four bandages are taken and raise four factions, but the fifth change hits the wrong Coalition of Tradefolk.",
+   "verified": ["Joogl_Honeybugger (npcs 33084, 33127, 33134) always spawns as one of the three: spawn2 12130", "'hurt' is in the hail text, Joogl_Honeybugger.pl:3", "Bandages 13009 are sold by many merchants", "1 to 4 bandages give as many sets of hits, as on the wiki, Joogl_Honeybugger.pl:14-30", "Factions 241, 263, 286 and 292 rise by 10 each"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The hand-in lowers Coalition of TradeFolk III (5017) instead of Coalition of Tradefolk Underground (336). The wiki names Underground, and Joogl's own faction list has 336 as the opposing one.", "cites": ["content/quests/misty/Joogl_Honeybugger.pl:29", "faction_list:5017", "npc_faction_entries:2359/336", "wiki:Bandages_for_Honeybugger"]},
+    {"category": "Script", "severity": "cosmetic", "text": "After a good hand-in he also says that he has no need for the item, because that line is not in an else branch.", "cites": ["content/quests/misty/Joogl_Honeybugger.pl:31", "content/quests/misty/Joogl_Honeybugger.pl:32"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Gives 10 exp per bandage; the wiki says no experience.", "cites": ["content/quests/misty/Joogl_Honeybugger.pl:24", "wiki:Bandages_for_Honeybugger"]}],
+   "fixes": [
+    {"text": "Lower the right faction.", "file": "content/quests/misty/Joogl_Honeybugger.pl", "code": "quest::faction(336,-10); # -Coalition of Tradefolk Underground"},
+    {"text": "Say the refusal only when nothing was accepted (lines 31-33).", "file": "content/quests/misty/Joogl_Honeybugger.pl", "code": "  }\n  else {\n    quest::say(\"I have no need for this item, $name. You can have it back.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "repo:misty/epicurean_halfling", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:sro", "CROSS_ZONE:nro"],
+   "summary": "Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will Get You Nowhere', a quest of the Planes of Power era or later, and the grapes have no use here.",
+   "verified": ["epicurean_halfling (npc 33094) spawns: spawn2 12140", "hail -> grapes -> help leads to the sand, epicurean_halfling.pl:4-14", "Sand of Ro 16904 drops from sand giants in nro and sro", "16904 -> Moon-Harvested Grapes 55276, epicurean_halfling.pl:17; wrong items are returned", "The main quest giver speaks of a book from the Planes of Power, oot/Assistant_Jeyular.pl:33"],
+   "issues": [{"category": "Items/Obtainability", "severity": "cosmetic", "text": "Moon-Harvested Grapes (55276) are used by no recipe and no script, so the trade is a dead end. Remove the script with the rest of the phylactery quest.", "cites": ["content/quests/misty/epicurean_halfling.pl:1", "content/quests/misty/epicurean_halfling.pl:19", "items:55276", "content/quests/oot/Assistant_Jeyular.pl:33"]}],
+   "fixes": []},
+
+  {"id": "wiki:Mooto's_Proof", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": [],
+   "summary": "The wiki calls it unsolved or broken and knows neither the wanted item nor a reward. Mooto spawns here but says nothing.",
+   "verified": ["Mooto (npc 33104) spawns: spawn2 12004, 33%, grid 72", "No script for Mooto in misty or global, and his emoteid is 0", "The wiki reports that the Deathfist belt and the pawn scalp did nothing"],
+   "issues": [{"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Mooto's two lines from the wiki (about orcs and proof of their death) are missing. The hand-in and reward are unknown there too.", "cites": ["wiki:Mooto's_Proof", "npc_types:33104"]}],
+   "fixes": []},
+
+  {"id": "wiki:Terrorantula_Quest", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": ["CROSS_ZONE:sro"],
+   "summary": "The wiki calls it unsolved, knows no hand-in or reward, and adds that Blixkin never mentions the Terrorantula. Nothing of it exists here.",
+   "verified": ["Blixkin_Entopop.pl has no text or hand-in about the Terrorantula", "Terrorantula (npc 35144) spawns in sro: spawn2 10683", "No quest script mentions the Terrorantula"],
+   "issues": [{"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "There is nothing to implement: the wiki page is a copied rumour without dialogue, item or reward.", "cites": ["wiki:Terrorantula_Quest", "content/quests/misty/Blixkin_Entopop.pl:36"]}],
+   "fixes": []}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "Roha Jumthief (npc 33095, level 65) stands in the zone as gatekeeper to Shadowrest, a zone the 2001 client has no files for. His script stops at a misspelled call (getplayerburriedcorpsecount), so he never answers. Don't correct the name: 'ready' would then send players to that zone. Remove the script and spawn2 12141.", "cites": ["content/quests/misty/Roha_Jumthief.pl:5", "content/quests/misty/Roha_Jumthief.pl:13", "spawn2:12141"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Lil Honeybugger offers [Kizzie Mintopp] and [honey jum recipe], but only answers the full phrases 'who is kizzie mintopp' and 'what honey jum recipe'.", "cites": ["content/quests/misty/Lil_Honeybugger.pl:12", "content/quests/misty/Lil_Honeybugger.pl:16", "content/quests/misty/Lil_Honeybugger.pl:22"]}
+ ]}

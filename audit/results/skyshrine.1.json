@@ -1,0 +1,472 @@
+{
+ "zone": "skyshrine",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:thurgadina",
+    "CROSS_ZONE:crystal",
+    "CROSS_ZONE:necropolis",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:frontiermtns",
+    "CROSS_ZONE:burningwood",
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:charasis",
+    "CROSS_ZONE:paineel",
+    "CROSS_ZONE:warrens"
+   ],
+   "summary": "Every step works up to killing Garzicor's Wraith, but nothing spawns the two spirits that give the tinted diamonds, so the naginata, earring and ring can't be made.",
+   "verified": [
+    "Sarl (115082) walks grid 31 to 751/-225, 'black' spawns ##Loremaster_Sarl (115148), who sells tome 18237 for 50pp",
+    "Baenek (121035) takes 18237 and spawns Ghost of Burdael (121088), who always drops Onyxbrand 1837",
+    "Oglard 1837 -> urn 17050; recipe 10112 with 1888 and 1889 -> 1887 -> 2053; Eldriaks 2053 -> bone dust 2054",
+    "Forge and pottery chain 5449 to 5468, 3303, 3394, 5448 gives blade 2056; every component has a source",
+    "Koajin (101062) 17062 + 2057 + 2059 -> tsuba 2055; staff 1868 drops from Carpenter Grundo (87150)",
+    "Eldriaks 2055 + 1868 + 2056 -> naginata 2426 and vial 2063",
+    "Point 123229 at 1090/1540 hears both phrases; ghost 123256 takes the vial, then Corpse 123255, then Wraith 123247 spawn",
+    "Spirits 123253 and 123254 have working scripts, but no spawn2 row and no script spawns them"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The two spirits of Garzicor (123253, 123254) never appear: the Wraith has no death script. Blackened Diamond 2090 and Gold Tinted Diamond 2091 have no other source, so recipe 10114 can't be done.",
+     "cites": [
+      "content/quests/necropolis/#Garzicor-s_Corpse.lua:2",
+      "content/quests/necropolis/#Spirit_of_Garzicor.lua:10",
+      "content/quests/necropolis/#Spirit_of_Garzicor_.lua:10",
+      "npc_types:123247",
+      "npc_types:123253",
+      "npc_types:123254",
+      "tradeskill_recipe:10114"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for warmly with Claws of Veeshan on every hand-in. Oglard takes Onyxbrand and Eldriaks takes the second urn at any faction.",
+     "cites": [
+      "content/quests/skyshrine/Oglard.lua:33",
+      "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua:36",
+      "wiki:The_Spirit_of_Garzicor"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Baenek's hand-in raises faction 460, which no NPC has. He and the other Froststone dwarves use 5004.",
+     "cites": [
+      "content/quests/crystal/Historian_Baenek.lua:36",
+      "faction_list:460",
+      "faction_list:5004",
+      "npc_faction:4541"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Dialogue and the later hand-ins ask for ally (GetFaction below 2). The wiki says warmly is enough.",
+     "cites": [
+      "content/quests/skyshrine/Oglard.lua:2",
+      "content/quests/skyshrine/Oglard.lua:39",
+      "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua:2",
+      "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua:39"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'No I have not' calls Faction with the NPC as an extra first argument, so the call fails and the -200 is never applied.",
+     "cites": [
+      "content/quests/skyshrine/Oglard.lua:9",
+      "content/lua_modules/client_ext.lua:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Recipes 5450 (trivial 155) and 5470 (trivial 255) have the same components, containers and results. The server logs an error and takes whichever the database returns first.",
+     "cites": [
+      "tradeskill_recipe:5450",
+      "tradeskill_recipe:5470",
+      "server/zone/tradeskills.cpp:1463"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The urn hand-in gives only the bone dust. The book The Blade comes from saying 'I am a master smith', which also works without the urn.",
+     "cites": [
+      "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua:9",
+      "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua:38"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Gray Colored Ice lies at x 2020, y 1334.6 in Frontier Mountains; the wiki has loc -260, -300. Its height (120.7) was not checked against the terrain. The Mandala sketch matches the wiki's place.",
+     "cites": [
+      "ground_spawns:112",
+      "ground_spawns:118"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Spawn both spirits when the Wraith dies. Positions are from the wiki (loc +1523 +1000 and +1500 +800, written y then x); check the floor height in game.",
+     "file": "content/quests/necropolis/#Garzicor-s_Wraith.lua",
+     "new": true,
+     "code": "function event_death_complete(e)\n\tlocal function spawn_spirit(id, x, y)\n\t\tlocal z = e.self:FindGroundZ(x, y);\n\t\tif(z <= -99999) then\n\t\t\tz = e.self:GetZ();\n\t\tend\n\t\teq.unique_spawn(id, 0, 0, x, y, z, 0);\n\tend\n\tspawn_spirit(123253, 1000, 1523); -- gives Blackened Diamond\n\tspawn_spirit(123254, 800, 1500);  -- gives Gold Tinted Diamond\nend"
+    },
+    {
+     "text": "Ask for warmly on every step: gate the Onyxbrand hand-in, and change the other '< 2' checks (lines 2 and 39) to '<= 2'.",
+     "file": "content/quests/skyshrine/Oglard.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 1837}, 0)) then -- Onyxbrand"
+    },
+    {
+     "text": "Same for the second urn at Eldriaks, and change his other '< 2' checks to '<= 2'.",
+     "file": "content/quests/skyshrine/Eldriaks_Fe-Dhar.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 2053}, 0)) then -- Dragon Craft Urn (2nd combined version)"
+    },
+    {
+     "text": "Raise the faction the Froststone dwarves have.",
+     "file": "content/quests/crystal/Historian_Baenek.lua",
+     "code": "e.other:Faction(5004,5); -- Citizens of Frostone"
+    },
+    {
+     "text": "Drop the extra argument on line 9.",
+     "file": "content/quests/skyshrine/Oglard.lua",
+     "code": "e.other:Faction(430,-200); -- Claws of Veeshan"
+    },
+    {
+     "text": "Disable the duplicate recipe.",
+     "sql": "UPDATE tradeskill_recipe SET enabled = 0 WHERE id = 5470;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ralgyn's_Promise",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:necropolis"
+   ],
+   "summary": "All items drop, but Rolandal and Ralgyn read a quest global the server never passes to them, so neither hand-in is ever accepted.",
+   "verified": [
+    "Ralgyn (114002), Rolandal (119104), Kardakor (118087) and Taskmaster Abyott (118088) spawn",
+    "Drioc (113067) drops 1865, Gkrean (113155) drops 1864, Vilefang (123036) drops 1863, Abyott drops 1861 and 1862",
+    "Kardakor takes 1861 + 1862 at ally, returns 1861 and sets CircletFalinkan for npc 119104",
+    "npc_types.qglobal is 0 for 119104 and 114002, so $CircletFalinkan is always empty in their scripts",
+    "Circlet 1867 exists and its stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Rolandal and Ralgyn need $CircletFalinkan, but both have qglobal 0, so it is never set. Rolandal hands the four items back, and Ralgyn would hand the talisman back.",
+     "cites": [
+      "npc_types:119104",
+      "npc_types:114002",
+      "content/quests/wakening/Rolandal.pl:23",
+      "content/quests/skyshrine/#Ralgyn.pl:1",
+      "server/zone/embparser.cpp:1337"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Once the global works, an ally at step 2 who hands Ralgyn any other item loses it: return_items only runs when the faction or global check fails.",
+     "cites": [
+      "content/quests/skyshrine/#Ralgyn.pl:1"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The reward raises Priests of Marr (362) and Class42 (42, used by no NPC). The earlier steps of the same quest raise Claws of Veeshan (430) and Yelinak (436), and Ralgyn himself is Claws of Veeshan.",
+     "cites": [
+      "content/quests/skyshrine/#Ralgyn.pl:1",
+      "faction_list:362",
+      "faction_list:42",
+      "npc_faction:18170"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script makes the Kardakor and Taskmaster part required, with the Old Worn Talisman as a fourth item. The wiki says only the three items are needed and calls that part post-Velious.",
+     "cites": [
+      "content/quests/greatdivide/Kardakor.pl:23",
+      "content/quests/wakening/Rolandal.pl:29",
+      "wiki:Ralgyn's_Promise"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "All three NPCs ask for ally; the wiki says warmly.",
+     "cites": [
+      "content/quests/greatdivide/Kardakor.pl:20",
+      "content/quests/wakening/Rolandal.pl:21",
+      "content/quests/skyshrine/#Ralgyn.pl:1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let both NPCs read quest globals.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id IN (119104, 114002);"
+    },
+    {
+     "text": "Replace EVENT_ITEM: return other items in every case and raise Claws of Veeshan and Yelinak. The amounts stay as they are. The file uses old Mac line ends (CR only); save it with LF.",
+     "file": "content/quests/skyshrine/#Ralgyn.pl",
+     "code": "sub EVENT_ITEM {\n  if (($faction <= 2) && ($CircletFalinkan == 2) && plugin::check_handin(\\%itemcount, 1866 => 1)) {\n    # keep the existing quest::say text here\n    quest::summonitem(1867); # Circlet of the Falinkan\n    quest::faction(430, 10);  # Claws of Veeshan\n    quest::faction(436, 10);  # Yelinak\n    quest::faction(448, -30); # Kromzek\n    quest::exp(100000);\n    quest::delglobal(\"CircletFalinkan\");\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "To follow the wiki on faction, use '$faction <= 2' in place of '$faction==1' in all three scripts.",
+     "file": "content/quests/wakening/Rolandal.pl",
+     "code": "if ($faction <= 2) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Custom_Plate_Helms_-_Skyshrine",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All eight helms are exchanged for the right custom version, but the ally requirement is missing.",
+   "verified": [
+    "Psorin (114249) spawns: spawn2 226477 at 1200/1220/4",
+    "31140->31528, 31119->31526, 31133->31527, 31098->31525, 31182->31529",
+    "26025->2612, 25194->2611, 30507->2610",
+    "All eight source helms have a working source; custom stats match the wiki pages",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for ally with Claws of Veeshan. The script has no faction check, so Psorin serves anyone he doesn't attack.",
+     "cites": [
+      "content/quests/skyshrine/#Supreme_Laochsmith_Psorin.pl:24",
+      "wiki:Custom_Plate_Helms_-_Skyshrine",
+      "npc_faction:18170"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Refuse players below ally at the start of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/#Supreme_Laochsmith_Psorin.pl",
+     "code": "sub EVENT_ITEM {\n  if ($faction > 1) {\n    quest::say(\"This item is not worthy of my talents.\");\n    plugin::return_items(\\%itemcount);\n    return;\n  }\n  # existing hand-ins follow"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Friend_of_the_Kin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "Works from the note to the Dragon Tooth Choker, but Sentry Rotiart never comes back after the first player unmasks him.",
+   "verified": [
+    "Sentry Kale (114349) spawns 33% of the time at spawn2 226461; 'friend of the kin' gives note 29068",
+    "Wenglawks (113551) takes 29068 + 100pp and gives device 29626, kael/Wenglawks_Kkeak.lua:52",
+    "Rotiart (114129) takes 29626 and spawns the spy 114437, who always drops Spy Report 29065",
+    "Kale takes 29065 and gives choker 29050 with 4 charges, exp and coin",
+    "Factions 430 and 436 up, 448 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Rotiart leaves with quest::depop, which switches off spawn2 29134 until the zone shuts down. Nobody else can do the step until then.",
+     "cites": [
+      "content/quests/skyshrine/Sentry_Rotiart.pl:16",
+      "spawn2:29134",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kale asks for warmly to talk and to take the report. The wiki names no minimum.",
+     "cites": [
+      "content/quests/skyshrine/Sentry_Kale.lua:5",
+      "content/quests/skyshrine/Sentry_Kale.lua:19",
+      "wiki:Friend_of_the_Kin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Keep the respawn.",
+     "file": "content/quests/skyshrine/Sentry_Rotiart.pl",
+     "code": "quest::depop_withtimer();"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Key_to_Cobalt_Scar",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "The quest gives the Shrine Key, but the portal to Cobalt Scar doesn't ask for it.",
+   "verified": [
+    "Ziglark (114053 or 114343, same spot 226460) spawns; the bracketed words lead to 'deliver', which gives message 28600",
+    "Wenglawks (113551) takes 28600 + 200pp and gives 28601, kael/Wenglawks_Kkeak.lua:36",
+    "Ziglark takes 28601 and gives Shrine Key 28602; other items are returned",
+    "Ziglark also drops the key (about 19%), as on the wiki",
+    "Door 4063 (VEDRSTAT102) goes to cobaltscar with keyitem 0, lockpick 0 and no trigger"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The dragon statue's portal to Cobalt Scar has keyitem 0, so anyone can use it and the reward has no purpose. The wiki says the key is required.",
+     "cites": [
+      "doors:4063",
+      "server/zone/doors.cpp:309",
+      "items:28602",
+      "wiki:Cobalt_Scar"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Dialogue keywords differ (access, worthy, challenge, deliver); Ziglark's own text leads through them.",
+     "cites": [
+      "content/quests/skyshrine/Ziglark_Whisperwing.pl:4",
+      "content/quests/skyshrine/Ziglark_Whisperwing.pl:22"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make the portal need the Shrine Key.",
+     "sql": "UPDATE doors SET keyitem = 28602 WHERE id = 4063 AND zone = 'skyshrine' AND doorid = 225;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Mercenary_Assignments_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "Sentry Kcor takes 1 to 4 assignments at once and pays coin and faction for each.",
+   "verified": [
+    "Sentry Kcor (114581) spawns: spawn2 30914",
+    "29624 drops at about 9.5% from 17 spawning mercenaries, in Wakening Land and Eastern Wastes",
+    "Hand-in of 4, 3, 2 or 1 pays once per item, skyshrine/Sentry_Kcor.lua:34; leftovers are returned",
+    "430 and 436 up, 448 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each assignment gives Claws of Veeshan +15 and Yelinak +3 and at most about 1pp 1gp in small coin. The wiki has +6 for both and about 1pp.",
+     "cites": [
+      "content/quests/skyshrine/Sentry_Kcor.lua:47",
+      "content/quests/skyshrine/Sentry_Kcor.lua:48",
+      "wiki:Mercenary_Assignments_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Velium_Retrieval",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:thurgadina"
+   ],
+   "summary": "Ungdin takes the note and the 50 platinum but never gives the Shipment of Velium Ore.",
+   "verified": [
+    "##Sentry_Kale (114587) spawns 34% of the time at spawn2 226461; 'supplies' gives note 1725",
+    "Ungdin (115008) spawns and takes 1725, then sets the global 'shipment'",
+    "npc_types.qglobal is 0 for 115008, so $shipment is always empty in his script",
+    "29064 has no other source",
+    "The end works: ##Sentry_Kale takes 29064 and gives bracer 1727 half of the time, coin, exp and the wiki's factions"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Ungdin only gives the shipment if $shipment is 1, but he has qglobal 0, so the server never passes it to the script. The 50pp is kept and nothing comes back.",
+     "cites": [
+      "npc_types:115008",
+      "content/quests/thurgadina/Ungdin.pl:15",
+      "server/zone/embparser.cpp:1337"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Coin is kept without reward when the player hands in the note and 50pp together, and when the 50pp comes without a note before it.",
+     "cites": [
+      "content/quests/thurgadina/Ungdin.pl:11",
+      "content/quests/thurgadina/Ungdin.pl:20"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Only ##Sentry_Kale takes the shipment. The wiki says all three versions of him do; the other two return it.",
+     "cites": [
+      "content/quests/skyshrine/##Sentry_Kale.lua:19",
+      "content/quests/skyshrine/Sentry_Kale.lua:20",
+      "content/quests/skyshrine/#Sentry_Kale.lua:14",
+      "wiki:Velium_Retrieval"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Ungdin read quest globals.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id = 115008;"
+    },
+    {
+     "text": "Replace EVENT_ITEM: accept note and coin together too, and give coin back when it buys nothing.",
+     "file": "content/quests/thurgadina/Ungdin.pl",
+     "code": "sub EVENT_ITEM {\n  my $note = plugin::check_handin(\\%itemcount, 1725 => 1);\n  if (($note || (defined $shipment && $shipment == 1)) && $platinum >= 50) {\n    quest::emote(\"darts his eyes about the room before retrieving a large box from under the table. He takes the platinum and the note, then hands you the box without a word.\");\n    quest::summonitem(29064); # Shipment of Velium Ore\n    quest::delglobal(\"shipment\");\n    $platinum -= 50;\n  }\n  elsif ($note) {\n    quest::say(\"Hmmm, not sure why you're giving me all this. <cough> 50 pieces <cough> of platinum <cough> Whew, wow, I may be coming down with <cough> and the note <cough> something.\");\n    quest::setglobal(\"shipment\", 1, 0, \"D1\");\n  }\n  if ($copper || $silver || $gold || $platinum) {\n    $client->AddMoneyToPP($copper, $silver, $gold, $platinum, 1);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "#The_Sleeper.lua is never used: A_Guardian_of_the_Shrine spawns npc 128136, whose name is #Kerafyrm, so #Kerafyrm.lua runs. The dead file also calls SetWalkspeed, which doesn't exist. It can be removed.",
+   "cites": [
+    "content/quests/skyshrine/#The_Sleeper.lua:208",
+    "content/quests/skyshrine/A_Guardian_of_the_Shrine.lua:1",
+    "npc_types:128136"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Sentinel Baffil (114187, 114384) and Sentinel Bondril (114186, 114383) have scripts and NPC rows but no spawn point.",
+   "cites": [
+    "content/quests/skyshrine/Sentinel_Baffil.lua:1",
+    "content/quests/skyshrine/Sentinel_Bondril.lua:1",
+    "npc_types:114187",
+    "npc_types:114186"
+   ]
+  }
+ ]
+}

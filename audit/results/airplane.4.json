@@ -1,0 +1,357 @@
+{
+ "zone": "airplane",
+ "part": 4,
+ "quests": [
+  {
+   "id": "wiki:Rogue_Plane_of_Sky_Tests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions.",
+   "verified": [
+    "Thalik_Silenthand (npc 71051) spawns: spawn2 6611; books 18522/18523 summon Rayne (71061) and Kendrick (71068), Thalik_Silenthand.lua:17-24",
+    "Thievery: 20928+20984+20985 -> 14552; all three drop in airplane",
+    "Silence: 20989+20942+20988 -> 2703; all three drop in airplane",
+    "Trickery: 20956+20992+20993 -> 11676; belt from Bzzzt (71101, 71006 -> 71111 -> 71101), circlet from the Sister (71076)",
+    "Deception: 20963+20994+20995+20996 -> 11677, then 11677 -> 27704; matches the wiki items",
+    "Cunning items 20935, 20987, 20986 drop in airplane, and so does the extra sapphire 20996 (Eye of Veeshan, 13%); 2702 -> 27702 upgrade works",
+    "Rayne and Kendrick return unused items"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Test of Stealth: Fine Wool Cloak (20991) has no drop, vendor or script source. The wiki has it as a rare drop of Bazzt Zzzt, whose loot table 87618 lacks it.",
+     "cites": [
+      "items:20991",
+      "npc_types:71072",
+      "loottable_entries:87618/88006",
+      "wiki:Bazzt_Zzzt"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Stealth and Test of Cunning: the script also requires a Bloodsky Sapphire (20996), which Rayne's text and the wiki don't list (it belongs to Deception only). Handing in the three named items only gives them back. With the sapphire added, Cunning can be finished.",
+     "cites": [
+      "content/quests/airplane/Rayne.lua:30",
+      "content/quests/airplane/Rayne.lua:36",
+      "content/quests/airplane/Rayne.lua:14",
+      "content/quests/airplane/Rayne.lua:16",
+      "wiki:Rogue_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Thalik keeps any wrong item or coin: no return_items in event_trade.",
+     "cites": [
+      "content/quests/airplane/Thalik_Silenthand.lua:15"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'test' is checked before the test names, so 'test of deception' or 'test of thievery' only repeats the question; the single word (deception, thievery) works.",
+     "cites": [
+      "content/quests/airplane/Rayne.lua:9",
+      "content/quests/airplane/Kendrick_the_Great.lua:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Rayne offers to upgrade the Bracer of Protection, but no hand-in takes item 2701. The wiki has the same text and names no upgraded bracer.",
+     "cites": [
+      "content/quests/airplane/Rayne.lua:18",
+      "items:2701"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Cunning and Deception give the old rewards (Transparent Mask, Ebonsting), which Rayne then trades for Crystal Mask and Thornstinger; the wiki gives the new ones directly.",
+     "cites": [
+      "content/quests/airplane/Rayne.lua:25",
+      "content/quests/airplane/Rayne.lua:37",
+      "content/quests/airplane/Rayne.lua:42",
+      "content/quests/airplane/Rayne.lua:46"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Thalik leaves for 8 hours after each summoning (respawn 28800 s); the wiki says quest NPCs return after 3 hours.",
+     "cites": [
+      "spawn2:6611",
+      "content/quests/airplane/Thalik_Silenthand.lua:20",
+      "wiki:Plane_of_Sky_Quests_(Old)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Fine Wool Cloak to Bazzt Zzzt. The wiki only says 'Rare'; 8 copies the chance of her Bixie Stinger in the same lootdrop.",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (88006, 20991, 1, 0, 8, 1);"
+    },
+    {
+     "text": "Drop the sapphire from the Test of Stealth (line 30).",
+     "file": "content/quests/airplane/Rayne.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 20949, item2 = 20990, item3 = 20991})) then"
+    },
+    {
+     "text": "Drop the sapphire from the Test of Cunning (line 36).",
+     "file": "content/quests/airplane/Rayne.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 20935, item2 = 20987, item3 = 20986})) then"
+    },
+    {
+     "text": "Return unused items: last line of Thalik's event_trade, after the if block's end.",
+     "file": "content/quests/airplane/Thalik_Silenthand.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Plane_of_Sky_Keys",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All eight keys can be earned from Sirran, every boss that brings him can be spawned, and each key opens the right platform.",
+   "verified": [
+    "Sirran (npc 71058) is spawned on the death of the princess 71032, Protector 71059, Gorgalosk 71021, Keeper 71075, Spiroc Lord 71012, Bazzt Zzzt 71072 and Sister 71076",
+    "Hand-ins 20920-20927 -> keys 20911-20918, Sirran_the_Lunatic.lua:37-60; wrong items are returned",
+    "All eight key pieces drop from NPCs that spawn on their island",
+    "Protector: 9 azaracks (spawn2 6572-6580) signal Key_Master, which spawns 71059 at the ninth death",
+    "Keeper: a_soul_carrier signals Key_Master, timer 60-85 min spawns 71075",
+    "Bazzt Zzzt: 71006 (spawn2 6537) -> 71111 -> 71101 -> 71072",
+    "Sister: 'llaw eht htiw eno I ma' said to the island 6 Sirran spawns 71076",
+    "Doors 1257-1265 use keys 20911-20918; the quest room door 1250 needs none"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The phrase for the Sister of the Spire must be typed backwards (llaw eht htiw eno I ma); the keys page gives it forwards, which does nothing. Wiki pages for Sirran and the Sister agree with the script, and Sirran's own text on this island is backwards.",
+     "cites": [
+      "content/quests/airplane/Sirran_the_Lunatic.lua:25",
+      "wiki:Sirran_the_Lunatic",
+      "wiki:Sister_of_the_Spire"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Key Master doesn't sell the key to the quest room (20919). It isn't needed: the platform has no lock.",
+     "cites": [
+      "doors:1250",
+      "items:20919",
+      "wiki:Plane_of_Sky_Keys"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Hailing the island 4 Sirran gives the text of the Bird Whistle hand-in instead of his 'You again!' greeting.",
+     "cites": [
+      "content/quests/airplane/Sirran_the_Lunatic.lua:17",
+      "content/quests/airplane/Sirran_the_Lunatic.lua:50",
+      "wiki:Sirran_the_Lunatic"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Only the Spiroc Lord checks whether a Sirran is already up; if one is, none comes for island 5. Other bosses spawn a second Sirran and change the dialogue of the first (one shared 'sirran' global). The wiki says one Sirran at a time for every island.",
+     "cites": [
+      "content/quests/airplane/The_Spiroc_Lord.lua:4",
+      "content/quests/airplane/Protector_of_Sky.lua:2",
+      "wiki:Plane_of_Sky"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:airplane/Strandar_Pinemist",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost.",
+   "verified": [
+    "Strandar_Pinemist (npc 71043) spawns: spawn2 6603",
+    "'will' gives book 18528, handing it back spawns Will_Treewalker (71099), Strandar_Pinemist.lua:8,17-19",
+    "'fenalla' gives book 18529, handing it back spawns Fenalla_Moonshadow (71086), Strandar_Pinemist.lua:11,22-24",
+    "Both books have their text (books 12, 13)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.",
+     "cites": [
+      "content/quests/airplane/Strandar_Pinemist.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what the script doesn't use: add this as the last line of event_trade, after the if block's end.",
+     "file": "content/quests/airplane/Strandar_Pinemist.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Thalik_Silenthand",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost.",
+   "verified": [
+    "Thalik_Silenthand (npc 71051) spawns: spawn2 6611",
+    "'rayne' gives book 18522, handing it back spawns Rayne (71061), Thalik_Silenthand.lua:8,17-19",
+    "Book 18522 has its text (books 30)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.",
+     "cites": [
+      "content/quests/airplane/Thalik_Silenthand.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what the script doesn't use: add this as the last line of event_trade, after the if block's end.",
+     "file": "content/quests/airplane/Thalik_Silenthand.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Torgon_Blademaster",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost.",
+   "verified": [
+    "Torgon_Blademaster (npc 71045) spawns: spawn2 6605",
+    "'falorn' gives book 18520, handing it back spawns Falorn (71067), Torgon_Blademaster.lua:8,17-19",
+    "'ogog' gives book 18521, handing it back spawns Ogog (71064), Torgon_Blademaster.lua:11,22-24",
+    "Both books have their text (books 16, 25)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.",
+     "cites": [
+      "content/quests/airplane/Torgon_Blademaster.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what the script doesn't use: add this as the last line of event_trade, after the if block's end.",
+     "file": "content/quests/airplane/Torgon_Blademaster.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Wizard_Schrock",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost.",
+   "verified": [
+    "Wizard_Schrock (npc 71047) spawns: spawn2 6607",
+    "'neasin' gives book 18530, handing it back spawns Neasin_Leornic (71092), Wizard_Schrock.lua:8,17-19",
+    "'abec' gives book 18531, handing it back spawns Abec_Ianor (71079), Wizard_Schrock.lua:11,22-24",
+    "Both books have their text (books 38, 39)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.",
+     "cites": [
+      "content/quests/airplane/Wizard_Schrock.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what the script doesn't use: add this as the last line of event_trade, after the if block's end.",
+     "file": "content/quests/airplane/Wizard_Schrock.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/a_thunder_spirit_princess",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC"
+   ],
+   "summary": "Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets.",
+   "verified": [
+    "a_thunder_spirit_princess (npc 71032) spawns: spawn2 6581",
+    "'gkzzallk' gives the hint to pay her, a_thunder_spirit_princess.lua:6",
+    "A hand-in spawns Gkzzallk (71073) on island 3 and she leaves, a_thunder_spirit_princess.lua:15-16",
+    "Gkzzallk takes Tome of Instruction 18087 and gives 20652, Gkzzallk.lua:12-14",
+    "Without Sirran the island 1 keys are still sold by Key_Master (merchantlist 500955 slots 3, 4)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "{gold == 10} is a comparison, not a price: the table holds only 'false', so check_turn_in checks nothing and every hand-in (one copper, any item) succeeds. The wiki price is 10 gold.",
+     "cites": [
+      "content/quests/airplane/a_thunder_spirit_princess.lua:13",
+      "content/lua_modules/items.lua:16",
+      "wiki:Necromancer_Epic_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No return_items: items and extra coin given to her are lost.",
+     "cites": [
+      "content/quests/airplane/a_thunder_spirit_princess.lua:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for 10 gold (line 13).",
+     "file": "content/quests/airplane/a_thunder_spirit_princess.lua",
+     "code": "\tif(item_lib.check_turn_in(e.trade, {gold = 10})) then"
+    },
+    {
+     "text": "Return the rest: last line of event_trade, after the if block's end.",
+     "file": "content/quests/airplane/a_thunder_spirit_princess.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Key_Master's timer '87' is never stopped and quest timers repeat, so after one soul carrier death a new Keeper of Souls spawns every 60-85 minutes until the Key Master goes or the zone shuts down. #Nottap_Ekim spawns another Keeper after 60 minutes. The wiki has one Keeper per trigger. Fix: eq.stop_timer('87') before the spawn2 in Key_Master.lua, and keep only one of the two triggers.",
+   "cites": [
+    "content/quests/airplane/Key_Master.lua:20",
+    "content/quests/airplane/Key_Master.lua:31",
+    "content/quests/airplane/#Nottap_Ekim.lua:7",
+    "content/quests/airplane/a_soul_carrier.lua:3",
+    "server/zone/questmgr.cpp:91",
+    "wiki:Keeper_of_Souls"
+   ]
+  }
+ ]
+}

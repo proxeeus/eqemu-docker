@@ -1,0 +1,270 @@
+{"zone": "lakeofillomen", "part": 1,
+ "quests": [
+  {"id": "wiki:Catfish_Croak_Sandwich_Quest", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:cabeast", "CROSS_ZONE:swampofnohope"],
+   "summary": "Both sandwiches can be made, but a typo in Foob's script stops the hand-in: he takes them and gives nothing.",
+   "verified": [
+    "Klok_Foob (npc 85141, spawn2 21713) and Klok_Ephmir (npc 106048, spawn2 16187) spawn",
+    "Foob's keywords lead from hail to the ingredient list, Klok_Foob.pl:2-17",
+    "Dull disk 12449 -> recipe 8823 with Sharpening Stone 12056 -> 12450 -> four 12445, Klok_Ephmir.pl:12-24",
+    "Sewer Catfish 12444 is fished in cabeast, cabwest and firiona; Shrub Lettuce 12446 drops from the man eating shrubs; Honey Mush Bread 12447 is sold by Klok_Bygle",
+    "Recipe 1153 makes the sandwich 12451 in an oven or a spit",
+    "The typo was tested in Perl: 'quest:summonitem(...)' compiles as a label and dies with 'Undefined subroutine'",
+    "Foobscale Coif 12448 exists and matches the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "Line 26 says quest:summonitem with one colon. Perl reads 'quest:' as a label and calls a summonitem that the script doesn't have, so the handler dies there. The two sandwiches are gone, Foob speaks his thanks, and no coif comes.",
+     "cites": ["content/quests/lakeofillomen/Klok_Foob.pl:26", "items:12448"]},
+    {"category": "Script", "severity": "degrades",
+     "text": "Ephmir only answers to 'i need thinly sliced froglok', a phrase no NPC says. Foob calls it 'thin sliced froglok', which gets no reply, so the game's own text doesn't lead to the cutting disk.",
+     "cites": ["content/quests/cabeast/Klok_Ephmir.pl:5", "content/quests/lakeofillomen/Klok_Foob.pl:16"]},
+    {"category": "Faction", "severity": "degrades",
+     "text": "The hand-in gives no faction and no experience. On the wiki Cabilis Residents and Legion of Cabilis get better, and the player gains experience.",
+     "cites": ["content/quests/lakeofillomen/Klok_Foob.pl:22", "wiki:Catfish_Croak_Sandwich_Quest", "faction_list:440", "faction_list:441"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki has a 'not classic' banner. It dates the quest to Kunark, but says live only got the Sewer Catfish in July 2003. This server has the fish.",
+     "cites": ["wiki:Catfish_Croak_Sandwich_Quest", "items:12444"]}],
+   "fixes": [
+    {"text": "Correct the typo and add the faction and experience. The wiki gives no amounts: 10 per faction is what Trooper Vaurk in this zone gives, and the experience is a placeholder to choose.",
+     "file": "content/quests/lakeofillomen/Klok_Foob.pl",
+     "code": "    quest::summonitem(12448); #Foobscale Coif\n    quest::faction(440,10); #Cabilis Residents\n    quest::faction(441,10); #Legion of Cabilis\n    quest::exp(1000); #amount unknown"},
+    {"text": "Let Ephmir answer to Foob's wording as well (line 5).",
+     "file": "content/quests/cabeast/Klok_Ephmir.pl",
+     "code": "  elsif($text=~/thin(ly)? sliced froglok/i){"}]},
+
+  {"id": "repo:lakeofillomen/#A_Tempest_Spirit", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later-era Ranger spell step; it can't run because the NPC doesn't exist and the amulet has no source. Remove the script.",
+   "verified": [
+    "No npc_types row is called #A_Tempest_Spirit, and no script spawns one",
+    "Cracked Zraxthril Amulet 59041 has no source",
+    "The reward 59008 teaches spell 3688; the client's spell data ends at 2010"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "Later era: the reward is a scroll for spell 3688 (Icewind), which this client doesn't have.",
+     "cites": ["items:59008", "content/quests/lakeofillomen/#A_Tempest_Spirit.pl:18"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The script never loads, since the NPC isn't in the database, and the item it wants can't be obtained.",
+     "cites": ["content/quests/lakeofillomen/#A_Tempest_Spirit.pl:16", "items:59041"]}],
+   "fixes": [{"text": "Delete the file.", "file": "content/quests/lakeofillomen/#A_Tempest_Spirit.pl"}]},
+
+  {"id": "repo:lakeofillomen/#Spirit_Sentinel", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "EPIC", "CROSS_ZONE:freportn", "CROSS_ZONE:emeraldjungle"],
+   "summary": "Pre-quest of the shaman epic 1.5, from after this client; it can't run because the NPC never spawns. Remove it.",
+   "verified": [
+    "#Spirit_Sentinel (npc 85228) is in no spawn group and no script spawns it",
+    "shaman_pre is only set to 1 by freportn/#Elder_Spirit_of_Enlightenment, who never spawns either",
+    "Black Fur Boots 1678 come from the epic 1.0 sentinel, emeraldjungle/Spirit_Sentinel.pl:48; that quest doesn't need this NPC",
+    "Ingredients 57988, 57989 and 57990 have no source; 57991 comes from an NPC that never spawns"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The NPC never spawns, so nothing in this script can happen.",
+     "cites": ["npc_types:85228", "content/quests/lakeofillomen/#Spirit_Sentinel.pl:19"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Later era: the text sends the player to Taelosia, which this client doesn't have, and none of the four ingredients can be obtained.",
+     "cites": ["content/quests/lakeofillomen/#Spirit_Sentinel.pl:14", "items:57988", "items:57989", "items:57990", "items:57991"]}],
+   "fixes": [{"text": "Delete the file.", "file": "content/quests/lakeofillomen/#Spirit_Sentinel.pl"}]},
+
+  {"id": "repo:lakeofillomen/4005", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": [],
+   "summary": "Not a quest of its own: an unused older copy of Professor Akabao's hand-in (wiki: Medallion_of_the_Kylong_Quest). Delete it.",
+   "verified": [
+    "Npc 4005 is a_brown_bear and has no spawn in lakeofillomen, so lakeofillomen/4005.pl never loads",
+    "Professor_Akabao (npc 85138) uses Professor_Akabao.pl, which gives the same medallion 19955 at line 21"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Dead file. If it ever ran, it would give the medallion for one piece instead of three and keep wrong items.",
+     "cites": ["content/quests/lakeofillomen/4005.pl:2", "npc_types:4005", "content/quests/lakeofillomen/Professor_Akabao.pl:19"]}],
+   "fixes": [{"text": "Delete the file.", "file": "content/quests/lakeofillomen/4005.pl"}]},
+
+  {"id": "repo:lakeofillomen/Crix_Tzo-mok", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:nurga"],
+   "summary": "Quest for the later Nurga revamp; it can't be done because its goblins never spawn. Remove it.",
+   "verified": [
+    "Crix_Tzo`mok (npc 85133) spawns: spawn2 21703",
+    "hail -> vengeance works; he wants 62080 x3 and 62081 for the Hideous Coif of Woe 62196, Crix_Tzo-mok.pl:14-16",
+    "a_goblin_death_caller (107001, 107003, 107090) and #Taskmaster_Crizz (107152) have no spawn point; nothing else drops the items",
+    "Era: these targets are level 46-48. The wiki says Nurga got its level 45+ mobs in a LoY-era revamp"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "Later era: the Death Marks of Nurga and the Silver Bracelet of Crizz only drop from goblins of the revamped Nurga, who don't spawn here.",
+     "cites": ["npc_types:107001", "npc_types:107152", "items:62080", "items:62081", "wiki:Mines_of_Nurga"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Wrong items are lost: quest::plugin_returnitems doesn't exist, so the handler stops there.",
+     "cites": ["content/quests/lakeofillomen/Crix_Tzo-mok.pl:21"]}],
+   "fixes": [
+    {"text": "Remove the quest: stop Crix from spawning and delete the script.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21703, 0, 1);"},
+    {"text": "If the NPC stays, correct line 21.", "file": "content/quests/lakeofillomen/Crix_Tzo-mok.pl",
+     "code": "    plugin::return_items(\\%itemcount);"}]},
+
+  {"id": "repo:lakeofillomen/Doovix_Mruzzik", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:nurga"],
+   "summary": "Quest for the later Nurga revamp: its goblins never spawn, and the script gives the Silver Bracelet of the Heavens for any item at all. Remove it.",
+   "verified": [
+    "Doovix_Mruzzik (npc 85132) spawns: spawn2 21702",
+    "He wants Malam's Lucky Charm 62087 and Blackguard Cap 62086 x3, Doovix_Mruzzik.pl:10",
+    "#Overseer_Malam (107146) and a_goblin_blackguard (107067, 107069, 107092) have no spawn point; nothing else drops the items",
+    "The reward 62199 is AC 8, DEX 8, CHA 8, 40 HP and 40 mana for every class, and its id fits the client",
+    "Era: these targets are level 49-51. The wiki says Nurga got its level 45+ mobs in a LoY-era revamp"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic",
+     "text": "summonitem(62199) is outside the check_handin block, so any hand-in, even one junk item, gives the no-drop Silver Bracelet of the Heavens. A live exploit for a later-era reward; the item is LORE, so one at a time per character.",
+     "cites": ["content/quests/lakeofillomen/Doovix_Mruzzik.pl:13", "items:62199"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "Later era: the quest can't be done as written, since Overseer Malam and the blackguards of the revamped Nurga never spawn.",
+     "cites": ["npc_types:107146", "npc_types:107067", "items:62087", "items:62086", "wiki:Mines_of_Nurga"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Wrong items are kept: there is no return_items call in EVENT_ITEM.",
+     "cites": ["content/quests/lakeofillomen/Doovix_Mruzzik.pl:9"]}],
+   "fixes": [
+    {"text": "Remove the quest: stop Doovix from spawning and delete the script.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21702, 0, 1);"},
+    {"text": "If the NPC stays, replace the nested EVENT_ITEM (lines 9-14) so that only the right items give the reward, and put it after the closing brace of EVENT_SAY.",
+     "file": "content/quests/lakeofillomen/Doovix_Mruzzik.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 62087 => 1, 62086 => 3)) {\n    quest::say(\"Excellent, justice has been served.  Please take this as your reward.\");\n    quest::summonitem(62199);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "repo:lakeofillomen/Keras_McArik", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "EPIC", "CROSS_ZONE:fieldofbone", "CROSS_ZONE:warslikswood"],
+   "summary": "The Berserker epic. The class is from after this client and the quest stops at its first trial. Remove it.",
+   "verified": [
+    "Keras_McArik (npc 85154) spawns: spawn2 21726. He only answers Berserkers, Keras_McArik.pl:7-20",
+    "First trial: Bloodbeast Tooth 60192 has no source, so Medal of Mirages 60194 and everything after it can't be earned",
+    "Also without a source: Bone Trinket 60201 and Maniac's Garbled Tome 60211",
+    "The final reward 68299 has an id above 65535, which the client never sees"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "Later era: Berserker isn't a class of the 2001 client, and the client can't see the epic axe 68299.",
+     "cites": ["content/quests/lakeofillomen/Keras_McArik.pl:7", "content/quests/lakeofillomen/Keras_McArik.pl:88", "items:68299"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "The quest can't get past its first hand-in: nothing drops the Bloodbeast Tooth.",
+     "cites": ["content/quests/lakeofillomen/Keras_McArik.pl:60", "items:60192"]}],
+   "fixes": [
+    {"text": "Stop Keras from spawning and delete the script, together with Lingering Axefall, An_Impervious_Bloodbeast.pl and Mardic Crimsonsteel (fieldofbone).",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21726, 0, 1);"}]},
+
+  {"id": "repo:lakeofillomen/Klok_Sargin", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:cabeast"],
+   "summary": "A step of Shaman Skull Quest No. 6, which the wiki dates to Luclin. The step runs, but it gives a skull that another NPC also drops, while the third skull has no source.",
+   "verified": [
+    "Klok_Sargin (npc 85140) spawns: spawn2 21712; 'skull' -> 'slight favor' -> helm, Klok_Sargin.pl:6-12",
+    "Sarnak Dragoon Helm 12761 drops from a_Sarnak_dragoon (85099, 85186), both spawn",
+    "The helm spawns Bruiser_Noz (npc 85244) 5 units away; his signal 50 and Sargin's reply 51 both have handlers",
+    "Bruiser always drops Iksar Skull 12749; Hierophant_Dexl needs 12748, 12749 and 12750, cabeast/Hierophant_Dexl.pl:27",
+    "Wrong items are returned, Klok_Sargin.pl:25"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Bruiser Noz and Clerk Doval (Burning Woods) both drop skull 12749, and nothing gives 12750. One of the two probably should drop 12750; that swap would make quest 6 possible to finish. Nothing in the database says which one.",
+     "cites": ["lootdrop_entries:89313/12749", "lootdrop_entries:89312/12749", "items:12750", "content/quests/cabeast/Hierophant_Dexl.pl:27"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Later era: the wiki says only the first five shaman skull quests existed before Luclin. The items fit this client, so keeping the step is harmless.",
+     "cites": ["wiki:Shaman_Skull_Quests", "wiki:Sarnak_Dragoon_Helm"]}],
+   "fixes": [
+    {"text": "Only if quest 6 is kept: give Bruiser the missing skull. That it is Bruiser's and not Doval's is a guess; for this quest either works.",
+     "sql": "UPDATE lootdrop_entries SET item_id = 12750 WHERE lootdrop_id = 89313 AND item_id = 12749;"}]},
+
+  {"id": "repo:lakeofillomen/Lingering_Axefall", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "EPIC"],
+   "summary": "First trial of the Berserker epic from Keras McArik; the class is from after this client and the beast of the trial doesn't exist. Remove it.",
+   "verified": [
+    "Lingering_Axefall (npc 85091) spawns: spawn2 21576",
+    "Axe 60189 -> three stacks of 60191 works, Lingering_Axefall.pl:11-17",
+    "'defeat' spawns npc 85225, which isn't in npc_types, so no Bloodbeast Tooth 60192"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "Later era: the trial is for Berserkers only, a class this client doesn't have.",
+     "cites": ["content/quests/lakeofillomen/Lingering_Axefall.pl:23", "items:60189"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The Impervious Bloodbeast, npc 85225, doesn't exist, so the trial can't be done.",
+     "cites": ["content/quests/lakeofillomen/Lingering_Axefall.pl:25", "npc_types:85225 absent"]}],
+   "fixes": [
+    {"text": "Stop Axefall from spawning and delete his script with Keras McArik's.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21576, 0, 1);"}]},
+
+  {"id": "repo:lakeofillomen/Pagik_Tsissun", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:droga"],
+   "summary": "Quest for the later level 60 version of the Temple of Droga, whose goblins don't spawn here; it can't be done. Remove it.",
+   "verified": [
+    "Pagik_Tsissun (npc 85123) spawns: spawn2 21670",
+    "hail -> fear works; he wants 62097 and 62096 x3 for the Aged Earring of Aptitude 62204, Pagik_Tsissun.pl:10",
+    "#Jailor_Maufan (81154) and a_goblin_bone_depredator (81058, 81099, 81119) have no spawn point; nothing else drops the items",
+    "Era: these targets are level 59-61; everything that spawns in droga here is level 40 or lower",
+    "Wrong items are returned, Pagik_Tsissun.pl:15"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "Later era: Jailor Maufan and the bone depredators belong to the revamped Droga and never spawn. The wiki gives the Droga of this era levels 29-38. The reward is also flagged for Beastlords.",
+     "cites": ["npc_types:81154", "npc_types:81058", "items:62097", "items:62096", "items:62204", "wiki:Temple_of_Droga"]}],
+   "fixes": [
+    {"text": "Stop Pagik from spawning and delete the script.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21670, 0, 1);"}]},
+
+  {"id": "wiki:Medallion_of_the_Kylong_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:chardok", "CROSS_ZONE:karnor", "CROSS_ZONE:kaesora"],
+   "summary": "All three pieces and the medallion can be earned, but Niblek in Chardok keeps wrong items and gems handed in alone.",
+   "verified": [
+    "Professor_Akabao (npc 85138) spawns: spawn2 21710; the dialogue leads from tribes to medallion, Professor_Akabao.pl:4-15",
+    "Top piece 19964: Niblek (npc 103125, spawn2 25574) for Black Sapphire 10036 and Ruby 10035, chardok/Niblek.pl:16",
+    "Middle piece 19963: 100% from Verix_Kyloxs_remains (npc 102106), 34% in spawn2 21086 in karnor",
+    "Bottom piece 19962: ground spawn 11 in kaesora at loc 57, -444, where the wiki puts it (library, 2nd floor). Its z of -73 fits spawn2 20973 nearby at -67.5",
+    "19962 + 19963 + 19964 -> Medallion of the Kylong 19955 and exp, Professor_Akabao.pl:19-22",
+    "Akabao returns wrong or incomplete hand-ins, Professor_Akabao.pl:25"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "Niblek returns nothing. One gem handed in alone, two of the same gem, or any wrong item is lost.",
+     "cites": ["content/quests/chardok/Niblek.pl:15", "items:10036", "items:10035"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Akabao's line for an incomplete hand-in ('Are you daft? ...') is missing. The pieces come back without a word.",
+     "cites": ["content/quests/lakeofillomen/Professor_Akabao.pl:25", "wiki:Medallion_of_the_Kylong_Quest"]}],
+   "fixes": [
+    {"text": "Use check_handin and return what is left.", "file": "content/quests/chardok/Niblek.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 10036 => 1, 10035 => 1)) {\n    quest::say(\"I much happy now!! I want shiny tings for long time! I give you ugly broken necklace now!\");\n    quest::summonitem(19964);\n    quest::ding(); quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "repo:lakeofillomen/Syrik_Iceblood", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Bloodgill weapon hand-ins for Veksar, a zone this client doesn't have; the weapons can't be obtained. Remove it.",
+   "verified": [
+    "Syrik_Iceblood (npc 85155) spawns: spawn2 21727; his dialogue works",
+    "The hand-ins take four of one weapon, 65506 to 65511, Syrik_Iceblood.pl:47-62",
+    "Every NPC that drops these weapons is a Veksar NPC (109xxx), and none of them spawns in the Trilogy world",
+    "The client folder has zone files for Nurga, Droga and Kaesora, but none for Veksar",
+    "Wrong items are returned, Syrik_Iceblood.pl:66"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Later era: the six weapons only drop in Veksar, which the 2001 client has no files for, so no hand-in can be done. He still sends players to look for the weapons.",
+     "cites": ["content/quests/lakeofillomen/Syrik_Iceblood.pl:9", "items:65506", "items:65507", "items:65508", "items:65509", "items:65510", "items:65511"]}],
+   "fixes": [
+    {"text": "Stop Syrik from spawning and delete the script.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21727, 0, 1);"}]},
+
+  {"id": "wiki:Explorer_Survival_Knives", "status": "COMPLETE", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Works from start to finish; the wiki says it was added in early Luclin.",
+   "verified": [
+    "Trooper_Vaurk (npc 85158) spawns at the wiki location: spawn2 21731",
+    "hail -> assist, Trooper_Vaurk.pl:2-7",
+    "Explorer Survival Knife 8004 drops from seven an_explorer NPCs and #a_lead_explorer (npc 85090), all spawn in the zone",
+    "Four knives -> exp and factions 441, 440, 445, 442, 444 better, as on the wiki, Trooper_Vaurk.pl:12-19",
+    "Wrong items are returned, Trooper_Vaurk.pl:21"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki calls the quest 'not classic' and dates it to early Luclin. It needs nothing this client lacks, so it can stay.",
+     "cites": ["wiki:Explorer_Survival_Knives", "items:8004"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki mentions a required faction level without saying which, and the script checks none.",
+     "cites": ["wiki:Explorer_Survival_Knives", "content/quests/lakeofillomen/Trooper_Vaurk.pl:12"]}],
+   "fixes": []},
+
+  {"id": "wiki:Sarnak_Hatchling_Brains", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from start to finish.",
+   "verified": [
+    "Warlord_Geot (npc 85152) spawns at the wiki location: spawn2 21724",
+    "Sarnak Hatchling Brain 12408 drops 25% from a_Sarnak_hatchling (npc 85176), about 20 spawn points in the zone",
+    "Four brains -> Dried Froglok Leg 12614, coin, exp and factions 441, 440, 445, 442, 444 better, Warlord_Geot.pl:23-33",
+    "Wrong items are returned, Warlord_Geot.pl:35",
+    "His other hand-in, 12914, belongs to Warrior_Pike_Quests and was not judged here"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Geot gives 1 gold; the wiki says 1 silver. The third argument of givecash is gold.",
+     "cites": ["content/quests/lakeofillomen/Warlord_Geot.pl:32", "wiki:Sarnak_Hatchling_Brains", "server/zone/embparser_api.cpp:664"]}],
+   "fixes": [{"text": "To match the wiki, give silver.", "file": "content/quests/lakeofillomen/Warlord_Geot.pl", "code": "    quest::givecash(0,1,0,0);"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic",
+   "text": "a_lead_explorer.lua never loads, because the NPC is called #a_lead_explorer. He has no random face and no death line. Rename the file to #a_lead_explorer.lua.",
+   "cites": ["content/quests/lakeofillomen/a_lead_explorer.lua:1", "npc_types:85090"]}
+ ]}

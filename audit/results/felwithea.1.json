@@ -1,0 +1,860 @@
+{
+ "zone": "felwithea",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Mystic_Cloak",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:najena",
+    "CROSS_ZONE:erudnint"
+   ],
+   "summary": "Works from the bronze key to the Mystic Cloak. Two of the three hand-ins give no experience and one of Tolkar's lines is hard to reach.",
+   "verified": [
+    "Tarnished Bronze Key 12269 drops 100% from a_priest_of_najena (npc 63052), spawn2 12417 in unrest, 25% chance",
+    "Linara_Parlone (npc 44057) spawns: spawn2 12828; the najena cell doors 588 and 589 take Guard's Keyring 20443, which drops from Moosh",
+    "12269 -> Folded Note 5573: najena/Linara_Parlone.pl:16",
+    "5573 -> Faded Cloak 1056, 1000 exp and the four factions of the wiki: felwithea/Tolkar_Parlone.lua:24",
+    "1056 -> Mystic Cloak 1057 and the same factions: erudnint/Trilani_Parlone.lua:34; Trilani (npc 23020) spawns: spawn2 6258",
+    "Mystic Cloak 1057 matches the wiki (AC 8, INT 5, MR 5, 10 charges of Steelskin 393)",
+    "All three NPCs return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Linara and Trilani give no experience; the wiki log shows some at both.",
+     "cites": [
+      "content/quests/najena/Linara_Parlone.pl:16",
+      "content/quests/erudnint/Trilani_Parlone.lua:34",
+      "wiki:The_Mystic_Cloak"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Tolkar's hint about lava only answers the exact words 'Where did she go'. 'Where is she adventuring?', as on the wiki, gets no reply.",
+     "cites": [
+      "content/quests/felwithea/Tolkar_Parlone.lua:16"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Linara gives a Folded Note where the wiki has A Sealed Letter. The wiki also mentions an unconfirmed faction minimum, which the scripts don't have.",
+     "cites": [
+      "items:5573",
+      "wiki:The_Mystic_Cloak"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the lava hint also answer the wiki's question (line 16).",
+     "file": "content/quests/felwithea/Tolkar_Parlone.lua",
+     "code": "elseif(e.message:findi(\"where did she go\") or e.message:findi(\"adventuring\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tunare_Symbol_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:erudnint",
+    "CROSS_ZONE:paw",
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:unrest"
+   ],
+   "summary": "The Initiate symbol works. The Disciple symbol can't be done because the dark elf courier doesn't exist, and the Warden symbol needs the Disciple symbol.",
+   "verified": [
+    "Yeolarn_Bronzeleaf (npc 61025) spawns: spawn2 13261",
+    "4 Putrescent Heart 10199 (100% from a_rancorous_ghast, npc 57137, four spawn points in lfaydark) -> Initiate Symbol 1570: line 45",
+    "Larik Z`Vole's Head 12513 drops 100% from npc 57115, which spawns in lfaydark",
+    "Teir`Dal Courier's Head 12514 and Teir`Dal Crate 19065 are only in loot table 4953 'A_Dark_Elf_Courier' (lootdrop 19812), which no NPC uses",
+    "npc_types has no dark elf courier; the id in Larik's script, 59159, is #Maid_Issis of Mistmoore",
+    "Warden steps: 1598 -> 1596 -> recipe 1353 -> 1597 -> 1599, then 1571 + 1599 -> 1572; 1594, 1595 and 16552 all drop",
+    "Symbol stats match the wiki; their click spells 998, 1324 and 249 are known to the client"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Killing Larik spawns npc 59159, which is the level 34 #Maid_Issis, in place of a dark elf courier. The courier isn't in npc_types at all, so his script never runs.",
+     "cites": [
+      "content/quests/lfaydark/Larik_Z-Vole.pl:6",
+      "npc_types:59159",
+      "content/quests/lfaydark/a_dark_elf_courier.pl:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Nothing drops Teir`Dal Courier's Head and Teir`Dal Crate: their only loot table, 4953, belongs to no NPC. So the Disciple hand-in, and with it the Warden one, can't be made.",
+     "cites": [
+      "items:12514",
+      "items:19065",
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:53",
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:61",
+      "loottable:4953",
+      "lootdrop_entries:19812/12514",
+      "lootdrop_entries:19812/19065"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "degrades",
+     "text": "Larik's script sends the spawn along grid 83, which goes round the zone and ends at (1194, -372), on the north-east approach to the dark elf camp. That is about 515 units short of (1150, -885), where the courier's script waits to remove him. The grid is a patrol (type 3), so a courier would turn round there and never reach the camp.",
+     "cites": [
+      "content/quests/lfaydark/Larik_Z-Vole.pl:6",
+      "grid:57/83",
+      "grid_entries:57/83/134",
+      "content/quests/lfaydark/a_dark_elf_courier.pl:7",
+      "spawn2:10357"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The Divinatory Concoction can fail: trivial 255 and nofail 0 leave a low-skill brewer about 5%, and a failure eats all four ingredients. The wiki says it can't fail.",
+     "cites": [
+      "tradeskill_recipe:1353",
+      "server/zone/tradeskills.cpp:1088",
+      "wiki:Tunare_Symbol_Quests"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Trilani gives no faction or experience for the candlestick; the wiki has four faction changes and experience.",
+     "cites": [
+      "content/quests/erudnint/Trilani_Parlone.lua:21",
+      "wiki:Tunare_Symbol_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The Disciple text calls every player Angelsyn, and the Warden text prints '$name' literally (Perl syntax in Lua).",
+     "cites": [
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:54",
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:62"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki the ghasts and Larik only appear at night. Here their spawn points have no time condition.",
+     "cites": [
+      "spawn2:10285",
+      "spawn2:10302",
+      "wiki:Tunare_Symbol_Quests"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Initiate symbol casts Haste; the wiki lists Echinacea Infusion and says it was changed to Haste later.",
+     "cites": [
+      "items:1570",
+      "wiki:Initiate_Symbol_of_Tunare"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create the courier as npc 57140 (free in the snapshot), with the existing loot table 4953 and a path to the camp. That table gives one of the two quest items on 19% of kills, so a player needs about 16 couriers for both; the wiki says both always drop. Level, class, HP, AC, damage and factions are from the wiki. The rest is copied from Teir`Dal_Prophet 57066, which has the same factions. The sex is not known. His path is a new grid 86: the waypoints of grid 83, then five more to the camp. Four of those are taken from grid 85, which runs between the two places; the last is the spot in the courier's script. Grid 83 itself stays as it is, because spawn2 43300 walks it. With type 6 he depops at the camp after 120 seconds.",
+     "sql": "INSERT INTO npc_types (id, name, level, race, class, bodytype, gender, hp, AC, mindmg, maxdmg, loottable_id, size, texture, helmtexture, hp_regen_rate, mana_regen_rate, npc_spells_id, npc_faction_id, attack_delay, face, runspeed, MR, CR, DR, FR, PR, STR, STA, DEX, AGI, _INT, WIS, CHA, d_melee_texture1, d_melee_texture2, prim_melee_type, sec_melee_type, aggroradius, assistradius, trackable) SELECT 57140, 'a_dark_elf_courier', 16, 6, 2, 1, 0, 500, 70, 2, 30, 4953, size, texture, helmtexture, hp_regen_rate, mana_regen_rate, npc_spells_id, npc_faction_id, attack_delay, face, runspeed, MR, CR, DR, FR, PR, STR, STA, DEX, AGI, _INT, WIS, CHA, d_melee_texture1, d_melee_texture2, prim_melee_type, sec_melee_type, aggroradius, assistradius, trackable FROM npc_types WHERE id = 57066;\nINSERT INTO grid (id, zoneid, type, type2) VALUES (86, 57, 6, 1);\nINSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) SELECT 86, zoneid, number, x, y, z, heading, 0 FROM grid_entries WHERE zoneid = 57 AND gridid = 83;\nINSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) VALUES (86, 57, 135, 1234.74, -432.69, -2.87, -1, 0), (86, 57, 136, 1251.86, -568.62, 6.97, -1, 0), (86, 57, 137, 1242.29, -639.26, 7.43, -1, 0), (86, 57, 138, 1224.62, -769.72, -1.9, -1, 0), (86, 57, 139, 1150, -885, -1.9, -1, 120);"
+    },
+    {
+     "text": "Spawn that courier, on the new grid, when Larik dies (line 6).",
+     "file": "content/quests/lfaydark/Larik_Z-Vole.pl",
+     "code": "quest::unique_spawn(57140,86,0,-1150,1930,0); #a dark elf courier"
+    },
+    {
+     "text": "The new grid removes him at the camp after the pause, so drop the timer depop, which would remove him within 10 seconds of arriving: delete lines 7 to 10 and keep the running check.",
+     "file": "content/quests/lfaydark/a_dark_elf_courier.pl",
+     "code": "sub EVENT_TIMER {\n  if(quest::IsRunning()==0) {\n    quest::SetRunning(1);\n  }\n}"
+    },
+    {
+     "text": "Make the concoction a combine that can't fail.",
+     "sql": "UPDATE tradeskill_recipe SET nofail = 1 WHERE id = 1353;"
+    },
+    {
+     "text": "Add the faction changes and experience for the candlestick after line 24 (amounts as in the next hand-in).",
+     "file": "content/quests/erudnint/Trilani_Parlone.lua",
+     "code": "e.other:Faction(246,10,0);\ne.other:Faction(275,10,0);\ne.other:Faction(279,10,0);\ne.other:Faction(239,-30,0);\ne.other:AddEXP(1500);"
+    },
+    {
+     "text": "Use the player's name on line 54 in place of Angelsyn, and on line 62 in place of $name.",
+     "file": "content/quests/felwithea/Yeolarn_Bronzeleaf.lua",
+     "code": "\" .. e.other:GetName() .. \""
+    }
+   ]
+  },
+  {
+   "id": "wiki:Princess_Lenya_(Quest)",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:freporte",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:highpass",
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:lakerathe"
+   ],
+   "summary": "Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned.",
+   "verified": [
+    "Very Large Pelt 13351 drops 100% from Jojongua (npc 46053); Tynkale (npc 61024) takes it at amiable or better: line 49",
+    "Innkeeper_Freegraze (npc 61050) spawns #Tolon_Nurbyte 61096 on 'tolon nurbyte', for 150 seconds",
+    "Lottery Ticket 12266 (freporte/Tohsan_Hallard.lua:14) -> Highkeep Royal Suite 12267: highkeep/Treasurer_Lynn.lua:19",
+    "Tearon_Bleanix (npc 6078) gives Tearon's Bracer 13108 at kindly or better: line 12",
+    "Silk Evening Tunic 13352 (sold by Iala_Lenard, npc 1141) -> Brass Key 20008: highpass/Marlin_Shirtov.lua:14",
+    "Tyrana_Slil (npc 6044, 6132) drops Fish Food Vial 17974 (19%) and the note 18943 (100%); the note's text is in books",
+    "Fairy Dust 12106 and Sand of Ro 16904 drop from NPCs that spawn",
+    "Royal Amulet 13109 + 12267 -> Silent Watch Shield 9312, which matches the wiki: Tearon_Bleanix.lua:22"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Fish Food 12271 can't be made: no recipe uses the Fish Food Vial 17974 or makes the food, and it has no other source.",
+     "cites": [
+      "items:12271",
+      "items:17974",
+      "content/quests/lakerathe/a_royal_fish.pl:8"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The royal fish spawns npc 51176, which isn't in npc_types. Princess Lenya never appears, so nobody takes the key and bracer or gives the Royal Amulet.",
+     "cites": [
+      "content/quests/lakerathe/a_royal_fish.pl:10",
+      "npc_types:51176 absent",
+      "content/quests/lakerathe/Princess_Lenya_Thex.pl:30"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tolon answers 'accept the mission' with a text about Kaya Rishareth that has nothing to do with this quest. No text anywhere gives the phrase 'all is not bright above the clouds' that Tearon needs, so a player can't learn the next step. The wiki has the same text and says it may be a bug.",
+     "cites": [
+      "content/quests/felwithea/#Tolon_Nurbyte.lua:33",
+      "content/quests/highkeep/Tearon_Bleanix.lua:8",
+      "wiki:Princess_Lenya_(Quest)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Mistress Anna says the shackle key is on Marlin, but he has no loot; only the tunic gets the key.",
+     "cites": [
+      "content/quests/highkeep/Mistress_Anna.lua:14",
+      "npc_types:5131"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The fish food hand-in gives no experience; the wiki log shows some.",
+     "cites": [
+      "content/quests/lakerathe/a_royal_fish.pl:11"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The gates are a step stricter than the wiki: Tynkale starts at amiable (wiki: high indifferent) and Tolon's mission needs kindly (wiki: amiable).",
+     "cites": [
+      "content/quests/felwithea/Tynkale.lua:22",
+      "content/quests/felwithea/#Tolon_Nurbyte.lua:31",
+      "wiki:Princess_Lenya_(Quest)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "No door in High Keep is locked, so Tearon can be reached without the suite key. Marlin shares his spot with Gornolin at all hours; on the wiki he comes at 9 PM.",
+     "cites": [
+      "doors:392",
+      "spawnentry:4015/5131",
+      "wiki:Princess_Lenya_(Quest)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the fish food combine: 3 Fairy Dust and 1 Sand of Ro in the vial, no fail (from the wiki and the note 18943).",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('fish food', 75, 0, 0, 1, 0, 1);\nSET @r = LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 12271, 1, 0, 0, 0, 0), (@r, 12106, 0, 0, 3, 0, 0), (@r, 16904, 0, 0, 1, 0, 0), (@r, 17974, 0, 0, 0, 0, 1);"
+    },
+    {
+     "text": "Create the princess as npc 51176, the id the script uses (free in the snapshot). Race and level 26 are from the wiki. The wiki doesn't know her class or HP: class 1 is a placeholder and the rest is copied from a_royal_fish 51011, faction 17700 included.",
+     "sql": "INSERT INTO npc_types (id, name, level, race, class, bodytype, gender, hp, AC, mindmg, maxdmg, size, texture, helmtexture, hp_regen_rate, mana_regen_rate, npc_spells_id, npc_faction_id, attack_delay, face, runspeed, MR, CR, DR, FR, PR, STR, STA, DEX, AGI, _INT, WIS, CHA, d_melee_texture1, d_melee_texture2, prim_melee_type, sec_melee_type, aggroradius, assistradius, trackable) SELECT 51176, 'Princess_Lenya_Thex', 26, 5, 1, 1, 1, 1014, 67, 5, 40, size, texture, helmtexture, hp_regen_rate, mana_regen_rate, npc_spells_id, npc_faction_id, attack_delay, face, runspeed, MR, CR, DR, FR, PR, STR, STA, DEX, AGI, _INT, WIS, CHA, d_melee_texture1, d_melee_texture2, prim_melee_type, sec_melee_type, aggroradius, assistradius, trackable FROM npc_types WHERE id = 51011;"
+    },
+    {
+     "text": "Let Tolon name the next step (line 33). The original text is not known; this wording is new and uses only facts from the other scripts.",
+     "file": "content/quests/felwithea/#Tolon_Nurbyte.lua",
+     "code": "e.self:Say(\"Princess Lenya Thex is missing. I sent Tearon Bleanix of the Silent Watch to search for her, and he was last heard of in Highkeep. Find him in the royal suite and tell him, 'All is not bright above the clouds.' He will know that I sent you.\");"
+    },
+    {
+     "text": "Add experience after line 11 (500 is the amount the princess gives).",
+     "file": "content/quests/lakerathe/a_royal_fish.pl",
+     "code": "quest::exp(500);"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Arrias_Arcanum",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "ERA_MISMATCH",
+    "CROSS_ZONE:befallen"
+   ],
+   "summary": "Later era: the Felwithe end of Sir Ariam's quest in Befallen, which is built around a Luclin horse. The token hand-in works. Remove it together with the Befallen part.",
+   "verified": [
+    "Arrias_Arcanum (npc 61027) spawns: spawn2 13263",
+    "31493 -> Arrialla's Token 31495, 300 exp, 5 silver and three factions: line 12; wrong items are returned: line 22",
+    "31493 comes from #Sir_Ariam_Arcanum (36091) on 'travel to felwithe': befallen/#Sir_Ariam_Arcanum.lua:18; he is spawned by the death of #a_skeletal_foreman 36092",
+    "MED: the era is taken from Ariam's other two branches, which give Ghostly Bridle 31492"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Era evidence: the quest giver hands out a bridle that casts Summon Horse (spell 2867, beyond the client's last spell 2010). This branch doesn't need the bridle and could be kept.",
+     "cites": [
+      "content/quests/befallen/#Sir_Ariam_Arcanum.lua:8",
+      "items:31492",
+      "spells_new:2867"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists no quest for Arrias and doubts that the NPC is on P99.",
+     "cites": [
+      "wiki:Arrias_Arcanum"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:felwithea/Chenori_Berinal",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the pattern for Legacy of Ykesha cultural robes. She gives the pattern, but none of the six robes can be made. Remove the dialogue.",
+   "verified": [
+    "Chenori_Berinal (npc 61068) spawns: spawn2 13304",
+    "Pattern 65212 is given to high elves on 'robe pattern', line 13",
+    "Pattern 65212 is used by recipes 8319 to 8324 only",
+    "Each recipe needs one of the ribbons 65205 to 65210, and none of them can be obtained",
+    "Era: the script calls the quest 'LoY Cultural Robes'"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the script's own header names it a Legacy of Ykesha quest. Its texts are stand-ins ('Still need real text').",
+     "cites": [
+      "content/quests/felwithea/Chenori_Berinal.pl:2",
+      "content/quests/felwithea/Chenori_Berinal.pl:8"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The robes can't be sewn: the ribbons need Hickory Handled Shears and plain ribbons that have no source.",
+     "cites": [
+      "tradeskill_recipe:8319",
+      "items:65205",
+      "items:65259"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest, delete the script. She stays a merchant.",
+     "file": "content/quests/felwithea/Chenori_Berinal.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Exterminator_Valern",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: four Rat Whiskers for a little coin and faction. The wiki has no page for this NPC or the quest.",
+   "verified": [
+    "Exterminator_Valern (npc 61014) spawns: spawn2 13250",
+    "The hail text names the task and the four whiskers",
+    "4 Rat Whiskers 13071 -> 1 copper, 1 silver, 1 gold and factions 325 and 5002 better: line 8",
+    "Rat Whiskers drop from 103 NPCs that spawn; wrong items are returned: line 14"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for it, and nothing found shows its era.",
+     "cites": [
+      "content/quests/felwithea/Exterminator_Valern.pl:8"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Illegible_Scrolls_(Felwithe)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list.",
+   "verified": [
+    "General_Jyleel (npc 61026) spawns: spawn2 13262",
+    "Keywords lead from the hail to [assist the defenders] and the scrolls: lines 2 to 9",
+    "Illegible Scroll 13225 drops 33% from orc_oracle (npc 58024, 58037, 58038) in crushbone",
+    "13225 -> one of 15200, 15042, 15226, 13360, 15246, 15276, plus 1 copper 2 silver, 500 exp and factions 226, 279, 5002: line 20",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki notes that he keeps the scroll without a reward at apprehensive, so indifferent or better is needed. The script rewards any standing, and he only attacks players at scowls or, by chance, threatening.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:20",
+      "server/zone/aggro.cpp:527",
+      "wiki:Illegible_Scrolls_(Felwithe)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists Iron Ration, Large Lantern, Mead and Lockpicks as rewards. The script gives one of five spells or a Rotted Illegible Scroll.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:22",
+      "wiki:Illegible_Scrolls_(Felwithe)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He offers [seek your enlightenment], but only 'seek my enlightenment' gets the reply.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:3",
+      "content/quests/felwithea/General_Jyleel.lua:6"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check for indifferent or better before the scroll is taken (line 20). Below that, return_items on line 53 gives it back.",
+     "file": "content/quests/felwithea/General_Jyleel.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13225})) then"
+    },
+    {
+     "text": "Accept any form of the keyword (line 6).",
+     "file": "content/quests/felwithea/General_Jyleel.lua",
+     "code": "elseif(e.message:findi(\"enlightenment\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Runner_(Felwithe)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item.",
+   "verified": [
+    "orc_runner (npc 68223) spawns at 18 points in butcher, 50% chance",
+    "He drops Runner Pouch 13226 (44%) and Sealed Letter 18840 (100%); the letter's text is in books",
+    "13226 -> 1 copper 2 silver, 500 exp, factions 226, 279, 5002: line 29",
+    "18840 -> 500 exp, the same factions and the text that leads to The Falchion: line 37",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable faction; the script takes the pouch and letter at any standing.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:29",
+      "content/quests/felwithea/General_Jyleel.lua:37",
+      "wiki:Orc_Runner_(Felwithe)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The pouch gives no item. The wiki lists Bandages, Iron Ration, Ration and Water Flask as rewards, though its log only shows coin.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:29",
+      "wiki:Orc_Runner_(Felwithe)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Sealed Letter gives no coin; the wiki has 1 gold 7 silver 6 copper.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:37",
+      "wiki:Orc_Runner_(Felwithe)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check for amiable or better at the pouch (line 29) and the letter (line 37, with item 18840). Below that, return_items on line 53 gives the item back.",
+     "file": "content/quests/felwithea/General_Jyleel.lua",
+     "code": "elseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13226})) then"
+    },
+    {
+     "text": "Give one of the wiki's four items after line 30. That it is one at random is an inference: the wiki lists them without saying how many.",
+     "file": "content/quests/felwithea/General_Jyleel.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(13009, 13005, 13007, 13006)); -- Bandages, Iron Ration, Ration, Water Flask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Falchion",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Can be finished and gives the right falchion, but the kindly faction minimum isn't checked.",
+   "verified": [
+    "The Sealed Letter reply leads to [faithful paladin of this court], which gives the task: lines 38 and 12",
+    "Black Heart 13227 drops 66% from Ambassador_DVinn (npc 58059), spawn2 25775 in crushbone",
+    "Blue Orc Head 12329 drops 22% from #The_Prophet (npc 58031), spawn2 58 in crushbone",
+    "Large Locked Crate 12330 drops 100% from Brawn (npc 69120), spawn2 226295 in oot, up for part of each game day (condition 2, timed events 149 and 150)",
+    "12330 + 12329 + 13227 -> Falchion of the Koada'Vie 5379, 500 exp, factions 226, 279, 5002: line 44",
+    "Falchion 5379 matches the wiki (6/24, paladin)"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs kindly or better; the script takes the three items at any standing.",
+     "cites": [
+      "content/quests/felwithea/General_Jyleel.lua:44",
+      "wiki:The_Falchion"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check for kindly or better (line 44). Below that the items are returned on line 53.",
+     "file": "content/quests/felwithea/General_Jyleel.lua",
+     "code": "elseif(e.other:GetFaction(e.self) < 4 and item_lib.check_turn_in(e.trade, {item1 = 12330,item2 = 12329,item3 = 13227})) then -- A Large Locked Crate, Blue Orc Head, Black Heart"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Illusionist_Isabela",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CUSTOM"
+   ],
+   "summary": "A custom service that enchants metal bars for a fee. The NPC is in the database but never spawns, so it can't be used.",
+   "verified": [
+    "Illusionist_Isabela (npc 61095) is in no spawnentry row and no script spawns her",
+    "The script is signed Angelox and enchants silver, electrum, gold and platinum for 5, 10, 15 and 20 platinum at levels 7, 14, 24 and 32",
+    "The rewards 16504 to 16507 are the right enchanted bars; enchanters make them with spells 667 to 670",
+    "Wrong items and coin are returned: lines 80 to 86"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Nothing spawns Illusionist Isabela.",
+     "cites": [
+      "npc_types:61095",
+      "content/quests/felwithea/Illusionist_Isabela.pl:1"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "If she is brought back: coin above the fee is kept without a word.",
+     "cites": [
+      "content/quests/felwithea/Illusionist_Isabela.pl:24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "If the service isn't wanted (it replaces enchanters), delete the script and the NPC.",
+     "file": "content/quests/felwithea/Illusionist_Isabela.pl",
+     "sql": "DELETE FROM npc_types WHERE id = 61095;"
+    },
+    {
+     "text": "If it is wanted, give her a spawn point in place of that. The position below is a placeholder next to Chenori Berinal (spawn2 13304), since the original spot is not recorded.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('felwithea_illusionist_isabela');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 61095, 100);\nINSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'felwithea', -258, -4, -13, 0, 600);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Realm_of_Heroes_--_Felwithe",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply.",
+   "verified": [
+    "Lord_Nethryn (npc 61066) spawns: spawn2 13302",
+    "Every wiki question from the hail to the task and glory gets its reply, in lua lines 2 to 29, except 'why do you pry?'; the keyword as shown, [to pry], works",
+    "The last text, about the five coins, answers 'coin' or 'heroes and servants': line 30",
+    "The wiki gives no reward and calls it a GM event"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "He says he is charged with [accepting] heroes, but the script listens for 'accepted'. The reply that names the [coin] never shows, so the last part can't be reached by following the text.",
+     "cites": [
+      "content/quests/felwithea/Lord_Nethryn.lua:21",
+      "content/quests/felwithea/Lord_Nethryn.lua:22"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed [you are well], [me] and [my post] do nothing when typed as shown; 'I am well', 'you that I seek' and 'realm' work.",
+     "cites": [
+      "content/quests/felwithea/Lord_Nethryn.lua:3",
+      "content/quests/felwithea/Lord_Nethryn.lua:4",
+      "content/quests/felwithea/Lord_Nethryn.lua:8",
+      "content/quests/felwithea/Lord_Nethryn.lua:26"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The wiki's question 'why do you pry?' gets no reply, because line 6 needs 'to pry'.",
+     "cites": [
+      "content/quests/felwithea/Lord_Nethryn.lua:6",
+      "wiki:The_Realm_of_Heroes_--_Felwithe"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Listen for the word he uses (line 22).",
+     "file": "content/quests/felwithea/Lord_Nethryn.lua",
+     "code": "elseif(e.message:findi(\"accepting\")) then"
+    },
+    {
+     "text": "Accept the keywords as shown (lines 4 and 26).",
+     "file": "content/quests/felwithea/Lord_Nethryn.lua",
+     "code": "elseif(e.message:findi(\"am well\") or e.message:findi(\"you are well\")) then\n-- line 26:\nelseif(e.message:findi(\"realm\") or e.message:findi(\"my post\")) then"
+    },
+    {
+     "text": "Accept any form of the keyword (line 6).",
+     "file": "content/quests/felwithea/Lord_Nethryn.lua",
+     "code": "elseif(e.message:findi(\"pry\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Seria_Woodwind",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Later era: Felwithe Defender newbie armor and sword for paladins. All of it works, but each sword hand-in gives 5002 Anti-Mage faction. Remove it.",
+   "verified": [
+    "MED: the era is inferred from the components: the wiki says giant wasp warriors came with the July 2002 update of Greater Faydark, and three armor pieces need their parts",
+    "Seria_Woodwind (npc 61015) spawns: spawn2 13251",
+    "Kit 17124 and molds 19631 to 19637 come from her replies; recipes 8922 to 8934 make the bronze parts and 9725 to 9731 the armor, and they match her text",
+    "20288 + 20289 -> sword 20295: line 46; Centurion_Relgle (54198) and an_ebon_mask_spy (54199) spawn and drop the heads at 100%",
+    "Recipe 9732 makes 20299; 20299 + 20271 + 20274 -> Felwithe Defenders Falchion 20329: line 54",
+    "Wrong items are returned: line 64"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the greaves, vambraces and breastplate need parts of a giant wasp warrior, which the wiki marks not classic and dates to July 2002.",
+     "cites": [
+      "wiki:A_giant_wasp_warrior",
+      "tradeskill_recipe:9729",
+      "items:20285"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Both sword hand-ins raise Anti-Mage (5002) by 5002 points: the faction id was typed as the amount. One hand-in makes a player ally with the Felwithe guards and paladins. Must be fixed if the quest is kept.",
+     "cites": [
+      "content/quests/felwithea/Seria_Woodwind.lua:52",
+      "content/quests/felwithea/Seria_Woodwind.lua:61"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The class and race check is commented out, so anyone can take the kit, molds and 75000 experience per step.",
+     "cites": [
+      "content/quests/felwithea/Seria_Woodwind.lua:2",
+      "content/quests/felwithea/Seria_Woodwind.lua:53"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. She stays a spell merchant.",
+     "file": "content/quests/felwithea/Seria_Woodwind.lua"
+    },
+    {
+     "text": "If it is kept, correct the amount on lines 52 and 61 (10, as in Terren Starwatcher's script).",
+     "file": "content/quests/felwithea/Seria_Woodwind.lua",
+     "code": "e.other:Faction(5002,10,0); -- Anti-Mage"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Going_Postal_(Felwithe_to_Kelethin)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.",
+   "verified": [
+    "Tacar_Tissleplay (npc 61069) spawns: spawn2 13305",
+    "'deliver to kelethin' gives Bardic Letter 18161: line 20",
+    "Jakum_Webdancer (npc 54181) spawns: spawn2 13905 in gfaydark",
+    "18161 -> 3 to 6 gold, 50 exp and the wiki's five faction changes: gfaydark/Jakum_Webdancer.pl:14",
+    "Jakum returns wrong items: line 35"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tacar asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply. The wiki's answer, 'I will deliver mail to Kelethin', hits the 'mail' branch and repeats the introduction.",
+     "cites": [
+      "content/quests/felwithea/Tacar_Tissleplay.lua:16",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:19",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:20"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test for Kelethin before 'mail': move the branch of lines 20 to 22 up to line 16 and shorten its keyword. Remove the old branch.",
+     "file": "content/quests/felwithea/Tacar_Tissleplay.lua",
+     "code": "elseif(e.message:findi(\"kelethin\")) then\n\te.self:Say(\"Take this letter to Jakum Webdancer in Kelethin.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18161);\nelseif(e.message:findi(\"mail\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Terren_Starwatcher",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Later era: Sylvan Initiate newbie armor and morning star for clerics. All hand-ins work, but the weapon's instructions can't be reached. Remove it.",
+   "verified": [
+    "MED: the era is inferred. It shares the kit, molds, bat furs, drakeling scales and amber with Seria Woodwind's set, which uses creatures the wiki dates to July 2002; the wiki has no page for any arborean",
+    "Terren_Starwatcher (npc 61017) spawns: spawn2 13253",
+    "Kit 17124 and molds 19631 to 19637 come from his replies; recipes 8923 to 8935 make the armor and match his text",
+    "Amulet 20280 (100% from Gurleg_Bribgok, npc 54040) -> 20297: line 40",
+    "Recipe 8921 makes 20300; 20300 + 20271 + 20274 -> Sylvan Initiate Morningstar 20330: line 48",
+    "Wrong items are returned: line 57"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: it is the cleric half of the newbie set that Seria Woodwind has for paladins, built from the same kit and components. The wiki has none of it.",
+     "cites": [
+      "content/quests/felwithea/Terren_Starwatcher.lua:10",
+      "content/quests/felwithea/Seria_Woodwind.lua:11",
+      "wiki:A_giant_wasp_warrior"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "[further guidance] contains 'guidance', which is tested first, so the text about Gurleg Bribgok never shows.",
+     "cites": [
+      "content/quests/felwithea/Terren_Starwatcher.lua:4",
+      "content/quests/felwithea/Terren_Starwatcher.lua:32"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The amulet reply prints '$name' literally.",
+     "cites": [
+      "content/quests/felwithea/Terren_Starwatcher.lua:41"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. He stays a spell merchant.",
+     "file": "content/quests/felwithea/Terren_Starwatcher.lua"
+    },
+    {
+     "text": "If it is kept, make line 4 skip the longer keyword.",
+     "file": "content/quests/felwithea/Terren_Starwatcher.lua",
+     "code": "elseif(e.message:findi(\"guidance\") and not e.message:findi(\"further guidance\")) then"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Innkeeper Freegraze's hail line is an insult with a curse word, and it is called as e.self.Say in place of e.self:Say, so a hail only raises a script error. It needs a normal greeting.",
+   "cites": [
+    "content/quests/felwithea/Innkeeper_Freegraze.lua:3"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Soulbinder Elendalira offers [bind your soul], but only 'bind my soul' works. She casts spell 2049, which is beyond the client's last spell (2010), so the cast isn't shown.",
+   "cites": [
+    "content/quests/felwithea/Soulbinder_Elendalira.lua:5",
+    "content/quests/felwithea/Soulbinder_Elendalira.lua:6",
+    "spells_new:2049"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Lieutenant Rosaed's keyword [defender of Felwithe] only works inside 'what defender of felwithe' or 'am a defender of felwithe'.",
+   "cites": [
+    "content/quests/felwithea/Lieutenant_Rosaed.lua:3",
+    "content/quests/felwithea/Lieutenant_Rosaed.lua:4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "zone": "cabeast",
+ "part": 4,
+ "quests": [
+  {
+   "id": "wiki:Shaman_Skull_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:burningwood",
+    "CROSS_ZONE:kurn",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:frontiermtns",
+    "CROSS_ZONE:firiona",
+    "CROSS_ZONE:overthere"
+   ],
+   "summary": "Skull quests 1 and 2 work; quest 3 stops because undead crusader is missing from Kurn's Tower, which also blocks quests 4 and 5.",
+   "verified": [
+    "Quest 1: skulls 12721/12722/12723 drop from an_Iksar_outcast (npc 106121, 3 spawns in cabeast); with 5140 -> 5141, Hierophant_Oxyn.pl:70",
+    "Quest 2: 12726 (npc 79117), 12727 (npc 78214), clay 12728 (forage) -> 12725 by recipe 10105; 12724 from npc 85106; -> 5142, Hierophant_Oxyn.pl:80",
+    "Quest 3: doll 12734 (npcs 79070, 79074) -> note 18054 + 5pp -> chest 17034, Crusader_Quarg.pl:18; recipe 10106 needs 5x 12730 + 1x 12731",
+    "12730 and 12731 exist only in lootdrop 2884 on loottable 721, which no NPC uses",
+    "Quest 4: skulls 12732/12733 from a_goblin_bloodtracer (npcs 79007, 79031, 79052), recipe 10107 -> 12736 -> 5144, Mystic_Dovan.lua:20",
+    "Mystic_Dovan (npc 83014) is up from 21:00 to 7:00: spawn2 226451, spawn_events 53 and 54",
+    "Quest 5: 12741 (Lake of Ill Omen sarnaks), 12742 (npc 92142), 12743/12744 (Ton warriors, recipe 3401), Galdon 12740 -> 5145, Hierophant_Zand.pl:54"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Quest 3: undead crusader does not exist. Its loottable 721 is in the database but on no NPC, so the five 12730 skulls and the 12731 skull can't be obtained. Without 5143 and 5144 the hand-ins of quests 4 and 5 can't be done either.",
+     "cites": [
+      "loottable_entries:721/2884",
+      "lootdrop_entries:2884/12730",
+      "lootdrop_entries:2884/12731",
+      "wiki:Undead_crusader"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Quest 5: check_handin runs before the gold check and removes the items from %itemcount. Three right items without exactly 400 gold coins (40 platinum, for example) are lost with the coin.",
+     "cites": [
+      "content/quests/overthere/Galdon_Vok_Nir.pl:31",
+      "content/plugins/check_handin.pl:11"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Quest 3: Oxyn tells the player to say [the chosen saviour], but Zand only answers to 'chosen savior', so the request for the hex doll is never heard.",
+     "cites": [
+      "content/quests/cabeast/Hierophant_Oxyn.pl:81",
+      "content/quests/cabeast/Hierophant_Zand.pl:4"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Quest 5: 'skulls of di nozok' is caught by the earlier /no/ test ('nozok'), so Zand's hint about the goblins can't be reached.",
+     "cites": [
+      "content/quests/cabeast/Hierophant_Zand.pl:12",
+      "content/quests/cabeast/Hierophant_Zand.pl:19"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Quarg offers [caste of bone brethren] but has no reply to it.",
+     "cites": [
+      "content/quests/fieldofbone/Crusader_Quarg.pl:20"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Overseer Dlubish spawns in frontiermtns, not in Nurga; the droga version (npc 107326) has no spawn. The canopic can still be obtained.",
+     "cites": [
+      "spawn2:19329",
+      "wiki:Overseer_Dlubish"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Quarg and Dovan give no coin for the third and fourth cudgel; the wiki lists a minor amount.",
+     "cites": [
+      "content/quests/fieldofbone/Crusader_Quarg.pl:29",
+      "content/quests/swampofnohope/Mystic_Dovan.lua:20",
+      "wiki:Shaman_Skull_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create undead crusader as a copy of a level 16 skeleton of Kurn and add it to the spawn at (-121, -48, 132), next to the wiki's location. Level, see invisible, location and the 75/25 loot split are from the wiki; the 50% spawn chance is a choice, and the wiki has 416 hp where the copy has 816.",
+     "sql": "INSERT INTO npc_types (id, name, loottable_id, see_invis, level, race, class, bodytype, hp, mana, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, assistradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, walkspeed, MR, CR, DR, FR, PR, AC, npc_aggro, attack_speed, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, ATK, Accuracy, Avoidance, trackable)\nSELECT 97080, 'undead_crusader', 721, 1, level, race, class, bodytype, hp, mana, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, assistradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, walkspeed, MR, CR, DR, FR, PR, AC, npc_aggro, attack_speed, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, ATK, Accuracy, Avoidance, trackable\nFROM npc_types WHERE id = 97019;\nUPDATE spawnentry SET chance = 17 WHERE spawngroupID = 96185 AND npcID IN (97000, 97001);\nUPDATE spawnentry SET chance = 16 WHERE spawngroupID = 96185 AND npcID = 97003;\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (96185, 97080, 50);\nUPDATE loottable_entries SET probability = 100 WHERE loottable_id = 721 AND lootdrop_id = 2884;\nUPDATE lootdrop_entries SET chance = 75 WHERE lootdrop_id = 2884 AND item_id = 12730;\nUPDATE lootdrop_entries SET chance = 25 WHERE lootdrop_id = 2884 AND item_id = 12731;"
+    },
+    {
+     "text": "Check the coin before the items, accept any coin worth 40 platinum, and give coin back when the hand-in is not complete (replaces EVENT_ITEM).",
+     "file": "content/quests/overthere/Galdon_Vok_Nir.pl",
+     "code": "sub EVENT_ITEM\n{\n   my $coin = $platinum * 1000 + $gold * 100 + $silver * 10 + $copper;\n   if($coin >= 40000 && plugin::check_handin(\\%itemcount, 12743 => 1, 12744 => 1, 12742 => 1))\n   {\n      quest::say(\"A deal is a deal I suppose, many have attempt to do what I have asked, but fallen to the Overseer.\");\n      quest::summonitem(12740); # Iksar Skull\n      quest::exp(10000);\n      quest::ding();\n      quest::faction(445, 10); # Scaled Mystics\n      quest::faction(441, 10); # Legion of Cabilis\n   }\n   else\n   {\n      plugin::return_items(\\%itemcount);\n      quest::givecash($copper, $silver, $gold, $platinum) if ($coin > 0);\n   }\n}"
+    },
+    {
+     "text": "Accept both spellings (line 4) and match 'no' only as a whole word (line 12).",
+     "file": "content/quests/cabeast/Hierophant_Zand.pl",
+     "code": "if($text=~/chosen saviou?r/i){            # line 4\nelsif($text=~/\\bno\\b/i){                 # line 12"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shaman_Spells_(Evil_-_Iksar)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Each of the four scrolls gives one of the four reward scrolls, but Himart never tells the player which scrolls he wants.",
+   "verified": [
+    "Himart_Kichith (npc 106017) spawns: spawn2 16133",
+    "19272, 19269, 19238 or 19264 -> one of 19266, 19271, 19267, 19274: Himart_Kichith.lua:9-16, the same items as on the wiki",
+    "All four scrolls drop: 19272 from 68 spawning NPCs, 19269 from 261, 19238 from 196, 19264 from 167",
+    "Reward spell ids 1573, 1584, 1571 and 1587 are inside the client's spell data",
+    "Other items are returned: Himart_Kichith.lua:19"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hail offers [rare scrolls], but there is no reply to it. That reply is the only text that names the four scrolls.",
+     "cites": [
+      "content/quests/cabeast/Himart_Kichith.lua:3",
+      "content/quests/cabeast/Himart_Kichith.lua:4",
+      "wiki:Shaman_Spells_(Evil_-_Iksar)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the missing reply before line 4 (text from the wiki).",
+     "file": "content/quests/cabeast/Himart_Kichith.lua",
+     "code": "\telseif(e.message:findi(\"rare scrolls\")) then\n\t\te.self:Say(\"The remaining scrolls are very rare indeed. Very few have surfaced over the past few years. Should you happen to find more than you can use, return one of them to me and I shall grant you even more power. I still seek the Talisman of Jasinth, Spirit of Scale, Cripple, and the third rank of Cannibalize.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:cabeast/Himart_Kichith",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "These four hand-ins are the wiki quest Shaman Spells (Evil - Iksar), and they work.",
+   "verified": [
+    "Lines 9-12 take 19272, 19269, 19238 or 19264, one at a time",
+    "Line 16 gives 19266, 19271, 19267 or 19274; all exist and are Shaman scrolls",
+    "Himart_Kichith (npc 106017) spawns: spawn2 16133"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The missing [rare scrolls] reply is reported under wiki:Shaman_Spells_(Evil_-_Iksar).",
+     "cites": [
+      "content/quests/cabeast/Himart_Kichith.lua:3"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Curscale_Armor_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone"
+   ],
+   "summary": "Works from the greeting to a random piece of curscale armor.",
+   "verified": [
+    "Klok_Mugruk (npc 106059) spawns: spawn2 16198",
+    "'perform a small service' -> bag 17992, Klok_Mugruk.pl:17",
+    "Scaled Curskin 12654 drops at 42% from a_scaled_wolf_pup (npc 78004, 100 spawn points in fieldofbone)",
+    "Recipe 8822: 8x 12654 in 17992 -> 12655, can't fail",
+    "12655 -> one of the 11 pieces 4270-4277, 4279-4281, coin, exp, factions 440 and 441 better: lines 25-41",
+    "AC, saves and classes of all 11 pieces match the wiki item pages; other items are returned: line 50"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The text after the reward offers [perform the small service], which has no reply; only 'perform a small service' gives a new bag. 'small service' is also answered only when typed with nothing around it.",
+     "cites": [
+      "content/quests/cabeast/Klok_Mugruk.pl:13",
+      "content/quests/cabeast/Klok_Mugruk.pl:17",
+      "content/quests/cabeast/Klok_Mugruk.pl:26"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: accept both wordings and whole sentences (lines 13 and 17).",
+     "file": "content/quests/cabeast/Klok_Mugruk.pl",
+     "code": "if($text=~/small service/i && $text!~/perform/i){      # line 13\nif($text=~/perform (a|the) small service/i){           # line 17"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Sparring_Armor",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:swampofnohope"
+   ],
+   "summary": "Works from Master Bain through Klok Mugruk and the Toilmaster to a random piece of sparring armor.",
+   "verified": [
+    "Master_Bain (npc 106099), Klok_Mugruk (106059) and The_Toilmaster (106066) spawn: spawn2 16238, 16198, 16205",
+    "'tailor training bags' -> pouch 17998, Master_Bain.pl:14; Leech Husk 12686 drops from 20 NPCs",
+    "Recipe 6458: 4x 12686 in 17998 -> 12685 -> husk 12687, Klok_Mugruk.pl:42",
+    "2x 12660 (100% from npcs 83345, 83346, 106007) -> pebbles 12689, The_Toilmaster.pl:21",
+    "Recipe 6124: 12687 + 3x 12689 -> 12688 in a loom (type 16, one in cabeast) or a sewing kit, trivial 1",
+    "12688 -> one of 4350-4359, factions 444 and 441 better, Master_Bain.pl:40-47; the ten pieces match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Master Bain gives no coin with the armor; the wiki has 1 gold.",
+     "cites": [
+      "content/quests/cabeast/Master_Bain.pl:40",
+      "wiki:Sparring_Armor"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Visceral_Dagger",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:dalnir"
+   ],
+   "summary": "Works: the three pieces and the hammer always drop from their NPCs, and the Grand Forge makes the dagger.",
+   "verified": [
+    "Lord_Qyzar (npc 106106) spawns: spawn2 16245; 'visceral dagger' is answered at Lord_Qyzar.pl:23",
+    "Journal entries 18044-18049 drop in dalnir and their texts Nodfod1-6 are in books",
+    "a_spectral_crusader (npc 104074) spawns and answers all four keywords: a_spectral_crusader.pl:10-21",
+    "Imprecators spawn at 50% every 600 s at the wiki's three places, and each always drops its piece: 104071 (hilt 12692), 104076 (shard 7025), 104077 (shard 7026). Each piece is alone in its lootdrop with mindrop 1 and probability 100, so its chance of 1 or 10 doesn't matter (server/zone/loot.cpp:198)",
+    "Hammer 6038 always drops from an_undead_blacksmith (npc 104066, spawn2 17165 at 100%): loottable 179, lootdrop 89264, mindrop 1",
+    "Recipe 9382 makes 7324 in world container type 30 without failing; that is object 535 in dalnir at (30, -231, -178)",
+    "7324 matches the wiki item page"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hilt and the two shards drop every time; the wiki calls them rare (about 11% each).",
+     "cites": [
+      "loottable_entries:335/89267",
+      "loottable_entries:88362/89268",
+      "loottable_entries:88363/89269",
+      "wiki:A_Kly_Imprecator"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:cabeast/Master_Bain",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Two hand-ins of the post-Velious Shackle of Tynnonium quest (trial of peace of mind); they can't be done because the tomes have no source.",
+   "verified": [
+    "Master_Bain (npc 106099) spawns: spawn2 16238",
+    "18468 + 22923 and 18467 + 22922 -> 7881: Master_Bain.pl:24-39",
+    "22923 is ground spawn 98 in citymist; 18468, 18467 and 22922 have no source",
+    "7881 is taken by dreadlands/Veltar.pl:25 for the Shackle of Tynnonium 4199, which the wiki marks as post-Velious",
+    "The rest of the script is Sparring Armor and works"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The tomes come from no drop, merchant, script or ground spawn, and kaesora has no tome keeper, so Mark of Clarity 7881 can't be earned. Remove the branches, or leave them: they do no harm.",
+     "cites": [
+      "content/quests/cabeast/Master_Bain.pl:24",
+      "content/quests/cabeast/Master_Bain.pl:32",
+      "items:18468",
+      "items:18467",
+      "items:22922",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:cabeast/Master_Niska",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Two hand-ins of the post-Velious Shackle of Tynnonium quest (trial of peace of mind); they can't be done because the tomes have no source.",
+   "verified": [
+    "Master_Niska (npc 106097) spawns: spawn2 16236",
+    "18466 + 22921 and 18465 + 22920 -> 7881: Master_Niska.pl:64-79",
+    "22921 and 22920 are ground spawns 106 and 105; 18466 and 18465 have no source",
+    "7881 is taken by dreadlands/Veltar.pl:25 for the Shackle of Tynnonium 4199, which the wiki marks as post-Velious",
+    "The rest of the script belongs to Monk Shackle Quests and The Penance, judged elsewhere"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The tomes come from no drop, merchant, script or ground spawn, and kaesora has no tome keeper, so Mark of Clarity 7881 can't be earned. Remove the branches, or leave them: they do no harm.",
+     "cites": [
+      "content/quests/cabeast/Master_Niska.pl:64",
+      "content/quests/cabeast/Master_Niska.pl:72",
+      "items:18466",
+      "items:18465",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:cabeast/Master_Raska",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "The two torn notes give the Ancient Thin Flute, and that works; the two tome hand-ins belong to the post-Velious Shackle of Tynnonium quest and can't be done.",
+   "verified": [
+    "Master_Raska (npc 106098) spawns: spawn2 16237",
+    "Torn notes 18232 and 18233 drop from Iksar bandits (7 spawning NPCs, for example 78043 and 85165); both texts are in books",
+    "18232 + 18233 -> Ancient Thin Flute 12429, exp, factions 444 and 441 better: Master_Raska.pl:59-66",
+    "The flute is taken by dreadlands/Brother_Balatin.pl:33",
+    "18469 + 12822 and 18470 + 22924 -> 7881: lines 43-58; 18469 and 18470 have no source",
+    "Other items are returned: line 69"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later-era branches: Faded White Tome and Pure White Tome have no source, so lines 43-58 can't be used. Remove them, or leave them: they do no harm.",
+     "cites": [
+      "content/quests/cabeast/Master_Raska.pl:43",
+      "content/quests/cabeast/Master_Raska.pl:51",
+      "items:18469",
+      "items:18470",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki knows the flute only as an item from Brother Balatin and doesn't have the torn note hand-in. The script's author says the reply text is made up.",
+     "cites": [
+      "content/quests/cabeast/Master_Raska.pl:60",
+      "wiki:Ancient_Thin_Flute"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:cabeast/Pagnar_Vyng",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Gives Iksar a free Cabilisan Robe Pattern for the Legacy of Ykesha cultural robes; it works.",
+   "verified": [
+    "Pagnar_Vyng (npc 106118) spawns: spawn2 16257",
+    "'robe pattern' -> 65256 for base race 128: Pagnar_Vyng.pl:10-13",
+    "65256 fits the client's item limit and is used by recipes 8331-8336",
+    "Era: the script header calls it 'LoY Cultural Robes'; the wiki has no such quest"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Legacy of Ykesha content, after this client. The era rests on the script's own header. The pattern is also on his merchant list. To remove it, delete the script and the merchant row.",
+     "cites": [
+      "content/quests/cabeast/Pagnar_Vyng.pl:2",
+      "content/quests/cabeast/Pagnar_Vyng.pl:13",
+      "merchantlist:106043/14"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:cabeast/Prime_Hierophant_Vek",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The Iksar shaman's guild summons works and gives the cudgel that starts wiki:Shaman_Skull_Quests (#0); two post-Velious tome hand-ins can't be done.",
+   "verified": [
+    "Prime_Hierophant_Vek (npc 106104) spawns: spawn2 16243",
+    "Iksar shamans start with Guild Summons 18206: starting_items 24 (class 10, race 128, zone 106)",
+    "18206 -> 5140, factions 445 and 441 better: Prime_Hierophant_Vek.pl:28-35",
+    "'trades' and 'second book' give 51121 and 51122",
+    "18462 + 22917 and 18359 + 22916 -> 7881: lines 36-51; both tomes have no source",
+    "Other items are returned: line 63"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later-era branches of the Shackle of Tynnonium quest: Solid Black Tome and Dark Black Tome have no source. Remove lines 36-51, or leave them: they do no harm.",
+     "cites": [
+      "content/quests/cabeast/Prime_Hierophant_Vek.pl:36",
+      "content/quests/cabeast/Prime_Hierophant_Vek.pl:44",
+      "items:18462",
+      "items:18359",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Dreadscale_Armor",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:burningwood",
+    "CROSS_ZONE:frontiermtns",
+    "CROSS_ZONE:kurn",
+    "CROSS_ZONE:timorous",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:firiona",
+    "CROSS_ZONE:swampofnohope"
+   ],
+   "summary": "Seven of the eight pieces can be earned; the breastplate can't, because Scorpion Chitin drops from nothing.",
+   "verified": [
+    "Sirtha_Scarscale (npc 106010) and Sarth_Scarscale (106011) spawn: spawn2 16126, 16127; every bracketed keyword has a reply",
+    "Helm 4968: 14822 (npc 92072), 14826 (npc 87032), 3053, 10035; Boots 4974: 14828 (npc 93000), 14823 (npc 97061), 3064, 10033",
+    "Gauntlets 4972: 14825 (npc 83076), 3062, 2x 10032; Vambraces 4970: 14830 (npc 96026), 3060, 2x 10034",
+    "Bracer 4971: 14824 (npc 85047), 3061, 10034; Mask 4975: 14827 (npc 84010), 3054, 10033",
+    "Greaves 4973: 14829 (Zorash, npc 93169), 14820 (Grachnist, npc 79015), 3063, 10032",
+    "Banded pieces are made by recipes 3761, 3860, 3867, 3870, 3878, 3881, 3884, 4777; the gems are sold",
+    "The eight rewards add up to the wiki's set totals; other items are returned by both NPCs",
+    "Breastplate 4969: 14821 is only in lootdrop 23148 on loottable 5787, which no NPC uses"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Dreadscale Breastplate: Scorpion Chitin 14821 can't be obtained. Both spawning a_large_heartsting_scorpion (npcs 78048 and 78115 in fieldofbone) have loottable 0 instead of their own loottable 5787.",
+     "cites": [
+      "npc_types:78048",
+      "npc_types:78115",
+      "loottable_entries:5787/23148",
+      "content/quests/cabeast/Sarth_Scarscale.pl:45",
+      "wiki:Scorpion_Chitin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give both scorpions their loottable, and set the chance to the wiki's 35% (from the wiki; it is 19% now).",
+     "sql": "UPDATE npc_types SET loottable_id = 5787 WHERE id IN (78048, 78115) AND loottable_id = 0;\nUPDATE loottable_entries SET probability = 35 WHERE loottable_id = 5787 AND lootdrop_id = 23148;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

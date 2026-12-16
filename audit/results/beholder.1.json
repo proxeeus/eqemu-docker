@@ -1,0 +1,28 @@
+{"zone": "beholder", "part": 1,
+ "quests": [
+  {"id": "wiki:The_Bones_of_Darak_Lightforge", "status": "PARTIAL", "confidence": "MED",
+   "tags": ["CROSS_ZONE:freportn", "CROSS_ZONE:freportw", "CROSS_ZONE:commons", "CROSS_ZONE:firiona", "CROSS_ZONE:steamfont", "CROSS_ZONE:mistmoore", "CROSS_ZONE:unrest", "CROSS_ZONE:everfrost", "CROSS_ZONE:kaladimb", "CROSS_ZONE:erudnext", "CROSS_ZONE:kedge"],
+   "summary": "The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives the Special Fire Emerald, keeps every wrong item.",
+   "verified": [
+    "Diggs_Duggun (npc 16013, spawn2 12461): Pick 5018 + 2x Dwarven Ale 13036 -> Leg Bone 6701, beholder/Diggs_Duggun.lua:18",
+    "Valeron_Dushire (npc 8077, spawn2 13426) returns the bone; his text leads through him, Hero, accept and have all the bones, freportn/Valeron_Dushire.lua:12-19, 36",
+    "The other seven pieces are ground spawns 17 to 23 with respawn; x and y fit the quest page's places. MED: their heights were not checked against the terrain (fix_z 1 keeps the stored z)",
+    "Ping_Fuzzlecutter (npc 9133, spawn2 13527) gives bag 17512; recipe 8599 -> Full Gem Bag 6710 -> casket 17080, freportw/Ping_Fuzzlecutter.lua:7, 24",
+    "Fire Emerald 10033 -> Special Fire Emerald 10013 at Drake_Mountainstorm (npc 84301, spawn2 25924)",
+    "Recipe 8600 in casket 17080: the eight pieces -> sealed casket 6708",
+    "Simon_Aldicott (npc 21011, spawn2 9601): 6708 spawns a_Tortured_Revenant (npc 21031), who drops Revenant Ash 6709 (lootdrop 81946) and signals Simon 66",
+    "6709 -> Spell: Divine Might 15693 (spell 693, Paladin 49), exp, factions 362 and 281 up, 330 down, commons/Simon_Aldicott.pl:18-25"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "Drake Mountainstorm calls quest::return_items, which doesn't exist, so the handler stops there. Anything but exactly one Fire Emerald is lost, also two at once.",
+     "cites": ["content/quests/firiona/Drake_Mountainstorm.pl:11", "content/plugins/check_handin.pl:27"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "On the wiki Valeron gives experience for the leg bone; the script gives none.",
+     "cites": ["content/quests/freportn/Valeron_Dushire.lua:36", "wiki:The_Bones_of_Darak_Lightforge"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Dusty Ribcage has no lore flag here; the wiki lists it as a lore item.",
+     "cites": ["items:6705", "wiki:Dusty_Ribcage"]}],
+   "fixes": [
+    {"text": "Call the plugin function on line 11.", "file": "content/quests/firiona/Drake_Mountainstorm.pl",
+     "code": "    plugin::return_items(\\%itemcount);"}]}],
+ "zone_issues": []}

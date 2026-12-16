@@ -1,0 +1,72 @@
+{
+ "zone": "sebilis",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:sebilis/a_fallen_monk",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:dreadlands",
+    "CROSS_ZONE:charasis",
+    "CROSS_ZONE:cabwest"
+   ],
+   "summary": "A step of the post-Velious monk quest for the Whistling Fists: the script is sound, but the Shackle of Tynnonium it wants can't be earned, and the fist it leads to has no use.",
+   "verified": [
+    "a_fallen_monk (npc 89102) spawns: spawn2 22724, 20% of group 88222, 600 s",
+    "4199 -> spawns a_fallen_monk_master 89191 at his place; he drops Faintly Glowing Fist 7970 at 100% (loottable 2862)",
+    "Era: the wiki page of the Shackle of Tynnonium marks it as post-Velious (non-Classic)",
+    "4199 comes only from Veltar, who wants 7879 and 7881; 7879 has no source, 7881 needs tomes without a source",
+    "Other items are returned, a_fallen_monk.pl:20"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Nobody can own the Shackle of Tynnonium (4199), so the master never appears. Remove the script, or leave it: it does no harm.",
+     "cites": [
+      "content/quests/sebilis/a_fallen_monk.pl:10",
+      "items:4199",
+      "content/quests/dreadlands/Veltar.pl:25",
+      "items:7879",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Faintly Glowing Fist (7970) is taken by no script and used by no recipe, so even a working hand-in would lead nowhere.",
+     "cites": [
+      "items:7970",
+      "lootdrop_entries:11448/7970"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "If the quest is ever made to work: the monk leaves with quest::depop, which switches off his spawn point (and that of the four NPCs he shares it with) until the zone shuts down. Use quest::depop_withtimer.",
+     "cites": [
+      "content/quests/sebilis/a_fallen_monk.pl:17",
+      "spawn2:22724",
+      "server/zone/spawn2.cpp:357"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "#Froglok_Krup_Watcher (89192, level 55) can never appear: the script that spawns him on a 10% roll belongs to an NPC called '#froglok_krup_knight', which doesn't exist. The knights are called froglok_krup_knight. The wiki doesn't know the Watcher, so whether he belongs to 2001 is not established. To use him, rename the file to froglok_krup_knight.pl; otherwise delete it.",
+   "cites": [
+    "content/quests/sebilis/#froglok_krup_knight.pl:4",
+    "npc_types:89192",
+    "npc_types:89009",
+    "wiki:Froglok_Krup_Knight"
+   ]
+  }
+ ]
+}

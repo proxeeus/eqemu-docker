@@ -1,0 +1,626 @@
+{
+ "zone": "qeynos",
+ "part": 4,
+ "quests": [
+  {
+   "id": "repo:qeynos/Grahan_Rothkar",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudsxing"
+   ],
+   "summary": "The escaped catman step of the wiki's Hero Bracers Quest: Pen Key # 7 gives the sword, coin and the lead to the second gladiator. It works.",
+   "verified": [
+    "Grahan_Rothkar (npc 1064) spawns: spawn2 15012",
+    "Pen Key # 7 (20031) drops about 6% from Nomala (npc 98004), spawn2 6423 in erudsxing",
+    "20031 -> Bronze Broad Sword 5033, 2pp, exp: Grahan_Rothkar.lua:18-28; sword stats match the wiki",
+    "Factions 311, 262, 281 up and 230, 330 down, as on the wiki",
+    "His reward text offers [second escaped gladiator], which line 10 answers",
+    "Other items are returned: line 58"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Guard_Kwint",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The last step of the wiki's Kwint's Kwest: the voucher from Earron gives faction, exp and coin. It works.",
+   "verified": [
+    "Guard_Kwint (npc 1151) spawns: spawn2 15098; Earron_Huntlan (npc 1106): spawn2 15054",
+    "'Kwint sent' -> Scrap of Parchment 18821: Earron_Huntlan.lua:4-6",
+    "18821 -> factions, 8000 exp, 8 copper: Guard_Kwint.lua:9-17",
+    "Factions 262, 219, 291 up and 230, 223 down, as on the wiki",
+    "Other items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The voucher opens blank: its text file QEYLionIOU has no row in books. No clue is lost, since Earron says what it is for.",
+     "cites": [
+      "items:18821",
+      "wiki:Kwint's_Kwest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the voucher text; the wording is from the wiki.",
+     "sql": "INSERT INTO books (name, txtfile, language) VALUES ('QEYLionIOU', 'Good for one free ale.', 0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Quench_Lasen's_Thirst",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The water flask hand-in gives coin and faction, but no experience.",
+   "verified": [
+    "Guard_Lasen (npc 1150) spawns: spawn2 15097",
+    "Water Flask 13006 is sold in qeynos by Karn_Tassen (npc 1110) and Voleen_Tassen (npc 1111)",
+    "13006 -> 5 copper and faction: Guard_Lasen.lua:9-17",
+    "Factions 262, 291 up and 223, 230 down, as on the wiki",
+    "Other items, and extra flasks, are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No experience is given. The wiki has 'You gain experience' and a table of flasks per 1% for levels 11 to 18, as this is a levelling quest.",
+     "cites": [
+      "content/quests/qeynos/Guard_Lasen.lua:9",
+      "wiki:Quench_Lasen's_Thirst"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script raises Antonius Bayle (219) where the wiki lists Kane Bayle (273). The script fits Lasen's own faction row, which holds 219.",
+     "cites": [
+      "content/quests/qeynos/Guard_Lasen.lua:13",
+      "npc_faction_entries:19932/219"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki he is on duty from 6am to 8pm only. Here he is always up.",
+     "cites": [
+      "spawn2:15097",
+      "wiki:Guard_Lasen"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add experience after the coin. The wiki gives no number: 200 is a choice, the amount of Den Magason's 2 gold hand-in in this zone. Check it against the wiki's table.",
+     "file": "content/quests/qeynos/Guard_Lasen.lua",
+     "code": "    e.other:GiveCash(5,0,0,0);\n    e.other:AddEXP(200);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wenbie's_Muffins",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Muffins give faction and experience, but never the coin or the Brass Ring.",
+   "verified": [
+    "Guard_Wenbie (npc 1147) spawns: spawn2 15094, grid 42",
+    "Muffin 13014 is sold in qeynos by Karn_Tassen (npc 1110) and Voleen_Tassen (npc 1111)",
+    "1 to 4 single muffins are taken: Guard_Wenbie.lua:25-33",
+    "Factions 262, 219, 291 up and 230, 223 down, as on the wiki",
+    "Brass Ring 13053 exists, stats match the wiki; its only source here is erudnext/Vynon_Estaliun.lua:12",
+    "Other items are returned: line 47"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The rewards are missing: no 3-5 copper and no chance of a Brass Ring. He says 'please take this reward' and gives nothing.",
+     "cites": [
+      "content/quests/qeynos/Guard_Wenbie.lua:34",
+      "content/quests/qeynos/Guard_Wenbie.lua:43",
+      "items:13053",
+      "wiki:Wenbie's_Muffins"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He says 'Follow me' but doesn't walk to the bakery. The wiki says the escort doesn't work there either.",
+     "cites": [
+      "content/quests/qeynos/Guard_Wenbie.lua:18",
+      "wiki:Wenbie's_Muffins"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Pay for each muffin, in the repeat loop after AddEXP. 3-5 copper and about 1 in 10 for the ring are from the wiki.",
+     "file": "content/quests/qeynos/Guard_Wenbie.lua",
+     "code": "\t\t\te.other:AddEXP(10);\n\t\t\te.other:GiveCash(math.random(3,5),0,0,0);\n\t\t\tif(math.random(10) == 1) then\n\t\t\t\te.other:SummonItem(13053); -- Brass Ring\n\t\t\tend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Indaria's_Doll",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qcat"
+   ],
+   "summary": "The doll gives the Velvet Choker, experience and faction, but not the coin.",
+   "verified": [
+    "Indaria (npc 1082) spawns: spawn2 15030",
+    "Doll 13712 drops about 25% from a_shark (npc 45041) in qcat, a_young_shark (npc 24110) in erudnext and sharks in freporte, oot and erudsxing",
+    "13712 -> Velvet Choker 1316 and 27440 exp: Indaria.lua:11-20; choker stats match the wiki",
+    "Factions 262, 219, 291 up and 230, 223 down, as on the wiki",
+    "Other items are returned: line 22"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No coin is given. The wiki lists experience, coin and the choker, without an amount.",
+     "cites": [
+      "content/quests/qeynos/Indaria.lua:11",
+      "wiki:Indaria's_Doll"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "She hands over 'a velvet choker'; the wiki's text says a silver locket. The item is the same.",
+     "cites": [
+      "content/quests/qeynos/Indaria.lua:12",
+      "wiki:Indaria's_Doll"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "After line 20, add e.other:GiveCash(copper, silver, gold, platinum). The wiki doesn't give the amount, so it has to be chosen.",
+     "file": "content/quests/qeynos/Indaria.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos/Jalorin_Tar-Visgur",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:erudnext",
+    "CROSS_ZONE:nadox"
+   ],
+   "summary": "Jalorin's part of Brianna Falsruinay's search for Elisi, a Legacy of Ykesha quest. It can't be finished here and should be removed with her script.",
+   "verified": [
+    "Jalorin_Tar`Visgur (npc 1034) spawns: spawn2 14983",
+    "Medal 21971 and note 21969 come from erudnext/Brianna_Falsruinay.pl:10 and :14, and both hand-ins here only give text",
+    "'return' -> Scribbled Parchment 21699, which Brianna takes: Brianna_Falsruinay.pl:18",
+    "The blades 21697 for the end only drop in zone 227 (nadox, expansion 5)"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later-era quest that can't be finished: Jalorin has no loot, so the map 21970 that Brianna wants after his death has no source. Remove this script and Brianna's together.",
+     "cites": [
+      "npc_types:1034",
+      "items:21970",
+      "npc_types:227012",
+      "content/quests/erudnext/Brianna_Falsruinay.pl:21"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "After the medal he asks 'sent by Erudin am I right?', but the script only answers 'sent from erudin', so the text doesn't lead to the keyword.",
+     "cites": [
+      "content/quests/qeynos/Jalorin_Tar-Visgur.lua:4",
+      "content/quests/qeynos/Jalorin_Tar-Visgur.lua:22"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Juegile_Sohgohm",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Later era: Arcane Order newbie armor and a dagger for human casters. The dagger and five of seven pieces can be made; the gloves and the robe can't. Remove it.",
+   "verified": [
+    "Juegile_Sohgohm (npc 1061) spawns: spawn2 15009; Rephas (npc 4037): spawn2 8312",
+    "Research pages 27428, 27429, 27430 drop from gnolls in blackburrow (lootdrop 88336)",
+    "The pages -> Enchanted Book 27431: qeytoqrg/Rephas.lua:51; book -> Dagger of Arcane Order 27495: Juegile_Sohgohm.lua:46",
+    "Kit 17271 and patterns 22583-22589 are given; recipes 9412-9418 use the kit, 9421-9427 make the armor",
+    "The parts for cap, bracer, sleeves, sandals and trousers are obtainable"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the armor 'not classic' and calls it a Ykesha-era newbie armor quest.",
+     "cites": [
+      "wiki:Cap_of_the_Arcane_Order_Quest"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The gloves can't be made: Puma Skin 13795 has no source.",
+     "cites": [
+      "tradeskill_recipe:9417",
+      "items:13795"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The robe can't be made: recipe 9418 wants Cloth Shirt 94000, which has no source and an id the client never sees. The ordinary Cloth Shirt is 1004.",
+     "cites": [
+      "tradeskill_recipe:9418",
+      "items:94000",
+      "items:1004"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The robe text calls every player 'young Conlara', a name left over from the log it was copied from.",
+     "cites": [
+      "content/quests/qeynos/Juegile_Sohgohm.lua:36"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Only if the quest stays: let the robe take the ordinary Cloth Shirt.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 1004 WHERE recipe_id = 9418 AND item_id = 94000;"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos/Jusean_Evanesque",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Quinon's report, a step of the wiki's Bard Reports, works. The two songbook hand-ins are from a later expansion, can't be done, and should be removed.",
+   "verified": [
+    "Jusean_Evanesque (npc 1049) spawns: spawn2 14997",
+    "Quinon_Hulleaf (npc 2027) spawns: spawn2 15144 in qeynos2, sharing the spot with Leanon_Ruksey 50/50",
+    "Request 18020 -> Quinon's Report 18025: qeynos2/Quinon_Hulleaf.lua:4",
+    "18025 -> 2 silver 10 copper, 500 exp, factions 284, 281, 262 up and 304, 285 down: Jusean_Evanesque.lua:44-57",
+    "Other items are returned: line 67"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: Faded Songbook 59023 and Stained Parchment 59042 have no source, the NPC Kardin doesn't exist, and Aria of Innocence 59001 casts spell 3681, past the client's last spell 2010. Remove lines 27-34 and the [father] text.",
+     "cites": [
+      "content/quests/qeynos/Jusean_Evanesque.lua:27",
+      "content/quests/qeynos/Jusean_Evanesque.lua:31",
+      "items:59023",
+      "items:59042",
+      "items:59001"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "cosmetic",
+     "text": "The growl at waypoint 3 never happens, because he has no grid.",
+     "cites": [
+      "content/quests/qeynos/Jusean_Evanesque.lua:17",
+      "spawn2:14997"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The request and Quinon's report open blank: Note18020 and Note18025 have no rows in books. No clue is lost.",
+     "cites": [
+      "items:18020",
+      "items:18025"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Order_of_Thunder_(from_Drosco)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qcat"
+   ],
+   "summary": "Kasine Paegra asks for the medal, but hands it back: the hand-in was never written.",
+   "verified": [
+    "Kasine_Paegra (npc 1045) spawns: spawn2 14993",
+    "Order of Thunder 13288 (CHA +5, no hit points, as the wiki says of Drosco's) drops 100% from a_zombie (npc 45130) in qcat, among others spawn2 1053; that zombie uses the faction row named Drosco_Finlayer",
+    "event_trade only calls return_items: Kasine_Paegra.lua:9-12",
+    "No script gives or takes 13287; 13288 is only taken by Wolten_Grafe.lua:57"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Nothing happens when the Order of Thunder is handed in. It comes back, without the text, the faction or the healing spell.",
+     "cites": [
+      "content/quests/qeynos/Kasine_Paegra.lua:9",
+      "items:13288",
+      "wiki:Order_of_Thunder_(from_Drosco)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The wiki drops the medal from Drosco. Here he is an unnamed a_zombie (npc 45130) at eight spawn points, and always has it.",
+     "cites": [
+      "npc_types:45130",
+      "lootdrop_entries:88914/13288",
+      "wiki:Drosco"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace event_trade. Text, faction directions, the indifferent gate and the heal ('You feel a little better' is Minor Healing, spell 200) are from the wiki. Faction amounts are a choice: those of Wolten Grafe's bone box.",
+     "file": "content/quests/qeynos/Kasine_Paegra.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13288})) then -- Order of Thunder\n\t\te.self:Say(\"You have returned an Order of Thunder which has been drained of all its power. I wonder how this could have happened. No doubt evil is behind this. Thank you for its return. I give you the blessings of Karana. Go and serve the Rainkeeper.\");\n\t\te.other:Ding();\n\t\te.other:Faction(280,5,0); -- Knights of Thunder\n\t\te.other:Faction(221,-7,0); -- Bloodsabers\n\t\te.other:Faction(341,5,0); -- Priests of Life\n\t\te.other:Faction(262,5,0); -- Guards of Qeynos\n\t\te.self:CastSpell(200, e.other:GetID()); -- Minor Healing\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos/Lomarc",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Lomarc sells Blank Scroll Sheets for 2 gold, as Den Magason does in the wiki's Blank Scrolls. The hand-in works, but nothing in game leads to it.",
+   "verified": [
+    "Lomarc (npc 1190) spawns: spawn2 25605",
+    "2 gold -> Blank Scroll Sheets 18006 and 200 exp: Lomarc.lua:17-26",
+    "Factions 223, 230, 273 up and 291, 262 down, as on the wiki for Den Magason's sale",
+    "The sheets are wanted by Kazlo_Naedra.lua:18",
+    "Other items and coin are returned: line 28"
+   ],
+   "issues": [
+    {
+     "category": "Grid",
+     "severity": "cosmetic",
+     "text": "His whispers about [blank scroll sheets] are tied to waypoints 16, 43 and 70, but he has no grid and never walks. A hail gives no hint, so only a player who knows the words from elsewhere finds the sale. On the wiki he walks Den Magason's route.",
+     "cites": [
+      "content/quests/qeynos/Lomarc.lua:2",
+      "spawn2:25605",
+      "wiki:Lomarc"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has him at night only, sharing Den Magason's spot. Here he is always up.",
+     "cites": [
+      "spawnentry:129028/1190",
+      "wiki:Lomarc"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Lord_Mrallon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:jaggedpine",
+    "CROSS_ZONE:sro"
+   ],
+   "summary": "One step of the Tempest Guard quest, which starts and ends in Jaggedpine, a zone this client doesn't have. It can't be done and should be removed.",
+   "verified": [
+    "Lord_Mrallon (npc 1029) spawns: spawn2 14978",
+    "Nyrein's Prayer 8919 only comes from jaggedpine/#Lady_Deira.pl:71",
+    "#Lady_Deira (npc 181181, 181196) stands only in jaggedpine",
+    "Tempest Rune 8951 drops from Anumnan_Dathry (npc 35037) in sro"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: the prayer 8919 needs the Earthen Crown 8917, which has no source, and an NPC in jaggedpine. The reward 8955 doesn't exist either. Remove the script.",
+     "cites": [
+      "content/quests/qeynos/Lord_Mrallon.lua:12",
+      "content/quests/qeynos/Lord_Mrallon.lua:15",
+      "items:8919",
+      "items:8917",
+      "items:8955 absent"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Blackburrow_Stout_Shipment",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "Both hand-ins work, but Gnasher attacks every visible player on sight, whatever the level, and McNeal pays 9 platinum 3 gold instead of 3 silver 12 copper and gives no experience.",
+   "verified": [
+    "McNeal_Jocub (npc 1099) spawns: spawn2 15047; he says [low] at waypoint 5 of grid 34, which exists",
+    "Gnasher_Furgutt (npc 4181) spawns: spawn2 26158 in qeytoqrg, 34% of a shared spot, respawn 5000 s",
+    "[pick up my shipment] -> Tattered Note 18800, whose text exists: McNeal_Jocub.lua:6-8",
+    "18800 -> Case of Blackburrow Stout 13131, 200 exp, factions as on the wiki: Gnasher_Furgutt.lua:10-19",
+    "13131 -> coin, factions 345, 262, 341, 280 up as on the wiki: McNeal_Jocub.lua:33-40",
+    "The moonstone branch gives Black Burrow Stout 13107; moonstones come from Captain_Tillin.lua:15",
+    "Other items are returned in both scripts"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Gnasher is on Sabertooths of Blackburrow, which starts at -1000 for every race, so he scowls at everyone. He attacks every visible player in range, whatever the level: his INT of 20 is below the rule Aggro:IntAggroThreshold (75), so a green con doesn't stop him. He takes nothing while fighting, so only an invisible player or a quick hand-in between two aggro scans gets through. The wiki puts him on Circle of Unseen Hands, unlike the other gnolls, for a level 1 quest.",
+     "cites": [
+      "npc_faction:3995",
+      "npc_types:4181",
+      "faction_list:306",
+      "server/zone/aggro.cpp:546",
+      "server/zone/client_process.cpp:629",
+      "server/zone/client_packet.cpp:15866",
+      "wiki:Gnasher_Furgutt"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "McNeal pays 9 platinum 3 gold. The wiki has 3 silver 12 copper. GiveCash takes copper first, so the 3 and the 9 sit in the wrong places. The hand-in can be repeated.",
+     "cites": [
+      "content/quests/qeynos/McNeal_Jocub.lua:40",
+      "content/lua_modules/client_ext.lua:6",
+      "wiki:Blackburrow_Stout_Shipment"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "McNeal gives no experience for the case. The wiki has 'You gain experience' here.",
+     "cites": [
+      "content/quests/qeynos/McNeal_Jocub.lua:33",
+      "wiki:Blackburrow_Stout_Shipment"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "On a signal he attacks NPC 1202, which doesn't exist, so he only shouts.",
+     "cites": [
+      "content/quests/qeynos/McNeal_Jocub.lua:26",
+      "npc_types:1202 absent"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put Gnasher on the existing Circle of Unseen Hands row (20065: 223, 230 and 273 as his own, with 262 and 291 better when he dies).",
+     "sql": "UPDATE npc_types SET npc_faction_id = 20065 WHERE id = 4181;"
+    },
+    {
+     "text": "Replace line 40 with the coin from the wiki and add experience. The wiki gives no exp amount: 200 is a choice, the same as Gnasher's step.",
+     "file": "content/quests/qeynos/McNeal_Jocub.lua",
+     "code": "\t\te.other:GiveCash(12,3,0,0);\n\t\te.other:AddEXP(200);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rat's_Foot_Necklace_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "The necklace can be earned, but the script wants two Rat Whiskers without saying so, and raises a faction no NPC uses.",
+   "verified": [
+    "Menkes_Tabolet (npc 1142) spawns: spawn2 15089, grid 40",
+    "Rat Foot 13065 drops in qeytoqrg (Scruffy, npc 4155), Rat Whiskers 13071 in qeynos2 (a_rodent, npc 2010), Honey Mead 13033 is sold by McNeal_Jocub (npc 1099)",
+    "Foot + 2 whiskers + mead -> Rat's Foot Necklace 1053: Menkes_Tabolet.lua:52-57; stats match the wiki",
+    "Other items are returned: line 59"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in needs two Rat Whiskers. He asks for 'some rat whiskers' and the wiki hands in one, so following either gets everything back with no hint.",
+     "cites": [
+      "content/quests/qeynos/Menkes_Tabolet.lua:52",
+      "content/quests/qeynos/Menkes_Tabolet.lua:11",
+      "wiki:Rat's_Foot_Necklace_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction.",
+     "cites": [
+      "content/quests/qeynos/Menkes_Tabolet.lua:56",
+      "faction_list:121",
+      "faction_list:693",
+      "npc_faction:240",
+      "wiki:Qeynos_Citizen"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "cosmetic",
+     "text": "The calls at waypoints 17, 23 and 27 never play: grid 40 has 15 points.",
+     "cites": [
+      "content/quests/qeynos/Menkes_Tabolet.lua:22",
+      "grid:40/1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for one Rat Whiskers.",
+     "file": "content/quests/qeynos/Menkes_Tabolet.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 13065,item2 = 13071,item3 = 13033})) then"
+    },
+    {
+     "text": "Use faction 693 in all four hand-ins (lines 38, 44, 50, 56).",
+     "file": "content/quests/qeynos/Menkes_Tabolet.lua",
+     "code": "\t\te.other:Faction(693,5,0); -- Qeynos Citizen"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rat_Fur_Cap_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: it goes to one no NPC uses.",
+   "verified": [
+    "Menkes_Tabolet (npc 1142) spawns: spawn2 15089",
+    "Piece of Rat Fur 13064 drops about 44% from a_rodent (npc 2010) in qeynos2",
+    "2x 13064 + 3 gold -> Rat Fur Cap 1050, 200 exp: Menkes_Tabolet.lua:34-39; stats match the wiki",
+    "Change and other items are returned: line 59"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction.",
+     "cites": [
+      "content/quests/qeynos/Menkes_Tabolet.lua:38",
+      "faction_list:121",
+      "faction_list:693",
+      "npc_faction:240",
+      "wiki:Qeynos_Citizen"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use faction 693 (line 38; same change for the other three hand-ins).",
+     "file": "content/quests/qeynos/Menkes_Tabolet.lua",
+     "code": "\t\te.other:Faction(693,5,0); -- Qeynos Citizen"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

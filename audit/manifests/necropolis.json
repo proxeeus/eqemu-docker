@@ -1,0 +1,3225 @@
+{
+ "zone": "necropolis",
+ "long_name": "Dragon Necropolis",
+ "zone_id": 123,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 3,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 4,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 6,
+  "scripts": 44,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 29,
+   "handin": 7,
+   "scripted_event": 7
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Key_to_Jaled_Dar's_Lair_(Neb)",
+   "bucket": "MATCHED",
+   "title": "Key to Jaled Dar's Lair (Neb)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Key_to_Jaled_Dar's_Lair_(Neb)",
+   "wiki_revision": 223045,
+   "start_zones": [
+    "necropolis"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 55,
+   "min_level_text": "55",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Neb",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Vaniki",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Zlandicar",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Jaled Dar's Tomb Key",
+     "db_ids": [
+      28060
+     ]
+    },
+    {
+     "name": "Neb's Warbone",
+     "db_ids": [
+      26040
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Vaniki's Heart",
+     "db_ids": [
+      26033
+     ]
+    },
+    {
+     "name": "Zlandicar's Heart",
+     "db_ids": [
+      26009
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Paebala",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      463
+     ]
+    },
+    {
+     "name": "Zlandicar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      464
+     ]
+    },
+    {
+     "name": "Chetari",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      462
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "necropolis/Neb.pl",
+     "npc": "Neb",
+     "dialogue_overlap": 0.38,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 26033,
+         "name": "Vaniki's Heart",
+         "qty": 1
+        },
+        {
+         "id": 26009,
+         "name": "Zlandicar's Heart",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 26040,
+         "name": "Neb's Warbone"
+        },
+        {
+         "id": 28060,
+         "name": "Jaled Dar's Tomb Key"
+        }
+       ],
+       "factions": [
+        {
+         "id": 463,
+         "name": "Paebala",
+         "value": 50
+        },
+        {
+         "id": 462,
+         "name": "Chetari",
+         "value": -150
+        },
+        {
+         "id": 464,
+         "name": "Zlandicar",
+         "value": -150
+        }
+       ],
+       "exp": 250000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "necropolis/Zlandicar.pl",
+     "npc": "Zlandicar",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 26010,
+         "name": "Neb's head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28060,
+         "name": "Jaled Dar's Tomb Key"
+        }
+       ],
+       "factions": [
+        {
+         "id": 462,
+         "name": "Chetari",
+         "value": 50
+        },
+        {
+         "id": 464,
+         "name": "Zlandicar",
+         "value": 500
+        },
+        {
+         "id": 430,
+         "name": "Claws of Veeshan",
+         "value": -50
+        },
+        {
+         "id": 304,
+         "name": "Ring of Scale",
+         "value": -50
+        }
+       ],
+       "exp": 250000,
+       "faction_gate": [
+        "== 1"
+       ],
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hearts give the key and the warbone, but Neb answers only to 'Chetari', so nothing in the game tells a player what to bring."
+   }
+  },
+  {
+   "id": "wiki:Key_to_Jaled_Dar's_Lair_(Zlandicar)",
+   "bucket": "MATCHED",
+   "title": "Key to Jaled Dar's Lair (Zlandicar)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Key_to_Jaled_Dar's_Lair_(Zlandicar)",
+   "wiki_revision": 463822,
+   "start_zones": [
+    "necropolis"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 55,
+   "min_level_text": "55",
+   "classes": "All",
+   "required_faction": "Apprehensive or better, Sneak works!",
+   "npcs": [
+    {
+     "name": "Neb",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Zlandicar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Neb's head",
+     "db_ids": [
+      26010
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Jaled Dar's Tomb Key",
+     "db_ids": [
+      28060
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Zlandicar",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      464
+     ]
+    },
+    {
+     "name": "Claws of Veeshan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      430
+     ]
+    },
+    {
+     "name": "Chetari",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      462
+     ]
+    },
+    {
+     "name": "Ring of Scale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      304
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "necropolis/Neb.pl",
+     "npc": "Neb",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 26033,
+         "name": "Vaniki's Heart",
+         "qty": 1
+        },
+        {
+         "id": 26009,
+         "name": "Zlandicar's Heart",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 26040,
+         "name": "Neb's Warbone"
+        },
+        {
+         "id": 28060,
+         "name": "Jaled Dar's Tomb Key"
+        }
+       ],
+       "factions": [
+        {
+         "id": 463,
+         "name": "Paebala",
+         "value": 50
+        },
+        {
+         "id": 462,
+         "name": "Chetari",
+         "value": -150
+        },
+        {
+         "id": 464,
+         "name": "Zlandicar",
+         "value": -150
+        }
+       ],
+       "exp": 250000,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "necropolis/Zlandicar.pl",
+     "npc": "Zlandicar",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 26010,
+         "name": "Neb's head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28060,
+         "name": "Jaled Dar's Tomb Key"
+        }
+       ],
+       "factions": [
+        {
+         "id": 462,
+         "name": "Chetari",
+         "value": 50
+        },
+        {
+         "id": 464,
+         "name": "Zlandicar",
+         "value": 500
+        },
+        {
+         "id": 430,
+         "name": "Claws of Veeshan",
+         "value": -50
+        },
+        {
+         "id": 304,
+         "name": "Ring of Scale",
+         "value": -50
+        }
+       ],
+       "exp": 250000,
+       "faction_gate": [
+        "== 1"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Dialogue, head and key all work, but Zlandicar accepts the head only from allies, where the wiki asks for apprehensive."
+   }
+  },
+  {
+   "id": "wiki:Key_to_Sleeper's_Tomb",
+   "bucket": "MATCHED",
+   "title": "Key to Sleeper's Tomb",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Key_to_Sleeper's_Tomb",
+   "wiki_revision": 419513,
+   "start_zones": [
+    "necropolis"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "skyshrine",
+    "sleeper",
+    "templeveeshan",
+    "westwastes"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": "sleepers_tomb_key",
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 55,
+   "min_level_text": "55",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Jaled Dar`s Shade",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Klandicar",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lendiniara the Keeper",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "templeveeshan"
+     ],
+     "wiki_zones": [
+      "templeveeshan"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lord Yelinak",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "skyshrine"
+     ],
+     "wiki_zones": [
+      "skyshrine"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Neb",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sontalak",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "westwastes"
+     ],
+     "wiki_zones": [
+      "westwastes"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Zlandicar",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "necropolis"
+     ],
+     "wiki_zones": [
+      "necropolis"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Sleeper's Key",
+     "db_ids": [
+      27265
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Klandicar's Talisman",
+     "db_ids": [
+      27255
+     ]
+    },
+    {
+     "name": "Lendiniara's Talisman",
+     "db_ids": [
+      27259
+     ]
+    },
+    {
+     "name": "Sontalak's Talisman",
+     "db_ids": [
+      27256
+     ]
+    },
+    {
+     "name": "Yelinak's Talisman",
+     "db_ids": [
+      27266
+     ]
+    },
+    {
+     "name": "Zlandicar's Talisman",
+     "db_ids": [
+      27258
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "necropolis/Jaled_Dar-s_shade.lua",
+     "npc": "Jaled Dar-s shade",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 9296,
+         "name": "Shard of Hsagra's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "reward_only"
+      },
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 27255,
+         "name": "Klandicar's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 27256,
+         "name": "Sontalak's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 27258,
+         "name": "Zlandicar's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 27259,
+         "name": "Lendiniara's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 56,
+       "requires": [
+        {
+         "id": 27266,
+         "name": "Yelinak's Talisman",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 27265,
+         "name": "Sleeper's Key"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "All five talismans give the Sleeper's Key, but the tomb's entrance is not locked, so the key does nothing."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "necropolis/Neb.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "necropolis/Zlandicar.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "skyshrine/Lord_Yelinak.pl",
+     "kind": "handin",
+     "handins": 4,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "templeveeshan/#Lendiniara_the_Keeper.pl",
+     "kind": "handin",
+     "handins": 6,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "westwastes/Klandicar.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "westwastes/Sontalak.lua",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "repo:necropolis/#Spirit_of_Garzicor",
+   "bucket": "REPO_ONLY",
+   "title": "Spirit of Garzicor (necropolis)",
+   "script": "necropolis/#Spirit_of_Garzicor.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 123253,
+     "name": "#Spirit_of_Garzicor",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 25814,
+       "name": "Flawless Diamond",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 2090,
+       "name": "Blackened Diamond"
+      }
+     ],
+     "factions": [],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "This is the Blackened Diamond step of wiki quest The Spirit of Garzicor. The hand-in is right, but nothing ever spawns the spirit, so the diamond and the Ethereal Bladed Naginata can't be made."
+   }
+  },
+  {
+   "id": "repo:necropolis/#Spirit_of_Garzicor_",
+   "bucket": "REPO_ONLY",
+   "title": "Spirit of Garzicor (necropolis)",
+   "script": "necropolis/#Spirit_of_Garzicor_.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 123254,
+     "name": "#Spirit_of_Garzicor_",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 25814,
+       "name": "Flawless Diamond",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 2091,
+       "name": "Gold Tinted Diamond"
+      }
+     ],
+     "factions": [],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "This is the Gold Tinted Diamond step of wiki quest The Spirit of Garzicor. The hand-in is right, but nothing ever spawns the spirit, so the diamond and the Ethereal Bladed Naginata can't be made."
+   }
+  },
+  {
+   "id": "repo:necropolis/#an_Odd_Looking_Spider",
+   "bucket": "REPO_ONLY",
+   "title": "an Odd Looking Spider (necropolis)",
+   "script": "necropolis/#an_Odd_Looking_Spider.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 123022,
+     "name": "#an_Odd_Looking_Spider",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123114,
+     "name": "#an_Odd_Looking_Spider",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 67053,
+       "name": "Note to Stiggle",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 123150
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Dragon Necropolis step of Pellillo Cogswin's torn page quest. It can't work, since the NPC it should spawn doesn't exist and the client can't see its note. Remove it."
+   }
+  },
+  {
+   "id": "repo:necropolis/Neb",
+   "bucket": "REPO_ONLY",
+   "title": "Neb (necropolis)",
+   "script": "necropolis/Neb.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Key_to_Jaled_Dar's_Lair_(Neb)",
+    "Key_to_Jaled_Dar's_Lair_(Zlandicar)"
+   ],
+   "wiki_npc_page": "Neb",
+   "wiki_npc_page_quests": [
+    "Key_to_Sleeper's_Tomb"
+   ],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 69344,
+     "name": "Neb's Note"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 123045,
+     "name": "Neb",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "handins": [
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 69341,
+       "name": "Nexona's Poison Vial",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 69344,
+       "name": "Neb's Note"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Neb's step of an 'Assist Nexona' quest that takes Nexona's Poison Vial. The client can't see its items and the vial can't be made. Remove lines 44-48."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Aid_the_Dar_Brood",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "westwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Mask_of_War_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ralgyn's_Promise",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Scrolls_of_the_Ancient_Totem",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "growthplane"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Strategies_of_the_Ancient_Dragons",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "necropolis/#a_ghostly_presence.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "necropolis/#Dominator_Yisaki.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dominator Yisaki",
+   "npcs": [
+    {
+     "id": 123090,
+     "name": "#Dominator_Yisaki",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#Dustbinder_Grakina.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dustbinder Grakina",
+   "npcs": [
+    {
+     "id": 123142,
+     "name": "#Dustbinder_Grakina",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#Garzicor-s_Corpse.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Garzicor-s Corpse",
+   "npcs": [
+    {
+     "id": 123255,
+     "name": "#Garzicor`s_Corpse",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     123247
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#Spirit_of_Garzicor.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Spirit of Garzicor",
+   "npcs": [
+    {
+     "id": 123253,
+     "name": "#Spirit_of_Garzicor",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     2090,
+     25814
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.set_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#Spirit_of_Garzicor_.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Spirit of Garzicor",
+   "npcs": [
+    {
+     "id": 123254,
+     "name": "#Spirit_of_Garzicor_",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     2091,
+     25814
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.set_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#Stiggles_Cogswin.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Stiggles Cogswin",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_HP",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     123151
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::setnexthpevent": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#a_dragon_construct.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a dragon construct",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.is_paused_timer": 1,
+    "eq.pause_timer": 1,
+    "eq.resume_timer": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/#a_ghostly_presence.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a ghostly presence",
+   "npcs": [
+    {
+     "id": 123256,
+     "name": "#a_ghostly_presence",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     2063
+    ],
+    "npc_ids": [
+     123255
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 2,
+    "eq.set_timer": 1,
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Spirit_of_Garzicor"
+   ]
+  },
+  {
+   "path": "necropolis/#an_Odd_Looking_Spider.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an Odd Looking Spider",
+   "npcs": [
+    {
+     "id": 123022,
+     "name": "#an_Odd_Looking_Spider",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123114,
+     "name": "#an_Odd_Looking_Spider",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     67053
+    ],
+    "npc_ids": [
+     123150
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop_withtimer": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/123105.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a Paebala Spirit Talker",
+   "npcs": [
+    {
+     "id": 123105,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     123045
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::signalwith": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/123229.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "",
+   "npcs": [
+    {
+     "id": 123229,
+     "name": "#_",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_PROXIMITY_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 26
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [
+    "Remember, Garzicor",
+    "hail",
+    "you are one but two. your vengeance shall find a home"
+   ],
+   "refs": {
+    "item_ids": [
+     1888,
+     1889
+    ],
+    "npc_ids": [
+     123256
+    ]
+   },
+   "api_calls": {
+    "eq.create_ground_object": 2,
+    "eq.depop_with_timer": 2,
+    "eq.disable_proximity_say": 1,
+    "eq.enable_proximity_say": 1,
+    "eq.set_proximity": 1,
+    "eq.set_timer": 3,
+    "eq.stop_timer": 3,
+    "eq.unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Chetari_Courier.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Chetari Courier",
+   "npcs": [
+    {
+     "id": 123102,
+     "name": "Chetari_Courier",
+     "level": 48,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123117,
+     "name": "Chetari_Courier",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Jaled_Dar-s_shade.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jaled Dar-s shade",
+   "npcs": [
+    {
+     "id": 123011,
+     "name": "Jaled_Dar`s_shade",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 31
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 49
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 6,
+   "triggers": [
+    "aid you",
+    "barrier",
+    "hail",
+    "sleeper",
+    "talisman",
+    "task",
+    "treasure"
+   ],
+   "refs": {
+    "item_ids": [
+     9296,
+     27255,
+     27256,
+     27258,
+     27259,
+     27265,
+     27266
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.set_timer": 2,
+    "item_lib.check_turn_in": 6,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Key_to_Sleeper's_Tomb"
+   ]
+  },
+  {
+   "path": "necropolis/Neb.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Neb",
+   "npcs": [
+    {
+     "id": 123045,
+     "name": "Neb",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 24
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "chetari",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     462,
+     463,
+     464
+    ],
+    "item_ids": [
+     26009,
+     26033,
+     26040,
+     28060,
+     69341,
+     69344
+    ],
+    "npc_ids": [
+     123105
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::exp": 2,
+    "quest::faction": 3,
+    "quest::say": 6,
+    "quest::signalwith": 1,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Key_to_Jaled_Dar's_Lair_(Neb)",
+    "Key_to_Jaled_Dar's_Lair_(Zlandicar)"
+   ]
+  },
+  {
+   "path": "necropolis/Pierre.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Pierre",
+   "npcs": [
+    {
+     "id": 123125,
+     "name": "Pierre",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Seeker_Bulava.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Seeker Bulava",
+   "npcs": [
+    {
+     "id": 123091,
+     "name": "Seeker_Bulava",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Vaniki.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vaniki",
+   "npcs": [
+    {
+     "id": 123149,
+     "name": "Vaniki",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Vilefang.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vilefang",
+   "npcs": [
+    {
+     "id": 123036,
+     "name": "Vilefang",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Warmaster_Utvara.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Warmaster Utvara",
+   "npcs": [
+    {
+     "id": 123131,
+     "name": "Warmaster_Utvara",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/Zlandicar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Zlandicar",
+   "npcs": [
+    {
+     "id": 123115,
+     "name": "Zlandicar",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "i am willing",
+    "jaled dar",
+    "key"
+   ],
+   "refs": {
+    "faction_ids": [
+     304,
+     430,
+     462,
+     464
+    ],
+    "item_ids": [
+     26010,
+     28060
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 4,
+    "quest::say": 7,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Key_to_Jaled_Dar's_Lair_(Neb)",
+    "Key_to_Jaled_Dar's_Lair_(Zlandicar)"
+   ]
+  },
+  {
+   "path": "necropolis/a_Chetari_Deathbinder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Deathbinder",
+   "npcs": [
+    {
+     "id": 123027,
+     "name": "a_Chetari_Deathbinder",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123070,
+     "name": "a_Chetari_Deathbinder",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123087,
+     "name": "a_Chetari_Deathbinder",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_Dominator.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Dominator",
+   "npcs": [
+    {
+     "id": 123005,
+     "name": "a_Chetari_Dominator",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123010,
+     "name": "a_Chetari_Dominator",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123026,
+     "name": "a_Chetari_Dominator",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_Dustshaper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Dustshaper",
+   "npcs": [
+    {
+     "id": 123035,
+     "name": "a_Chetari_Dustshaper",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123040,
+     "name": "a_Chetari_Dustshaper",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123047,
+     "name": "a_Chetari_Dustshaper",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_Scavenger.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Scavenger",
+   "npcs": [
+    {
+     "id": 123024,
+     "name": "a_Chetari_Scavenger",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123067,
+     "name": "a_Chetari_Scavenger",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123074,
+     "name": "a_Chetari_Scavenger",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_Seeker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Seeker",
+   "npcs": [
+    {
+     "id": 123012,
+     "name": "a_Chetari_Seeker",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123039,
+     "name": "a_Chetari_seeker",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123062,
+     "name": "a_Chetari_seeker",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123075,
+     "name": "a_Chetari_seeker",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123098,
+     "name": "a_Chetari_seeker",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123103,
+     "name": "a_Chetari_seeker",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_Warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari Warrior",
+   "npcs": [
+    {
+     "id": 123009,
+     "name": "a_Chetari_Warrior",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123031,
+     "name": "a_Chetari_Warrior",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123066,
+     "name": "a_Chetari_warrior",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123094,
+     "name": "a_Chetari_Warrior",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123095,
+     "name": "a_Chetari_warrior",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123101,
+     "name": "a_Chetari_warrior",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_adolescent.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari adolescent",
+   "npcs": [
+    {
+     "id": 123063,
+     "name": "a_Chetari_adolescent",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123078,
+     "name": "a_Chetari_adolescent",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123079,
+     "name": "a_Chetari_adolescent",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari guard",
+   "npcs": [
+    {
+     "id": 123023,
+     "name": "a_Chetari_guard",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123038,
+     "name": "a_Chetari_guard",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123064,
+     "name": "a_Chetari_guard",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123072,
+     "name": "a_Chetari_guard",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123080,
+     "name": "a_Chetari_guard",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123081,
+     "name": "a_Chetari_guard",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_hunter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari hunter",
+   "npcs": [
+    {
+     "id": 123068,
+     "name": "a_Chetari_hunter",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123085,
+     "name": "a_Chetari_hunter",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123086,
+     "name": "a_Chetari_hunter",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_master.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari master",
+   "npcs": [
+    {
+     "id": 123041,
+     "name": "a_Chetari_master",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123069,
+     "name": "a_Chetari_master",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_neophyte.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari neophyte",
+   "npcs": [
+    {
+     "id": 123030,
+     "name": "a_Chetari_neophyte",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123043,
+     "name": "a_Chetari_neophyte",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123096,
+     "name": "a_Chetari_neophyte",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_servant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari servant",
+   "npcs": [
+    {
+     "id": 123037,
+     "name": "a_Chetari_servant",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Chetari_worker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Chetari worker",
+   "npcs": [
+    {
+     "id": 123025,
+     "name": "a_Chetari_worker",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123028,
+     "name": "a_Chetari_worker",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123029,
+     "name": "a_Chetari_worker",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Paebala_Rebel.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Paebala Rebel",
+   "npcs": [
+    {
+     "id": 123007,
+     "name": "a_Paebala_Rebel",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123050,
+     "name": "a_Paebala_rebel",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123055,
+     "name": "a_Paebala_rebel",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123092,
+     "name": "a_Paebala_Rebel",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123106,
+     "name": "a_Paebala_rebel",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Paebala_Spirit_Talker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Paebala Spirit Talker",
+   "npcs": [
+    {
+     "id": 123051,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123053,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123057,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123104,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123105,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 123108,
+     "name": "a_Paebala_Spirit_Talker",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "shadowed_by_id_script:123105"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_Paebala_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Paebala warrior",
+   "npcs": [
+    {
+     "id": 123052,
+     "name": "a_Paebala_warrior",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123054,
+     "name": "a_Paebala_warrior",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123060,
+     "name": "a_Paebala_warrior",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123061,
+     "name": "a_Paebala_warrior",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_carrion_bat.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a carrion bat",
+   "npcs": [
+    {
+     "id": 123042,
+     "name": "a_carrion_bat",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123083,
+     "name": "a_carrion_bat",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123118,
+     "name": "a_carrion_bat",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_chetari_runemage.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chetari runemage",
+   "npcs": [
+    {
+     "id": 123082,
+     "name": "a_chetari_runemage",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123110,
+     "name": "a_chetari_runemage",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_nest.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a nest",
+   "npcs": [
+    {
+     "id": 123148,
+     "name": "a_nest",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_AGGRO",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     123132
+    ]
+   },
+   "api_calls": {
+    "quest::depop_withtimer": 1,
+    "quest::emote": 1,
+    "quest::spawn2": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_phase_spider.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a phase spider",
+   "npcs": [
+    {
+     "id": 123004,
+     "name": "a_phase_spider",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123006,
+     "name": "a_phase_spider",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123008,
+     "name": "a_phase_spider",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123014,
+     "name": "a_phase_spider",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123020,
+     "name": "a_phase_spider",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_pile_of_bones.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a pile of bones",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEPOP",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     123097
+    ]
+   },
+   "api_calls": {
+    "quest::depop_withtimer": 1,
+    "quest::emote": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [
+    "event_never_called:EVENT_DEPOP",
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/a_swarming_beetle.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a swarming beetle",
+   "npcs": [
+    {
+     "id": 123132,
+     "name": "a_swarming_beetle",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::settimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/an_amorphous_mass.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an amorphous mass",
+   "npcs": [
+    {
+     "id": 123019,
+     "name": "an_amorphous_mass",
+     "level": 48,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123021,
+     "name": "an_amorphous_mass",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123032,
+     "name": "an_amorphous_mass",
+     "level": 44,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123033,
+     "name": "an_amorphous_mass",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123034,
+     "name": "an_amorphous_mass",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123076,
+     "name": "an_amorphous_mass",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123088,
+     "name": "an_amorphous_mass",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123109,
+     "name": "an_amorphous_mass",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123113,
+     "name": "an_amorphous_mass",
+     "level": 44,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "necropolis/an_entropy_serpent.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an entropy serpent",
+   "npcs": [
+    {
+     "id": 123017,
+     "name": "an_entropy_serpent",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123018,
+     "name": "an_entropy_serpent",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 123046,
+     "name": "an_entropy_serpent",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

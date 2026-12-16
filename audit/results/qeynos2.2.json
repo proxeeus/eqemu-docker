@@ -1,0 +1,636 @@
+{
+ "zone": "qeynos2",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Qeynos_Badge_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qcat"
+   ],
+   "summary": "None of the four badges can be earned: Donally drops no head, the South Karana escort never starts, and badges 3 and 4 have no script.",
+   "verified": [
+    "Guard_Shilster (npc 13021, spawn2 9765) drops helm 2173; 2173 -> briefing 18289, Vegalys_Keldrane.lua:47",
+    "18289 -> an_investigator spawns Riley (1183); document 2344 -> Riley's Confession 2369 and Willie (1201); 2344 -> Willie's Confession 2394 and Donally (1197)",
+    "an_investigator.lua:37 takes 2369 + 2394 + 2279 for badge 2386; 2279 is only in loottable 516, which no NPC uses",
+    "Vegalys_Keldrane.lua:57 takes 2386 for briefing 18292; an_interrogator (npc 14050, spawn2 8534) takes 18292, then eq.start(110)",
+    "Grid 110 doesn't exist in southkarana, so AssignWaypoints returns without waypoints (server/zone/waypoints.cpp:658)",
+    "Heads 2390 and 2391 drop at 100% from npcs 14127 and 14147; 14127 is spawned only by the escort",
+    "No script takes or gives 18295, 2583, 2694, 2388 or 2392; npc_types has no Helminth, no Azibelle and no tiles. Azibelle's loot table 596 with her head 2392 (19%) exists, but no NPC uses it",
+    "The items of all four badges exist, with ids the client can see"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Badge 1: the Head of Donally Stultz has no source. #Donally_Stultz has loottable 0, and loottable 516, made for him, is unused and would drop the head only 19% of the time.",
+     "cites": [
+      "npc_types:1197",
+      "loottable_entries:516/2064",
+      "lootdrop_entries:2064/2279"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "blocks",
+     "text": "Badge 2: the interrogator starts grid 110, which doesn't exist in South Karana. He never moves, so Theodore, Morley and Markus are never spawned by the quest.",
+     "cites": [
+      "content/quests/southkarana/an_interrogator.lua:44",
+      "content/quests/southkarana/an_interrogator.lua:49",
+      "grid:14/110 absent"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Badge 2: Theodore's script is named for #Theodore_Exanthem, but npc 14146 is called Theodore_Exanthem. It never runs, so there is no talk and no Theodore's Confession.",
+     "cites": [
+      "content/quests/southkarana/#Theodore_Exanthem.lua:46",
+      "npc_types:14146"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Badge 3: Velarte Selire has no script. The Interrogator's Badge, the briefing and the jars do nothing, and the tiles and rats of the test don't exist.",
+     "cites": [
+      "npc_types:2052",
+      "items:18295",
+      "items:2583",
+      "wiki:Qeynos_Badge_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Badge 4: Vegalys asks for the Researcher's Badge but has no hand-in for it, nor for Azibelle's head. The investigator in the sewers (npc 45093) has no script.",
+     "cites": [
+      "content/quests/qeynos2/Vegalys_Keldrane.lua:30",
+      "content/quests/qeynos2/Vegalys_Keldrane.lua:62",
+      "npc_types:45093"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Badge 4: Guard Helminth, Corrupt Guard Helminth, a rotting sentry and Azibelle Spavin don't exist in npc_types. Only Azibelle's loot table 596 is there, unused, so her head 2392 can't be had.",
+     "cites": [
+      "wiki:Qeynos_Badge_Quests",
+      "loottable:596",
+      "lootdrop_entries:2384/2392"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Oobnopterbevny Biddilets drops one of the three enchanted rat jars half of the time. The wiki says she always has all three.",
+     "cites": [
+      "loottable_entries:654/2616",
+      "wiki:Oobnopterbevny_Biddilets"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Theodore's script takes the Confession Document before it tests his exact position, so a document handed in too early is lost.",
+     "cites": [
+      "content/quests/southkarana/#Theodore_Exanthem.lua:51",
+      "content/lua_modules/items.lua:77"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The guard for Willie is npc 1314, which doesn't exist, and grids 64 to 67 have no waypoints in South Qeynos. Guards and suspects don't walk off; the hand-ins don't need it.",
+     "cites": [
+      "content/quests/qeynos/an_investigator.lua:16",
+      "content/quests/qeynos/an_investigator.lua:19",
+      "content/quests/qeynos/#Riley_Shplots.lua:23",
+      "content/quests/qeynos/#Willie_Garrote.lua:43"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The investigator's keyword is [advancing further], but Vegalys only knows 'advance further'.",
+     "cites": [
+      "content/quests/qeynos/an_investigator.lua:39",
+      "content/quests/qeynos2/Vegalys_Keldrane.lua:37"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Badge 1: give Donally his loot table and make the head certain.",
+     "sql": "UPDATE npc_types SET loottable_id = 516 WHERE id = 1197; UPDATE loottable_entries SET probability = 100 WHERE loottable_id = 516 AND lootdrop_id = 2064;"
+    },
+    {
+     "text": "Badge 2: create grid 110. The points come from the coordinates in the two scripts. Check z and the path in game. Waypoints count from 0 in the script, so number 2 is wp 1.",
+     "sql": "INSERT INTO grid (id, zoneid, type, type2) VALUES (110, 14, 4, 0); INSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause, centerpoint) VALUES (110, 14, 1, -3530, -4328, 0, -1, 0, 0), (110, 14, 2, -2760, -5475, 0, -1, 150, 0), (110, 14, 3, -2765, -5480, 0, -1, 10, 0), (110, 14, 4, -3098, -5862, 94, -1, 600, 0);"
+    },
+    {
+     "text": "Badge 2: rename southkarana/#Theodore_Exanthem.lua to this name, and test the place before taking the document (replaces lines 47 to 57).",
+     "file": "content/quests/southkarana/Theodore_Exanthem.lua",
+     "code": "local item_lib = require(\"items\");\nlocal dx, dy = e.self:GetX() + 3098, e.self:GetY() + 5872;\nif(dx * dx + dy * dy < 400 and item_lib.check_turn_in(e.trade, {item1 = 2344})) then\n\te.self:Emote(\"makes a big X at the bottom of the document and hands it back saying, 'A bunch of worthless thugs is all you folks are!'\");\n\te.other:SummonItem(2395); -- Theodore's Confession\n\te.other:Ding();\n\teq.signal(14050,9,5000);\n\teq.depop();\nend",
+     "new": true
+    },
+    {
+     "text": "Badge 3: let the gnome always drop all three jars.",
+     "sql": "UPDATE loottable_entries SET droplimit = 0, mindrop = 0, probability = 100 WHERE loottable_id = 654 AND lootdrop_id = 2616; UPDATE lootdrop_entries SET chance = 100 WHERE lootdrop_id = 2616 AND item_id IN (2584, 2585, 2586);"
+    },
+    {
+     "text": "Badge 3: write Velarte's script; his dialogue is on the wiki page. The test still needs new NPCs: 16 tiles with a healthy, diseased or empty state, spawned in a 4x4 square behind him when 18295 is handed in. Each tile takes 2584, 2585 or 2586, cures along rows and columns as the book IMQBrief3 says, and gives 2587, 2588 or 2589. The spacing of the tiles is unknown; measure the floor in game. Set rats_cured when no diseased rat is left, and depop the tiles after 18 minutes.",
+     "file": "content/quests/qeynos2/Velarte_Selire.lua",
+     "code": "local rats_cured = false; -- set by a signal from the tiles\n\nfunction event_signal(e)\n\tif(e.signal == 1) then rats_cured = true; end\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 2387})) then -- Interrogator's Badge\n\t\te.self:Say(\"It seems Vegalys trusts you, so I guess I can trust you as well. Take this briefing.\");\n\t\te.other:SummonItem(18295); -- Research Briefing\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 18295})) then\n\t\trats_cured = false;\n\t\t-- spawn the 16 tiles here (new npc ids)\n\telseif(rats_cured and item_lib.check_turn_in(e.trade, {item1 = 2587, item2 = 2588, item3 = 2589})) then\n\t\trats_cured = false;\n\t\te.self:Say(\"You did it! You may wear this Researcher's Badge with pride!\");\n\t\te.other:SummonItem(2583); -- Researcher's Badge\n\t\te.other:Ding();\n\t\te.other:Faction(219,10,0);\n\t\te.other:Faction(262,10,0);\n\t\te.other:Faction(280,10,0);\n\t\te.other:Faction(341,10,0);\n\t\te.other:Faction(221,-10,0);\n\t\te.other:AddEXP(5000);\n\t\teq.depop_with_timer();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend",
+     "new": true
+    },
+    {
+     "text": "Badge 4: add the two missing hand-ins before line 62. Experience and faction amounts are not on the wiki; these follow the other badges.",
+     "file": "content/quests/qeynos2/Vegalys_Keldrane.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 2583})) then -- Researcher's Badge\n\t\te.self:Say(\"Here is my personal seal. Go to the sewers, locate my investigator and show him this seal. Bring me the head of Azibelle Spavin and return my seal.\");\n\t\te.other:SummonItem(2694); -- Seal of Vegalys\n\t\te.other:Ding();\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 2392, item2 = 2694})) then -- Head of Azibelle Spavin, Seal\n\t\te.self:Say(\"Good work, \" .. e.other:GetName() .. \"! Take this Badge of Honor and wear it with pride and distinction.\");\n\t\te.other:SummonItem(2388); -- Qeynos Badge of Honor\n\t\te.other:Ding();\n\t\te.other:Faction(219,10,0);\n\t\te.other:Faction(262,10,0);\n\t\te.other:Faction(304,-10,0);\n\t\te.other:Faction(273,-10,0);\n\t\te.other:Faction(291,10,0);\n\t\te.other:AddEXP(5000);"
+    },
+    {
+     "text": "Badge 4: create the NPCs by copying Argyn_Shieldstan (npc 45015) and changing name, level, class, faction and loottable. From the wiki: Guard_Helminth at x -49, y 376 (won't fight); Corrupt_Guard_Helminth, about level 56 or lower, hostile, at the same place with a necromancer; a_rotting_sentry; Azibelle_Spavin, shadowknight, hits to 117, at x -264, y 439. Hit points are not on the wiki page. Give Azibelle loottable_id 596, which exists and holds her head at 19%; to raise that, change probability in loottable_entries 596/2384. The other three get loottable_id 0."
+    },
+    {
+     "text": "Badge 4: the sewer investigator returns the seal and spawns Guard Helminth. Helminth needs a script of his own: return the seal, and on 'ready to complete the mission' depop and spawn the corrupt one, whose event_death_complete spawns Azibelle.",
+     "file": "content/quests/qcat/an_investigator.lua",
+     "code": "local HELMINTH = 0; -- put the new npc id of Guard_Helminth here\n\nfunction event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Emote(\"coughs and struggles to move. 'There were. . too many . . . too strong.'\");\n\telseif(e.message:findi(\"too late\")) then\n\t\te.self:Say(\"If Helminth lives, tell him [I am dead]. Please complete the mission. Bring this Azibelle to justice.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 2694})) then -- Seal of Vegalys\n\t\te.self:Say(\"Vegalys sent you. I'm done for. Guard Helminth found a false wall. I ran and feigned death but I knew [it was too late].\");\n\t\te.other:SummonItem(2694);\n\t\teq.unique_spawn(HELMINTH,0,0,-49,376,-38,0);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend",
+     "new": true
+    },
+    {
+     "text": "Use Guard Sylus for Willie too, since npc 1314 doesn't exist (line 16).",
+     "file": "content/quests/qeynos/an_investigator.lua",
+     "code": "eq.unique_spawn(1182,0,0,-413,50,-24,0);"
+    },
+    {
+     "text": "Accept both forms of the keyword on lines 35 and 37.",
+     "file": "content/quests/qeynos2/Vegalys_Keldrane.lua",
+     "code": "elseif((e.message:findi(\"advance further\") or e.message:findi(\"advancing further\")) and e.other:HasItem(2386) == true) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Plaguebringer_Proof",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:qcat",
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:qrg"
+   ],
+   "summary": "The quest's own steps don't exist: Tovax never drops the letter to Opal, and neither Roesager nor Sragg takes it. Only the optional errand for Gharin works.",
+   "verified": [
+    "Roesager_Thusten (npc 2059, spawn2 15187) only answers the hail and returns items",
+    "Letter 18802 'A Letter To Opal' has the wiki's text (books QEYOpal1), but no source and no script takes it",
+    "Tovax_Vmar (npc 4020, spawn2 8261) spawns at night: condition 2 is set to 1 at 21:00 and to 0 at 7:00 (spawn_events 26, 25); his script has only talk",
+    "Sragg_Bloodheart (npc 45091, spawn2 1153) takes only note 18706",
+    "Optional part works: 4x 13799 (sold by Crow) -> letter 18807, Gharin.lua:15; 18807 -> coin and faction, Te-Anara.lua:51. The wiki says it isn't needed for Tovax"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The letter to Opal (18802) can't be obtained. Tovax Vmar has no waypoint event and drops nothing on the ground.",
+     "cites": [
+      "content/quests/qeytoqrg/Tovax_Vmar.lua:1",
+      "items:18802"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Roesager has no text after the hail and no hand-in for the letter.",
+     "cites": [
+      "content/quests/qeynos2/Roesager_Thusten.lua:2",
+      "content/quests/qeynos2/Roesager_Thusten.lua:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The evil endings are missing too: neither Sragg Bloodheart nor Tovax takes the letter.",
+     "cites": [
+      "content/quests/qcat/Sragg_Bloodheart.pl:14",
+      "content/quests/qeytoqrg/Tovax_Vmar.lua:1",
+      "wiki:Plaguebringer_Proof"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Tovax drop the letter at his stop near the tree. Grid 26 number 59 is wp 58, at (-936, 171); the wiki puts the drop near (-1000, 200). Also take the letter back.",
+     "file": "content/quests/qeytoqrg/Tovax_Vmar.lua",
+     "code": "function event_waypoint_arrive(e)\n\tif(e.wp == 58 and math.random(100) <= 50) then -- the chance is a choice, the wiki only says \"rarely\"\n\t\teq.create_ground_object(18802, e.self:GetX(), e.self:GetY(), e.self:GetZ(), 0, 300000); -- A Letter To Opal\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18802})) then\n\t\te.self:Say(\"Oh yeah that's mine. Thanks chump... I mean chum. Here's a little something for you.\");\n\t\te.other:Ding();\n\t\te.other:Faction(221,50,0);\n\t\te.other:Faction(262,-10,0);\n\t\te.other:Faction(296,10,0);\n\t\te.other:Faction(341,-10,0);\n\t\te.other:Faction(230,10,0);\n\t\te.other:AddEXP(8000);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Roesager: add the talk and the hand-in. Coin, potion and directions are from the wiki; faction and experience amounts follow Gharin's step.",
+     "file": "content/quests/qeynos2/Roesager_Thusten.lua",
+     "code": "-- in event_say, after the hail\n\telseif(e.message:findi(\"proof\")) then\n\t\te.self:Say(\"Someone reported seeing a Plaguebringer roaming about in the hills near Qeynos. I am searching for proof that they are now here in Qeynos. If you find anything, please bring it to me at the Temple of Life.\");\n\telseif(e.message:findi(\"bertoxxulous\")) then\n\t\te.self:Say(\"Bertoxxulous is a vile creature who rules the Plane of Disease. We fear his followers are already here in Qeynos.\");\n\telseif(e.message:findi(\"disease\") or e.message:findi(\"plaguebringer\")) then\n\t\te.self:Say(\"The Plaguebringers are followers of the disease lord, [Bertoxxulous]. We believe a sect of them now operates in Qeynos, but we need [proof] before we can act.\");\n\n-- in event_trade, before return_items\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18802})) then -- A Letter To Opal\n\t\te.self:Say(\"Rodcet be praised!! This is what we have been searching for! On behalf of the Temple of Life, let me thank you and offer you this small reward for your aid in our war against the Plaguebringer.\");\n\t\te.other:SummonItem(14007); -- Potion of Light Healing\n\t\te.other:Ding();\n\t\te.other:Faction(341,10,0);\n\t\te.other:Faction(280,10,0);\n\t\te.other:Faction(262,10,0);\n\t\te.other:Faction(221,-20,0);\n\t\te.other:Faction(219,10,0);\n\t\te.other:AddEXP(8000);\n\t\te.other:GiveCash(0,3,0,0);\n\tend"
+    },
+    {
+     "text": "Sragg: add the hand-in between lines 24 and 25.",
+     "file": "content/quests/qcat/Sragg_Bloodheart.pl",
+     "code": "\telsif(plugin::check_handin(\\%itemcount, 18802 => 1)) { #A Letter To Opal\n\t\tquest::say(\"What have you brought me, worm? Hmm.. This is disappointing. That Tovax has failed us for the last time. Your loyalty to Bertoxxulous and the Bloodsabers has been noted.\");\n\t\tquest::ding();\n\t\tquest::faction(221,50); #Bloodsabers\n\t\tquest::faction(262,-10); #Guards of Qeynos\n\t\tquest::faction(296,10); #Opal Dark Briar\n\t\tquest::faction(341,-10); #Priests of Life\n\t\tquest::faction(230,10); #Corrupt Qeynos Guards\n\t\tquest::exp(8000);\n\t\tquest::givecash(11,11,0,0);\n\t}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Crate_(evil)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "It can be finished with Lieutenant Dagarok, but the natural request for the crate doesn't work and the faction check is missing.",
+   "verified": [
+    "Guard_Weleth (npc 2079, spawn2 15207) walks grid 85; his 'whole crate' line is at wp 8, which exists",
+    "'arrows' -> crate 13925, Guard_Weleth.lua:8-10",
+    "Nesiff_Tallaherd (npc 1098, spawn2 15046): 13925 -> slip 18824 and faction as on the wiki, Nesiff_Tallaherd.lua:21-30; the slip's text exists (books QEYinvoice1)",
+    "Lieutenant_Dagarok (npc 2020, spawn2 15113) shares his spot 50/50 with Guard_Erabb (npc 2120), who can be killed",
+    "18824 -> 1-16 copper and 1-8 silver; 230, 273, 223, 221 up and 262 down, Lieutenant_Dagarok.lua:10-21",
+    "All three NPCs return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word.",
+     "cites": [
+      "content/quests/qeynos2/Guard_Weleth.lua:4",
+      "content/quests/qeynos2/Guard_Weleth.lua:8",
+      "wiki:The_Crate_(good)"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check.",
+     "cites": [
+      "content/quests/qeynos2/Guard_Weleth.lua:8",
+      "wiki:The_Crate_(evil)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test for the request first and check faction (replaces lines 4 to 11).",
+     "file": "content/quests/qeynos2/Guard_Weleth.lua",
+     "code": "\telseif(e.message:findi(\"arrows\") or (e.message:findi(\"take\") and e.message:findi(\"crate\"))) then\n\t\tif(e.other:GetFaction(e.self) <= 4) then -- amiable or better\n\t\t\te.self:Say(\"Oh, thank you! Here is the crate. Make sure [Nesiff] sends me back a new invoice. [Lieutenant Dagarok] would have my head if he found out this happened again!\");\n\t\t\te.other:SummonItem(13925); -- Crate of Defective Arrows\n\t\telse\n\t\t\te.self:Say(\"I must get back to my duties. Farewell.\"); -- the real refusal is not on the wiki\n\t\tend\n\telseif(e.message:findi(\"crate\")) then\n\t\te.self:Say(\"Oh, we just received a shipment of arrows from [Nesiff] in South Qeynos. The arrows in this box are missing their fletchings and I can't leave my patrol to [take the crate] back.\");\n\telseif(e.message:findi(\"nesiff\")) then\n\t\te.self:Say(\"Nesiff Tallaherd owns the wooden weapons shop in Merchant's Square in South Qeynos.\");\n\tend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Crate_(good)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "It can be finished with Weleth, but the natural request for the crate doesn't work and the faction check is missing.",
+   "verified": [
+    "Guard_Weleth (npc 2079, spawn2 15207) walks grid 85; his 'whole crate' line is at wp 8, which exists",
+    "'arrows' -> crate 13925, Guard_Weleth.lua:8-10",
+    "Nesiff_Tallaherd (npc 1098, spawn2 15046): 13925 -> slip 18824 and faction as on the wiki, Nesiff_Tallaherd.lua:21-30; the slip's text exists (books QEYinvoice1)",
+    "18824 -> 1-8 copper; 262, 219, 291 up and 223, 230 down, Guard_Weleth.lua:17-27",
+    "Both NPCs return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word.",
+     "cites": [
+      "content/quests/qeynos2/Guard_Weleth.lua:4",
+      "content/quests/qeynos2/Guard_Weleth.lua:8",
+      "wiki:The_Crate_(good)"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check.",
+     "cites": [
+      "content/quests/qeynos2/Guard_Weleth.lua:8",
+      "wiki:The_Crate_(evil)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test for the request first and check faction (replaces lines 4 to 11).",
+     "file": "content/quests/qeynos2/Guard_Weleth.lua",
+     "code": "\telseif(e.message:findi(\"arrows\") or (e.message:findi(\"take\") and e.message:findi(\"crate\"))) then\n\t\tif(e.other:GetFaction(e.self) <= 4) then -- amiable or better\n\t\t\te.self:Say(\"Oh, thank you! Here is the crate. Make sure [Nesiff] sends me back a new invoice. [Lieutenant Dagarok] would have my head if he found out this happened again!\");\n\t\t\te.other:SummonItem(13925); -- Crate of Defective Arrows\n\t\telse\n\t\t\te.self:Say(\"I must get back to my duties. Farewell.\"); -- the real refusal is not on the wiki\n\t\tend\n\telseif(e.message:findi(\"crate\")) then\n\t\te.self:Say(\"Oh, we just received a shipment of arrows from [Nesiff] in South Qeynos. The arrows in this box are missing their fletchings and I can't leave my patrol to [take the crate] back.\");\n\telseif(e.message:findi(\"nesiff\")) then\n\t\te.self:Say(\"Nesiff Tallaherd owns the wooden weapons shop in Merchant's Square in South Qeynos.\");\n\tend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Temple_of_Life_Cleric",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting note gives the Faded Tunic, faction and experience.",
+   "verified": [
+    "Human clerics of Rodcet Nife start in qeynos2 with note 18714 (starting_items 51); its text exists (books cleric01)",
+    "Priestess_Jahnda (npc 2078) spawns: spawn2 15206",
+    "18714 -> Faded Tunic 13506, 100 exp, 341, 280, 262, 219 up and 221 down, Priestess_Jahnda.lua:27-36",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Temple_of_Life_Paladin",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting note gives the Faded Tunic, faction and experience.",
+   "verified": [
+    "Human and half-elf paladins of Rodcet Nife start with note 18711 (starting_items 48); its text exists (books paladin02)",
+    "Camlend_Serbold (npc 2092) spawns: spawn2 15220",
+    "18711 -> Faded Tunic 13506, 100 exp, 341, 280, 262 up and 221 down, Camlend_Serbold.lua:39-48",
+    "Wrong items are returned: line 64"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He points to [trades], but that branch is skipped for players at kindly or better, so they never get the two tradeskill books.",
+     "cites": [
+      "content/quests/qeynos2/Camlend_Serbold.lua:20",
+      "content/quests/qeynos2/Camlend_Serbold.lua:26",
+      "content/quests/qeynos2/Camlend_Serbold.lua:40"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also raises Antonius Bayle, which the wiki lists only for the cleric note.",
+     "cites": [
+      "content/quests/qeynos2/Camlend_Serbold.lua:47",
+      "wiki:Guild_Summons_-_Temple_of_Life_Paladin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test 'trades' and 'second book' before the faction branch: make line 20 skip them.",
+     "file": "content/quests/qeynos2/Camlend_Serbold.lua",
+     "code": "elseif(fac <= 3 and not e.message:findi(\"trades\") and not e.message:findi(\"second book\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos2/Davloran_Girionlis",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Lightbringer newbie armor and a blade for paladins. The blade and six of seven pieces work; the armguards can't be made. Remove it.",
+   "verified": [
+    "Davloran_Girionlis (npc 2043) spawns: spawn2 15171",
+    "Kit 17266 and molds 22610-22616 come from his replies; kit recipes 9976-9982 match his component lists and every component has a source",
+    "Forge recipes 9983-9988 make helm, bracer, boots, greaves, gauntlets and breastplate",
+    "2x Wisp Essence 27399 + 2x Flawless Gnoll Hides 27417 -> Rodcet Nife Defenders Blade 27490: line 42",
+    "Wrong items are returned: line 52",
+    "Era: the wiki marks Flawless Gnoll Hides, an item of this quest, 'not classic'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "No forge recipe uses the Lightbringers Armguards Material, so the armguards (27346) can't be made.",
+     "cites": [
+      "items:27448",
+      "items:27346",
+      "content/quests/qeynos2/Davloran_Girionlis.lua:17"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the gnoll hides 'not classic' and has no page for the NPC or the armor.",
+     "cites": [
+      "wiki:Flawless_Gnoll_Hides",
+      "content/quests/qeynos2/Davloran_Girionlis.lua:42"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. Camlend_Serbold.lua:40 sends new paladins to him, so cut that sentence too.",
+     "file": "content/quests/qeynos2/Davloran_Girionlis.lua"
+    },
+    {
+     "text": "If it is kept, add the armguards recipe, like the other six.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, must_learn, enabled) VALUES ('Lightbringers Armguards', 63, 0, 0, 1, 0, 0, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 27448, 0, 0, 1, 0, 0), (@r, 22613, 0, 0, 1, 0, 0), (@r, 27346, 1, 0, 0, 0, 0), (@r, 17, 0, 0, 0, 0, 1);"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos2/Exterminator_Wintloag",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin, faction and experience. It works; the wiki has no quest for it.",
+   "verified": [
+    "Exterminator_Wintloag (npc 2099) spawns: spawn2 15227; the hail names the four whiskers",
+    "Rat Whiskers 13071 drop 88% from a_rodent (npc 2010) in qeynos2",
+    "4x 13071 -> 4 silver, 50 exp, 262, 219, 291 up and 230, 223 down: lines 9-18",
+    "Wrong items are returned: line 20"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos2/Filian_Weagleross",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Later era: Prime Healer newbie armor and a mace for clerics. The armor can be made, but this client never sees the mace and the script is faulty. Remove it.",
+   "verified": [
+    "Filian_Weagleross (npc 2042) spawns: spawn2 15170",
+    "Kit 17267 and molds 22610-22616 come from his replies; kit recipes 9948-9954 and forge recipes 9941-9947 make all seven pieces (27351-27357), and every component has a source",
+    "Rations 27498 -> Scout_Malityn (npc 17028, spawn2 12556) -> report 27420: Scout_Malityn.lua:10",
+    "27420 -> Prime Healers Mace 119464: line 41",
+    "Era: the mace's id is above 65535, and the wiki marks Perfect Gnoll Skin, which he asks for, 'not classic'"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the reward, item 119464, has an id above 65535, so this client never sees it.",
+     "cites": [
+      "content/quests/qeynos2/Filian_Weagleross.lua:43",
+      "items:119464"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The report is returned before it is checked, so the player keeps it and can repeat the 5000 experience and the factions without end.",
+     "cites": [
+      "content/quests/qeynos2/Filian_Weagleross.lua:40",
+      "content/quests/qeynos2/Filian_Weagleross.lua:41"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for a Perfect Gnoll Skin and two Severed Gnoll Paws as well, but takes only the report.",
+     "cites": [
+      "content/quests/qeynos2/Filian_Weagleross.lua:33",
+      "content/quests/qeynos2/Filian_Weagleross.lua:41"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Two ingredients have other names in his text: the recipes need a Greater Cat Tooth and a Matted Greater Cat Pelt, not a Lion Tooth and a Matted Lion Pelt.",
+     "cites": [
+      "content/quests/qeynos2/Filian_Weagleross.lua:27",
+      "content/quests/qeynos2/Filian_Weagleross.lua:30",
+      "items:9917",
+      "items:9913"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The reward lowers Priests of Life, his own side, and raises Kobolds of Fire Pit.",
+     "cites": [
+      "content/quests/qeynos2/Filian_Weagleross.lua:48",
+      "content/quests/qeynos2/Filian_Weagleross.lua:49",
+      "faction_list:341",
+      "faction_list:282"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete this script and the hand-in in blackburrow/Scout_Malityn.lua:10-20.",
+     "file": "content/quests/qeynos2/Filian_Weagleross.lua"
+    },
+    {
+     "text": "If it is kept, check before returning; the mace still needs an item id below 65536 (replaces lines 40 to 51).",
+     "file": "content/quests/qeynos2/Filian_Weagleross.lua",
+     "code": "\tif(item_lib.check_turn_in(e.trade, {item1 = 27420, item2 = 27421})) then\n\t\te.self:Say(\"You have done well on this day! Take this weapon and use it in the name of the Prime Healer!\");\n\t\te.other:SummonItem(119464); -- needs a copy with an id below 65536\n\t\te.other:Ding();\n\t\te.other:Faction(219,30,0);\n\t\te.other:Faction(221,-30,0);\n\t\te.other:Faction(262,30,0);\n\t\te.other:Faction(341,30,0);\n\t\te.other:AddEXP(5000);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos2/Ghil_Starn",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "First step of the wiki quest The Package: Ghil gives the package and Den takes it, but Ghil doesn't check faction.",
+   "verified": [
+    "Ghil_Starn (npc 2084) spawns: spawn2 15212",
+    "His text leads from the hail over [Denny-boy] to [package] -> Package for Den 13784, Ghil_Starn.lua:8-10",
+    "Den_Magason (npc 1153, spawn2 223974) takes 13784: Den_Magason.lua:33; the same five factions as on the wiki",
+    "Not judged here: Den has no hand-in for the pelts he then asks for, and Ghil none for Den's note. That belongs to wiki:The_Package"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for Amiable or better. Ghil gives the package to anyone.",
+     "cites": [
+      "content/quests/qeynos2/Ghil_Starn.lua:8",
+      "wiki:The_Package"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the quest for rogues; the script has no class check.",
+     "cites": [
+      "content/quests/qeynos2/Ghil_Starn.lua:8",
+      "wiki:The_Package"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check faction before giving the package (replaces line 8 to 11).",
+     "file": "content/quests/qeynos2/Ghil_Starn.lua",
+     "code": "\telseif(e.message:findi(\"package\")) then\n\t\tif(e.other:GetFaction(e.self) <= 4) then -- amiable or better\n\t\t\te.self:Say(\"I need someone to take this package to Den. He'll make sure it goes out on the next ship to Odus. I owe him a small favor, too.. So when you meet up with him, I need you to do whatever you can to help him out. Do a good job.\");\n\t\t\te.other:SummonItem(13784); -- Package for Den\n\t\telse\n\t\t\te.self:Say(\"I don't know you well enough for that.\"); -- the real refusal is not on the wiki\n\t\tend\n\tend"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos2/Gibson_Galliway",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Gibson's lost ring, set in the Legacy of Ykesha zones. It can't be done, because the ring's owner is in Hate's Fury. Remove it.",
+   "verified": [
+    "Gibson_Galliway (npc 2050) spawns: spawn2 15178",
+    "Ring 55006 drops only from #Ralo_the_Black (npc 228000), whose spawn2 2937 is in hatesfury, a zone this client doesn't have",
+    "55006 -> Galliways' Ring of Good Fortune 55026: line 24",
+    "Era: his text is about Broken Skull Island, the mines of Nadox and the ship Hate's Fury"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Later era: Ralo the Black is in hatesfury, which is not in the Trilogy world, so the ring can't be obtained.",
+     "cites": [
+      "spawn2:2937",
+      "items:55006",
+      "content/quests/qeynos2/Gibson_Galliway.lua:17"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. He stays a plain NPC.",
+     "file": "content/quests/qeynos2/Gibson_Galliway.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Circle_of_Unseen_Hands",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting napkin gives the Second Hand Tunic, faction and experience.",
+   "verified": [
+    "Human and half-elf rogues start in qeynos2 with Napkin From Crow's 18708 (starting_items 45); its text exists (books rogue01)",
+    "Hanns_Krieghor (npc 2074) spawns: spawn2 15202",
+    "18708 -> Second Hand Tunic 13501, 100 exp, 223, 230, 273 up and 262 down, Hanns_Krieghor.lua:45-54",
+    "Wrong items are returned: line 65"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says Merchants of Qeynos gets better; the script lowers it. Hanns' own faction row counts the Merchants as opponents, which supports the script.",
+     "cites": [
+      "content/quests/qeynos2/Hanns_Krieghor.lua:50",
+      "npc_faction_entries:20065/291",
+      "wiki:Guild_Summons_-_Circle_of_Unseen_Hands"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

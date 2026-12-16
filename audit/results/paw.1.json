@@ -1,0 +1,57 @@
+{
+ "zone": "paw",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:paw/#Gillamina_Garstobidokis",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "ERA_MISMATCH"
+   ],
+   "summary": "Orb hand-in from a later elemental version of Splitpaw. Nothing of it works here and the reward can't be used by this client.",
+   "verified": [
+    "No npc_types row is called Gillamina Garstobidokis and no script spawns her",
+    "Orbs 55992, 55993 and 55994 have no source; 55995 drops only from air elementals that never spawn (such as npc 170010)",
+    "Reward Elemental Stone 71271 has an id above 65535 and requires level 65; the cap here is 60",
+    "Her text and the elemental scripts of this zone describe a Splitpaw overrun by elementals; the zone spawns gnolls, and no elemental NPC exists in the 18000 range"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The NPC does not exist in the database, so the script never runs.",
+     "cites": [
+      "content/quests/paw/#Gillamina_Garstobidokis.lua:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Three of the four orbs have no source, and the fourth drops only from NPCs that never spawn.",
+     "cites": [
+      "content/quests/paw/#Gillamina_Garstobidokis.lua:16",
+      "items:55992",
+      "items:55993",
+      "items:55994",
+      "items:55995"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The reward id 71271 is above 65535, so the Trilogy client never sees it, and it requires level 65. The script should be removed together with the other leftovers of this event (#Retharg, the four elemental masters, the elemental scripts, #a_gnoll_prisoner).",
+     "cites": [
+      "content/quests/paw/#Gillamina_Garstobidokis.lua:18",
+      "items:71271",
+      "server/zone/trilogy_client.cpp:8055",
+      "content/quests/paw/#Retharg.lua:4"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,268 @@
+{
+ "zone": "kurn",
+ "long_name": "Kurn's Tower",
+ "zone_id": 97,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 1,
+  "scripts": 1,
+  "scripts_by_kind": {
+   "handin": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Mirgon_Dower's_Head",
+   "bucket": "MATCHED",
+   "title": "Mirgon Dower's Head",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Mirgon_Dower's_Head",
+   "wiki_revision": 402589,
+   "start_zones": [
+    "kurn"
+   ],
+   "start_zone_source": "page_category",
+   "secondary_zones": [
+    "overthere"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Burynai Forager",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "kurn"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Galdon Vok Nir",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A skeletal cook",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kurn"
+     ],
+     "wiki_zones": [
+      "kurn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An undead jester",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kurn"
+     ],
+     "wiki_zones": [
+      "kurn"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Dusty Sealed Canopic",
+     "db_ids": [
+      12394,
+      12395
+     ]
+    },
+    {
+     "name": "A Glowing Skull",
+     "db_ids": [
+      12401
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "The Skull of Torture",
+     "db_ids": [
+      59526
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Dried Tongue",
+     "db_ids": [
+      12399
+     ]
+    },
+    {
+     "name": "Hollow Skull (Skull of the Tower Cook)",
+     "db_ids": []
+    },
+    {
+     "name": "Preserved Eye (Left)",
+     "db_ids": []
+    },
+    {
+     "name": "Preserved Eye (Right)",
+     "db_ids": []
+    },
+    {
+     "name": "Tattered Scroll",
+     "db_ids": [
+      18219
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "A Dusty Sealed Canopic"
+   ],
+   "scripts": [
+    {
+     "path": "kurn/a_skeletal_cook.pl",
+     "npc": "a skeletal cook",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 8,
+       "requires": [
+        {
+         "id": 12401,
+         "name": "Glowing Skull",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 59526,
+         "name": "The Skull of Torture"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Glowing Skull drops and the cook trades it for The Skull of Torture, but he attacks every player on sight, which gets in the way of the hand-in."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "overthere/Galdon_Vok_Nir.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Burynai Forager"
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Illusion:_Iksar_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "kurn/a_skeletal_cook.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a skeletal cook",
+   "npcs": [
+    {
+     "id": 97062,
+     "name": "a_skeletal_cook",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12401,
+     59526
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::me": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Mirgon_Dower's_Head"
+   ]
+  }
+ ]
+}

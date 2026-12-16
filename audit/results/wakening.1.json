@@ -1,0 +1,546 @@
+{
+ "zone": "wakening",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Crest_of_the_Unicorn_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:growthplane",
+    "CROSS_ZONE:mischiefplane"
+   ],
+   "summary": "The horn still gives the crest, but the quest giver Lady Gelistial has no script and says nothing.",
+   "verified": [
+    "Lady_Gelistial (119084) spawns: spawn2 30515, no script in content/quests",
+    "Prince_Thirneg (127096) spawns: spawn2 27588; answers 'Lady Gelistial' and 'Lithiniath'",
+    "Lithiniath (126222) spawns: spawn2 227476, drops Lithiniaths Horn 22856 at 100%",
+    "a_white_stallion (126312) spawns: spawn2 227426; 22856 -> Crest of the Unicorn 24869, a_white_stallion.lua:18-20",
+    "The stallion leaves with depop_with_timer and white Lithiniath 126612 appears; other items come back"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Lady Gelistial starts the quest on the wiki, but there is no script for her. The player is never sent to Prince Thirneg or told about Lithiniath.",
+     "cites": [
+      "npc_types:119084",
+      "spawn2:30515",
+      "wiki:Crest_of_the_Unicorn_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "White Lithiniath shouts his farewell on the wiki; the script uses Say.",
+     "cites": [
+      "content/quests/mischiefplane/#Lithiniath.lua:7",
+      "wiki:Crest_of_the_Unicorn_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Lady Gelistial's dialogue (text from the wiki).",
+     "file": "content/quests/wakening/Lady_Gelistial.pl",
+     "new": true,
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::emote(\"nods towards Pharos and a soft gentle voice whispers in your mind as if carried by the breeze passing through the gentle grove. 'You tread upon the sacred ground of Tunare. I am the Lady Gelistial, baroness of the Tunarean Unicorns. Are you a friend of the Tunarean Court?'\");\n  }\n  elsif ($text=~/prince thirneg/i) {\n    quest::say(\"Prince Thirneg is the ruler of the Tunarean Court. He resides in the Plane of Growth where he is constant contact with the all mother herself.\");\n  }\n  elsif ($text=~/lithiniath/i) {\n    quest::say(\"Lithiniath was once a proud and noble Unicorn until he stumbled upon the realm of Fizzlethorpe Bristlebane. The lord of mischief twisted the magical nature of Lithiniath. The once noble unicorns fur grew blacker as delusions clouded his mind and madness follows where he treads.\");\n  }\n  elsif ($text=~/friend/i) {\n    quest::say(\"Be wary of the black unicorns then my friend. All unicorns once inspired dreams and fascination in mortals but the lineage of Lithiniath has been twisted and now inspire delusions and madness. If my duties here were not so pressing I would seek the wisdom of Prince Thirneg in finding a cure for the cursed bloodline of Lithiniath.\");\n  }\n}\n\nsub EVENT_ITEM {\n  plugin::return_items(\\%itemcount);\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crest_of_the_Faerie_Dragons_Quest",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [],
+   "summary": "The helm gives the crest, but a player below amiable with the Tunarean Court loses the helm.",
+   "verified": [
+    "#Lord_Gossimerwind (119155) spawns: spawn2 30579, 100%; MED: its height (z -135) was not checked against the terrain",
+    "#a_storm_giant_foreman (119159) spawns: spawn2 30403, 30407, 30408, 30410; drops Kromzek Foreman Helm 24873 at 100%",
+    "24873 -> Crest of the Faerie Dragons 24868, faction 449 +30, exp: #Lord_Gossimerwind.pl:20-25",
+    "Amiable or better is needed and a ranger or druid starts at 0. Shamus gives +10 for each four picks and can be repeated, so the gate can be met"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below amiable who hands in anything, the helm included, loses it: the faction branch has no return_items.",
+     "cites": [
+      "content/quests/wakening/#Lord_Gossimerwind.pl:33",
+      "content/quests/wakening/#Lord_Gossimerwind.pl:35",
+      "items:24873"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He is always up, with a 10 minute respawn at a spot of his own. On the wiki he is a rare spawn in place of a faerie dragon.",
+     "cites": [
+      "spawn2:30579",
+      "spawnentry:118281/119155",
+      "wiki:Lord_Gossimerwind"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The line for the hand-in is made up; the wiki has the original.",
+     "cites": [
+      "content/quests/wakening/#Lord_Gossimerwind.pl:22",
+      "wiki:Crest_of_the_Faerie_Dragons_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the faction branch too.",
+     "file": "content/quests/wakening/#Lord_Gossimerwind.pl",
+     "code": "    quest::say(\"I will not aid someone who is not a friend of the Tunarean Court.\");\n    plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crest_of_the_Drixie_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cobaltscar"
+   ],
+   "summary": "Lord Prismwing never spawns, so nobody can take the remains or give the crest.",
+   "verified": [
+    "#Lord_Prismwing (119156) is in no spawngroup and no script spawns it",
+    "#Yvolcarn (117014) spawns: spawn2 26191, 26216, 26223; drops Drixie Remains 24876 at about 86%",
+    "24876 -> Crest of the Drixie 24867, faction 449 +30: #Lord_Prismwing.pl:20-25, would work if he spawned",
+    "His placeholders, the drixie thanes (119082, 119083, 119090), spawn in groups 118206, 118208, 118222 and 118247",
+    "Amiable or better is needed and a ranger or druid starts at 0. Shamus gives +10 for each four picks and can be repeated, so the gate can be met"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Lord Prismwing is not in any spawn group and no script spawns him. The wiki says he appears in place of a drixie thane.",
+     "cites": [
+      "npc_types:119156",
+      "spawnentry:118206/119156 absent",
+      "wiki:Lord_Prismwing"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below amiable who hands in anything, the no drop Drixie Remains included, loses it: the faction branch has no return_items.",
+     "cites": [
+      "content/quests/wakening/#Lord_Prismwing.pl:33",
+      "content/quests/wakening/#Lord_Prismwing.pl:35",
+      "items:24876"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The line for the hand-in is made up; the wiki has the original.",
+     "cites": [
+      "content/quests/wakening/#Lord_Prismwing.pl:22",
+      "wiki:Crest_of_the_Drixie_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let him spawn in place of a drixie thane. The wiki only calls him rare; 10% is a choice, not a known value.",
+     "sql": "UPDATE spawnentry SET chance = 90 WHERE spawngroupID IN (118206, 118208, 118247) AND npcID IN (119082, 119083, 119090);\nUPDATE spawnentry SET chance = 45 WHERE spawngroupID = 118222 AND npcID IN (119083, 119090);\nINSERT INTO spawnentry (spawngroupID, npcID, chance, condition_value_filter) VALUES (118206, 119156, 10, 1), (118208, 119156, 10, 1), (118222, 119156, 10, 1), (118247, 119156, 10, 1);"
+    },
+    {
+     "text": "Return the items in the faction branch too.",
+     "file": "content/quests/wakening/#Lord_Prismwing.pl",
+     "code": "    quest::say(\"I will not aid someone who is not a friend of the Tunarean Court.\");\n    plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Living_Granite",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The four blocks give the pick, experience and the right factions.",
+   "verified": [
+    "#a_storm_giant_architect (119138) spawns: spawn2 30409, 34%; the other entries are laborers that can be killed",
+    "hail -> 'make myself useful' -> asks for four blocks: #a_storm_giant_architect.pl:5-10",
+    "Block of Living Granite 24872 drops at about 9% from geonid shamans (119016, 119025, 119075) and Phenocryst (119024)",
+    "4x 24872 -> Gigantic Kromzek Pick 24877, 25000 exp: lines 14-17",
+    "Factions 448, 419, 429 better and 430 worse, as on the wiki",
+    "Pick is 21 damage, 41 delay, 2H slashing, as on the wiki; wrong items come back"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Crest_of_the_Sifaye_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The scope gives the crest, but a player below amiable with the Tunarean Court loses the scope.",
+   "verified": [
+    "Countess_Silveana (119091) spawns: spawn2 30528, 25%, shared with two knights and a chancellor, as on the wiki",
+    "#a_storm_giant_surveyor (119161) spawns: spawn2 30972 at 100%, 30403 at 20%; drops Kromzek Surveyor Scope 30221 at 100%",
+    "hail -> 'court' -> 'giants' works; 30221 -> Crest of the Sifaye 24866, faction 449 +30: Countess_Silveana.pl:24-29",
+    "Amiable or better is needed and a ranger or druid starts at 0. Shamus gives +10 for each four picks and can be repeated, so the gate can be met"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below amiable who hands in anything, the scope included, loses it: the faction branch has no return_items.",
+     "cites": [
+      "content/quests/wakening/Countess_Silveana.pl:37",
+      "content/quests/wakening/Countess_Silveana.pl:39",
+      "items:30221"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the faction branch too.",
+     "file": "content/quests/wakening/Countess_Silveana.pl",
+     "code": "    quest::say(\"I will not aid someone who is not a friend of the Tunarean Court.\");\n    plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:wakening/Rolandal",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide"
+   ],
+   "summary": "A step of the wiki quest Ralgyn's Promise: Rolandal should explain what he needs when shown the Old Worn Talisman, but he never sees the quest flag and only hands it back.",
+   "verified": [
+    "Rolandal (119104) spawns: spawn2 30569",
+    "Old Worn Talisman 1861 drops from Taskmaster_Abyott (118088) and comes back from Kardakor",
+    "Kardakor sets CircletFalinkan = 1 for npc 119104: greatdivide/Kardakor.pl:26",
+    "npc_types.qglobal is 0 for 119104, so $CircletFalinkan is always empty: server/zone/embparser.cpp:1337",
+    "The talisman isn't lost: Rolandal.pl:46 returns it"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The hand-in on line 40 sits behind $CircletFalinkan == 1, but Rolandal has qglobal 0 and the server never passes him the global. His dialogue and the main hand-in on line 29 fail for the same reason.",
+     "cites": [
+      "content/quests/wakening/Rolandal.pl:23",
+      "content/quests/wakening/Rolandal.pl:40",
+      "npc_types:119104",
+      "server/zone/embparser.cpp:1337"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki asks for warmly, the script for ally. The wiki also says the talisman is not needed and calls that part post-Velious, without a date.",
+     "cites": [
+      "content/quests/wakening/Rolandal.pl:21",
+      "wiki:Ralgyn's_Promise"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Rolandal read quest globals. The audit of Ralgyn's Promise has the same fix for Ralgyn.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id = 119104;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crest_of_the_Fauns_Quest",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "Every step works, but the bag of supplies in Kael stays gone after one player's hand-in until the zone restarts.",
+   "verified": [
+    "Shamus_Aghllsews (119080) spawns: spawn2 30507",
+    "#a_storm_giant_architect (119138) drops Kromzek Architect Blueprints 30222 at 100%",
+    "30222 -> Bag of Crushed Herbs 24860 + Empty Sulfur Collection Bag 17862: Shamus_Aghllsews.pl:18-21",
+    "4x Crystallized Sulfur 16976 in 17862 -> Bag of Sulfur 24861: recipe 8681",
+    "a_bag_of_supplies (113429) spawns: spawn2 30802 at the wiki's spot; 24860 + 24861 -> Pile of Rubble 22855 and Pillar of Flame 1644",
+    "22855 -> Crest of the Fauns 24865: Shamus_Aghllsews.pl:23-25",
+    "MED: the bag is race 127 with body type 66, which has no model. The server allows targeting and trading with it; clicking it in the client was not tested"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "quest::depop() switches off the bag's spawn point, so after one hand-in nobody else can do the step until Kael restarts.",
+     "cites": [
+      "content/quests/kael/a_bag_of_supplies.pl:8",
+      "spawn2:30802",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Pile of Rubble goes to the player directly. On the wiki it appears on the ground as a third bag.",
+     "cites": [
+      "content/quests/kael/a_bag_of_supplies.pl:6",
+      "wiki:Crest_of_the_Fauns_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Keep the respawn timer (1680 s).",
+     "file": "content/quests/kael/a_bag_of_supplies.pl",
+     "code": "    quest::depop_withtimer();"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Friend_of_the_Tunarean_Court",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:mischiefplane",
+    "CROSS_ZONE:growthplane",
+    "CROSS_ZONE:cobaltscar",
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:emeraldjungle",
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:fieldofbone"
+   ],
+   "summary": "The picks give the crest case, but the crests can't be combined, Shamus doesn't take the full case, and two of the six crests can't be obtained.",
+   "verified": [
+    "Shamus_Aghllsews (119080) spawns: spawn2 30507",
+    "Kromrif Laborer Pick 30220 drops at about 33% from the frost giant laborers; 4x 30220 -> Empty Crest Case 17865: Shamus_Aghllsews.pl:14-16",
+    "Crests 24865, 24866, 24868 and 24869 can be obtained; 24864 and 24867 can't",
+    "Case of Tunarean Crests 1095 and Tunarean Signet Ring 8950 exist, but no recipe, script or drop gives them",
+    "No row in tradeskill_recipe_entries has 17865, 1095 or a crest"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "There is no recipe for the six crests in the Empty Crest Case, so the Case of Tunarean Crests can't be made.",
+     "cites": [
+      "items:17865",
+      "items:1095",
+      "wiki:Friend_of_the_Tunarean_Court"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Shamus has no hand-in for the Case of Tunarean Crests and nothing gives the Tunarean Signet Ring.",
+     "cites": [
+      "content/quests/wakening/Shamus_Aghllsews.pl:23",
+      "items:8950"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Crest of the Wood Nymphs and Crest of the Drixie can't be obtained: Eysa has no quest and Lord Prismwing never spawns. See those two quests.",
+     "cites": [
+      "items:24864",
+      "items:24867",
+      "npc_types:119156"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the recipe. Tradeskill 75, nofail and replace_container are copied from recipe 8681, the other step of this chain.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('case of tunarean crests', 75, 0, 0, 1, 1, 'Friend of the Tunarean Court', 1);\nSET @r = LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES\n(@r, 17865, 0, 0, 0, 0, 1),\n(@r, 24864, 0, 0, 1, 0, 0),\n(@r, 24865, 0, 0, 1, 0, 0),\n(@r, 24866, 0, 0, 1, 0, 0),\n(@r, 24867, 0, 0, 1, 0, 0),\n(@r, 24868, 0, 0, 1, 0, 0),\n(@r, 24869, 0, 0, 1, 0, 0),\n(@r, 1095, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Take the case and give the ring: put this before the final else. Experience and faction follow at the end of the sub. The wiki doesn't record his words, so the line is new text.",
+     "file": "content/quests/wakening/Shamus_Aghllsews.pl",
+     "code": "  elsif (plugin::check_handin(\\%itemcount, 1095 => 1)) {\n    quest::say(\"All houses of the Tunarean Court speak for you, $name. Wear this ring as a friend of the court.\");\n    quest::summonitem(8950); # Tunarean Signet Ring\n  }"
+    },
+    {
+     "text": "Make the two missing crests obtainable: apply the fixes of Crest of the Wood Nymphs (recipe, forage, Eysa's script) and this spawn for Lord Prismwing. The 10% is a choice; the wiki only says rare. Run it once, it is also in Crest of the Drixie.",
+     "sql": "UPDATE spawnentry SET chance = 90 WHERE spawngroupID IN (118206, 118208, 118247) AND npcID IN (119082, 119083, 119090);\nUPDATE spawnentry SET chance = 45 WHERE spawngroupID = 118222 AND npcID IN (119083, 119090);\nINSERT INTO spawnentry (spawngroupID, npcID, chance, condition_value_filter) VALUES (118206, 119156, 10, 1), (118208, 119156, 10, 1), (118222, 119156, 10, 1), (118247, 119156, 10, 1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crest_of_the_Wood_Nymphs_Quest",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:emeraldjungle",
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:fieldofbone"
+   ],
+   "summary": "Eysa Florawhisper only answers a hail: she gives no seed bag and takes no seeds, and the recipe and two of the seeds are missing too.",
+   "verified": [
+    "Eysa_Florawhisper (119081) spawns: spawn2 30508",
+    "Her script has a hail and the hand-in of Emil's Report (29067), nothing for this quest",
+    "Items 17864, 24863 and 24864 exist, with no source",
+    "Foraged: Misty Acorn 16496 (misty), Emerald Orange 12767 (emeraldjungle), Bag of Caynar Nuts 14938 (tox), Ripened Heartfruit 20464 (gfaydark), Rathe Berries 14951 (lakerathe), Marr Cherries 14969 (oot)",
+    "Vineclinger Berries 19100 and Flarefire Seeds 12771 exist, but have no forage row, drop or script"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Eysa asks 'Are you a friend of the court?' and has no answer to it. Nothing gives the Empty Seed Collection Bag and nothing takes the Bag of Seeds.",
+     "cites": [
+      "content/quests/wakening/Eysa_Florawhisper.pl:6",
+      "content/quests/wakening/Eysa_Florawhisper.pl:17",
+      "items:17864",
+      "items:24864"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Two of the eight seeds can't be obtained. The wiki has Vineclinger Berries foraged in Butcherblock and East Karana, and Flarefire Seeds in the Field of Bone.",
+     "cites": [
+      "items:19100",
+      "items:12771",
+      "wiki:Vineclinger_Berries",
+      "wiki:Flarefire_Seeds"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "There is no recipe for the Bag of Seeds in the Empty Seed Collection Bag.",
+     "cites": [
+      "items:24863",
+      "wiki:Crest_of_the_Wood_Nymphs_Quest"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Eysa leaves with quest::depop() after the hand-in of Emil's Report, which switches off her spawn point until the zone restarts.",
+     "cites": [
+      "content/quests/wakening/Eysa_Florawhisper.pl:21",
+      "spawn2:30508",
+      "server/zone/spawn2.cpp:357"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_SAY with this (text from the wiki).",
+     "file": "content/quests/wakening/Eysa_Florawhisper.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::say(\"A pleasure to meet you, $name. I am Countess Eysa Florawhisper of the Tunarean Court. Are you a friend of the court?\");\n  }\n  elsif ($text=~/gather/i) {\n    quest::say(\"I seek the following fruits and seeds. A misty acorn, emerald orange, bag of caynar nuts, vineclinger berries, ripened heartfruit, rathe berries, marr cherries, and flarefire seeds.\");\n    quest::summonitem(17864); # Empty Seed Collection Bag\n  }\n  elsif ($text=~/friend/i) {\n    quest::say(\"You appear to be a creature that has seen many foreign lands. There are a number of fruits and seeds that I desire in order to plant them and preserve their species here in the wakening land. I will provide a bag for you that will preserve the seeds until they can be returned to me. Will you gather seeds for me?\");\n  }\n}\n"
+    },
+    {
+     "text": "In EVENT_ITEM, put this before the else. Crest, text and faction +20 are from the wiki; it gives no experience amount, 35000 is what Shamus gives for his steps.",
+     "file": "content/quests/wakening/Eysa_Florawhisper.pl",
+     "code": "  elsif (plugin::check_handin(\\%itemcount, 24863 => 1)) { # Bag of Seeds\n    quest::say(\"Ohhhh! You're the sweetest, $name. The nymphs of the Tunarean Court recognize you as a friend of our kind and our botanical brethren.\");\n    quest::summonitem(24864); # Crest of the Wood Nymphs\n    quest::faction(449, 20); # Tunarean Court\n    quest::ding(); quest::exp(35000);\n  }"
+    },
+    {
+     "text": "Delete quest::depop() on line 21, or use this. The audit of Emil's Report has the same fix.",
+     "file": "content/quests/wakening/Eysa_Florawhisper.pl",
+     "code": "    quest::depop_withtimer();"
+    },
+    {
+     "text": "Add the two seeds to forage: 68 is butcher, 78 fieldofbone. For East Karana, the wiki's second place for the berries, add a row with its zoneidnumber.",
+     "sql": "INSERT INTO forage (zoneid, Itemid, level, chance) VALUES (68, 19100, 0, 100), (78, 12771, 0, 100);"
+    },
+    {
+     "text": "Add the recipe, modelled on 8681.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('bag of seeds', 75, 0, 0, 1, 1, 'Crest of the Wood Nymphs', 1);\nSET @r = LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES\n(@r, 17864, 0, 0, 0, 0, 1),\n(@r, 16496, 0, 0, 1, 0, 0),\n(@r, 12767, 0, 0, 1, 0, 0),\n(@r, 14938, 0, 0, 1, 0, 0),\n(@r, 19100, 0, 0, 1, 0, 0),\n(@r, 20464, 0, 0, 1, 0, 0),\n(@r, 14951, 0, 0, 1, 0, 0),\n(@r, 14969, 0, 0, 1, 0, 0),\n(@r, 12771, 0, 0, 1, 0, 0),\n(@r, 24863, 1, 0, 0, 0, 0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Faerie_Dragon_Wings",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The storm giant foreman has no script, neither wing drops, and Lord Prismwing never spawns.",
+   "verified": [
+    "#a_storm_giant_foreman (119159) spawns: spawn2 30403, 30407, 30408, 30410; no script for him in content/quests/wakening",
+    "Gossamer Wing 24870 and Prismatic Wing 24871 exist, with no source",
+    "#Lord_Gossimerwind (119155) and #Lord_Prismwing (119156) have loottable 0",
+    "Holgresh Mojo Sticks 24884-24887 exist: 24885 is Frost Shock (water), 24887 is Cast Force (air)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The foreman doesn't answer and has no hand-in.",
+     "cites": [
+      "npc_types:119159",
+      "wiki:Faerie_Dragon_Wings"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Nothing drops the Gossamer Wing or the Prismatic Wing. On the wiki the two lords carry them.",
+     "cites": [
+      "items:24870",
+      "items:24871",
+      "npc_types:119155",
+      "npc_types:119156",
+      "wiki:Lord_Gossimerwind"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Lord Prismwing never spawns (see Crest of the Drixie).",
+     "cites": [
+      "npc_types:119156"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki contradicts itself on the reward: the header says the Air stick, the log of a hand-in says Frost Shock, which is the Water stick.",
+     "cites": [
+      "wiki:Faerie_Dragon_Wings",
+      "items:24885",
+      "items:24887"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the foreman's script. The reward follows the wiki's hand-in log (24885, Frost Shock); use 24887 if the Air stick is chosen. The wiki gives directions but no amounts for the factions, and shows no experience; the amounts are those of Living Granite.",
+     "file": "content/quests/wakening/#a_storm_giant_foreman.pl",
+     "new": true,
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::say(\"Hey there scrawny! I lead the finest team of laborers in all of Kael Drakkel! We've got little use for a weak creature like yourself, but if you want to help us out I've got a task for you.\");\n  }\n  elsif ($text=~/task/i) {\n    quest::say(\"Those pansy dragon would bees in the Tunarean Court have become quite the nuisance lately. The deaths of Lord Gossimerwind and Lord Prismwing would certainly put an end to the nuisance for a time. Bring me their wings as proof of their deaths.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 24870 => 1, 24871 => 1)) {\n    quest::say(\"You've done well. Maybe that foolish court will learn yet that the expansion of Kael can not be impeded.\");\n    quest::summonitem(24885); # Holgresh Mojo Stick (Frost Shock)\n    quest::faction(448, 10);  # Kromzek\n    quest::faction(419, 10);  # Kromrif\n    quest::faction(429, 10);  # King Tormax\n    quest::faction(430, -15); # Claws of Veeshan\n  }\n  else {\n    plugin::return_items(\\%itemcount);\n  }\n}\n"
+    },
+    {
+     "text": "Give both lords their wings. Chances from the wiki: Gossamer Wing 100%, Prismatic Wing 6.8%.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('119155_Lord_Gossimerwind');\nSET @d1 = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d1, 24870, 1, 0, 100);\nINSERT INTO loottable (name) VALUES ('Lord_Gossimerwind');\nSET @t1 = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@t1, @d1, 1, 1, 1, 100);\nUPDATE npc_types SET loottable_id = @t1 WHERE id = 119155;\nINSERT INTO lootdrop (name) VALUES ('119156_Lord_Prismwing');\nSET @d2 = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d2, 24871, 1, 0, 6.8);\nINSERT INTO loottable (name) VALUES ('Lord_Prismwing');\nSET @t2 = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@t2, @d2, 1, 1, 0, 100);\nUPDATE npc_types SET loottable_id = @t2 WHERE id = 119156;"
+    },
+    {
+     "text": "Let Lord Prismwing spawn in place of a drixie thane (same statements as in Crest of the Drixie; run them once).",
+     "sql": "UPDATE spawnentry SET chance = 90 WHERE spawngroupID IN (118206, 118208, 118247) AND npcID IN (119082, 119083, 119090);\nUPDATE spawnentry SET chance = 45 WHERE spawngroupID = 118222 AND npcID IN (119083, 119090);\nINSERT INTO spawnentry (spawngroupID, npcID, chance, condition_value_filter) VALUES (118206, 119156, 10, 1), (118208, 119156, 10, 1), (118222, 119156, 10, 1), (118247, 119156, 10, 1);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Eysa Florawhisper leaves with quest::depop() after the hand-in of Emil's Report, which switches off her spawn point until the zone restarts. The next player with the note finds nobody.",
+   "cites": [
+    "content/quests/wakening/Eysa_Florawhisper.pl:21",
+    "spawn2:30508",
+    "server/zone/spawn2.cpp:357"
+   ]
+  }
+ ]
+}

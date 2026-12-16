@@ -1,0 +1,635 @@
+{
+ "zone": "grobb",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Hukulk's_Love",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:neriaka",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing.",
+   "verified": [
+    "Hukulk (npc 52036) spawns: spawn2 5907; Lynuga 46028, Guard Lumpin 40067 and Ratraz 42002 spawn too",
+    "12201 + 12202 -> Helm of Hukulk 3316, factions 308/235 better, 261/222 worse, 250 exp: grobb/Hukulk.lua:49-57",
+    "Item 12201's lore text is \"Lumpin's Head\", 12200's is \"Ratraz's Head\": the script asks for the right one",
+    "12201 is only in lootdrop 19568 (Rungupp, npcs 38023 and 38134)",
+    "Happy Love Bracers 12202 drop from Ratraz at 13%: loottable 4893",
+    "Helm 3316 matches the wiki's stats",
+    "Wrong items are returned: Hukulk.lua:59"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Guard Lumpin doesn't drop his head: his loot table has weapons only. Lumpin's head 12201 and Ratraz's head 12200 are both on Rungupp in Toxxulia Forest (33% and 34%), where no text sends the player.",
+     "cites": [
+      "loottable_entries:88277/88961",
+      "loottable_entries:88277/89052",
+      "lootdrop_entries:19568/12201",
+      "lootdrop_entries:19568/12200",
+      "wiki:Guard_Lumpin"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The trail to Lumpin is missing. Hukulk sends the player to Lynuga, but she has no answer about the love bracers, and Guard Lumpin has no dialogue at all.",
+     "cites": [
+      "content/quests/innothule/Lynuga.lua:11-17",
+      "content/quests/neriaka/Guard_Lumpin.lua:1-9",
+      "wiki:Hukulk's_Love"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki gives amiable as the minimum faction; the script has no check.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:49",
+      "wiki:Hukulk's_Love"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Ratraz drops the bracers at 13%; the wiki says always. He also has no head and no Warclub.",
+     "cites": [
+      "loottable_entries:4893/19569",
+      "wiki:Ratraz"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also has some coin as reward, of unknown amount, and a special reply to a wrong hand-in.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:49-58",
+      "wiki:Hukulk's_Love"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Lumpin and Ratraz their own heads, take both off Rungupp and let Ratraz always drop the bracers. Rungupp's own head stays at the wiki's 35%.",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 19568 AND item_id IN (12200, 12201);\nUPDATE lootdrop_entries SET chance = 100 WHERE lootdrop_id = 19568 AND item_id = 13895;\nUPDATE loottable_entries SET probability = 35 WHERE loottable_id = 4892 AND lootdrop_id = 19568;\nINSERT INTO lootdrop (name) VALUES ('88277_Guard_Lumpin_Head');\nSET @lumpin = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@lumpin, 12201, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (88277, @lumpin, 1, 1, 1, 100);\nINSERT INTO lootdrop (name) VALUES ('4893_Ratraz_Head');\nSET @ratraz = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ratraz, 12200, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (4893, @ratraz, 1, 1, 1, 100);\nUPDATE loottable_entries SET probability = 100 WHERE loottable_id = 4893 AND lootdrop_id = 19569;"
+    },
+    {
+     "text": "Let Lynuga answer about the bracers (text from the wiki). Add this branch after \"collecting\".",
+     "file": "content/quests/innothule/Lynuga.lua",
+     "code": "elseif(e.message:findi(\"love bracer\")) then\n\te.self:Say(\"Happy love bracers! Dem ugly tings! Me gave dem to old flame in Neriak. Him old news now. Me let him keep dem ugly green tings.\");"
+    },
+    {
+     "text": "Give Guard Lumpin his dialogue (text from the wiki).",
+     "file": "content/quests/neriaka/Guard_Lumpin.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hullo citizen. Me am here to guard you so puts away any wepuns.\");\n\telseif(e.message:findi(\"love bracer\")) then\n\t\te.self:Say(\"Hmm... Me seen green bracers on troll named [Ratraz].\");\n\telseif(e.message:findi(\"ratraz\")) then\n\t\te.self:Say(\"Ratraz is dumb troll who werk in dark elf bar. Him tink he smart because dark elves raise him. Tink he know everyting. Him just as stewpid as all us trolls is!\");\n\tend\nend"
+    },
+    {
+     "text": "Ask for amiable in the hand-in at line 49.",
+     "file": "content/quests/grobb/Hukulk.lua",
+     "code": "elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 12201, item2 = 12202})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dark_Ones",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the Muck Stained Tunic, faction and experience.",
+   "verified": [
+    "New troll shamans in Grobb start with note 18791: starting_items 122",
+    "The note opens with the wiki's text: books GRBShmGM01",
+    "Kaglari (npc 52041) spawns: spawn2 5927",
+    "18791 -> tunic 13529, factions 237 +100 and 308 +25, 100 exp: grobb/Kaglari.lua:44-51",
+    "Tunic 13529 matches the wiki: AC 2, shaman, troll",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also lowers Frogloks of Guk by 15, which the wiki doesn't list.",
+     "cites": [
+      "content/quests/grobb/Kaglari.lua:50",
+      "wiki:Guild_Summons_-_Dark_Ones"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Majik_Power",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Works from start to finish, but Kaglari doesn't check for amiable faction.",
+   "verified": [
+    "\"wish majik power\" is offered by the hail reply: grobb/Kaglari.lua:17-20",
+    "2 Bone Chips 13073 + 2 Snake Scales 13070 -> Spell: Burst of Flame 15093, 100 exp: lines 28-35",
+    "Factions 237 and 308 better, 251 worse, as on the wiki: lines 32-34",
+    "Both items are obtainable and are the ones she asks for",
+    "A troll follower of Innoruuk starts at 100 with Dark Ones, which is amiable: faction_list 237"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better (indifferent was refused); the script has no check.",
+     "cites": [
+      "content/quests/grobb/Kaglari.lua:28",
+      "wiki:Majik_Power"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's hand-in line says two Froglok Tadpole Flesh, but its own dialogue and the script say two snake scales.",
+     "cites": [
+      "content/quests/grobb/Kaglari.lua:20",
+      "content/quests/grobb/Kaglari.lua:28",
+      "wiki:Majik_Power"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable in the hand-in at line 28. Items of players below it go back through return_items.",
+     "file": "content/quests/grobb/Kaglari.lua",
+     "code": "if (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13073, item2 = 13073, item3 = 13070, item4 = 13070})) then -- Majik power"
+    }
+   ]
+  },
+  {
+   "id": "wiki:More_Help_for_Innoruuk",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "Works from start to finish, but Kaglari doesn't check for apprehensive faction.",
+   "verified": [
+    "\"help Innoruuk\" is offered by the Majik Power reply and answers the wiki's phrase: grobb/Kaglari.lua:21, 29",
+    "Deathfist Slashed Belt 13916 drops from orc centurions in commons (npcs 21026, 21038) at 14.1%",
+    "13916 -> Spell: Spirit Pouch 15272, 150 exp, factions 237/308 +5, 251 -10: lines 36-43",
+    "Extra belts in the same trade are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires apprehensive or better; the script has no check, so a dubious player gets the reward.",
+     "cites": [
+      "content/quests/grobb/Kaglari.lua:36",
+      "wiki:More_Help_for_Innoruuk"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for apprehensive in the hand-in at line 36.",
+     "file": "content/quests/grobb/Kaglari.lua",
+     "code": "elseif (e.other:GetFaction(e.self) <= 6 and item_lib.check_turn_in(e.trade, {item1 = 13916})) then -- More Help for Innoruuk"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Kugaran",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: Dark Basher newbie armor and two-handed sword for troll shadowknights. The sword hand-in works, but his text doesn't lead to the armor kit and two recipes are described wrong. Remove it.",
+   "verified": [
+    "Kugaran (npc 52106) spawns: spawn2 223341",
+    "19578 + 10299 + 2x 22601 -> sword 61101, 1000 exp: grobb/Kugaran.pl:64-68",
+    "All three hand-in items are obtainable",
+    "Kit 61096 has recipes 9863-9869 and the molds have forge recipes 9871-9877"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the Cracked Helm of the Lifebringer as a newbie armor quest item and not classic, and marks the matching troll shaman quest not classic.",
+     "cites": [
+      "content/quests/grobb/Kugaran.pl:64",
+      "wiki:Cracked_Helm_of_the_Lifebringer",
+      "wiki:Spiritcharmer_Final_Job"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He offers [creating yer own armor], but the script only answers \"creating my own armor\", so a player who repeats his words gets no kit.",
+     "cites": [
+      "content/quests/grobb/Kugaran.pl:7",
+      "content/quests/grobb/Kugaran.pl:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Two instructions name the wrong part: boots need a Kobold Hide, not a Froglok Hide, and greaves a Spiderling Eye, not a Spiderling Leg.",
+     "cites": [
+      "content/quests/grobb/Kugaran.pl:35",
+      "content/quests/grobb/Kugaran.pl:40",
+      "tradeskill_recipe:9865",
+      "tradeskill_recipe:9867"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the later-era quest: delete content/quests/grobb/Kugaran.pl and his spawn.",
+     "sql": "DELETE FROM spawn2 WHERE id = 223341;"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Prashnak",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: Spiritcharmer newbie armor and staff for troll shamans. Both work in full, but the wiki marks the quest \"not classic\". Remove it.",
+   "verified": [
+    "Prashnak (npc 52108) spawns: spawn2 223408",
+    "16166 + 2x 14550 + 22620 -> Staff of the Spiritcharmer 61100, 1000 exp: grobb/Prashnak.pl:68-72",
+    "All three hand-in items are obtainable in nektulos",
+    "Kit 61095 has recipes 9587-9599 that match his instructions; forge recipes 9588-9600 make the armor"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the quest, the staff and the Kobold Talon for the boots as not classic.",
+     "cites": [
+      "content/quests/grobb/Prashnak.pl:68",
+      "wiki:Spiritcharmer_Final_Job",
+      "wiki:Staff_of_the_Spiritcharmer",
+      "wiki:Kobold_Talon"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He only answers full phrases such as \"I am a shaman\", \"what armor\" and \"what job\"; the bracketed words alone do nothing.",
+     "cites": [
+      "content/quests/grobb/Prashnak.pl:16",
+      "content/quests/grobb/Prashnak.pl:20",
+      "content/quests/grobb/Prashnak.pl:60"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the later-era quest: delete content/quests/grobb/Prashnak.pl and his spawn.",
+     "sql": "DELETE FROM spawn2 WHERE id = 223408;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Da_Bashers",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the Mud Covered Tunic, faction and experience.",
+   "verified": [
+    "New troll warriors in Grobb start with note 18790: starting_items 121",
+    "The note opens with the wiki's text: books GRBWarGM01",
+    "Ranjor (npc 52048) spawns: spawn2 5978",
+    "18790 -> tunic 13528, factions 235 +100 and 222 -15, 100 exp: grobb/Ranjor.lua:23-29",
+    "Tunic 13528 matches the wiki: AC 4, warrior, troll",
+    "Wrong items are returned: line 35"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Newbie_Quest:_Troll_Warrior",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works. It is the same quest as Guild Summons - Da Bashers.",
+   "verified": [
+    "New troll warriors in Grobb start with note 18790: starting_items 121",
+    "The note opens with the wiki's text: books GRBWarGM01",
+    "Ranjor (npc 52048) spawns: spawn2 5978",
+    "18790 -> tunic 13528, factions 235 +100 and 222 -15, 100 exp: grobb/Ranjor.lua:23-29",
+    "Tunic 13528 matches the wiki: AC 4, warrior, troll",
+    "Wrong items are returned: line 35"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Ranjor's_Test",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back.",
+   "verified": [
+    "Ranjor (npc 52048) spawns: spawn2 5978",
+    "Hail and \"willin ta test\" work and ask for the wiki's items: grobb/Ranjor.lua:14-17",
+    "The script has two hand-ins, 18790 and 2x 5014 with 2 gold: lines 23, 30",
+    "No script takes Froglok Meat 13409",
+    "Froglok Meat 13409, Froglok Tadpole Flesh 13187 and Rusty Two Handed Battle Axe 5025 exist and are obtainable"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "No hand-in for one Froglok Meat and two Froglok Tadpole Flesh. The items come back and there is no axe, faction or experience.",
+     "cites": [
+      "content/quests/grobb/Ranjor.lua:17",
+      "content/quests/grobb/Ranjor.lua:30",
+      "content/quests/grobb/Ranjor.lua:35",
+      "wiki:Ranjor's_Test"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The quest's reply is on another hand-in, two Rusty Axes and 2 gold, that nothing mentions (judged as repo:grobb/Ranjor).",
+     "cites": [
+      "content/quests/grobb/Ranjor.lua:30-31"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hand-in before line 30, with the wiki's amiable minimum. The wiki gives no amounts: faction follows Kaglari's starter quest, experience her 100.",
+     "file": "content/quests/grobb/Ranjor.lua",
+     "code": "elseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13409, item2 = 13187, item3 = 13187})) then -- Ranjor's Test\n\te.self:Say(\"Raar.. Ranjor gives yous a good weapon...yous bash stuff better now!\");\n\te.other:Ding();\n\te.other:SummonItem(5025); -- Rusty Two Handed Battle Axe\n\te.other:Faction(235,5,0); -- Da Bashers\n\te.other:Faction(222,-5,0); -- Broken Skull Clan\n\te.other:AddEXP(100);"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Ranjor",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client.",
+   "verified": [
+    "2x Rusty Axe 5014 + 2 gold -> one of 94201, 6022, 6025, 7014, 5026: grobb/Ranjor.lua:30-33",
+    "Rusty Axe 5014 is sold in freporte and drops widely",
+    "check_turn_in takes the 2 gold and return_items gives back the rest: content/lua_modules/items.lua",
+    "The wiki lists no quest for the Rusty Axe"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "degrades",
+     "text": "One reward in five is item 94201, above the client's limit of 65535, so the player pays and sees nothing. It is also an NPC weapon: no drop, no playable race. The normal Bronze Warhammer 6022 is already in the list.",
+     "cites": [
+      "content/quests/grobb/Ranjor.lua:33",
+      "items:94201",
+      "server/zone/trilogy_client.cpp:8055"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Nothing in Ranjor's text mentions the axes or the gold, and the script's own comment says the text is unknown.",
+     "cites": [
+      "content/quests/grobb/Ranjor.lua:17",
+      "content/quests/grobb/Ranjor.lua:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take 94201 out of the random reward. If the trade isn't wanted, replace the whole branch with the Ranjor's Test hand-in instead.",
+     "file": "content/quests/grobb/Ranjor.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(6022,6025,7014,5026));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Innoruuk_Recommendation",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:freporte",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script.",
+   "verified": [
+    "Savarixsa_Zexus (npc 52055) spawns: spawn2 5993, and gives note 18148: grobb/Savarixsa_Zexus.lua:4-6",
+    "The note is addressed to Perrir and opens: books declrtoperrir",
+    "No script takes 18148",
+    "Perrir_Zexus (npc 42081) spawns: spawn2 14809, and takes only 14550 and 18756: neriakc/Perrir_Zexus.pl:31-56",
+    "Saxarivza_Zaxun (npc 10040) spawns in freporte (50%, spawn2 6895) without a script",
+    "Leatherfoot Raider Skullcap 13113 drops in nektulos (npc 25039, 44%)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Perrir Zexus has no hand-in for the note 18148: he returns it, so there is no reply, faction or experience.",
+     "cites": [
+      "content/quests/neriakc/Perrir_Zexus.pl:30-57",
+      "content/quests/grobb/Savarixsa_Zexus.lua:6",
+      "items:18148"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Perrir has no hand-in for the Leatherfoot Raider Skullcap, the second half of the quest.",
+     "cites": [
+      "content/quests/neriakc/Perrir_Zexus.pl:30-57",
+      "items:13113",
+      "wiki:Innoruuk_Recommendation"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Saxarivza Zaxun, the wiki's other giver in East Freeport, has no script.",
+     "cites": [
+      "npc_types:10040",
+      "spawn2:6895",
+      "wiki:Innoruuk_Recommendation"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki asks for dubious or better. Players below that are attacked by these NPCs, so a check would change little.",
+     "cites": [
+      "content/quests/grobb/Savarixsa_Zexus.lua:4",
+      "server/zone/aggro.cpp:526-534"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add both hand-ins to Perrir's EVENT_ITEM before return_items. Factions are from the wiki. The wiki gives no experience or coin amounts: 100 exp follows his own note hand-in, and the coin has to be chosen. Its small Primordial Malice change for the skullcap has no amount and is left out.",
+     "file": "content/quests/neriakc/Perrir_Zexus.pl",
+     "code": "\tif(plugin::check_handin(\\%itemcount, 18148 => 1)) { #Note of Recommendation\n\t\tquest::say(\"$name eh? My sister has a keen perception for seeing into a person's soul. You may store an abundance of hate but hate can be devoted to different ideals. Prove to me your devotion to our Lord Innoruuk by bringing me the skullcap of a Leatherfoot Raider who has invaded our forest. Go, $name, and do as I have requested.\");\n\t\tquest::ding();\n\t\tquest::faction(340, 200); #Priests of Innoruuk\n\t\tquest::faction(278, 30); #King Naythox Thex\n\t\tquest::faction(362, -70); #Priests of Marr\n\t\tquest::faction(226, -50); #Clerics of Tunare\n\t\tquest::faction(341, -30); #Priests of Life\n\t\tquest::faction(1522, -800); #Primordial Malice\n\t\tquest::exp(100);\n\t}\n\tif(plugin::check_handin(\\%itemcount, 13113 => 1)) { #Leatherfoot Raider Skullcap\n\t\tquest::say(\"Fine work, $name! You are well on your way to reaping the rewards of the Spires of Innoruuk.\");\n\t\tquest::ding();\n\t\tquest::faction(340, 10); #Priests of Innoruuk\n\t\tquest::faction(278, 1); #King Naythox Thex\n\t\tquest::faction(362, -3); #Priests of Marr\n\t\tquest::faction(226, -2); #Clerics of Tunare\n\t\tquest::faction(341, -1); #Priests of Life\n\t\tquest::exp(100);\n\t\tquest::givecash(0, 5, 0, 0); #amount unknown: the wiki says minor coin\n\t}"
+    },
+    {
+     "text": "Give Saxarivza Zaxun the same dialogue and note.",
+     "file": "content/quests/freporte/Saxarivza_Zaxun.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Salutations, \" .. e.other:GetName() .. \"! I am here as a favor to my brother, High Priest Perrir. We seek loyal followers of Innoruuk to earn their place among the hierarchy of the Spires. Are you [devoted to Innoruuk]?\");\n\telseif(e.message:findi(\"devoted to innoruuk\")) then\n\t\te.self:Say(\"My brother requests your presence in Neriak at the Spires of Innoruuk. Take this note with you, \" .. e.other:GetName() .. \". It will inform Perrir of who sent you.\");\n\t\te.other:SummonItem(18148); -- Note of Recommendation\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Froglok_Skin_Mask_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Works from start to finish, but one faction change goes to the wrong faction.",
+   "verified": [
+    "Treskar (npc 52060) spawns: spawn2 6045",
+    "hail -> sent by Hukulk -> secret mission all lead on: grobb/Treskar.lua:5-12",
+    "Spore_Guardian (npc 46061) spawns at 7 points in innothule (5% each) and always drops Huge Mushroom Head 12190: loottable 87469",
+    "12190 -> Froglok Skin Mask 2308, 10000 exp: lines 26-34",
+    "Mask 2308 matches the wiki: AC 2, DEX 2, INT 2",
+    "Wrong items are returned: line 56"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The line meant for Green Blood Knights uses 222, so Broken Skull Clan drops twice (-30) and Green Blood Knights (261) never change.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:31",
+      "content/quests/grobb/Treskar.lua:33",
+      "faction_list:261",
+      "wiki:Froglok_Skin_Mask_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says the quest has a faction requirement but not which; the script has no check and says so.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:11",
+      "wiki:Froglok_Skin_Mask_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also gives 2 gold, 1 silver and 3 copper.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:26-34",
+      "wiki:Froglok_Skin_Mask_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the right faction id at line 33.",
+     "file": "content/quests/grobb/Treskar.lua",
+     "code": "e.other:Faction(261,-10,0); \t-- Green Blood Knights (Ogre SK)"
+    },
+    {
+     "text": "Optional: add the wiki's coin after line 34.",
+     "file": "content/quests/grobb/Treskar.lua",
+     "code": "e.other:GiveCash(3, 1, 2, 0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Greenblood_Tunics",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oggok"
+   ],
+   "summary": "Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them.",
+   "verified": [
+    "Treskar (npc 52060) spawns: spawn2 6045",
+    "\"other weak shadowknights\" gets a reply without a task: grobb/Treskar.lua:9-10",
+    "His five hand-ins are for other items: lines 26, 35, 40, 45, 50",
+    "Black Shadow Tunic 12199 is obtainable and can be traded: oggok/Bonlarg.pl:14"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "No hand-in for three Black Shadow Tunics: they come back without reward.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:24-57",
+      "items:12199",
+      "wiki:Greenblood_Tunics"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The reply to \"other weak shadowknights\" leaves out the task: bring the black shadow tunic for a share of the vault.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:10",
+      "wiki:Greenblood_Tunics"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the reply at line 10 with the wiki's, changed to name the count of three, which the wiki only gives in its walkthrough.",
+     "file": "content/quests/grobb/Treskar.lua",
+     "code": "e.self:Say(\"Other shadowknights is ogre shadowknights! They name is Greenbloods. They no match for Nightkeep! We tear arms from ogre bodies. You not as powerful as Treskar so you smash young Greenbloods. You hunt YOUNG members of Greenblood shadowknights. You bring me three black shadow tunics and me share treasures from Nightkeep vault with puny \" .. e.other:GetName() .. \". Go!\");"
+    },
+    {
+     "text": "Add the hand-in before line 55. The wiki says only \"Rusty Weapons\": the list is the one Treskar already uses at line 52. Faction amounts are unknown and follow Hukulk.lua:53-56.",
+     "file": "content/quests/grobb/Treskar.lua",
+     "code": "elseif (item_lib.check_turn_in(e.trade, {item1 = 12199,item2 = 12199,item3 = 12199})) then\n\te.self:Say(\"Hmm... You do good job. You surprise Treskar. Maybe you good after all. Maybe Treskar give you [secret mission]. Maybe not.\");\n\te.other:SummonItem(eq.ChooseRandom(6014, 5023, 6013, 7009, 5013, 5021)); -- Random rusty weapon\n\te.other:Ding();\n\te.other:Faction(308,10,0); -- Shadowknights of Night Keep\n\te.other:Faction(261,-10,0); -- Green Blood Knights\n\te.other:Faction(222,-15,0); -- Broken Skull Clan\n\te.other:Faction(235,10,0); -- Da Bashers\n\te.other:AddEXP(1000);"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Treskar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four small errands in a row (wolf pelts, snake eggs, slashed belts, wolf meat) for starter armor and weapons: all work, and the wiki has no page for them.",
+   "verified": [
+    "[work], [another], [next] and [final] are each offered by the reply before: grobb/Treskar.lua:8, 36, 41, 46",
+    "3x 13782 + 10307 -> Patchwork Tunic 2104: line 35",
+    "2x 13088 -> random Raw-hide piece 2137-2148: line 40",
+    "3x 13916 -> random tarnished weapon: line 45",
+    "2x 13403 + 2x 13070 -> random rusty weapon: line 50",
+    "All items are obtainable and every reward exists below id 65535",
+    "Wrong items are returned: line 56"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for \"ruined wolf hides\"; the item is called Ruined Wolf Pelt.",
+     "cites": [
+      "content/quests/grobb/Treskar.lua:14",
+      "items:13782"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

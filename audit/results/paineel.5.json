@@ -1,0 +1,173 @@
+{
+ "zone": "paineel",
+ "part": 5,
+ "quests": [
+  {
+   "id": "repo:paineel/Shwara_Volerno",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:tox",
+    "CROSS_ZONE:warrens"
+   ],
+   "summary": "Later era: Abattoir Initiate newbie armor and staff for Erudite necromancers. Both work in full, but the set is of the kind the wiki calls \"not classic\".",
+   "verified": [
+    "Shwara_Volerno (npc 75015) spawns: spawn2 22407, chance 100",
+    "Curing Kit 17125 and patterns 11395, 19555, 19557-19561 come from her replies, lines 5-42; recipes 9123-9129 match the components she names",
+    "Components: Silk Thread 16486 (recipe 5926), Woven Widow Silk 20357 and briar snake skins 20354-20356, which drop in tox",
+    "Rikfeer_the_Arcane (npc 101020, spawn2 24625 in warrens) drops parchments 20420 at 100%; 20420 -> rough staff 20358, line 45",
+    "20358 + 20356 + Petrified Eyeball 20402 (a_fading_spectre, npc 38025, spawn2 7389 in tox, 100%) -> staff 20418, line 54",
+    "Faction changes: 265 up, 242, 254, 231 and 233 down; all five exist. Wrong items are returned, line 65",
+    "MED: the era is inferred. Her wiki page lists no quest; the same kit and patterns serve Tilkzog_Mournunder and Yuin_Starchaser, whose wiki pages say 'not classic'"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists no quest for her and doesn't know the armor, the staff 20418 or the parchments. It has only another weapon, Staff of the Abattoir Initiate, from The Fisherman.",
+     "cites": [
+      "wiki:Shwara_Volerno",
+      "wiki:Staff_of_the_Abattoir_Initiate",
+      "wiki:Tilkzog_Mournunder",
+      "wiki:Yuin_Starchaser"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She offers [silk thread] as a keyword in every pattern reply, but nothing answers it.",
+     "cites": [
+      "content/quests/paineel/Shwara_Volerno.pl:16",
+      "content/quests/paineel/Shwara_Volerno.pl:40"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "For a strict 2001 server, delete this script but keep the NPC: she is the necromancer guild master and is on the wiki. If the armor sets are kept, nothing here needs a repair.",
+     "file": "content/quests/paineel/Shwara_Volerno.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:paineel/Translocator_Suroc",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CUSTOM"
+   ],
+   "summary": "Unused script: the translocator was to send key holders into the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.",
+   "verified": [
+    "No npc_types row is named Translocator_Suroc, with or without '#', and no script mentions him",
+    "The hand-in itself would work: key 6378 is returned and the player is moved to 477, 629, -94 in paineel, lines 8-11",
+    "Both lift rocks (doors 2973 and 2974) open with the key 6378 and trigger the lift, door 2946 (doorid 25)",
+    "server/zone/doors.cpp accepts the key when it is held or on the key ring",
+    "Bone Crafted Key 6378 is a starting item and is given by the entrance guards"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Translocator Suroc has no npc_types row, so he can't be met.",
+     "cites": [
+      "content/quests/paineel/Translocator_Suroc.pl:8",
+      "doors:2973",
+      "doors:2974",
+      "doors:2946"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Any item other than the key would be kept: there is no return_items.",
+     "cites": [
+      "content/quests/paineel/Translocator_Suroc.pl:7"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete content/quests/paineel/Translocator_Suroc.pl. The lift does this job. An NPC is only worth adding if the lift turns out not to work in game."
+    }
+   ]
+  },
+  {
+   "id": "repo:paineel/Translocator_Zil",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CUSTOM"
+   ],
+   "summary": "Unused script: the translocator was to send key holders out of the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.",
+   "verified": [
+    "No npc_types row is named Translocator_Zil, with or without '#', and no script mentions him",
+    "The hand-in itself would work: key 6378 is returned and the player is moved to 441, 650, -24 in paineel, lines 8-11",
+    "Both lift rocks (doors 2973 and 2974) open with the key 6378 and trigger the lift, door 2946 (doorid 25)",
+    "server/zone/doors.cpp accepts the key when it is held or on the key ring",
+    "Bone Crafted Key 6378 is a starting item and is given by the entrance guards"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Translocator Zil has no npc_types row, so he can't be met.",
+     "cites": [
+      "content/quests/paineel/Translocator_Zil.pl:8",
+      "doors:2973",
+      "doors:2974",
+      "doors:2946"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Any item other than the key would be kept: there is no return_items.",
+     "cites": [
+      "content/quests/paineel/Translocator_Zil.pl:7"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete content/quests/paineel/Translocator_Zil.pl. The lift does this job. An NPC is only worth adding if the lift turns out not to work in game."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Herb_Shop",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A story told in dialogue, without hand-in or reward on the wiki. All three lines work.",
+   "verified": [
+    "Yvonne_Ani (npc 75081) spawns: spawn2 22474, chance 100",
+    "Hail names the Seekers of the Dark Truth, Yvonne_Ani.pl:2",
+    "'Who are the seekers of the dark truth' leads to [herbs], line 5; 'what herbs' is answered, line 8",
+    "No faction gate in the script",
+    "She sells the herbs: merchantlist 500972, 19 items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She answers only the full questions. Saying just the bracketed words, 'the Seekers of the Dark Truth' or 'herbs', gets no reply.",
+     "cites": [
+      "content/quests/paineel/Yvonne_Ani.pl:5",
+      "content/quests/paineel/Yvonne_Ani.pl:8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: accept the keywords alone. Change the conditions in lines 5 and 8.",
+     "file": "content/quests/paineel/Yvonne_Ani.pl",
+     "code": "if($text=~/seekers of the dark truth/i){\n...\nif($text=~/herbs/i){"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

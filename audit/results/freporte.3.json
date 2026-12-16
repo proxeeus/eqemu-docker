@@ -1,0 +1,655 @@
+{
+ "zone": "freporte",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Guild_Summons_-_Dismal_Rage_Necromancer",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A new human necromancer's note gives the guild robe, experience and faction.",
+   "verified": [
+    "Tattered Note 18742 is given to new human necromancers in freporte (starting_items 77); its text FreeNecGM01 is in books",
+    "Opal_Darkbriar (npc 10094) spawns: spawn2 6949, chance 100",
+    "18742 -> Dark Stained Robe 13562 + 100 exp, freporte/Opal_Darkbriar.lua:10-19; robe stats match the wiki",
+    "Factions 296, 271, 239 and 221 go up, as on the wiki",
+    "Wrong items are returned: line 21"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Opal's welcome text differs from the wiki, and the script also raises Dark Reflection (238).",
+     "cites": [
+      "content/quests/freporte/Opal_Darkbriar.lua:11",
+      "content/quests/freporte/Opal_Darkbriar.lua:17",
+      "wiki:Guild_Summons_-_Dismal_Rage_Necromancer"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Burning_Dead",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:najena",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "The wiki calls this quest unsolved or broken and knows no hand-in for the wand; nothing of it exists here beyond the two parts, which belong to the Red Sash of Order quest.",
+   "verified": [
+    "Opal_Darkbriar (npc 10094) answers only a hail and takes only the tattered note 18742",
+    "Wand of the Burning Dead 13236: no drop, merchant, recipe or script gives it",
+    "Blackened Wand 13237 drops from Priest_Amiaz (npc 36095) in befallen, Blackened Sapphire 13238 from Ekeros (npc 44102) in najena; both spawn",
+    "Reyia_Beslin takes both parts with the Orange Sash: freportw/Reyia_Beslin.lua:41"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The third part, the dialogue and the needed faction are unknown on the wiki, which also doubts that the wand exists there. There is nothing to rebuild the quest from.",
+     "cites": [
+      "wiki:The_Burning_Dead",
+      "wiki:Wand_of_the_Burning_Dead",
+      "items:13236",
+      "content/quests/freporte/Opal_Darkbriar.lua:1"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freporte/Quan_Nektogo",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Dismal Knight armor and the Dismal Rage Long Sword for human shadowknights: both work in full; the wiki has no page for them.",
+   "verified": [
+    "Quan_Nektogo (npc 10125) spawns: spawn2 6979, chance 100",
+    "Gunex_Eklar.pl:12 gives note 19845 -> Mail Assembly Kit 17124, Quan_Nektogo.lua:38-40",
+    "His seven keywords give molds 19631-19637; forge recipes 8614-8620 use them, and East Freeport has forges (object type 17)",
+    "Recipes 10067-10073 in kit 17124 match his instructions and give 19888-19894; pelts and scarab parts all drop",
+    "Raenna_Griff (npc 9118) spawns in freportw and drops head 19934 -> 19923 (Gunex_Eklar.pl:24) -> recipe 10074 -> 19928",
+    "19928 + Giant Rattlesnake Skin 19852 -> Dismal Rage Long Sword 19940: line 33",
+    "Wrong items are returned: line 43"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists no related quests for Quan or Gunex. Nothing found here dates the quest after this client.",
+     "cites": [
+      "wiki:Quan_Nektogo",
+      "wiki:Gunex_Eklar"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Message_Intercept",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "Both hand-ins work, but killing the messenger, which is what the quest asks for, gives no note; only a bottle of milk and Duggin Scumber do.",
+   "verified": [
+    "Raltur_Caliskon (npc 10100) and Sir_Lucan_D`Lere (npc 9018) spawn; [from the Shrine of Innoruuk] triggers Lucan: Sir_Lucan_D-Lere.lua:4",
+    "Mojax_Hikspin (npcs 21050 and 21120) spawns at spawn2 9677 and has loottable 0",
+    "'Hall of Truth' and Bottle of Milk 13087 spawn Duggin_Scumber (npc 21136), who drops Note 18822 at 100%: Mojax_Hikspin.pl:14-27",
+    "18822 -> Lucan: factions 330 and 336 up, 281 and 362 down, 5000 exp: Sir_Lucan_D-Lere.lua:42-49",
+    "18822 -> Raltur: factions 296 and 271 up, 281 down, 5000 exp: Raltur_Caliskon.lua:12-19",
+    "Both return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Mojax drops nothing. The wiki has him always drop the Note, and Lucan only tells the player to stop him. The milk route belongs to the good quest Paladin Message and nothing in this quest mentions it. Trolls, ogres and iksar also start at -750 or worse with his faction, so he may attack instead of talking.",
+     "cites": [
+      "npc_types:21050",
+      "npc_types:21120",
+      "wiki:Mojax_Hikspin",
+      "content/quests/freportw/Sir_Lucan_D-Lere.lua:5",
+      "content/quests/commons/Mojax_Hikspin.pl:20",
+      "faction_list:281"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Lucan pays no coin for the note; the wiki says 10 silver. Raltur pays 2 silver; the wiki lists none.",
+     "cites": [
+      "content/quests/freportw/Sir_Lucan_D-Lere.lua:49",
+      "content/quests/freporte/Raltur_Caliskon.lua:19",
+      "wiki:Message_Intercept"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Mojax drop the note. Loottable 88167 (Duggin's) holds only that note, at 100%, and no coin.",
+     "sql": "UPDATE npc_types SET loottable_id = 88167 WHERE id IN (21050, 21120) AND loottable_id = 0;"
+    },
+    {
+     "text": "Optional: let Lucan pay the 10 silver (from the wiki), after line 49.",
+     "file": "content/quests/freportw/Sir_Lucan_D-Lere.lua",
+     "code": "e.other:GiveCash(0,10,0,0);"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Raltur_Caliskon",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "This hand-in is the last step of the wiki quest Message Intercept, and it works.",
+   "verified": [
+    "Raltur_Caliskon (npc 10100) spawns: spawn2 6955, chance 100",
+    "Note 18822 -> reply, 5000 exp, 2 silver: lines 12-19",
+    "Opal Darkbriar (296) and Dismal Rage (271) go up, Knights of Truth (281) down, as on the wiki",
+    "Note 18822 drops at 100% from Duggin_Scumber (npc 21136), spawned by commons/Mojax_Hikspin.pl:27",
+    "Wrong items are returned: line 21"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He offers a [mission] for shadowknights but doesn't answer the keyword. It leads to the wiki quest The Bayle List, where he asks for the third list; the wiki has none of his text for it.",
+     "cites": [
+      "content/quests/freporte/Raltur_Caliskon.lua:13",
+      "wiki:The_Bayle_List"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freporte/Rigg_Nostra",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Second part of the Coalition rogue quest: the goods can be traded for the blue gem, but the orc who takes the crate attacks the player, and one of Rigg's two keywords doesn't work.",
+   "verified": [
+    "Rigg_Nostra (npc 10128) spawns: spawn2 6982, chance 100; Bent Playing Card 19917 comes from Tovan_Tenlah.lua:9",
+    "Crate 19929 drops at 100% from Grendig (npc 10127, freporte), bundle 19931 at 100% from Jimble_Woodentoe (npc 22014, ecommons); both spawn",
+    "19931 + 19929 -> Large Crate 19930 and spawn of Orc_Centurion 10202, 41 units from Rigg: Rigg_Nostra.lua:14-18",
+    "19930 -> Rough Blue Gem 19918, then depop: 10202.pl:4-8; no other source gives the gem",
+    "Orc: faction 375 gives every race -1000 (scowls below -750), INT 20 is under Aggro:IntAggroThreshold 75, so his level doesn't matter; aggro radius 70",
+    "MED: that he can still be handed the crate rests on the timing in the code (aggro scan every 6 s for a player standing still, 1 s when moving); not tested in game",
+    "Rigg returns wrong items: line 20"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The orc who should take the crate is on the Deathfist Orcs faction and attacks any player he sees within 70 units. Once he fights, the trade is refused. Only a quick hand-in, or one started while hidden, gets through; killing him gives nothing.",
+     "cites": [
+      "npc_types:10202",
+      "npc_faction_entries:17143/375",
+      "faction_list:375",
+      "server/zone/aggro.cpp:546",
+      "server/zone/client_process.cpp:629",
+      "server/zone/client_packet.cpp:15866"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Rigg says [crate of pick heads] but the script tests 'crate of pickhead', so he never tells the player about Grendig at the Freeport Inn.",
+     "cites": [
+      "content/quests/freporte/Rigg_Nostra.lua:2",
+      "content/quests/freporte/Rigg_Nostra.lua:13"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The orc keeps every wrong item: no return_items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/freporte/10202.pl:3"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Rigg's closing line never shows: event_signal calls string.Format, which doesn't exist, and a signal carries no e.other. The orc's own text already sends the player to Tovan.",
+     "cites": [
+      "content/quests/freporte/Rigg_Nostra.lua:24",
+      "server/zone/lua_parser_events.cpp:239"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the quest orc off the Deathfist faction. Nothing but Rigg spawns npc 10202.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 0 WHERE id = 10202;"
+    },
+    {
+     "text": "Accept the keyword as Rigg says it (line 2).",
+     "file": "content/quests/freporte/Rigg_Nostra.lua",
+     "code": "if(e.message:findi(\"crate of pick\")) then"
+    },
+    {
+     "text": "Orc: return other items after the check_handin block.",
+     "file": "content/quests/freporte/10202.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Rigg: fix the closing line (line 24).",
+     "file": "content/quests/freporte/Rigg_Nostra.lua",
+     "code": "e.self:Say(\"Most excellent. Take this blue gem back to Tovan Tenlah, he'll give you further instructions.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Rolfic_Gohar",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands back the note Brutol sends him, so the player gets no kit and no list of pieces. The armor can still be made with a kit meant for another set.",
+   "verified": [
+    "Rolfic_Gohar (npc 10184) spawns: spawn2 25638; Brutol_Rhaksen (npc 10118) spawns: spawn2 6972",
+    "Brutol gives Note to Rolfic Gohar 19843: Brutol_Rhaksen.lua:6; no script takes 19843",
+    "Rolfic takes Sealed Letter 26644, which has no source: Rolfic_Gohar.lua:33",
+    "The rest is in place: forge recipes 8614-8620 and kit recipes 10075-10081 match his instructions and give 19881-19887; pelts and spider parts all drop",
+    "The kit can be had elsewhere: in the same zone Zhem_Xecia.lua:12 (npc 10095) gives note 19844 to anyone, and Jerra_Renlock.lua:31 (npc 10126) takes it for Mail Assembly Kit 17124",
+    "Rolfic gives his molds without the note to anyone who names the piece: Rolfic_Gohar.lua:6-26; the boot mold 19634 comes from Jerra_Renlock.lua:6",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in tests item 26644 instead of 19843, so the player never gets the Mail Assembly Kit or the list of armor pieces from him. The armor can only be made with a kit from another quest, which nothing suggests.",
+     "cites": [
+      "content/quests/freporte/Rolfic_Gohar.lua:33",
+      "content/quests/freporte/Brutol_Rhaksen.lua:6",
+      "items:19843",
+      "items:26644",
+      "content/quests/freporte/Jerra_Renlock.lua:31",
+      "content/quests/freporte/Zhem_Xecia.lua:12"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "For the boots he gives the Crude Bracer Mold 19632 instead of the Crude Boot Mold 19634, so the boots can't be made from his mold.",
+     "cites": [
+      "content/quests/freporte/Rolfic_Gohar.lua:20",
+      "tradeskill_recipe:8615",
+      "items:19634"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take Brutol's note (line 33).",
+     "file": "content/quests/freporte/Rolfic_Gohar.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 19843})) then -- Note to Rolfic Gohar"
+    },
+    {
+     "text": "Give the boot mold (line 20).",
+     "file": "content/quests/freporte/Rolfic_Gohar.lua",
+     "code": "e.other:SummonItem(19634); -- Crude Boot Mold"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Sir_Artanis",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:befallen"
+   ],
+   "summary": "A dead copy of a later-era quest script: Sir Artanis stands in North Freeport, where his own script runs. Remove this file.",
+   "verified": [
+    "No NPC named Sir_Artanis is in freporte; npc 8074 spawns in freportn (spawn2 13423)",
+    "freportn/Sir_Artanis.lua:13-33 takes the same items 31492 and 18474 and works",
+    "Both items come only from befallen/#Sir_Ariam_Arcanum.lua",
+    "Era: the bridles 31492 and 31496 cast spell 2867 Summon Horse, a Luclin mount; the client's spells end at 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "This file never runs: no NPC in East Freeport has this name.",
+     "cites": [
+      "content/quests/freporte/Sir_Artanis.lua:1",
+      "npc_types:8074",
+      "spawn2:13423"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the quest is built around a horse bridle, which has no use in this client.",
+     "cites": [
+      "items:31492",
+      "items:31496",
+      "spells_new:2867"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the file. The quest itself is judged with befallen.",
+     "file": "content/quests/freporte/Sir_Artanis.lua",
+     "code": "-- delete this file"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Lottery_Ticket",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:highkeep"
+   ],
+   "summary": "Four orc pawn picks give a random lottery ticket; the runner-up ticket pays coin and the winning one gives the royal suite key.",
+   "verified": [
+    "Tohsan_Hallard (npc 10053), Jail_Clerk_Maryl (npc 6058) and Treasurer_Lynn (npc 6077) all spawn at chance 100",
+    "Orc Pawn Pick 13885 drops in freporte, commons and ecommons",
+    "4x 13885 -> one of 12261-12266 + 3 silver + 200 exp; factions 229, 281, 291 and 336 up, as on the wiki: Tohsan_Hallard.lua:12-21",
+    "Ticket 12261 (# 15600) -> 10 gold 11 silver 16 copper: Treasurer_Lynn.lua:14-18",
+    "Ticket 12266 (# 16568) -> key 12267: Treasurer_Lynn.lua:19-21; Tearon_Bleanix.lua:22 takes the key later",
+    "Losing tickets and wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The key opens nothing: no door in High Keep has a key or lock set, so the royal suite is open to all. The key still serves the Princess Lenya quest.",
+     "cites": [
+      "items:12267",
+      "doors:392",
+      "wiki:Highkeep_Royal_Suite"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Maryl and Lynn answer 'highpass lottery', not the wiki's 'highkeep lottery'. Tohsan's own text leads to it.",
+     "cites": [
+      "content/quests/highkeep/Jail_Clerk_Maryl.lua:4",
+      "content/quests/highkeep/Treasurer_Lynn.lua:4",
+      "content/quests/freporte/Tohsan_Hallard.lua:13"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freporte/Ton_Twostring",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:rivervale"
+   ],
+   "summary": "A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This file never runs, and the Ton who exists in North Freeport takes the pouch only together with a second one from another bard.",
+   "verified": [
+    "No NPC named Ton_Twostring is in freporte; npc 8101 spawns in freportn (spawn2 13450) and uses freportn/Ton_Twostring.lua",
+    "Idia gives pouch 18166 for Ton: gfaydark/Idia.pl:27",
+    "freportn/Ton_Twostring.lua:23 needs 18164 and 18166 together; 18164 can be had from Lislia_Goldtune (npc 6036, highkeep/Lislia_Goldtune.lua:8) or Silna_Songsmith (npc 19113, rivervale/Silna_Songsmith.lua:18), who both spawn",
+    "With both pouches he pays 8 to 12 gold, 100 exp and the five factions: lines 24-32",
+    "His script returns a single pouch: line 34"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The only script that takes pouch 18166 alone is this one, and it never loads. In North Freeport the delivery is handed back unless the player also has pouch 18164 from another city, which nothing tells him.",
+     "cites": [
+      "content/quests/freporte/Ton_Twostring.pl:47",
+      "content/quests/freportn/Ton_Twostring.lua:23",
+      "content/quests/gfaydark/Idia.pl:27",
+      "npc_types:8101",
+      "content/quests/highkeep/Lislia_Goldtune.lua:8",
+      "content/quests/rivervale/Silna_Songsmith.lua:18"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept either pouch (line 23).",
+     "file": "content/quests/freportn/Ton_Twostring.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18164}) or item_lib.check_turn_in(e.trade, {item1 = 18166})) then"
+    },
+    {
+     "text": "Delete the dead copy.",
+     "file": "content/quests/freporte/Ton_Twostring.pl",
+     "code": "# delete this file"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Tovan_Tenlah",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Start and third step of the Coalition of Tradefolk rogue quest: his part works; the wiki has no page for it.",
+   "verified": [
+    "Tovan_Tenlah (npc 10154) spawns: spawn2 6989, chance 100",
+    "[gear] gives the note for Verona 19846, [next task] the card for Rigg 19917: lines 4-9",
+    "Rough Blue Gem 19918 -> Faceted Blue Gem 19919 + Dull Coalition Dirk 19920 + 1000 exp: lines 16-26",
+    "19920 + Sharpening Stone 12056 in a forge -> 19925: recipe 9890",
+    "The gem comes from the orc 10202, whose faults are listed under repo:freporte/Rigg_Nostra",
+    "Wrong items are returned: line 28"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The reward raises Coalition of TradeFolk III (5017), while Tovan and his guild are on Coalition of Tradefolk Underground (336). The other four factions match his own.",
+     "cites": [
+      "content/quests/freporte/Tovan_Tenlah.lua:20",
+      "npc_faction_entries:20044/336",
+      "faction_list:5017"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He marks [line of work] as a keyword but doesn't answer it.",
+     "cites": [
+      "content/quests/freporte/Tovan_Tenlah.lua:3"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Raise his own guild's faction (line 20).",
+     "file": "content/quests/freporte/Tovan_Tenlah.lua",
+     "code": "e.other:Faction(336,1,0); -- Coalition of Tradefolk Underground"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Verona_Rankin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:sro"
+   ],
+   "summary": "Coalition Trader armor and dirk for rogues: the dirk works, but Verona never hands over the Curing Kit that the armor is made in.",
+   "verified": [
+    "Verona_Rankin (npc 10129) spawns: spawn2 6983, chance 100; note 19846 comes from Tovan_Tenlah.lua:6",
+    "Her seven keywords give patterns 19555-19561: lines 4-31",
+    "Recipes 9889 and 9891-9896 in Curing Kit 17125 match her instructions and give 19895-19901; pelts, skins, hairs and silk thread are obtainable",
+    "The kit can be had elsewhere: Marv_Orilis.lua:8 in the same zone gives it to anyone who says 'protective clothing'",
+    "19919 + 19925 + Rattlesnake Skin 19850 -> Coalition Trader Dirk 19937 (rogue, human and half elf): lines 42-51",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She takes the note and says 'Use this Curing Kit', but gives nothing. The armor can only be made with a kit meant for another quest.",
+     "cites": [
+      "content/quests/freporte/Verona_Rankin.lua:40",
+      "content/quests/freporte/Verona_Rankin.lua:41",
+      "items:17125"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The dirk hand-in raises Coalition of TradeFolk III (5017), while she is on Coalition of Tradefolk Underground (336).",
+     "cites": [
+      "content/quests/freporte/Verona_Rankin.lua:46",
+      "npc_faction_entries:18261/336"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the kit after line 41.",
+     "file": "content/quests/freporte/Verona_Rankin.lua",
+     "code": "e.other:SummonItem(17125); -- Curing Kit\ne.other:Ding();"
+    },
+    {
+     "text": "Raise her own guild's faction (line 46).",
+     "file": "content/quests/freporte/Verona_Rankin.lua",
+     "code": "e.other:Faction(336,1,0); -- Coalition of Tradefolk Underground"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Healing_(Dismal_Rage)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Healing works for amiable or better and is free; the paid healing for indifferent players is missing, and coin given to him is lost.",
+   "verified": [
+    "Vesagar_Nekio (npc 10097) spawns: spawn2 6952, chance 100",
+    "Amiable or better: casts Cure Poison 203, Cure Disease 213 or Complete Healing 13 on the player: lines 6-14",
+    "Below amiable he only says the 'Blasphemer' line: lines 15-16",
+    "The script has no event_trade"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The wiki has him ask indifferent players for 10 gold and then cast Light Healing. Here indifferent players are turned away.",
+     "cites": [
+      "content/quests/freporte/Vesagar_Nekio.lua:15",
+      "wiki:Healing_(Dismal_Rage)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "He keeps the 10 gold: there is no event_trade to take or return it.",
+     "cites": [
+      "content/quests/freporte/Vesagar_Nekio.lua:1"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "At amiable or better he heals for free with Complete Healing; the wiki shows the 10 gold price there too.",
+     "cites": [
+      "content/quests/freporte/Vesagar_Nekio.lua:12",
+      "wiki:Healing_(Dismal_Rage)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the offer for indifferent players, before line 15 (text from the wiki).",
+     "file": "content/quests/freporte/Vesagar_Nekio.lua",
+     "code": "elseif(e.message:findi(\"require healing\") and fac == 5) then\n\te.self:Say(\"If you wish me to lay my hands upon your wounds, you must first lay 10 gold coins upon my palm.\");"
+    },
+    {
+     "text": "Add the hand-in at the end of the file. It returns other items and coin.",
+     "file": "content/quests/freporte/Vesagar_Nekio.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {gold = 10})) then\n\t\te.self:Say(\"Your gold has proven your faith in our ways as well as having made my pockets a bit heavier. Let the power of the Prince of Hate bind your wounds.\");\n\t\te.self:CastSpell(17, e.other:GetID()); -- Light Healing\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Assist_the_Great_Xelha",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "All three hand-ins work and give their rewards, but Xelha ignores faction, and the beetle eyes always give the same spell.",
+   "verified": [
+    "Xelha_Nevagon (npc 10093) spawns: spawn2 6948, chance 100",
+    "4x Spiderling Silk 13099 -> Xelha's Sparkler 12247 + 4 silver; stats match the wiki: lines 12-20",
+    "4x Fire Beetle Eye 10307 -> Spell: Cavorting Bones 15338 + coin: lines 21-29",
+    "4x Bone Chips 13073 -> 4 silver and exp: lines 30-37",
+    "Each raises 271 and 296 and lowers 281, as on the wiki",
+    "All three items drop from common newbie monsters; wrong items are returned: line 47"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction check. On the wiki she insults players below indifferent and takes beetle eyes and silk only at amiable or better; bone chips are taken at any level.",
+     "cites": [
+      "content/quests/freporte/Xelha_Nevagon.lua:4",
+      "content/quests/freporte/Xelha_Nevagon.lua:12",
+      "content/quests/freporte/Xelha_Nevagon.lua:21",
+      "wiki:Assist_the_Great_Xelha"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The beetle eyes always give Cavorting Bones; the wiki says Cavorting Bones or Reclaim Energy. Here Reclaim Energy is the reward for a Cyclops Eye. Coin for bone chips is 4 silver, not 1 gold.",
+     "cites": [
+      "content/quests/freporte/Xelha_Nevagon.lua:23",
+      "content/quests/freporte/Xelha_Nevagon.lua:37",
+      "content/quests/freporte/Xelha_Nevagon.lua:40",
+      "wiki:Assist_the_Great_Xelha"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Gate the silk and the beetle eyes at amiable (lines 12 and 21); rejected items then go back through return_items.",
+     "file": "content/quests/freporte/Xelha_Nevagon.lua",
+     "code": "local fac = e.other:GetFaction(e.self);\nif(fac <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13099, item2 = 13099, item3 = 13099, item4 = 13099})) then -- Spiderling Silk\n-- line 21:\nelseif(fac <= 4 and item_lib.check_turn_in(e.trade, {item1 = 10307, item2 = 10307, item3 = 10307, item4 = 10307})) then -- Fire Beetle Eye"
+    },
+    {
+     "text": "Refuse to explain the task below indifferent: put this branch before line 4 (text from the wiki).",
+     "file": "content/quests/freporte/Xelha_Nevagon.lua",
+     "code": "elseif(e.message:findi(\"assist the great xelha\") and e.other:GetFaction(e.self) > 5) then\n\te.self:Say(\"Oh look..a talking lump of refuse..how novel!\");"
+    },
+    {
+     "text": "Optional: give either spell for the beetle eyes (line 23), and take the spell's name out of line 22.",
+     "file": "content/quests/freporte/Xelha_Nevagon.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(15338, 15331)); -- Cavorting Bones or Reclaim Energy"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

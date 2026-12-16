@@ -1,0 +1,322 @@
+{
+ "zone": "thurgadina",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Coldain_Prayer_Shawl_Quests",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:eastwastes",
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:sirens",
+    "CROSS_ZONE:velketor",
+    "CROSS_ZONE:crystal",
+    "CROSS_ZONE:iceclad",
+    "CROSS_ZONE:cabwest"
+   ],
+   "summary": "All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeeper Brita lose a player's items on a wrong hand-in.",
+   "verified": [
+    "Shawls 1-4 at Borannin (115016, spawn2 29808): 4x 29125 -> 1175; 1175+1174 -> 1176; 1176+1422 -> 1177; 1177+1560 -> 1178, Loremaster_Borannin.pl:31-71",
+    "Kitchen chain: 1420 -> 1415, +1425 -> 1419 -> 1416, +1426 -> 1423 -> 1417, +1427 -> 1424 -> 1418, +1428 -> seal 1422; Mordin, Leif, Trita, Brita and Thoridain all spawn",
+    "Tanik (116542) comes from #The_snow (116558), 50% on 42 spawn points in eastwastes that respawn after 10 minutes; vial 1553 -> note 1560, Tanik_Greskil.pl:22",
+    "Shawls 5-7: recipes 6579-6584, 3280-3283, 8562, 8563, 2295, 2296, 1327-1329, 2699, 2700, 2893 checked for components, counts and containers; a failed shawl combine returns the shawl",
+    "Runed Sea Shell 28521 (Enduring Breath) drops from sirens in Siren's Grotto, 4.5 to 45%",
+    "Prayer: #Utilpray (115236, spawn2 226934) counts three recitals and signals You (115230), who puts 1855 on the ground. The text of note 18281 (books:104) matches",
+    "Runed shawl 1199 has manaregen 1, the wiki's Flowing Thought I. Borannin takes it and returns it",
+    "Not checked: whether the client's chat line takes the whole prayer (249 characters). The server doesn't cut it, trilogy_zone.cpp:7640"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Kroven keeps everything that isn't a Blank Rune: his EVENT_ITEM has no return_items. An Unfired Rune or Etched Rune shown to him by mistake is lost, and both take hard combines to replace.",
+     "cites": [
+      "content/quests/thurgadina/Trademaster_Kroven.pl:14",
+      "items:1851",
+      "items:1856"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Brita keeps wrong hand-ins from players below kindly. The shawl quest asks for no faction, so a pie given without the napkin, or the napkin alone, is lost. Borannin's chore and Mordin's chain must then be redone.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Brita.pl:86",
+      "items:1417",
+      "items:1427"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki calls Manticore Mane a common drop; here it is about 0.54% per manticore. Two are needed per attempt at shawl 6.",
+     "cites": [
+      "lootdrop_entries:18723/30091",
+      "wiki:Manticore_Mane"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The elder snow griffin (116539, 4.5% egg) is in no spawn group. The wiki calls it the better source. The normal griffin has 43 spawn points but drops the egg at 1.5%, and the souffle needs four.",
+     "cites": [
+      "npc_types:116539",
+      "lootdrop_entries:1071/1429",
+      "wiki:Snow_Griffin_Egg"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Betti and Gilthan have fight and death lines of undead NPCs from other zones ('melts silently into the dark marble', 'my suffering will end').",
+     "cites": [
+      "content/quests/thurgadina/Betti_Frostweaver.pl:39",
+      "content/quests/thurgadina/Gilthan_Brittleblade.pl:12"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of Kroven's EVENT_ITEM, after the closing brace of the if.",
+     "file": "content/quests/thurgadina/Trademaster_Kroven.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Return the items in the low faction branch (lines 86-88).",
+     "file": "content/quests/thurgadina/Lorekeeper_Brita.pl",
+     "code": "    else {\n      quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n      plugin::return_items(\\%itemcount);\n    }"
+    },
+    {
+     "text": "Optional: replace the undead lines in Betti_Frostweaver.pl and Gilthan_Brittleblade.pl with the death line the other Coldain use.",
+     "file": "content/quests/thurgadina/Betti_Frostweaver.pl",
+     "code": "sub EVENT_DEATH_COMPLETE {\n  quest::say(\"My comrades will avenge my death.\");\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crystal_Caverns'_Ancient_Artifacts",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crystal",
+    "CROSS_ZONE:greatdivide"
+   ],
+   "summary": "Erdarf gives the gem, but the wolf that carries the Blood Wolf Harness never spawns, so Vores can never make the Harness of Control and the leggings can't be earned.",
+   "verified": [
+    "Erdarf (115120, spawn2 29915) takes 30269 or 30271 and gives 30270, Erdarf_Restil.lua:20-27; he talks at kindly, as on the wiki",
+    "Sceptre 30269 drops from Queen Dracnia (121072, 22%), acid 30271 from orcs in crystal (11-19%)",
+    "Vores (118079, spawn2 27198) takes 30270+30249 and gives 30272, Vores_the_Hunter.lua:22",
+    "30249 is in loot tables 7611 (Drakkel_Blood_Wolf, 3.5%) and 7660, which no NPC uses; the Kael wolf tamer gives it only for chokers 30245 or 30246, which have no source",
+    "Broodmother (118040): 30272 starts grid 68 (14 points); waypoints 9 and 12 exist and signal 118091 and 118090",
+    "#Fergul_Frostsky (118058) is spawned by Fergul_Frostsky.lua:11, runs grid 67 and always drops 30167 (lootdrop 89463)"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "#Drakkel_Blood_Wolf (118122) is in no spawn group and has loottable_id 0; the loot table made for him, 7611, is unused. He is the wiki's source of the Blood Wolf Harness (30249), and no other source here works.",
+     "cites": [
+      "npc_types:118122",
+      "loottable:7611",
+      "lootdrop_entries:30441/30249",
+      "lootdrop_entries:30637/30249",
+      "content/quests/kael/a_frost_giant_wolf_tamer.lua:32",
+      "wiki:Blood_Wolf_Harness"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nobody sends signal 1 to the quest Gralk (118086): the broodmother signals only 118091, who is replaced by him. He never walks out to grid 66, so she runs about 570 units into the fort to fight him.",
+     "cites": [
+      "content/quests/greatdivide/#Gralk_Dwarfkiller.lua:3",
+      "content/quests/greatdivide/Gralk_Dwarfkiller.lua:14",
+      "content/quests/greatdivide/shardwurm_broodmother.lua:42"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "If Fergul gets away, his script waits for waypoint 4, but grid 67 ends at waypoint 3 counted from 0. The quest Gralk then stays until killed; the broodmother leaves when her own grid ends.",
+     "cites": [
+      "content/quests/greatdivide/#Fergul_Frostsky.lua:9",
+      "grid_entries:118/67/4"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Vores gives no experience for the harness; the wiki says he does.",
+     "cites": [
+      "content/quests/greatdivide/Vores_the_Hunter.lua:24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the blood wolf his existing loot table 7611 and the faction of the other drakkel wolves, and add him to two spawn groups that hold only dire wolves. The wiki says only 'Various' for his place, so the groups and the 10% share are a choice. The table gives the harness at 3.5%; probability 25 in loottable_entries 7611/30441 would make it the wiki's 12.5%.",
+     "sql": "UPDATE npc_types SET loottable_id = 7611, npc_faction_id = 4234 WHERE id = 118122;\nUPDATE spawnentry SET chance = 45 WHERE spawngroupID IN (117126, 117299);\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (117126, 118122, 10), (117299, 118122, 10);"
+    },
+    {
+     "text": "Send the quest Gralk out right after he is spawned (after line 14).",
+     "file": "content/quests/greatdivide/Gralk_Dwarfkiller.lua",
+     "code": "\t\teq.signal(118086,1,1000);"
+    },
+    {
+     "text": "Use the last waypoint of grid 67.",
+     "file": "content/quests/greatdivide/#Fergul_Frostsky.lua",
+     "code": "\tif(e.wp == 3) then"
+    },
+    {
+     "text": "Give some experience with the harness. The wiki gives no amount; the broodmother step uses 20000.",
+     "file": "content/quests/greatdivide/Vores_the_Hunter.lua",
+     "code": "\t\te.other:AddEXP(20000);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ranger_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "All seven Runed Scout's pieces can be earned at kindly or better with Coldain, but below kindly Argash refuses the items in words and keeps them.",
+   "verified": [
+    "Argash (115166) spawns: spawn2 29961. His hail names all seven keywords",
+    "Hand-ins of 3 gems + 1 corroded chain piece -> 31014-31020, Argash.pl:42-111; all ids and counts match the wiki",
+    "Corroded chain 24935-24941 drops from giants in kael (loot drop 89327, 176 NPCs spawn); gems 25814, 25821, 25825, 25831, 25832, 25833, 25838 drop in several Velious zones",
+    "Rewards fit the wiki's stats; Call of Earth (1462) is in the client's spell data",
+    "Factions: Coldain and Dain +20, Kromrif and Kromzek -60, directions as on the wiki; gate kindly as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly, Argash says he can't entrust you with such an item but keeps what he was given. The armor piece is no-drop, and the three gems are lost too.",
+     "cites": [
+      "content/quests/thurgadina/Argash.pl:117",
+      "items:24935"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the low faction branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Argash.pl",
+     "code": "else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Paladin_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "All seven Runed Protector's pieces can be earned at kindly or better with Coldain, but below kindly Battlepriest Daragor refuses the items in words and keeps them.",
+   "verified": [
+    "Battlepriest Daragor (115033) spawns: spawn2 29825. Each text leads to the next keyword",
+    "Hand-ins of 3 gems + 1 corroded plate piece -> 31021-31027, Battlepriest_Daragor.pl:48-124; all ids and counts match the wiki",
+    "Corroded plate 24928-24934 drops from giants in kael (lootdrop 89323 and others, 182 NPCs spawn); the gems are the same seven as for the ranger set",
+    "Rewards fit the wiki's stats; Shield of Words (20) is in the client's spell data",
+    "Factions: Coldain and Dain +20, Kromrif and Kromzek -60, directions as on the wiki; gate kindly as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly, Battlepriest Daragor says he can't entrust you with such an item but keeps what he was given. The armor piece is no-drop, and the three gems are lost too.",
+     "cites": [
+      "content/quests/thurgadina/Battlepriest_Daragor.pl:129",
+      "items:24928"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the low faction branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Battlepriest_Daragor.pl",
+     "code": "else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Warrior_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "All seven Champion's pieces can be earned at kindly or better with Coldain, but below kindly Captain Njall refuses the items in words and keeps them.",
+   "verified": [
+    "Captain Njall (115114) spawns: spawn2 29909. His hail leads to 'I am interested', which names the pieces",
+    "Hand-ins of 3 gems + 1 corroded plate piece -> 31084-31090, Captain_Njall.pl:41-110; all ids and counts match the wiki",
+    "Corroded plate 24928-24934 drops from giants in kael (lootdrop 89323 and others, 182 NPCs spawn); all seven gems drop in Velious zones",
+    "Rewards fit the wiki's stats; Invigorate (1825) is in the client's spell data",
+    "Factions: Coldain and Dain +20, Kromrif and Kromzek -60, directions as on the wiki; gate kindly as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly, Captain Njall says he can't entrust you with such an item but keeps what he was given. The armor piece is no-drop, and the three gems are lost too.",
+     "cites": [
+      "content/quests/thurgadina/Captain_Njall.pl:116",
+      "items:24928"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Line 10 holds three Windows-1252 apostrophes (byte 0x92) in what he says.",
+     "cites": [
+      "content/quests/thurgadina/Captain_Njall.pl:10"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the low faction branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Captain_Njall.pl",
+     "code": "else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Replace the three 0x92 bytes in line 10 with a plain apostrophe (can't, I'll).",
+     "file": "content/quests/thurgadina/Captain_Njall.pl"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Ulfur calls eq.signal with one argument, which has no Lua form. The handler stops at the first call, so none of his guards answers with 'Have fun Lieutenant'. Each call needs a signal number, such as eq.signal(115104, 1).",
+   "cites": [
+    "content/quests/thurgadina/Lieutenant_Ulfur.lua:16",
+    "server/zone/lua_general.cpp:5897"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Tingar's counter is a local variable inside the timer handler, so it starts at 0 each time. He only ever says his first line. Declare it outside the function.",
+   "cites": [
+    "content/quests/thurgadina/Templar_Tingar.lua:8"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Darts_O`Gavin.lua is never used: the server looks for the name with '-' in place of the backtick. NPC 115088 spawns without his death line. Rename the file to Darts_O-Gavin.lua.",
+   "cites": [
+    "content/quests/thurgadina/Darts_O`Gavin.lua:1",
+    "npc_types:115088"
+   ]
+  }
+ ]
+}

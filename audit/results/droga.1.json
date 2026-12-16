@@ -1,0 +1,28 @@
+{"zone": "droga", "part": 1,
+ "quests": [
+  {"id": "repo:droga/Jeren_Manri", "status": "BROKEN", "confidence": "LOW", "tags": ["WIKI_GAP"],
+   "summary": "A middle step of a book errand between Thiran and Jeren Manri; Jeren never spawns, the book he wants has no source and Thiran doesn't exist.",
+   "verified": ["Jeren_Manri (npc 81116) is in spawn group 80496, which no spawn2 row uses",
+                "###Manri (npc 81280, same level, race and class) spawns at (1745, 472, -252), spawn2 223102, but its name doesn't load Jeren_Manri.pl and it has no script",
+                "15959 -> 15960, Jeren_Manri.pl:13-15; no other script names either book, Thiran or Tarerd",
+                "The only other trace is the Note from Tarerd (15958, 'For Thiran'), which has no source either",
+                "Era not established: no wiki page for Jeren, Thiran or the books, and the item ids prove nothing"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Goblins and Their Religions (15959), the book Jeren takes, has no source in the database or in any script.", "cites": ["items:15959", "content/quests/droga/Jeren_Manri.pl:13"]},
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Jeren Manri never spawns. ###Manri stands in Droga and looks like the same man, but the script doesn't match his name.", "cites": ["npc_types:81116", "spawnentry:80496/81116", "npc_types:81280", "spawn2:223102"]},
+    {"category": "Script", "severity": "blocks", "text": "The quest has no start and no end: no NPC called Thiran exists to give the first book or take The Reflecting Pools of Tanaan (15960).", "cites": ["content/quests/droga/Jeren_Manri.pl:14", "items:15960", "items:15958"]}],
+   "fixes": [
+    {"text": "Put Jeren in the place of ###Manri and give him the same loot, so that his script runs.", "sql": "UPDATE npc_types SET loottable_id = 1891 WHERE id = 81116; UPDATE spawnentry SET npcID = 81116 WHERE spawngroupID = 241458 AND npcID = 81280;"},
+    {"text": "Thiran's zone, his dialogue, the source of 15959 and the final reward are unknown: they are not in the database, the scripts or the wiki. Find them in a 2000/2001 quest site before building the rest. Until then the script can be removed without loss.", "file": "content/quests/droga/Jeren_Manri.pl"}]},
+  {"id": "repo:droga/an_Iksar_slave", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:cabeast", "CROSS_ZONE:timorous", "CROSS_ZONE:dalnir"],
+   "summary": "The Shackle of Steel step of the Monk Shackle Quests (wiki: Monk_Shackle_Quests); it works.",
+   "verified": ["an_Iksar_slave (npc 81333) spawns at (1321, -220, -252), spawn2 226419, while droga condition 1 is on: game hours 7 to 21 (spawn_events 131 and 132)",
+                "hail -> 'Veltar' -> [sent] -> [coppernickel key], an_Iksar_slave.lua:25-32",
+                "12839 + 4195 + 4194 -> Shackle of Steel 4196, an_Iksar_slave.lua:39-46; other items come back at line 48",
+                "Coppernickel Key: base 17040 + 12837 + 12838, recipe 10103",
+                "Shackle 4196 matches the wiki: AC 9, STR 5, STA 5, MR 5, monk only",
+                "Depop(true) keeps his respawn"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "The two slaves with the same name in another Droga cell (107324, 107325) run this script too and also take the hand-in. In Nurga the same two NPCs have no script and keep the tradable Coppernickel Key. The wiki warns of such slaves: hail first.", "cites": ["spawn2:223085", "spawn2:223086", "spawn2:25979", "wiki:Monk_Shackle_Quests"]}],
+   "fixes": []}],
+ "zone_issues": []}

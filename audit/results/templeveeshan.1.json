@@ -1,0 +1,207 @@
+{"zone": "templeveeshan", "part": 1,
+ "quests": [
+  {"id": "wiki:The_First_Arcane_Test", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the White Dragon Statue; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Gozzrem (124105) spawns: spawn2 29790; primary faction 430",
+    "Poison Tear 31266 drops from #Dozekar_the_Cursed (124037, spawn2 29595), lootdrop 30956",
+    "Poison Symbol 31255 from #Casalen and #Tavekalem, Runed Symbol 31252 from #Grozzmel and #Midayor, Serrated Symbol 31254 from #Lepethida, as on the wiki",
+    "Hand-in 31266 + 31255 + 31252 + 31254 -> White Dragon Statue 31466, #Gozzrem.pl:32; stats and classes match the wiki, Flowing Thought I is stored as 1 mana regen",
+    "Ally can be reached: it needs 1100, every race has -800, and personal faction 430 can go to 2000 (server default, same row in the database backup)",
+    "Factions 430 and 436 better, 448 worse; 200000 exp"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Gozzrem says he can't entrust you with such an item but keeps what he was given. The tear and symbols are no-drop and come from 7 day and 4 hour spawns.",
+     "cites": ["content/quests/templeveeshan/#Gozzrem.pl:55", "content/quests/templeveeshan/#Gozzrem.pl:56", "items:31266"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 55).", "file": "content/quests/templeveeshan/#Gozzrem.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:The_Second_Arcane_Test", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Boots of Deep Thought; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Gozzrem (124105) spawns: spawn2 29790; 'the second quest' is named in his arcane text, #Gozzrem.pl:10 and :12",
+    "Black Tear 31262 and Ruby Tear 31270 drop from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Ruby Symbol 31259 from #Lepethida, White Symbol 31250 from #Casalen and #Tavekalem, as on the wiki",
+    "Hand-in 31262 + 31270 + 31259 + 31250 -> Boots of Deep Thought 31468, #Gozzrem.pl:35; stats match the wiki, Aura of Battle is stored as 2 hp regen",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Gozzrem refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Gozzrem.pl:55", "content/quests/templeveeshan/#Gozzrem.pl:56", "items:31262"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 55).", "file": "content/quests/templeveeshan/#Gozzrem.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Wisdom_-_The_Long_Battle", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Boots of Silent Striding; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Gozzrem (124105) spawns: spawn2 29790; 'wisdom' then 'long battle' answer, #Gozzrem.pl:15 and :18",
+    "Runed Tear 31263 and Flame Kissed Tear 31267 drop from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Black Symbol 31251 from #Krigara and #Ymmeln; Glowing Drake Orb 31260 from all 8 named drakes of the halls, all spawn",
+    "Hand-in 31267 + 31263 + 31251 + 31260 -> Boots of Silent Striding 31467, #Gozzrem.pl:38; stats match the wiki, Aura of Battle is stored as 2 hp regen",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Gozzrem refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Gozzrem.pl:55", "content/quests/templeveeshan/#Gozzrem.pl:56", "items:31263"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 55).", "file": "content/quests/templeveeshan/#Gozzrem.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Wisdom_-_The_Short_Battle", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the White Dragon Idol; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Gozzrem (124105) spawns: spawn2 29790; 'wisdom' then 'short battle' answer, #Gozzrem.pl:15 and :21",
+    "Platinum Tear 31269 drops from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Platinum Symbol 31258 and Silver Symbol 31253 from #Essedera, Emerald Symbol 31257 from #Grozzmel and #Midayor, as on the wiki",
+    "Hand-in 31253 + 31258 + 31257 + 31269 -> White Dragon Idol 31465, #Gozzrem.pl:41; stats match the wiki, Flowing Thought I is stored as 1 mana regen",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Gozzrem refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Gozzrem.pl:55", "content/quests/templeveeshan/#Gozzrem.pl:56", "items:31269"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 55).", "file": "content/quests/templeveeshan/#Gozzrem.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Request_of_the_Arcane", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from hail to the Mask of the Silver Eyes for an ally of the Claws of Veeshan.",
+   "verified": [
+    "#Lendiniara_the_Keeper (124020) spawns: spawn2 29563; primary faction 430",
+    "Black Tear 31262, White Tear 31261 and Runed Tear 31263 drop from #Dozekar_the_Cursed (124037), lootdrop 30956; Glowing Drake Orb 31260 from all 8 named drakes",
+    "Hand-in 31262 + 31261 + 31263 + 31260 -> Mask of the Silver Eyes 31463, #Lendiniara_the_Keeper.pl:38; stats match the wiki, Flowing Thought I is stored as 1 mana regen",
+    "Wrong items and hand-ins below ally come back: return_items at line 88 is outside the faction check",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000 (server default, same row in the database backup)",
+    "Factions 430 and 436 better, 448 worse"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Request_of_the_Strong", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from hail to the Silver Mask of the Slayer for an ally of the Claws of Veeshan.",
+   "verified": [
+    "#Lendiniara_the_Keeper (124020) spawns: spawn2 29563",
+    "Silver 31264, Poison 31266, Flame Kissed 31267 and Serrated Tear 31265 all drop from #Dozekar_the_Cursed (124037, spawn2 29595), lootdrop 30956, one tear per kill",
+    "Hand-in 31267 + 31266 + 31265 + 31264 -> Silver Mask of the Slayer 31464, #Lendiniara_the_Keeper.pl:47; stats match the wiki, Aura of Battle is stored as 2 hp regen",
+    "Wrong items and hand-ins below ally come back, line 88",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Test_of_the_Emerald_Tear", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from hail to the Buckler of Insight for an ally of the Claws of Veeshan.",
+   "verified": [
+    "#Lendiniara_the_Keeper (124020) spawns: spawn2 29563",
+    "Emerald Tear 31268 drops from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Flame Kissed Symbol 31256 from #Krigara and #Ymmeln, Poison Symbol 31255 from #Casalen and #Tavekalem, Emerald Symbol 31257 from #Grozzmel and #Midayor, as on the wiki",
+    "Hand-in 31257 + 31268 + 31256 + 31255 -> Buckler of Insight 31462, #Lendiniara_the_Keeper.pl:74; stats match the wiki",
+    "Wrong items and hand-ins below ally come back, line 88; ally can be reached"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Her text only speaks of 'three tasks', and 'three tasks' repeats the same answer. The keyword that names the tests is 'request of the three', as on the wiki. The hand-in works without it.",
+     "cites": ["content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:10", "content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:18"]}],
+   "fixes": []},
+
+  {"id": "wiki:Test_of_the_Platinum_Tear", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from hail to the Silver Bracelet of Speed for an ally of the Claws of Veeshan.",
+   "verified": [
+    "#Lendiniara_the_Keeper (124020) spawns: spawn2 29563",
+    "Platinum Tear 31269 drops from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Black Symbol 31251 from #Krigara and #Ymmeln, Serrated Symbol 31254 from #Lepethida, Runed Symbol 31252 from #Grozzmel and #Midayor, as on the wiki",
+    "Hand-in 31251 + 31269 + 31252 + 31254 -> Silver Bracelet of Speed 31461, #Lendiniara_the_Keeper.pl:65; stats and 41% haste match the wiki",
+    "Wrong items and hand-ins below ally come back, line 88; ally can be reached"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The keyword that names the test, 'request of the three', is not in her own text ('three tasks' repeats the same answer). The wiki has the same keyword, and the hand-in works without it.",
+     "cites": ["content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:10", "content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:18"]}],
+   "fixes": []},
+
+  {"id": "wiki:Test_of_the_Ruby_Tear", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from hail to the Silver Charm of Tranquility for an ally of the Claws of Veeshan.",
+   "verified": [
+    "#Lendiniara_the_Keeper (124020) spawns: spawn2 29563",
+    "Ruby Tear 31270 drops from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "White Symbol 31250 from #Casalen and #Tavekalem, Ruby Symbol 31259 from #Lepethida, Silver Symbol 31253 from #Essedera, as on the wiki",
+    "Hand-in 31259 + 31270 + 31253 + 31250 -> Silver Charm of Tranquility 31460, #Lendiniara_the_Keeper.pl:56; stats match the wiki",
+    "Wrong items and hand-ins below ally come back, line 88; ally can be reached"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The keyword that names the test, 'request of the three', is not in her own text ('three tasks' repeats the same answer). The wiki has the same keyword, and the hand-in works without it.",
+     "cites": ["content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:10", "content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:18"]}],
+   "fixes": []},
+
+  {"id": "repo:templeveeshan/#Lendiniara_the_Keeper", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "The Note from Xygoz hand-in is a leftover of a later quest: both its items have ids this client can't see, and nothing gives the note.",
+   "verified": [
+    "Line 83 takes Note from Xygoz 69333 and gives Lendiniara's Trinket 69334",
+    "Ids 69333, 69334 and 69335 are above 65535, so the Trilogy client never shows them",
+    "No drop, merchant, recipe or script gives 69333; no script takes 69334",
+    "The rest of the script belongs to the five Lendiniara wiki quests and works"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The hand-in can never be reached: the note has no source and its id is above 65535. The branch can be removed; it harms nothing.",
+     "cites": ["content/quests/templeveeshan/#Lendiniara_the_Keeper.pl:83", "items:69333", "items:69334"]}],
+   "fixes": [
+    {"text": "Optional: delete the Note from Xygoz branch, lines 83 to 86.", "file": "content/quests/templeveeshan/#Lendiniara_the_Keeper.pl"}]},
+
+  {"id": "wiki:Test_of_Protection", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Pauldrons of the Deep Flame; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Telkorenar (124104) spawns: spawn2 29789; primary faction 430",
+    "Ruby Tear 31270 and Emerald Tear 31268 drop from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Emerald Symbol 31257 from #Grozzmel and #Midayor, Platinum Symbol 31258 from #Essedera, as on the wiki",
+    "Hand-in 31257 + 31268 + 31270 + 31258 -> Pauldrons of the Deep Flame 31472, #Telkorenar.pl:34; stats match the wiki",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Telkorenar says he can't entrust you with such an item but keeps what he was given. The tears and symbols are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:57", "content/quests/templeveeshan/#Telkorenar.pl:58", "items:31268"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 57).", "file": "content/quests/templeveeshan/#Telkorenar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Test_of_the_Fire_Storm", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Cloak of the Fire Storm; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Telkorenar (124104) spawns: spawn2 29789, at the wiki's place",
+    "Poison Tear 31266 and Serrated Tear 31265 drop from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Flame Kissed Symbol 31256 from #Krigara and #Ymmeln, Ruby Symbol 31259 from #Lepethida, as on the wiki",
+    "Hand-in 31256 + 31266 + 31265 + 31259 -> Cloak of the Fire Storm 31471, #Telkorenar.pl:43; stats and 40% haste match the wiki",
+    "Factions 430 and 436 better, 448 worse, as on the wiki; 200000 exp",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Telkorenar refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:57", "content/quests/templeveeshan/#Telkorenar.pl:58", "items:31266"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's 'How can I prove my strength?' gets no answer: the script wants 'wish to prove', which is in his hail text. After the hand-in he emotes instead of the wiki's 'You have done well' line.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:9", "content/quests/templeveeshan/#Telkorenar.pl:50", "wiki:Test_of_the_Fire_Storm"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The text that lists the four tests has two line breaks inside the string.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:10"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 57).", "file": "content/quests/templeveeshan/#Telkorenar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"},
+    {"text": "Answer the wiki's phrase too, and put the text of lines 10 to 12 on one line.", "file": "content/quests/templeveeshan/#Telkorenar.pl",
+     "code": "    elsif ($text=~/wish to prove/i || $text=~/prove my strength/i) {\n      quest::say(\"For the mighty I have four tests. The test of the tooth, the test of the flame, the test of the fire storm, and the test of protection. Which test do you wish to undertake?\");"}]},
+
+  {"id": "wiki:Test_of_the_Living_Flame", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Earring of the Living Flame; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Telkorenar (124104) spawns: spawn2 29789; 'test of the flame' answers, #Telkorenar.pl:17",
+    "Black Tear 31262 drops from #Dozekar_the_Cursed (124037), lootdrop 30956",
+    "Black Symbol 31251 from #Krigara and #Ymmeln, Poison Symbol 31255 from #Casalen and #Tavekalem, Serrated Symbol 31254 from #Lepethida, as on the wiki",
+    "Hand-in 31262 + 31251 + 31255 + 31254 -> Earring of the Living Flame 31470, #Telkorenar.pl:40; stats match the wiki, worn effect 1788 Truesight is inside the client's spell data",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Telkorenar refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:57", "content/quests/templeveeshan/#Telkorenar.pl:58", "items:31262"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 57).", "file": "content/quests/templeveeshan/#Telkorenar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Test_of_the_Tooth", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "An ally of the Claws of Veeshan gets the Serrated Dragon Tooth; anyone below ally loses the no-drop items they hand in.",
+   "verified": [
+    "#Telkorenar (124104) spawns: spawn2 29789; 'test of the tooth' answers, #Telkorenar.pl:14",
+    "White Tear 31261 drops from #Dozekar_the_Cursed (124037), lootdrop 30956; Glowing Drake Orb 31260 from all 8 named drakes",
+    "White Symbol 31250 from #Casalen and #Tavekalem, Silver Symbol 31253 from #Essedera, as on the wiki",
+    "Hand-in 31260 + 31253 + 31261 + 31250 -> Serrated Dragon Tooth 31469, #Telkorenar.pl:37; 13/18 piercing, 41% haste and stats match the wiki",
+    "Ally (1100) can be reached: race modifier -800, personal cap 2000"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally, Telkorenar refuses the items in words but keeps them. They are no-drop.",
+     "cites": ["content/quests/templeveeshan/#Telkorenar.pl:57", "content/quests/templeveeshan/#Telkorenar.pl:58", "items:31261"]}],
+   "fixes": [
+    {"text": "Return the items in the else branch of EVENT_ITEM (line 57).", "file": "content/quests/templeveeshan/#Telkorenar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "Lurien.lua never runs: the NPC is called Lurian (124013), so his combat emote is missing. Rename the file to Lurian.lua.",
+   "cites": ["content/quests/templeveeshan/Lurien.lua:1", "npc_types:124013"]}
+ ]}

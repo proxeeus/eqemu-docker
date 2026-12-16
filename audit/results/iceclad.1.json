@@ -1,0 +1,239 @@
+{"zone": "iceclad", "part": 1,
+ "quests": [
+  {"id": "wiki:Captain_Nalot's_Triple_Strength_Rum", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:cobaltscar", "CROSS_ZONE:wakening", "CROSS_ZONE:thurgadina", "CROSS_ZONE:greatdivide", "CROSS_ZONE:eastwastes"],
+   "summary": "Only Qarrgy's bladder and Sojan's two hand-ins are scripted; six other NPC steps and the foraged sap are missing, so the Rough Silver Chain can't be obtained.",
+   "verified": [
+    "2x Barracuda Liver 30059 -> Bladder of Acidic Ooze 30060, cobaltscar/Qarrgy_Scallopgobbler.pl:44; livers drop 9.5% from a_coldwater_barracuda 117024-117026",
+    "Wolf Fur Earcovers 30037 -> Fine Gold Chain 30038, then 30038 + 30057 -> Rum Box Key 30040, iceclad/Sojan_the_Sleepless.lua:8-13",
+    "Fresh Chunk of Wooly Rhino 30066 drops 20% from a_wooly_rhino (eastwastes); High Quality Dire Wolf Fur 30023 drops 11% from a_dire_wolf (iceclad)",
+    "All quest NPCs spawn: Pythic_Urson 115119, gnomish_deserter 118078, mist_panther 119066, Errgriz 110009/110084, Captain_Nalot 110069, Nelet_Durzit 110059",
+    "No script gives 30033, 30034, 30037, 30039, 30057, 30058 or 30061 (grep over content/quests)"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Fresh Tree Sap can't be foraged: the Wakening Land (zone 119) only has items 19140, 16589 and 19130 in the forage table.", "cites": ["items:30058", "forage:366", "forage:367", "forage:427"]},
+    {"category": "Script", "severity": "blocks", "text": "Pythic Urson in Thurgadin has no script, so Sap + Bladder never give the Dissolving Liquid.", "cites": ["npc_types:115119", "items:30061"]},
+    {"category": "Script", "severity": "blocks", "text": "The gnomish deserter only has a combat line: the Dissolving Liquid never gives the Locked Rum Box.", "cites": ["content/quests/greatdivide/gnomish_deserter.lua:1", "items:30039"]},
+    {"category": "Script", "severity": "blocks", "text": "The mist panther has no script. It keeps the 4 rhino chunks and never gives the Golden Broken Key.", "cites": ["npc_types:119066", "items:30057"]},
+    {"category": "Script", "severity": "blocks", "text": "Errgriz has no hand-in. He keeps the High Quality Dire Wolf Fur and never gives the Wolf Fur Earcovers.", "cites": ["content/quests/iceclad/Errgriz.pl:1", "items:30037"]},
+    {"category": "Script", "severity": "blocks", "text": "Captain Nalot only takes the Completed Map. Box + key come back, and the rum is never given.", "cites": ["content/quests/iceclad/Captain_Nalot.pl:45", "items:30034"]},
+    {"category": "Script", "severity": "blocks", "text": "Nelet Durzit has only combat lines: the rum never gives the Rough Silver Chain.", "cites": ["content/quests/iceclad/Nelet_Durzit.lua:1", "items:30033"]}],
+   "fixes": [
+    {"text": "Make Fresh Tree Sap foragable in the Wakening Land. The real rate is unknown (the wiki gives none); 25 against the 3 x 100 already there is about 8%.", "sql": "INSERT INTO forage (zoneid, Itemid, level, chance, min_expansion, max_expansion) VALUES (119, 30058, 0, 25, -1, -1);"},
+    {"text": "Add Pythic Urson's hand-in with the amiable gate (text from the wiki; the refusal line is not known).", "file": "content/quests/thurgadina/Pythic_Urson.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if ($faction <= 4 && plugin::check_handin(\\%itemcount, 30058 => 1, 30060 => 1)) {\n    quest::emote(\"laughs at you and then takes the sap and bladder. He mixes the two together and then adds something from a small pouch he carries. With a quick sizzle he pours some on his boots and the crud melts away.\");\n    quest::say(\"See that? Didn't do anything but get rid of the crud. This stuff is great. It doesn't burn yer skin or valuables. Here ya go, you can have the rest.\");\n    quest::summonitem(30061);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"},
+    {"text": "Add the hand-in to the gnomish deserter.", "file": "content/quests/greatdivide/gnomish_deserter.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 30061})) then -- Dissolving Liquid\n\t\te.self:Emote(\"grins and pours the ooze on his hand and the box. You hear a burning sizzle and then the box thumps onto the ground.\");\n\t\te.self:Say(\"Ow! Ow! Take it! Hah. I never thought I would get rid of that piece of...\");\n\t\te.other:QuestReward(e.self,0,0,0,0,30039); -- Locked Rum Box\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"},
+    {"text": "Add the mist panther's hand-in.", "file": "content/quests/wakening/mist_panther.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30066 => 4)) {\n    quest::emote(\"jumps at you and snatches the meat from your hand. It runs away from you and feasts on the other side of the water. As it runs away you notice a small shiny object fall from its mouth.\");\n    quest::summonitem(30057);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"},
+    {"text": "Add Errgriz's hand-in.", "file": "content/quests/iceclad/Errgriz.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30023 => 1)) {\n    quest::emote(\"starts to cut and scrape the furs. He growls softly as he works and his master watches his progress.\");\n    quest::say(\"Grrr. Much too small. I fail. I not ready to work on my own. Sorry to waste your time. Here, take what I made. Maybe you can find use for it.\");\n    quest::summonitem(30037);\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Add a box + key branch before the else in Captain Nalot's EVENT_ITEM.", "file": "content/quests/iceclad/Captain_Nalot.pl",
+     "code": "  elsif (plugin::check_handin(\\%itemcount, 30039 => 1, 30040 => 1)) {\n    quest::say(\"Land ho! That be me rum! Where did ya get that? Ah nevermind. Gimme those things. Just a bit of a turn here... and a pick there... and a twist... and she's unlocked, har! Here, take a jug. It'll be the least I can do fer ye. We'll be havin a party tonight lads!\");\n    quest::summonitem(30034);\n  }"},
+    {"text": "Add the final hand-in to Nelet Durzit.", "file": "content/quests/iceclad/Nelet_Durzit.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 30034})) then -- Capt. Nalot's Triple Strength Rum\n\t\te.self:Emote(\"greedily swigs rum from the jug. After a few drinks, he starts to gag and make faces.\");\n\t\te.self:Say(\"Oh geez! Rendap told me this stuff was strong, but this tastes like clockwork grease! It burns but now I feel - ugh.\");\n\t\te.self:Emote(\"doubles over and passes out on the ground. As he falls over, a small silver trinket slips out of his pocket.\");\n\t\te.other:QuestReward(e.self,0,0,0,0,30033); -- Rough Silver Chain\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"}]},
+
+  {"id": "wiki:The_Lost_Map", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:greatdivide"],
+   "summary": "Works from the four map parts to the Eyepatch of Plunder, but the lost pirate keeps wrong items.",
+   "verified": [
+    "Parts 30043 (#dire_wolf_stalker 110077, 100%), 30044 (Stormfeather 110100, 100%), 30073 (Lodizal 110099, 50%) drop from NPCs that spawn",
+    "4x Yakman Parts 30264 to Bloodmaw 118027 spawns bloody_gnome_captive 118026, who gives 30045 on 'map', greatdivide/Bloodmaw.pl:11, greatdivide/bloody_gnome_captive.pl:18",
+    "The server starts a trade with any NPC that isn't fighting, whatever the faction (zone/client_packet.cpp:15840)",
+    "Map Binding 17053 from 'i will find the parts'; recipe 8443 is enabled with 17053 as container and gives 30046",
+    "30046 -> 30047, iceclad/a_lost_pirate.pl:48; 30047 -> Eyepatch 30008, iceclad/Captain_Nalot.pl:46",
+    "Eyepatch stats match the wiki; its click is spell 1925, which the client knows"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The lost pirate keeps everything that isn't the finished map pieces: EVENT_ITEM has no return_items. The no-drop map parts would be lost if a player gives them to him uncombined.", "cites": ["content/quests/iceclad/a_lost_pirate.pl:47"]},
+    {"category": "Script", "severity": "cosmetic", "text": "quest::echo needs a colour and a text. With one argument it raises an error, so saying 'map' stops the handler there: the last line isn't shown, and a sentence that also holds a later keyword ('I will find the parts of the map') gets no Map Binding.", "cites": ["content/quests/iceclad/a_lost_pirate.pl:24", "server/zone/embparser_api.cpp:88", "server/libs/perlbind/include/perlbind/function.h:85"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The keyword for the Map Binding, 'i will find the parts', is the wiki's phrase, but no line of the pirate asks for it. He speaks of 'pieces', and 'I will find the pieces' does nothing.", "cites": ["content/quests/iceclad/a_lost_pirate.pl:36", "content/quests/iceclad/a_lost_pirate.pl:43"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's rabid snow cougar (level 27-31) doesn't exist in npc_types; the script spawns the Eastern Wastes a_snow_cougar (level 36) instead.", "cites": ["content/quests/iceclad/a_lost_pirate.pl:54", "npc_types:116008", "wiki:Rabid_snow_cougar"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Lodizal drops the fourth part 50% of the time; the wiki says always.", "cites": ["lootdrop_entries:11260/30073", "wiki:Lodizal"]}],
+   "fixes": [
+    {"text": "Return unused items at the end of EVENT_ITEM.", "file": "content/quests/iceclad/a_lost_pirate.pl", "code": "  plugin::return_items(\\%itemcount);"},
+    {"text": "Give quest::echo its colour argument on line 24, and accept 'pieces' on line 36.", "file": "content/quests/iceclad/a_lost_pirate.pl", "code": "    quest::echo(15, \"Mention of the map seems to have sobered him up a bit.\");\n...\n  if ($text=~/i will find the (parts|pieces)/i) {"}]},
+
+  {"id": "repo:iceclad/#Translocator_Kurione", "status": "BROKEN", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "Kurione takes Joshel's Bandana for 1 experience point, but he never spawns, so the bandana can't be handed in.",
+   "verified": [
+    "npc 110073 is in no spawn group and no script spawns it",
+    "Joshel's Bandana 60333 is obtainable from Joshel_the_Large 110038, and only Kurione's script takes it",
+    "The hand-in itself is correct and returns other items, iceclad/#Translocator_Kurione.pl:15-21",
+    "The other translocators of this series don't spawn either, except Jempar 98045 (erudsxing)",
+    "The boats he stands in for run: pirate_runners_skiff 110085 on grid 55 and #Icebreaker 110083 on grid 54"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Translocator Kurione has no spawn point.", "cites": ["npc_types:110073", "content/quests/iceclad/#Translocator_Kurione.pl:15"]}],
+   "fixes": [
+    {"text": "If the quest is wanted, give Kurione a spawn point. His original position is unknown; this one is a choice, about 12 units from Masurt Dok (spawn2 27745) on the dock; check it in game. If the boats are meant to be the only way, remove his script and Joshel's bandana instead.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('iceclad_Translocator_Kurione');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 110073, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'iceclad', 0, 472, 5322, -18, 386, 600, 0, 0);"}]},
+
+  {"id": "wiki:The_Grammar_Manual", "status": "BROKEN", "confidence": "MED", "tags": ["CROSS_ZONE:wakening"],
+   "summary": "The Snowfang fisher takes the branch and the gut, then his script stops on a wrong quest::echo call before the walrus spawns, so Chapter P can't be obtained.",
+   "verified": [
+    "Strong Wooden Branch 30295 (19%, a_holgresh_elementalist) and Strong Raptor Gut 30296 (9.5%, a_tigeraptor) drop in wakening",
+    "quest::echo is registered only as Perl__echo(int, const char*); perlbind throws when the argument count differs, and xsub turns that into a Perl croak",
+    "Both fishers that spawn run the bad line: 110036 through 110036.pl:30, 110035 through Snowfang_fisher.pl:30",
+    "After the bad line the ids are right: walrus 110093 -> EVENT_DEATH spawns 110091 -> 'magic thing' gives Chapter P 30042 (iceclad/enraged_walrus.pl:11, iceclad/an_agitated_snowfang.pl:19)",
+    "30042 -> Pirate Grammar Manual 18962 (iceclad/Ami.pl:36) -> Ice Forged Shackles 30041 (iceclad/Nilham_the_Chef.pl:21)",
+    "Shackles match the wiki: click spell 1784 at level 35"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "quest::echo is called with one argument but needs two (colour, text). Perl raises an error there, after check_handin took both no-drop items and before quest::spawn2, so the items are lost and no enraged walrus appears.", "cites": ["content/quests/iceclad/110036.pl:30", "content/quests/iceclad/Snowfang_fisher.pl:30", "server/zone/embparser_api.cpp:88", "server/libs/perlbind/include/perlbind/function.h:85", "server/libs/perlbind/src/package.cpp:80"]},
+    {"category": "Script", "severity": "degrades", "text": "Once the fisher's script is fixed, the enraged walrus can't be killed. His EVENT_DEATH ends with quest::spawn2, which returns the new NPC's id, and a result other than 0 cancels the death. The agitated snowfang does appear, but the walrus fights on, and each further killing blow spawns another snowfang. Read from the source, not tried in the game.", "cites": ["content/quests/iceclad/enraged_walrus.pl:11", "server/zone/attack.cpp:2664", "server/zone/embperl.cpp:247", "server/zone/embparser_api.cpp:176"]},
+    {"category": "Script", "severity": "degrades", "text": "Ami keeps wrong items: EVENT_ITEM has no return_items.", "cites": ["content/quests/iceclad/Ami.pl:35"]},
+    {"category": "Script", "severity": "cosmetic", "text": "110036.pl is a copy of Snowfang_fisher.pl, so every fix has to be made twice.", "cites": ["content/quests/iceclad/110036.pl:10", "content/quests/iceclad/Snowfang_fisher.pl:10"]}],
+   "fixes": [
+    {"text": "Pass a colour to quest::echo on line 30.", "file": "content/quests/iceclad/Snowfang_fisher.pl", "code": "    quest::echo(15, \"Before he can hand you the parchment a roar explodes from the ocean and a gigantic dark shadow slams into the ice floe.\");"},
+    {"text": "Same change on line 30 of the copy, or delete 110036.pl so that npc 110036 uses Snowfang_fisher.pl.", "file": "content/quests/iceclad/110036.pl", "code": "    quest::echo(15, \"Before he can hand you the parchment a roar explodes from the ocean and a gigantic dark shadow slams into the ice floe.\");"},
+    {"text": "Spawn the snowfang after the walrus has died: rename the sub on line 10.", "file": "content/quests/iceclad/enraged_walrus.pl", "code": "sub EVENT_DEATH_COMPLETE {"},
+    {"text": "Use check_handin and return unused items.", "file": "content/quests/iceclad/Ami.pl", "code": "  if (plugin::check_handin(\\%itemcount, 30042 => 1)) {\n    # existing lines 37-39\n  }\n  plugin::return_items(\\%itemcount);"}]},
+
+  {"id": "wiki:The_Mighty_Garou", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "Skin + bone give the Garou Bone Club, but Balix keeps items that are handed in wrongly.",
+   "verified": [
+    "Balix_Misteyes 110043 spawns: spawn2 27727",
+    "Skin of the Garou 30055 drops 100% from Garou 110089 (spawn2 31172, 34%)",
+    "Bloody Cougar Bone 30032 drops 50% from #Midnight 110006 (spawn2 31171, 50%)",
+    "30055 + 30032 -> Garou Bone Club 30056, iceclad/Balix_Misteyes.pl:21",
+    "Club matches the wiki: DMG 5, DLY 25, WIS/INT 7, proc 1783 at level 32",
+    "Every keyword follows from the text before it"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "No return_items: one quest item handed in alone, or any other item, is lost. The wiki also says he eats them on P99.", "cites": ["content/quests/iceclad/Balix_Misteyes.pl:20", "wiki:The_Mighty_Garou"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The hand-in raises Snowfang Gnolls by 10; the wiki says there is no faction change.", "cites": ["content/quests/iceclad/Balix_Misteyes.pl:25", "faction_list:439"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Garou also drops the finished Garou Bone Club (10%), which the wiki doesn't list as his loot.", "cites": ["lootdrop_entries:30437/30056", "wiki:Garou"]}],
+   "fixes": [
+    {"text": "Return unused items at the end of EVENT_ITEM.", "file": "content/quests/iceclad/Balix_Misteyes.pl", "code": "  plugin::return_items(\\%itemcount);"},
+    {"text": "Optional: take the quest reward off Garou's loot.", "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 30437 AND item_id = 30056;"}]},
+
+  {"id": "wiki:Learn_the_Ways_of_Skinning_and_Tailoring", "status": "MISSING", "confidence": "HIGH", "tags": [],
+   "summary": "Errgriz only has the first two lines of dialogue; the fur hand-in that gives the Wolf Fur Earcovers doesn't exist.",
+   "verified": [
+    "Errgriz 110009/110084 spawns: spawn2 27631, 67% together, shared with Ergrez_Shortpaw",
+    "iceclad/Errgriz.pl has no EVENT_ITEM",
+    "High Quality Dire Wolf Fur 30023 drops 11% from a_dire_wolf 110000-110002",
+    "Wolf Fur Earcovers 30037 exists and no script gives it"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "No hand-in: Errgriz keeps the High Quality Dire Wolf Fur and gives nothing. The earcovers are also needed for Captain Nalot's Triple Strength Rum.", "cites": ["content/quests/iceclad/Errgriz.pl:1", "items:30037", "items:30023"]},
+    {"category": "Script", "severity": "degrades", "text": "The lines about cleaning furs and the skin he needs are missing, so nothing in the game says what to bring. 'What are you learning' doesn't match either.", "cites": ["content/quests/iceclad/Errgriz.pl:5", "wiki:Learn_the_Ways_of_Skinning_and_Tailoring"]}],
+   "fixes": [
+    {"text": "Replace the script with the full dialogue and the hand-in (text from the wiki).", "file": "content/quests/iceclad/Errgriz.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::say(\"Errrr. You come for master, learning like me?\");\n  }\n  elsif ($text=~/learning/i) {\n    quest::say(\"I am learning ways of skinning and tailoring. None left but the master so I must learn to help. For now I only clean the furs.\");\n  }\n  elsif ($text=~/clean/i) {\n    quest::say(\"Yes. I clean the furs and then the master makes things from them.\");\n  }\n  elsif ($text=~/things/i) {\n    quest::say(\"I wish I could make things. Headcoverings, to keep cold from head is what I want to make. I think I ready but not able to make until I get furs. Master says to find skin of high quality, thick and strong, but I have no training in hunting.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30023 => 1)) {\n    quest::emote(\"starts to cut and scrape the furs. He growls softly as he works and his master watches his progress.\");\n    quest::say(\"Grrr. Much too small. I fail. I not ready to work on my own. Sorry to waste your time. Here, take what I made. Maybe you can find use for it.\");\n    quest::summonitem(30037);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "wiki:The_Mighty_Snowfang_Hero", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:cobaltscar", "CROSS_ZONE:southkarana"],
+   "summary": "The whole chain to the Icy Totem of Protection works, but Grizlin keeps wrong or partial hand-ins.",
+   "verified": [
+    "Frost Giant Scout Beard 30048 (3.5%, a_frost_giant_scout) -> Tinkered Rope 30049, iceclad/Ritap.pl:18",
+    "Runed Totem Staff 6310 drops 11-17% in southkarana and 11% in lakerathe; Whale Bone 30050 drops 9.5% from a_shark in cobaltscar",
+    "6310 + 30050 + 30049 -> Rune Shafted Harpoon 30052, iceclad/Grizlin_Bloodfang.pl:20",
+    "30052 -> Icy Totem of Protection 30051, iceclad/Keref_Spiritspear.pl:17; stats match the wiki",
+    "Ritap 110053, Ratop 110052, Grizlin 110008 and Keref 110050 spawn at 100%",
+    "Faction changes go the way the wiki says: 447 +30, 439 +30, 431 -30"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Grizlin has no return_items: a partial set (the three items are lore, two are no-drop) or any other item is lost.", "cites": ["content/quests/iceclad/Grizlin_Bloodfang.pl:19"]},
+    {"category": "Script", "severity": "cosmetic", "text": "With the right items Grizlin first says three times that he needs many more things, then makes the harpoon. The wiki has only 'Yes, these good.'", "cites": ["content/quests/iceclad/Grizlin_Bloodfang.pl:21", "wiki:The_Mighty_Snowfang_Hero"]},
+    {"category": "Script", "severity": "cosmetic", "text": "If Ratop is dead when the third timer runs, Ritap looks up the undefined $mobid instead of $ent, and the last line of the act is lost.", "cites": ["content/quests/iceclad/Ritap.pl:68"]}],
+   "fixes": [
+    {"text": "Replace lines 21-23 with one line and return unused items at the end of EVENT_ITEM.", "file": "content/quests/iceclad/Grizlin_Bloodfang.pl", "code": "    quest::say(\"Yes, these good.\");\n    # existing lines 24-30\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Use the id of the new spawn on line 68.", "file": "content/quests/iceclad/Ritap.pl", "code": "      my $mob = $entity_list->GetMobID($ent);"}]},
+
+  {"id": "repo:iceclad/Joshel_the_Large", "status": "BROKEN", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "Joshel gives his bandana on 'Icebreaker', but the only NPC that takes it, Translocator Kurione, never spawns.",
+   "verified": [
+    "Joshel_the_Large 110038 spawns: spawn2 27719 at (-20269, 3946)",
+    "His island can be reached: grid 55 waypoint 5 of the skiff 110085 is (-20395, 3774)",
+    "The hail text holds [Icebreaker], which gives Joshel's Bandana 60333, iceclad/Joshel_the_Large.pl:5-8",
+    "Wrong items are returned, iceclad/Joshel_the_Large.pl:13",
+    "60333 is taken only by iceclad/#Translocator_Kurione.pl:15"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "The bandana can't be delivered: Translocator Kurione (npc 110073) has no spawn point.", "cites": ["npc_types:110073", "content/quests/iceclad/Joshel_the_Large.pl:8", "items:60333"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki knows only his hail. The added text says the Icebreaker hasn't come for a while, but the ship runs here.", "cites": ["wiki:Joshel_the_Large", "content/quests/iceclad/Joshel_the_Large.pl:7", "npc_types:110083"]}],
+   "fixes": [
+    {"text": "Spawn Kurione (position is a choice, see his entry). If he stays away because the boats run, remove lines 5-9 from this script instead.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('iceclad_Translocator_Kurione');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 110073, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'iceclad', 0, 472, 5322, -18, 386, 600, 0, 0);"}]},
+
+  {"id": "repo:iceclad/an_agitated_snowfang", "status": "BROKEN", "confidence": "MED", "tags": [],
+   "summary": "Step of The Grammar Manual: his own script is right, but he never appears because the fisher's script stops before it spawns the walrus.",
+   "verified": [
+    "'magic thing' gives Chapter P 30042 and depops him, iceclad/an_agitated_snowfang.pl:19-22",
+    "He leaves after 60 s, iceclad/an_agitated_snowfang.pl:11 (wiki: about 40 s)",
+    "He is spawned only by the death of the enraged walrus, iceclad/enraged_walrus.pl:11",
+    "The walrus 110093 is spawned only at line 31 of the two fisher scripts, after the failing quest::echo on line 30"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "The one-argument quest::echo in the fisher scripts stops them before the walrus spawns, so this NPC never appears. Same cause as in The Grammar Manual.", "cites": ["content/quests/iceclad/110036.pl:30", "content/quests/iceclad/Snowfang_fisher.pl:30", "content/quests/iceclad/enraged_walrus.pl:11"]},
+    {"category": "Script", "severity": "degrades", "text": "Once the fisher's script is fixed, the enraged walrus can't be killed. His EVENT_DEATH ends with quest::spawn2, which returns the new NPC's id, and a result other than 0 cancels the death. The agitated snowfang does appear, but the walrus fights on, and each further killing blow spawns another snowfang. Read from the source, not tried in the game.", "cites": ["content/quests/iceclad/enraged_walrus.pl:11", "server/zone/attack.cpp:2664", "server/zone/embperl.cpp:247", "server/zone/embparser_api.cpp:176"]}],
+   "fixes": [
+    {"text": "Fix quest::echo on line 30 of Snowfang_fisher.pl and of 110036.pl. Nothing has to change in an_agitated_snowfang.pl.", "file": "content/quests/iceclad/Snowfang_fisher.pl", "code": "    quest::echo(15, \"Before he can hand you the parchment a roar explodes from the ocean and a gigantic dark shadow slams into the ice floe.\");"},
+    {"text": "Spawn the snowfang after the walrus has died: rename the sub on line 10.", "file": "content/quests/iceclad/enraged_walrus.pl", "code": "sub EVENT_DEATH_COMPLETE {"}]},
+
+  {"id": "wiki:Animal_Skin_Armor", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:cobaltscar", "CROSS_ZONE:wakening", "CROSS_ZONE:eastwastes"],
+   "summary": "Ergrez Shortpaw spawns but has no script, so none of his five armor pieces can be made; two ingredients also have no source.",
+   "verified": [
+    "Ergrez_Shortpaw 110010 spawns: spawn2 27631, 33%, shared with Errgriz",
+    "No file for him in content/quests/iceclad or global",
+    "Reward items exist and fit the client: 30028, 30020, 30027, 30029, 30018",
+    "Obtainable: cougarskins 30031/30064/30030, dire wolf furs 30024/30025, Fatty Walrus Meat 30097, Mammoth Meat 13407, Skinning Rock 30062 (ground spawn 3, eastwastes)",
+    "Not obtainable: Bark Bindings 30063 (Hood) and Cutting Shells 30065 (Boots)"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Ergrez Shortpaw has no script: no dialogue and no hand-ins for the Sleeves, Boots, Mask, Hood and Cloak. He keeps the tradeable furs and meat he is given.", "cites": ["npc_types:110010", "wiki:Animal_Skin_Armor"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Direwolf Fur Hood: Bark Bindings can't be foraged in the Wakening Land or found anywhere else.", "cites": ["items:30063", "forage:366", "forage:367", "forage:427", "wiki:Bark_Bindings"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Cougarskin Boots: Cutting Shells have no ground spawn in Cobalt Scar, whose only one is item 19122.", "cites": ["items:30065", "ground_spawns:157", "wiki:Cutting_Shells"]}],
+   "fixes": [
+    {"text": "Add the script for all five pieces (text from the wiki, which names no faction or experience).", "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::emote(\"works at skinning and cleaning the raw furs around him.\");\n  }\n  elsif ($text=~/skinning those/i) {\n    quest::say(\"Yes. I take the skin of animal that hunters catch and make into things. Very important, very big job for clan.\");\n  }\n  elsif ($text=~/important/i) {\n    quest::say(\"Is important because I make all the clothes, armor, bags, hut covers, and more. Life much harder for clan if I not here to clean and cure skins. Not many have knowledge anymore.\");\n  }\n  elsif ($text=~/what armor/i) {\n    quest::say(\"Many armors. All of animal hides from the islands. If you wanting armor then I can make for you. All I ask is you do me favor.\");\n  }\n  elsif ($text=~/favor/i) {\n    quest::say(\"Snowfangs in need of much help lately. Once we mighty but now weak. You help us get stronger. If you want armor of wolves or cougar then I need you bring twice as many materials. For each thing you wanting I need thing. Just tell me what furs you have and I tell you what I need.\");\n  }\n  elsif ($text=~/low quality cougarskin/i) {\n    quest::say(\"More cat skin. You bring more meat but this time bring fatty walrus meat. Many gnolls need for winter fat. Keeps gnolls healthy.\");\n  }\n  elsif ($text=~/medium quality cougarskin/i) {\n    quest::say(\"Grrrrr. More Cat. All I need for this is cutting shells. We do not get them much but I need.\");\n  }\n  elsif ($text=~/high quality cougarskin/i) {\n    quest::say(\"I not like making things of cat fur. Smells bad, hurts nose. You want me to work with that you bring food, lots of food. You bring me mammoth meats.\");\n  }\n  elsif ($text=~/low quality dire wolf fur/i) {\n    quest::say(\"Bad fur I make into cap for head. Keep your small furless skull warm. You bring me two bark bindings for that. Bindings for sewing.\");\n  }\n  elsif ($text=~/medium quality dire wolf fur/i) {\n    quest::say(\"Good wolf fur I make you cloak. All it take for cloak is fur and skinning rock. I need two skinning rock though. I very low on rocks.\");\n  }\n}\n\nsub EVENT_ITEM {\n  my $reward = 0;\n  if (plugin::check_handin(\\%itemcount, 30031 => 1, 30097 => 1)) { $reward = 30028; }    # Cougarskin Sleeves\n  elsif (plugin::check_handin(\\%itemcount, 30064 => 1, 30065 => 2)) { $reward = 30020; } # Cougarskin Boots\n  elsif (plugin::check_handin(\\%itemcount, 30030 => 1, 13407 => 2)) { $reward = 30027; } # Cougarskin Mask\n  elsif (plugin::check_handin(\\%itemcount, 30024 => 1, 30063 => 2)) { $reward = 30029; } # Direwolf Fur Hood\n  elsif (plugin::check_handin(\\%itemcount, 30025 => 1, 30062 => 2)) { $reward = 30018; } # Direwolf Fur Cloak\n  if ($reward) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem($reward);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"},
+    {"text": "Make Bark Bindings foragable in the Wakening Land. The real rate is unknown; 25 is a choice.", "sql": "INSERT INTO forage (zoneid, Itemid, level, chance, min_expansion, max_expansion) VALUES (119, 30063, 0, 25, -1, -1);"},
+    {"text": "Add the seven Cutting Shells ground spawns (positions from the wiki as y, x; the respawn time of 300 s is a choice).",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES\n(117,0,434,432,0,434,432,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,335,547,0,335,547,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,600,570,0,600,570,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,207,542,0,207,542,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,-63,532,0,-63,532,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,-343,470,0,-343,470,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,-535,370,0,-535,370,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1);"}]},
+
+  {"id": "wiki:Cougarskin_Boots_Quest", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:cobaltscar"],
+   "summary": "No script for Ergrez Shortpaw, and the Cutting Shells he needs don't exist in the world.",
+   "verified": [
+    "Ergrez_Shortpaw 110010 spawns: spawn2 27631, 33%",
+    "Medium Quality Cougarskin 30064 drops 7.3% from a_snow_cougar and 50% from #Midnight in iceclad",
+    "Cutting Shells 30065 have no source of any kind",
+    "Cougarskin Boots 30020 exist and match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Ergrez Shortpaw has no script.", "cites": ["npc_types:110010"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Cutting Shells have no ground spawn in Cobalt Scar.", "cites": ["items:30065", "ground_spawns:157", "wiki:Cutting_Shells"]}],
+   "fixes": [
+    {"text": "Add the hand-in; the full script for all pieces is in Animal Skin Armor.", "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30064 => 1, 30065 => 2)) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem(30020);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"},
+    {"text": "Add Cutting Shells ground spawns; the other five wiki positions are in Animal Skin Armor.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES\n(117,0,434,432,0,434,432,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1),\n(117,0,335,547,0,335,547,0,'IT11068_ACTORDEF',30065,1,'Cutting Shells',300,1);"}]},
+
+  {"id": "wiki:Cougarskin_Mask_Quest", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:eastwastes"],
+   "summary": "Every ingredient is obtainable, but Ergrez Shortpaw has no script.",
+   "verified": [
+    "Ergrez_Shortpaw 110010 spawns: spawn2 27631, 33%",
+    "High Quality Cougarskin 30030 drops 7.5% from a_snow_cougar in iceclad",
+    "Mammoth Meat 13407 drops 33% from a_wooly_mammoth",
+    "Cougarskin Mask 30027 exists and matches the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Ergrez Shortpaw has no script; he keeps the skin and the meat.", "cites": ["npc_types:110010"]}],
+   "fixes": [
+    {"text": "Add the hand-in; the full script for all pieces is in Animal Skin Armor.", "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30030 => 1, 13407 => 2)) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem(30027);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"}]},
+
+  {"id": "wiki:Cougarskin_Sleeves_Quest", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:eastwastes"],
+   "summary": "Every ingredient is obtainable, but Ergrez Shortpaw has no script.",
+   "verified": [
+    "Ergrez_Shortpaw 110010 spawns: spawn2 27631, 33%",
+    "Low Quality Cougarskin 30031 drops 7.3% from a_snow_cougar in iceclad",
+    "Fatty Walrus Meat 30097 is obtainable: 21 NPCs that spawn drop it, such as a_servant_manatee in sirens (45%)",
+    "Cougarskin Sleeves 30028 exist and match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Ergrez Shortpaw has no script; he keeps the skin and the meat.", "cites": ["npc_types:110010"]}],
+   "fixes": [
+    {"text": "Add the hand-in; the full script with the dialogue is in Animal Skin Armor.", "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30031 => 1, 30097 => 1)) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem(30028);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"}]},
+
+  {"id": "wiki:Direwolf_Fur_Cloak_Quest", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:eastwastes"],
+   "summary": "Every ingredient is obtainable, but Ergrez Shortpaw has no script.",
+   "verified": [
+    "Ergrez_Shortpaw 110010 spawns: spawn2 27631, 33%",
+    "Medium Quality Dire Wolf Fur 30025 drops 11% from a_dire_wolf in iceclad",
+    "Skinning Rock 30062 is ground spawn 3 in eastwastes, up to 30 at a time",
+    "Direwolf Fur Cloak 30018 exists and matches the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Ergrez Shortpaw has no script; he keeps the fur.", "cites": ["npc_types:110010"]}],
+   "fixes": [
+    {"text": "Add the hand-in; the full script for all pieces is in Animal Skin Armor.", "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 30025 => 1, 30062 => 2)) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem(30018);\n  }\n  plugin::return_items(\\%itemcount);\n}\n"}]}
+ ],
+ "zone_issues": []}

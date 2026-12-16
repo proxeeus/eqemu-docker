@@ -1,0 +1,174 @@
+{
+ "zone": "neriakb",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Teir`Dal_Courier",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oggok"
+   ],
+   "summary": "Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never gives the report she pays for.",
+   "verified": [
+    "Seloxia_Punox (npc 41066) spawns: spawn2 6704; dialogue hail -> mistress -> little test -> venture to Oggok gives letter 18842, Seloxia_Punox.pl:14-26",
+    "Ambassador_K`Ryn (npc 49092) spawns in oggok: spawn2 14927, 600 s respawn, no spawn condition",
+    "No script for K`Ryn under oggok/ or global/; no script takes 18842 and nothing gives 18843",
+    "Letter 18842 is no-drop, so K`Ryn hands it back",
+    "Return half is ready: 18843 -> random minor item, factions 270/326/311/1522, 250 exp, Seloxia_Punox.pl:48-57",
+    "Both letters have book text (NoteToKrynn, NoteToSeloxia)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Ambassador K`Ryn has no script: handing him Sealed Letter 18842 does nothing, and Sealed Letter 18843 has no source, so Seloxia's reward can't be earned.",
+     "cites": [
+      "npc_types:49092",
+      "items:18842",
+      "items:18843",
+      "content/quests/neriakb/Seloxia_Punox.pl:48"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better with the Indigo Brotherhood; the script gives the letter to anyone she doesn't attack.",
+     "cites": [
+      "content/quests/neriakb/Seloxia_Punox.pl:23",
+      "wiki:Teir`Dal_Courier"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script rewards one of ten minor items (Bronze Short Sword 5026 among them); the wiki lists only the Bronze Short Sword, though its text says 'a minor item'.",
+     "cites": [
+      "content/quests/neriakb/Seloxia_Punox.pl:50",
+      "wiki:Teir`Dal_Courier"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "K`Ryn and Bouncer Gronk stand at nearly the same spot all day; on the wiki K`Ryn is there from 8am to about 7pm and Gronk at night. Oggok's day and night conditions exist but these two spawns don't use them.",
+     "cites": [
+      "spawn2:14927",
+      "spawn2:14825",
+      "wiki:Ambassador_K`Ryn"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a script for K`Ryn. Dialogue is from the wiki. The wiki says he gives exp and some change without amounts: 250 exp mirrors Seloxia's hand-in, and the coin is left out until an amount is chosen (quest::givecash(copper, silver, gold, platinum)).",
+     "file": "content/quests/oggok/Ambassador_K-Ryn.pl",
+     "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 18842 => 1)) { # Sealed Letter (Letter To Krynn)\n    quest::say(\"Another young warrior. I pray you shall not meet the fate of the last twelve. Here then. Take this report to Mistress Seloxia at once. And stay clear of the froglok lair called Gukk.\");\n    quest::summonitem(18843); # Sealed Letter (Letter To Seloxia)\n    quest::ding();\n    quest::exp(250);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Check for amiable before giving the letter (replaces lines 23-26). The refusal text is made up.",
+     "file": "content/quests/neriakb/Seloxia_Punox.pl",
+     "code": "\tif ($text=~/venture to oggok/i) {\n\t\tif ($faction <= 4) { # amiable or better\n\t\t\tquest::say(\"Then you will go at once. ...\");  # keep the existing text of line 24\n\t\t\tquest::summonitem(18842); # Sealed Letter (Letter To Krynn)\n\t\t} else {\n\t\t\tquest::say(\"You have not yet proven yourself to the Indigo Brotherhood.\"); # text made up\n\t\t}\n\t}"
+    },
+    {
+     "text": "Optional: put K`Ryn on Oggok's condition 1 (on from 7 to 21, day) and Gronk on condition 2 (on from 21 to 7, night). The names of the conditions say the opposite, but spawn_events 291-294 set them this way. Close to the wiki's hours.",
+     "sql": "UPDATE spawn2 SET _condition = 1, cond_value = 1 WHERE id = 14927;\nUPDATE spawn2 SET _condition = 2, cond_value = 1 WHERE id = 14825;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Pawn_Picks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never the coin or the Rotgrub Rye the wiki lists.",
+   "verified": [
+    "Trizam_N`Tan (npc 41065) spawns: spawn2 6703",
+    "Dialogue hail -> deathfist -> collect is led by his own text, Trizam_N-Tan.pl:1-13",
+    "Orc Pawn Pick 13885 drops from orc_pawn 22005 (ecommons), 21005 (commons) and a_deathfist_pawn 10002 (freporte), all spawn",
+    "4x 13885 -> 2x Neriak Nectar 13021, factions 270 up, 326 and 311 down, 25 exp, Trizam_N-Tan.pl:17-26",
+    "Wrong or too few items are returned, Trizam_N-Tan.pl:27-30"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Part of the reward is missing: the wiki gives 1 gold and 4 to 6 silver, and now and then Rotgrub Rye 13022. The script gives only the nectar.",
+     "cites": [
+      "content/quests/neriakb/Trizam_N-Tan.pl:26",
+      "wiki:Orc_Pawn_Picks",
+      "items:13022"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The Primordial Malice loss is missing. No NPC here has that faction, so nothing changes for the player.",
+     "cites": [
+      "content/quests/neriakb/Trizam_N-Tan.pl:20",
+      "faction_list:1522",
+      "wiki:Orc_Pawn_Picks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add after line 26. Coin and items are from the wiki. It gives no rate for the rye: 1 in 4 is a chosen value.",
+     "file": "content/quests/neriakb/Trizam_N-Tan.pl",
+     "code": "    quest::givecash(0, 4 + int(rand(3)), 1, 0); # 1 gold, 4-6 silver\n    if (int(rand(4)) == 0) {\n      quest::summonitem(13022); # Rotgrub Rye\n    }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Yegek's_Test,_Part_2",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sword reward are not implemented.",
+   "verified": [
+    "Yegek_B`Larin (npc 41029) spawns: spawn2 6663, at the wiki's spot in the arena",
+    "Yegek_B-Larin.pl has only a hail line and a hand-in that returns everything",
+    "Short Sword* 9998 is the warrior starting item (starting_items 6)",
+    "TeirDal_coward (npc 41098, level 4 dark elf warrior) exists, has no spawn point, no loot, and no script spawns him",
+    "Teir`Dal Head 13888 ('Dark Elf Head - Coward') and Sullied Two Handed Sword 10830 (WAR, DEF, 9/46 as on the wiki) exist but have no source",
+    "13388 is the other Teir`Dal Head, for Toko's Head (akanon/Tergon_Brenclog.lua:49)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Yegek has no 'second test' dialogue, doesn't take the short sword 9998, spawns no coward and takes no head. Nothing gives the reward 10830.",
+     "cites": [
+      "content/quests/neriakb/Yegek_B-Larin.pl:1",
+      "content/quests/neriakb/Yegek_B-Larin.pl:6",
+      "items:10830"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The coward (npc 41098) is never spawned and carries no Teir`Dal Head 13888.",
+     "cites": [
+      "npc_types:41098",
+      "items:13888"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the script. Dialogue and the amiable gate are from the wiki. It gives no faction or exp amounts: these copy the Teir`Dal Courier (10/-1/-1 on the wiki, 250 exp in Seloxia's script). The coward appears at Yegek's own spot, as the wiki gives no place beyond 'in the arena'; he doesn't attack first there either. The [second test] prompt belongs in the hand-in of Part 1 (see neriakb part 1), which has to be merged into this file.",
+     "file": "content/quests/neriakb/Yegek_B-Larin.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::say(\"Welcome. A brother of the Indigo you must be. Why else would one dare to roam the corridors of the Cauldron of Hate? You were most likely sent to speak with Yegek. If so, speak up and tell Yegek who [sent] you.\");\n  }\n  if ($text=~/second test/i && $faction <= 4) {\n    quest::say(\"You think you are ready for the final test? To prove your worth, you will fight a cowardly Teir'Dal in hand to hand combat. You must first relinquish your basic short sword to me in order for us to begin the duel. I hope you have been honing your skills in battle, you'll need it! Once you are ready, hand me the blade and we'll begin!\");\n  }\n}\n\nsub EVENT_ITEM {\n  if ($faction <= 4 && plugin::check_handin(\\%itemcount, 9998 => 1)) { # Short Sword*\n    my $id = quest::spawn2(41098, 0, 0, $x, $y, $z, $h); # Teir`Dal Coward\n    my $coward = $entity_list->GetNPCByID($id);\n    $coward->AddItem(13888, 1) if $coward; # Teir`Dal Head\n  }\n  elsif ($faction <= 4 && plugin::check_handin(\\%itemcount, 13888 => 1)) { # Teir`Dal Head\n    quest::say(\"Hah!! Well done, very entertaining duel! Here... you have earned the right to wear this blade. Let anyone whose eyes fall on it shudder in fear of the Indigo Brotherhood!!\");\n    quest::summonitem(10830); # Sullied Two Handed Sword\n    quest::faction(270, 10);  # Indigo Brotherhood\n    quest::faction(326, -1);  # Emerald Warriors\n    quest::faction(311, -1);  # Steel Warriors\n    quest::ding();\n    quest::exp(250);\n  }\n  plugin::try_tome_handins(\\%itemcount, $class, 'Warrior');\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Give the coward the name on the wiki.",
+     "sql": "UPDATE npc_types SET name = 'Teir`Dal_Coward' WHERE id = 41098;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

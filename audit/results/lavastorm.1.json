@@ -1,0 +1,23 @@
+{"zone": "lavastorm", "part": 1,
+ "quests": [
+  {"id": "repo:lavastorm/#Miner_Welnik", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Welnik's Picks and Ore, a later quest that can't be started: its NPC isn't in the database and the client never sees its rewards.",
+   "verified": ["Era: both rewards, 71705 and 71706, are above 65535 and have a required level of 40",
+                "No Miner Welnik, Numden or Bibol in npc_types",
+                "Bundle of Shiny New Picks 54435 has no source",
+                "Fiery Ore 7882 does drop in soldunga, but nobody takes it"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Later era: the NPC doesn't exist, so the script never runs, and the rewards are invisible to the Trilogy client. Remove the script.", "cites": ["content/quests/lavastorm/#Miner_Welnik.pl:29", "content/quests/lavastorm/#Miner_Welnik.pl:35", "items:71705", "items:71706", "items:54435"]}],
+   "fixes": []},
+  {"id": "repo:lavastorm/Symbell_Sunara", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "The gnome meat step of task 141, which is not in the database; she only hands the meat back.",
+   "verified": ["Symbell_Sunara (npc 27042) spawns: spawn2 223412",
+                "Era: the hand-in only counts for a task, and this client has no tasks",
+                "tasks and task_activities have no row 141",
+                "Gnome Meat 13418 comes back at line 14, other items at line 17"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Task 141 doesn't exist, so the script always refuses the meat, and the message for it in player.pl never shows. Harmless. Remove the script, the task part of player.pl and her spawn if no task system is wanted.", "cites": ["tasks:141 absent", "content/quests/lavastorm/Symbell_Sunara.pl:9", "content/quests/lavastorm/player.pl:2", "spawn2:223412"]}],
+   "fixes": []}],
+ "zone_issues": [
+  {"category": "NPC/Spawn", "severity": "degrades", "text": "Two invisible NPCs teleport anyone who walks through a 40x40 area, at any height: 27033 around (857, -7) to the Najena entrance, 27114 around (460, 460) to (1399, 1014). Both areas are on or beside NPC paths (grids 46, 70 and 90). 27033's spot has the coordinates of the exit inside Najena, so it looks misplaced; the Najena exit lands at the right place without it (zone_points 396). Delete spawn2 223223, and 223218 unless somebody knows its purpose.", "cites": ["content/quests/lavastorm/27033.pl:9", "content/quests/lavastorm/27114.pl:9", "spawn2:223223", "spawn2:223218", "zone_points:396"]},
+  {"category": "Script", "severity": "cosmetic", "text": "a_fire_goblin_scout.lua uses the undefined name 'scorchfist', so the death handler stops there and Scorchfist is never spawned. No NPC of that name exists; id 27126 is now a lesser nightmare. Remove lines 11 to 15.", "cites": ["content/quests/lavastorm/a_fire_goblin_scout.lua:11", "npc_types:27126"]}]}

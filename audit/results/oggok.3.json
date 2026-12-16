@@ -1,0 +1,24 @@
+{"zone": "oggok", "part": 3,
+ "quests": [
+  {"id": "wiki:Rallos_Zek_Symbol_Quests", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:feerrott", "CROSS_ZONE:rathemtn"],
+   "summary": "The Initiate Symbol can be earned from start to finish; only small differences from the wiki remain.",
+   "verified": [
+    "Zulort (npc 49042) spawns alone in his group: spawn2 14877",
+    "The tadpole hand-in (4x 13187) ends with [bedder shaman]; saying it gives the symbol task, content/quests/oggok/Zulort.pl:20",
+    "1x Allize Volew Medicine Bag 14199 + 3x Mystic Doll 13367 fits the 4 trade slots -> symbol 1444, Zulort.pl:40; syntax check OK",
+    "Wrong or incomplete hand-ins come back: return_items, Zulort.pl:53",
+    "Bag and dolls drop from spawning mystics in feerrott (lootdrop 87903) and rathemtn (lootdrops 21889, 21901)",
+    "Symbol 1444 matches the wiki: AC 3, WIS 1, MANA 3, Yaulp must-equip 4.0 s, Ogre Shaman, Rallos Zek",
+    "Faction 394 Shamen of War +10, better as on the wiki; it is also Zulort's primary faction (npc_faction 3400)"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Mystics in the Feerrott don't hold their Mystic Doll: equip_item is 0 there, but 1 in the Rathe Mountains. The wiki says the dolls are seen in their hands. The doll still drops.",
+     "cites": ["lootdrop_entries:87903/13367", "lootdrop_entries:21901/13367", "wiki:Rallos_Zek_Symbol_Quests"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki places this after the tadpole quest and gives level 10 as minimum. The script checks neither, so anyone who knows the keyword or has the items can do it.",
+     "cites": ["content/quests/oggok/Zulort.pl:20", "content/quests/oggok/Zulort.pl:40", "wiki:Rallos_Zek_Symbol_Quests"]}],
+   "fixes": [
+    {"text": "Optional: let Feerrott mystics hold the doll, as in the Rathe Mountains.",
+     "sql": "UPDATE lootdrop_entries SET equip_item = 1 WHERE lootdrop_id = 87903 AND item_id = 13367;"}]}],
+ "zone_issues": []}

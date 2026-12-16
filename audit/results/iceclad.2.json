@@ -1,0 +1,42 @@
+{"zone": "iceclad", "part": 2,
+ "quests": [
+  {"id": "wiki:Direwolf_Fur_Hood_Quest", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:wakening"],
+   "summary": "Ergrez Shortpaw spawns but has no script, and Bark Bindings can't be foraged or found anywhere.",
+   "verified": [
+    "Ergrez_Shortpaw (npc 110010) spawns: spawn2 27631, group 109040, 33% (shares the spot with two Errgriz)",
+    "No file for Ergrez_Shortpaw or 110010 in content/quests/iceclad or global; no script takes 30024 or 30063",
+    "Low Quality Dire Wolf Fur 30024 drops from a_dire_wolf (npc 110000-110002) in iceclad, 11%",
+    "Bark Bindings 30063 exist but have no drop, merchant, forage, ground spawn or script source",
+    "Wakening Land (zone 119) forage rows: 19140, 16589 and 19130 only",
+    "Direwolf Fur Hood 30029 exists; AC 6, DEX 5, HP 20 and no-drop match the wiki; no script gives it",
+    "The hand-in is 3 items, so it fits one trade window"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "Ergrez Shortpaw has no script: no dialogue, no hand-in and no hood. He keeps a Low Quality Dire Wolf Fur given to him; the no-drop Bark Bindings would come back.",
+     "cites": ["npc_types:110010", "items:30029", "server/zone/trading.cpp:785", "wiki:Animal_Skin_Armor"]},
+    {"category": "Items/Obtainability", "severity": "blocks",
+     "text": "Bark Bindings have no source. The wiki says they are foraged in the Wakening Land, but that zone's forage list lacks them.",
+     "cites": ["items:30063", "forage:366", "forage:367", "forage:427", "wiki:Bark_Bindings"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The quest page has no dialogue, but the Animal Skin Armor page has it, with the line that asks for two bark bindings. Ergrez has a 33% spawn chance here, 50% on the wiki.",
+     "cites": ["wiki:Animal_Skin_Armor", "wiki:Ergrez_Shortpaw", "spawnentry:109040/110010"]}],
+   "fixes": [
+    {"text": "Add a script for Ergrez (dialogue from the wiki page Animal Skin Armor). The same file must also hold his cougarskin and Direwolf Fur Cloak hand-ins, which are audited in iceclad part 1: merge, don't overwrite.",
+     "file": "content/quests/iceclad/Ergrez_Shortpaw.pl", "new": true,
+     "code": "sub EVENT_SAY {\n  if ($text =~ /low quality dire wolf fur/i) {\n    quest::say(\"Bad fur I make into cap for head. Keep your small furless skull warm. You bring me two bark bindings for that. Bindings for sewing.\");\n  }\n  elsif ($text =~ /skinning/i) {\n    quest::say(\"Yes. I take skin of animal that hunters catch and make into things. Very important, very big job for clan.\");\n  }\n  elsif ($text =~ /important/i) {\n    quest::say(\"Is important because I make all the clothes, armor, bags, hut covers, and more. Life much harder for clan if I not here to clean and cure skins. Not many have knowledge anymore.\");\n  }\n  elsif ($text =~ /what armor/i) {\n    quest::say(\"Many armors. All of animal hides from the islands. If you wanting armor then I can make for you. All I ask is you do me favor.\");\n  }\n  elsif ($text =~ /what favor/i) {\n    quest::say(\"Snowfangs in need of much help lately. Once we mighty but now weak. You help us get stronger. If you want armor of wolves or cougar then I need you bring twice as many materials. For each thing you wanting I need thing. Just tell me what furs you have and I tell you what I need.\");\n  }\n}\n\nsub EVENT_ITEM {\n  # Low Quality Dire Wolf Fur + 2 Bark Bindings -> Direwolf Fur Hood\n  if (plugin::check_handin(\\%itemcount, 30024 => 1, 30063 => 2)) {\n    quest::emote(\"works with the fur for awhile by skinning it and sewing it.\");\n    quest::summonitem(30029);\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Make Bark Bindings foragable in the Wakening Land (zone from the wiki). The real forage rate is unknown; 100 is the weight of the three existing rows, so each would be found equally often.",
+     "sql": "INSERT INTO forage (zoneid, Itemid, level, chance, min_expansion, max_expansion) VALUES (119, 30063, 0, 100, -1, -1);"}]},
+  {"id": "wiki:The_Unnamed_Gift", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:thurgadina"],
+   "summary": "P99-only: part of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed.",
+   "verified": [
+    "The page names the GM event The Cracking of the Icestar; the page of Archivist Tyriele calls it a Holiday 2025 event",
+    "No npc_types row for Archivist Tyriele or Kirvil Snowstring",
+    "No item named 'Lost Gift Box', 'Discarded Packaging', 'Holiday Gift' or 'Chapter II, Of Bards and Bitter Winters'",
+    "No script mentions Tyriele, Snowstring or Icestar"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "A P99 staff event from 2025, not 2001 content. The era 'Velious' in the index comes only from the zone.",
+     "cites": ["wiki:The_Unnamed_Gift", "wiki:Archivist_Tyriele"]}],
+   "fixes": []}],
+ "zone_issues": []}

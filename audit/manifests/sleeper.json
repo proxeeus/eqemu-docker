@@ -1,0 +1,565 @@
+{
+ "zone": "sleeper",
+ "long_name": "The Sleeper's Tomb",
+ "zone_id": 128,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 3,
+  "scripts": 15,
+  "scripts_by_kind": {
+   "encounter": 1,
+   "flavour": 12,
+   "scripted_event": 2
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:sleeper/encounters/Sleeper",
+   "bucket": "REPO_ONLY",
+   "title": "Sleeper (sleeper)",
+   "script": "sleeper/encounters/Sleeper.lua",
+   "kind": "encounter",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Killing the four warders wakes Kerafyrm, who leaves the tomb and appears in Skyshrine. The warder count is unreliable, and in Skyshrine he arrives without warning time, teleports at the wrong points and never leaves."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Essence_Lens_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "westwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Garath's_Weapons_to_Trade",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "eastwastes"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Key_to_Sleeper's_Tomb",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "necropolis"
+   ],
+   "chain": "sleepers_tomb_key",
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "sleeper/#Hraashna_the_Warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hraashna the Warder",
+   "npcs": [
+    {
+     "id": 128093,
+     "name": "#Hraashna_the_Warder",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#Kerafyrm.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Kerafyrm",
+   "npcs": [
+    {
+     "id": 128136,
+     "name": "#Kerafyrm",
+     "level": 99,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_CAST_BEGIN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     114508
+    ],
+    "npc_ids": [
+     114508
+    ]
+   },
+   "api_calls": {
+    "eq.cross_zone_signal_npc_by_npctype_id": 1,
+    "eq.debug": 1,
+    "eq.depop": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#Nanzata_the_Warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nanzata the Warder",
+   "npcs": [
+    {
+     "id": 128090,
+     "name": "#Nanzata_the_Warder",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#The_Final_Arbiter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "The Final Arbiter",
+   "npcs": [
+    {
+     "id": 128132,
+     "name": "#The_Final_Arbiter",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#The_Progenitor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "The Progenitor",
+   "npcs": [
+    {
+     "id": 128125,
+     "name": "#The_Progenitor",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#Tukaarak_the_Warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tukaarak the Warder",
+   "npcs": [
+    {
+     "id": 128092,
+     "name": "#Tukaarak_the_Warder",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/#Ventani_the_Warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ventani the Warder",
+   "npcs": [
+    {
+     "id": 128091,
+     "name": "#Ventani_the_Warder",
+     "level": 70,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/A_wardstone.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "A wardstone",
+   "npcs": [
+    {
+     "id": 128074,
+     "name": "A_wardstone",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop_with_timer": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/A_warning.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "A warning",
+   "npcs": [
+    {
+     "id": 128000,
+     "name": "A_warning",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_ENTER",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/Master_of_the_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Master of the Guard",
+   "npcs": [
+    {
+     "id": 128120,
+     "name": "Master_of_the_Guard",
+     "level": 69,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/a_newly_created_sentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a newly created sentry",
+   "npcs": [
+    {
+     "id": 128110,
+     "name": "a_newly_created_sentry",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/an_aged_caretaker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an aged caretaker",
+   "npcs": [
+    {
+     "id": 128112,
+     "name": "an_aged_caretaker",
+     "level": 64,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/an_ancient_sentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an ancient sentry",
+   "npcs": [
+    {
+     "id": 128101,
+     "name": "an_ancient_sentry",
+     "level": 66,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/script_init.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "script init",
+   "npcs": [],
+   "events": [],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.load_encounter": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sleeper/encounters/Sleeper.lua",
+   "lang": "lua",
+   "kind": "encounter",
+   "npc_name": "Sleeper",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_ENCOUNTER_LOAD",
+     "line": 80
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     37
+    ]
+   },
+   "api_calls": {
+    "eq.cross_zone_signal_npc_by_npctype_id": 1,
+    "eq.debug": 2,
+    "eq.get_entity_list": 1,
+    "eq.register_npc_event": 4,
+    "eq.signal": 1,
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{"zone": "neriakb", "part": 1,
+ "quests": [
+  {"id": "wiki:Become_PvP_(Neriak)", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion.",
+   "verified": [
+     "Priest_of_Discord (npc 41096) spawns: spawn2 6735, at the wiki's spot",
+     "Neriak Commons has no script of its own for him, so global/Priest_of_Discord.lua runs",
+     "'tome', then 'like to read' -> Tome 18700, global/Priest_of_Discord.lua:54",
+     "18700 -> SetPVP(true), global/Priest_of_Discord.lua:68; other items are returned, line 84"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from a later expansion. 'wish' only refuses.",
+      "cites": ["content/quests/global/Priest_of_Discord.lua:41", "content/quests/global/Priest_of_Discord.lua:43"]},
+     {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Bloodfields hand-in is later-era too: its items have ids above 65535 and nothing that spawns drops them.",
+      "cites": ["content/quests/global/Priest_of_Discord.lua:70", "items:77765", "items:77766"]}],
+   "fixes": [
+     {"text": "Use the 2001 greeting from the wiki and remove the Kuua and Bloodfields branches.", "file": "content/quests/global/Priest_of_Discord.lua",
+      "code": "e.self:Say(string.format(\"Greetings, %s. Are you a child of Order? If you have come seeking the path of Discord, I require only that you give me your [Tome of Order and Discord] and I shall show you the way. Only then will you be freed from Order's confining restraints.\", e.other:GetName()));"}]},
+
+  {"id": "wiki:Yegek's_Test,_Part_1", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:nektulos"],
+   "summary": "Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the bag has no recipe, and there is no hand-in.",
+   "verified": [
+     "Yegek_B`Larin (npc 41029) spawns: spawn2 6663, at the wiki's spot",
+     "Yegek_B-Larin.pl has one hail line and an EVENT_ITEM that only takes tomes and returns the rest",
+     "Empty Bag 17942 (6 slots, lore text 'Bag for Beetle Eyes and Bones') and Bag of Eyes n Bones 13887 exist, but no script, drop or merchant has them",
+     "No tradeskill_recipe uses 17942 or 13887",
+     "Fire Beetle Eye 10307 drops from a_pyre_beetle (npc 25009) in nektulos; Bone Chips 13073 drop from many skeletons"],
+   "issues": [
+     {"category": "Script", "severity": "blocks", "text": "His hail offers [sent], but nothing answers it, so the player never gets the bag. No EVENT_ITEM branch takes the filled bag.",
+      "cites": ["content/quests/neriakb/Yegek_B-Larin.pl:3", "content/quests/neriakb/Yegek_B-Larin.pl:6", "items:17942"]},
+     {"category": "Items/Obtainability", "severity": "blocks", "text": "There is no recipe that turns 3 Fire Beetle Eyes and 3 Bone Chips in the bag into the Bag of Eyes n Bones.",
+      "cites": ["items:13887", "items:17942"]}],
+   "fixes": [
+     {"text": "Add the reply and the hand-in. Text, coin, items and the amiable gate are from the wiki. It gives no faction or exp amounts: 10/-1/-1 and 250 exp copy the fix for Part 2. Merge this with the script in audit/results/neriakb.2.json (Yegek's Test, Part 2), which answers [second test].",
+      "file": "content/quests/neriakb/Yegek_B-Larin.pl",
+      "code": "# in EVENT_SAY\n  if ($text=~/sent|seloxia/i && $faction <= 4) {\n    quest::say(\"Good. Let us begin your training. Take this and fill it with three fire beetle eye and three bone chips found on the creatures that infest Nektulos Forest. Combine the items in the bag, and give it to me. Hold onto the basic short sword you first received from Seloxia for you will need this for the next part of your training.\");\n    quest::summonitem(17942); # Empty Bag (for Beetle Eyes and Bones)\n  }\n\n# first in EVENT_ITEM\n  if ($faction <= 4 && plugin::check_handin(\\%itemcount, 13887 => 1)) { # Bag of Eyes n Bones\n    quest::say(\"Excellent, you have passed the first test. Take this as a small reward for your fortitude. Do you feel you are ready for the [second test]?\");\n    quest::summonitem(13005); # Iron Ration\n    quest::summonitem(13002); # Torch\n    quest::faction(270, 10);  # Indigo Brotherhood\n    quest::faction(326, -1);  # Emerald Warriors\n    quest::faction(311, -1);  # Steel Warriors\n    quest::ding();\n    quest::exp(250);\n    quest::givecash(0, 4, 0, 0); # 4 silver\n  }"},
+     {"text": "Add the bag's recipe (tradeskill 75, no fail, bag replaced, like recipe 9918 for Hekzin's bag).",
+      "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Bag of Eyes n Bones', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17942, 0, 0, 0, 0, 1), (@r, 10307, 0, 0, 3, 0, 0), (@r, 13073, 0, 0, 3, 0, 0), (@r, 13887, 1, 0, 0, 0, 0);"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Spurned_Enchanter", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives a robe, both faction changes and experience.",
+   "verified": [
+     "Note 18753 is starting item 86 (class 14, race 6, zone 41); its text NEREncGM01 is in books and matches the wiki",
+     "Camia_V`Retta (npc 41052) spawns: spawn2 6690, next to the enchanters' start point",
+     "18753 -> Ruined Red Robe* 13582, The Spurned (363) better, The Dead (239) worse, 100 exp: Camia_V-Retta.pl:25-31",
+     "Robe 13582 has the stats of the wiki's robe (AC 2, weight 0.7, WIZ MAG ENC, DEF)",
+     "Other items are returned: line 33. The [trades] books 51121 and 51122 exist"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Gives the Ruined Red Robe* (13582). The wiki names the Stained Red Robe* (13584) as the reward, and in its text the Crimson Training Tunic* (13585), which is for clerics.",
+      "cites": ["content/quests/neriakb/Camia_V-Retta.pl:28", "items:13584", "items:13585"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her reply also sends the player to Morgalanth for newbie armor and offers [trades] books, which the wiki's text doesn't.",
+      "cites": ["content/quests/neriakb/Camia_V-Retta.pl:26", "wiki:Guild_Summons_-_The_Spurned_Enchanter"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakb/Exterminator_Damasi", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gives a Bat Wing. Both work; the wiki has no quest for it.",
+   "verified": [
+     "Exterminator_Damasi (npc 41005) spawns: spawn2 6639; the hail names both errands",
+     "4x Rat Whiskers 13071 -> 1pp 1gp 1sp 1cp, 5 exp, factions 370, 334 and 270 better: Exterminator_Damasi.pl:24-31",
+     "Piece of Rat Fur 13064 -> Bat Wing 13068: lines 20-22",
+     "Whiskers and fur drop from common rats, e.g. a_rodent (npc 10013)",
+     "Wrong items and wrong counts are returned: line 34"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "The rat fur branch checks only the fur, so anything given with it is lost.",
+      "cites": ["content/quests/neriakb/Exterminator_Damasi.pl:20"]},
+     {"category": "Faction", "severity": "cosmetic", "text": "Lowers Primordial Malice (1522), which no NPC has as its own faction. No used twin exists.",
+      "cites": ["content/quests/neriakb/Exterminator_Damasi.pl:29", "faction_list:1522"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki has no page for this NPC. Nothing found shows the era of the errand.",
+      "cites": ["content/quests/neriakb/Exterminator_Damasi.pl:11"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakb/Firon_Dernkal", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:mistmoore"],
+   "summary": "Later era: the Charm of the Brotherhood quest. It can't be done: the medals drop only in Dulak's Harbor and the contact in Mistmoore never spawns. Remove it.",
+   "verified": [
+     "Firon_Dernkal (npc 41089) spawns: spawn2 6728",
+     "Medals 21975-21978 drop only from NPCs of zone 225 (Dulak's Harbor, expansion 5 in the zone table), none of which spawns; the client has no dulak files",
+     "The reward 61002 fits only the charm slot (slots = 1)",
+     "Eirod_Haerod (npc 59086) never spawns, so the Sealed War Documents 21974 can't be had",
+     "Wrong items are returned: Firon_Dernkal.pl:32"],
+   "issues": [
+     {"category": "Items/Obtainability", "severity": "cosmetic", "text": "None of the four medals can be obtained, so the charm can't either.",
+      "cites": ["content/quests/neriakb/Firon_Dernkal.pl:26", "items:21975", "items:21976", "items:21977", "items:21978", "zone:225"]},
+     {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Eirod Haerod in Mistmoore has a script but no spawn point.",
+      "cites": ["npc_types:59086", "content/quests/mistmoore/Eirod_Haerod.pl:36"]},
+     {"category": "Script", "severity": "cosmetic", "text": "He offers [willing to help me locate Gerod], but only 'willing to help you locate Gerod' is answered.",
+      "cites": ["content/quests/neriakb/Firon_Dernkal.pl:10", "content/quests/neriakb/Firon_Dernkal.pl:12"]}],
+   "fixes": [
+     {"text": "Later-era content: delete this script and content/quests/mistmoore/Eirod_Haerod.pl.", "file": "content/quests/neriakb/Firon_Dernkal.pl"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Spurned_Wizard", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the robe, both faction changes and experience.",
+   "verified": [
+     "Note 18755 is starting item 88 (class 12, race 6, zone 41); its text NERWizGM01 is in books and matches the wiki",
+     "Gath_N`Mare (npc 41053) spawns: spawn2 6691, next to the wizards' start point",
+     "18755 -> Stained Red Robe* 13584, The Spurned (363) better, The Dead (239) worse, 100 exp: Gath_N-Mare.pl:25-31",
+     "13584 has the wiki's stats (AC 2, weight 0.7, WIZ MAG ENC, DEF)",
+     "Other items are returned: line 33"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "His reply also sends the player to Morgalanth for newbie armor and offers [trades] books, which the wiki's text doesn't.",
+      "cites": ["content/quests/neriakb/Gath_N-Mare.pl:26", "wiki:Guild_Summons_-_The_Spurned_Wizard"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakb/Issva_H-Rugla", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos", "CROSS_ZONE:crushbone"],
+   "summary": "Later era: the Orc Slayer newbie armor for dark elf warriors. All seven pieces can be made, but her text doesn't say which words to use. Remove it.",
+   "verified": [
+     "Issva_H`Rugla (npc 41064) spawns: spawn2 6702",
+     "Request Form 31753 comes from Jarrex_N`Ryt, Jarrex_N-Ryt.pl:11; 31753 -> Mail Assembly Kit 17124, lines 47-49",
+     "Patterns 19555-19561 come from her replies, lines 8-35; recipes 9145-9151 match her component lists",
+     "Pyre beetle carapaces 16175-16177 drop in nektulos, the orc bones from orc_centurion (58000), orc_shaman (54194) and others; Silk Thread 16486 is recipe 5926",
+     "Wrong items are returned: line 53",
+     "Era: the wiki marks its components Orc Skull, Orc Ulna and Orc Clavicle 'not classic'"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "[materials], the only word she offers after the hand-in, gets no reply, so nothing tells the player to ask for gauntlets, boots, bracer, helm, greaves, vambraces or breastplate.",
+      "cites": ["content/quests/neriakb/Issva_H-Rugla.pl:48", "content/quests/neriakb/Issva_H-Rugla.pl:8"]}],
+   "fixes": [
+     {"text": "Later-era content: delete the script together with the armor part of Jarrex_N-Ryt.pl. She stays a merchant.", "file": "content/quests/neriakb/Issva_H-Rugla.pl"}]},
+
+  {"id": "repo:neriakb/Jarrex_N-Ryt", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos", "CROSS_ZONE:kithicor"],
+   "summary": "Later era: start of the Orc Slayer newbie armor, plus a sword and a shield for dark elf warriors. All of it works. Remove it.",
+   "verified": [
+     "Jarrex_N`Ryt (npc 41082) spawns: spawn2 6721; his hail leads to the Request Form 31753, line 11",
+     "Orc Scalp 13791, Clavicle 19565 and Fibula 19564 -> Jagged Orc Slayer Sword 19606, lines 24-26; a_deathfist_templar (25088) and a_deathfist_legionnaire (25024) in nektulos drop the bones",
+     "4x Young Kodiak Femur 19562 -> Black Femur Shield 19609, lines 28-30; they drop 44% from a_young_kodiak (20000) in kithicor",
+     "Wrong items are returned: line 35",
+     "Era: the wiki marks the Orc Clavicle 'not classic', and the set is one of the newbie armor sets"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "He asks for an Orc Templar Scalp. No item has that name: any Orc Scalp 13791 is taken.",
+      "cites": ["content/quests/neriakb/Jarrex_N-Ryt.pl:17", "items:13791"]}],
+   "fixes": [
+     {"text": "Later-era content: remove the dialogue and the two hand-ins, and keep try_tome_handins and return_items. Seloxia_Punox.pl:39 sends new warriors to Jarrex, so use the wiki's text there.", "file": "content/quests/neriakb/Jarrex_N-Ryt.pl"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Spurned_Magician", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives a robe, both faction changes and experience.",
+   "verified": [
+     "Note 18754 is starting item 87 (class 13, race 6, zone 41); its text NERMagGM01 is in books and matches the wiki",
+     "Jayna_D`Bious (npc 41054) spawns: spawn2 6692, next to the magicians' start point",
+     "18754 -> Torn Red Robe* 13583, The Spurned (363) better, The Dead (239) worse, 100 exp: Jayna_D-Bious.pl:25-31",
+     "Robe 13583 has the stats of the wiki's robe (AC 2, weight 0.7, WIZ MAG ENC, DEF)",
+     "Other items are returned: line 33"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Gives the Torn Red Robe* (13583). The wiki names the Stained Red Robe* (13584) as the reward, and in its text the Crimson Training Tunic* (13585), which is for clerics.",
+      "cites": ["content/quests/neriakb/Jayna_D-Bious.pl:28", "items:13584", "items:13585"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her reply also sends the player to Morgalanth for newbie armor and offers [trades] books, which the wiki's text doesn't.",
+      "cites": ["content/quests/neriakb/Jayna_D-Bious.pl:26", "wiki:Guild_Summons_-_The_Spurned_Magician"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakb/Krivn_S-Tai", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:neriakc", "CROSS_ZONE:nektulos"],
+   "summary": "Later era: the Bone Mail newbie armor for dark elf shadowknights. All seven pieces can be made, but Krivn keeps wrong items. Remove it.",
+   "verified": [
+     "Krivn_S`Tai (npc 41046) spawns: spawn2 6684; Ulraz_S`Lon (npc 42064, spawn2 14791) gives the Request Parchment 19584, neriakc/Ulraz_S-Lon.pl:7",
+     "19584 -> Mail Assembly Kit 17124, Krivn_S-Tai.pl:48-50; [materials] names all seven pieces",
+     "Patterns 19555-19561 come from his replies; recipes 9749-9755 match his component lists",
+     "Calcified bones drop from a_calcified_skeleton (25052) in nektulos and other skeletons; wolf skins and silk drop too",
+     "MED: the era is inferred. It is the shadowknight set of the same newbie armor as Jarrex's and Issva's, whose orc bones the wiki marks 'not classic'; the wiki pages of Krivn and Ulraz list no quest"],
+   "issues": [
+     {"category": "Script", "severity": "cosmetic", "text": "Anything but the parchment is lost, unless it is no-drop: EVENT_ITEM has no return_items.",
+      "cites": ["content/quests/neriakb/Krivn_S-Tai.pl:47"]},
+     {"category": "Script", "severity": "cosmetic", "text": "He calls the container 'Bone Mail Kit'. The item is the Mail Assembly Kit.",
+      "cites": ["content/quests/neriakb/Krivn_S-Tai.pl:10", "items:17124"]}],
+   "fixes": [
+     {"text": "Later-era content: delete the script and the armor, weapon and shield parts of neriakc/Ulraz_S-Lon.pl. He stays a merchant. If it is kept, add this as the last line of EVENT_ITEM.", "file": "content/quests/neriakb/Krivn_S-Tai.pl",
+      "code": "plugin::return_items(\\%itemcount);"}]},
+
+  {"id": "repo:neriakb/Morgalanth_Tal-Raeloen", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos"],
+   "summary": "Later era: the Spurned Initiate newbie armor for dark elf casters and the Ceremonial Dagger of the Spurned. All of it works. Remove it.",
+   "verified": [
+     "Morgalanth_Tal`Raeloen (npc 41004) spawns: spawn2 6638; each keyword is led to by his own text",
+     "Mystical Sewing Kit 17246 and patterns 22628-22634 come from his replies, lines 14-45",
+     "Recipes 8964-8977 match his component lists; the second step works in a loom or sewing kit",
+     "Blood Drenched Cloaks 22620 drop 88% from An_Arcane_Elementalist (25059) in nektulos; the other components have sources",
+     "Beads 22642-22644 drop 100% from the High Chiefs 25178, 25171 and 25170, which spawn in nektulos -> dagger 22647 and 1000 exp, lines 52-56",
+     "Wrong items are returned: line 61",
+     "MED: the era is inferred. It is a newbie armor set like Jarrex's, and the wiki has no page for this NPC, his items or the orc chiefs"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki knows neither the NPC nor the armor, and its texts of the three Spurned guild notes don't mention him.",
+      "cites": ["content/quests/neriakb/Morgalanth_Tal-Raeloen.pl:3", "wiki:Guild_Summons_-_The_Spurned_Wizard"]}],
+   "fixes": [
+     {"text": "Later-era content: delete the script. Camia_V-Retta.pl:26, Gath_N-Mare.pl:26 and Jayna_D-Bious.pl:26 send new players to him, so cut that sentence too.", "file": "content/quests/neriakb/Morgalanth_Tal-Raeloen.pl"}]},
+
+  {"id": "wiki:Fire_Goblin_Runner", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:lavastorm"],
+   "summary": "Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin Supply Pouch can't be had.",
+   "verified": [
+     "Narex_T`Vem (npc 41030) spawns: spawn2 6664; hail -> duties -> accept the mission, Narex_T-Vem.pl:5-13",
+     "13886 -> Featherweight Pouch 17972 (6 slots, 5% as on the wiki), factions 270 better, 326, 311 and 1522 worse, 17150 exp: lines 27-34",
+     "goblin_runner (npc 27021, level 5) spawns in lavastorm: spawn2 9971, 600 s, grid 88; loottable_id is 0",
+     "13886 is only in loottable 5705 A_Goblin_Runner (lootdrop 22820, 19%), which no NPC uses; no merchant, recipe or script gives it",
+     "Wrong items are returned: line 49"],
+   "issues": [
+     {"category": "Items/Obtainability", "severity": "blocks", "text": "The goblin runner has no loot table, so the Goblin Supply Pouch 13886 has no source.",
+      "cites": ["npc_types:27021", "items:13886", "wiki:Goblin_runner"]},
+     {"category": "Faction", "severity": "degrades", "text": "The wiki requires amiable or better; the script takes the pouch from anyone Narex doesn't attack.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:27", "wiki:Fire_Goblin_Runner"]},
+     {"category": "Faction", "severity": "cosmetic", "text": "Lowers Primordial Malice (1522) as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:33", "faction_list:1522"]}],
+   "fixes": [
+     {"text": "Give the goblin runner his own loot table, 5705 A_Goblin_Runner, which exists but is unused. It drops the pouch at 19%; the wiki says only 'common', so raise loottable_entries.probability if that is too rare.",
+      "sql": "UPDATE npc_types SET loottable_id = 5705 WHERE id = 27021;"},
+     {"text": "Check for amiable (replaces line 27). With a lower faction the pouch is returned by the last branch.", "file": "content/quests/neriakb/Narex_T-Vem.pl",
+      "code": "  if($faction <= 4 && plugin::check_handin(\\%itemcount, 13886 => 1)) {#Goblin Supply Pouch"}]},
+
+  {"id": "wiki:Halfling_Raider_Helms", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:nektulos", "CROSS_ZONE:najena"],
+   "summary": "Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of which a player can hold one. The caps that the raiders drop are handed back.",
+   "verified": [
+     "Narex_T`Vem (npc 41030) spawns: spawn2 6664; hail -> Leatherfoot -> collect the bounty, Narex_T-Vem.pl:5-24",
+     "Leatherfoot_Scout (25039, 25041, 25201, 25202) in nektulos and an_injured_halfling (44052) in najena drop 13113, not lore, 44%; its stats are those of the wiki's '(drop)' page",
+     "Line 36 takes 4x 12259, the Rivervale reward: loregroup -1, only source rivervale/Marshal_Anrey.lua:28",
+     "Footman's Voulge 12257 matches the wiki's stats",
+     "quest::givemoney isn't registered by the server; quest::givecash is (server/zone/embparser_api.cpp:6715)"],
+   "issues": [
+     {"category": "Script", "severity": "blocks", "text": "The hand-in checks for 12259, the Rivervale quest reward, instead of 13113, the cap that the raiders drop. 12259 is lore, so four can't be collected.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:36", "items:12259", "items:13113", "lootdrop_entries:23069/13113", "wiki:Leatherfoot_Raider_Skullcap_(drop)"]},
+     {"category": "Script", "severity": "degrades", "text": "quest::givemoney doesn't exist. The script would stop there, after the voulge, so the coin, faction and experience would be lost.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:39"]},
+     {"category": "Faction", "severity": "degrades", "text": "The wiki requires indifferent for the hand-in; the script has no check, so apprehensive and dubious players could do it too.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:36", "wiki:Halfling_Raider_Helms"]},
+     {"category": "Script", "severity": "cosmetic", "text": "Only warriors get the bounty offer; others are told to come back with 'a few' skullcaps. The hand-in has no class check.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:15", "content/quests/neriakb/Narex_T-Vem.pl:19"]},
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Opal H`Rugla in the same zone sells the Footman's Voulge; on the wiki no merchant has it.",
+      "cites": ["merchantlist:41024/3", "wiki:Footman's_Voulge"]},
+     {"category": "Faction", "severity": "cosmetic", "text": "Lowers Primordial Malice (1522) as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+      "cites": ["content/quests/neriakb/Narex_T-Vem.pl:43", "faction_list:1522"]}],
+   "fixes": [
+     {"text": "Take the dropped cap, check for indifferent, and pay the 4 gold with givecash (replaces lines 36-39; the faction and exp lines stay).", "file": "content/quests/neriakb/Narex_T-Vem.pl",
+      "code": "  elsif($faction <= 5 && plugin::check_handin(\\%itemcount, 13113 => 4)) {#Leatherfoot Raider Skullcap (drop)\n  \tquest::say(\"Yes, you have done well.  Take this, and slay more!\");#text made up\n  \tquest::summonitem(12257);#Footman's Voulge\n  \tquest::givecash(0,0,4,0);#4gp"}]},
+
+  {"id": "wiki:Guild_Summons_-_Cauldron_of_Hate", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the tunic, all four faction changes and experience.",
+   "verified": [
+     "Note 18751 is starting item 84 (class 1, race 6, zone 41); its text NERWarGM01 is in books and matches the wiki",
+     "Seloxia_Punox (npc 41066) spawns: spawn2 6704, and walks grid 32 past the warriors' start point",
+     "18751 -> Old Training Tunic* 13580, factions 270 better, 326, 311 and 1522 worse, 100 exp: Seloxia_Punox.pl:38-46",
+     "13580 has the wiki's stats (AC 3, weight 1.0, WAR, DEF)",
+     "Other items are returned: line 60"],
+   "issues": [
+     {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her reply is a different text from the wiki's: it sends the player to Jarrex N`Ryt, who gives later-era newbie armor, and offers [trades] books.",
+      "cites": ["content/quests/neriakb/Seloxia_Punox.pl:39", "wiki:Guild_Summons_-_Cauldron_of_Hate"]},
+     {"category": "Faction", "severity": "cosmetic", "text": "Lowers Primordial Malice (1522) as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+      "cites": ["content/quests/neriakb/Seloxia_Punox.pl:45", "faction_list:1522"]}],
+   "fixes": []}
+ ],
+ "zone_issues": [
+  {"category": "NPC/Spawn", "severity": "blocks", "text": "The Leatherfoot spy of the Innoruuk Disciple quest (wiki page Innoruuk_Symbol_Quests) doesn't exist. Draxiz spawns npc 41104, which is 'vengeful_spirit', level 30, race 127, without loot. The Head of a Halfling Spy 12497 has no source, and #a_leatherfoot_spy.pl never runs. The wiki's spy is a level 20 halfling rogue who always drops the head.",
+   "cites": ["content/quests/neriakb/Draxiz_N-Ryt.pl:14", "npc_types:41104", "items:12497", "content/quests/neriakb/#a_leatherfoot_spy.pl:4", "wiki:A_Leatherfoot_Spy"]},
+  {"category": "Script", "severity": "cosmetic", "text": "The ten files with '`' in their name (nine guards and Olavn_N`Mar.lua) never run: the server looks for the name with '-'. Their combat and death lines are lost. Rename them, e.g. Guard_N-Mar.lua. T`Kix and V`Lask don't stand in this zone.",
+   "cites": ["content/quests/neriakb/Guard_N`Mar.lua:1", "content/quests/neriakb/Olavn_N`Mar.lua:1", "server/zone/quest_parser_collection.cpp:809", "npc_types:41032", "npc_types:41057"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Vorshar the Despised and Zanotix Ixtaz don't answer a hail. Vorshar only reacts to 'why were you selected', 'what legend' and 'why did you return', Zanotix to 'what indigo sabres', and nothing leads the player to those words.",
+   "cites": ["content/quests/neriakb/Vorshar_the_Despised.pl:2", "content/quests/neriakb/Zanotix_Ixtaz.pl:2"]}]}

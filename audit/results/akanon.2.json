@@ -1,0 +1,211 @@
+{"zone": "akanon", "part": 2,
+ "quests": [
+  {"id": "repo:akanon/Golsodix_Biroboddle", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: the search for Xoomix, who stands in the Gulf of Gunthak. It can't be finished: that zone is not in this client and the hand-in checks for an item that doesn't exist. Remove it.",
+   "verified": [
+    "Golsodix_Biroboddle (npc 55153) spawns: spawn2 15580, chance 100",
+    "Text leads from Xoomix to help find, journey, overtaken; the last gives Clockwork Eye 21979: Golsodix_Biroboddle.pl:2-17",
+    "Era: Xoomix_Haroinoddin (npc 224208) is in gunthak, expansion 5 in the zone table, and the client has no gunthak files",
+    "Hand-in wants item 219847, which is not in items; Tinkered Contraption 21984 is the likely item (same number without the extra digit)",
+    "Wrong items are returned: line 28"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Xoomix can't be reached: his only spawn is in gunthak, a zone of a later expansion.", "cites": ["npc_types:224208", "spawn2:1550"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The hand-in checks for item 219847, which doesn't exist, so it can never succeed. The real item is most likely 21984, which has no source either.", "cites": ["content/quests/akanon/Golsodix_Biroboddle.pl:24", "items:219847 absent", "items:21984"]}],
+   "fixes": [
+    {"text": "Later-era content: delete content/quests/akanon/Golsodix_Biroboddle.pl.", "file": "content/quests/akanon/Golsodix_Biroboddle.pl"}]},
+
+  {"id": "wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the tunic, factions and experience.",
+   "verified": [
+    "Note 18775 is starting item 106 (class 2, race 12, zone 55); its text AKACleGM01 is in books",
+    "Iony_Gredlong (npc 55139) spawns: spawn2 15570, chance 100",
+    "18775 -> Worn Felt Tunic* 13517 + 100 exp: Iony_Gredlong.lua:57-65",
+    "Factions 240, 288, 255 better and 238 worse, as on the wiki",
+    "Tunic 13517 matches the wiki (AC 2, CLR PAL, GNM)",
+    "Wrong items are returned: line 67"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her reply is longer than on the wiki and sends the player to Maldeny Gredlong.", "cites": ["content/quests/akanon/Iony_Gredlong.lua:58", "wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Cleric"]}],
+   "fixes": []},
+
+  {"id": "repo:akanon/Iony_Gredlong", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont", "CROSS_ZONE:lfaydark"],
+   "summary": "Shortnoble Platemail and the Walking Staff of the Shortnoble for gnome clerics: all seven armor pieces and the staff can be made, and the wiki has no page for it.",
+   "verified": [
+    "Text leads from the greeting to the kit 17253, the seven molds 22610-22616 and the final favor: Iony_Gredlong.lua:14-48",
+    "The seven material recipes 10005-10011 match her text and fit the 10-slot kit; the forge recipes 10012-10018 are enabled",
+    "Every component was looked up and has a working source; Brownie Brain 9137 needs lfaydark",
+    "Faeeron (56091) and Halorniop (56087, 50%) spawn in steamfont and drop their item at 100%",
+    "3x 9105 + 9106 -> Walking Staff 9107: lines 53-56; both drop in steamfont",
+    "The armor 9070-9076 and the staff are for gnome clerics, a class and race this client can create",
+    "Wrong items are returned: line 67"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The staff hand-in text is made up (the script says so), and the hand-in gives no experience or faction.", "cites": ["content/quests/akanon/Iony_Gredlong.lua:54"]}],
+   "fixes": []},
+
+  {"id": "repo:akanon/Jarah_Reskan", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:steamfont"],
+   "summary": "Later era: the Cargo Clockwork bandit heads. The wiki marks the quest \"not classic\", and this client can't see the heads or the mask. Remove the hand-in.",
+   "verified": [
+    "Jarah_Reskan (npc 55135) spawns: spawn2 15568, chance 100",
+    "Cargo_Clockwork (npc 56105) spawns in steamfont, and its script spawns the bandits 56178-56180: Cargo_Clockwork.pl:30-45",
+    "The bandits drop heads 85055-85057 at 100%",
+    "Heads -> mask 85058, five factions, 6000 exp and coin: Jarah_Reskan.lua:18-28",
+    "All four item ids are above 65535, so the Trilogy client never sees them",
+    "Era: the wiki page Cargo Clockwork (Quest) says the hand-in did nothing in the classic era"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The heads and the Highway Protectors Mask have ids above 65535. The client never sees them, so players can't loot or hand in the heads.", "cites": ["items:85055", "items:85058", "server/zone/trilogy_client.cpp:8055", "wiki:Cargo_Clockwork_(Quest)"]}],
+   "fixes": [
+    {"text": "Later-era content: remove the 85055-85057 hand-in (lines 18-29). Keep the dialogue and the item return.", "file": "content/quests/akanon/Jarah_Reskan.lua", "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"}]},
+
+  {"id": "wiki:Guild_Summons_-_Libary_Mechanimagica_Enchanter", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting letter gives the robe, factions and experience.",
+   "verified": [
+    "Letter 18773 is starting item 104 (class 14, race 12, zone 55); its text AKAEncGM01 is in books",
+    "Juline_Urncaller (npc 55132) spawns: spawn2 15443, chance 100",
+    "18773 -> Dirty Gold Felt Robe* 13522 + 100 exp: Juline_Urncaller.lua:25-34",
+    "Factions 245, 255, 333 better and 238, 239 worse, as on the wiki",
+    "Robe 13522 matches the wiki (AC 2, WIZ MAG ENC, GNM)",
+    "Wrong items are returned: line 36"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Dark_Reflection_Rogue", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting letter gives the tunic, factions and experience.",
+   "verified": [
+    "Letter 18705 is starting item 42 (class 9, race 12, deity 201, zone 55); its text AKAERogGM1 is in books",
+    "Kaxon_Frennor (npc 55122) spawns: spawn2 15563, chance 100",
+    "18705 -> Tin Patched Tunic* 13518 + 100 exp: Kaxon_Frennor.lua:41-49",
+    "Factions 238 better and 240, 245, 255 worse, as on the wiki",
+    "Tunic 13518 matches the wiki (AC 2, WAR CLR SHD ROG, GNM)",
+    "Wrong items are returned: line 51"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Kaxon's reply differs from the wiki text.", "cites": ["content/quests/akanon/Kaxon_Frennor.lua:42", "wiki:Guild_Summons_-_Dark_Reflection_Rogue"]}],
+   "fixes": []},
+
+  {"id": "repo:akanon/Kaxon_Frennor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont"],
+   "summary": "Jibble's Stiletto for the Plague Rust Stiletto: works from Kaxon's text to the finished weapon, and the wiki has no page for it.",
+   "verified": [
+    "Text leads from the greeting to 'serve as a rogue' and 'next task': Kaxon_Frennor.lua:14-20",
+    "Jibble_Blexnik (npc 56097) spawns in steamfont (spawn2 7261, 100%) and drops 10992 at 50%",
+    "10992 -> Dull Stiletto 10997, 1000 exp, factions 238/245/255/240: lines 32-40",
+    "Forge recipe 10019: 10997 + Sharpening Stone 12056 -> 11084, no fail",
+    "Clockwork_SmithXIII (npc 55021, spawns) takes 11084 + Giant Rat Pelt 13054 -> 11079: Clockwork_SmithXIII.lua:16-25",
+    "Stiletto 11079 is for ROG WIZ, GNM FRG",
+    "Rebbie's parchment step for the Plague Rust armor (10988 -> kit 17124) works too: Rebbie_Romblerum.lua:41-43"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The hand-in text is not original: the script says the real one could not be found.", "cites": ["content/quests/akanon/Kaxon_Frennor.lua:33"]}],
+   "fixes": []},
+
+  {"id": "wiki:The_Regurgitonic", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qrg"],
+   "summary": "Works from Te`Anara's flask to the Regurgitonic, and on to Mammoth and Spell: Invigor.",
+   "verified": [
+    "Te`Anara (npc 3035) and Kimble_Nogflop (npc 55137) spawn at 100%: spawn2 6786, 15473",
+    "Each Te`Anara reply leads to the next; 'special potion' gives flask 13945: Te-Anara.lua:14-24",
+    "13945 -> Regurgitonic 12140, 100 exp, factions 255/288/333 better and 238/1604 worse, as on the wiki: Kimble_Nogflop.lua:13-22",
+    "Mammoth (npc 3050) spawns (spawn2 6796, 20%); 12140 -> Bayle List II 18809: qrg/Mammoth.lua:4-11",
+    "18809 -> Spell: Invigor 15222 with the five wiki factions: Te-Anara.lua:41-50",
+    "Wrong items are returned in all three scripts"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says Kimble can hand out a bad Regurgitonic that Frostbite refuses. The item exists (12139), but nothing gives it.", "cites": ["items:12139", "wiki:Regurgitonic", "content/quests/akanon/Kimble_Nogflop.lua:15"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "On the wiki Mammoth is up from 3AM to 5AM game time. Here he is a 20% spawn at any hour.", "cites": ["spawnentry:2073/3050", "wiki:Mammoth"]}],
+   "fixes": []},
+
+  {"id": "wiki:Air_Tight_Box_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:steamfont"],
+   "summary": "Larkon, Fodin and the hand-in work, but the box can't be combined: there is no recipe for ten livers in the Air Tight Box.",
+   "verified": [
+    "Larkon_Theardor (npc 55056) spawns: spawn2 15490, chance 100; text leads to Fodin: Larkon_Theardor.lua:4-9",
+    "Fodin_Frugrin (npc 56117) spawns: spawn2 7283, chance 100; 'Larkon sent me' gives box 17923: Fodin_Frugrin.pl:5-8",
+    "Infected Rat Livers 13270 drop at 29.9% from an_infected_rat (npc 56028), which spawns in steamfont",
+    "Box 17923 has 10 slots of tiny size, and the livers are tiny",
+    "No recipe uses 17923 or makes 13271, and no drop, shop or script gives 13271",
+    "Hand-in 13271 -> exp, coin, factions 245/255/333 better and 238/239 worse: Larkon_Theardor.lua:31-40"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The filled Air Tight Box 13271 has no source: the recipe for ten Infected Rat Livers in box 17923 is missing.", "cites": ["items:13271", "items:17923", "content/quests/akanon/Larkon_Theardor.lua:31"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Larkon's hand-in text and coin differ: the script gives 2 gold, 1 silver, 6 copper, the wiki 5 silver, 6 copper.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:32", "content/quests/akanon/Larkon_Theardor.lua:40", "wiki:Air_Tight_Box_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Fodin always gives the reply for apprehensive players. The amiable one, which says to fill all ten slots and bring the box to Larkon, is missing.", "cites": ["content/quests/steamfont/Fodin_Frugrin.pl:6-7", "wiki:Air_Tight_Box_Quest"]}],
+   "fixes": [
+    {"text": "Add the recipe. It uses the same settings as other quest containers (tradeskill 75, no fail, the box is used up).", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Air Tight Box', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 13271, 1, 0, 0, 0, 0), (@r, 13270, 0, 0, 10, 0, 0), (@r, 17923, 0, 0, 0, 0, 1);"},
+    {"text": "Use the wiki text for the hand-in (line 32).", "file": "content/quests/akanon/Larkon_Theardor.lua", "code": "e.self:Say(\"Whew!! What smells of rotting disease? Oh.. It's you. I see you've gathered all the diseased livers. I shall have them incinerated in the scrapyard. The only reason we do this is to keep the Dark Reflection from using these components in their black arts. Take this. I hope you use it wisely. Oh, and.. take a bath. You stink!!\");"},
+    {"text": "Add Fodin's reply for amiable or better (text from the wiki) and keep the present one for the rest.", "file": "content/quests/steamfont/Fodin_Frugrin.pl", "code": "if($text=~/Larkon sent me/i){\n  if($faction <= 4){\n    quest::say(\"So they found another young member to attend to their putrid hunt, eh? Take this box. You will notice that your box has ten slots and does not smell very good. That is because each slot must be filled with the diseased livers of infected rats. Hop to it, then! Go get some diseased livers. And if you should get bitten and find yourself diseased or poisoned, be sure to visit the Abbey of Deep Musing. They have healers who can cure disease. Do not forget to return the box to Larkon.\");\n  }\n  else {\n    # the two present quest::say lines (6 and 7)\n  }\n  quest::summonitem(17923);\n}"}]},
+
+  {"id": "wiki:Basilisk_Tongues", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:butcher", "CROSS_ZONE:rathemtn"],
+   "summary": "Can be finished and gives a random Magician spell, but the kindly requirement is missing and half of the tongues drop as a copy the client can't see.",
+   "verified": [
+    "Larkon_Theardor (npc 55056) spawns, and his text leads to the tongues: Larkon_Theardor.lua:4-15",
+    "Basilisk Tongue 12160 drops from a_lowland_basilisk (68014, butcher) at 44% and from a_basilisk in rathemtn and gukbottom",
+    "4x 12160 -> random spell, exp, coin 1pp 5gp 1sp 6cp, factions as on the wiki: lines 41-51",
+    "The six spells on the wiki page are all in the list on line 45: 15093, 15398, 15058, 15313, 15036, 15205",
+    "Wrong items are returned: line 59",
+    "MED: the faction requirement is known only from the wiki"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires kindly or better, but the script has no check, so any player Larkon doesn't attack gets a spell.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:41", "wiki:Basilisk_Tongues"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "Every tongue drop rolls evenly between 12160 and a stackable copy, 66187. The client never sees the copy and Larkon doesn't take it, so half of the tongues are lost.", "cites": ["lootdrop_entries:19512/66187", "lootdrop_entries:19516/66187", "lootdrop_entries:19520/66187", "server/zone/trilogy_client.cpp:8055"]}],
+   "fixes": [
+    {"text": "Require kindly or better at the hand-in (line 41). His refusal text is unknown (not on the wiki); the tongues are returned.", "file": "content/quests/akanon/Larkon_Theardor.lua", "code": "elseif(e.other:GetFaction(e.self) < 4 and item_lib.check_turn_in(e.trade, {item1 = 12160, item2 = 12160, item3 = 12160, item4 = 12160})) then -- Basilisk Tongue x 4"},
+    {"text": "Drop only the real tongue. No script or recipe uses 66187.", "sql": "DELETE FROM lootdrop_entries WHERE item_id = 66187 AND lootdrop_id IN (19512, 19516, 19520, 19524); UPDATE lootdrop_entries SET chance = 100 WHERE item_id = 12160 AND lootdrop_id IN (19512, 19520); UPDATE lootdrop_entries SET chance = 67 WHERE item_id = 12160 AND lootdrop_id IN (19516, 19524);"}]},
+
+  {"id": "wiki:Bozinite_Pestle_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:kaladimb"],
+   "summary": "Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop.",
+   "verified": [
+    "Larkon_Theardor (npc 55056) spawns: spawn2 15490, chance 100",
+    "13272 -> random spell, coin, exp: Larkon_Theardor.lua:52-57; no faction changes",
+    "Pestle 13272 is in no drop, shop, recipe or script",
+    "Cleaner_VII (npc 67088) spawns in kaladimb (spawn2 15694, 25%); loottable 88170 holds only Scrap Metal 13282",
+    "Myre (npc 67016) spawns in kaladimb (spawn2 15640, 100%); her script only has a hail, Myre.pl:2",
+    "The wiki page Bozinite Pestle names Cleaner VII as the only source"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Bozinite Pestle 13272 has no source. Cleaner VII should drop it, but his loot table has only Scrap Metal.", "cites": ["items:13272", "loottable_entries:88170/88800", "wiki:Bozinite_Pestle"]},
+    {"category": "Script", "severity": "degrades", "text": "Larkon has no reply that sends the player to Kaladim, so nothing starts the quest.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:14-16", "wiki:Bozinite_Pestle_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "Myre's script only answers a hail, so she doesn't tell the player about the clockwork rat.", "cites": ["content/quests/kaladimb/Myre.pl:2", "wiki:Bozinite_Pestle_Quest"]},
+    {"category": "Faction", "severity": "degrades", "text": "The pestle hand-in changes no faction. The wiki raises Eldritch Collective, Gem Choppers and King Ak'Anon and lowers Dark Reflection and The Dead.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:52-57", "wiki:Bozinite_Pestle_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Larkon's hand-in text differs from the wiki.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:53", "wiki:Bozinite_Pestle_Quest"]}],
+   "fixes": [
+    {"text": "Let Cleaner VII drop the pestle beside his Scrap Metal. The rate is unknown: the wiki only says that he doesn't always drop it. Set @chance (percent) first; with NULL the last insert fails.", "sql": "SET @chance = NULL; INSERT INTO lootdrop (name) VALUES ('Cleaner_VII_Bozinite_Pestle'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 13272, 1, 0, 100, 1); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (88170, @ld, 1, 1, 1, @chance);"},
+    {"text": "Add the Kaladim reply to Larkon's event_say, after line 15 (text from the wiki).", "file": "content/quests/akanon/Larkon_Theardor.lua", "code": "elseif(e.message:findi(\"go to kaladim\")) then\n\te.self:Say(\"We need someone to venture to the dwarven kingdom of Kaladim and speak with Myre of Miner's Guild 628. She has a delivery of special pestles made from bozinite. If you feel up to it, go to her and tell her you are from the Eldritch Collective and desire the bozinite pestles. Return them to me.\");"},
+    {"text": "Give Myre the rest of her dialogue: add to EVENT_SAY, after line 3 (text from the wiki).", "file": "content/quests/kaladimb/Myre.pl", "code": "if($text=~/bozinite pestle/i){\nquest::say(\"So you came to get the bozinite pestles, eh? Well, dearie, we have no bozinite pestles. We don't have enough bozinite to spare. One of those wondrous clockwork creatures from Ak'Anon has gone and found a home amongst us dwarves. He is sucking up what little bozinite we have mined. You go and find that little bugger and bring me some of the bozinite he slurped up and I will make you one bozinite pestle. Good luck. He is one quick hunk of metal.\"); }"},
+    {"text": "Pestle branch (lines 53-57): use the wiki text and add the factions. The amounts are copied from his other hand-ins, since the wiki gives none.", "file": "content/quests/akanon/Larkon_Theardor.lua", "code": "e.self:Say(\"The Eldritch Collective thanks you. You have done a great service. We need these special bozinite pestles for use with our eldritch mortars. Here is a scroll from our library. Study it and use it wisely.\");\ne.other:Faction(245,10,0); -- eldritch collective\ne.other:Faction(255,10,0); -- gem choppers\ne.other:Faction(333,10,0); -- king ak'anon\ne.other:Faction(238,-30,0); -- dark reflection\ne.other:Faction(239,-30,0); -- the dead"}]},
+
+  {"id": "wiki:Minotaur_Horns", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:steamfont"],
+   "summary": "Can be finished with the right text, factions and coin, but the indifferent requirement is missing.",
+   "verified": [
+    "Larkon_Theardor (npc 55056) spawns, and his text leads to the horns: Larkon_Theardor.lua:4-13",
+    "Minotaur Horn 13077 drops at 44% from a_minotaur_slaver (56023-56025), which spawn in steamfont",
+    "2x 13077 -> 2gp 1sp 6cp, 100 exp, factions 245/255/333 better and 238/239 worse, as on the wiki: lines 21-30",
+    "Wrong items are returned: line 59",
+    "MED: the faction requirement is known only from the wiki"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires indifferent or better. The script has no check, so apprehensive and dubious players are rewarded too.", "cites": ["content/quests/akanon/Larkon_Theardor.lua:21", "wiki:Minotaur_Horns"]}],
+   "fixes": [
+    {"text": "Require indifferent or better at the hand-in (line 21). His refusal text is unknown (not on the wiki); the horns are returned.", "file": "content/quests/akanon/Larkon_Theardor.lua", "code": "if(e.other:GetFaction(e.self) < 6 and item_lib.check_turn_in(e.trade, {item1 = 13077, item2 = 13077})) then -- Minotaur Horn x 2"}]},
+
+  {"id": "repo:akanon/Lewis_Reldnok", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:steamfont"],
+   "summary": "Later era: guild note, Deep Muses armor and sword for gnome paladins, whom this client can't create. The note and sword hand-ins work, the breastplate and greaves steps don't. Remove it.",
+   "verified": [
+    "Lewis_Reldnok (npc 55146) spawns: spawn2 15574, chance 100",
+    "Era: the class table for gnomes in the client (eqgame.exe, read by FUN_0041c8f4) allows WAR CLR ROG NEC WIZ MAG ENC, not PAL; the wiki page Gnome agrees",
+    "Note 18433 -> Worn Felt Tunic* 13517, factions, 100 exp: Lewis_Reldnok.lua:61-69; the note is only a starting item of gnome paladins (starting_items 33)",
+    "9100 + 9101 + 9102 + 9103 -> Deep Muses Defender 9104 + 500 exp: lines 70-72; all four drop in steamfont",
+    "Recipes 9310-9323 for kit 17252 compared with his text: all match except the greaves (9314)",
+    "The armor 9063-9069 and the sword 9104 are for gnome paladins only"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "All rewards but the tunic are for gnome paladins only, and this client can't create one, so nobody can use them.", "cites": ["items:9104", "items:9063", "wiki:Gnome", "starting_items:33"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He offers the [Breastplate] but answers only to 'Breastplates', so a player who repeats his word gets no mold.", "cites": ["content/quests/akanon/Lewis_Reldnok.lua:28", "content/quests/akanon/Lewis_Reldnok.lua:32"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "He asks for a Minotaur Horn (13077) for the greaves, but recipe 9314 needs a Ration (13007), so the combine fails.", "cites": ["content/quests/akanon/Lewis_Reldnok.lua:39", "tradeskill_recipe_entries:121321"]}],
+   "fixes": [
+    {"text": "Later-era content: delete content/quests/akanon/Lewis_Reldnok.lua.", "file": "content/quests/akanon/Lewis_Reldnok.lua"},
+    {"text": "If it stays: correct the greaves recipe.", "sql": "UPDATE tradeskill_recipe_entries SET item_id = 13077 WHERE id = 121321 AND recipe_id = 9314 AND item_id = 13007;"},
+    {"text": "If it stays: answer to the word he offers (line 32).", "file": "content/quests/akanon/Lewis_Reldnok.lua", "code": "elseif(e.message:findi(\"breastplate\")) then"}]},
+
+  {"id": "repo:akanon/Lobal_Postugger", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: a sketch for Luclin rogue poisons. It can't be finished, since the poisons and the bottle to combine them have no source. Remove it.",
+   "verified": [
+    "Lobal_Postugger (npc 55127) spawns: spawn2 15565, chance 100",
+    "Era: the three poisons use spells 2410, 2400 and 2416, and the client's spells end at 2010",
+    "Era: Twilight Worms 24089 drop only from npcs 179020 and 179038, and Autumn Crocus 24092 from Sanctus Seru npcs (sseru, expansion 3); none of them spawn",
+    "Recipe 9137 makes Bundle of Poisons 9470 from 10283 + 10273 + 10289 in Coffin Poison Bottle 17149; none of the four can be obtained",
+    "9470 -> Dip Resist Sketch 24096: Lobal_Postugger.lua:15-23",
+    "Wrong items are returned: line 25"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Bundle of Poisons 9470 can't be made: the Coffin Poison Bottle and all three poisons have no working source.", "cites": ["items:9470", "items:17149", "tradeskill_recipe:9137"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The sketch leads nowhere: its recipe needs Autumn Crocus, which only drops from Luclin NPCs that never spawn.", "cites": ["tradeskill_recipe:2965", "items:24092"]}],
+   "fixes": [
+    {"text": "Later-era content: delete content/quests/akanon/Lobal_Postugger.lua.", "file": "content/quests/akanon/Lobal_Postugger.lua"}]}
+ ],
+ "zone_issues": []}

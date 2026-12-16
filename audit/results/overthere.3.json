@@ -1,0 +1,81 @@
+{"zone": "overthere", "part": 3,
+ "quests": [
+  {"id": "repo:overthere/Utandar_Rizndown", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The same hand-in as the wiki quest Wizard Spells (Evil); it works for each of the four scrolls.",
+   "verified": [
+    "Utandar_Rizndown (npc 93112) spawns: spawn2 22325, 100%, 600 s",
+    "hail -> new powers -> lacking names the four scrolls, Utandar_Rizndown.pl:2-13",
+    "Takes one of 19315, 19322, 19318 or 19319; a check_handin that fails changes nothing, so any one of them works, Utandar_Rizndown.pl:17-20",
+    "All four scrolls drop from NPCs that spawn",
+    "Rewards 19329, 19320, 19324, 19317 are the wiki's four; spells 1648, 1627, 1656, 1634 are known to the client",
+    "Wrong items are returned, Utandar_Rizndown.pl:26"],
+   "issues": [], "fixes": []},
+  {"id": "wiki:Necromancer_Spells", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "One correct scroll gives one of the four rewards at random, but every other hand-in is lost.",
+   "verified": [
+    "Vaean_the_Night (npc 93113) spawns: spawn2 22326, 100%, 600 s",
+    "hail -> mortal bidding names the four scrolls, Vaean_the_Night.pl:10-15",
+    "Takes Convergence 19423, Defoliation 19296, Splurt 19294 or Thrall of Bones 19299, Vaean_the_Night.pl:19; all four drop from NPCs that spawn",
+    "Rewards 19297, 19421, 19408, 19409 are the wiki's four; spells 1621, 1768, 1716, 1717 are known to the client"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "Vaean keeps everything that isn't exactly one wanted scroll: EVENT_ITEM has no return_items. Two copies of the same scroll fail the '== 1' test and are lost without a reward.",
+     "cites": ["content/quests/overthere/Vaean_the_Night.pl:18", "content/quests/overthere/Vaean_the_Night.pl:19"]}],
+   "fixes": [
+    {"text": "Replace EVENT_ITEM (lines 18-24). This is how Utandar_Rizndown.pl does it.",
+     "file": "content/quests/overthere/Vaean_the_Night.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 19423 => 1) || # Convergence\n      plugin::check_handin(\\%itemcount, 19296 => 1) || # Defoliation\n      plugin::check_handin(\\%itemcount, 19294 => 1) || # Splurt\n      plugin::check_handin(\\%itemcount, 19299 => 1)) { # Thrall of Bones\n    quest::say(\"Here is the scroll that I promised. We have both gained much knowledge today. I hope to do business with you again soon. Farewell!\");\n    quest::summonitem(quest::ChooseRandom(19297,19421,19408,19409));\n    quest::exp(500);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+  {"id": "repo:overthere/Vaean_the_Night", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "The hand-in of the wiki quest Necromancer Spells: one scroll works, every other hand-in is lost.",
+   "verified": [
+    "Line 19 takes one of 19423, 19296, 19294, 19299, the wiki's four scrolls",
+    "Line 21 gives one of 19297, 19421, 19408, 19409, the wiki's four rewards",
+    "Vaean_the_Night (npc 93113) spawns: spawn2 22326"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "No return_items in EVENT_ITEM: wrong items, or two copies of one scroll, are lost.",
+     "cites": ["content/quests/overthere/Vaean_the_Night.pl:18", "content/quests/overthere/Vaean_the_Night.pl:19"]}],
+   "fixes": [
+    {"text": "Same fix as wiki:Necromancer_Spells: test each scroll with check_handin, then end EVENT_ITEM with the line below.",
+     "file": "content/quests/overthere/Vaean_the_Night.pl",
+     "code": "plugin::return_items(\\%itemcount);"}]},
+  {"id": "repo:overthere/Vaxxim_T-Quoren", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:droga"],
+   "summary": "Quest for the later level 60 version of the Temple of Droga, whose goblins don't spawn here; it can't be done.",
+   "verified": [
+    "Vaxxim_T`Quoren (npc 93093) spawns: spawn2 22279; hail -> justice works",
+    "He wants 62095 x1 and 62094 x3 for the Soft Leather Bracer of Gore 62203, Vaxxim_T-Quoren.pl:10",
+    "62095 drops only from #Earth_Seer_Gamolk 81148 (L60), 62094 only from a_goblin_earth_seer 81008, 81013, 81064 (L59-61); their spawn groups have no spawn2 row",
+    "Era is an inference: nothing that spawns in droga here is above level 40, the wiki gives Droga levels 29-38, and the reward is also flagged for Berserkers"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "Later era: Earth Seer Gamolk and the level 59-61 earth seers belong to a revamped Droga and never spawn, so neither item can be obtained. Remove the script, so players aren't sent after items that don't exist.",
+     "cites": ["npc_types:81148", "npc_types:81008", "npc_types:81013", "npc_types:81064", "items:62095", "items:62094", "items:62203", "wiki:Temple_of_Droga"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Every other hand-in is kept: EVENT_ITEM has no return_items.",
+     "cites": ["content/quests/overthere/Vaxxim_T-Quoren.pl:9"]}],
+   "fixes": [
+    {"text": "Delete the script. If it is kept, return unused items at the end of EVENT_ITEM.",
+     "file": "content/quests/overthere/Vaxxim_T-Quoren.pl",
+     "code": "plugin::return_items(\\%itemcount);"}]},
+  {"id": "wiki:The_New_Worker", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "A Jade gives the Worker Sledgemallet at amiable or while the foreman is charmed, but below amiable he keeps what he is given.",
+   "verified": [
+    "an_undead_foreman (npc 93082, L50) spawns: spawn2 22252, 100%, 600 s",
+    "hail -> new worker -> gem text, an_undead_foreman.pl:2-10; Jade 10023 is sold by merchants that spawn",
+    "Gate: faction 4 (amiable) or better, an_undead_foreman.pl:15; his primary faction is Venril Sathir 318",
+    "Charm works: a pet counts as amiable to its owner, server/zone/client.cpp:8150, and he has no charm immunity",
+    "Faction can be raised: Captain_Rottgrime (npc 93085, spawns) gives +10 on 318 per 4 braids, Captain_Rottgrime.pl:16",
+    "Worker Sledgemallet 12863: proc spell 1199 at level 50, lore, no drop, as on the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "Below amiable he says he doesn't know the player and keeps the Jade and anything else: that branch has no return_items. A charm that breaks before the hand-in costs the gem too.",
+     "cites": ["content/quests/overthere/an_undead_foreman.pl:30", "content/quests/overthere/an_undead_foreman.pl:31"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The script gives 5000 experience; the wiki says there is none.",
+     "cites": ["content/quests/overthere/an_undead_foreman.pl:27", "wiki:The_New_Worker"]}],
+   "fixes": [
+    {"text": "Return the items in the low-faction branch (lines 30-32).",
+     "file": "content/quests/overthere/an_undead_foreman.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]}
+ ],
+ "zone_issues": []}

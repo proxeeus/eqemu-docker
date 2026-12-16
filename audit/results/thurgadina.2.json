@@ -1,0 +1,640 @@
+{
+ "zone": "thurgadina",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Druid_Thurgadin_Armor_Quests",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, and wrong or refused items come back.",
+   "verified": [
+    "Cobi_Frostbeard (npc 115150) spawns: spawn2 29945, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24942-24948) and 3 gems match the wiki and give 31049-31055, Cobi_Frostbeard.pl:45-105",
+    "Items are returned at every faction level: Cobi_Frostbeard.pl:119 is outside the faction check",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The click of Rowyl's Greaves needs level 46; the wiki says 5.",
+     "cites": [
+      "items:31054",
+      "wiki:Rowyl's_Greaves_of_Nature"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Shadowknight_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Dalgrim_Underbelly (npc 115146 or 115214) spawns: spawn2 29941, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24928-24934) and 3 gems match the wiki and give 31000-31006, Dalgrim_Underbelly.pl:45-105",
+    "Armor pieces drop from about 180 NPCs in Kael (lootdrops 89323, 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Dalgrim_Underbelly.pl:119",
+      "content/quests/thurgadina/Dalgrim_Underbelly.pl:120"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the armplates his emote says 'as she hands you'; he is male.",
+     "cites": [
+      "content/quests/thurgadina/Dalgrim_Underbelly.pl:72",
+      "npc_types:115146"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Dark Runed Breastplate has AGI 6 and the Gauntlets MR 2, which the wiki item pages don't list.",
+     "cites": [
+      "items:31001",
+      "items:31004",
+      "wiki:Dark_Runed_Breastplate",
+      "wiki:Dark_Runed_Gauntlets"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Dalgrim_Underbelly.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "repo:thurgadina/Dardek_Bladewright",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "WIKI_GAP"
+   ],
+   "summary": "Leftover of a post-Velious weapon quest (Korbuk's Blade of Mastery): the NPC doesn't exist and none of its items can be obtained.",
+   "verified": [
+    "No Dardek_Bladewright in npc_types and no script spawns him",
+    "Era: the Elegant Shank (60286) drops only from #Shoqui_the_Forgotten (228070) of Hate's Fury, zone expansion 5",
+    "Coffee 60289, plans 60285 and hilt 60288 have no working source; the blade 60292 is used by no other script",
+    "The final weapon, Korbuk's Blade of Mastery (60293), is given by no script"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The script belongs to an NPC that doesn't exist, so it never runs.",
+     "cites": [
+      "content/quests/thurgadina/Dardek_Bladewright.pl:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "All four hand-in items are unobtainable: 60285 and 60289 have no source, 60286 drops from an NPC that never spawns, and 60288 needs sword 60287, which has no source.",
+     "cites": [
+      "content/quests/thurgadina/Dardek_Bladewright.pl:11",
+      "content/quests/thurgadina/Dardek_Bladewright.pl:16",
+      "items:60287",
+      "content/quests/freporte/Kargek_Redblade.lua:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script, and the 60287 branch in freporte/Kargek_Redblade.lua:30-33. Both belong to a later expansion."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Souvenir_Mugs",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Only the Icy Mug stein can be bought (from Petcas). Tobart offers his mug for a platinum, keeps the coin and gives nothing; Doogle and Fronden do the same.",
+   "verified": [
+    "Tobart_Dirkins (115164), Doogle_McBanick (115142), Loremaster_Fronden (115014) and Adia_Coldbeard (115140) spawn: spawn2 29959, 29937, 29806, 29935",
+    "The Broken Glacier mug 30146 and Doogle's mug 30147 exist, but no script, merchant, drop or recipe gives them",
+    "The Icy Mug works at another NPC: Petcas_Coldbeard (115141, spawn2 29936) sells stein 30145 for 5 gold, Petcas_Coldbeard.pl:11-14",
+    "plugin::return_items never gives coin back, so the money is lost"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Tobart (Broken Glacier mug): he says the mug costs a platinum, but EVENT_ITEM has no reward. He keeps the platinum.",
+     "cites": [
+      "content/quests/thurgadina/Tobart_Dirkins.pl:3",
+      "content/quests/thurgadina/Tobart_Dirkins.pl:8",
+      "items:30146"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Doogle (Doogle's mug): EVENT_ITEM only returns items, so the 3 gold are kept and no mug is given. He also doesn't react to 'signature mug'.",
+     "cites": [
+      "content/quests/thurgadina/Doogle_McBanick.pl:7",
+      "content/quests/thurgadina/Doogle_McBanick.pl:8",
+      "items:30147"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Loremaster Fronden (second source of the Broken Glacier mug) has no hand-in at all.",
+     "cites": [
+      "content/quests/thurgadina/Loremaster_Fronden.lua:1",
+      "wiki:Souvenir_Mugs"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Icy Mug stein comes from Petcas Coldbeard instead of Adia Coldbeard. Adia has no hand-in and keeps the coins. Petcas offers it himself, so players find it.",
+     "cites": [
+      "content/quests/thurgadina/Petcas_Coldbeard.pl:6",
+      "content/quests/thurgadina/Petcas_Coldbeard.pl:11",
+      "content/quests/thurgadina/Adia_Coldbeard.lua:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Velium Keg Collectors Mug (30148) has no source. The wiki doesn't know how it was obtained either.",
+     "cites": [
+      "items:30148",
+      "wiki:Souvenir_Mugs"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Sell the Broken Glacier mug for 1 platinum.",
+     "file": "content/quests/thurgadina/Tobart_Dirkins.pl",
+     "code": "sub EVENT_ITEM {\n  if ($platinum == 1) {\n    quest::say(\"Thank ye and enjoy it. All the bars here in Thurgadin have their own mugs, just ask the barkeep if'n yer interested.\");\n    quest::summonitem(30146); # The Broken Glacier Souvenir Mug\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Sell Doogle's mug for 3 gold. Price and the 'signature mug' answer are from the wiki; it records no text for the sale.",
+     "file": "content/quests/thurgadina/Doogle_McBanick.pl",
+     "code": "# in EVENT_SAY\nif ($text=~/signature mug/i) {\n  quest::say(\"Mug, yeah we got a lot of mugs here but what has that got to do with anything.\");\n}\n# EVENT_ITEM\nsub EVENT_ITEM {\n  if ($gold == 3) {\n    quest::summonitem(30147); # Doogle's Signature Souvenir Mug\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Let Fronden give the Broken Glacier mug for 1 platinum, as on the wiki.",
+     "file": "content/quests/thurgadina/Loremaster_Fronden.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {platinum = 1})) then\n\t\te.self:Say(\"Thank ye and enjoy it. All the bars here in Thurgadin have their own mugs, just ask the barkeep if'n yer interested.\");\n\t\te.other:SummonItem(30146); -- The Broken Glacier Souvenir Mug\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rogue_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Foreman_Felspar (npc 115087) spawns: spawn2 29884, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24935-24941) and 3 gems match the wiki and give 31028-31034, Foreman_Felspar.pl:45-105",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Foreman_Felspar.pl:120",
+      "content/quests/thurgadina/Foreman_Felspar.pl:121"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the sleeves his emote says 'as she hands you'; he is male.",
+     "cites": [
+      "content/quests/thurgadina/Foreman_Felspar.pl:72",
+      "npc_types:115087"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Foreman_Felspar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Velium_Focus",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:crystal",
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:burningwood",
+    "CROSS_ZONE:paw",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "The Thurgadin part works up to the first Velium Focus, then it ends: Phenocryst has no script, and the crystals, the Zek giants and the reward don't exist in the game.",
+   "verified": [
+    "Normon_Stonetooth (115050) spawns: spawn2 29843, 50%, shared with a killable crystal spider (115175); he gives axe 1690 for 'favor', Normon_Stonetooth.pl:23-25",
+    "Hakon_Brightsteel (115134, spawn2 29929) turns axe 1690 and Small Piece of Velium 22569 into axe 1691, Hakon_Brightsteel.pl:16-23",
+    "Normon takes axe 1691 and gives Velium Focus 1692, Normon_Stonetooth.pl:31-35",
+    "Phenocryst (119024) spawns: spawn2 30359, but no script in content/quests is for him, takes 1692 or gives 1693, 1694, 1698 or 1700",
+    "The Crystal Caverns step is ready: crystal/a_geonid.lua:4-7 turns 1693 into 1701, and six a_geonid NPCs spawn there",
+    "Items 1693-1701 exist; crystals 1695-1697 have no ground spawn, drop or script",
+    "accolyte_of_Zek (119158) and Bloodpriest_Ioukond (119164) exist but nothing spawns them"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Phenocryst has no script. He returns the no-drop Velium Focus, so a player never gets the altered focus 1693, the Elbaite Focus 1694, the Azurite Focus 1698 or the reward 1700.",
+     "cites": [
+      "npc_types:119024",
+      "content/quests/thurgadina/Normon_Stonetooth.pl:33",
+      "items:1693",
+      "items:1694",
+      "items:1698",
+      "items:1700",
+      "wiki:The_Velium_Focus"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The three crystals for the menhir (Reddish 1695, Bent Metallic 1696, Heavy Metallic 1697) have no source. The wiki has them as ground spawns in Splitpaw, Great Divide and Burning Woods.",
+     "cites": [
+      "items:1695",
+      "items:1696",
+      "items:1697",
+      "wiki:Reddish_Crystal",
+      "wiki:Bent_Metallic_Crystal",
+      "wiki:Heavy_Metallic_Crystal"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The two accolytes of Zek and Bloodpriest Ioukond are never spawned.",
+     "cites": [
+      "npc_types:119158",
+      "npc_types:119164",
+      "wiki:The_Velium_Focus"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Holy Symbol of Zek (1699) is in no loot table. The accolytes carry Storm Giant Meat and the Bloodpriest a Velium Rapier.",
+     "cites": [
+      "items:1699",
+      "lootdrop_entries:47339/22801",
+      "lootdrop_entries:47705/30209"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The three giants are on 'General KOS' with no faction hits; the wiki has Kromzek, Kromrif and King Tormax worse and Claws of Veeshan better.",
+     "cites": [
+      "npc_faction_entries:19471/5015",
+      "npc_types:119158",
+      "npc_types:119164",
+      "wiki:Bloodpriest_Ioukond"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Hakon and Normon never return items. Giving Hakon the axe without the velium, which he asks for separately, loses the axe, and a new one must be fetched from Normon.",
+     "cites": [
+      "content/quests/thurgadina/Hakon_Brightsteel.pl:15",
+      "content/quests/thurgadina/Hakon_Brightsteel.pl:26",
+      "content/quests/thurgadina/Normon_Stonetooth.pl:30",
+      "content/quests/thurgadina/Normon_Stonetooth.pl:39"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Phenocryst's script. Item ids, the three Zek spawn points and the 3.11 minutes are from the wiki and the database; the unknown value is the Geonid Collective gain (see the comment; the wiki only says that it makes a player amiable). The walk of the giants and the geonid march at the end are left out.",
+     "file": "content/quests/wakening/Phenocryst.lua",
+     "new": true,
+     "code": "-- Wording of the replies: wiki page The_Velium_Focus, walkthrough.\nfunction event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Emote(\"senses that you want to communicate. Perhaps there is one who knows the language of the stone.\");\n\telseif(e.message:findi(\"gather these stones\")) then\n\t\tif(e.other:GetFaction(e.self) <= 4) then -- amiable\n\t\t\te.self:Emote(\"asks for three crystals, one of beryl, one of stibnite and one of the purest iron, and gives you a focus to find them.\");\n\t\t\te.other:SummonItem(1694); -- Elbaite Focus\n\t\tend\n\telseif(e.message:findi(\"help you\")) then\n\t\te.self:Emote(\"asks you to find others of its kind and to return with proof that you have spoken to them.\");\n\telseif(e.message:findi(\"find what\")) then\n\t\te.self:Emote(\"needs stones for a menhir that can amplify its voice, and asks you to [gather these stones].\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1692})) then -- Velium Focus from Normon\n\t\te.self:Emote(\"speaks to you from within your mind, 'You know the stone! Please help us!'\");\n\t\te.other:SummonItem(1693); -- altered focus\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1701})) then -- focus from a geonid\n\t\te.self:Emote(\"is disappointed that the others are not aware of themselves yet, and must [find what] gave it this gift.\");\n\t\te.other:Faction(458, 170); -- Geonid Collective: from base -100 with Normon's +20 and the geonid's +10 this just reaches amiable; the real amount is unknown\n\telseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 1694, item2 = 1695, item3 = 1696, item4 = 1697})) then\n\t\te.self:Emote(\"warns you that three large ones of flesh are coming. Bring proof of their destruction along with your focus.\");\n\t\te.other:SummonItem(1698); -- Azurite Focus\n\t\teq.set_timer(\"zek\", 187000); -- 3.11 minutes, from the wiki\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1698, item2 = 1699, item3 = 1699, item4 = 1699})) then\n\t\te.self:Emote(\"fills you with a feeling of joy and gives you a gift.\");\n\t\te.other:SummonItem(1700); -- Phenocryst's Focus\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend\n\nfunction event_timer(e)\n\tif(e.timer == \"zek\") then\n\t\teq.stop_timer(\"zek\");\n\t\teq.spawn2(119158, 0, 0, 408, -690, -201, 0); -- accolyte of Zek\n\t\teq.spawn2(119158, 0, 0, -564, -985, -191, 0); -- accolyte of Zek\n\t\teq.spawn2(119164, 0, 0, 303, 254, -201, 0); -- Bloodpriest Ioukond\n\tend\nend"
+    },
+    {
+     "text": "Add the three crystals as ground spawns. x and y are from the wiki; z comes from the nearest NPC spawns (27088, 15940, 12916) and fix_z 0 lets the server search for the ground, so check all three in game. Respawn 1 hour, from the wiki for the stibnite crystal.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z, min_expansion, max_expansion) VALUES\n (118, 0, -699, -4948, -386, -699, -4948, 0, 'IT63', 1696, 1, 'Velium Focus: Bent Metallic Crystal', 3600, 0, -1, -1),\n (87, 0, -1179, -842, -560, -1179, -842, 0, 'IT63', 1697, 1, 'Velium Focus: Heavy Metallic Crystal', 3600, 0, -1, -1),\n (18, 0, -17, 690, -32, -17, 690, 0, 'IT63', 1695, 1, 'Velium Focus: Reddish Crystal', 3600, 0, -1, -1);"
+    },
+    {
+     "text": "Spawn the three giants from Phenocryst's timer: event_timer in the new script above.",
+     "file": "content/quests/wakening/Phenocryst.lua",
+     "new": true,
+     "code": "eq.spawn2(119158, 0, 0, 408, -690, -201, 0);\neq.spawn2(119158, 0, 0, -564, -985, -191, 0);\neq.spawn2(119164, 0, 0, 303, 254, -201, 0);"
+    },
+    {
+     "text": "Let the giants always drop the symbol. Loot tables 11835 and 11927 are used only by them.",
+     "sql": "INSERT INTO lootdrop (name, min_expansion, max_expansion) VALUES ('Holy_Symbol_of_Zek', -1, -1);\nSET @drop = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, disabled_chance, trivial_min_level, trivial_max_level, multiplier, npc_min_level, npc_max_level, min_expansion, max_expansion) VALUES (@drop, 1699, 1, 0, 100, 0, 0, 0, 1, 0, 0, -1, -1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (11835, @drop, 1, 1, 1, 100), (11927, @drop, 1, 1, 1, 100);"
+    },
+    {
+     "text": "Put the giants on faction set 4435 of a storm giant surveyor in the same zone: Kromzek, Kromrif and King Tormax -30, Claws of Veeshan +1.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 4435 WHERE id IN (119158, 119164);"
+    },
+    {
+     "text": "Return unused items at the end of Hakon's EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Hakon_Brightsteel.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "The same at the end of Normon's EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Normon_Stonetooth.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Magician_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Kyla_Frostbeard (npc 115149 or 115217) spawns: spawn2 29944, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24949-24955) and 3 gems match the wiki and give 31070-31076, Kyla_Frostbeard.pl:47-107",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Kyla_Frostbeard.pl:121",
+      "content/quests/thurgadina/Kyla_Frostbeard.pl:122"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue asks for an 'enchanted silk wristguard' and 'torn enchanted silk leggings'; the items are the Torn Enchanted Silk Wristband and Pantaloons.",
+     "cites": [
+      "content/quests/thurgadina/Kyla_Frostbeard.pl:28",
+      "content/quests/thurgadina/Kyla_Frostbeard.pl:31",
+      "items:24953",
+      "items:24950"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Kyla_Frostbeard.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bard_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Leifur (npc 115090) spawns: spawn2 29887, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24928-24934) and 3 gems match the wiki and give 31035-31041, Leifur.pl:41-107",
+    "Armor pieces drop from about 180 NPCs in Kael (lootdrops 89323, 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Leifur.pl:122",
+      "content/quests/thurgadina/Leifur.pl:123"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Leifur.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Enchanter_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Lorekeeper_Brita (npc 115152 or 115220) spawns: spawn2 29947, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24949-24955) and 3 gems match the wiki and give 31077-31083, Lorekeeper_Brita.pl:53-71",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Brita.pl:86",
+      "content/quests/thurgadina/Lorekeeper_Brita.pl:87"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue asks for an 'enchanted silk wristguard' and 'torn enchanted silk leggings'; the items are the Torn Enchanted Silk Wristband and Pantaloons.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Brita.pl:23",
+      "content/quests/thurgadina/Lorekeeper_Brita.pl:26",
+      "items:24953",
+      "items:24950"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Lorekeeper_Brita.pl",
+     "code": "    else {\n      quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n      plugin::return_items(\\%itemcount);\n    }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Monk_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Lorekeeper_Einar (npc 115118) spawns: spawn2 29913, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24942-24948) and 3 gems match the wiki and give 31091-31097, Lorekeeper_Einar.pl:45-111",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Einar.pl:126",
+      "content/quests/thurgadina/Lorekeeper_Einar.pl:127"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Lorekeeper_Einar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Lorekeeper_Zorik (npc 115153 or 115221) spawns: spawn2 29948, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24949-24955) and 3 gems match the wiki and give 31063-31069, Lorekeeper_Zorik.pl:50-110",
+    "Armor pieces drop from 176 spawning NPCs in Kael (lootdrop 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Zorik.pl:124",
+      "content/quests/thurgadina/Lorekeeper_Zorik.pl:125"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The dialogue asks for an 'enchanted silk wristguard' and 'torn enchanted silk leggings'; the items are the Torn Enchanted Silk Wristband and Pantaloons.",
+     "cites": [
+      "content/quests/thurgadina/Lorekeeper_Zorik.pl:31",
+      "content/quests/thurgadina/Lorekeeper_Zorik.pl:34",
+      "items:24953",
+      "items:24950"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Lorekeeper_Zorik.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Thurgadin_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in.",
+   "verified": [
+    "Loremaster_Dorinan (npc 115015) spawns: spawn2 29807, primary faction 406 Coldain (npc_faction 5532)",
+    "Seven hand-ins of one armor piece (24928-24934) and 3 gems match the wiki and give 31042-31048, Loremaster_Dorinan.pl:51-69",
+    "Armor pieces drop from about 180 NPCs in Kael (lootdrops 89323, 89327)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Each reward gives Coldain and Dain +20, Kromrif and Kromzek -60, as on the wiki; reward stats match the wiki item pages apart from what the issues name",
+    "Kindly (500) can be reached: 350 NPCs raise Coldain when killed, for example #Adjutant_Darggon (113389) in Kael, +5"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly with Coldain every hand-in is kept: that branch only speaks and never returns items. The armor piece is no drop and a random drop in Kael.",
+     "cites": [
+      "content/quests/thurgadina/Loremaster_Dorinan.pl:85",
+      "content/quests/thurgadina/Loremaster_Dorinan.pl:86"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/thurgadina/Loremaster_Dorinan.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

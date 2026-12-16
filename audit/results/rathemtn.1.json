@@ -1,0 +1,693 @@
+{
+ "zone": "rathemtn",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:rathemtn/Animal_Trainer_Visop",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "The Lost Snake, a quest of the later Guktan Gukta: Visop isn't in the database, so it can't be done.",
+   "verified": [
+    "No Animal_Trainer_Visop in npc_types",
+    "Muddy Trinket 54001 does drop from #Sethena (46057), which spawns in innothule",
+    "Era rests on faction 1709 Protectors of Gukta: the NPCs on it use race 330 (Guktan froglok), which this client lacks"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The quest giver doesn't exist and the trinket in innothule has no taker. Remove the script, or leave it unused.",
+     "cites": [
+      "content/quests/rathemtn/Animal_Trainer_Visop.pl:58",
+      "content/quests/rathemtn/Animal_Trainer_Visop.pl:64",
+      "faction_list:1709",
+      "npc_types:46084"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rathemtn/Ankhefenmut",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A step of a Beastlord quest; it can't run here and should be removed.",
+   "verified": [
+    "Ankhefenmut (50096) spawns",
+    "The riddle names the player 'the beastlord', Ankhefenmut.pl:16, a class of the Luclin expansion",
+    "The wiki page Ankhefenmut says it has no quest"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "All dialogue needs the global muadalet at 8, which nothing here sets, and the NPC has qglobal 0.",
+     "cites": [
+      "content/quests/rathemtn/Ankhefenmut.pl:3",
+      "npc_types:50096"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Nothing gives the Sullied Ankh Piece. The scarf hand-in spawns NPC 50327, which doesn't exist, and stops at the typo qeust::depop.",
+     "cites": [
+      "content/quests/rathemtn/Ankhefenmut.pl:67",
+      "content/quests/rathemtn/Ankhefenmut.pl:68",
+      "npc_types:50327 absent",
+      "items:52903"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rathemtn/Anlut_Heavenfall",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:dreadlands",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "The froglok wizard quest: needs a froglok player character and an NPC that isn't in the database.",
+   "verified": [
+    "The script only talks to race Froglok, class Wizard, level 20+, Anlut_Heavenfall.lua:3",
+    "No Anlut_Heavenfall in npc_types",
+    "Rewards 63117, 63118, 63126 and 63129 are for froglok wizards only"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The NPC doesn't exist, and the first hand-in sends the player to the Nexus, a Luclin zone. Remove the script.",
+     "cites": [
+      "content/quests/rathemtn/Anlut_Heavenfall.lua:2",
+      "content/quests/rathemtn/Anlut_Heavenfall.lua:49",
+      "items:63129"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rathemtn/Bibsy_Gakdoo",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:oasis"
+   ],
+   "summary": "The last step of the Ring of Marr quest of the Guktan era; Bibsy isn't in the database.",
+   "verified": [
+    "No Bibsy_Gakdoo in npc_types",
+    "Note 55031 comes only from #Gubbly_Gippledo, who never spawns in freportn",
+    "Emerald 55033 drops from #Arthikus (37082) in oasis",
+    "Era rests on the Gukta factions 1709 and 1716 to 1719 and on Gubbly's race 330, which this client lacks"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The quest giver doesn't exist, so the ring can't be made. Remove the script.",
+     "cites": [
+      "content/quests/rathemtn/Bibsy_Gakdoo.pl:26",
+      "npc_types:8017",
+      "items:55034"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The story keywords are tested inside EVENT_ITEM, where there is no text, so the story could never be told.",
+     "cites": [
+      "content/quests/rathemtn/Bibsy_Gakdoo.pl:11",
+      "content/quests/rathemtn/Bibsy_Gakdoo.pl:23"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Etched_Stone",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:permafrost"
+   ],
+   "summary": "The spell can't be earned: Xenyari never spawns, and Kazzel spawns a zombie that doesn't exist.",
+   "verified": [
+    "Kazzel (50053), Darfumpel (50120), stone_spider (32057), a_froglok_noble (66172) and an_icy_terror (73033, 73040, 73054) spawn",
+    "2000pp -> 10191, Kazzel_D-Leryt.pl:51; 10191 + 1000pp -> 10192, Darfumpel_Zirubbel.pl:32",
+    "White Gold Necklace 10147, Crystalline Orb 10218 and Prickly Pear 10195 drop in gukbottom, soldungb and permafrost",
+    "10192 + 10147 + 10218 + 10196 -> 10193, Kazzel_D-Leryt.pl:55; 10193 -> 10194, Xenyari_Lisariel.pl:37",
+    "10197 -> Spell: Life Leech 15692 (spell 692, SHD 49), Kazzel_D-Leryt.pl:64; no other source of the spell",
+    "50223 has loot table 88204 with heart 10197 at 100% and faction 5015 General KOS, so it attacks players"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Xenyari Lisariel exists as NPC 50149 but is in no spawn group, and no script spawns her. Nobody can trade the Prickly Pear for the parchment, or the Faceted for the Pulsating Telesm.",
+     "cites": [
+      "npc_types:50149",
+      "content/quests/rathemtn/Xenyari_Lisariel.pl:32",
+      "content/quests/rathemtn/Xenyari_Lisariel.pl:37",
+      "wiki:Xenyari_Lisariel"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Kazzel takes the no-drop Pulsating Telesm and spawns NPC 50335, which doesn't exist. The zombie that carries the heart never appears, so the spell can't be earned. The right NPC is 50223, which drops the heart every time.",
+     "cites": [
+      "content/quests/rathemtn/Kazzel_D-Leryt.pl:62",
+      "npc_types:50335 absent",
+      "npc_types:50223",
+      "lootdrop_entries:88864/10197"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "If a player gives Darfumpel the Uncut Hyacinth with less than 1000 platinum, the stone is lost: check_handin has already removed it from the list of items to return when the coin test fails. The stone cost 2000 platinum.",
+     "cites": [
+      "content/quests/rathemtn/Darfumpel_Zirubbel.pl:32",
+      "content/plugins/check_handin.pl:15",
+      "content/quests/rathemtn/Darfumpel_Zirubbel.pl:37"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The zombie is level 55 here and level 53 on the wiki.",
+     "cites": [
+      "npc_types:50223",
+      "wiki:Monstrous_zombie"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Spawn Xenyari at the wiki's location. The height comes from the zone's map file. The wiki also says she walks to y 6350, x 1500 and stops there; her full route is not known, so this has none.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('rathemtn_Xenyari_Lisariel'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 50149, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'rathemtn', 1345, 6237, 2, 0, 600);"
+    },
+    {
+     "text": "Spawn the zombie that exists, on line 62.",
+     "file": "content/quests/rathemtn/Kazzel_D-Leryt.pl",
+     "code": "quest::unique_spawn(50223,0,0,$x,$y,$z);"
+    },
+    {
+     "text": "Test the coins before the items, on line 32.",
+     "file": "content/quests/rathemtn/Darfumpel_Zirubbel.pl",
+     "code": "if($platinum>=1000 && plugin::check_handin(\\%itemcount,10191=>1)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Etched_Stone_(Spell:_Life_Leech)",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:permafrost"
+   ],
+   "summary": "Second wiki page of the same quest: Xenyari never spawns, and Kazzel spawns a zombie that doesn't exist.",
+   "verified": [
+    "Kazzel (50053), Darfumpel (50120), stone_spider (32057), a_froglok_noble (66172) and an_icy_terror (73033, 73040, 73054) spawn",
+    "2000pp -> 10191, Kazzel_D-Leryt.pl:51; 10191 + 1000pp -> 10192, Darfumpel_Zirubbel.pl:32",
+    "White Gold Necklace 10147, Crystalline Orb 10218 and Prickly Pear 10195 drop in gukbottom, soldungb and permafrost",
+    "10192 + 10147 + 10218 + 10196 -> 10193, Kazzel_D-Leryt.pl:55; 10193 -> 10194, Xenyari_Lisariel.pl:37",
+    "10197 -> Spell: Life Leech 15692 (spell 692, SHD 49), Kazzel_D-Leryt.pl:64; no other source of the spell",
+    "50223 has loot table 88204 with heart 10197 at 100% and faction 5015 General KOS, so it attacks players"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Xenyari Lisariel exists as NPC 50149 but is in no spawn group, and no script spawns her. Nobody can trade the Prickly Pear for the parchment, or the Faceted for the Pulsating Telesm.",
+     "cites": [
+      "npc_types:50149",
+      "content/quests/rathemtn/Xenyari_Lisariel.pl:32",
+      "content/quests/rathemtn/Xenyari_Lisariel.pl:37",
+      "wiki:Xenyari_Lisariel"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Kazzel takes the no-drop Pulsating Telesm and spawns NPC 50335, which doesn't exist. The zombie that carries the heart never appears, so the spell can't be earned. The right NPC is 50223, which drops the heart every time.",
+     "cites": [
+      "content/quests/rathemtn/Kazzel_D-Leryt.pl:62",
+      "npc_types:50335 absent",
+      "npc_types:50223",
+      "lootdrop_entries:88864/10197"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "If a player gives Darfumpel the Uncut Hyacinth with less than 1000 platinum, the stone is lost: check_handin has already removed it from the list of items to return when the coin test fails. The stone cost 2000 platinum.",
+     "cites": [
+      "content/quests/rathemtn/Darfumpel_Zirubbel.pl:32",
+      "content/plugins/check_handin.pl:15",
+      "content/quests/rathemtn/Darfumpel_Zirubbel.pl:37"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The zombie is level 55 here and level 53 on the wiki.",
+     "cites": [
+      "npc_types:50223",
+      "wiki:Monstrous_zombie"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Spawn Xenyari at the wiki's location. The height comes from the zone's map file. The wiki also says she walks to y 6350, x 1500 and stops there; her full route is not known, so this has none.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('rathemtn_Xenyari_Lisariel'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 50149, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'rathemtn', 1345, 6237, 2, 0, 600);"
+    },
+    {
+     "text": "Spawn the zombie that exists, on line 62.",
+     "file": "content/quests/rathemtn/Kazzel_D-Leryt.pl",
+     "code": "quest::unique_spawn(50223,0,0,$x,$y,$z);"
+    },
+    {
+     "text": "Test the coins before the items, on line 32.",
+     "file": "content/quests/rathemtn/Darfumpel_Zirubbel.pl",
+     "code": "if($platinum>=1000 && plugin::check_handin(\\%itemcount,10191=>1)) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:rathemtn/Delila",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Delila offers a task, a feature this client doesn't have; the quest should be removed.",
+   "verified": [
+    "Delila (50111) spawns: spawn2 10214",
+    "She calls taskselector(150), Delila.pl:6; the tasks table has no task 150",
+    "The wiki page Delila lists no quest, and the script says its text is made up"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Her keyword 'task' opens a task window for a task that doesn't exist, and the Trilogy client has no tasks. The player sees nothing. Remove the script.",
+     "cites": [
+      "content/quests/rathemtn/Delila.pl:6",
+      "content/quests/rathemtn/Delila.pl:3",
+      "tasks:150 absent"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Journeyman's_Boots_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:sro",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "The boots can be earned, but Hasten keeps the ring, rapier or any other item when the hand-in isn't complete.",
+   "verified": [
+    "Hasten (50188) spawns: spawn2 10246, 50%, grid 150168 exists",
+    "He stops 10 s after each hail (rule NPC:SayPauseTimeInSec)",
+    "Ring 12268 drops 100% from an_ancient_cyclops (35139 in sro and oot, 14160 in southkarana)",
+    "Rapier 7100 drops from a_shadowed_man; 16 of 17 such NPCs spawn",
+    "12268 + 7100 + 3250 gold -> boots 2300, Hasten_Bootstrutter.pl:22",
+    "Boots 2300 have spell 874, inside this client's spell data"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "There is no item return. A wrong, partial or underpaid hand-in loses everything, including the no-drop ring, without a word. The wiki has a refusal text for this case.",
+     "cites": [
+      "content/quests/rathemtn/Hasten_Bootstrutter.pl:21",
+      "content/quests/rathemtn/Hasten_Bootstrutter.pl:26",
+      "wiki:Journeyman's_Boots_Quest"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Hasten shares his spot 50/50 with Brother Zephyl (level 61, 20000 hp). On the wiki the spot also changes by itself every 4 hours and holds a drake and Maldyn. Here an unkilled Zephyl stays.",
+     "cites": [
+      "spawnentry:49245/50169",
+      "spawngroup:49245",
+      "wiki:Hasten_Bootstrutter_and_Brother_Zephyl_Cycle"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "325 platinum also works; the wiki says it must be gold.",
+     "cites": [
+      "content/quests/rathemtn/Hasten_Bootstrutter.pl:22",
+      "wiki:Journeyman's_Boots_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Saying 'Journeyman's Boots', the item's real name, gets no answer: only 'Journeyman Boots' matches.",
+     "cites": [
+      "content/quests/rathemtn/Hasten_Bootstrutter.pl:7",
+      "items:2300"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 21 to 27. The refusal text is from the wiki. It also gives the coins back.",
+     "file": "content/quests/rathemtn/Hasten_Bootstrutter.pl",
+     "code": "sub EVENT_ITEM {\n  if (($gold + (10*$platinum) >= 3250) && plugin::check_handin(\\%itemcount, 12268 => 1, 7100 => 1)) {\n    quest::say(\"The time to trade has come!! I am now rich and you are now fast. Take the Journeyman Boots and run like the wind.\");\n    quest::exp(1250);\n    quest::summonitem(2300);\n  }\n  else {\n    quest::say(\"Trade we shall not!! When I hold in my hands the Ring of the Ancients, a Shadowed Rapier and 3250 Gold Coins then you shall wear the Journeyman Boots.\");\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if ($copper || $silver || $gold || $platinum);\n  }\n}"
+    },
+    {
+     "text": "Accept the item's name on line 7.",
+     "file": "content/quests/rathemtn/Hasten_Bootstrutter.pl",
+     "code": "if ($text=~ /Journeyman('s)? Boots/i) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Red_Dragonscale_Armor_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:skyfire"
+   ],
+   "summary": "The armor can be earned, but a hand-in with too little platinum loses the dragon scales, and the faction limit is missing.",
+   "verified": [
+    "Karam (50119) spawns: spawn2 10225",
+    "Red Dragon Scales 11622 drop from Lord_Nagafen (32040) and Talendor (91093), both spawn",
+    "Vial 14402 is sold by 17 merchants, e.g. Drawna_Opimsor (1051)",
+    "11622 + 14402 + 1000pp -> 11623, Karam_Dragonforge.pl:39",
+    "Stats of 11623 match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "If the player hands in the scales and the vial with less than 1000 platinum, both are lost: check_handin removes them from the list of items to return before the coins are tested.",
+     "cites": [
+      "content/quests/rathemtn/Karam_Dragonforge.pl:39",
+      "content/plugins/check_handin.pl:15",
+      "content/quests/rathemtn/Karam_Dragonforge.pl:45"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for indifferent faction or better. The script has no check, so a player at apprehensive or dubious can also trade.",
+     "cites": [
+      "content/quests/rathemtn/Karam_Dragonforge.pl:39",
+      "wiki:Red_Dragonscale_Armor_Quest",
+      "npc_faction:16976"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test faction and coins before the items, on line 39.",
+     "file": "content/quests/rathemtn/Karam_Dragonforge.pl",
+     "code": "if ($faction <= 5 && $platinum >= 1000 && plugin::check_handin(\\%itemcount, 11622 => 1, 14402 => 1)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:White_Dragonscale_Cloak_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "The cloak can be earned, but the faction limit is missing.",
+   "verified": [
+    "Karam (50119) spawns: spawn2 10225",
+    "White Dragon Hide 9240 drops from Lady_Vox (73057, ~25%) and Gorenaire (86014, ~30%), both spawn",
+    "Ring 14707 (recipe 2627) and necklace 14703 (recipe 2619); diamond, black sapphire and enchanted platinum bar can be had",
+    "14707 + 14703 + 9240 -> 11603, Karam_Dragonforge.pl:32; anything else is returned",
+    "Stats of 11603 match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for indifferent faction or better. The script has no check, so a player at apprehensive or dubious can also trade.",
+     "cites": [
+      "content/quests/rathemtn/Karam_Dragonforge.pl:32",
+      "wiki:White_Dragonscale_Cloak_Quest",
+      "npc_faction:16976"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki links the hide to White Dragon Scales, which are a separate item here (11602). Karam returns those; he wants the no-drop White Dragon Hide, as his text says.",
+     "cites": [
+      "items:9240",
+      "items:11602",
+      "content/quests/rathemtn/Karam_Dragonforge.pl:10",
+      "wiki:White_Dragon_Scales"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test the faction before the items, on line 32.",
+     "file": "content/quests/rathemtn/Karam_Dragonforge.pl",
+     "code": "if($faction <= 5 && plugin::check_handin(\\%itemcount, 14707 => 1, 14703 => 1, 9240 => 1)){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Solvedi_Scimitar_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:swampofnohope"
+   ],
+   "summary": "The hand-in works, but Timbur the Tiny, whom Solvedi sends the player to kill, doesn't exist; the sandal drops only from unrelated NPCs.",
+   "verified": [
+    "Solvedi (50078) spawns: spawn2 10177",
+    "Lionhide Backpack 17350 drops ~11% from Groi_Gutblade (14135): spawn2 26167 in southkarana, 50%",
+    "Sandal 9352 drops from Solusek_mage (31101, 31112), goblin_high_shaman (31022) and froglok_krup_guard (83213), all spawn",
+    "9352 + 17350 -> 5378, Solvedi_Aldeberan.pl:26; other items are returned",
+    "Stats of 5378 match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "No NPC Timbur the Tiny exists, in northkarana or elsewhere. A player who follows the text never finds the sandal.",
+     "cites": [
+      "content/quests/rathemtn/Solvedi_Aldeberan.pl:14",
+      "wiki:Timbur_the_Tiny",
+      "lootdrop_entries:2157/9352"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Timbur: a copy of a_hill_giant (13008) with level 20, 1000 hp, hits 14 to 70, AC 149 and his loot (values and place from the wiki, height from the map file). The wiki gives a walking route around the druid ring; make a grid from it for his pathgrid. The respawn time is not on the wiki; 600 s is what the spawn points around him use.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Timbur_the_Tiny'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 9352, 1, 1, 50), (@ld, 2467, 1, 1, 50); INSERT INTO loottable (name) VALUES ('Timbur_the_Tiny'); SET @lt = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO npc_types (name, level, hp, mindmg, maxdmg, AC, loottable_id, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, npc_aggro, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable) SELECT 'Timbur_the_Tiny', 20, 1000, 14, 70, 149, @lt, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, npc_aggro, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable FROM npc_types WHERE id = 13008; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('northkarana_Timbur_the_Tiny'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'northkarana', -1310, -1680, -5, 0, 600);"
+    }
+   ]
+  },
+  {
+   "id": "repo:rathemtn/Sugal_The_Fist",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "The froglok warrior quest: needs a froglok player character, an NPC that isn't here and items that don't exist.",
+   "verified": [
+    "The script only serves race Froglok, Sugal_The_Fist.pl:3",
+    "No Sugal_The_Fist in rathemtn; #Sugal_The_Fist (46052) doesn't load this file",
+    "Items 63104, 63105 and 63106 are not in items",
+    "Rewards 63107 and 63108 are for froglok warriors only"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The NPC isn't in this zone and three quest items don't exist. Remove the script.",
+     "cites": [
+      "content/quests/rathemtn/Sugal_The_Fist.pl:128",
+      "content/quests/rathemtn/Sugal_The_Fist.pl:136",
+      "items:63104 absent",
+      "items:63106 absent",
+      "npc_types:46052"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Tibrinn's_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:beholder"
+   ],
+   "summary": "The hand-in works, but Grazhak the Berzerker doesn't exist, so the Mithril Plated Girth can't be had.",
+   "verified": [
+    "Tibrinn (50077) spawns: spawn2 10176",
+    "Slime Crystal Staff 6335 drops ~50% from #King_Xorbb (16034), who spawns in beholder",
+    "4310 + 6335 -> 6364, Tibrinn_Ember.pl:26; other items are returned",
+    "Girth 4310 is only in loottable 1076 Grazhak_the_Berzerker (lootdrop 4301), which no NPC uses; no recipe, merchant or script gives it",
+    "Stats of 6364 match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "No NPC Grazhak exists, and nothing else gives his Mithril Plated Girth.",
+     "cites": [
+      "items:4310",
+      "content/quests/rathemtn/Tibrinn_Ember.pl:14",
+      "content/quests/rathemtn/Tibrinn_Ember.pl:26",
+      "wiki:Grazhak_the_Berzerker"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "A hail already gives the text that the wiki has behind the keyword 'staff', and the closing line differs.",
+     "cites": [
+      "content/quests/rathemtn/Tibrinn_Ember.pl:11",
+      "content/quests/rathemtn/Tibrinn_Ember.pl:27",
+      "wiki:Tibrinn's_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Grazhak: a copy of an_orc_warrior (50114) with level 31, 1200 hp, hits 8 to 68, AC 214 and his loot. He spawns 10% of the time, every 2 hours, with an orc priest (50067) as placeholder. Values and place are from the wiki, the height from the map file. On the wiki he circles the paladin camp; his waypoints are not recorded there, so this has no grid. His loot table 1076 exists but is unused; it has both items at 50% each in a drop of 7%, so the first three statements set the wiki's 15% and 85%.",
+     "sql": "UPDATE lootdrop_entries SET chance = 15 WHERE lootdrop_id = 4301 AND item_id = 4310; UPDATE lootdrop_entries SET chance = 85 WHERE lootdrop_id = 4301 AND item_id = 5365; UPDATE loottable_entries SET probability = 100 WHERE loottable_id = 1076 AND lootdrop_id = 4301; INSERT INTO npc_types (name, level, hp, mindmg, maxdmg, AC, loottable_id, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, npc_aggro, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable) SELECT 'Grazhak_the_Berzerker', 31, 1200, 8, 68, 214, 1076, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, npc_aggro, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable FROM npc_types WHERE id = 50114; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('rathemtn_Grazhak_the_Berzerker'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 10), (@sg, 50067, 90); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'rathemtn', -492, 2849, 4.5, 0, 7200);"
+    }
+   ]
+  },
+  {
+   "id": "repo:rathemtn/Zazamoukh",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "The other half of the Beastlord quest of Ankhefenmut; it can't run here and should be removed.",
+   "verified": [
+    "Zazamoukh (50037) spawns",
+    "It continues the global muadalet that only Ankhefenmut.pl:58 sets, in a dialogue with 'the beastlord'",
+    "Tarnished Ankh Piece 52902 has no source"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The dialogue needs the global muadalet at 9 on an NPC with qglobal 0, NPC 50326 doesn't exist, and nothing gives the Tarnished Ankh Piece.",
+     "cites": [
+      "content/quests/rathemtn/Zazamoukh.pl:2",
+      "content/quests/rathemtn/Zazamoukh.pl:10",
+      "npc_types:50037",
+      "npc_types:50326 absent",
+      "items:52902"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Faction",
+   "severity": "blocks",
+   "text": "Armor of Ro: Abigail, David, Marianna and Nicholas ask for amiable faction, but their primary faction is 0, so every player is indifferent and they never give their molds. Nicholas also blocks his Chalice of Conquest steps. Fix: UPDATE npc_faction SET primaryfaction = 226 WHERE id = 1103; 242 for id 1600; 341 for id 2572; 227 for id 2681 (factions from the wiki).",
+   "cites": [
+    "npc_faction:1103",
+    "npc_faction:1600",
+    "npc_faction:2572",
+    "npc_faction:2681",
+    "content/quests/rathemtn/Abigail.pl:13",
+    "content/quests/rathemtn/David.pl:14",
+    "content/quests/rathemtn/Marianna.pl:13",
+    "content/quests/rathemtn/Nicholas.pl:8",
+    "wiki:Armor_of_Ro_Quests"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Abigail, David, Marianna and Sentry Joanna test the items before the faction, so a player with too little faction loses the correct items. Put the faction test first, as Nicholas does.",
+   "cites": [
+    "content/quests/rathemtn/Abigail.pl:21",
+    "content/quests/rathemtn/David.pl:22",
+    "content/quests/rathemtn/Marianna.pl:21",
+    "content/quests/rathemtn/Sentry_Joanna.pl:22",
+    "content/plugins/check_handin.pl:15"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "David calls quest::return_items, which doesn't exist. The script stops there and he keeps every wrong item. Use plugin::return_items on lines 30 and 32.",
+   "cites": [
+    "content/quests/rathemtn/David.pl:30",
+    "content/quests/rathemtn/David.pl:32"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Shaman epic: the death of Blinde the Cutpurse spawns NPC 50306, which doesn't exist. The lesser spirit of this zone is 50218 and has its script ready. Use 50218. The start in oot, butcher or fieldofbone has its own spirit NPCs.",
+   "cites": [
+    "content/quests/rathemtn/Blinde_the_Cutpurse.pl:8",
+    "npc_types:50306 absent",
+    "npc_types:50218",
+    "content/quests/rathemtn/a_lesser_spirit.pl:18",
+    "wiki:Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Ytyrs the Reborn (50201) never spawns, and its script spawns NPC 50346, which doesn't exist. The wiki has the NPC at x -1580, y -750 and links it to the Journeyman's Boots, but its loot here has no Shadowed Rapier.",
+   "cites": [
+    "npc_types:50201",
+    "content/quests/rathemtn/Ytyrs_the_Reborn.lua:2",
+    "npc_types:50346 absent",
+    "wiki:Ytyrs_Reborn"
+   ]
+  }
+ ]
+}

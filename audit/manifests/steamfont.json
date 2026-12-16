@@ -1,0 +1,2521 @@
+{
+ "zone": "steamfont",
+ "long_name": "Steamfont Mountains",
+ "zone_id": 56,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 4,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 20,
+  "scripts": 47,
+  "scripts_by_kind": {
+   "dialogue": 3,
+   "flavour": 27,
+   "gives_without_handin": 2,
+   "handin": 7,
+   "scripted_event": 8
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:The_Telescope",
+   "bucket": "MATCHED",
+   "title": "The Telescope",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Telescope",
+   "wiki_revision": 438385,
+   "start_zones": [
+    "steamfont"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "runnyeye"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 30,
+   "min_level_text": "30",
+   "classes": "Cleric, Druid, Enchanter, Magician, Shaman, Wizard",
+   "required_faction": "Indifferent or better",
+   "npcs": [
+    {
+     "name": "Borxx",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "runnyeye"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Brona Frugrin",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "steamfont"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Staff of the Observers",
+     "db_ids": [
+      10171
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Evil Eye Lens",
+     "db_ids": [
+      10170
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "King Ak'Anon",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      333
+     ]
+    },
+    {
+     "name": "Eldritch Collective",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      245
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "steamfont/Brona_Frugrin.pl",
+     "npc": "Brona Frugrin",
+     "dialogue_overlap": 0.75,
+     "handins": [
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 10170,
+         "name": "Evil Eye Lens",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10171,
+         "name": "Staff of the Observers"
+        }
+       ],
+       "factions": [
+        {
+         "id": 333,
+         "name": "King Ak`Anon",
+         "value": 15
+        },
+        {
+         "id": 245,
+         "name": "Eldritch Collective",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The lens can be found and gives the staff, but there is no faction check and wrong items are kept."
+   },
+   "npcs_not_in_database": [
+    "Borxx"
+   ]
+  },
+  {
+   "id": "repo:steamfont/#Biddliss_Sperandu",
+   "bucket": "REPO_ONLY",
+   "title": "Biddliss Sperandu (steamfont)",
+   "script": "steamfont/#Biddliss_Sperandu.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9579,
+     "name": "Gleaming Ore Satchel"
+    },
+    {
+     "id": 21799,
+     "name": "Biddliss's Research Tools"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 56181,
+     "name": "#Biddliss_Sperandu",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 9831,
+       "name": "Note to Biddliss",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9579,
+       "name": "Gleaming Ore Satchel"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 27982,
+       "name": "Sealed Ore Satchel",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 21799,
+       "name": "Biddliss's Research Tools"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of the Necromancer Epic 1.5 (Soulwhisper). It can't be started or finished here and can be removed."
+   },
+   "chain_links": [
+    {
+     "item_id": 9831,
+     "from": "lakerathe/Kazen_Fecae.pl"
+    },
+    {
+     "item_id": 21799,
+     "to": "lakerathe/Kazen_Fecae.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:steamfont/Ennixy_Frennor",
+   "bucket": "REPO_ONLY",
+   "title": "Ennixy Frennor (steamfont)",
+   "script": "steamfont/Ennixy_Frennor.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Ennixy_Frennor",
+   "wiki_npc_page_quests": [
+    "Bertoxxulous_Symbol_Quests",
+    "Innoruuk_Symbol_Quests"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 56131,
+     "name": "Ennixy_Frennor",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Both of her steps work: she calls Crusader Swiftmoon for wiki:Innoruuk_Symbol_Quests and gives the wormwood for wiki:Bertoxxulous_Symbol_Quests."
+   }
+  },
+  {
+   "id": "repo:steamfont/Metallurgist_Mirakzin",
+   "bucket": "REPO_ONLY",
+   "title": "Metallurgist Mirakzin (steamfont)",
+   "script": "steamfont/Metallurgist_Mirakzin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 63049,
+     "name": "Encased Mnemonic Vapor"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 56129,
+     "name": "Metallurgist_Mirakzin",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 18,
+     "requires": [
+      {
+       "id": 63008,
+       "name": "Sealed Ore Samples",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 63049,
+       "name": "Encased Mnemonic Vapor"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be finished here and can be removed."
+   }
+  },
+  {
+   "id": "repo:steamfont/a_female_rat",
+   "bucket": "REPO_ONLY",
+   "title": "a female rat (steamfont)",
+   "script": "steamfont/a_female_rat.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "A_Female_Rat",
+   "wiki_npc_page_quests": [
+    "Air_Tight_Box_Quest",
+    "Bertoxxulous_Symbol_Quests",
+    "Cazic_Thule_Symbol_Quests"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 56082,
+     "name": "a_female_rat",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56103,
+     "name": "a_female_rat",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [],
+     "gives": [
+      {
+       "id": 10263,
+       "name": "Empty Infectious Vial"
+      }
+     ],
+     "factions": [],
+     "exp": 100,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 56148
+      }
+     ],
+     "unresolved": [
+      "requirement"
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing."
+   },
+   "chain_links": [
+    {
+     "item_id": 10263,
+     "to": "akanon/Evah_Xokez.lua"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Air_Tight_Box_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "steamfont/Fodin_Frugrin.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bard_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "steamfont/Forpar_Fizfla.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bertoxxulous_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bugglegupp_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Darkforge_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Gnomish_Toy",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kerraridge"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "steamfont/Nilit_Druzlit.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Hero_Bracers_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ivy_Etched_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kithicor"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Minotaur_Horns",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Quellious_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rat_Ear_Pie_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeytoqrg"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "steamfont/Renux_Herkanor.pl",
+    "steamfont/Yendar_Starpyre.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rusted_Black_Boxes",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Scrap_Metal_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Series_C_Black_Boxes",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "steamfont/Jogl_Doobraugh.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shield_of_the_Devout_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Stanos'_Head",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kithicor"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "steamfont/Yendar_Starpyre.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Telescope_Lenses",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "steamfont/Fodin_Frugrin.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Bridge",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Trueshot_Longbow_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "steamfont/#Biddliss_Sperandu.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Biddliss Sperandu",
+   "npcs": [
+    {
+     "id": 56181,
+     "name": "#Biddliss_Sperandu",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9579,
+     9831,
+     21799,
+     27982
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/#Meldraths_Paige.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Meldraths Paige",
+   "npcs": [
+    {
+     "id": 56177,
+     "name": "#Meldraths_Paige",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "We shall never surrender",
+    "who the hell is meldrath",
+    "you shall not break our defense",
+    "your forces are deafeated"
+   ],
+   "refs": {
+    "npc_ids": [
+     16174,
+     56173,
+     56174,
+     56175
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 5,
+    "quest::spawn2": 10,
+    "quest::ze": 3
+   },
+   "flags": [
+    "event_never_called:Event_Say"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Brona_Frugrin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Brona Frugrin",
+   "npcs": [
+    {
+     "id": 56114,
+     "name": "Brona_Frugrin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "duties",
+    "evil eyes"
+   ],
+   "refs": {
+    "faction_ids": [
+     245,
+     333
+    ],
+    "item_ids": [
+     10170,
+     10171
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Telescope"
+   ]
+  },
+  {
+   "path": "steamfont/Brynn_Tinkerton.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Brynn Tinkerton",
+   "npcs": [
+    {
+     "id": 56190,
+     "name": "Brynn_Tinkerton",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::istaskactivityactive": 1,
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Bugglegupp.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bugglegupp",
+   "npcs": [
+    {
+     "id": 56157,
+     "name": "Bugglegupp",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Cargo_Clockwork.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Cargo Clockwork",
+   "npcs": [
+    {
+     "id": 56105,
+     "name": "Cargo_Clockwork",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 15
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 55
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     177
+    ],
+    "npc_ids": [
+     56066
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 3,
+    "quest::say": 3,
+    "quest::setglobal": 1,
+    "quest::settimer": 1,
+    "quest::signal": 4,
+    "quest::spawn2": 3,
+    "quest::start": 1,
+    "quest::stop": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Crusader_Swiftmoon.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Crusader Swiftmoon",
+   "npcs": [
+    {
+     "id": 56150,
+     "name": "Crusader_Swiftmoon",
+     "level": 27,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Ennixy_Frennor.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Ennixy Frennor",
+   "npcs": [
+    {
+     "id": 56131,
+     "name": "Ennixy_Frennor",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "hate be my guide",
+    "wormwood"
+   ],
+   "refs": {
+    "item_ids": [
+     10265
+    ],
+    "npc_ids": [
+     56150
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Fodin_Frugrin.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Fodin Frugrin",
+   "npcs": [
+    {
+     "id": 56117,
+     "name": "Fodin_Frugrin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "Larkon sent me"
+   ],
+   "refs": {
+    "item_ids": [
+     17923
+    ]
+   },
+   "api_calls": {
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Air_Tight_Box_Quest",
+    "Telescope_Lenses"
+   ]
+  },
+  {
+   "path": "steamfont/Forpar_Fizfla.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Forpar Fizfla",
+   "npcs": [
+    {
+     "id": 56130,
+     "name": "Forpar_Fizfla",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "components",
+    "hail",
+    "mystical instrument",
+    "next pieces",
+    "one more piece"
+   ],
+   "refs": {
+    "item_ids": [
+     5520,
+     11602,
+     11622,
+     16905,
+     20378,
+     20380,
+     20524,
+     20525,
+     20526,
+     20535,
+     20536,
+     20538
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::emote": 2,
+    "quest::exp": 3,
+    "quest::say": 12,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bard_Epic_Quest"
+   ]
+  },
+  {
+   "path": "steamfont/Genda_Minyte.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Genda Minyte",
+   "npcs": [
+    {
+     "id": 56134,
+     "name": "Genda_Minyte",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Gorehorn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gorehorn",
+   "npcs": [
+    {
+     "id": 56139,
+     "name": "Gorehorn",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Hector_the_highway_bandit.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Hector the highway bandit",
+   "npcs": [
+    {
+     "id": 56178,
+     "name": "Hector_the_highway_bandit",
+     "level": 14,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Jerald_the_highway_bandit.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Jerald the highway bandit",
+   "npcs": [
+    {
+     "id": 56180,
+     "name": "Jerald_the_highway_bandit",
+     "level": 14,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Jogl_Doobraugh.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jogl Doobraugh",
+   "npcs": [
+    {
+     "id": 56109,
+     "name": "Jogl_Doobraugh",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     239,
+     245,
+     255,
+     287,
+     333
+    ],
+    "item_ids": [
+     13209,
+     18837,
+     18838
+    ],
+    "npc_ids": [
+     56108
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::ChooseRandom": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::say": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Series_C_Black_Boxes"
+   ]
+  },
+  {
+   "path": "steamfont/Meldrath_The_Malignant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Meldrath The Malignant",
+   "npcs": [
+    {
+     "id": 56006,
+     "name": "Meldrath_The_Malignant",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Metallurgist_Mirakzin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Metallurgist Mirakzin",
+   "npcs": [
+    {
+     "id": 56129,
+     "name": "Metallurgist_Mirakzin",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "favor",
+    "hail",
+    "help"
+   ],
+   "refs": {
+    "item_ids": [
+     17711,
+     63008,
+     63049
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 4,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Minotaur_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Minotaur Guard",
+   "npcs": [
+    {
+     "id": 56022,
+     "name": "Minotaur_Guard",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Minotaur_Hero.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Minotaur Hero",
+   "npcs": [
+    {
+     "id": 56152,
+     "name": "Minotaur_Hero",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Minotaur_Lord.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Minotaur Lord",
+   "npcs": [
+    {
+     "id": 56161,
+     "name": "Minotaur_Lord",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": true
+    },
+    {
+     "id": 56191,
+     "name": "Minotaur_Lord",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Minotaur_Sentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Minotaur Sentry",
+   "npcs": [
+    {
+     "id": 56149,
+     "name": "Minotaur_Sentry",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Nilit_Druzlit.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Nilit Druzlit",
+   "npcs": [
+    {
+     "id": 56132,
+     "name": "Nilit_Druzlit",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "what creation"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gnomish_Toy"
+   ]
+  },
+  {
+   "path": "steamfont/Nilit`s_contraption.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nilit`s contraption",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Phiz_Frugrin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Phiz Frugrin",
+   "npcs": [
+    {
+     "id": 56115,
+     "name": "Phiz_Frugrin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Renaldo_the_highway_bandit.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Renaldo the highway bandit",
+   "npcs": [
+    {
+     "id": 56179,
+     "name": "Renaldo_the_highway_bandit",
+     "level": 14,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Renux_Herkanor.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Renux Herkanor",
+   "npcs": [
+    {
+     "id": 12032,
+     "name": "Renux_Herkanor",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    },
+    {
+     "id": 56172,
+     "name": "Renux_Herkanor",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 34
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Stanos is in Highpass Hold",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     18961
+    ]
+   },
+   "api_calls": {
+    "quest::addloot": 1,
+    "quest::attack": 1,
+    "quest::say": 3,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "steamfont/Tindo_Frugrin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Tindo Frugrin",
+   "npcs": [
+    {
+     "id": 56116,
+     "name": "Tindo_Frugrin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Dreeb.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Watchman Dreeb",
+   "npcs": [
+    {
+     "id": 56125,
+     "name": "Watchman_Dreeb",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Grep.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Watchman Grep",
+   "npcs": [
+    {
+     "id": 56066,
+     "name": "Watchman_Grep",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 6
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     56105
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::say": 3,
+    "quest::signal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Halv.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Watchman Halv",
+   "npcs": [
+    {
+     "id": 56155,
+     "name": "Watchman_Halv",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Mylz.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Watchman Mylz",
+   "npcs": [
+    {
+     "id": 56107,
+     "name": "Watchman_Mylz",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Prenn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Watchman Prenn",
+   "npcs": [
+    {
+     "id": 56124,
+     "name": "Watchman_Prenn",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Watchman_Prynn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Watchman Prynn",
+   "npcs": [
+    {
+     "id": 56126,
+     "name": "Watchman_Prynn",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/Yendar_Starpyre.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Yendar Starpyre",
+   "npcs": [
+    {
+     "id": 56012,
+     "name": "Yendar_Starpyre",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "book of souls",
+    "eldreth",
+    "hail",
+    "key",
+    "translate this document",
+    "translate this parchment"
+   ],
+   "refs": {
+    "item_ids": [
+     28016,
+     28053,
+     28055
+    ],
+    "npc_ids": [
+     12032
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 7,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest",
+    "Stanos'_Head"
+   ]
+  },
+  {
+   "path": "steamfont/Zondo_Hyzill.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Zondo Hyzill",
+   "npcs": [
+    {
+     "id": 56106,
+     "name": "Zondo_Hyzill",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_female_rat.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a female rat",
+   "npcs": [
+    {
+     "id": 56082,
+     "name": "a_female_rat",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56103,
+     "name": "a_female_rat",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     10263
+    ],
+    "npc_ids": [
+     56148
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "malformed_handin"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_grikbar_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a grikbar kobold",
+   "npcs": [
+    {
+     "id": 56017,
+     "name": "a_grikbar_kobold",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56018,
+     "name": "a_grikbar_kobold",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56019,
+     "name": "a_grikbar_kobold",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_grikbar_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a grikbar shaman",
+   "npcs": [
+    {
+     "id": 56021,
+     "name": "a_grikbar_shaman",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_kobold_runt.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold runt",
+   "npcs": [
+    {
+     "id": 56013,
+     "name": "a_kobold_runt",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_kobold_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold scout",
+   "npcs": [
+    {
+     "id": 56035,
+     "name": "a_kobold_scout",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56045,
+     "name": "a_kobold_scout",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56046,
+     "name": "a_kobold_scout",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_minotaur_slaver.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a minotaur slaver",
+   "npcs": [
+    {
+     "id": 56023,
+     "name": "a_minotaur_slaver",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56024,
+     "name": "a_minotaur_slaver",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56025,
+     "name": "a_minotaur_slaver",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     177
+    ],
+    "npc_ids": [
+     56152,
+     56161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 2,
+    "quest::unique_spawn": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_runaway_clockwork.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a runaway clockwork",
+   "npcs": [
+    {
+     "id": 56051,
+     "name": "a_runaway_clockwork",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56072,
+     "name": "a_runaway_clockwork",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56081,
+     "name": "a_runaway_clockwork",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/a_young_ebon_drake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a young ebon drake",
+   "npcs": [
+    {
+     "id": 56001,
+     "name": "a_young_ebon_drake",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56002,
+     "name": "a_young_ebon_drake",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56065,
+     "name": "a_young_ebon_drake",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/an_ebon_drakeling.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an ebon drakeling",
+   "npcs": [
+    {
+     "id": 56070,
+     "name": "an_ebon_drakeling",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/minotaur_slaver.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "minotaur slaver",
+   "npcs": [
+    {
+     "id": 56151,
+     "name": "minotaur_slaver",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     177,
+     178
+    ],
+    "npc_ids": [
+     56152,
+     56161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 2,
+    "quest::unique_spawn": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/rogue_clockwork.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "rogue clockwork",
+   "npcs": [
+    {
+     "id": 56009,
+     "name": "rogue_clockwork",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56015,
+     "name": "rogue_clockwork",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56026,
+     "name": "rogue_clockwork",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56027,
+     "name": "rogue_clockwork",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56037,
+     "name": "rogue_clockwork",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 56038,
+     "name": "rogue_clockwork",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "steamfont/runaway_clockwork.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "runaway clockwork",
+   "npcs": [
+    {
+     "id": 56071,
+     "name": "runaway_clockwork",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

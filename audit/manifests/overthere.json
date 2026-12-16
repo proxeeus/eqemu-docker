@@ -1,0 +1,7070 @@
+{
+ "zone": "overthere",
+ "long_name": "The Overthere",
+ "zone_id": 93,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 12,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 11,
+  "cross_zone_quests_starting_here": 3,
+  "quests_from_other_zones": 15,
+  "scripts": 44,
+  "scripts_by_kind": {
+   "dialogue": 2,
+   "flavour": 7,
+   "handin": 29,
+   "scripted_event": 6
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Brain_Bite_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Brain Bite (Evil)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Brain_Bite_(Evil)",
+   "wiki_revision": 473726,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "citymist",
+    "karnor",
+    "trakanon"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 37,
+   "min_level_text": "37+",
+   "classes": "Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Dyth X`Teria",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hampton",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "A human skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "citymist",
+      "frontiermtns",
+      "karnor",
+      "trakanon"
+     ],
+     "wiki_zones": [
+      "citymist",
+      "frontiermtns",
+      "karnor",
+      "trakanon"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mardon",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Ryla",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Onyx",
+     "db_ids": [
+      10027
+     ]
+    },
+    {
+     "name": "Peridot",
+     "db_ids": [
+      10028
+     ]
+    },
+    {
+     "name": "Star Rose Quartz",
+     "db_ids": [
+      10021
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bottle of Swirling Smoke",
+     "db_ids": [
+      12965,
+      12966,
+      12967
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Venril Sathir",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      318
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "citymist/a_human_skeleton.pl",
+     "npc": "a human skeleton",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12963,
+         "name": "Ornate Bottle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12966,
+         "name": "Bottle of Swirling Smoke"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "karnor/a_human_skeleton.pl",
+     "npc": "a human skeleton",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12964,
+         "name": "Ornate Bottle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12967,
+         "name": "Bottle of Swirling Smoke"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "overthere/Dyth_X-Teria.pl",
+     "npc": "Dyth X-Teria",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 10027,
+         "name": "Onyx",
+         "qty": 1
+        },
+        {
+         "id": 10028,
+         "name": "Peridot",
+         "qty": 1
+        },
+        {
+         "id": 10021,
+         "name": "Star Rose Quartz",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12962,
+         "name": "Ornate Bottle"
+        },
+        {
+         "id": 12963,
+         "name": "Ornate Bottle"
+        },
+        {
+         "id": 12964,
+         "name": "Ornate Bottle"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 42,
+       "requires": [
+        {
+         "id": 12965,
+         "name": "Bottle of Swirling Smoke",
+         "qty": 1
+        },
+        {
+         "id": 12966,
+         "name": "Bottle of Swirling Smoke",
+         "qty": 1
+        },
+        {
+         "id": 12967,
+         "name": "Bottle of Swirling Smoke",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12968,
+         "name": "Scroll of Brain Bite"
+        }
+       ],
+       "factions": [
+        {
+         "id": 318,
+         "name": "Venril Sathir",
+         "value": 30
+        }
+       ],
+       "exp": 3322176,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "trakanon/a_human_skeleton.pl",
+     "npc": "a human skeleton",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12962,
+         "name": "Ornate Bottle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12965,
+         "name": "Bottle of Swirling Smoke"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "All hand-ins work and the scroll is given, but the script stops right after it, so the faction and experience are lost, and the three skeletons don't respawn once used."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "frontiermtns/a_human_skeleton.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Hampton",
+    "Mardon",
+    "Ryla"
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Spells_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Cleric Spells (Evil)",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Cleric_Spells_(Evil)",
+   "wiki_revision": 352331,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Brinaa Darkpact",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Brinaa_Darkpact.pl",
+     "npc": "Brinaa Darkpact",
+     "dialogue_overlap": 0.99,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The exchange works, but Brinaa only takes one of the two Upheaval scrolls that drop."
+   }
+  },
+  {
+   "id": "wiki:Enchanter_Spells_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Enchanter Spells (Evil)",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Enchanter_Spells_(Evil)",
+   "wiki_revision": 352237,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Enchanter",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Siladdarae N`Riese",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Siladdarae_N-Riese.pl",
+     "npc": "Siladdarae N-Riese",
+     "dialogue_overlap": 0.99,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Each of the four scrolls gives one of the four reward scrolls at random."
+   }
+  },
+  {
+   "id": "wiki:Magician_Spells_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Magician Spells (Evil)",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Magician_Spells_(Evil)",
+   "wiki_revision": 291731,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Magician",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Slicia J`Singe",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Slicia_J-Singe.pl",
+     "npc": "Slicia J-Singe",
+     "dialogue_overlap": 0.93,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Each of the four scrolls gives one of the four reward scrolls at random; one keyword is picky."
+   }
+  },
+  {
+   "id": "wiki:Magician_Spells_(Evil_Version)",
+   "bucket": "MATCHED",
+   "title": "Magician Spells (Evil Version)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Magician_Spells_(Evil_Version)",
+   "wiki_revision": 30547,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 44,
+   "min_level_text": "44",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Slicia J`Singe",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Spell: Boon of Immolation",
+     "db_ids": [
+      19368
+     ]
+    },
+    {
+     "name": "Spell: Scintillation",
+     "db_ids": [
+      19346
+     ]
+    },
+    {
+     "name": "Spell: Vocarate: Air",
+     "db_ids": [
+      19357
+     ]
+    },
+    {
+     "name": "Spell: Vocarate: Fire",
+     "db_ids": [
+      19355
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Slicia_J-Singe.pl",
+     "npc": "Slicia J-Singe",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19351,
+         "name": "Spell: Bristlebane`s Bundle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19368,
+         "name": "Spell: Boon of Immolation",
+         "random": true
+        },
+        {
+         "id": 19346,
+         "name": "Spell: Scintillation",
+         "random": true
+        },
+        {
+         "id": 19355,
+         "name": "Spell: Vocarate: Fire",
+         "random": true
+        },
+        {
+         "id": 19357,
+         "name": "Spell: Vocarate: Air",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "reward_only"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19347,
+         "name": "Spell: Gift of Xev",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19368,
+         "name": "Spell: Boon of Immolation",
+         "random": true
+        },
+        {
+         "id": 19346,
+         "name": "Spell: Scintillation",
+         "random": true
+        },
+        {
+         "id": 19355,
+         "name": "Spell: Vocarate: Fire",
+         "random": true
+        },
+        {
+         "id": 19357,
+         "name": "Spell: Vocarate: Air",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "reward_only"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19354,
+         "name": "Spell: Quiver of Marr",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19368,
+         "name": "Spell: Boon of Immolation",
+         "random": true
+        },
+        {
+         "id": 19346,
+         "name": "Spell: Scintillation",
+         "random": true
+        },
+        {
+         "id": 19355,
+         "name": "Spell: Vocarate: Fire",
+         "random": true
+        },
+        {
+         "id": 19357,
+         "name": "Spell: Vocarate: Air",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "reward_only"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19358,
+         "name": "Spell: Scars of Sigil",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19368,
+         "name": "Spell: Boon of Immolation",
+         "random": true
+        },
+        {
+         "id": 19346,
+         "name": "Spell: Scintillation",
+         "random": true
+        },
+        {
+         "id": 19355,
+         "name": "Spell: Vocarate: Fire",
+         "random": true
+        },
+        {
+         "id": 19357,
+         "name": "Spell: Vocarate: Air",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A second wiki page for Magician Spells (Evil): the same NPC and hand-ins, and they work."
+   }
+  },
+  {
+   "id": "wiki:Necromancer_Spells",
+   "bucket": "MATCHED",
+   "title": "Necromancer Spells",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Necromancer_Spells",
+   "wiki_revision": 381181,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Vaean the Night",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Vaean_the_Night.pl",
+     "npc": "Vaean the Night",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "One correct scroll gives one of the four rewards at random, but every other hand-in is lost."
+   }
+  },
+  {
+   "id": "wiki:Protect_the_Shipyard",
+   "bucket": "MATCHED",
+   "title": "Protect the Shipyard",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Protect_the_Shipyard",
+   "wiki_revision": 466792,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "frontiermtns"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 30,
+   "min_level_text": "30+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Captain Rottgrime",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Sarnak berzerker",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "frontiermtns",
+      "overthere"
+     ],
+     "wiki_zones": [
+      "frontiermtns",
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Sarnak War Braid",
+     "db_ids": [
+      12982
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Guard of the Marines",
+     "db_ids": [
+      12981
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Venril Sathir",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      318
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Captain_Rottgrime.pl",
+     "npc": "Captain Rottgrime",
+     "dialogue_overlap": 0.89,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [
+        {
+         "id": 12982,
+         "name": "Sarnak War Braid",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 12981,
+         "name": "Guard of the Marines"
+        }
+       ],
+       "factions": [
+        {
+         "id": 318,
+         "name": "Venril Sathir",
+         "value": 10
+        }
+       ],
+       "exp": 10,
+       "gives_coin": {
+        "gold": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Four Sarnak War Braids give the shield, Venril Sathir faction and a gold piece, and it can be repeated."
+   }
+  },
+  {
+   "id": "wiki:Shadow_Knight_Epic_Quest",
+   "bucket": "MATCHED",
+   "title": "Shadow Knight Epic Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Shadow_Knight_Epic_Quest",
+   "wiki_revision": 430694,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "citymist",
+    "hole",
+    "kerraridge",
+    "neriaka",
+    "paineel",
+    "qcat",
+    "tox"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": "epic",
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "chain",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": "Shadow Knight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An Ashenbone Drake",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "hateplane",
+      "hateplaneb"
+     ],
+     "wiki_zones": [
+      "hateplane"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Caradon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "hole"
+     ],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Dread",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fearplane"
+     ],
+     "wiki_zones": [
+      "fearplane"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Duriek Bloodpool",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "paineel"
+     ],
+     "wiki_zones": [
+      "paineel"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Fright",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fearplane"
+     ],
+     "wiki_zones": [
+      "fearplane"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The froglok shin lord",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "guktop"
+     ],
+     "wiki_zones": [
+      "guktop"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gerot Kastane",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "paineel"
+     ],
+     "wiki_zones": [
+      "paineel"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ghost of Glohnor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "hole"
+     ],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Knarthenne Skurl",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kurron Ni",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kyrenna",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lhranc",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "citymist"
+     ],
+     "wiki_zones": [
+      "citymist"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Marl Kastane",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "kerraridge"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Marl Kastane in Kerra Isle",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "A mimic",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "runnyeye"
+     ],
+     "wiki_zones": [
+      "hole",
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mummy of Glohnor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A ratman guard",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "hole"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Rharzar",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "rathemtn"
+     ],
+     "wiki_zones": [
+      "rathemtn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Smaka",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "neriaka"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Terror",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fearplane"
+     ],
+     "wiki_zones": [
+      "fearplane"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Teydar",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qcat"
+     ],
+     "wiki_zones": [
+      "qcat"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Blade of Abrogation",
+     "db_ids": [
+      5430
+     ]
+    },
+    {
+     "name": "Blood of Kyrenna",
+     "db_ids": [
+      14381
+     ]
+    },
+    {
+     "name": "Cell Key",
+     "db_ids": [
+      14373
+     ]
+    },
+    {
+     "name": "Corrupted Ghoulbane",
+     "db_ids": [
+      14367
+     ]
+    },
+    {
+     "name": "Cough Elixir",
+     "db_ids": [
+      14365
+     ]
+    },
+    {
+     "name": "Dark Shroud",
+     "db_ids": [
+      14377
+     ]
+    },
+    {
+     "name": "Darkforge Breastplate",
+     "db_ids": [
+      3141
+     ]
+    },
+    {
+     "name": "Darkforge Greaves",
+     "db_ids": [
+      3145
+     ]
+    },
+    {
+     "name": "Darkforge Helm",
+     "db_ids": [
+      3140
+     ]
+    },
+    {
+     "name": "Decrepit Hide",
+     "db_ids": [
+      14371
+     ]
+    },
+    {
+     "name": "Decrepit Sheath",
+     "db_ids": [
+      14366
+     ]
+    },
+    {
+     "name": "Drake Spine",
+     "db_ids": [
+      14372,
+      70126
+     ]
+    },
+    {
+     "name": "Dusty Tome",
+     "db_ids": [
+      14382,
+      55978
+     ]
+    },
+    {
+     "name": "Enchanted Platinum Bar",
+     "db_ids": [
+      16507
+     ]
+    },
+    {
+     "name": "Ghoulbane",
+     "db_ids": [
+      5403
+     ]
+    },
+    {
+     "name": "Glohnor wrappings",
+     "db_ids": [
+      14379
+     ]
+    },
+    {
+     "name": "Head of Glohnor",
+     "db_ids": [
+      14378
+     ]
+    },
+    {
+     "name": "Head of the Valiant",
+     "db_ids": [
+      14369
+     ]
+    },
+    {
+     "name": "Heart of Kyrenna",
+     "db_ids": [
+      14380
+     ]
+    },
+    {
+     "name": "Heart of the Innocent",
+     "db_ids": [
+      14368
+     ]
+    },
+    {
+     "name": "Note to Marl",
+     "db_ids": [
+      14376
+     ]
+    },
+    {
+     "name": "Seal of Kastane",
+     "db_ids": [
+      14375
+     ]
+    },
+    {
+     "name": "Soul Leech, Dark Sword of Blood",
+     "db_ids": [
+      11609
+     ]
+    },
+    {
+     "name": "Soulcase",
+     "db_ids": [
+      17051
+     ]
+    },
+    {
+     "name": "Will of Innoruuk",
+     "db_ids": [
+      14370
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Corrupted Ghoulbane",
+     "db_ids": [
+      14367
+     ]
+    },
+    {
+     "name": "Dark Shroud",
+     "db_ids": [
+      14377
+     ]
+    },
+    {
+     "name": "Head of the Valiant",
+     "db_ids": [
+      14369
+     ]
+    },
+    {
+     "name": "Innoruuk's Curse",
+     "db_ids": [
+      14383
+     ]
+    },
+    {
+     "name": "Will of Innoruuk",
+     "db_ids": [
+      14370
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Letter to Duriek",
+     "db_ids": [
+      18099
+     ]
+    },
+    {
+     "name": "Platinum Bar",
+     "db_ids": [
+      16503
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "TrueSpirit",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      404
+     ]
+    },
+    {
+     "name": "DarkBargainers",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      236
+     ]
+    },
+    {
+     "name": "TrueSpirit",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      404
+     ]
+    },
+    {
+     "name": "DarkBargainers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      236
+     ]
+    },
+    {
+     "name": "DreadguardOuter",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "DreadguardInner",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      370
+     ]
+    },
+    {
+     "name": "Truespirit",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      404
+     ]
+    },
+    {
+     "name": "True Spirit",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      404
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Head of Glohnor",
+    "Heart of Kyrenna",
+    "Seal of Kastane",
+    "Soulcase"
+   ],
+   "scripts": [
+    {
+     "path": "citymist/Lhranc.pl",
+     "npc": "Lhranc",
+     "dialogue_overlap": 0.75,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 14367,
+         "name": "Corrupted Ghoulbane",
+         "qty": 1
+        },
+        {
+         "id": 14368,
+         "name": "Heart of the Innocent",
+         "qty": 1
+        },
+        {
+         "id": 14369,
+         "name": "Head of the Valiant",
+         "qty": 1
+        },
+        {
+         "id": 14370,
+         "name": "Will of Innoruuk",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14384,
+         "name": "Lhranc's Token"
+        }
+       ],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 10
+        }
+       ],
+       "exp": 5000,
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 90187
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "citymist/Marl_Kastane.pl",
+     "npc": "Marl Kastane",
+     "dialogue_overlap": 0.07,
+     "handins": [
+      {
+       "line": 8,
+       "requires": [
+        {
+         "id": 14384,
+         "name": "Lhranc's Token",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14383,
+         "name": "Innoruuk's Curse"
+        }
+       ],
+       "factions": [],
+       "exp": 5000,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "hole/Caradon.pl",
+     "npc": "Caradon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 14373,
+         "name": "Cell Key",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 39155
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "neriaka/Smaka.pl",
+     "npc": "Smaka",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [],
+       "gives": [
+        {
+         "id": 14365,
+         "name": "Cough Elixir"
+        }
+       ],
+       "factions": [],
+       "exp": 15000,
+       "requires_coin": {
+        "platinum": 1000
+       },
+       "match": "coin_handin"
+      }
+     ]
+    },
+    {
+     "path": "overthere/Kurron_Ni.pl",
+     "npc": "Kurron Ni",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 3141,
+         "name": "Darkforge Breastplate",
+         "qty": 1
+        },
+        {
+         "id": 3145,
+         "name": "Darkforge Greaves",
+         "qty": 1
+        },
+        {
+         "id": 3140,
+         "name": "Darkforge Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "requires_coin": {
+        "platinum": 900
+       },
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "paineel/Duriek_Bloodpool.pl",
+     "npc": "Duriek Bloodpool",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 4,
+       "requires": [
+        {
+         "id": 18099,
+         "name": "Letter to Duriek",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 15000,
+       "match": "required_only"
+      },
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 14365,
+         "name": "Cough Elixir",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 15000,
+       "match": "required_only"
+      },
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 14382,
+         "name": "Dusty Tome",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 15000,
+       "match": "shared_item_name"
+      },
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 5403,
+         "name": "Ghoulbane",
+         "qty": 1
+        },
+        {
+         "id": 11609,
+         "name": "Soul Leech, Dark Sword of Blood",
+         "qty": 1
+        },
+        {
+         "id": 5430,
+         "name": "Blade of Abrogation",
+         "qty": 1
+        },
+        {
+         "id": 14366,
+         "name": "Decrepit Sheath",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14367,
+         "name": "Corrupted Ghoulbane"
+        }
+       ],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 15000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "paineel/Gerot_Kastane.pl",
+     "npc": "Gerot Kastane",
+     "dialogue_overlap": 0.91,
+     "handins": []
+    },
+    {
+     "path": "qcat/Teydar.pl",
+     "npc": "Teydar",
+     "dialogue_overlap": 0.88,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [
+        {
+         "id": 14372,
+         "name": "Drake Spine",
+         "qty": 1
+        },
+        {
+         "id": 14371,
+         "name": "Decrepit Hide",
+         "qty": 1
+        },
+        {
+         "id": 16507,
+         "name": "Enchanted Platinum Bar",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14366,
+         "name": "Decrepit Sheath"
+        }
+       ],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "tox/Knarthenne_Skurl.pl",
+     "npc": "Knarthenne Skurl",
+     "dialogue_overlap": 0.96,
+     "handins": []
+    },
+    {
+     "path": "tox/Marl_Kastane.pl",
+     "npc": "Marl Kastane",
+     "dialogue_overlap": 0.92,
+     "handins": [
+      {
+       "line": 38,
+       "requires": [
+        {
+         "id": 14376,
+         "name": "Note to Marl",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "match": "required_only"
+      },
+      {
+       "line": 44,
+       "requires": [
+        {
+         "id": 14381,
+         "name": "Blood of Kyrenna",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14377,
+         "name": "Dark Shroud"
+        }
+       ],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 51,
+       "requires": [
+        {
+         "id": 14379,
+         "name": "Glohnor wrappings",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14370,
+         "name": "Will of Innoruuk"
+        }
+       ],
+       "factions": [
+        {
+         "id": 404,
+         "name": "Truespirit",
+         "value": 7
+        }
+       ],
+       "exp": 5000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The epic can be finished up to Innoruuk's Curse, but several NPCs swallow wrong hand-ins, the faction requirement is missing, and the Ghost of Glohnor stays away after one use."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "citymist/#Lhranc.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": 0.2
+    },
+    {
+     "script": "fearplane/Dread.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "fearplane/Fright.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "fearplane/Terror.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "hole/#Ghost_of_Glohnor.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Marl Kastane in Kerra Isle",
+    "A ratman guard"
+   ]
+  },
+  {
+   "id": "wiki:Shaman_Spells_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Shaman Spells (Evil)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Shaman_Spells_(Evil)",
+   "wiki_revision": 432848,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bukuku Wolffeetz",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Bukuku_Wolffeetz.pl",
+     "npc": "Bukuku Wolffeetz",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19269,
+         "name": "Spell: Cripple",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19267,
+         "name": "Spell: Talisman of Shadoo",
+         "random": true
+        },
+        {
+         "id": 19271,
+         "name": "Spell: Shroud of the Spirits",
+         "random": true
+        },
+        {
+         "id": 19274,
+         "name": "Spell: Torrent of Poison",
+         "random": true
+        },
+        {
+         "id": 19266,
+         "name": "Spell: Insidious Decay",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "named_in_text"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19238,
+         "name": "Spell: Spirit of Scale",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19267,
+         "name": "Spell: Talisman of Shadoo",
+         "random": true
+        },
+        {
+         "id": 19271,
+         "name": "Spell: Shroud of the Spirits",
+         "random": true
+        },
+        {
+         "id": 19274,
+         "name": "Spell: Torrent of Poison",
+         "random": true
+        },
+        {
+         "id": 19266,
+         "name": "Spell: Insidious Decay",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "named_in_text"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19264,
+         "name": "Spell: Talisman of Jasinth",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19267,
+         "name": "Spell: Talisman of Shadoo",
+         "random": true
+        },
+        {
+         "id": 19271,
+         "name": "Spell: Shroud of the Spirits",
+         "random": true
+        },
+        {
+         "id": 19274,
+         "name": "Spell: Torrent of Poison",
+         "random": true
+        },
+        {
+         "id": 19266,
+         "name": "Spell: Insidious Decay",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "named_in_text"
+      },
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 19272,
+         "name": "Spell: Cannibalize III",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19267,
+         "name": "Spell: Talisman of Shadoo",
+         "random": true
+        },
+        {
+         "id": 19271,
+         "name": "Spell: Shroud of the Spirits",
+         "random": true
+        },
+        {
+         "id": 19274,
+         "name": "Spell: Torrent of Poison",
+         "random": true
+        },
+        {
+         "id": 19266,
+         "name": "Spell: Insidious Decay",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Each of the four scrolls gives one of the four reward scrolls at random."
+   },
+   "unmapped_zone_text": [
+    "Kunark 50+ Zones"
+   ]
+  },
+  {
+   "id": "wiki:The_New_Worker",
+   "bucket": "MATCHED",
+   "title": "The New Worker",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_New_Worker",
+   "wiki_revision": 472129,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1?",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A scorpikis",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An undead foreman",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Sarnak War Braid",
+     "db_ids": [
+      12982
+     ],
+     "qty": 4
+    },
+    {
+     "name": "Jade",
+     "db_ids": [
+      10023
+     ]
+    },
+    {
+     "name": "Puppet Strings",
+     "db_ids": [
+      11643
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Worker Sledgemallet",
+     "db_ids": [
+      12863
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "A Sarnak War Braid",
+    "Puppet Strings",
+    "Worker Sledgemallet"
+   ],
+   "scripts": [
+    {
+     "path": "overthere/an_undead_foreman.pl",
+     "npc": "an undead foreman",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 10023,
+         "name": "Jade",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 4"
+       ],
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "A Jade gives the Worker Sledgemallet at amiable or while the foreman is charmed, but below amiable he keeps what he is given."
+   }
+  },
+  {
+   "id": "wiki:Trooper_Scale_Armor",
+   "bucket": "MATCHED",
+   "title": "Trooper Scale Armor",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Trooper_Scale_Armor",
+   "wiki_revision": 476862,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "cabeast",
+    "cabwest",
+    "swampofnohope"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Nov 2000"
+   ],
+   "era_source": "page",
+   "min_level": 20,
+   "min_level_text": "20-45",
+   "classes": "Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Advisor Sh'Orok",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Arch Duke Xog",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Commander Streaven",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Drixiv Arcut",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A froglok slave",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabeast",
+      "gukbottom"
+     ],
+     "wiki_zones": [
+      "cabeast",
+      "gukbottom"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Grand Master Glox",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Grik the Exile",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Harbinger Glosk",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Iksar prisoner",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "dalnir"
+     ],
+     "wiki_zones": [
+      "dalnir"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kerosh Blackhand",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fieldofbone"
+     ],
+     "wiki_zones": [
+      "fieldofbone"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Rixiz",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Xydoz",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An odd mole",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kurn"
+     ],
+     "wiki_zones": [
+      "kurn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Pit Fighter Dob",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Pond Sturgeon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Prime Hierophant Vek",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sergeant Daelione",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "firiona"
+     ],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Snaorf",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "frontiermtns"
+     ],
+     "wiki_zones": [
+      "frontiermtns"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Vekis",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Xlixinar Arcut",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Banded Boots",
+     "db_ids": [
+      3064
+     ]
+    },
+    {
+     "name": "Banded Bracer",
+     "db_ids": [
+      3061
+     ]
+    },
+    {
+     "name": "Banded Gauntlets",
+     "db_ids": [
+      3062
+     ]
+    },
+    {
+     "name": "Banded Helm",
+     "db_ids": [
+      3053
+     ]
+    },
+    {
+     "name": "Banded Leggings",
+     "db_ids": [
+      3063
+     ]
+    },
+    {
+     "name": "Banded Mail",
+     "db_ids": [
+      3056
+     ]
+    },
+    {
+     "name": "Banded Mantle",
+     "db_ids": [
+      3057
+     ]
+    },
+    {
+     "name": "Banded Sleeves",
+     "db_ids": [
+      3060
+     ]
+    },
+    {
+     "name": "Bottle",
+     "db_ids": [
+      16598,
+      51130
+     ]
+    },
+    {
+     "name": "Brother's Fallen",
+     "db_ids": [
+      18978
+     ]
+    },
+    {
+     "name": "Daelione's Implant",
+     "db_ids": [
+      14815
+     ]
+    },
+    {
+     "name": "Diseased Tongue",
+     "db_ids": [
+      14785
+     ]
+    },
+    {
+     "name": "Fire Emerald",
+     "db_ids": [
+      10033
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Froglok Goo",
+     "db_ids": [
+      14805
+     ]
+    },
+    {
+     "name": "Gray Colored Ice",
+     "db_ids": [
+      14796
+     ]
+    },
+    {
+     "name": "Grayish Liquid",
+     "db_ids": [
+      14799
+     ]
+    },
+    {
+     "name": "Head of Blackhand",
+     "db_ids": [
+      14806
+     ]
+    },
+    {
+     "name": "Hierophant's Knife",
+     "db_ids": [
+      14784
+     ]
+    },
+    {
+     "name": "Hopeless Willow Moss",
+     "db_ids": [
+      12785
+     ]
+    },
+    {
+     "name": "Iron Bound Tome",
+     "db_ids": [
+      14811
+     ]
+    },
+    {
+     "name": "Opal",
+     "db_ids": [
+      10030
+     ]
+    },
+    {
+     "name": "Pondfish Spine",
+     "db_ids": [
+      14797
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Pot",
+     "db_ids": [
+      13432
+     ]
+    },
+    {
+     "name": "Ruby",
+     "db_ids": [
+      10035,
+      12896
+     ],
+     "qty": 3
+    },
+    {
+     "name": "Sapphire",
+     "db_ids": [
+      10034,
+      12898
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Snaorf's Medallion",
+     "db_ids": [
+      14810
+     ]
+    },
+    {
+     "name": "Spine Poison Extract",
+     "db_ids": [
+      14798
+     ]
+    },
+    {
+     "name": "Star Ruby",
+     "db_ids": [
+      10032
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Straeven's Head",
+     "db_ids": []
+    },
+    {
+     "name": "Tiny Collar",
+     "db_ids": [
+      14782
+     ]
+    },
+    {
+     "name": "Traitor's Heart",
+     "db_ids": [
+      14807
+     ]
+    },
+    {
+     "name": "Water Flask",
+     "db_ids": [
+      13006,
+      94227
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Illegible Note: Boots",
+     "db_ids": [
+      14794
+     ]
+    },
+    {
+     "name": "Illegible Note: Bracer",
+     "db_ids": [
+      14791
+     ]
+    },
+    {
+     "name": "Illegible Note: Breastplate",
+     "db_ids": [
+      14789
+     ]
+    },
+    {
+     "name": "Illegible Note: Gauntlets",
+     "db_ids": [
+      14792
+     ]
+    },
+    {
+     "name": "Illegible Note: Greaves",
+     "db_ids": [
+      14793
+     ]
+    },
+    {
+     "name": "Illegible Note: Helm",
+     "db_ids": [
+      14788
+     ]
+    },
+    {
+     "name": "Illegible Note: Pauldron",
+     "db_ids": [
+      14795
+     ]
+    },
+    {
+     "name": "Illegible Note: Vambraces",
+     "db_ids": [
+      14790
+     ]
+    },
+    {
+     "name": "Trooper Scale Boots",
+     "db_ids": [
+      4983
+     ]
+    },
+    {
+     "name": "Trooper Scale Bracers",
+     "db_ids": [
+      4980
+     ]
+    },
+    {
+     "name": "Trooper Scale Breastplate",
+     "db_ids": [
+      4977
+     ]
+    },
+    {
+     "name": "Trooper Scale Gauntlets",
+     "db_ids": [
+      4981
+     ]
+    },
+    {
+     "name": "Trooper Scale Greaves",
+     "db_ids": [
+      4982
+     ]
+    },
+    {
+     "name": "Trooper Scale Helm",
+     "db_ids": [
+      4976
+     ]
+    },
+    {
+     "name": "Trooper Scale Pauldron",
+     "db_ids": [
+      4978
+     ]
+    },
+    {
+     "name": "Trooper Scale Vambraces",
+     "db_ids": [
+      4979
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Banded Mantle",
+    "Bottle",
+    "Brother's Fallen",
+    "Daelione's Implant",
+    "Froglok Goo",
+    "Gray Colored Ice",
+    "Grayish Liquid",
+    "Hopeless Willow Moss",
+    "Illegible Note: Pauldron",
+    "Pondfish Spine",
+    "Pot",
+    "Ruby",
+    "Spine Poison Extract",
+    "Straeven's Head",
+    "Trooper Scale Pauldron",
+    "Water Flask"
+   ],
+   "scripts": [
+    {
+     "path": "cabeast/Arch_Duke_Xog.pl",
+     "npc": "Arch Duke Xog",
+     "dialogue_overlap": 0.74,
+     "handins": [
+      {
+       "line": 55,
+       "requires": [
+        {
+         "id": 14791,
+         "name": "Illegible Note: Bracer",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 500,
+       "match": "required_only"
+      },
+      {
+       "line": 60,
+       "requires": [
+        {
+         "id": 14807,
+         "name": "Traitor's Heart",
+         "qty": 1
+        },
+        {
+         "id": 10034,
+         "name": "Sapphire",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 14808,
+         "name": "Xog's Reference: Bracer"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      },
+      {
+       "line": 66,
+       "requires": [
+        {
+         "id": 14792,
+         "name": "Illegible Note: Gauntlets",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 69,
+       "requires": [
+        {
+         "id": 14806,
+         "name": "Head of Blackhand",
+         "qty": 1
+        },
+        {
+         "id": 10032,
+         "name": "Star Ruby",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 14809,
+         "name": "Xog's Reference: Gauntlet"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "cabeast/Grand_Master_Glox.pl",
+     "npc": "Grand Master Glox",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 14788,
+         "name": "Illegible Note: Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18980,
+         "name": "Note from Glox"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      },
+      {
+       "line": 39,
+       "requires": [
+        {
+         "id": 14782,
+         "name": "Tiny Collar",
+         "qty": 1
+        },
+        {
+         "id": 10032,
+         "name": "Star Ruby",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14783,
+         "name": "Glox Reference"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "cabeast/Prime_Hierophant_Vek.pl",
+     "npc": "Prime Hierophant Vek",
+     "dialogue_overlap": 0.0,
+     "handins": [
+      {
+       "line": 52,
+       "requires": [
+        {
+         "id": 14790,
+         "name": "Illegible Note: Vambraces",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14784,
+         "name": "Hierophant's Knife"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 57,
+       "requires": [
+        {
+         "id": 14784,
+         "name": "Hierophant's Knife",
+         "qty": 1
+        },
+        {
+         "id": 14785,
+         "name": "Diseased Tongue",
+         "qty": 1
+        },
+        {
+         "id": 10034,
+         "name": "Sapphire",
+         "qty": 1
+        },
+        {
+         "id": 10030,
+         "name": "Opal",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14786,
+         "name": "Vek's Reference: Vambraces"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "cabwest/Harbinger_Glosk.pl",
+     "npc": "Harbinger Glosk",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 63,
+       "requires": [
+        {
+         "id": 14794,
+         "name": "Illegible Note: Boots",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14794,
+         "name": "Illegible Note: Boots"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 72,
+       "requires": [
+        {
+         "id": 14793,
+         "name": "Illegible Note: Greaves",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14793,
+         "name": "Illegible Note: Greaves"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "cabwest/Master_Rixiz.pl",
+     "npc": "Master Rixiz",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 14794,
+         "name": "Illegible Note: Boots",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 14810,
+         "name": "Snaorf's Medallion",
+         "qty": 1
+        },
+        {
+         "id": 10033,
+         "name": "Fire Emerald",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 14813,
+         "name": "Glosk's Reference: Boots"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "cabwest/Master_Xydoz.pl",
+     "npc": "Master Xydoz",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 42,
+       "requires": [
+        {
+         "id": 14793,
+         "name": "Illegible Note: Greaves",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 46,
+       "requires": [
+        {
+         "id": 14811,
+         "name": "Iron Bound Tome",
+         "qty": 1
+        },
+        {
+         "id": 10032,
+         "name": "Star Ruby",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 14831,
+         "name": "Glosk's Reference: Greaves"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "overthere/Drixiv_Arcut.pl",
+     "npc": "Drixiv Arcut",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 14813,
+         "name": "Glosk's Reference: Boots",
+         "qty": 1
+        },
+        {
+         "id": 3064,
+         "name": "Banded Boots",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4983,
+         "name": "Trooper Scale Boots"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 14808,
+         "name": "Xog's Reference: Bracer",
+         "qty": 1
+        },
+        {
+         "id": 3061,
+         "name": "Banded Bracer",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4980,
+         "name": "Trooper Scale Bracers"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 14831,
+         "name": "Glosk's Reference: Greaves",
+         "qty": 1
+        },
+        {
+         "id": 3063,
+         "name": "Banded Leggings",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4982,
+         "name": "Trooper Scale Greaves"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 50,
+       "requires": [
+        {
+         "id": 14809,
+         "name": "Xog's Reference: Gauntlet",
+         "qty": 1
+        },
+        {
+         "id": 3062,
+         "name": "Banded Gauntlets",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4981,
+         "name": "Trooper Scale Gauntlets"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "overthere/Xlixinar_Arcut.pl",
+     "npc": "Xlixinar Arcut",
+     "dialogue_overlap": 0.66,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 14783,
+         "name": "Glox Reference",
+         "qty": 1
+        },
+        {
+         "id": 3053,
+         "name": "Banded Helm",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4976,
+         "name": "Trooper Scale Helm"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 14786,
+         "name": "Vek's Reference: Vambraces",
+         "qty": 1
+        },
+        {
+         "id": 3060,
+         "name": "Banded Sleeves",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4979,
+         "name": "Trooper Scale Vambraces"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 14783,
+         "name": "Glox Reference",
+         "qty": 1
+        },
+        {
+         "id": 3056,
+         "name": "Banded Mail",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4977,
+         "name": "Trooper Scale Breastplate"
+        }
+       ],
+       "factions": [],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "swampofnohope/Grik_the_Exile.pl",
+     "npc": "Grik the Exile",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 14789,
+         "name": "Illegible Note: Breastplate",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pauldron has no script at all and the breastplate test can't be done because Streaven doesn't exist."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "fieldofbone/Kerosh_Blackhand.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "firiona/Sergeant_Daelione.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Commander Streaven"
+   ]
+  },
+  {
+   "id": "wiki:Wizard_Spells_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Wizard Spells (Evil)",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Wizard_Spells_(Evil)",
+   "wiki_revision": 352334,
+   "start_zones": [
+    "overthere"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Utandar Rizndown",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "overthere/Utandar_Rizndown.pl",
+     "npc": "Utandar Rizndown",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Each of the four scrolls gives one of the four reward scrolls at random."
+   }
+  },
+  {
+   "id": "repo:overthere/#Irionu_Bastun",
+   "bucket": "REPO_ONLY",
+   "title": "Irionu Bastun (overthere)",
+   "script": "overthere/#Irionu_Bastun.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 52900,
+     "name": "Sealed Note for Muada"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 21,
+     "requires": [
+      {
+       "id": 57008,
+       "name": "Letter from Muada",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 25,
+     "requires": [
+      {
+       "id": 57996,
+       "name": "Note to Irionu",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 29,
+     "requires": [
+      {
+       "id": 57010,
+       "name": "Swirling Feral Essence",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 52900,
+       "name": "Sealed Note for Muada"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Step of a Beastlord quest from a later expansion; the NPC isn't in the database, so the script never runs."
+   }
+  },
+  {
+   "id": "repo:overthere/#Yiln_Darksly",
+   "bucket": "REPO_ONLY",
+   "title": "Yiln Darksly (overthere)",
+   "script": "overthere/#Yiln_Darksly.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55025,
+     "name": "Glowing Fluorite Stone Necklace"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93153,
+     "name": "#Yiln_Darksly",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 25,
+     "requires": [
+      {
+       "id": 55001,
+       "name": "Trunk of Missing Tomes",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55025,
+       "name": "Glowing Fluorite Stone Necklace"
+      }
+     ],
+     "factions": [
+      {
+       "id": 236,
+       "name": "Dark Bargainers",
+       "value": 30
+      },
+      {
+       "id": 370,
+       "name": "Dreadguard Inner",
+       "value": 30
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": 30
+      }
+     ],
+     "exp": 243890
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the pirates of Dulak's Harbor (Legacy of Ykesha); it can't be done because the trunk he wants has no source. Remove the script and the NPC."
+   }
+  },
+  {
+   "id": "repo:overthere/Brinaa_Darkpact",
+   "bucket": "REPO_ONLY",
+   "title": "Brinaa Darkpact (overthere)",
+   "script": "overthere/Brinaa_Darkpact.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Cleric_Spells_(Evil)"
+   ],
+   "wiki_npc_page": "Brinaa_Darkpact",
+   "wiki_npc_page_quests": [
+    "Cleric_Spells_(Evil)"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19206,
+     "name": "Spell: Word of Vigor"
+    },
+    {
+     "id": 19210,
+     "name": "Spell: Unswerving Hammer"
+    },
+    {
+     "id": 19224,
+     "name": "Spell: Heroic Bond"
+    },
+    {
+     "id": 19420,
+     "name": "Spell: Sunskin"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93114,
+     "name": "Brinaa_Darkpact",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 19203,
+       "name": "Spell: Death Pact",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19210,
+       "name": "Spell: Unswerving Hammer",
+       "random": true
+      },
+      {
+       "id": 19224,
+       "name": "Spell: Heroic Bond",
+       "random": true
+      },
+      {
+       "id": 19420,
+       "name": "Spell: Sunskin",
+       "random": true
+      },
+      {
+       "id": 19206,
+       "name": "Spell: Word of Vigor",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 19205,
+       "name": "Spell: Upheaval",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19210,
+       "name": "Spell: Unswerving Hammer",
+       "random": true
+      },
+      {
+       "id": 19224,
+       "name": "Spell: Heroic Bond",
+       "random": true
+      },
+      {
+       "id": 19420,
+       "name": "Spell: Sunskin",
+       "random": true
+      },
+      {
+       "id": 19206,
+       "name": "Spell: Word of Vigor",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 19209,
+       "name": "Spell: Yaulp IV",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19210,
+       "name": "Spell: Unswerving Hammer",
+       "random": true
+      },
+      {
+       "id": 19224,
+       "name": "Spell: Heroic Bond",
+       "random": true
+      },
+      {
+       "id": 19420,
+       "name": "Spell: Sunskin",
+       "random": true
+      },
+      {
+       "id": 19206,
+       "name": "Spell: Word of Vigor",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 19212,
+       "name": "Spell: Reckoning",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19210,
+       "name": "Spell: Unswerving Hammer",
+       "random": true
+      },
+      {
+       "id": 19224,
+       "name": "Spell: Heroic Bond",
+       "random": true
+      },
+      {
+       "id": 19420,
+       "name": "Spell: Sunskin",
+       "random": true
+      },
+      {
+       "id": 19206,
+       "name": "Spell: Word of Vigor",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The same hand-ins as the wiki quest Cleric Spells (Evil): they work, except for the second Upheaval scroll."
+   }
+  },
+  {
+   "id": "repo:overthere/Inem_R-Ker",
+   "bucket": "REPO_ONLY",
+   "title": "Inem R-Ker (overthere)",
+   "script": "overthere/Inem_R-Ker.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9590,
+     "name": "Notice to Cease and Desist"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 22,
+     "requires": [
+      {
+       "id": 10243,
+       "name": "Signed Agreement",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9590,
+       "name": "Notice to Cease and Desist"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 52416,
+       "name": "Signed Agreement",
+       "qty": 1
+      },
+      {
+       "id": 10239,
+       "name": "Signed Agreement",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9590,
+       "name": "Notice to Cease and Desist"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 30,
+     "requires": [
+      {
+       "id": 10246,
+       "name": "Signed Agreement",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Step of the later rogue epic (1.5); it can't run because Inem R`Ker isn't in the database. Remove the script."
+   },
+   "chain_links": [
+    {
+     "item_id": 9590,
+     "to": "freportw/Lythe_Songbird.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:overthere/Ixpacan",
+   "bucket": "REPO_ONLY",
+   "title": "Ixpacan (overthere)",
+   "script": "overthere/Ixpacan.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 4267,
+     "name": "Necromancer Skullcap"
+    },
+    {
+     "id": 48043,
+     "name": "Demi Lich Skullcap"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93185,
+     "name": "Ixpacan",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 48044,
+       "name": "Child of Charasis Remains",
+       "qty": 1
+      },
+      {
+       "id": 4267,
+       "name": "Necromancer Skullcap",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 48043,
+       "name": "Demi Lich Skullcap"
+      }
+     ],
+     "factions": [],
+     "exp": 20000
+    },
+    {
+     "line": 28,
+     "requires": [
+      {
+       "id": 4267,
+       "name": "Necromancer Skullcap",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4267,
+       "name": "Necromancer Skullcap"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 33,
+     "requires": [
+      {
+       "id": 48042,
+       "name": "Ixpacan's Tome",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 93189
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The Demi Lich Skullcap quest, a follow-up to the not-classic eighth necromancer skullcap; it can't be started or finished here."
+   },
+   "chain_links": [
+    {
+     "item_id": 4267,
+     "from": "cabwest/an_iksar_hermit.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:overthere/Osvima_K-Matim",
+   "bucket": "REPO_ONLY",
+   "title": "Osvima K-Matim (overthere)",
+   "script": "overthere/Osvima_K-Matim.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 62198,
+     "name": "Black Cord of the Virtuous"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93104,
+     "name": "Osvima_K`Matim",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 62084,
+       "name": "Ring of Flame Chanting",
+       "qty": 3
+      },
+      {
+       "id": 62085,
+       "name": "Writ of Flame Chanting",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 62198,
+       "name": "Black Cord of the Virtuous"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later Nurga revamp; it can't be done because its goblins never spawn. Remove it."
+   }
+  },
+  {
+   "id": "repo:overthere/Pungub_Brawlum",
+   "bucket": "REPO_ONLY",
+   "title": "Pungub Brawlum (overthere)",
+   "script": "overthere/Pungub_Brawlum.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 62193,
+     "name": "Dingy Pauldron of Brawling"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93105,
+     "name": "Pungub_Brawlum",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 62075,
+       "name": "Dagger of the Sneak",
+       "qty": 1
+      },
+      {
+       "id": 62074,
+       "name": "Nurgan Taskmaster Whip",
+       "qty": 3
+      }
+     ],
+     "gives": [
+      {
+       "id": 62193,
+       "name": "Dingy Pauldron of Brawling"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later Nurga revamp; it can't be done because its items have no source. Remove it."
+   }
+  },
+  {
+   "id": "repo:overthere/Siladdarae_N-Riese",
+   "bucket": "REPO_ONLY",
+   "title": "Siladdarae N-Riese (overthere)",
+   "script": "overthere/Siladdarae_N-Riese.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Enchanter_Spells_(Evil)"
+   ],
+   "wiki_npc_page": "Siladdarae_N`Riese",
+   "wiki_npc_page_quests": [
+    "Enchanter_Spells_(Evil)"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19215,
+     "name": "Spell: Wake of Tranquility"
+    },
+    {
+     "id": 19379,
+     "name": "Spell: Clarity II"
+    },
+    {
+     "id": 19381,
+     "name": "Spell: Recant Magic"
+    },
+    {
+     "id": 19386,
+     "name": "Spell: Boon of the Clear Mind"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93109,
+     "name": "Siladdarae_N`Riese",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19374,
+       "name": "Spell: Theft of Thought",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19386,
+       "name": "Spell: Boon of the Clear Mind",
+       "random": true
+      },
+      {
+       "id": 19379,
+       "name": "Spell: Clarity II",
+       "random": true
+      },
+      {
+       "id": 19381,
+       "name": "Spell: Recant Magic",
+       "random": true
+      },
+      {
+       "id": 19215,
+       "name": "Spell: Wake of Tranquility",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19378,
+       "name": "Spell: Color Slant",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19386,
+       "name": "Spell: Boon of the Clear Mind",
+       "random": true
+      },
+      {
+       "id": 19379,
+       "name": "Spell: Clarity II",
+       "random": true
+      },
+      {
+       "id": 19381,
+       "name": "Spell: Recant Magic",
+       "random": true
+      },
+      {
+       "id": 19215,
+       "name": "Spell: Wake of Tranquility",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19269,
+       "name": "Spell: Cripple",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19386,
+       "name": "Spell: Boon of the Clear Mind",
+       "random": true
+      },
+      {
+       "id": 19379,
+       "name": "Spell: Clarity II",
+       "random": true
+      },
+      {
+       "id": 19381,
+       "name": "Spell: Recant Magic",
+       "random": true
+      },
+      {
+       "id": 19215,
+       "name": "Spell: Wake of Tranquility",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19384,
+       "name": "Spell: Dementia",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19386,
+       "name": "Spell: Boon of the Clear Mind",
+       "random": true
+      },
+      {
+       "id": 19379,
+       "name": "Spell: Clarity II",
+       "random": true
+      },
+      {
+       "id": 19381,
+       "name": "Spell: Recant Magic",
+       "random": true
+      },
+      {
+       "id": 19215,
+       "name": "Spell: Wake of Tranquility",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The same hand-ins as the wiki quest Enchanter Spells (Evil), and they work."
+   }
+  },
+  {
+   "id": "repo:overthere/Utandar_Rizndown",
+   "bucket": "REPO_ONLY",
+   "title": "Utandar Rizndown (overthere)",
+   "script": "overthere/Utandar_Rizndown.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Wizard_Spells_(Evil)"
+   ],
+   "wiki_npc_page": "Utandar_Rizndown",
+   "wiki_npc_page_quests": [
+    "Wizard_Spells_(Evil)"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19317,
+     "name": "Spell: Tishan`s Discord"
+    },
+    {
+     "id": 19320,
+     "name": "Spell: Abscond"
+    },
+    {
+     "id": 19324,
+     "name": "Spell: Thunderbolt"
+    },
+    {
+     "id": 19329,
+     "name": "Spell: Tears of Solusek"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93112,
+     "name": "Utandar_Rizndown",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 17,
+     "requires": [
+      {
+       "id": 19315,
+       "name": "Spell: Atol`s Spectral Shackles",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19329,
+       "name": "Spell: Tears of Solusek",
+       "random": true
+      },
+      {
+       "id": 19320,
+       "name": "Spell: Abscond",
+       "random": true
+      },
+      {
+       "id": 19324,
+       "name": "Spell: Thunderbolt",
+       "random": true
+      },
+      {
+       "id": 19317,
+       "name": "Spell: Tishan`s Discord",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 17,
+     "requires": [
+      {
+       "id": 19322,
+       "name": "Spell: Inferno of Al`Kabor",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19329,
+       "name": "Spell: Tears of Solusek",
+       "random": true
+      },
+      {
+       "id": 19320,
+       "name": "Spell: Abscond",
+       "random": true
+      },
+      {
+       "id": 19324,
+       "name": "Spell: Thunderbolt",
+       "random": true
+      },
+      {
+       "id": 19317,
+       "name": "Spell: Tishan`s Discord",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 17,
+     "requires": [
+      {
+       "id": 19318,
+       "name": "Spell: Pillar of Frost",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19329,
+       "name": "Spell: Tears of Solusek",
+       "random": true
+      },
+      {
+       "id": 19320,
+       "name": "Spell: Abscond",
+       "random": true
+      },
+      {
+       "id": 19324,
+       "name": "Spell: Thunderbolt",
+       "random": true
+      },
+      {
+       "id": 19317,
+       "name": "Spell: Tishan`s Discord",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 17,
+     "requires": [
+      {
+       "id": 19319,
+       "name": "Spell: Tears of Druzzil",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19329,
+       "name": "Spell: Tears of Solusek",
+       "random": true
+      },
+      {
+       "id": 19320,
+       "name": "Spell: Abscond",
+       "random": true
+      },
+      {
+       "id": 19324,
+       "name": "Spell: Thunderbolt",
+       "random": true
+      },
+      {
+       "id": 19317,
+       "name": "Spell: Tishan`s Discord",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The same hand-in as the wiki quest Wizard Spells (Evil); it works for each of the four scrolls."
+   }
+  },
+  {
+   "id": "repo:overthere/Vaean_the_Night",
+   "bucket": "REPO_ONLY",
+   "title": "Vaean the Night (overthere)",
+   "script": "overthere/Vaean_the_Night.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Necromancer_Spells"
+   ],
+   "wiki_npc_page": "Vaean_the_Night",
+   "wiki_npc_page_quests": [
+    "Necromancer_Spells"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19408,
+     "name": "Spell: Scent of Terris"
+    },
+    {
+     "id": 19409,
+     "name": "Spell: Shadowbond"
+    },
+    {
+     "id": 19421,
+     "name": "Spell: Sacrifice"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93113,
+     "name": "Vaean_the_Night",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 19423,
+       "name": "Spell: Convergence",
+       "qty": 1
+      },
+      {
+       "id": 19296,
+       "name": "Spell: Defoliation",
+       "qty": 1
+      },
+      {
+       "id": 19294,
+       "name": "Spell: Splurt",
+       "qty": 1
+      },
+      {
+       "id": 19299,
+       "name": "Spell: Thrall of Bones",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19297,
+       "name": "Spell: Minion of Shadows",
+       "random": true
+      },
+      {
+       "id": 19421,
+       "name": "Spell: Sacrifice",
+       "random": true
+      },
+      {
+       "id": 19408,
+       "name": "Spell: Scent of Terris",
+       "random": true
+      },
+      {
+       "id": 19409,
+       "name": "Spell: Shadowbond",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hand-in of the wiki quest Necromancer Spells: one scroll works, every other hand-in is lost."
+   }
+  },
+  {
+   "id": "repo:overthere/Vaxxim_T-Quoren",
+   "bucket": "REPO_ONLY",
+   "title": "Vaxxim T-Quoren (overthere)",
+   "script": "overthere/Vaxxim_T-Quoren.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 62203,
+     "name": "Soft Leather Bracer of Gore"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 93093,
+     "name": "Vaxxim_T`Quoren",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 62095,
+       "name": "Gamolk's Ring of Spirit",
+       "qty": 1
+      },
+      {
+       "id": 62094,
+       "name": "Drogan Earth Totem",
+       "qty": 3
+      }
+     ],
+     "gives": [
+      {
+       "id": 62203,
+       "name": "Soft Leather Bracer of Gore"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later level 60 version of the Temple of Droga, whose goblins don't spawn here; it can't be done."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Crusader's_Tests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Alchemist_Granika.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Dragon_Scales_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Tektite.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "overthere/Nekexin_Virulence.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "overthere/Impaler_Tzilug.pl",
+    "overthere/Modani_Qu-Loni.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Iksar_Prisoner_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Drixiv_Arcut.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Illusion:_Iksar_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kwinn's_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Mirgon_Dower's_Head",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kurn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monk_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "overthere/Astral_Projection.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monk_Shackle_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Tektite.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Necromancer_Skullcap_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabwest"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/93303.pl",
+    "overthere/Tin_Banker_Assistant.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shaman_Skull_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Galdon_Vok_Nir.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Tome_Raider",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaesora"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "overthere/Dom_K-Perl.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "overthere/#Boat_Controller.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Boat Controller",
+   "npcs": [
+    {
+     "id": 93301,
+     "name": "#Boat_Controller",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96353,
+     "name": "#Boat_Controller",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 9
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     93176
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 2,
+    "quest::set_proximity": 1,
+    "quest::signalwith": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#Irionu_Bastun.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Irionu Bastun",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "lands",
+    "read",
+    "track down"
+   ],
+   "refs": {
+    "item_ids": [
+     52900,
+     57008,
+     57010,
+     57996
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::say": 6,
+    "quest::setglobal": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#Translocator_Breya.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Translocator Breya",
+   "npcs": [
+    {
+     "id": 93157,
+     "name": "#Translocator_Breya",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "travel to timorous"
+   ],
+   "refs": {
+    "zone_ids": [
+     96
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#Yiln_Darksly.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Yiln Darksly",
+   "npcs": [
+    {
+     "id": 93153,
+     "name": "#Yiln_Darksly",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "house",
+    "jerith",
+    "valuables"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     334,
+     370
+    ],
+    "item_ids": [
+     55001,
+     55025
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 3,
+    "quest::giveexp": 1,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "unknown_api:quest::giveexp"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#Zoner_To_Timorous.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Zoner To Timorous",
+   "npcs": [
+    {
+     "id": 93302,
+     "name": "#Zoner_to_Timorous",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     96
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#a_glowing_cliff_golem.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a glowing cliff golem",
+   "npcs": [
+    {
+     "id": 93304,
+     "name": "#a_glowing_cliff_golem",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     274
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::settimer": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/#an_undead_marine.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an undead marine",
+   "npcs": [
+    {
+     "id": 93305,
+     "name": "#an_undead_marine",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::settimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/93303.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a skeleton worker",
+   "npcs": [
+    {
+     "id": 93303,
+     "name": "a_skeleton_worker",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     12610,
+     12848,
+     12849,
+     12850,
+     12851
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::emote": 2,
+    "quest::exp": 2,
+    "quest::say": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Skullcap_Quests"
+   ]
+  },
+  {
+   "path": "overthere/Alchemist_Granika.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Alchemist Granika",
+   "npcs": [
+    {
+     "id": 93075,
+     "name": "Alchemist_Granika",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "grid_ids": [
+     273
+    ],
+    "item_ids": [
+     3892
+    ],
+    "npc_ids": [
+     93077,
+     93304,
+     93305
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::say": 2,
+    "quest::settimer": 2,
+    "quest::signalwith": 1,
+    "quest::spawn2": 4,
+    "quest::start": 1,
+    "quest::stoptimer": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Crusader's_Tests"
+   ]
+  },
+  {
+   "path": "overthere/Astral_Projection.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Astral Projection",
+   "npcs": [
+    {
+     "id": 93154,
+     "name": "Astral_Projection",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "i am the one",
+    "yes"
+   ],
+   "refs": {
+    "item_ids": [
+     1686,
+     1687
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 3,
+    "quest::exp": 1,
+    "quest::return_items": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "unknown_api:quest::return_items"
+   ],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  },
+  {
+   "path": "overthere/Bloated_Belly.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Bloated Belly",
+   "npcs": [
+    {
+     "id": 93176,
+     "name": "Bloated_Belly",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     96353
+    ],
+    "grid_ids": [
+     272
+    ],
+    "npc_ids": [
+     93176,
+     96353
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Brinaa_Darkpact.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Brinaa Darkpact",
+   "npcs": [
+    {
+     "id": 93114,
+     "name": "Brinaa_Darkpact",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "help in the search"
+   ],
+   "refs": {
+    "item_ids": [
+     19203,
+     19205,
+     19206,
+     19209,
+     19210,
+     19212,
+     19224,
+     19420
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Spells_(Evil)"
+   ]
+  },
+  {
+   "path": "overthere/Bukuku_Wolffeetz.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Bukuku Wolffeetz",
+   "npcs": [
+    {
+     "id": 93111,
+     "name": "Bukuku_Wolffeetz",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "smarty writin's"
+   ],
+   "refs": {
+    "item_ids": [
+     19238,
+     19264,
+     19266,
+     19267,
+     19269,
+     19271,
+     19272,
+     19274
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Spells_(Evil)"
+   ]
+  },
+  {
+   "path": "overthere/Captain_Rottgrime.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Captain Rottgrime",
+   "npcs": [
+    {
+     "id": 93085,
+     "name": "Captain_Rottgrime",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "shall not allow those sarnak to overtake the danak shipyards"
+   ],
+   "refs": {
+    "faction_ids": [
+     318
+    ],
+    "item_ids": [
+     12981,
+     12982
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::givecash": 1,
+    "quest::me": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Protect_the_Shipyard"
+   ]
+  },
+  {
+   "path": "overthere/Dom_K-Perl.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dom K-Perl",
+   "npcs": [
+    {
+     "id": 93148,
+     "name": "Dom_K`Perl",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "binder",
+    "hail",
+    "purchase",
+    "rare finds",
+    "scribed tome pages",
+    "spectacle"
+   ],
+   "refs": {
+    "item_ids": [
+     10029,
+     18068
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Tome_Raider"
+   ]
+  },
+  {
+   "path": "overthere/Dragoon_Barber_W-Selo.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dragoon Barber W-Selo",
+   "npcs": [
+    {
+     "id": 93124,
+     "name": "Dragoon_Barber_W`Selo",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Dragoon_T-Vex.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dragoon T-Vex",
+   "npcs": [
+    {
+     "id": 93084,
+     "name": "Dragoon_T`Vex",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Dragoon_V-Lask.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dragoon V-Lask",
+   "npcs": [
+    {
+     "id": 93125,
+     "name": "Dragoon_V`Lask",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Dragoon_V-Resh.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dragoon V-Resh",
+   "npcs": [
+    {
+     "id": 93086,
+     "name": "Dragoon_V`Resh",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Drixiv_Arcut.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Drixiv Arcut",
+   "npcs": [
+    {
+     "id": 93091,
+     "name": "Drixiv_Arcut",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 34
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "ancient armor",
+    "boots",
+    "bracer",
+    "curse",
+    "greaves",
+    "guantlets",
+    "hail",
+    "redemption",
+    "virtue"
+   ],
+   "refs": {
+    "item_ids": [
+     3061,
+     3062,
+     3063,
+     3064,
+     4980,
+     4981,
+     4982,
+     4983,
+     14791,
+     14792,
+     14793,
+     14794,
+     14808,
+     14809,
+     14813,
+     14831
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 4,
+    "quest::emote": 3,
+    "quest::exp": 4,
+    "quest::say": 6,
+    "quest::summonitem": 8
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Iksar_Prisoner_Quest",
+    "Trooper_Scale_Armor"
+   ]
+  },
+  {
+   "path": "overthere/Dyth_X-Teria.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dyth X-Teria",
+   "npcs": [
+    {
+     "id": 93116,
+     "name": "Dyth_X`Teria",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 32
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "brain bite",
+    "gather a few souls",
+    "interlopers",
+    "new spells",
+    "take the bottles"
+   ],
+   "refs": {
+    "faction_ids": [
+     318
+    ],
+    "item_ids": [
+     10021,
+     10027,
+     10028,
+     12962,
+     12963,
+     12964,
+     12965,
+     12966,
+     12967,
+     12968
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 3,
+    "quest::giveexp": 1,
+    "quest::say": 11,
+    "quest::summonitem": 4
+   },
+   "flags": [
+    "unknown_api:quest::giveexp"
+   ],
+   "wiki_quests": [
+    "Brain_Bite_(Evil)"
+   ]
+  },
+  {
+   "path": "overthere/Galdon_Vok_Nir.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Galdon Vok Nir",
+   "npcs": [
+    {
+     "id": 93147,
+     "name": "Galdon_Vok_Nir",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "eye of torture",
+    "hail",
+    "kromdul",
+    "kurn's tower",
+    "skull of di nozok"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     445
+    ],
+    "item_ids": [
+     12740,
+     12742,
+     12743,
+     12744
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Skull_Quests"
+   ]
+  },
+  {
+   "path": "overthere/General_V-Deers.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "General V-Deers",
+   "npcs": [
+    {
+     "id": 93087,
+     "name": "General_V`Deers",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Gogu_the_Smasher.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Gogu the Smasher",
+   "npcs": [
+    {
+     "id": 93155,
+     "name": "Gogu_the_Smasher",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "what realm of heroes",
+    "who cazic",
+    "who kizrak the tyrant"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/High_Priest_I-Xar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "High Priest I-Xar",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Impaler_Tzilug.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Impaler Tzilug",
+   "npcs": [
+    {
+     "id": 93149,
+     "name": "Impaler_Tzilug",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     10621,
+     10634
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "overthere/Inem_R-Ker.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Inem R-Ker",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "The sun is setting on the horizon",
+    "another problem",
+    "change their tune",
+    "hail",
+    "what Teir`dal"
+   ],
+   "refs": {
+    "item_ids": [
+     9590,
+     10239,
+     10243,
+     10246,
+     52416
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "quest::emote": 2,
+    "quest::say": 7,
+    "quest::summonitem": 3
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Ixpacan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ixpacan",
+   "npcs": [
+    {
+     "id": 93185,
+     "name": "Ixpacan",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "busy",
+    "collect these items",
+    "hail",
+    "sages of cabilis",
+    "wish to hear"
+   ],
+   "refs": {
+    "item_ids": [
+     4267,
+     48041,
+     48042,
+     48043,
+     48044
+    ],
+    "npc_ids": [
+     93189
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 9,
+    "quest::setglobal": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Kurron_Ni.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kurron Ni",
+   "npcs": [
+    {
+     "id": 93083,
+     "name": "Kurron_Ni",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "agreed",
+    "i am worthy",
+    "mission",
+    "seek"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     3140,
+     3141,
+     3145,
+     18099
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::attack": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::say": 7
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shadow_Knight_Epic_Quest"
+   ]
+  },
+  {
+   "path": "overthere/Modani_Qu-Loni.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Modani Qu-Loni",
+   "npcs": [
+    {
+     "id": 93150,
+     "name": "Modani_Qu`Loni",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "chalice of kings",
+    "hail",
+    "innoruuks word",
+    "ready",
+    "snow blossoms",
+    "xolion rod"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     10604,
+     10610,
+     10635,
+     17861
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 2,
+    "quest::faction": 1,
+    "quest::say": 8,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "overthere/Nekexin_Virulence.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nekexin Virulence",
+   "npcs": [
+    {
+     "id": 93043,
+     "name": "Nekexin_Virulence",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 17
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "corruption"
+   ],
+   "refs": {
+    "item_ids": [
+     20685,
+     20686,
+     20687,
+     20696,
+     20699
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 3,
+    "quest::exp": 1,
+    "quest::settimer": 2,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest"
+   ]
+  },
+  {
+   "path": "overthere/Osvima_K-Matim.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Osvima K-Matim",
+   "npcs": [
+    {
+     "id": 93104,
+     "name": "Osvima_K`Matim",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "justice"
+   ],
+   "refs": {
+    "item_ids": [
+     62084,
+     62085,
+     62198
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Pungub_Brawlum.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Pungub Brawlum",
+   "npcs": [
+    {
+     "id": 93105,
+     "name": "Pungub_Brawlum",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "kill gobbys"
+   ],
+   "refs": {
+    "item_ids": [
+     62074,
+     62075,
+     62193
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Siladdarae_N-Riese.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Siladdarae N-Riese",
+   "npcs": [
+    {
+     "id": 93109,
+     "name": "Siladdarae_N`Riese",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "missing scrolls"
+   ],
+   "refs": {
+    "item_ids": [
+     19215,
+     19269,
+     19374,
+     19378,
+     19379,
+     19381,
+     19384,
+     19386
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Spells_(Evil)"
+   ]
+  },
+  {
+   "path": "overthere/Slicia_J-Singe.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Slicia J-Singe",
+   "npcs": [
+    {
+     "id": 93110,
+     "name": "Slicia_J`Singe",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "i have something you need",
+    "magical scrolls"
+   ],
+   "refs": {
+    "item_ids": [
+     19346,
+     19347,
+     19351,
+     19354,
+     19355,
+     19357,
+     19358,
+     19368
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Magician_Spells_(Evil)",
+    "Magician_Spells_(Evil_Version)"
+   ]
+  },
+  {
+   "path": "overthere/Soulbinder_Kardin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Soulbinder Kardin",
+   "npcs": [
+    {
+     "id": 93156,
+     "name": "Soulbinder_Kardin",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::soulbinder_say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Tektite.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Tektite",
+   "npcs": [
+    {
+     "id": 93143,
+     "name": "Tektite",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "tektite"
+   ],
+   "refs": {
+    "item_ids": [
+     10011,
+     12831
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 3,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Dragon_Scales_Quest",
+    "Monk_Shackle_Quests"
+   ]
+  },
+  {
+   "path": "overthere/Tin_Banker_Assistant.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Tin Banker Assistant",
+   "npcs": [
+    {
+     "id": 93151,
+     "name": "Tin_Banker_Assistant",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12849,
+     55978
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Skullcap_Quests"
+   ]
+  },
+  {
+   "path": "overthere/Utandar_Rizndown.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Utandar Rizndown",
+   "npcs": [
+    {
+     "id": 93112,
+     "name": "Utandar_Rizndown",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "lacking",
+    "new powers"
+   ],
+   "refs": {
+    "item_ids": [
+     19315,
+     19317,
+     19318,
+     19319,
+     19320,
+     19322,
+     19324,
+     19329
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Wizard_Spells_(Evil)"
+   ]
+  },
+  {
+   "path": "overthere/Vaean_the_Night.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Vaean the Night",
+   "npcs": [
+    {
+     "id": 93113,
+     "name": "Vaean_the_Night",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "mortal bidding"
+   ],
+   "refs": {
+    "item_ids": [
+     19294,
+     19296,
+     19297,
+     19299,
+     19408,
+     19409,
+     19421,
+     19423
+    ]
+   },
+   "api_calls": {
+    "quest::ChooseRandom": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Spells"
+   ]
+  },
+  {
+   "path": "overthere/Vaxxim_T-Quoren.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Vaxxim T-Quoren",
+   "npcs": [
+    {
+     "id": 93093,
+     "name": "Vaxxim_T`Quoren",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "justice"
+   ],
+   "refs": {
+    "item_ids": [
+     62094,
+     62095,
+     62203
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/Xlixinar_Arcut.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Xlixinar Arcut",
+   "npcs": [
+    {
+     "id": 93090,
+     "name": "Xlixinar_Arcut",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "breastplate",
+    "hail",
+    "helm",
+    "trooper",
+    "vambraces"
+   ],
+   "refs": {
+    "item_ids": [
+     3053,
+     3056,
+     3060,
+     4976,
+     4977,
+     4979,
+     14783,
+     14786,
+     14788,
+     14789,
+     14790
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::exp": 3,
+    "quest::say": 8,
+    "quest::summonitem": 6
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Trooper_Scale_Armor"
+   ]
+  },
+  {
+   "path": "overthere/a_cliff_golem.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a cliff golem",
+   "npcs": [
+    {
+     "id": 93077,
+     "name": "a_cliff_golem",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop_withtimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "overthere/an_undead_foreman.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an undead foreman",
+   "npcs": [
+    {
+     "id": 93082,
+     "name": "an_undead_foreman",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "new worker"
+   ],
+   "refs": {
+    "item_ids": [
+     10023,
+     12863
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_New_Worker"
+   ]
+  }
+ ]
+}

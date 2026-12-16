@@ -1,0 +1,835 @@
+{
+ "zone": "soldungb",
+ "long_name": "Nagafen's Lair",
+ "zone_id": 32,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 4,
+  "scripts": 18,
+  "scripts_by_kind": {
+   "flavour": 15,
+   "handin": 1,
+   "scripted_event": 2
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Call_of_Flame_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cleric_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakerathe"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "soldungb/Zordak_Ragefire.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monks_of_The_Whistling_Fist",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "southkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Red_Dragonscale_Armor_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "soldungb/#Zordak_Ragefire.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Zordak Ragefire",
+   "npcs": [
+    {
+     "id": 32084,
+     "name": "#Zordak_Ragefire",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     32085
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Efreeti_Lord_Djarn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Efreeti Lord Djarn",
+   "npcs": [
+    {
+     "id": 32062,
+     "name": "Efreeti_Lord_Djarn",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Lord_Nagafen.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Lord Nagafen",
+   "npcs": [
+    {
+     "id": 32040,
+     "name": "Lord_Nagafen",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 8
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 17
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 33
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 61
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     27
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "eq.set_timer": 1,
+    "eq.stop_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Solusek_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Solusek kobold",
+   "npcs": [
+    {
+     "id": 32007,
+     "name": "Solusek_kobold",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32009,
+     "name": "Solusek_kobold",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32012,
+     "name": "Solusek_kobold",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Solusek_kobold_king.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Solusek kobold king",
+   "npcs": [
+    {
+     "id": 32066,
+     "name": "Solusek_kobold_king",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Solusek_kobold_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Solusek kobold shaman",
+   "npcs": [
+    {
+     "id": 32044,
+     "name": "Solusek_kobold_shaman",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32055,
+     "name": "Solusek_kobold_shaman",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32058,
+     "name": "Solusek_kobold_shaman",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Targin_the_Rock.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Targin the Rock",
+   "npcs": [
+    {
+     "id": 32067,
+     "name": "Targin_the_Rock",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32083,
+     "name": "Targin_the_Rock",
+     "level": 39,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/Zordak_Ragefire.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Zordak Ragefire",
+   "npcs": [
+    {
+     "id": 32038,
+     "name": "Zordak_Ragefire",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     28054
+    ],
+    "npc_ids": [
+     32084
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::emote": 2,
+    "quest::say": 2,
+    "quest::unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "soldungb/a_greater_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a greater kobold",
+   "npcs": [
+    {
+     "id": 32001,
+     "name": "a_greater_kobold",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32052,
+     "name": "a_greater_kobold",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32060,
+     "name": "a_greater_kobold",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/a_kobold_advisor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold advisor",
+   "npcs": [
+    {
+     "id": 32010,
+     "name": "a_kobold_advisor",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/a_kobold_guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold guardian",
+   "npcs": [
+    {
+     "id": 32043,
+     "name": "a_kobold_guardian",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/greater_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "greater kobold",
+   "npcs": [
+    {
+     "id": 32003,
+     "name": "greater_kobold",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32004,
+     "name": "greater_kobold",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32005,
+     "name": "greater_kobold",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32006,
+     "name": "greater_kobold",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32008,
+     "name": "greater_kobold",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/greater_kobold_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "greater kobold shaman",
+   "npcs": [
+    {
+     "id": 32011,
+     "name": "greater_kobold_shaman",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32026,
+     "name": "greater_kobold_shaman",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32039,
+     "name": "greater_kobold_shaman",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32054,
+     "name": "greater_kobold_shaman",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32061,
+     "name": "greater_kobold_shaman",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/guano_harvester.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "guano harvester",
+   "npcs": [
+    {
+     "id": 32068,
+     "name": "guano_harvester",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/kobold_champion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "kobold champion",
+   "npcs": [
+    {
+     "id": 32045,
+     "name": "kobold_champion",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/kobold_noble.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "kobold noble",
+   "npcs": [
+    {
+     "id": 32063,
+     "name": "kobold_noble",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/kobold_priest.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "kobold priest",
+   "npcs": [
+    {
+     "id": 32059,
+     "name": "kobold_priest",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "soldungb/lava_guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "lava guardian",
+   "npcs": [
+    {
+     "id": 32030,
+     "name": "lava_guardian",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32033,
+     "name": "lava_guardian",
+     "level": 43,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32036,
+     "name": "lava_guardian",
+     "level": 44,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32037,
+     "name": "lava_guardian",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 32048,
+     "name": "lava_guardian",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

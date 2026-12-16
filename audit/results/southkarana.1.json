@@ -1,0 +1,521 @@
+{
+ "zone": "southkarana",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Winds_of_Karana",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "The song can be earned by killing the hermit or by helping him, but he ignores every natural question about the song sheets, and Vhalen changes one wrong faction.",
+   "verified": [
+    "Vhalen_Nostrolo (npc 14058), a_hermit (14064) and Cordelia_Minster (13037) all spawn with 100% chance",
+    "Kill route: a_hermit drops sheet 1 (13116) at 6.5% and the Cracked Flute (13310) at 6.3%",
+    "Helping route: Human Heart 13854 from Linaya_Sowlin (npc 12088) -> 13116; Barbarian Head 13913 from Talym_Shoontar (npc 4157 and others) -> 13310, a_hermit.lua:23-41",
+    "Flute 13310 -> sheet 2 (13119) and 2 silver, Cordelia_Minster.lua:29",
+    "13116 + 13119 -> song 15722 or 15717, Vhalen_Nostrolo.lua:41-43; both scrolls are Bard songs known to the client",
+    "All three NPCs return wrong items; both hut doors (1044, 1045) have no lock or key"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hermit's offer of help only answers to 'sheet of music', words that nobody uses. Vhalen speaks of 'song sheets' and 'The Winds of Karana'; those, and the wiki's 'What sheet' and 'Do you have the Winds of Karana?', get no reply. The first half of the peaceful route can't be found from the dialogue.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:4",
+      "content/quests/southkarana/Vhalen_Nostrolo.lua:12",
+      "wiki:Winds_of_Karana"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hermit asks 'Will you help the Unkempt Druids', but the answer 'I will help the unkempt druids' (as on the wiki) is caught at line 6 and only explains who they are. Plain 'I will help' works.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:6",
+      "content/quests/southkarana/a_hermit.lua:8",
+      "wiki:Unkempt_Druids_(Quest)"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The final hand-in lowers Corrupt Qeynos Guards (230). The line's own comment says Mayong Mistmoore, which is 285, as on the wiki and at Cordelia.",
+     "cites": [
+      "content/quests/southkarana/Vhalen_Nostrolo.lua:49",
+      "content/quests/northkarana/Cordelia_Minster.lua:36",
+      "faction_list:285",
+      "wiki:Winds_of_Karana"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Vhalen gives Jaxan's Jig o' Vigor or Selo's Accelerando at random. The wiki only has the Jig.",
+     "cites": [
+      "content/quests/southkarana/Vhalen_Nostrolo.lua:43",
+      "wiki:Winds_of_Karana"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hermit drops the sheet and the flute far less often than the wiki says (sheet always, flute common).",
+     "cites": [
+      "loottable_entries:5407/21628",
+      "wiki:A_Hermit"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Telling the hermit that you will fight or kill him does nothing. On the wiki he attacks. He can simply be attacked here.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:5",
+      "wiki:Winds_of_Karana"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the hermit answer to the sheets and the song at line 4. To have him accept the challenge too, add the second branch after it.",
+     "file": "content/quests/southkarana/a_hermit.lua",
+     "code": "\telseif(e.message:findi(\"sheet\") or e.message:findi(\"winds of karana\")) then\n\t\t-- same text as now\n\telseif(e.message:findi(\"fight you\") or e.message:findi(\"kill you\")) then\n\t\te.self:AddToHateList(e.other, 1);"
+    },
+    {
+     "text": "Put the 'will help' test (lines 8-9) above the 'unkempt druids' test (line 6).",
+     "file": "content/quests/southkarana/a_hermit.lua",
+     "code": "\telseif(e.message:findi(\"will help\")) then\n\t\t-- same text as at line 9\n\telseif(e.message:findi(\"unkempt druids\")) then"
+    },
+    {
+     "text": "Lower Mayong Mistmoore instead of Corrupt Qeynos Guards at line 49.",
+     "file": "content/quests/southkarana/Vhalen_Nostrolo.lua",
+     "code": "\t\te.other:Faction(285,-5,0); -- Mayong Mistmoore"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Monks_of_The_Whistling_Fist",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:rathemtn",
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Both brothers, both hand-ins, the robe and the exchanges back to sash or headband work.",
+   "verified": [
+    "#Brother_Qwinn (npc 14054) spawns: spawn2 8540; Brother_Zephyl (npc 50169): spawn2 10246, 50%",
+    "Code of Zan Fi 12316: 100% from Targin_the_Rock (npc 32067, spawn2 10606, 10%); The Idol 12317: 100% from Raster of Guk (npc 66180, spawn2 14207, 34%)",
+    "Purple Headband 10114 from qeynos2/Togahn_Sorast.lua:59, Red Sash of Order 10133 from freportw/Reyia_Beslin.lua:41",
+    "12316 + 10114 -> Needle of the Void 12314, #Brother_Qwinn.lua:24; 12317 + 10133 -> Rare Robe Pattern 12315, Brother_Zephyl.pl:26",
+    "Recipe 5911: 12314 + 12315 + Shadow Silk 16483 + Jonthan's Whistling Warsong 15734 -> Robe 12256 in a Large Sewing Kit 17880; recipe 6121 makes 16483, trivial 36",
+    "Robe 12256 or needle -> headband, #Brother_Qwinn.lua:30-36; robe or pattern -> sash, Brother_Zephyl.pl:33-38"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The robe combine can't fail (nofail 1, trivial 0). The wiki says that a Tailoring check is needed since November 2020 on P99, and not before.",
+     "cites": [
+      "tradeskill_recipe:5911",
+      "wiki:Monks_of_The_Whistling_Fist"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Qwinn always spawns and returns 10 minutes after his death, and Zephyl has half of his spot. On the wiki both are rare: Zephyl about 5%.",
+     "cites": [
+      "spawn2:8540",
+      "spawn2:10246",
+      "wiki:Brother_Zephyl",
+      "wiki:Brother_Qwinn"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:southkarana/#Brother_Hayle",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "SCRIPT_ONLY_DIFF",
+    "CROSS_ZONE:paw"
+   ],
+   "summary": "Not a quest of its own: an unused copy of Brother Hayle's SoulFire steps. He stands in Splitpaw, where paw/Brother_Hayle.pl does both hand-ins.",
+   "verified": [
+    "npc_types has one Brother Hayle: npc 18071, spawn2 13012 in paw; no script spawns one here",
+    "Line 25 (Sealed Note 18936 -> Note 18937) is also paw/Brother_Hayle.pl:20",
+    "Line 35 (18937 + 13947 + 18828 + 12197 -> SoulFire 5504) is also paw/Brother_Hayle.pl:41",
+    "Both steps belong to wiki:Zimel's_Blades_(SoulFire), judged in freportn.1"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "No NPC is called #Brother_Hayle, so this file never loads.",
+     "cites": [
+      "content/quests/southkarana/#Brother_Hayle.lua:1",
+      "npc_types:18071"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Its line 15 is the only place that takes the Temple Summons (18927) for the strongbox key of the Blessed Oil quest. The Hayle in paw lacks that hand-in (reported in qey2hh1.1), so move it there before deleting this file.",
+     "cites": [
+      "content/quests/southkarana/#Brother_Hayle.lua:15",
+      "content/quests/paw/Brother_Hayle.pl:17",
+      "wiki:Blessed_Oil"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete this file after the Temple Summons hand-in has been added to paw/Brother_Hayle.pl.",
+     "file": "content/quests/southkarana/#Brother_Hayle.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:southkarana/#Triathalon_Running_Shoes",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "CUSTOM",
+    "ERA_MISMATCH",
+    "CROSS_ZONE:northkarana"
+   ],
+   "summary": "Custom step of a GM race that trades a Luclin horse for Journeyman's Boots. It can't run, since the NPC doesn't exist. Remove it.",
+   "verified": [
+    "Script header: 'Custom script for GM event, created by Shadowblade'",
+    "No npc_types row is named like Triathalon and no script spawns one",
+    "Tan Rope Bridle 21800 (Summon Horse, spell 2919) has no working source, and the client's spells end at 2010",
+    "The next step, northkarana/#Triathalon_Token.lua, has no NPC either"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "No NPC is called #Triathalon_Running_Shoes, so the script never loads.",
+     "cites": [
+      "content/quests/southkarana/#Triathalon_Running_Shoes.lua:9"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "It asks for a horse bridle. Mounts came after this client and don't work in it.",
+     "cites": [
+      "content/quests/southkarana/#Triathalon_Running_Shoes.lua:12",
+      "items:21800"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete this file together with northkarana/#Triathalon_Token.lua.",
+     "file": "content/quests/southkarana/#Triathalon_Running_Shoes.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lord_Grimlot's_Love",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:mistmoore"
+   ],
+   "summary": "The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot attacks everyone on sight and keeps wrong items.",
+   "verified": [
+    "Lord_Grimrot (npcs 14134 and 14143) spawns: spawn2 8545, 67% together; both use Lord_Grimrot.lua",
+    "Lady_Arlena (npc 59158) spawns: spawn2 11775 in mistmoore, 34%; drops Lute of the Gypsy Princess 10176 at 100%; Mynthi_Davissi (npc 59150) drops it at 22%",
+    "10176 -> Electrum-Bladed Wakizashi 5408, exp and coin, Lord_Grimrot.lua:40-50; the item matches the wiki",
+    "[Arlena] -> [Mistmoore Castle] lead to each other, lines 6-9; line 31 of the skull hand-in leads to [Arlena]",
+    "Faction 5015 starts at -1500 for all, so GetFaction gives 9",
+    "MED: that a quick or lulled hand-in works is read from the code, not tried"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Both Grimrots are on General KOS and attack every player on sight. The talk and the hand-in only work before he notices the player or under a lull. The wiki puts him with the Bloodsabers.",
+     "cites": [
+      "npc_faction:17",
+      "npc_faction_entries:17/5015",
+      "wiki:Lord_Grimrot"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Grimrot keeps wrong items: event_trade has no return_items.",
+     "cites": [
+      "content/quests/southkarana/Lord_Grimrot.lua:27"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in lowers Opal Dark Briar (296) by 10. She is his own side on the wiki, and the skull hand-in that comes before raises her there.",
+     "cites": [
+      "content/quests/southkarana/Lord_Grimrot.lua:46",
+      "wiki:Lord_Grimrot",
+      "wiki:Trumpy's_Head"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki calls this quest unsolved and its reward unknown, possibly the Wakizashi, and says that it was taken out very early. Here it can be done.",
+     "cites": [
+      "wiki:Lord_Grimlot's_Love"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for Arlena's bones, which don't exist as an item. That he wants her lute is never said.",
+     "cites": [
+      "content/quests/southkarana/Lord_Grimrot.lua:7",
+      "content/quests/southkarana/Lord_Grimrot.lua:40"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The lute gives 750,000 exp, ten times the skull hand-in. It isn't lore or no-drop, so anyone can hand it in repeatedly.",
+     "cites": [
+      "content/quests/southkarana/Lord_Grimrot.lua:43",
+      "items:10176"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put Grimrot on the Bloodsabers, with the faction list from the wiki. Same fix as for Trumpy's Head in qcat.1; run it once.",
+     "sql": "UPDATE npc_faction SET primaryfaction=221 WHERE id=17;\nDELETE FROM npc_faction_entries WHERE npc_faction_id=17 AND faction_id=5015;\nINSERT INTO npc_faction_entries (npc_faction_id,faction_id,value,npc_value,temp) VALUES (17,221,-30,1,0),(17,296,-30,1,0),(17,262,10,0,0),(17,280,10,0,0),(17,341,10,0,0);"
+    },
+    {
+     "text": "Raise Opal Dark Briar at line 46 and return unused items after line 51.",
+     "file": "content/quests/southkarana/Lord_Grimrot.lua",
+     "code": "\t\te.other:Faction(296,10,0);   -- line 46\n\titem_lib.return_items(e.self, e.other, e.trade);   -- after the if block"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crafted_Armor_Quests",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:beholder",
+    "CROSS_ZONE:najena",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "All eight pieces can be earned with the items the wiki lists.",
+   "verified": [
+    "Shakrn (npc 14075, spawn2 42547) and Ulan (npc 14073, spawn2 8570) spawn at 100% and return wrong items",
+    "Helm 4173: 13743 + ruby 10035; Gauntlets 4178: 13737 + 2 star rubies 10032; Boots 4180: 13744 + 2 sapphires 10034; Vambraces 4176: 13739 + 2 fire emeralds 10033",
+    "Bracers 4177: 14019 + sapphire; Greaves 4179: 13742 + 2 star rubies; Pauldron 4175: 13698 + 13699 + 13738 + fire emerald; Breastplate 4174: 13746 + 3 rubies",
+    "Proofs drop where the wiki says: soldunga goblin shamans, a_goblin_patriarch 73102, aviak_avocet, GrimFeather 13110 and griffons, evil eyes, Trazdon 44004, an_Evil_Eye_prisoner, werewolves and gypsy musicians",
+    "Rubies, star rubies, sapphires and fire emeralds are sold by merchants that spawn",
+    "All eight rewards match the wiki item pages and are Warrior only"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Ulan asks for 'Werewolf talons and Rubies' without a number, but needs exactly one talon and three rubies. With fewer rubies he gives everything back.",
+     "cites": [
+      "content/quests/southkarana/Ulan_Meadowgreen.lua:23",
+      "content/quests/southkarana/Ulan_Meadowgreen.lua:55"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:southkarana/Vhalen_Nostrolo",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana"
+   ],
+   "summary": "The last step of wiki:Winds_of_Karana: the two sheets give a song, exp and coin, but one faction is the wrong one.",
+   "verified": [
+    "Vhalen_Nostrolo (npc 14058) spawns: spawn2 8544",
+    "13116 (a_hermit) + 13119 (Cordelia_Minster) -> 15722 or 15717, Vhalen_Nostrolo.lua:41-43",
+    "Both scrolls exist, are Bard only and teach spells 722 and 717",
+    "Wrong items and coin come back, line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Line 49 lowers Corrupt Qeynos Guards (230), though its comment and the wiki say Mayong Mistmoore (285).",
+     "cites": [
+      "content/quests/southkarana/Vhalen_Nostrolo.lua:49",
+      "faction_list:285",
+      "wiki:Winds_of_Karana"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The song is the Jig or Selo's Accelerando at random. The wiki only has the Jig.",
+     "cites": [
+      "content/quests/southkarana/Vhalen_Nostrolo.lua:43",
+      "wiki:Winds_of_Karana"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lower Mayong Mistmoore instead of Corrupt Qeynos Guards at line 49.",
+     "file": "content/quests/southkarana/Vhalen_Nostrolo.lua",
+     "code": "\t\te.other:Faction(285,-5,0); -- Mayong Mistmoore"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Unkempt_Druids_(Quest)",
+   "status": "BROKEN",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Linaya's heart can be handed in, but the offer to join the Unkempt Druids leads nowhere, because Jale Phlintoes doesn't exist. The hermit also misreads the obvious answer.",
+   "verified": [
+    "a_hermit (npc 14064) spawns: spawn2 8557; Linaya_Sowlin (npc 12088): spawn2 7977 in qey2hh1, drops heart 13854 at 22%",
+    "13854 -> sheet 13116 with 324 and 343 up, 262 and 272 down, as on the wiki (a_hermit.lua:23-31)",
+    "npc_types has no 14172 and no NPC named Jale; only his faction entry 18683 exists",
+    "MED: what Jale did once he appeared is unknown; the wiki calls the quest unsolved and no script here has anything for him"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The script spawns npc 14172 for Jale Phlintoes, which doesn't exist.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:16",
+      "npc_types:14172 absent",
+      "wiki:Jale_Phlintoes"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Any line with 'unkempt druids' is caught at line 6, so 'join the Unkempt Druids' and the wiki's 'I will help the unkempt druids' only get the explanation of who they are. Only 'join the unkempt' without 'druids', or plain 'will help', goes on.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:6",
+      "content/quests/southkarana/a_hermit.lua:8",
+      "content/quests/southkarana/a_hermit.lua:14"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "degrades",
+     "text": "Jale would be put on grid 109, which doesn't exist in South Karana, about 1100 units west of the hut where the player is told to wait.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:16",
+      "grid:14/109 absent"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The opening question is only understood as 'sheet of music'. 'What sheet', as on the wiki, or 'song sheets' gets no reply.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:4",
+      "wiki:Unkempt_Druids_(Quest)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test for joining and helping before line 6, spawn Jale outside the hut (the spot an_interrogator.lua:53 uses for Theodore; height not checked) and widen line 4. Remove the old branches at 8-9 and 14-16.",
+     "file": "content/quests/southkarana/a_hermit.lua",
+     "code": "\telseif(e.message:findi(\"sheet\") or e.message:findi(\"winds of karana\")) then\n\t\t-- same text as now\n\telseif(e.message:findi(\"join the unkempt\")) then\n\t\te.self:Say(\"Then please wait outside for Master Jale Phlintoes. He will be arriving soon.\");\n\t\teq.unique_spawn(14172, 0, 0, -2680, -5465, 0, 0);\n\telseif(e.message:findi(\"will help\")) then\n\t\t-- same text as at line 9\n\telseif(e.message:findi(\"unkempt druids\")) then"
+    },
+    {
+     "text": "Add Jale Phlintoes: copy npc_types 3034 (Gerael_Woodone, the Surefall druid guildmaster) to id 14172 with name Jale_Phlintoes, level 61, class 25, npc_faction_id 18683 and loottable_id 0. Race, class and level are from the wiki. His dialogue, hand-ins and reward are unknown: neither the wiki nor this repository has them, so they would have to be written as custom content."
+    },
+    {
+     "text": "The wiki has Jale on the Unkempt Druids; his prepared faction entry uses Surefall Protected Animals as primary. Set it if wanted.",
+     "sql": "UPDATE npc_faction SET primaryfaction=324 WHERE id=18683;"
+    }
+   ]
+  },
+  {
+   "id": "repo:southkarana/a_hermit",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordelia's Cracked Flute.",
+   "verified": [
+    "Cordelia sends the player to the hermit for the [flute]; [flute] and [favor] work, a_hermit.lua:10-13",
+    "Barbarian Head 13913 drops from Talym_Shoontar: npc 4157 in qeytoqrg 100%, npcs 1166, 3047 and 10182 44%; all spawn",
+    "13913 -> Cracked Flute 13310 and 1000 exp, a_hermit.lua:32-40; Cordelia takes the flute, Cordelia_Minster.lua:29",
+    "Factions 324 and 343 go up, 262 and 272 down, as on the wiki",
+    "Wrong items come back, line 42"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The faction changes are 10 each; the wiki has Unkempt Druids +20, Guards of Qeynos -5, Jaggedpine Treefolk -15 and QRG Protected Animals +10.",
+     "cites": [
+      "content/quests/southkarana/a_hermit.lua:36",
+      "wiki:Winds_of_Karana"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "blocks",
+   "text": "Theodore's script is named #Theodore_Exanthem.lua, but the interrogator spawns npc 14146, called Theodore_Exanthem, so it never loads. Rename the file. Part of wiki:Qeynos_Badge_Quests, judged in qeynos2.2.",
+   "cites": [
+    "content/quests/southkarana/#Theodore_Exanthem.lua:1",
+    "content/quests/southkarana/an_interrogator.lua:53",
+    "npc_types:14146"
+   ]
+  },
+  {
+   "category": "Grid",
+   "severity": "blocks",
+   "text": "The interrogator starts grid 110, which doesn't exist in this zone, so his escort for the same quest never moves.",
+   "cites": [
+    "content/quests/southkarana/an_interrogator.lua:44",
+    "grid:14/110 absent"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "High_Shaman_Grisok.pl never loads, because the NPC is called #High_Shaman_Grisok (14011). His fight and death lines are missing. Rename the file.",
+   "cites": [
+    "content/quests/southkarana/High_Shaman_Grisok.pl:1",
+    "npc_types:14011"
+   ]
+  }
+ ]
+}

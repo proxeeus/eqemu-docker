@@ -1,0 +1,655 @@
+{
+ "zone": "rivervale",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Shakey_the_Scarecrow's_Head",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:erudnext"
+   ],
+   "summary": "The classic part works up to the Torn Parchment, where the wiki says the quest was left unfinished; the ending in the scripts is the later Rogue Epic 1.5 and can't be done.",
+   "verified": [
+    "Reebo_Leafsway (npc 19052) and Shakey_Scarecrow (npc 19046) spawn: spawn2 224980, 15319",
+    "Hailing Shakey makes Reebo comment: signal at Shakey_Scarecrow.lua:4, answer at Reebo_Leafsway.lua:57",
+    "Reebo: shakey -> head -> research points to Erudin, lines 6-20",
+    "Sornita_Eltern (npc 24018) spawns: spawn2 6335; 20 gold -> Torn Parchment 18030, line 12",
+    "Jack-O-Lantern 11139, the new head, has no source, so Shakey's second hand-in can't be reached"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki calls the quest unfinished in classic and solved much later by the Rogue Epic 1.5. No classic hand-in or reward is known, so there is nothing to build.",
+     "cites": [
+      "wiki:Shakey_the_Scarecrow's_Head"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Epic 1.5 steps from after this client: Sornita takes the Water-Stained Ancient Tome, and Shakey takes a Jack-O-Lantern from bards and rogues and sets the global Fatestealer_shak. The lantern has no source. These branches can be removed.",
+     "cites": [
+      "content/quests/erudnext/Sornita_Eltern.lua:17-21",
+      "content/quests/rivervale/Shakey_Scarecrow.lua:16-23",
+      "items:11139",
+      "items:52355"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: remove the epic 1.5 branches, Sornita_Eltern.lua lines 17-21, Shakey_Scarecrow.lua lines 16-22 and Reebo_Leafsway.lua lines 2-3 (then line 4 starts with if)."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shakey's_Stuffing",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air.",
+   "verified": [
+    "Sack of Hay 13990: ground spawn 56, or 50% from Tiny_Miller (npc 12109, spawn2 8004)",
+    "Nomsoe_Jusagta (npc 2088) gives Blessed Oil Flask 13910, Nomsoe_Jusagta.lua:8",
+    "#Roror (npc 47179) spawns at 12 points with 34% each; 13990 and 66 gold -> Sack of Cursed Hay 14320, #Roror.lua:30",
+    "Recipe 9338: 14320 + 13910 -> 14321, no fail, container type 17 (forge); object 53 is a forge in Rivervale",
+    "14321 -> 13980 (2 in 3) or 14031 (1 in 3), Shakey_Scarecrow.lua:12",
+    "Both rewards match the wiki's stats",
+    "Wrong items and coin are returned by Roror and Shakey"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Shakey's hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.",
+     "cites": [
+      "content/quests/rivervale/Shakey_Scarecrow.lua:12-15",
+      "wiki:Shakey's_Stuffing"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no money. The wiki says the player also gets some.",
+     "cites": [
+      "content/quests/rivervale/Shakey_Scarecrow.lua:12-15",
+      "wiki:Shakey's_Stuffing"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The sacks on the ground all spawn at height 46 and fix_z = 1 skips the height correction. NPC spawn points in that area lie between -6 and 46, so most sacks hang in the air. The other source is a level 37 farmhand.",
+     "cites": [
+      "ground_spawns:56",
+      "server/zone/object.cpp:133",
+      "spawn2:8004"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The scarecrows in West Karana don't drop the hay, and Cleet Miller, who has no script, leaves none behind.",
+     "cites": [
+      "npc_types:12108",
+      "wiki:Shakey's_Stuffing"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Shakey doesn't show his 'shakes his head around and beams a smile' line.",
+     "cites": [
+      "content/quests/rivervale/Shakey_Scarecrow.lua:12-15",
+      "wiki:Shakey's_Stuffing"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "In the 14321 branch, after line 15. The directions are from the wiki; it gives no amounts, so 10 is a proposal. It also doesn't say how much coin; 5 silver is a proposal.",
+     "file": "content/quests/rivervale/Shakey_Scarecrow.lua",
+     "code": "\t\te.self:Emote(\"shakes his head around and beams a smile at you.\");\n\t\te.other:Faction(355,10,0); -- Storm Reapers\n\t\te.other:Faction(286,10,0); -- Mayor Gubbin\n\t\te.other:Faction(292,10,0); -- Merchants of Rivervale\n\t\te.other:Faction(324,-10,0); -- Unkempt Druids\n\t\te.other:GiveCash(0,5,0,0);"
+    },
+    {
+     "text": "Let the server put the sacks on the ground.",
+     "sql": "UPDATE ground_spawns SET fix_z = 0 WHERE id = 56;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Hungry_Deputy",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items.",
+   "verified": [
+    "Daleen_Leafsway (npc 19079) spawns: spawn2 15354; primary faction Deeppockets 241",
+    "starving -> turnips gives Sack of Turnips 16165, Daleen_Leafsway.lua:8-12",
+    "Deputy_Eigon (npc 33070) spawns: spawn2 12105, 50% shared with Deputy_Poolt, as on the wiki",
+    "16165 -> 500 exp and the wiki's five faction changes, Deputy_Eigon.lua:14-22"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Daleen only answers [starving] and [turnips] at faction 1 (ally). The wiki asks for amiable or better, which is 4 or lower. A new player gets no reply.",
+     "cites": [
+      "content/quests/rivervale/Daleen_Leafsway.lua:8",
+      "content/quests/rivervale/Daleen_Leafsway.lua:10",
+      "wiki:Hungry_Deputy"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Eigon gives no coin, though it is the quest's reward and Daleen promises a payment.",
+     "cites": [
+      "content/quests/misty/Deputy_Eigon.lua:14-23",
+      "wiki:Hungry_Deputy"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong or extra items are kept: event_trade has no return_items.",
+     "cites": [
+      "content/quests/misty/Deputy_Eigon.lua:11-24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 8: accept amiable or better.",
+     "file": "content/quests/rivervale/Daleen_Leafsway.lua",
+     "code": "\telseif(e.other:GetFaction(e.self) <= 4 and e.message:findi(\"starving\")) then"
+    },
+    {
+     "text": "Line 10: the same.",
+     "file": "content/quests/rivervale/Daleen_Leafsway.lua",
+     "code": "\telseif(e.other:GetFaction(e.self) <= 4 and e.message:findi(\"turnips\")) then"
+    },
+    {
+     "text": "Replace lines 22-23. The wiki says the coin is random, from 2 copper to a couple of gold; the split is a proposal.",
+     "file": "content/quests/misty/Deputy_Eigon.lua",
+     "code": "    e.other:AddEXP(500);\n    e.other:GiveCash(math.random(2,9),math.random(0,9),math.random(0,2),0);\n  end\n  item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Deputy_Tagil's_Debt",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check.",
+   "verified": [
+    "Uner_Gnarltrunk (npc 19053) spawns: spawn2 15328; gives Note 18013, line 6",
+    "Deputy_Tagil (npc 33090) spawns: spawn2 12136; 18013 -> Deputy Tagil's Payment 13240, line 4",
+    "13240 -> Carrot 13977, Fishing Pole 13100, Potion of Wisdom 14014 or Pine Needles 13083, Uner_Gnarltrunk.lua:13-15",
+    "Factions 355, 286 and 292 better and 324 worse, as on the wiki",
+    "Uner returns wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Deputy Tagil keeps wrong or extra items: event_trade has no return_items.",
+     "cites": [
+      "content/quests/misty/Deputy_Tagil.lua:1-10"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable with Storm Reapers for the note and for the payment. Uner checks neither.",
+     "cites": [
+      "content/quests/rivervale/Uner_Gnarltrunk.lua:4",
+      "content/quests/rivervale/Uner_Gnarltrunk.lua:13",
+      "wiki:Deputy_Tagil's_Debt"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Uner doesn't pay the 12 copper that the wiki lists next to the item.",
+     "cites": [
+      "content/quests/rivervale/Uner_Gnarltrunk.lua:13-21",
+      "wiki:Deputy_Tagil's_Debt"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add before the end of event_trade (line 10).",
+     "file": "content/quests/misty/Deputy_Tagil.lua",
+     "code": "    item_lib.return_items(e.self, e.other, e.trade)"
+    },
+    {
+     "text": "Line 4. What he says below amiable is not on the wiki.",
+     "file": "content/quests/rivervale/Uner_Gnarltrunk.lua",
+     "code": "\telseif(e.message:findi(\"deputy tagil\") and e.other:GetFaction(e.self) <= 4) then"
+    },
+    {
+     "text": "Line 13: below amiable the payment is then returned by line 23.",
+     "file": "content/quests/rivervale/Uner_Gnarltrunk.lua",
+     "code": "\tif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13240})) then"
+    },
+    {
+     "text": "Pay the 12 copper, after line 15.",
+     "file": "content/quests/rivervale/Uner_Gnarltrunk.lua",
+     "code": "\t\te.other:GiveCash(12,0,0,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Honey_Jum_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "Works: three honeycombs and 30 gold give the Honey Jum, with the wiki's faction changes.",
+   "verified": [
+    "Kizzie_Mintopp (npc 19066) spawns: spawn2 15341",
+    "3x Honeycomb 13953 and 30 gold -> Honey Jum 13952, 500 exp, Kizzie_Mintopp.lua:28",
+    "Factions 292, 241, 263 and 286 better and 336 worse, as on the wiki",
+    "Honeycomb 13953: 88% from bixies 33002, 33099 and queen 33149 in misty, which spawn at 11915, 12148 and 12149",
+    "Joogl_Honeybugger (npcs 33084, 33127, 33134) always up: spawn2 12130; he takes bandages 13009",
+    "Wrong items and coin are returned"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Kizzie sends the player to tell Joogl about the honeycombs, but he has no answer to that. His hail leads to [hurt], which works.",
+     "cites": [
+      "content/quests/rivervale/Kizzie_Mintopp.lua:15",
+      "content/quests/misty/Joogl_Honeybugger.pl:1-9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "After thanking for the bandage Joogl also says that he has no need for the item.",
+     "cites": [
+      "content/quests/misty/Joogl_Honeybugger.pl:31-33"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The optional bandage step lowers Coalition of TradeFolk III (5017). Joogl's own faction group uses Coalition of Tradefolk Underground (336), as does the wiki. This belongs to Bandages for Honeybugger.",
+     "cites": [
+      "content/quests/misty/Joogl_Honeybugger.pl:29",
+      "npc_faction_entries:2359/336",
+      "wiki:Honey_Jum_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 29: use the same faction as the wiki.",
+     "file": "content/quests/misty/Joogl_Honeybugger.pl",
+     "code": "      quest::faction(336,-10); # -Coalition of Tradefolk Underground"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bind",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana"
+   ],
+   "summary": "The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client.",
+   "verified": [
+    "Ilscent_Tagglefoot (npc 19102) spawns: spawn2 15381",
+    "bind -> jumjum juice gives Case of Jumjum Juice 13411, Ilscent_Tagglefoot.lua:8",
+    "Xanuusus (npc 13061) spawns: spawn2 9839",
+    "13411 -> one item, 500 exp, 1 silver, Xanuusus.lua:23-28",
+    "Wrong items are returned, line 30"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "One of three rewards is Fishing Pole 84004. Its id is above 65535, so the Trilogy client never sees it. Fishing Pole 13100 is the normal one.",
+     "cites": [
+      "content/quests/northkarana/Xanuusus.lua:25",
+      "items:84004",
+      "items:13100",
+      "server/zone/trilogy_client.cpp:8055"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.",
+     "cites": [
+      "content/quests/northkarana/Xanuusus.lua:23-28",
+      "wiki:The_Bind"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 25: give the fishing pole the client knows.",
+     "file": "content/quests/northkarana/Xanuusus.lua",
+     "code": "\t\te.other:SummonItem(eq.ChooseRandom(13977,13100,13083)); -- carrot, fishing pole, pine needles"
+    },
+    {
+     "text": "Add after line 26. The directions are from the wiki; it gives no amounts, so 10 is a proposal.",
+     "file": "content/quests/northkarana/Xanuusus.lua",
+     "code": "\t\te.other:Faction(355,10,0); -- Storm Reapers\n\t\te.other:Faction(286,10,0); -- Mayor Gubbin\n\t\te.other:Faction(292,10,0); -- Merchants of Rivervale\n\t\te.other:Faction(324,-10,0); -- Unkempt Druids"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Kevlin_Diggs'_Debt",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: Kevlin's Debt lies on his bed behind Mangler, and Ace pays for it.",
+   "verified": [
+    "Ace_Slighthand (npc 19090) spawns: spawn2 15365",
+    "kevlin -> gold explains the job, Ace_Slighthand.lua:24-27",
+    "Kevlin's Debt 13182: ground spawn 60 at (-247, -168, 3.9); the floor there is at 0.0 in maps/base/rivervale.map",
+    "Mangler (npc 19115) spawns at (-247, -159): spawn2 15394; Kevlin (npc 19049) walks grid 26",
+    "13182 -> 300 exp, 10 silver and 4 copper, lines 34-38; no faction, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Silver and copper are swapped: Ace pays 10 silver and 4 copper, the wiki has 4 silver and 10 copper.",
+     "cites": [
+      "content/quests/rivervale/Ace_Slighthand.lua:38",
+      "content/lua_modules/client_ext.lua:6",
+      "wiki:Kevlin_Diggs'_Debt"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "[task] opens the task selector at levels 5 to 8. The Trilogy client can't show it, so nothing happens. The task is later content and can be removed from the script.",
+     "cites": [
+      "content/quests/rivervale/Ace_Slighthand.lua:14-23",
+      "tasks:12"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 38: pay the wiki's amount.",
+     "file": "content/quests/rivervale/Ace_Slighthand.lua",
+     "code": "\t\te.other:GiveCash(10,4,0,0);"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Artisan_Bill_Whistletop",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Dragons of Norrath cultural armor book and tasks. The NPC doesn't exist, so nothing in the script can happen. Remove it.",
+   "verified": [
+    "No npc_types row has this name",
+    "The script calls itself 'DoN Cultural Armor (Incomplete)', line 3",
+    "It offers tasks for level 60 and 70 and Stillmoon Temple, lines 49-58",
+    "Its reward, book 38447, has no row in books and no other source"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The NPC is not in the database, the tasks can't be shown by the Trilogy client, and the armor book would open blank. Suggested: remove the script.",
+     "cites": [
+      "content/quests/rivervale/Artisan_Bill_Whistletop.lua:3",
+      "content/quests/rivervale/Artisan_Bill_Whistletop.lua:56-58",
+      "items:38447"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Bartle_Barnick",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "Later era: Moss Toe newbie armor for halfling druids. All seven pieces can be made, but the wiki marks the NPC \"not classic\". Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "Bartle_Barnick (npc 19043) spawns: spawn2 15316",
+    "Letter 19629 comes from Hibbs Rootenpaw, Hibbs_Rootenpaw.lua:18; 19629 -> Mail Assembly Kit 17124, Bartle_Barnick.lua:47",
+    "Seven keywords give patterns 19555 to 19561",
+    "Recipes 8564 to 8570 use container 17124 and match his instructions",
+    "All components have a working source, such as rat pelts 19652 to 19654 in misty and spider parts 19657 and 19658 in commons"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks Bartle Barnick \"not classic\" and says he no longer spawns. It has no page for the armor.",
+     "cites": [
+      "wiki:Bartle_Barnick",
+      "content/quests/rivervale/Bartle_Barnick.lua:47"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Cleric_Supplies",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:kithicor"
+   ],
+   "summary": "Works: two ruined wolf pelts, a black wolf skin and berries give a cleric spell, coin and the wiki's faction changes.",
+   "verified": [
+    "Beek_Guinders (npc 19112) spawns: spawn2 15391",
+    "help -> gather some things names the items, lines 16-19",
+    "13045 + 2x 13782 + 13758 -> one of spells 15014, 15201, 15207, 15208, 16303, with 13 silver and 23 copper, lines 40-48",
+    "Factions 300, 286 and 263 better, as on the wiki",
+    "Berries 13045: ground spawns 57 to 59 in misty, 2 units above the ground of maps/base/misty.map",
+    "Black Wolf Skin 13758 and Ruined Wolf Pelt 13782 drop from wolves that spawn, e.g. npc 20012 for the skin in kithicor",
+    "Wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script picks from five spells, the wiki lists nineteen. Lull is not on the wiki's list; Courage, Minor Healing, Stun and others are missing here.",
+     "cites": [
+      "content/quests/rivervale/Beek_Guinders.lua:42",
+      "wiki:Cleric_Supplies"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Beek_Guinders",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The halfling cleric's starting note: it gives the guild tunic, faction and experience. It works, and the wiki has no quest page for it.",
+   "verified": [
+    "Beek_Guinders (npc 19112) spawns: spawn2 15391",
+    "Tattered Note 18731 is a starting item of halfling clerics (starting_items 66)",
+    "18731 -> Faded Gold Felt Tunic 13538, 100 exp, Beek_Guinders.lua:32-39",
+    "The tunic is for halfling clerics",
+    "Factions 300, 286 and 263 get better",
+    "Wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest page for this note; Beek's page lists only Cleric Supplies.",
+     "cites": [
+      "wiki:Beek_Guinders",
+      "content/quests/rivervale/Beek_Guinders.lua:32"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Bipdo_Hargin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: Thorn Mail newbie armor for halfling rangers, whom this client can't create. All seven pieces can be made. Remove it.",
+   "verified": [
+    "Bipdo_Hargin (npc 19041) spawns: spawn2 15314",
+    "Letter 19627 comes from Megosh Thistlethorn, Megosh_Thistlethorn.lua:20; 19627 -> Mail Assembly Kit 17124, Bipdo_Hargin.lua:33",
+    "Seven keywords give patterns 19555 to 19561",
+    "Recipes 9535 to 9541 use container 17124 and match his instructions",
+    "The components 19612 to 19621 all drop in misty",
+    "Thorn Mail is ranger and halfling only, e.g. items 19664 and 19665"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks Bipdo Hargin \"not classic\" and says he no longer spawns. The Trilogy client has no halfling rangers, so nobody can wear the armor.",
+     "cites": [
+      "wiki:Bipdo_Hargin",
+      "items:19664",
+      "content/quests/rivervale/Bipdo_Hargin.lua:33"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Jillin's_Stew",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead.",
+   "verified": [
+    "Blinza_Toepopal (npc 19088) spawns: spawn2 15363; jillin -> stew gives Carrot Stew 13959, lines 14-18",
+    "Her [Jillin] line comes by timer every 550 s and after the carrots",
+    "Deputy_Lowmot (npc 19111) spawns: spawn2 15390",
+    "13959 -> 7 copper and 1000 exp, Deputy_Lowmot.lua:10-18",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowmot raises Storm Reapers, Mayor Gubbin and Merchants of Rivervale as on the wiki, but doesn't lower Unkempt Druids (324). He raises Guardians of the Vale (263) and lowers Dreadguard Outer (334) instead, which the wiki doesn't have.",
+     "cites": [
+      "content/quests/rivervale/Deputy_Lowmot.lua:13-17",
+      "wiki:Jillin's_Stew"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 13-17. The directions are from the wiki; it gives no amounts, so the present 4 is kept and -4 is a proposal.",
+     "file": "content/quests/rivervale/Deputy_Lowmot.lua",
+     "code": "\t\te.other:Faction(355, 4); -- Storm Reapers\n\t\te.other:Faction(286, 4); -- Mayor Gubbin\n\t\te.other:Faction(292, 4); -- Merchants of Rivervale\n\t\te.other:Faction(324, -4); -- Unkempt Druids"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Reebo's_Carrots",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way.",
+   "verified": [
+    "Reebo_Leafsway (npc 19052) and Blinza_Toepopal (npc 19088) spawn: spawn2 224980, 15363",
+    "trail to Karana's wisdom gives Crate of Rotten Carrots 13971, Reebo_Leafsway.lua:10-12",
+    "Returned to Reebo: 13971 -> Crate of Fine Carrots 13957 -> Blinza, 10 copper, 200 exp",
+    "Delivered: 13971 -> 13972 from Blinza -> Crate of Carrots 13958 from Reebo -> Blinza, 1 copper, 100 exp",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "For good carrots the wiki has Circle of Unseen Hands (223), Coalition of Tradefolk Underground (336) and Carson McCabe (329) better and Merchants of Rivervale (292) worse. Blinza does the reverse for all four. Only Deeppockets is right.",
+     "cites": [
+      "content/quests/rivervale/Blinza_Toepopal.lua:27-31",
+      "content/quests/rivervale/Blinza_Toepopal.lua:37-41",
+      "wiki:Reebo's_Carrots"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The rotten crate has the same fault: the wiki has 223, 336 and 329 worse and 292 better; the script does the reverse.",
+     "cites": [
+      "content/quests/rivervale/Blinza_Toepopal.lua:47-51",
+      "wiki:Reebo's_Carrots"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The rotten crate gives no experience at Blinza; the wiki shows some.",
+     "cites": [
+      "content/quests/rivervale/Blinza_Toepopal.lua:44-51",
+      "wiki:Reebo's_Carrots"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 27-31 (crate 13958). Directions are from the wiki, the amounts are the present ones.",
+     "file": "content/quests/rivervale/Blinza_Toepopal.lua",
+     "code": "\t\te.other:Faction(241, 1);\n\t\te.other:Faction(292, -1);\n\t\te.other:Faction(329, 2);\n\t\te.other:Faction(223, 2);\n\t\te.other:Faction(336, 2);"
+    },
+    {
+     "text": "Replace lines 37-41 (crate 13957).",
+     "file": "content/quests/rivervale/Blinza_Toepopal.lua",
+     "code": "\t\te.other:Faction(241, 5);\n\t\te.other:Faction(292, -5);\n\t\te.other:Faction(329, 10);\n\t\te.other:Faction(223, 10);\n\t\te.other:Faction(336, 10);"
+    },
+    {
+     "text": "Replace lines 47-51 (rotten crate 13971). The wiki doesn't say how much experience; 100 is a proposal.",
+     "file": "content/quests/rivervale/Blinza_Toepopal.lua",
+     "code": "\t\te.other:Faction(241, -4);\n\t\te.other:Faction(292, 4);\n\t\te.other:Faction(329, -2);\n\t\te.other:Faction(223, -2);\n\t\te.other:Faction(336, -2);\n\t\te.other:AddEXP(100);\n\t\te.other:Ding();"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Soulbinder Hoggle Grubbytoe offers [bind your soul], but only 'bind my soul' works. He casts spell 2049, which is beyond the client's last spell (2010), so the cast isn't shown.",
+   "cites": [
+    "content/quests/rivervale/Soulbinder_Hoggle_Grubbytoe.lua:5",
+    "content/quests/rivervale/Soulbinder_Hoggle_Grubbytoe.lua:6-8"
+   ]
+  }
+ ]
+}

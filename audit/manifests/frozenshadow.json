@@ -1,0 +1,2718 @@
+{
+ "zone": "frozenshadow",
+ "long_name": "The Tower of Frozen Shadow",
+ "zone_id": 111,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 5,
+  "scripts": 58,
+  "scripts_by_kind": {
+   "flavour": 19,
+   "handin": 1,
+   "scripted_event": 38
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Ancient_Dragon_Tome",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Reinforcements_for_The_Tunarean_Regiment",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "frozenshadow/lucid_spirit_of_Abrams.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Spirit_Aid",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "stonebrunt"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Four_Fragments",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "greatdivide"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Vkjor's_Minor_Task",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "frozenshadow/#Amontehepna.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Amontehepna",
+   "npcs": [
+    {
+     "id": 111007,
+     "name": "#Amontehepna",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111163
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::setglobal": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#Cara_Omica.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Cara Omica",
+   "npcs": [
+    {
+     "id": 111163,
+     "name": "#Cara_Omica",
+     "level": 42,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::setglobal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#Voknya.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Voknya",
+   "npcs": [
+    {
+     "id": 111149,
+     "name": "#Voknya",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#Xalgoti.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Xalgoti",
+   "npcs": [
+    {
+     "id": 111151,
+     "name": "#Xalgoti",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#a_ghostly_student.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a ghostly student",
+   "npcs": [
+    {
+     "id": 111023,
+     "name": "#a_ghostly_student",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111131,
+     "name": "#a_ghostly_student",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#a_shadowbone.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shadowbone",
+   "npcs": [
+    {
+     "id": 111112,
+     "name": "#a_shadowbone",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111158
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#a_shrouded_bat.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shrouded bat",
+   "npcs": [
+    {
+     "id": 111175,
+     "name": "#a_shrouded_bat",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 2
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111154
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::setglobal": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#a_skeleton_sleeper.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a skeleton sleeper",
+   "npcs": [
+    {
+     "id": 111122,
+     "name": "#a_skeleton_sleeper",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#an_enraged_vampire.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an enraged vampire",
+   "npcs": [
+    {
+     "id": 111174,
+     "name": "#an_enraged_vampire",
+     "level": 40,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::ChooseRandom": 1,
+    "quest::npcgender": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#an_ice_shade.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an ice shade",
+   "npcs": [
+    {
+     "id": 111084,
+     "name": "#an_ice_shade",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111144
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/#an_undead_usher.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an undead usher",
+   "npcs": [
+    {
+     "id": 111063,
+     "name": "#an_undead_usher",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/111148.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "111",
+   "npcs": [
+    {
+     "id": 111148,
+     "name": "_111_",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 18
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     111
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 2,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::setglobal": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/111154.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Tserrina Syl`Tor",
+   "npcs": [
+    {
+     "id": 111154,
+     "name": "#Tserrina_Syl`Tor",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::setglobal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Daman.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Daman",
+   "npcs": [
+    {
+     "id": 111032,
+     "name": "Daman",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Eugie.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Eugie",
+   "npcs": [
+    {
+     "id": 111106,
+     "name": "Eugie",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Isopca.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Isopca",
+   "npcs": [
+    {
+     "id": 111079,
+     "name": "Isopca",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111111,
+     "name": "Isopca",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Lerty.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Lerty",
+   "npcs": [
+    {
+     "id": 111047,
+     "name": "Lerty",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111108,
+     "name": "Lerty",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Librarian.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Librarian",
+   "npcs": [
+    {
+     "id": 111021,
+     "name": "Librarian",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Librarian_assistant.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Librarian assistant",
+   "npcs": [
+    {
+     "id": 111020,
+     "name": "Librarian_assistant",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Nosja.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Nosja",
+   "npcs": [
+    {
+     "id": 111033,
+     "name": "Nosja",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Otdd.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Otdd",
+   "npcs": [
+    {
+     "id": 111048,
+     "name": "Otdd",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111109,
+     "name": "Otdd",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Pelpa.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Pelpa",
+   "npcs": [
+    {
+     "id": 111054,
+     "name": "Pelpa",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Priest_Majes_Medory.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Priest Majes Medory",
+   "npcs": [
+    {
+     "id": 111031,
+     "name": "Priest_Majes_Medory",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Tihgren.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Tihgren",
+   "npcs": [
+    {
+     "id": 111051,
+     "name": "Tihgren",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111107,
+     "name": "Tihgren",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Uenlarc.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Uenlarc",
+   "npcs": [
+    {
+     "id": 111050,
+     "name": "Uenlarc",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111110,
+     "name": "Uenlarc",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Varjie.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Varjie",
+   "npcs": [
+    {
+     "id": 111049,
+     "name": "Varjie",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/Vyakna.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Vyakna",
+   "npcs": [
+    {
+     "id": 111052,
+     "name": "Vyakna",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_blood_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a blood familiar",
+   "npcs": [
+    {
+     "id": 111095,
+     "name": "a_blood_familiar",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111138,
+     "name": "a_blood_familiar",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111139,
+     "name": "a_blood_familiar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_crystallized_shadow_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a crystallized shadow guard",
+   "npcs": [
+    {
+     "id": 111098,
+     "name": "a_crystallized_shadow_guard",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111099,
+     "name": "a_crystallized_shadow_guard",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111119,
+     "name": "a_crystallized_shadow_guard",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111120,
+     "name": "a_crystallized_shadow_guard",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111166,
+     "name": "a_crystallized_shadow_guard",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_frost_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a frost familiar",
+   "npcs": [
+    {
+     "id": 111097,
+     "name": "a_frost_familiar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_ghostly_scholar.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a ghostly scholar",
+   "npcs": [
+    {
+     "id": 111011,
+     "name": "a_ghostly_scholar",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111014,
+     "name": "a_ghostly_scholar",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111015,
+     "name": "a_ghostly_scholar",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111017,
+     "name": "a_ghostly_scholar",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111019,
+     "name": "a_ghostly_scholar",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_ghostly_student.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a ghostly student",
+   "npcs": [
+    {
+     "id": 111008,
+     "name": "a_ghostly_student",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111009,
+     "name": "a_ghostly_student",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111010,
+     "name": "a_ghostly_student",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111016,
+     "name": "a_ghostly_student",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111018,
+     "name": "a_ghostly_student",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_ghostly_teacher.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a ghostly teacher",
+   "npcs": [
+    {
+     "id": 111022,
+     "name": "a_ghostly_teacher",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111130,
+     "name": "a_ghostly_teacher",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111161
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_golem_usher.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a golem usher",
+   "npcs": [
+    {
+     "id": 111056,
+     "name": "a_golem_usher",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111060,
+     "name": "a_golem_usher",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111061,
+     "name": "a_golem_usher",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111062,
+     "name": "a_golem_usher",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111103,
+     "name": "a_golem_usher",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_haunting_voice.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a haunting voice",
+   "npcs": [
+    {
+     "id": 111146,
+     "name": "a_haunting_voice",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 2,
+    "quest::setglobal": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_lesser_ice_shade.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a lesser ice shade",
+   "npcs": [
+    {
+     "id": 111027,
+     "name": "a_lesser_ice_shade",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111028,
+     "name": "a_lesser_ice_shade",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111113,
+     "name": "a_lesser_ice_shade",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_beast.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shadow beast",
+   "npcs": [
+    {
+     "id": 111024,
+     "name": "a_shadow_beast",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111026,
+     "name": "a_shadow_beast",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111057,
+     "name": "a_shadow_beast",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111090,
+     "name": "a_shadow_beast",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111091,
+     "name": "a_shadow_beast",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111158
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_beast_cook.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shadow beast cook",
+   "npcs": [
+    {
+     "id": 111034,
+     "name": "a_shadow_beast_cook",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111128,
+     "name": "a_shadow_beast_cook",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111129,
+     "name": "a_shadow_beast_cook",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_beast_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadow beast guard",
+   "npcs": [
+    {
+     "id": 111070,
+     "name": "a_shadow_beast_guard",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111071,
+     "name": "a_shadow_beast_guard",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111073,
+     "name": "a_shadow_beast_guard",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111074,
+     "name": "a_shadow_beast_guard",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111087,
+     "name": "a_shadow_beast_guard",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_beast_necromancer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadow beast necromancer",
+   "npcs": [
+    {
+     "id": 111065,
+     "name": "a_shadow_beast_necromancer",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_beast_servant.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shadow beast servant",
+   "npcs": [
+    {
+     "id": 111035,
+     "name": "a_shadow_beast_servant",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111127,
+     "name": "a_shadow_beast_servant",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadow_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadow familiar",
+   "npcs": [
+    {
+     "id": 111094,
+     "name": "a_shadow_familiar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111137,
+     "name": "a_shadow_familiar",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111140,
+     "name": "a_shadow_familiar",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shadowbone.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a shadowbone",
+   "npcs": [
+    {
+     "id": 111025,
+     "name": "a_shadowbone",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111029,
+     "name": "a_shadowbone",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111055,
+     "name": "a_shadowbone",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111058,
+     "name": "a_shadowbone",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111116,
+     "name": "a_shadowbone",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111158
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_shrouded_bat.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a shrouded bat",
+   "npcs": [
+    {
+     "id": 111066,
+     "name": "a_shrouded_bat",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111067,
+     "name": "a_shrouded_bat",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111068,
+     "name": "a_shrouded_bat",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111092,
+     "name": "a_shrouded_bat",
+     "level": 41,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111093,
+     "name": "a_shrouded_bat",
+     "level": 38,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111114,
+     "name": "a_shrouded_bat",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111115,
+     "name": "a_shrouded_bat",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111117,
+     "name": "a_shrouded_bat",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_skeleton_sleeper.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a skeleton sleeper",
+   "npcs": [
+    {
+     "id": 111042,
+     "name": "a_skeleton_sleeper",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111043,
+     "name": "a_skeleton_sleeper",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111044,
+     "name": "a_skeleton_sleeper",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111046,
+     "name": "a_skeleton_sleeper",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111123,
+     "name": "a_skeleton_sleeper",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_zombie_butler.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a zombie butler",
+   "npcs": [
+    {
+     "id": 111038,
+     "name": "a_zombie_butler",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111039,
+     "name": "a_zombie_butler",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111125,
+     "name": "a_zombie_butler",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111126,
+     "name": "a_zombie_butler",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/a_zombie_maid.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a zombie maid",
+   "npcs": [
+    {
+     "id": 111036,
+     "name": "a_zombie_maid",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111037,
+     "name": "a_zombie_maid",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111124,
+     "name": "a_zombie_maid",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111141
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_armored_shadow.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an armored shadow",
+   "npcs": [
+    {
+     "id": 111012,
+     "name": "an_armored_shadow",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111013,
+     "name": "an_armored_shadow",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111040,
+     "name": "an_armored_shadow",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111041,
+     "name": "an_armored_shadow",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111045,
+     "name": "an_armored_shadow",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_emerald_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an emerald familiar",
+   "npcs": [
+    {
+     "id": 111096,
+     "name": "an_emerald_familiar",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111118,
+     "name": "an_emerald_familiar",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_enraged_vampire.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an enraged vampire",
+   "npcs": [
+    {
+     "id": 111173,
+     "name": "an_enraged_vampire",
+     "level": 41,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::ChooseRandom": 1,
+    "quest::npcgender": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_ice_shade.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an ice shade",
+   "npcs": [
+    {
+     "id": 111082,
+     "name": "an_ice_shade",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111083,
+     "name": "an_ice_shade",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111086,
+     "name": "an_ice_shade",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111088,
+     "name": "an_ice_shade",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111134,
+     "name": "an_ice_shade",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_icy_shade.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an icy shade",
+   "npcs": [
+    {
+     "id": 111080,
+     "name": "an_icy_shade",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111081,
+     "name": "an_icy_shade",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111085,
+     "name": "an_icy_shade",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111136,
+     "name": "an_icy_shade",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_undead_bridesmaid.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an undead bridesmaid",
+   "npcs": [
+    {
+     "id": 111075,
+     "name": "an_undead_bridesmaid",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111077,
+     "name": "an_undead_bridesmaid",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111078,
+     "name": "an_undead_bridesmaid",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111121,
+     "name": "an_undead_bridesmaid",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_undead_dancer.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an undead dancer",
+   "npcs": [
+    {
+     "id": 111030,
+     "name": "an_undead_dancer",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111064,
+     "name": "an_undead_dancer",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111072,
+     "name": "an_undead_dancer",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111104,
+     "name": "an_undead_dancer",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/an_undead_musician.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "an undead musician",
+   "npcs": [
+    {
+     "id": 111069,
+     "name": "an_undead_musician",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111105,
+     "name": "an_undead_musician",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111143
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/incoherent_spirit.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "incoherent spirit",
+   "npcs": [
+    {
+     "id": 111059,
+     "name": "incoherent_spirit",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 111135,
+     "name": "Incoherent_spirit",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     111147
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "frozenshadow/lucid_spirit_of_Abrams.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "lucid spirit of Abrams",
+   "npcs": [
+    {
+     "id": 111147,
+     "name": "lucid_spirit_of_Abrams",
+     "level": 42,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "arcanum of rosh",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     1711,
+     1712
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Reinforcements_for_The_Tunarean_Regiment"
+   ]
+  },
+  {
+   "path": "frozenshadow/player.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_CLICK_DOOR",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     20033,
+     20034,
+     20035,
+     20036,
+     20037,
+     20039
+    ],
+    "zone_ids": [
+     111
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{"zone": "lakerathe", "part": 2,
+ "quests": [
+  {"id": "repo:lakerathe/Turgan", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:kithicor", "CROSS_ZONE:soltemple"],
+   "summary": "The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest Quests) works, but Turgan keeps wrong items.",
+   "verified": [
+    "Turgan (npc 51092) spawns: spawn2 11726, chance 100, where the wiki has him",
+    "Turgan's Note 18145 is ground spawn 4 in kithicor at (1142, 1729), the wiki's place",
+    "The note can be reached: its z is 400, the map's ground there is 223 with nothing above it, and the client drops objects to the surface below",
+    "The note's text is in books (row 807, Turgan) and points to Lake Rathe",
+    "Note 18145 -> Icon of the Reliant 19002: Turgan.pl:14-16",
+    "Blaize_the_Radiant (npc 80030, spawn2 7738) names Turgan and takes the icon with 19001 and 16507: Blaize_the_Radiant.pl:27"],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "Turgan says he has no need for a wrong item, but keeps it: EVENT_ITEM never returns items.",
+     "cites": ["content/quests/lakerathe/Turgan.pl:18", "content/quests/lakerathe/Turgan.pl:13"]}],
+   "fixes": [
+    {"text": "Return what he doesn't take, in the else branch.",
+     "file": "content/quests/lakerathe/Turgan.pl",
+     "code": "  else {\n    quest::say(\"I have no need for this, $name.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+  {"id": "repo:lakerathe/a_fallen_student", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "EPIC"],
+   "summary": "Later era: steps of the monk epic 1.5/2.0. It can't run, since neither the NPC nor its items exist in the game world. Remove it.",
+   "verified": [
+    "Era: the script labels itself Monk Epic 1.5/2.0 (lines 7, 11, 43, 48) and sends the player to the Plane of Tranquility (line 36)",
+    "No row in npc_types is called a_fallen_student, so the script never loads",
+    "Muramite Sand 48122, Seals 48100 and 48101 and Medal of Identity 48102 have no source",
+    "No other script uses these items"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The NPC doesn't exist in the database. Don't add it; this content is from after this client.",
+     "cites": ["content/quests/lakerathe/a_fallen_student.pl:60", "content/quests/lakerathe/a_fallen_student.pl:7"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "None of the four hand-in items can be obtained.",
+     "cites": ["items:48122", "items:48100", "items:48101", "items:48102"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Unfinished: the hand-ins only talk, the prequest flag is a comment, and $MnkEpic and $MnkPre are never set anywhere.",
+     "cites": ["content/quests/lakerathe/a_fallen_student.pl:54", "content/quests/lakerathe/a_fallen_student.pl:6"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the file.", "file": "content/quests/lakerathe/a_fallen_student.pl"}]},
+  {"id": "repo:lakerathe/a_gnoll_embalmerORG", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) works as a normal drop. This script is an unused leftover that can be deleted.",
+   "verified": [
+    "a_gnoll_embalmer (npc 51131) spawns by day: spawn2 11602, 11603, 11607 and 11609, condition 1, set to 1 at hour 7 and 0 at hour 21; the wiki also has it as a daytime mob",
+    "It drops the skull 13168 at 44% (loottable 222, lootdrop 50071); the wiki says 50%",
+    "Togahn_Sorast (npc 2087, spawn2 15215) takes the skull: Togahn_Sorast.lua:59",
+    "No npc_types row is called a_gnoll_embalmerORG, so the script never loads"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic",
+     "text": "Dead file: no NPC has this name. Don't rename it to a_gnoll_embalmer.pl, or every kill would also hand out the skull.",
+     "cites": ["content/quests/lakerathe/a_gnoll_embalmerORG.pl:2", "npc_types:51131", "lootdrop_entries:50071/13168"]}],
+   "fixes": [
+    {"text": "Delete the file.", "file": "content/quests/lakerathe/a_gnoll_embalmerORG.pl"}]}],
+ "zone_issues": []}

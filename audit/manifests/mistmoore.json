@@ -1,0 +1,2874 @@
+{
+ "zone": "mistmoore",
+ "long_name": "The Castle of Mistmoore",
+ "zone_id": 59,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 2,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 13,
+  "scripts": 55,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 49,
+   "gives_without_handin": 1,
+   "handin": 3,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Collect_Drops_of_Shadow",
+   "bucket": "WIKI_ONLY",
+   "title": "Collect Drops of Shadow",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_has_other_handins"
+   },
+   "wiki_page": "Collect_Drops_of_Shadow",
+   "wiki_revision": 231699,
+   "start_zones": [
+    "mistmoore"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "ecommons",
+    "innothule",
+    "kithicor",
+    "lavastorm",
+    "nektulos",
+    "rathemtn",
+    "southkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 35,
+   "min_level_text": "35",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ssynthi",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ytyrs the Reborn",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Later-era quest that only the wiki describes; Ssynthi has no dialogue for it and its reward's spell doesn't exist in this client."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "mistmoore/Ssynthi.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "rathemtn/Ytyrs_the_Reborn.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "flags": [
+    "non_p99_content"
+   ]
+  },
+  {
+   "id": "wiki:Solusek's_Flower",
+   "bucket": "MATCHED",
+   "title": "Solusek's Flower",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Solusek's_Flower",
+   "wiki_revision": 453662,
+   "start_zones": [
+    "mistmoore"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "lfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ssynthi",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Scepter",
+     "db_ids": [
+      14363,
+      14364
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Temple Of Sol Ro",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5031
+     ]
+    },
+    {
+     "name": "Shadowed Men",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      416
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "mistmoore/Ssynthi.pl",
+     "npc": "Ssynthi",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 14362,
+         "name": "Flower",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14364,
+         "name": "Scepter"
+        }
+       ],
+       "factions": [
+        {
+         "id": 415,
+         "name": "Temple of Solusek Ro",
+         "value": 15
+        },
+        {
+         "id": 416,
+         "name": "Shadowed Men",
+         "value": -15
+        }
+       ],
+       "exp": 1000,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish: the flower on the coffin gives the Scepter of Sorrow, with the right faction changes."
+   }
+  },
+  {
+   "id": "wiki:Vampire_Teeth",
+   "bucket": "MATCHED",
+   "title": "Vampire Teeth",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Vampire_Teeth",
+   "wiki_revision": 393552,
+   "start_zones": [
+    "mistmoore"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 32,
+   "min_level_text": "32+",
+   "classes": "Warrior, Paladin, Shadow Knight, Bard, Rogue, Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An avenging caitiff",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Butler Syncall",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Maid Issis",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Butler Syncalls Fang",
+     "db_ids": [
+      10178
+     ]
+    },
+    {
+     "name": "Maid Issis Fang",
+     "db_ids": [
+      10179
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Electrum-Bladed Wakizashi",
+     "db_ids": [
+      5408
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "mistmoore/an_avenging_caitiff.pl",
+     "npc": "an avenging caitiff",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 10179,
+         "name": "Maid Issis Fang",
+         "qty": 1
+        },
+        {
+         "id": 10178,
+         "name": "Butler Syncalls Fang",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5408,
+         "name": "Electrum-Bladed Wakizashi"
+        }
+       ],
+       "factions": [],
+       "exp": 5000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Both fangs can be obtained and give the Electrum-Bladed Wakizashi; the caitiff only fails to leave after the hand-in."
+   }
+  },
+  {
+   "id": "repo:mistmoore/Eirod_Haerod",
+   "bucket": "REPO_ONLY",
+   "title": "Eirod Haerod (mistmoore)",
+   "script": "mistmoore/Eirod_Haerod.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 21974,
+     "name": "Sealed War Documents"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 59086,
+     "name": "Eirod_Haerod",
+     "level": 33,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 37,
+     "requires": [
+      {
+       "id": 21972,
+       "name": "Symbol of the Brotherhood",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 41,
+     "requires": [
+      {
+       "id": 21973,
+       "name": "Brownie Torso",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 21974,
+       "name": "Sealed War Documents"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Side step of the Charm of the Brotherhood quest from a later expansion; it can't be done here because Eirod Haerod never spawns."
+   },
+   "chain_links": [
+    {
+     "item_id": 21974,
+     "to": "neriakb/Firon_Dernkal.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:mistmoore/Nate",
+   "bucket": "REPO_ONLY",
+   "title": "Nate (mistmoore)",
+   "script": "mistmoore/Nate.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Halloween trick-or-treat script for an NPC that doesn't exist in the database; safe to remove."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Call_of_Flame_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Earthen_Boots_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Incandescent_Mask_quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lord_Grimlot's_Love",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "southkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lupine_Claw_Gauntlets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tempi",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriaka"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tompi",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriaka"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:ShadowBound_Armor_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "mistmoore/Ssynthi.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "mistmoore/Black_Dire.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Visiting_Priestess",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "najena"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Weeping_Wand_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Werewolf_Skin_Cloak_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "mistmoore/Black_Dire.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Black Dire",
+   "npcs": [
+    {
+     "id": 59129,
+     "name": "Black_Dire",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "will not join"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.get_entity_list": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "mistmoore/Eirod_Haerod.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Eirod Haerod",
+   "npcs": [
+    {
+     "id": 59086,
+     "name": "Eirod_Haerod",
+     "level": 33,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 36
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "documents",
+    "from the Indigo Brotherhood",
+    "missing",
+    "urgent matters",
+    "war scripts"
+   ],
+   "refs": {
+    "item_ids": [
+     21972,
+     21973,
+     21974
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::delglobal": 1,
+    "quest::say": 10,
+    "quest::setglobal": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/Mynthi_Davissi.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Mynthi Davissi",
+   "npcs": [
+    {
+     "id": 59150,
+     "name": "Mynthi_Davissi",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/Nate.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Nate",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "trick or treat"
+   ],
+   "refs": {
+    "item_ids": [
+     84083,
+     84091,
+     84092,
+     84093
+    ]
+   },
+   "api_calls": {
+    "quest::ChooseRandom": 1,
+    "quest::say": 1,
+    "quest::settimer": 1,
+    "quest::shout": 1,
+    "quest::summonitem": 1,
+    "quest::updatetaskactivity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/Ssynthi.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ssynthi",
+   "npcs": [
+    {
+     "id": 59154,
+     "name": "Ssynthi",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "service",
+    "warder of ro"
+   ],
+   "refs": {
+    "faction_ids": [
+     415,
+     416
+    ],
+    "item_ids": [
+     14362,
+     14364
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "ShadowBound_Armor_Quests",
+    "Solusek's_Flower"
+   ]
+  },
+  {
+   "path": "mistmoore/a_Mistmoore_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Mistmoore Guard",
+   "npcs": [
+    {
+     "id": 59017,
+     "name": "a_Mistmoore_guard",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_cloaked_dhampyre.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a cloaked dhampyre",
+   "npcs": [
+    {
+     "id": 59102,
+     "name": "a_cloaked_dhampyre",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_ass-t_librarian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark ass-t librarian",
+   "npcs": [
+    {
+     "id": 59093,
+     "name": "a_dark_ass`t_librarian",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59130,
+     "name": "a_dark_ass`t_librarian",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_elf_noble.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark elf noble",
+   "npcs": [
+    {
+     "id": 59046,
+     "name": "a_dark_elf_noble",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_librarian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark librarian",
+   "npcs": [
+    {
+     "id": 59019,
+     "name": "a_dark_librarian",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_offerer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark offerer",
+   "npcs": [
+    {
+     "id": 59005,
+     "name": "a_dark_offerer",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59011,
+     "name": "a_dark_offerer",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59088,
+     "name": "a_dark_offerer",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_ritualist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark ritualist",
+   "npcs": [
+    {
+     "id": 59025,
+     "name": "a_dark_ritualist",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59038,
+     "name": "a_dark_ritualist",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59091,
+     "name": "a_dark_ritualist",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_dark_sacrificer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dark sacrificer",
+   "npcs": [
+    {
+     "id": 59004,
+     "name": "a_dark_sacrificer",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59013,
+     "name": "a_dark_sacrificer",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59090,
+     "name": "a_dark_sacrificer",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_deathly_harbinger.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a deathly harbinger",
+   "npcs": [
+    {
+     "id": 59009,
+     "name": "a_deathly_harbinger",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59024,
+     "name": "a_deathly_harbinger",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59122,
+     "name": "a_deathly_harbinger",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_deathly_herald.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a deathly herald",
+   "npcs": [
+    {
+     "id": 59012,
+     "name": "a_deathly_herald",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59018,
+     "name": "a_deathly_herald",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59021,
+     "name": "a_deathly_herald",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_deathly_usher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a deathly usher",
+   "npcs": [
+    {
+     "id": 59000,
+     "name": "a_deathly_usher",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59001,
+     "name": "a_deathly_usher",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59002,
+     "name": "a_deathly_usher",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_fallen_noble.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a fallen noble",
+   "npcs": [
+    {
+     "id": 59040,
+     "name": "a_fallen_noble",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59112,
+     "name": "a_fallen_noble",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_ghastish_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ghastish ancille",
+   "npcs": [
+    {
+     "id": 59049,
+     "name": "a_ghastish_ancille",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59068,
+     "name": "a_ghastish_ancille",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59079,
+     "name": "a_ghastish_ancille",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_ghostly_ancillle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ghostly ancillle",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_ghoulish_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a ghoulish ancille",
+   "npcs": [
+    {
+     "id": 59051,
+     "name": "a_ghoulish_ancille",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59052,
+     "name": "a_ghoulish_ancille",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59123,
+     "name": "a_ghoulish_ancille",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_aegis.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed aegis",
+   "npcs": [
+    {
+     "id": 59044,
+     "name": "a_glyphed_aegis",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59135,
+     "name": "a_glyphed_aegis",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_custodian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed custodian",
+   "npcs": [
+    {
+     "id": 59146,
+     "name": "a_glyphed_custodian",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed familiar",
+   "npcs": [
+    {
+     "id": 59070,
+     "name": "a_glyphed_familiar",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59094,
+     "name": "a_glyphed_familiar",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59095,
+     "name": "a_glyphed_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59125,
+     "name": "a_glyphed_familiar",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59138,
+     "name": "a_glyphed_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59148,
+     "name": "a_glyphed_familiar",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_forbidder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed forbidder",
+   "npcs": [
+    {
+     "id": 59056,
+     "name": "a_glyphed_forbidder",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_ghoul.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed ghoul",
+   "npcs": [
+    {
+     "id": 59133,
+     "name": "a_glyphed_ghoul",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed guard",
+   "npcs": [
+    {
+     "id": 59042,
+     "name": "a_glyphed_guard",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59045,
+     "name": "a_glyphed_guard",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59077,
+     "name": "a_glyphed_guard",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_sentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed sentry",
+   "npcs": [
+    {
+     "id": 59041,
+     "name": "a_glyphed_sentry",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59043,
+     "name": "a_glyphed_sentry",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59048,
+     "name": "a_glyphed_sentry",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59098,
+     "name": "a_glyphed_sentry",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59099,
+     "name": "a_glyphed_sentry",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_glyphed_warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a glyphed warder",
+   "npcs": [
+    {
+     "id": 59139,
+     "name": "a_glyphed_warder",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_gypsy_ambassador.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gypsy ambassador",
+   "npcs": [
+    {
+     "id": 59008,
+     "name": "a_gypsy_ambassador",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59092,
+     "name": "a_gypsy_ambassador",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_gypsy_dancer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gypsy dancer",
+   "npcs": [
+    {
+     "id": 59084,
+     "name": "a_gypsy_dancer",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59144,
+     "name": "a_gypsy_dancer",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_gypsy_musician.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gypsy musician",
+   "npcs": [
+    {
+     "id": 59015,
+     "name": "a_gypsy_musician",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59016,
+     "name": "a_gypsy_musician",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59145,
+     "name": "a_gypsy_musician",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_hemo_enologist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a hemo enologist",
+   "npcs": [
+    {
+     "id": 59087,
+     "name": "a_hemo_enologist",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59147,
+     "name": "a_hemo_enologist",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_negotiator.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a negotiator",
+   "npcs": [
+    {
+     "id": 59054,
+     "name": "a_negotiator",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59117,
+     "name": "a_negotiator",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_pledge_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pledge familiar",
+   "npcs": [
+    {
+     "id": 59027,
+     "name": "a_pledge_familiar",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59029,
+     "name": "a_pledge_familiar",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59030,
+     "name": "a_pledge_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59032,
+     "name": "a_pledge_familiar",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59036,
+     "name": "a_pledge_familiar",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59058,
+     "name": "a_pledge_familiar",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59061,
+     "name": "a_pledge_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59067,
+     "name": "a_pledge_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59074,
+     "name": "a_pledge_familiar",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59124,
+     "name": "a_pledge_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_shadowy_sage.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadowy sage",
+   "npcs": [
+    {
+     "id": 59006,
+     "name": "a_shadowy_sage",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59014,
+     "name": "a_shadowy_sage",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59120,
+     "name": "a_shadowy_sage",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_shadowy_scribe.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadowy scribe",
+   "npcs": [
+    {
+     "id": 59003,
+     "name": "a_shadowy_scribe",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59022,
+     "name": "a_shadowy_scribe",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59039,
+     "name": "a_shadowy_scribe",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_shadowy_scrivener.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shadowy scrivener",
+   "npcs": [
+    {
+     "id": 59007,
+     "name": "a_shadowy_scrivener",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59010,
+     "name": "a_shadowy_scrivener",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59023,
+     "name": "a_shadowy_scrivener",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_soul_inveigling.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a soul inveigling",
+   "npcs": [
+    {
+     "id": 59105,
+     "name": "a_soul_inveigling",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_soul_seductress.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a soul seductress",
+   "npcs": [
+    {
+     "id": 59100,
+     "name": "a_soul_seductress",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59127,
+     "name": "a_soul_seductress",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_soul_temptress.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a soul temptress",
+   "npcs": [
+    {
+     "id": 59110,
+     "name": "a_soul_temptress",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59137,
+     "name": "a_soul_temptress",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_spectral_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a spectral ancille",
+   "npcs": [
+    {
+     "id": 59053,
+     "name": "a_spectral_ancille",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_spiritish_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a spiritish ancille",
+   "npcs": [
+    {
+     "id": 59114,
+     "name": "a_spiritish_ancille",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_thought_corruptor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a thought corruptor",
+   "npcs": [
+    {
+     "id": 59149,
+     "name": "a_thought_corruptor",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_thought_defiler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a thought defiler",
+   "npcs": [
+    {
+     "id": 59104,
+     "name": "a_thought_defiler",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59128,
+     "name": "a_thought_defiler",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_thought_spoiler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a thought spoiler",
+   "npcs": [
+    {
+     "id": 59109,
+     "name": "a_thought_spoiler",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59131,
+     "name": "a_thought_spoiler",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_vampiric_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a vampiric ancille",
+   "npcs": [
+    {
+     "id": 59065,
+     "name": "a_vampiric_ancille",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59119,
+     "name": "a_vampiric_ancille",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_wightish_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a wightish ancille",
+   "npcs": [
+    {
+     "id": 59050,
+     "name": "a_wightish_ancille",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59118,
+     "name": "a_wightish_ancille",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_will_pillager.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a will pillager",
+   "npcs": [
+    {
+     "id": 59101,
+     "name": "a_will_pillager",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59134,
+     "name": "a_will_pillager",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59141,
+     "name": "a_will_pillager",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_will_ravisher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a will ravisher",
+   "npcs": [
+    {
+     "id": 59108,
+     "name": "a_will_ravisher",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_will_sapper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a will sapper",
+   "npcs": [
+    {
+     "id": 59037,
+     "name": "a_will_sapper",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59106,
+     "name": "a_will_sapper",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59107,
+     "name": "a_will_sapper",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/a_wraithish_ancille.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a wraithish ancille",
+   "npcs": [
+    {
+     "id": 59069,
+     "name": "a_wraithish_ancille",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/an_advisor.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "an advisor",
+   "npcs": [
+    {
+     "id": 59055,
+     "name": "an_advisor",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     59129
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/an_ancille_cook.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an ancille cook",
+   "npcs": [
+    {
+     "id": 59082,
+     "name": "an_ancille_cook",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59103,
+     "name": "an_ancille_cook",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "mistmoore/an_avenging_caitiff.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an avenging caitiff",
+   "npcs": [
+    {
+     "id": 59020,
+     "name": "an_avenging_caitiff",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 17
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 32
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "electrum-bladed wakizashi",
+    "father",
+    "hail",
+    "mother"
+   ],
+   "refs": {
+    "item_ids": [
+     5408,
+     10178,
+     10179
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Vampire_Teeth"
+   ]
+  },
+  {
+   "path": "mistmoore/an_initiate_familiar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an initiate familiar",
+   "npcs": [
+    {
+     "id": 59028,
+     "name": "an_initiate_familiar",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59031,
+     "name": "an_initiate_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59034,
+     "name": "an_initiate_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59035,
+     "name": "an_initiate_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59059,
+     "name": "an_initiate_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59060,
+     "name": "an_initiate_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59071,
+     "name": "an_initiate_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59075,
+     "name": "an_initiate_familiar",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 59132,
+     "name": "an_initiate_familiar",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

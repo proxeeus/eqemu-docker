@@ -1,0 +1,517 @@
+{
+ "zone": "halas",
+ "part": 3,
+ "quests": [
+  {
+   "id": "repo:halas/Marton_Stringsinger",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them.",
+   "verified": [
+    "Marton_Stringsinger (npc 29077) spawns: spawn2 14498, chance 100",
+    "'deliver to qeynos' gives Bardic Letter (Qeynos) 18153: line 10",
+    "Tralyn_Marsinger (npc 1132) spawns: spawn2 15079",
+    "18153 -> up to 12 gold, 100 exp, five factions: Tralyn_Marsinger.lua:24-34; his '(18153 or 18154)' is just 18153 in Lua, the letter Marton gives",
+    "Tralyn returns other items: line 37",
+    "The whole quest is judged under wiki:Going_Postal"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "He asks 'Will you [deliver] mail to [Qeynos] for me?', but the wiki's answer, 'I will deliver mail to Qeynos', hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Qeynos' alone get no reply.",
+     "cites": [
+      "content/quests/halas/Marton_Stringsinger.lua:4",
+      "content/quests/halas/Marton_Stringsinger.lua:7",
+      "content/quests/halas/Marton_Stringsinger.lua:8",
+      "wiki:Going_Postal"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test for the delivery before 'mail': put this branch right after the hail branch and remove the old one on lines 8 to 10.",
+     "file": "content/quests/halas/Marton_Stringsinger.lua",
+     "code": "elseif(e.message:findi(\"deliver\") or e.message:findi(\"qeynos\")) then\n\te.self:Say(\"Take this letter to Tralyn Marsinger in Qeynos. You can find him at the bard guild hall. I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18153);\nelseif(e.message:findi(\"mail\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Rollian_Galothar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Later era: Northern Wolf newbie armor and sword for barbarian warriors. All of it works. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "Rollian_Galothar (npc 29078) spawns: spawn2 14499, chance 100",
+    "Each step is named in the text before it: training, armor, the seven pieces, task",
+    "Kit 55095 and molds 55111-55117 are given: lines 13-41",
+    "Recipes 8598 and 8501-8506 (kit 55095) match his component lists; recipes 8507-8513 (forge, no fail) make the armor 55096-55102",
+    "All components have working drops",
+    "2x 27421 + 2x 13058 -> sword 55103, 5000 exp, four factions: lines 49-56",
+    "Wrong items are returned: line 58",
+    "Era: the wiki marks Perfect Gnoll Skin, the item for the sword, 'not classic'"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks Perfect Gnoll Skin 'not classic' and has no page for Rollian, the armor or the sword.",
+     "cites": [
+      "wiki:Perfect_Gnoll_Skin",
+      "content/quests/halas/Rollian_Galothar.pl:49"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "There is no class or race check, so anyone can take the kit, the molds and 5000 experience. Only barbarian warriors can wear the rewards.",
+     "cites": [
+      "content/quests/halas/Rollian_Galothar.pl:49",
+      "items:55103"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete content/quests/halas/Rollian_Galothar.pl if the later newbie armor isn't wanted. He then keeps his place as a plain NPC.",
+     "file": "content/quests/halas/Rollian_Galothar.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Goblin_Caster_Necklace",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "The quest can be finished with Shattered Caster Beads, as Shamus takes a necklace 'in any condition'. Intact Caster Beads drop nowhere, so the Gavel of Justice can't be earned.",
+   "verified": [
+    "Shamus_Felligan (npc 29060) spawns: spawn2 14481, chance 100",
+    "ice_goblin_caster (npc 30012) spawns at 31 points in everfrost, e.g. spawn2 124",
+    "Shattered Caster Beads 13968 drop at 11%: loottable 87415, lootdrop 87834",
+    "13968 -> a random shaman spell, 1600 exp, five factions: lines 15-24",
+    "13969 -> Gavel of Justice 6028, 1 platinum, 6400 exp: lines 25-35, but 13969 has no source at all",
+    "Wrong items are returned: line 37"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Caster Beads 13969 have no source: no drop, merchant, recipe or script. They are the only way to the Gavel of Justice. The wiki has them drop from the goblin casters.",
+     "cites": [
+      "items:13969",
+      "items:6028",
+      "lootdrop_entries:87834/13968",
+      "wiki:Caster_Beads"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better. The script checks nothing, neither in the dialogue nor at the hand-in.",
+     "cites": [
+      "content/quests/halas/Shamus_Felligan.lua:3",
+      "content/quests/halas/Shamus_Felligan.lua:15",
+      "wiki:Goblin_Caster_Necklace"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "For the shattered beads the wiki also mentions coin (amount not given); the script gives none. The reply there differs too.",
+     "cites": [
+      "content/quests/halas/Shamus_Felligan.lua:16",
+      "wiki:Goblin_Caster_Necklace"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Gavel also fits the range slot; here it is primary and secondary only.",
+     "cites": [
+      "items:6028",
+      "wiki:Gavel_of_Justice"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the ice goblin casters drop Caster Beads. The wiki says one for every ten shattered ones; weight 5 next to the 50 of the shattered beads gives that, about 1% per caster.",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (87834, 13969, 1, 0, 5, 1);"
+    },
+    {
+     "text": "Ask for amiable (4) or better: lines 8, 15 and 25 as below. Shamus' own primary faction is Shamen of Justice. What he says to others is unknown; without a reply he just returns the beads.",
+     "file": "content/quests/halas/Shamus_Felligan.lua",
+     "code": "elseif(e.message:findi(\"hunt the goblin casters\") and e.other:GetFaction(e.self) < 5) then\n\nif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13968})) then\n\nelseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13969})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lion_Meat_Shipment_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Can be finished, but Misla's step is wrong: Einhorst hands out the shipment himself, and Misla gives the Lion Delight, the quest's reward, for free.",
+   "verified": [
+    "Teria_O`Danos (npc 29035) spawns: spawn2 14456; her text leads to [pick up the lion meat shipment for Halas]",
+    "Einhorst_McMannus (npc 12091) spawns: spawn2 7985; the phrase gives Lion Meat Shipment 13961: line 19",
+    "Misla_McMannus (npc 12094) spawns: spawn2 7988",
+    "13961 -> Lion Delight 12221, 3 gold, 1000 exp: Teria_O-Danos.lua:18-26",
+    "Factions 328, 320 and 327 better, as on the wiki: lines 22-24",
+    "Teria returns wrong items: line 28",
+    "Lion Delight is also what Iceberg takes in the Langseax Quest: everfrost/Iceberg.lua:28"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Misla gives Lion Delight 12221 to anyone who says 'lion roast', so the reward needs no delivery. She calls it the lion roast for Halas.",
+     "cites": [
+      "content/quests/qey2hh1/Misla_McMannus.lua:2",
+      "content/quests/qey2hh1/Misla_McMannus.lua:4",
+      "items:12221"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The wiki's step at Misla is missing. She has no answer to the hail or to 'lion meat shipment'; Einhorst gives the shipment himself and never sends the player to her.",
+     "cites": [
+      "content/quests/qey2hh1/Misla_McMannus.lua:1",
+      "content/quests/qey2hh1/Einhorst_McMannus.lua:17",
+      "content/quests/qey2hh1/Einhorst_McMannus.lua:19",
+      "wiki:Lion_Meat_Shipment_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Misla hand over the shipment in place of the Lion Delight. Text from the wiki.",
+     "file": "content/quests/qey2hh1/Misla_McMannus.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello. You look a mite scrawny. You should purchase some fishcakes. They will add muscle to your frame.\");\n\telseif(e.message:findi(\"lion meat\")) then\n\t\te.self:Say(\"Very well, then. Here you go. Be sure to deliver this to Teria O'Danos. She will be one of the first people you meet in Halas.\");\n\t\te.other:SummonItem(13961); -- Lion Meat Shipment\n\tend\nend"
+    },
+    {
+     "text": "Einhorst: send the player to Misla in place of giving the item (lines 18-19). Text from the wiki; its 'Here you go' line is left out, since the wiki has the item come from Misla.",
+     "file": "content/quests/qey2hh1/Einhorst_McMannus.lua",
+     "code": "e.self:Say(\"That would be splendid! Go to Misla and tell her you will deliver the [lion meat] to Halas. She will instruct you. Thank you, my friend.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Vengeful_Musicians",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works from the greeting to Garsen's Brewing List.",
+   "verified": [
+    "Thadres_Thyme (npc 29013) spawns: spawn2 14434; journey, brother, diary and pages all answer",
+    "vengeful_composer (30101), lyricist (30121) and soloist (30047) share spawn2 447 in everfrost, about 1/3 each, 10 minutes; grid 206 exists",
+    "Pages 18136, 18137 and 18138 drop 100%, one from each",
+    "18136 + 18137 + 18138 -> Garsen's Brewing List 18139, 2000 exp: lines 26-30",
+    "The texts DTDpg74, DTDpg75, DTDpg76 and Brewlist are in books",
+    "Wrong or single pages are returned: line 32"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "With fewer than three pages the wiki has her say 'Thank you very much. Now, please help me find all three missing pages.' Here she only gives them back.",
+     "cites": [
+      "content/quests/halas/Thadres_Thyme.lua:32",
+      "wiki:The_Vengeful_Musicians"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Disease_Cures",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works: two wooly fungus for Cure Disease.",
+   "verified": [
+    "Waltor_Felligan (npc 29058) spawns: spawn2 14479; his hail names the keyword",
+    "'cure disease' answers for indifferent or better: lines 4-6",
+    "Wooly Fungus 13967 drops at 80% from wooly spiderlings in everfrost",
+    "2x 13967, each in its own slot -> spell 213 Cure Disease on the player: lines 43-44",
+    "He is a shaman guildmaster (class 29), so he has mana, and NPCs may cast helpful spells on players (server/zone/spells.cpp:4467)",
+    "Wrong items and extra coin are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply is made up, as the script says. The wiki has 'The scales have been balanced and the Tribunal has spoken. Yer body shall be saved.'",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:46",
+      "wiki:Disease_Cures"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Poison_Cures",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works: mammoth steaks for Cure Poison.",
+   "verified": [
+    "Waltor_Felligan (npc 29058) spawns: spawn2 14479; his hail names the keyword",
+    "'cure poison' answers for indifferent or better: lines 4, 9-10",
+    "Mammoth Steaks 13445: recipe 1073 from Mammoth Meat 13407 (33% from everfrost mammoths), Spices 13425 and Jug of Sauces 13427, both sold by merchants that spawn",
+    "13445 -> spell 203 Cure Poison on the player: lines 39-40",
+    "He is a shaman guildmaster (class 29), so he has mana, and NPCs may cast helpful spells on players (server/zone/spells.cpp:4467)",
+    "Wrong items are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply is made up, as the script says. The wiki has 'The scales have been balanced and the Tribunal has spoken. Yer body shall be saved.'",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:42",
+      "wiki:Poison_Cures"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Tribunal_Healing",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: 10 gold for a heal.",
+   "verified": [
+    "Waltor_Felligan (npc 29058) spawns: spawn2 14479; his hail names the keyword",
+    "'bind wounds' answers for indifferent or better: lines 4, 7-8",
+    "10 gold -> spell 17 Light Healing on the player, with the wiki's text: lines 35-38",
+    "He is a shaman guildmaster (class 29), so he has mana, and NPCs may cast helpful spells on players (server/zone/spells.cpp:4467)",
+    "A smaller amount or the change is given back: content/lua_modules/items.lua:40-72, line 48 of the script"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Wooly_Fungus_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works from the jar to the spell and 9 gold, but two of the five factions are the wrong ones and indifferent players may do it.",
+   "verified": [
+    "Waltor_Felligan (npc 29058) spawns: spawn2 14479; his hail names the keyword",
+    "'assist in gathering fungus' gives Empty Jar 17946 (8 slots): line 13",
+    "Wooly Fungus 13967 drops at 80% from wooly spiderlings in everfrost",
+    "Recipe 8605: 8x 13967 in 17946 -> Jar of Fungus 13966, no fail",
+    "13966 -> one of six shaman spells, 9 gold, 50 exp: lines 24-34",
+    "327 and 328 better, 223 worse, as on the wiki: lines 27-29",
+    "Wrong items are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 244 Ebon Mask, which no NPC has. The used one is 5008 Hall of the Ebon Mask, as in Shamus Felligan's script.",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:31",
+      "faction_list:244",
+      "faction_list:5008",
+      "content/quests/halas/Shamus_Felligan.lua:23"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, 336, which the other shamans of this guild lower.",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:30",
+      "faction_list:336",
+      "content/quests/halas/Shamus_Felligan.lua:22",
+      "wiki:Wooly_Fungus_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki refuses players who are indifferent or lower and asks for amiable with Shamen of Justice. The script lets indifferent players in, and the hand-in has no check.",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:4",
+      "content/quests/halas/Waltor_Felligan.lua:24",
+      "wiki:Wooly_Fungus_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists Endure Fire (15224) and Feet like Cat (15269) as rewards; they are not in the list here.",
+     "cites": [
+      "content/quests/halas/Waltor_Felligan.lua:25",
+      "items:15224",
+      "items:15269",
+      "wiki:Wooly_Fungus_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lines 30 and 31: lower the factions that are in use.",
+     "file": "content/quests/halas/Waltor_Felligan.lua",
+     "code": "e.other:Faction(336,-30);\t-- Coalition of Tradefolk Underground\ne.other:Faction(5008,-30);\t-- Hall of the Ebon Mask"
+    },
+    {
+     "text": "Ask for amiable (4) or better for the fungus only: line 11 becomes the two branches below (keep lines 12-13 under the first), and line 24 gets the same test. His own primary faction is Wolves of the North (320), so this measures that one and not Shamen of Justice.",
+     "file": "content/quests/halas/Waltor_Felligan.lua",
+     "code": "elseif(e.message:findi(\"assist in gathering fungus\") and e.other:GetFaction(e.self) < 5) then\n\t-- lines 12-13 as they are\nelseif(e.message:findi(\"assist in gathering fungus\")) then\n\te.self:Say(\"The scales o' the Shamans o' Justice dinnae tip in yer favor. Ye'd best flee while ye still have the chance.\");\n\n-- line 24\nif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13966})) then"
+    },
+    {
+     "text": "Optional: add the two missing spells on line 25.",
+     "file": "content/quests/halas/Waltor_Felligan.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(15203, 15270, 15271, 15275, 15036, 15075, 15224, 15269));"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Ysanna_MacGibbon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: a sketch for later rogue poisons. It can't be done, since the Shrieking Ahlspiess has no source. Remove lines 13-18 and 32-36.",
+   "verified": [
+    "Ysanna_MacGibbon (npc 29070) spawns: spawn2 14491, chance 100",
+    "Shrieking Ahlspiess 7507 -> Sluggish Sketch 24097: lines 32-36",
+    "7507 is in no lootdrop, merchant list, recipe or script",
+    "24097 is only used by recipes 2957 (Rage of Incapacitation 10283) and 7399 (Anger of Incapacitation 10282)",
+    "Era: these poisons use spells 2410 and 2409, and the client's spells end at 2010",
+    "Same series as the sketches of Lobal Postugger (akanon) and Expin (gfaydark), both judged later era",
+    "Her other hand-in, Patched Gnoll Fur Bundle, belongs to wiki:Gnoll_Fur"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Shrieking Ahlspiess can't be obtained, so the hand-in can never happen. The wiki has it drop from an abhorrent in the Plane of Hate; that NPC spawns here but doesn't carry it.",
+     "cites": [
+      "items:7507",
+      "content/quests/halas/Ysanna_MacGibbon.lua:32",
+      "npc_types:76001",
+      "wiki:Shrieking_Ahlspiess"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The sketch's poisons cast spells this client doesn't have.",
+     "cites": [
+      "items:10282",
+      "items:10283",
+      "tradeskill_recipe:2957",
+      "tradeskill_recipe:7399"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Nothing she says leads to 'dark assassin', the keyword that starts it.",
+     "cites": [
+      "content/quests/halas/Ysanna_MacGibbon.lua:13"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the 'dark assassin' and 'ahlspiess' replies (lines 13-18) and the Ahlspiess hand-in (lines 32-36). Keep the rest for Gnoll Fur.",
+     "file": "content/quests/halas/Ysanna_MacGibbon.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Halas)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Hetie only greets, and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Hetie_McDonald (npc 29038) spawns: spawn2 14459, chance 100; her script only answers the hail",
+    "No script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn is npc 14075",
+    "Bag of Bread Loaves 1838 drops at 22% in runnyeye (17 NPCs, all spawn)",
+    "Era: the wiki dates the quest to spring 2001"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Hetie's script has only a greeting: no offer and no hand-in. The no-drop bread comes back without a reward.",
+     "cites": [
+      "content/quests/halas/Hetie_McDonald.lua:1",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Halas)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Her other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for her dialogue.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:1839"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Hetie's script. Text, factions and coin are from the wiki. The wiki gives no faction amounts; these are its amounts for her muffin quest, which changes the same three. Exp: the wiki says about 1% at level 20, which is 11410 in the server's formula, doubled because Character:ExpMultiplier is 0.5. [can bake] has no answer until the muffin quest exists.",
+     "file": "content/quests/halas/Hetie_McDonald.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there, \" .. e.other:GetName() .. \". I'm afraid times are getting tough. The plague has hindered our ability to restock food, and I am finding myself running short on baked goods lately. Would you be [willing to help] me out?\");\n\telseif(e.message:findi(\"willing to help\")) then\n\t\te.self:Say(\"Excellent! There are two ways you can help me. If you [can bake] you can make me some muffins so I don't run out. Or you [can travel] a ways for me and pick up some bread.\");\n\telseif(e.message:findi(\"can travel\")) then\n\t\te.self:Say(\"Good! Now there is a man who lives in the plains to the south. He goes by Jarlen Meadowgreen. He is a respected baker and makes some good quality bread. Just let him know that you want a bag of bread loaves.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"Fresh bread! Thank you so much, I will put this on the shelves straightaway. Here is your payment as promised.\");\n\t\te.other:Ding();\n\t\te.other:Faction(328,2,0); -- Merchants of Halas\n\t\te.other:Faction(320,1,0); -- Wolves of the North\n\t\te.other:Faction(327,1,0); -- Shamen of Justice\n\t\te.other:AddEXP(22800);\n\t\te.other:GiveCash(0,0,0,math.random(1,3));\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

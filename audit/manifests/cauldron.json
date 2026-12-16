@@ -1,0 +1,1015 @@
+{
+ "zone": "cauldron",
+ "long_name": "Dagnor's Cauldron",
+ "zone_id": 70,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 10,
+  "scripts": 17,
+  "scripts_by_kind": {
+   "dialogue": 3,
+   "flavour": 9,
+   "handin": 5
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Poison_Sales",
+   "bucket": "MATCHED",
+   "title": "Poison Sales",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Poison_Sales",
+   "wiki_revision": 337226,
+   "start_zones": [
+    "cauldron"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": "Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Conium Darkblade",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cauldron"
+     ],
+     "wiki_zones": [
+      "cauldron"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A giant wasp",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Giant Wasp Venom Sac",
+     "db_ids": [
+      13260
+     ],
+     "qty": 3
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Giant Wasp Venom",
+     "db_ids": [
+      14024
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Giant Wasp Venom"
+   ],
+   "scripts": [
+    {
+     "path": "cauldron/Conium_Darkblade.pl",
+     "npc": "Conium Darkblade",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13260,
+         "name": "Giant Wasp Venom Sac",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 14032,
+         "name": "Regalis Poison"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 30
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost."
+   },
+   "npcs_not_in_database": [
+    "A giant wasp"
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Armor_of_the_Priest_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Chalice_of_Conquest_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "butcher"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cauldron/#Captain_Klunga.lua",
+    "cauldron/Ghilanbiddle_Nylwadil.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Circlet_of_Mist_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Eye_of_Stormhammer",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cauldron/Elmion_Hendrys.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Magician_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakerathe"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "cauldron/Jinalis_Andir.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rat_Ear_Pie_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeytoqrg"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cauldron/Conium_Darkblade.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Scouts_Leggings",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cauldron/Elmion_Hendrys.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tarton's_Wheel",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Sword_of_Nobility",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cauldron/#Llara.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "cauldron/#Bilge_Farfathom.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Bilge Farfathom",
+   "npcs": [
+    {
+     "id": 70059,
+     "name": "#Bilge_Farfathom",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 4
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/#Captain_Klunga.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Klunga",
+   "npcs": [
+    {
+     "id": 70070,
+     "name": "#Captain_Klunga",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     12274,
+     12278
+    ]
+   },
+   "api_calls": {
+    "eq.create_ground_object": 1,
+    "eq.move_to": 1,
+    "eq.set_anim": 2,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Chalice_of_Conquest_Quest"
+   ]
+  },
+  {
+   "path": "cauldron/#Llara.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Llara",
+   "npcs": [
+    {
+     "id": 70043,
+     "name": "#Llara",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 49
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "amstaf",
+    "kanthuk",
+    "learn",
+    "ruathey",
+    "see",
+    "unusual"
+   ],
+   "refs": {
+    "item_ids": [
+     2414,
+     2417
+    ]
+   },
+   "api_calls": {
+    "quest::say": 7,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Sword_of_Nobility"
+   ]
+  },
+  {
+   "path": "cauldron/#a_cauldron_rat.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a cauldron rat",
+   "npcs": [
+    {
+     "id": 70063,
+     "name": "#a_cauldron_rat",
+     "level": 5,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     6
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/#a_goblin_mariner.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin mariner",
+   "npcs": [
+    {
+     "id": 70004,
+     "name": "#a_goblin_mariner",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     5
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/#an_undertow_skeleton.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an undertow skeleton",
+   "npcs": [
+    {
+     "id": 70062,
+     "name": "#an_undertow_skeleton",
+     "level": 13,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     6
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/#aqua_goblin_shaman.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "aqua goblin shaman",
+   "npcs": [
+    {
+     "id": 70061,
+     "name": "#aqua_goblin_shaman",
+     "level": 15,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     6
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/Conium_Darkblade.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Conium Darkblade",
+   "npcs": [
+    {
+     "id": 70002,
+     "name": "Conium_Darkblade",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "the one who once owned it",
+    "top of the world",
+    "wasp poison"
+   ],
+   "refs": {
+    "item_ids": [
+     12366,
+     13260,
+     14032,
+     18955
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 6,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Poison_Sales",
+    "Rogue_Redemption"
+   ]
+  },
+  {
+   "path": "cauldron/Elmion_Hendrys.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Elmion Hendrys",
+   "npcs": [
+    {
+     "id": 70005,
+     "name": "Elmion_Hendrys",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 16
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 20
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "faldor hendrys",
+    "hail",
+    "wounded by the beast"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Eye_of_Stormhammer",
+    "Scouts_Leggings"
+   ]
+  },
+  {
+   "path": "cauldron/Ghilanbiddle_Nylwadil.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ghilanbiddle Nylwadil",
+   "npcs": [
+    {
+     "id": 70007,
+     "name": "Ghilanbiddle_Nylwadil",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 38
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 43
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 49
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "chalice of conquest",
+    "hail",
+    "lost soul",
+    "raise klunga"
+   ],
+   "refs": {
+    "faction_ids": [
+     238,
+     239,
+     245,
+     255,
+     333
+    ],
+    "item_ids": [
+     12280,
+     18946
+    ],
+    "npc_ids": [
+     70005,
+     70070
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 1,
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Chalice_of_Conquest_Quest"
+   ]
+  },
+  {
+   "path": "cauldron/Grimpl_Rustedcog.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Grimpl Rustedcog",
+   "npcs": [
+    {
+     "id": 70022,
+     "name": "Grimpl_Rustedcog",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 70050,
+     "name": "Grimpl_Rustedcog",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 70052,
+     "name": "Grimpl_Rustedcog",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/Jinalis_Andir.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jinalis Andir",
+   "npcs": [
+    {
+     "id": 70028,
+     "name": "Jinalis_Andir",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     11569,
+     28006,
+     28040,
+     28041
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Magician_Epic_Quest"
+   ]
+  },
+  {
+   "path": "cauldron/Nyrien_Lyrdarniel.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Nyrien Lyrdarniel",
+   "npcs": [
+    {
+     "id": 70006,
+     "name": "Nyrien_Lyrdarniel",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 15
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 19
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "healed"
+   ],
+   "refs": {
+    "npc_ids": [
+     70007
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/Sigan_Ilbirkun.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Sigan Ilbirkun",
+   "npcs": [
+    {
+     "id": 70008,
+     "name": "Sigan_Ilbirkun",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "escort",
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     70007
+    ]
+   },
+   "api_calls": {
+    "eq.move_to": 1,
+    "eq.signal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/Treanik_Ireblade.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Treanik Ireblade",
+   "npcs": [
+    {
+     "id": 70032,
+     "name": "Treanik_Ireblade",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/an_aqua_goblin_mariner.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an aqua goblin mariner",
+   "npcs": [
+    {
+     "id": 70060,
+     "name": "an_aqua_goblin_mariner",
+     "level": 14,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     6
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "cauldron/an_orc_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc scout",
+   "npcs": [
+    {
+     "id": 70010,
+     "name": "an_orc_scout",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 70011,
+     "name": "an_orc_scout",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 70042,
+     "name": "an_orc_scout",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

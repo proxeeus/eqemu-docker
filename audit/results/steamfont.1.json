@@ -1,0 +1,106 @@
+{"zone": "steamfont", "part": 1,
+ "quests": [
+  {"id": "repo:steamfont/#Biddliss_Sperandu", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "EPIC", "CROSS_ZONE:lakerathe"],
+   "summary": "Later era: a step of the Necromancer Epic 1.5 (Soulwhisper). It can't be started or finished here and can be removed.",
+   "verified": [
+    "#Biddliss_Sperandu (npc 56181) spawns: spawn2 223886, chance 100",
+    "Era: the script's own header says Epic 1.5, and Kazen_Fecae.pl:84 sends the player on to the Plane of Knowledge",
+    "Note 9831 comes only from Kazen_Fecae.pl:67, for Piece of the Staff 20612, which has no source",
+    "The satchel 9579 is in no recipe and Sealed Ore Satchel 27982 has no source",
+    "Wrong items are returned: line 22"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Neither hand-in can be done: the Note to Biddliss and the Sealed Ore Satchel can't be obtained.",
+     "cites": ["items:9831", "items:27982", "content/quests/lakerathe/Kazen_Fecae.pl:67", "content/quests/steamfont/#Biddliss_Sperandu.pl:11", "content/quests/steamfont/#Biddliss_Sperandu.pl:15"]},
+    {"category": "Script", "severity": "cosmetic", "text": "quest::depop() after the last hand-in would switch his spawn point off until the zone restarts.",
+     "cites": ["content/quests/steamfont/#Biddliss_Sperandu.pl:18", "spawn2:223886"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the script and his spawn point.", "file": "content/quests/steamfont/#Biddliss_Sperandu.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 223886 AND spawngroupID = 241847;"}]},
+
+  {"id": "wiki:The_Telescope", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:runnyeye"],
+   "summary": "The lens can be found and gives the staff, but there is no faction check and wrong items are kept.",
+   "verified": [
+    "Brona_Frugrin (npc 56114) spawns: spawn2 7280, chance 100",
+    "Hail, duties, evil eyes lead to each other: Brona_Frugrin.pl:5-13",
+    "Evil Eye Lens 10170: 8.8% from an_Evil_Eye_prisoner (11023, 11024, 11100, 11126); one always stands at each of spawn2 10496 and 10497",
+    "10170 -> Staff of the Observers 10171 + 100 experience: Brona_Frugrin.pl:17-20",
+    "Staff stats, classes and Sentinel (spell 299) match the wiki",
+    "Factions 333 and 245 get better, as on the wiki",
+    "Runnyeye has no doors that could lock the prisoners away"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Wrong items, and extra items given with the lens, are kept: EVENT_ITEM has no return_items.",
+     "cites": ["content/quests/steamfont/Brona_Frugrin.pl:16"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki needs indifferent or better. Brona checks nothing, and since she has no primary faction, $faction would always be 5.",
+     "cites": ["content/quests/steamfont/Brona_Frugrin.pl:17", "npc_faction:1395", "server/zone/client.cpp:8173", "wiki:The_Telescope"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Borxx isn't in the database. The wiki lists her for Runnyeye before its 2001 revamp. This server has the revamp's Evil Eye prisoner, who also drops the lens on the wiki.",
+     "cites": ["wiki:Borxx", "wiki:Runnyeye", "wiki:An_Evil_Eye_prisoner", "npc_types:11023"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Brona's text leaves out the rumor about Borxx on Antonica, so nothing tells the player where to look.",
+     "cites": ["content/quests/steamfont/Brona_Frugrin.pl:12", "wiki:The_Telescope"]}],
+   "fixes": [
+    {"text": "Replace EVENT_ITEM. The wiki doesn't name the faction; Eldritch Collective (245) is taken because she promises its reward. Below indifferent the lens comes back.",
+     "file": "content/quests/steamfont/Brona_Frugrin.pl",
+     "code": "sub EVENT_ITEM {\n  my $standing = $client->GetFactionLevel($client->CharacterID(), $npc->GetNPCTypeID(), $client->GetRace(), $client->GetClass(), $client->GetDeity(), 245, $npc);\n  if ($standing <= 5 && plugin::check_handin(\\%itemcount, 10170 => 1)) {\n    # lines 18 to 22 stay\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "repo:steamfont/Ennixy_Frennor", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:lfaydark", "CROSS_ZONE:akanon"],
+   "summary": "Both of her steps work: she calls Crusader Swiftmoon for wiki:Innoruuk_Symbol_Quests and gives the wormwood for wiki:Bertoxxulous_Symbol_Quests.",
+   "verified": [
+    "Ennixy_Frennor (npc 56131) spawns: spawn2 7296, chance 100",
+    "Dragoon_Szorn.pl:10 tells the player to say 'hate be my guide'",
+    "That spawns Crusader_Swiftmoon (npc 56150) 14 units from her; he leaves after an hour: Crusader_Swiftmoon.pl:6",
+    "Swiftmoon always drops Missing Teir`Dal Crate 19028 and his head 12498 (loottable 11188)",
+    "'wormwood' gives Sprig of Wormwood 10265: Ennixy_Frennor.pl:15; Evah Xokez asks for it at akanon/Evah_Xokez.lua:22",
+    "Wrong items are returned: line 21"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her answer about wormwood is rude here. On the wiki she praises her wormwood and offers a free sample.",
+     "cites": ["content/quests/steamfont/Ennixy_Frennor.pl:14", "wiki:Bertoxxulous_Symbol_Quests"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "On the wiki Swiftmoon walks in from the Lesser Faydark side in 5 to 8 minutes. Here he appears beside her at once.",
+     "cites": ["content/quests/steamfont/Ennixy_Frennor.pl:11", "wiki:Innoruuk_Symbol_Quests"]}],
+   "fixes": []},
+
+  {"id": "repo:steamfont/Metallurgist_Mirakzin", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be finished here and can be removed.",
+   "verified": [
+    "Metallurgist_Mirakzin (npc 56129) spawns: spawn2 7294, chance 100",
+    "Era: the ore drops only from NPCs of zone 226 (torgiran), expansion 5 in the zone table, and the client has no torgiran files",
+    "help and favor lead to the Sealed Sack 17711; recipe 8629 makes 63008 from 3x Pristine Ore Sample 63006",
+    "None of the 37 NPCs that drop 63006 spawns",
+    "Reward Encased Mnemonic Vapor 63049 casts spell 2202; the client's spells end at 2010"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Pristine Ore Sample 63006 can't be obtained, so the sack can't be filled.",
+     "cites": ["items:63006", "tradeskill_recipe:8629", "content/quests/steamfont/Metallurgist_Mirakzin.pl:18"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": ["content/quests/steamfont/Metallurgist_Mirakzin.pl:17"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the script and the spawn point.", "file": "content/quests/steamfont/Metallurgist_Mirakzin.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 7294 AND spawngroupID = 55314;"}]},
+
+  {"id": "repo:steamfont/a_female_rat", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:akanon"],
+   "summary": "The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing.",
+   "verified": [
+    "a_female_rat (npcs 56082, 56103) spawns: spawn2 7236 and 7269",
+    "Vial of Infectious Disease 10262 comes from akanon/Evah_Xokez.lua:20",
+    "'10262 == 1' run in Perl passes one empty item id, so check_handin always returns 0",
+    "steamfont/a_female_rat.pl is found before global/a_female_rat.pl, so the global script never runs",
+    "Evah takes the Empty Infectious Vial 10263: akanon/Evah_Xokez.lua:43",
+    "diseased_female_rat (npc 56148) exists and also spawns by itself at spawn2 7011"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "The hand-in test is '10262 == 1' instead of '10262 => 1' and never passes. The empty vial 10263 can't be obtained.",
+     "cites": ["content/quests/steamfont/a_female_rat.pl:4", "content/plugins/check_handin.pl:7", "items:10263"]},
+    {"category": "Script", "severity": "degrades", "text": "The vial and any other item are kept: there is no return_items.",
+     "cites": ["content/quests/steamfont/a_female_rat.pl:3"]},
+    {"category": "Script", "severity": "degrades", "text": "Once line 4 is corrected, quest::depop() switches the rat's spawn point off until the zone restarts. There are only two, so after two vials nobody can do the step.",
+     "cites": ["content/quests/steamfont/a_female_rat.pl:13", "spawn2:7236", "spawn2:7269", "server/zone/spawn2.cpp:357"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The diseased rat it spawns has no timer, so one more stays after each hand-in until it is killed.",
+     "cites": ["content/quests/steamfont/a_female_rat.pl:12", "npc_types:56148"]}],
+   "fixes": [
+    {"text": "Correct the test, keep the respawn and return other items.", "file": "content/quests/steamfont/a_female_rat.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 10262 => 1)) {\n    # lines 5 to 12 stay\n    quest::depop_withtimer();\n  }\n  else {\n    plugin::return_items(\\%itemcount);\n  }\n}"}]}],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "#Meldraths_Paige is left over from a GM event and always stands at (619, -1868). Her script never runs: the handler is 'Event_Say' instead of EVENT_SAY, and it calls $entitylist and quest:emote, which don't exist. Delete the script and spawn2 223885.",
+   "cites": ["content/quests/steamfont/#Meldraths_Paige.pl:3", "content/quests/steamfont/#Meldraths_Paige.pl:26", "npc_types:56177", "spawn2:223885"]},
+  {"category": "Grid", "severity": "cosmetic", "text": "The Cargo Clockwork's trip doesn't work. At hour 8 it starts grid 177, the path of the Minotaur Hero at the other end of the zone. No grid has the points (550, -830) and (90, -700) where Watchman Grep answers and the bandits spawn. Its quest is post-era (wiki:Cargo_Clockwork_(Quest)).",
+   "cites": ["content/quests/steamfont/Cargo_Clockwork.pl:18", "content/quests/steamfont/Cargo_Clockwork.pl:24", "content/quests/steamfont/Cargo_Clockwork.pl:28", "grid:56/177", "content/quests/steamfont/minotaur_slaver.pl:16"]},
+  {"category": "Script", "severity": "cosmetic", "text": "The Cargo Clockwork reads $qglobals{CargoClockwork}, but npc_types.qglobal is 0, so it starts the grid again every 5 seconds during hour 8.",
+   "cites": ["content/quests/steamfont/Cargo_Clockwork.pl:16", "npc_types:56105"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Nilit's contraption (npc 56050) never says its lines: the server looks for Nilit-s_contraption.lua, the file is named Nilit`s_contraption.lua.",
+   "cites": ["content/quests/steamfont/Nilit`s_contraption.lua:1", "npc_types:56050"]}]}

@@ -1,0 +1,653 @@
+{
+ "zone": "halas",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Guild_Summons_-_Rogues_of_the_White_Rose",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, faction and experience.",
+   "verified": [
+    "Note 18762 is starting item 95 (class 9, race 2, zone 29); its text HALRogGM01 is in books",
+    "Dun_McDowell (npc 29069) spawns: spawn2 14490, chance 100",
+    "18762 -> Torn White Tunic* 13513, faction 305 +100, 100 exp: Dun_McDowell.lua:25-30",
+    "Item 13513 matches the wiki stats (AC 2, ROG, BAR)",
+    "Other items are returned: Dun_McDowell.lua:32"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:halas/Elyn_Connoy",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Rogue Epic 1.5 pre-quest. It can't be finished, since the satchel Elyn wants has no source. Remove it.",
+   "verified": [
+    "Elyn_Connoy (npc 29068) spawns: spawn2 14489, chance 100",
+    "'small job' gives 8775 and 52330: Elyn_Connoy.lua:4-7",
+    "She takes only 9807 (line 14); no drop, merchant, recipe or script gives 9807",
+    "No recipe uses container 8775, and 52330's text ROGEP2Elyn is not in books",
+    "content/quests/kaladimb/Diggins.pl:54 labels the same 'small job' step 'Rogue Epic 1.5 Pre-Quest'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Satchel of Deceiver's Garb (9807) can't be obtained: no recipe, drop, merchant or script makes it, so the hand-in can never happen.",
+     "cites": [
+      "content/quests/halas/Elyn_Connoy.lua:14",
+      "items:9807"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Deceiver's Garb Instructions (52330) is blank to the player: its text ROGEP2Elyn has no row in books.",
+     "cites": [
+      "items:52330",
+      "content/quests/halas/Elyn_Connoy.lua:7"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The hand-in gives no item, faction or experience, only a sound.",
+     "cites": [
+      "content/quests/halas/Elyn_Connoy.lua:16"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the post-2001 epic 1.5 step: drop the 'small job' branch and the 9807 hand-in, and end her greeting before the offer. Keep the item return.",
+     "file": "content/quests/halas/Elyn_Connoy.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Emote(\"feints an attack. She swings her dagger with incredible speed, bringing the tip of the blade to a stop less than an inch short of your neck.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Field_Priest_Keven",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Beastlord guild summons. It doesn't work, since the NPC never spawns and the script's file name doesn't match him. Remove it.",
+   "verified": [
+    "Only NPC with the name is #Field_Priest_Keven (npc 29016); no spawnentry has him",
+    "The script is Field_Priest_Keven.pl, without the leading #, so it would not attach to 29016",
+    "Note 18847 is starting item 126, only for class 15 (Beastlord); no script or drop gives it",
+    "Reward 13574 is Beastlord only (classes 16384)",
+    "The server's v29c class table ends at class 14: server/zone/trilogy_client.cpp:589"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "#Field_Priest_Keven (29016) has no spawn entry, so nobody can take the note.",
+     "cites": [
+      "npc_types:29016"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The file name lacks the leading #, so the script is not loaded for npc 29016 even if he is spawned.",
+     "cites": [
+      "content/quests/halas/Field_Priest_Keven.pl:4"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items would be kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/halas/Field_Priest_Keven.pl:4-8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Out of era (Beastlord is not a class of this client): delete content/quests/halas/Field_Priest_Keven.pl. This removes the dead script with all three defects.",
+     "file": "content/quests/halas/Field_Priest_Keven.pl"
+    },
+    {
+     "text": "Remove the Beastlord note from the starting items as well.",
+     "sql": "DELETE FROM starting_items WHERE id = 126 AND item_id = 18847;"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Greta_Terrilon",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Greta gives the ink that the wiki quest Tribunal Initiate needs; this step works.",
+   "verified": [
+    "Greta_Terrilon (npc 29036) spawns: spawn2 14457, chance 100",
+    "'some ink' gives Vial of Datura Ink 12619: Greta_Terrilon.lua:4-6",
+    "Jinkus's text sends the player to her for 'some ink' (Jinkus_Felligan.lua:11) and he takes 12619 with 12621 (line 17)",
+    "Parchment 12621 comes from Cindl.lua:10",
+    "Other items are returned: Greta_Terrilon.lua:12"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Her ink reply is made up; the wiki page Tribunal Initiate has the real line.",
+     "cites": [
+      "content/quests/halas/Greta_Terrilon.lua:5",
+      "wiki:Tribunal_Initiate"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the line from the wiki.",
+     "file": "content/quests/halas/Greta_Terrilon.lua",
+     "code": "e.self:Say(\"On an errand for Jinkus eh? No - no money, consider this a donation to the church.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Haladorf_Wuirgon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Berserker newbie armor and axe. The axe hand-in works, the boots instructions are wrong, and no class of this client can use the rewards. Remove it.",
+   "verified": [
+    "Haladorf_Wuirgon (npc 29010) spawns: spawn2 14431, chance 100",
+    "20184 + 27409 + 20179 + 13058 -> Axe 55353 + 1000 exp: Haladorf_Wuirgon.pl:50-53; all four items drop from spawning NPCs",
+    "Kit 55352 and molds 55344-55350 are given by his keywords; recipes 8538-8551 exist and are enabled",
+    "Recipe ingredients compared with his text: all match except the boots (8538)",
+    "All finished pieces and the axe are class 32768 (Berserker) only"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for one spiderling legs for the boots, but recipe 8538 needs two, so the combine fails if his text is followed.",
+     "cites": [
+      "content/quests/halas/Haladorf_Wuirgon.pl:16",
+      "tradeskill_recipe_entries:110548"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Every reward is Berserker only, a class this client doesn't have, so no player can wear the armor or the axe.",
+     "cites": [
+      "items:55353",
+      "items:55335",
+      "server/zone/trilogy_client.cpp:589"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete content/quests/halas/Haladorf_Wuirgon.pl, which removes the Berserker quest.",
+     "file": "content/quests/halas/Haladorf_Wuirgon.pl"
+    },
+    {
+     "text": "If the quest stays, make the boots recipe match his text (which of the two counts is original could not be established).",
+     "sql": "UPDATE tradeskill_recipe_entries SET componentcount = 1 WHERE id = 110548 AND recipe_id = 8538 AND item_id = 13254;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Karana_Clovers",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward roll gives nothing, and the amiable requirement is missing.",
+   "verified": [
+    "Holana_Oleary (npc 29027, spawn2 14448), Jinkus_Felligan (npc 29023, spawn2 14444) and Einhorst_McMannus (npc 12091, spawn2 7985) all spawn at chance 100",
+    "Jinkus's text leads to 'Jinkus sent me to assist you' -> note 18831: Jinkus_Felligan.lua:7, Holana_Oleary.lua:5-7",
+    "18831 -> shipment 13962, factions 320/327/328/311 +2, coin, exp: qey2hh1/Einhorst_McMannus.lua:36-45",
+    "13962 -> coin, 1600 exp, factions, random item: Holana_Oleary.lua:15-65",
+    "Reward spells, large leather, Polar Bear Cloak 2912 and the other tarnished weapons exist and fit the client"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Holana keeps anything else she is given: event_trade never calls return_items.",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:13-67"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Item 94155 in the weapon rewards doesn't exist. That roll (about 4% of hand-ins) gives only 'Item 94155 does not exist.'",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:62",
+      "items:94155 absent",
+      "server/zone/inventory.cpp:189-196"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better, but no NPC in the chain checks faction.",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:5",
+      "content/quests/halas/Holana_Oleary.lua:15",
+      "wiki:Karana_Clovers"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Only the full phrase 'Jinkus sent me to assist you' works; 'Jinkus sent me' gets no answer.",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:5"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The spell name is put in dialog0 but never said, so a spell reward has no closing line.",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:29-57"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Coin is random and can be high: up to 99 gold and 99 silver from Holana, and 3-5 gold plus up to 99 silver from Einhorst. The wiki gives about 4 gold for Einhorst and no amount for Holana.",
+     "cites": [
+      "content/quests/halas/Holana_Oleary.lua:18",
+      "content/quests/qey2hh1/Einhorst_McMannus.lua:45",
+      "wiki:Karana_Clovers"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items: add this as the last line of event_trade, after the if block closes.",
+     "file": "content/quests/halas/Holana_Oleary.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    },
+    {
+     "text": "Replace 94155 with Tarnished Morning Star (6033), the one Shaman-usable classic tarnished weapon missing from the list.",
+     "file": "content/quests/halas/Holana_Oleary.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(5043,6032,6030,7022,7024,6033,6031));"
+    },
+    {
+     "text": "Give the note only at amiable or better, and accept the shorter phrase. Holana's refusal line is unknown (not on the wiki).",
+     "file": "content/quests/halas/Holana_Oleary.lua",
+     "code": "elseif(e.message:findi(\"jinkus sent\") and e.other:GetFaction(e.self) < 5) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Hoyce_MacTaegan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Beastlord newbie armor quest. It works in full, but Beastlord is not a class of this client and the wiki marks the set \"not classic\". Remove it.",
+   "verified": [
+    "Hoyce_MacTaegan (npc 29011) spawns: spawn2 14432, chance 100; grid 1 exists",
+    "Each reply leads to the next keyword: keven, the land, fight, challenge, favor (lines 4-13)",
+    "Hand-ins 13768; 3x 16486 + 2125; 4x 13897; 13915 + 7005 + 8011; 12223 -> 7365-7369 (lines 19-62)",
+    "All required items drop, are sold or are crafted (recipes 5926, 5975)",
+    "Wrong items are returned: line 70",
+    "Rewards 7365-7369 are Beastlord only (classes 16384)"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The rewards are Beastlord only. This client has no Beastlord, so players get only experience and faction of use.",
+     "cites": [
+      "items:7365",
+      "items:7369",
+      "server/zone/trilogy_client.cpp:589",
+      "wiki:Field_Priest_Armor"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Uses faction 244 (Ebon Mask), which no NPC has as its own; the Neriak rogue hall NPCs use 5008 (Hall of the Ebon Mask).",
+     "cites": [
+      "content/quests/halas/Hoyce_MacTaegan.lua:27",
+      "faction_list:244",
+      "faction_list:5008"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete content/quests/halas/Hoyce_MacTaegan.lua.",
+     "file": "content/quests/halas/Hoyce_MacTaegan.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:halas/Kevan_McPherson",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: one loose step of a Froglok trainer's shield chain. Nothing sends the player to Kevan and the mold he gives has no use. Remove the step.",
+   "verified": [
+    "Kevan_McPherson (npc 29047) spawns: spawn2 14468, chance 100",
+    "Hand-in works: Fire Goblin Skin 2361 (drops in soldunga) -> Shield Frame Mold 51114 + 500 exp, lines 16-19",
+    "Yun_Trainer_Kintok (npc 46071, Froglok race 330) spawns in innothule but has no script",
+    "Note to Kintok 51120 has no source, and no script takes it",
+    "51114 is in no recipe and no script takes it",
+    "Era: Kintok is a race 330 Froglok trainer, and the items numbered next to the mold and the note, Guktan shields 51107-51109, are for race bit 16384 only, the playable Froglok (server/common/races.h:114)",
+    "MED: that the mold belongs to those Froglok shields rests on their neighbouring ids; no script or recipe links them"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The chain has no start: Kintok (46071) has no script and his note 51120 can't be obtained, so nothing tells a player to say 'Kintok sent'.",
+     "cites": [
+      "content/quests/halas/Kevan_McPherson.lua:4",
+      "npc_types:46071",
+      "items:51120"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The reward leads nowhere: Shield Frame Mold 51114 is used by no recipe and no script.",
+     "cites": [
+      "content/quests/halas/Kevan_McPherson.lua:19",
+      "items:51114"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "A player who tries it loses a no-drop Fire Goblin Skin that the Magician quest Robe of the Elements needs.",
+     "cites": [
+      "content/quests/halas/Kevan_McPherson.lua:16",
+      "content/quests/soltemple/Joyce.pl:56",
+      "items:2361"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the orphan step: delete the 'kintok sent' branch (lines 4-5) and the 2361 hand-in (lines 15-20). Keep the item return.",
+     "file": "content/quests/halas/Kevan_McPherson.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Wolves_of_the_North",
+   "status": "COMPLETE",
+   "confidence": "MED",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, faction and experience; the faction list differs from the wiki.",
+   "verified": [
+    "Note 18760 is starting item 93 (class 1, race 2, zone 29); its text HALWarGM01 is in books",
+    "Kylan_O`Danos (npc 29057) spawns: spawn2 14478, chance 100; script name matches with ` as -",
+    "18760 -> Patched Fur Tunic* 13511, factions 320/327/328/311, 100 exp: Kylan_O-Danos.lua:25-33",
+    "Item 13511 matches the wiki stats (AC 3, WAR, BAR)",
+    "Other items are returned: line 35",
+    "MED: the script's factions are taken as right because the wiki list leaves out the guild's own faction"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists Rogues of the White Rose, Shadowed Men, Merchants of Halas and Steel Warriors. The script raises Wolves of the North and Shamen of Justice instead of the first two.",
+     "cites": [
+      "content/quests/halas/Kylan_O-Danos.lua:29-32",
+      "wiki:Guild_Summons_-_Wolves_of_the_North"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Gnoll_Bounty",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "The hand-in works, but the reply that leads a new player to the bounty is missing.",
+   "verified": [
+    "Lysbith_McNaff (npc 29056) spawns: spawn2 14477, chance 100",
+    "3x Gnoll Fang 13915 -> 3800 exp, 5 gold, Iron Ration 13005, factions 320/327/328/311 +10: Lysbith_McNaff.lua:41-50",
+    "13915 drops at 88% from gnolls in blackburrow (npc 17000-17002, lootdrop 88196); 62 NPCs drop it, all spawn",
+    "Wrong items are returned: line 52",
+    "'gnoll bounty' is offered only after the necklace hand-in (line 32)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The wiki's second reply to 'I serve Halas', which offers the [gnoll bounty], is missing. Everyone gets the troopers and goblins line, so the bounty is named only after the necklace quest.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:4-5",
+      "content/quests/halas/Lysbith_McNaff.lua:32",
+      "wiki:Gnoll_Bounty"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Always gives an Iron Ration and 5 gold. The wiki has 2-5 gold and one of Iron Ration, Ration, Torch or Water Flask.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:44-46",
+      "wiki:Gnoll_Bounty"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Split the 'serve halas' reply by faction; the second line is from the wiki page Gnoll Bounty.",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "elseif(e.message:findi(\"serve halas\")) then\n\tif(e.other:GetFaction(e.self) < 5) then\n\t\te.self:Say(\"Halas is surrounded by barren arctic tundra. We've many foes. Among them are the [orc troopers], [ice goblins] and the ever-present polar bears.\");\n\telse\n\t\te.self:Say(\"The Wolves o' the North show ye no ill will, but there's much ye must do to earn our trust. Perhaps ye should inquire o' the [gnoll bounty].\");\n\tend"
+    },
+    {
+     "text": "Optional: random coin and provision as on the wiki (lines 44 and 46).",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "e.other:GiveCash(0,0,math.random(2,5),0);\ne.other:SummonItem(eq.ChooseRandom(13005,13007,13002,13006));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ice_Goblin_Necklaces",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Can be finished with the right text, bag, recipe and factions, but the faction requirement is missing.",
+   "verified": [
+    "Lysbith_McNaff (npc 29056) spawns: spawn2 14477, chance 100",
+    "serve halas -> ice goblins -> protect the pass -> Empty Bag 17944 (6 slots): Lysbith_McNaff.lua:4-16",
+    "Recipe 9772: 6x 13897 in 17944 -> Bag of Ice Necklaces 13898, no fail, enabled",
+    "13897 drops in everfrost; 24 of its NPCs spawn, scouts 30006 and whelps 30005 too",
+    "13898 -> 3800 exp, 4 gold, Iron Ration, factions 320/327/328/311: lines 31-40; wrong items returned: line 52",
+    "MED: the faction requirement is known only from the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires indifferent or better, but the script has no check, so apprehensive and dubious players can do it too.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:14",
+      "content/quests/halas/Lysbith_McNaff.lua:31",
+      "wiki:Ice_Goblin_Necklaces"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Always gives an Iron Ration and 4 gold. The wiki has 3 gold and a random provision or lantern.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:34-36",
+      "wiki:Ice_Goblin_Necklaces"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require indifferent or better at the hand-in (line 31). Her refusal line is unknown (not on the wiki); the bag is returned.",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13898})) then"
+    },
+    {
+     "text": "Optional: coin and random reward as on the wiki (lines 34 and 36).",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "e.other:GiveCash(0,0,3,0);\ne.other:SummonItem(eq.ChooseRandom(13005,13007,13002,13006,13003,13004));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Seax",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Can be finished and gives the right item, but the amiable requirement is missing.",
+   "verified": [
+    "Lysbith_McNaff (npc 29056) spawns: spawn2 14477, chance 100",
+    "Text leads from 'serve halas' to 'orc troopers': Lysbith_McNaff.lua:4-7",
+    "12223 drops at 100% from a_snow_orc_trooper (npc 30011, 30014; lootdrop 88920), which spawn in everfrost",
+    "4x 12223 -> Seax 7322, 300 exp, factions 320/327/328/311 +5: lines 22-30",
+    "Seax 7322 matches the wiki (DMG 3, delay 21, WAR ROG)",
+    "MED: the faction requirement is known only from the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better, but the script has no check, so any player she doesn't attack gets the Seax.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:22",
+      "wiki:The_Seax"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The Seax explanation answers only 'what seax'; the bracketed word [Seax] alone gets no reply.",
+     "cites": [
+      "content/quests/halas/Lysbith_McNaff.lua:10"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require amiable or better at the hand-in (line 22). Her refusal line is unknown (not on the wiki); the wristbands are returned.",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "if(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 12223, item2 = 12223, item3 = 12223, item4 = 12223})) then"
+    },
+    {
+     "text": "Split the 'serve halas' reply by faction; the second line is from the wiki page Gnoll Bounty.",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "elseif(e.message:findi(\"serve halas\")) then\n\tif(e.other:GetFaction(e.self) < 5) then\n\t\te.self:Say(\"Halas is surrounded by barren arctic tundra. We've many foes. Among them are the [orc troopers], [ice goblins] and the ever-present polar bears.\");\n\telse\n\t\te.self:Say(\"The Wolves o' the North show ye no ill will, but there's much ye must do to earn our trust. Perhaps ye should inquire o' the [gnoll bounty].\");\n\tend"
+    },
+    {
+     "text": "Answer to the bracketed word (line 10).",
+     "file": "content/quests/halas/Lysbith_McNaff.lua",
+     "code": "elseif(e.message:findi(\"seax\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shamen_of_Justice",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting note gives the tunic and experience, but one of the five faction changes goes to the wrong faction.",
+   "verified": [
+    "Note 18761 is starting item 94 (class 10, race 2, zone 29); its text HALShmGM01 is in books",
+    "Margyn_McCann (npc 29059) spawns: spawn2 14480, chance 100",
+    "18761 -> Faded Blue Tunic* 13512, 100 exp: Margyn_McCann.lua:60-69",
+    "Item 13512 matches the wiki stats (AC 2, SHM, BAR)",
+    "No NPC has primary faction 244; 20 NPCs have 5008 (e.g. npc 42000 in neriakc)",
+    "Other items are returned: line 71"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers faction 244 (Ebon Mask), which no NPC has as its own. The wiki names Hall of the Ebon Mask (5008), which Margyn's other hand-in uses.",
+     "cites": [
+      "content/quests/halas/Margyn_McCann.lua:67",
+      "content/quests/halas/Margyn_McCann.lua:30",
+      "faction_list:5008",
+      "wiki:Guild_Summons_-_Shamen_of_Justice"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use 5008 on line 67.",
+     "file": "content/quests/halas/Margyn_McCann.lua",
+     "code": "e.other:Faction(5008, -20);   -- Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Head_of_Granin_O'Gill",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works from the greeting to the random Shaman spell.",
+   "verified": [
+    "Margyn_McCann (npc 29059) spawns: spawn2 14480; hail -> fugitives -> young shaman: Margyn_McCann.lua:4-9",
+    "Granin_O`Gill (npc 30135) spawns in everfrost: spawn2 224101, chance 100, grid 275 exists with 21 waypoints",
+    "He drops Barbarian Head 13729 at 100% (loottable 88239, lootdrop 88926)",
+    "13729 -> 1600 exp, coin, factions 328/327 better, 223/336/5008 worse, one of 7 spells: lines 21-58",
+    "All 7 spell scrolls exist and are Shaman spells, 15279 Spirit of Bear among them",
+    "Other items are returned: line 71"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Coin is 3-5 gold plus up to 99 silver and 99 copper; the wiki has 4 gold.",
+     "cites": [
+      "content/quests/halas/Margyn_McCann.lua:25",
+      "wiki:Head_of_Granin_O'Gill"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The offered keyword [standin' member of the court] has no reply; the wiki doesn't give one either.",
+     "cites": [
+      "content/quests/halas/Margyn_McCann.lua:7"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: pay 4 gold as on the wiki (line 25).",
+     "file": "content/quests/halas/Margyn_McCann.lua",
+     "code": "e.other:GiveCash(0,0,4,0);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

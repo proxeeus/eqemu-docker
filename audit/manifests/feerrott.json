@@ -1,0 +1,2158 @@
+{
+ "zone": "feerrott",
+ "long_name": "The Feerrott",
+ "zone_id": 47,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 5,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 19,
+  "scripts": 39,
+  "scripts_by_kind": {
+   "dialogue": 2,
+   "flavour": 30,
+   "gives_without_handin": 1,
+   "handin": 6
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:The_Bread_Shipment_(Feerrott)",
+   "bucket": "WIKI_ONLY",
+   "title": "The Bread Shipment (Feerrott)",
+   "match": {
+    "confidence": null,
+    "reason": "npc_has_no_script"
+   },
+   "wiki_page": "The_Bread_Shipment_(Feerrott)",
+   "wiki_revision": 336839,
+   "start_zones": [
+    "feerrott"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "southkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Warrens"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "The Bread Shipment",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "southkarana"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Innkeep Morpa",
+     "roles": [
+      "giver",
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "feerrott"
+     ],
+     "wiki_zones": [
+      "feerrott"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jarlen Meadowgreen",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bag of Bread Loaves",
+     "db_ids": [
+      1838
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Merchants of Ogguk",
+     "change": "better",
+     "amount": 4,
+     "db_ids": []
+    },
+    {
+     "name": "Clurg",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      228
+     ]
+    },
+    {
+     "name": "Oggok Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      337
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database."
+   },
+   "npcs_not_in_database": [
+    "The Bread Shipment",
+    "Jarlen Meadowgreen"
+   ]
+  },
+  {
+   "id": "repo:feerrott/#Emissary_Shinsere",
+   "bucket": "REPO_ONLY",
+   "title": "Emissary Shinsere (feerrott)",
+   "script": "feerrott/#Emissary_Shinsere.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 47068,
+     "name": "#Emissary_Shinsere",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 6,
+     "requires": [
+      {
+       "id": 63105,
+       "name": null,
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 47206
+      }
+     ],
+     "item_ids_not_in_database": [
+      63105
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Ambush step of the Guja quest for Froglok player characters, a race this client doesn't have; it can't be done here."
+   },
+   "chain_links": [
+    {
+     "item_id": 63105,
+     "from": "rathemtn/Sugal_The_Fist.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Annaelia_Wylassi",
+   "bucket": "REPO_ONLY",
+   "title": "Annaelia Wylassi (feerrott)",
+   "script": "feerrott/Annaelia_Wylassi.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Annaelia_Wylassi",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 7984,
+     "name": "Resonant Bone Chips"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 47154,
+     "name": "Annaelia_Wylassi",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 22514,
+       "name": "Human Blood",
+       "qty": 1
+      },
+      {
+       "id": 17355,
+       "name": "Jade Inlaid Coffin",
+       "qty": 1
+      },
+      {
+       "id": 10252,
+       "name": "Vial of Clear Mana",
+       "qty": 1
+      },
+      {
+       "id": 9963,
+       "name": "Essence Emerald",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 7984,
+       "name": "Resonant Bone Chips"
+      }
+     ],
+     "factions": [],
+     "exp": 60000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of the post-Velious monk quest for the Whistling Fists: the hand-in works and gives the Resonant Bone Chips, but they lead nowhere because the rest of the quest can't be done."
+   }
+  },
+  {
+   "id": "repo:feerrott/Aqaar_Aluram",
+   "bucket": "REPO_ONLY",
+   "title": "Aqaar Aluram (feerrott)",
+   "script": "feerrott/Aqaar_Aluram.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Aqaar_Aluram",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 8732,
+     "name": "Medallion of the Arcane Scientists"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 47132,
+     "name": "Aqaar_Aluram",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 8720,
+       "name": "Phobonomicon of Thul Tae Ew",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8732,
+       "name": "Medallion of the Arcane Scientists"
+      }
+     ],
+     "factions": [],
+     "exp": 100000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Phobonomicon hand-in of the revamped Cazic-Thule; it can't be done because the NPCs that drop its parts don't spawn."
+   }
+  },
+  {
+   "id": "repo:feerrott/Drizda_Tunesinger",
+   "bucket": "REPO_ONLY",
+   "title": "Drizda Tunesinger (feerrott)",
+   "script": "feerrott/Drizda_Tunesinger.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Drizda_Tunesinger",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 47152,
+     "name": "Drizda_Tunesinger",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter."
+   },
+   "chain_links": [
+    {
+     "item_id": 18157,
+     "to": "freportn/Felisity_Starbright.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Scout_Ahlikal",
+   "bucket": "REPO_ONLY",
+   "title": "Scout Ahlikal (feerrott)",
+   "script": "feerrott/Scout_Ahlikal.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9031,
+     "name": "Official Seal of the Khati Sha"
+    },
+    {
+     "id": 9033,
+     "name": "Wrapped Spider Totem"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 47197,
+     "name": "Scout_Ahlikal",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 47205
+      }
+     ]
+    },
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 9032,
+       "name": "Totem of the Spider",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9033,
+       "name": "Wrapped Spider Totem"
+      },
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal has no source."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Azraxs'_Legacy",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Circlet_of_Mist_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Froglock_Tadpole_Fleshies",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Greenblood_Shadowknight_Tunic",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lizard_Dolls",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lizard_Meat_No_2",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lizard_Meat_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lizard_Tails",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Lizard_Tails_No_2",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Timpi",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriaka"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tompi",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriaka"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rain_Caller_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rallos_Zek_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shakey's_Stuffing",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "feerrott/#Roror.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Acolyte",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(East_Freeport)",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tunic_of_Ridossan_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Urako's_Big_Mistake",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Warrior_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "feerrott/Oknoggin_Stonesmacker.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "feerrott/#Emissary_Shinsere.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Emissary Shinsere",
+   "npcs": [
+    {
+     "id": 47068,
+     "name": "#Emissary_Shinsere",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     63105
+    ],
+    "npc_ids": [
+     47206
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::attack": 1,
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/#Roror.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Roror",
+   "npcs": [
+    {
+     "id": 47179,
+     "name": "#Roror",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bless my hay",
+    "curse my hay",
+    "hail",
+    "know fear",
+    "know no fear"
+   ],
+   "refs": {
+    "faction_ids": [
+     344
+    ],
+    "item_ids": [
+     13990,
+     14320
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.attack": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shakey's_Stuffing"
+   ]
+  },
+  {
+   "path": "feerrott/Annaelia_Wylassi.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Annaelia Wylassi",
+   "npcs": [
+    {
+     "id": 47154,
+     "name": "Annaelia_Wylassi",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "interested"
+   ],
+   "refs": {
+    "item_ids": [
+     7984,
+     9963,
+     10252,
+     17355,
+     22514
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Aqaar_Aluram.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Aqaar Aluram",
+   "npcs": [
+    {
+     "id": 47132,
+     "name": "Aqaar_Aluram",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "passing through",
+    "temple"
+   ],
+   "refs": {
+    "item_ids": [
+     8720,
+     8732
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Bouncer_Flerb.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Flerb",
+   "npcs": [
+    {
+     "id": 47076,
+     "name": "Bouncer_Flerb",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Bouncer_Fug.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Fug",
+   "npcs": [
+    {
+     "id": 47127,
+     "name": "Bouncer_Fug",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Bouncer_Hurd.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Hurd",
+   "npcs": [
+    {
+     "id": 47077,
+     "name": "Bouncer_Hurd",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Bouncer_Prud.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Prud",
+   "npcs": [
+    {
+     "id": 47128,
+     "name": "Bouncer_Prud",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Drizda_Tunesinger.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Drizda Tunesinger",
+   "npcs": [
+    {
+     "id": 47152,
+     "name": "Drizda_Tunesinger",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "deliver to freeport",
+    "hail",
+    "interested",
+    "mail"
+   ],
+   "refs": {
+    "item_ids": [
+     18157
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Eleann_Morkul.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Eleann Morkul",
+   "npcs": [
+    {
+     "id": 47131,
+     "name": "Eleann_Morkul",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "adventurer",
+    "connoisseur",
+    "hail",
+    "magic",
+    "rumors",
+    "to the temple",
+    "what temple"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Innkeep_Gub.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Innkeep Gub",
+   "npcs": [
+    {
+     "id": 47144,
+     "name": "Innkeep_Gub",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Klob_Pulp.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Klob Pulp",
+   "npcs": [
+    {
+     "id": 47210,
+     "name": "Klob_Pulp",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Oknoggin_Stonesmacker.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Oknoggin Stonesmacker",
+   "npcs": [
+    {
+     "id": 47126,
+     "name": "Oknoggin_Stonesmacker",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     20673,
+     20674
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Warrior_Epic_Quest"
+   ]
+  },
+  {
+   "path": "feerrott/Scout_Ahlikal.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Scout Ahlikal",
+   "npcs": [
+    {
+     "id": 47197,
+     "name": "Scout_Ahlikal",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9031,
+     9032,
+     9033
+    ],
+    "npc_ids": [
+     47205
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/Spanner_Scrapsnatcher.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Spanner Scrapsnatcher",
+   "npcs": [
+    {
+     "id": 47130,
+     "name": "Spanner_Scrapsnatcher",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "black monster mucous",
+    "fame and fortune",
+    "hail",
+    "stories"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_Spiritualist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew Spiritualist",
+   "npcs": [
+    {
+     "id": 47182,
+     "name": "a_Tae_Ew_Spiritualist",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_crusader.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew crusader",
+   "npcs": [
+    {
+     "id": 47202,
+     "name": "a_Tae_Ew_crusader",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_defender.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew defender",
+   "npcs": [
+    {
+     "id": 47082,
+     "name": "a_Tae_Ew_defender",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47084,
+     "name": "a_Tae_Ew_defender",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47090,
+     "name": "a_Tae_Ew_defender",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_disciple.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew disciple",
+   "npcs": [
+    {
+     "id": 47089,
+     "name": "a_Tae_Ew_disciple",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_fanatic.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew fanatic",
+   "npcs": [
+    {
+     "id": 47101,
+     "name": "a_Tae_Ew_fanatic",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47122,
+     "name": "a_Tae_Ew_fanatic",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47123,
+     "name": "a_Tae_Ew_fanatic",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_herald.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew herald",
+   "npcs": [
+    {
+     "id": 47135,
+     "name": "a_Tae_Ew_herald",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47137,
+     "name": "a_Tae_Ew_herald",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47166,
+     "name": "a_Tae_Ew_herald",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_judicator.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew judicator",
+   "npcs": [
+    {
+     "id": 47167,
+     "name": "a_Tae_Ew_judicator",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47169,
+     "name": "a_Tae_Ew_judicator",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_justicar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew justicar",
+   "npcs": [
+    {
+     "id": 47103,
+     "name": "a_Tae_Ew_justicar",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47124,
+     "name": "a_Tae_Ew_justicar",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47136,
+     "name": "a_Tae_Ew_justicar",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_page.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew page",
+   "npcs": [
+    {
+     "id": 47086,
+     "name": "a_Tae_Ew_page",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47134,
+     "name": "a_Tae_Ew_page",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_probationer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew probationer",
+   "npcs": [
+    {
+     "id": 47083,
+     "name": "a_Tae_Ew_probationer",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47087,
+     "name": "a_Tae_Ew_probationer",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_protector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew protector",
+   "npcs": [
+    {
+     "id": 47081,
+     "name": "a_Tae_Ew_protector",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47115,
+     "name": "a_Tae_Ew_protector",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47133,
+     "name": "a_Tae_Ew_protector",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_sentinel.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew sentinel",
+   "npcs": [
+    {
+     "id": 47114,
+     "name": "a_Tae_Ew_sentinel",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47116,
+     "name": "a_Tae_Ew_sentinel",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47168,
+     "name": "a_Tae_Ew_sentinel",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_warder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew warder",
+   "npcs": [
+    {
+     "id": 47164,
+     "name": "a_Tae_Ew_warder",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47165,
+     "name": "a_Tae_Ew_warder",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_Tae_Ew_zealot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tae Ew zealot",
+   "npcs": [
+    {
+     "id": 47085,
+     "name": "a_Tae_Ew_zealot",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47099,
+     "name": "a_Tae_Ew_zealot",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47102,
+     "name": "a_Tae_Ew_zealot",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_dry_bones_skeleton.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a dry bones skeleton",
+   "npcs": [
+    {
+     "id": 47106,
+     "name": "a_dry_bones_skeleton",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47111,
+     "name": "a_dry_bones_skeleton",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47176,
+     "name": "a_dry_bones_skeleton",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47177,
+     "name": "a_dry_bones_skeleton",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_green_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a green snake",
+   "npcs": [
+    {
+     "id": 47080,
+     "name": "a_green_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_lizard_man_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lizard man warrior",
+   "npcs": [
+    {
+     "id": 47118,
+     "name": "a_lizard_man_warrior",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47119,
+     "name": "a_lizard_man_warrior",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47120,
+     "name": "a_lizard_man_warrior",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47175,
+     "name": "a_lizard_man_warrior",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47181,
+     "name": "a_lizard_man_warrior",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_lizardman_forager.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lizardman forager",
+   "npcs": [
+    {
+     "id": 47079,
+     "name": "a_lizardman_forager",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47104,
+     "name": "a_lizardman_forager",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47188,
+     "name": "a_lizardman_forager",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_lizardman_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lizardman scout",
+   "npcs": [
+    {
+     "id": 47000,
+     "name": "a_lizardman_scout",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_lizardman_watcher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lizardman watcher",
+   "npcs": [
+    {
+     "id": 47091,
+     "name": "a_lizardman_watcher",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47098,
+     "name": "a_lizardman_watcher",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47150,
+     "name": "a_lizardman_watcher",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a snake",
+   "npcs": [
+    {
+     "id": 47072,
+     "name": "a_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_spectre.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a spectre",
+   "npcs": [
+    {
+     "id": 47053,
+     "name": "a_spectre",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47054,
+     "name": "a_spectre",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47055,
+     "name": "a_spectre",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47078,
+     "name": "a_spectre",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47178,
+     "name": "a_spectre",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/a_tree_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a tree snake",
+   "npcs": [
+    {
+     "id": 47050,
+     "name": "a_tree_snake",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47058,
+     "name": "a_tree_snake",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "feerrott/lizardman_mystic.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "lizardman mystic",
+   "npcs": [
+    {
+     "id": 47146,
+     "name": "lizardman_mystic",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47147,
+     "name": "lizardman_mystic",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47148,
+     "name": "lizardman_mystic",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47161,
+     "name": "lizardman_mystic",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 47174,
+     "name": "lizardman_mystic",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

@@ -1,0 +1,632 @@
+{
+ "zone": "oggok",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Lizard_Tails_No_2",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Four lizard tails are taken and paid, but with a Pickled Lizard instead of the wiki's coin and tattered armor, and one faction hit is wrong.",
+   "verified": [
+    "Grevak (npc 49037) spawns: spawn2 14872, chance 100",
+    "Hail -> 'I am a new peon' -> task text, Grevak.pl:35-39; both need indifferent or better, which every ogre has on faction 261",
+    "Lizard Tail 13354 drops in feerrott (76 NPCs, e.g. 47079, ~88%)",
+    "4x 13354 -> Pickled Lizard 13453, 500 exp, factions 228 +30, 261 +30, 308 -30, 312 -10 (Grevak.pl:53-64)",
+    "Wrong items are returned (Grevak.pl:78)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The reward is a Pickled Lizard. The wiki gives small coin (6 silver in its walkthrough) and a piece of Tattered armor. The script's own comment says no source was found for its text.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:54",
+      "content/quests/oggok/Grevak.pl:57",
+      "wiki:Lizard_Tails_No_2"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki lowers Kazon Stormhammer (274). The script lowers Storm Guard (312) instead.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:64",
+      "faction_list:274",
+      "wiki:Lizard_Tails_No_2"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed word 'new peon' alone gets the refusal text; only 'i am a new peon' works. 'I am an outsider' has the same flaw.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:38",
+      "content/quests/oggok/Grevak.pl:41"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 54-64. 6 silver, the text and the factions are from the wiki. Which tattered pieces and how often is not on the wiki; the code picks from the seven Large Tattered pieces an ogre can wear (2125-2134). Kazon takes the script's old Storm Guard amount.",
+     "file": "content/quests/oggok/Grevak.pl",
+     "code": "quest::say(\"Hmph! You still not as great as Grevak!! But you do gud. Here.\");\nquest::givecash(0,6,0,0);\nquest::summonitem(quest::ChooseRandom(2125,2126,2127,2129,2131,2133,2134)); # Large Tattered armor\nquest::ding();\nquest::exp(500);\nquest::faction(228,30);    # Clurg\nquest::faction(261,30);    # Green Blood Knights\nquest::faction(308,-30);   # Shadowknights of Night Keep\nquest::faction(274,-10);   # Kazon Stormhammer"
+    },
+    {
+     "text": "Accept the bracketed words (lines 38 and 41).",
+     "file": "content/quests/oggok/Grevak.pl",
+     "code": "elsif(($text=~/new peon/i) && ($faction <=5)){\n...\nelsif($text=~/outsider/i){"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Gronk",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Ogre warrior newbie armor plus a skull hand-in for Gronk's Sword. It works; the content is later than this client.",
+   "verified": [
+    "Gronk (npc 49084) spawns: spawn2 14919, chance 100",
+    "Kit 51377 and molds 51363-51369 are given on request; all 7 material recipes exist with the kit as container (8572, 8573, 8576, 8578, 8580, 8582, 8584) and match the text",
+    "In a forge each material plus its mold gives the armor piece: 51307-51313 (recipes 8574, 8575, 8577, 8579, 8581, 8583, 8585)",
+    "Skull of Hermina 55206 drops from a_swamp_alligator (47060, 47061, 47117 in feerrott, 46037 in innothule), ~19-22%",
+    "55206 -> Gronk's Sword 55207 (WAR/OGR, id fits the client), 13550 exp, Gronk.pl:51-55; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Newbie armor set and follow-up weapon from after this client: the wiki calls the newbie armor items 'not classic' and has no page for this NPC. Keep it as an extra, or remove the NPC's spawn and script.",
+     "cites": [
+      "wiki:Pristine_Scarab_Eye",
+      "wiki:Lion_Mane",
+      "content/quests/oggok/Gronk.pl:9"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Fortress_Craknek",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The warrior's tattered note is taken for the Mud Stained Skin Tunic*, with the wiki's factions.",
+   "verified": [
+    "starting_items 118 gives note 18787 to ogre warriors in oggok; its text row is books 583",
+    "Guntrik (npc 49046) spawns: spawn2 14881, chance 100; he prompts within 50 units (Guntrik.pl:1-11)",
+    "18787 -> 13525 (AC 4, WAR/OGR, as on the wiki), 100 exp, Guntrik.pl:41-48",
+    "Factions 232 +100, 228 +15, 261 -15: same directions as the wiki"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Noble_Hunters",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "Crests are paid, but the second half is missing: no Tattered Parchment, no Human Scalps, no hand-in for them and no Ogre War Maul.",
+   "verified": [
+    "Guntrik (npc 49046) spawns: spawn2 14881; 'help crakneks' gives the task (Guntrik.pl:23)",
+    "Noble's Crest 13361 drops at 90% from 7 spawning nobles in innothule (46020, 46021, 46022, 46029, 46030, 46038, 46039)",
+    "13361 -> one of 5032, 5029, 5033, 5031, 13355 (Guntrik.pl:50-52)",
+    "Sven_Drinn (50093, 50180) and Philicia_Drinn (50092, 50161) spawn in rathemtn; loottables 5093 and 5092 hold only shop goods",
+    "No item is called Human Scalp; the one called Tattered Parchment (28055) is an untranslated note that Guntrik doesn't take. The letter's text exists as books 208 DrinnsInn, but no item uses it",
+    "Ogre War Maul 6302 exists"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The parchment that names Drinn's Inn and the two Human Scalps do not exist as items, and no loot table has them.",
+     "cites": [
+      "items:13362 absent",
+      "items:13363 absent",
+      "books:208",
+      "loottable:5092",
+      "loottable:5093",
+      "wiki:Human_Scalp"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Guntrik has no hand-in for the parchment, for one scalp or for both scalps, so the Ogre War Maul can't be earned here.",
+     "cites": [
+      "content/quests/oggok/Guntrik.pl:50",
+      "content/quests/oggok/Guntrik.pl:56",
+      "wiki:Noble_Hunters"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The crest hand-in gives no experience and no faction. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience.",
+     "cites": [
+      "content/quests/oggok/Guntrik.pl:50",
+      "content/quests/oggok/Guntrik.pl:52",
+      "wiki:Noble_Hunters"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable or better. The script has no check.",
+     "cites": [
+      "content/quests/oggok/Guntrik.pl:50",
+      "wiki:Noble_Hunters"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki pays a large bronze weapon and names the Bronze Two Handed Battle Axe (5037) and Hammer (6021). The script gives neither: it has three one-handed weapons, a halberd and the Crude Stein.",
+     "cites": [
+      "content/quests/oggok/Guntrik.pl:52",
+      "items:5037",
+      "items:6021",
+      "wiki:Noble_Hunters"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Bunk Odon and Zepin Winsle drop no crest here; the wiki lists both as sources.",
+     "cites": [
+      "loottable:5547",
+      "loottable:11378",
+      "wiki:A_Noble's_Crest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The offer [want Guntrik bash your face] has no answer: the script tests for 'want gruntrik to bash my face'. On the wiki he attacks.",
+     "cites": [
+      "content/quests/oggok/Guntrik.pl:15",
+      "content/quests/oggok/Guntrik.pl:20",
+      "wiki:Guntrik"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the three items. The original ids are unknown; 13362, 13363 and 18888 are free in the snapshot. Names, lore, weight and size of the scalps are from the wiki; the parchment uses the letter text that is already in the books table, its lore text is made up.",
+     "sql": "INSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemclass, itemtype, stackable, stacksize, loregroup, nodrop, norent, sellrate, color, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 13362, 'Human Scalp', 'Sven Drinn''s Scalp', idfile, icon, 10, 1, classes, races, itemclass, 11, 0, 1, -1, 1, 1, sellrate, color, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 13791;\nINSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemclass, itemtype, stackable, stacksize, loregroup, nodrop, norent, sellrate, color, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 13363, 'Human Scalp', 'Philicia Drinn''s Scalp', idfile, icon, 10, 1, classes, races, itemclass, 11, 0, 1, -1, 1, 1, sellrate, color, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 13791;\nINSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemclass, itemtype, stackable, stacksize, loregroup, nodrop, norent, book, booktype, filename, sellrate, color, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 18888, 'Tattered Parchment', 'Letter from Drinn''s Inn', idfile, icon, weight, size, classes, races, itemclass, itemtype, 0, 1, loregroup, nodrop, norent, book, booktype, 'DrinnsInn', sellrate, color, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 18885;"
+    },
+    {
+     "text": "Drop them: the parchment from the innothule nobles (loottable 87752), the scalps from the Drinns. The wiki only says nobles 'sometimes' drop the parchment; 10% is a placeholder.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('noble_tattered_parchment');\nSET @p = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@p, 18888, 1, 0, 100, 1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (87752, @p, 1, 1, 1, 10);\nINSERT INTO lootdrop (name) VALUES ('sven_drinn_scalp');\nSET @s = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@s, 13362, 1, 0, 100, 1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (5093, @s, 1, 1, 1, 100);\nINSERT INTO lootdrop (name) VALUES ('philicia_drinn_scalp');\nSET @h = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@h, 13363, 1, 0, 100, 1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (5092, @h, 1, 1, 1, 100);"
+    },
+    {
+     "text": "Replace lines 50-53. Texts, faction directions and rewards are from the wiki. Its page gives no amounts for faction and experience; these are placeholders modelled on Horgus.pl.",
+     "file": "content/quests/oggok/Guntrik.pl",
+     "code": "elsif (($faction <= 4) && plugin::check_handin(\\%itemcount, 13361 => 1)) {\n\tquest::say(\"One less trouble. Hunhuh!! You do good work. Keep up. Remember to bring any special things to Guntrik. Here junk for good work. Go away now.\");\n\tquest::summonitem(quest::ChooseRandom(5037,6021,5031));\n\tquest::faction(232,10); quest::faction(228,10); quest::faction(261,-30);\n\tquest::ding();\n\tquest::exp(500);\n}\nelsif (($faction <= 4) && plugin::check_handin(\\%itemcount, 18888 => 1)) {\n\tquest::say(\"Ooh! This where hunters stay. You must go to Rathe Mountains and find Drinn's Inn. Kill all. Bring owners' scalps back and me give good junk. You get more warriors to help. Say Guntrik command them. You will need all help you get.\");\n\tquest::faction(232,10); quest::faction(228,10); quest::faction(261,-30);\n\tquest::ding();\n\tquest::exp(500);\n}\nelsif (($faction <= 4) && plugin::check_handin(\\%itemcount, 13362 => 1, 13363 => 1)) {\n\tquest::say(\"You some great warrior. Crakneks proud. Take reward. You show us you great. Great Crakneks we need.\");\n\tquest::summonitem(6302); # Ogre War Maul\n\tquest::faction(232,10); quest::faction(228,10); quest::faction(261,-30);\n\tquest::ding();\n\tquest::exp(500);\n}\nelsif ($itemcount{13362} || $itemcount{13363}) {\n\tquest::say(\"What! This just one. Paper say there two owners. Me give you fist in face if you don't scalp other owner.\");\n}"
+    },
+    {
+     "text": "Answer the second choice (line 20). The attack is from the wiki.",
+     "file": "content/quests/oggok/Guntrik.pl",
+     "code": "if($text=~/bash (my|your) face/i){\n\tquest::say(\"OK!! Me bash!!  You hurt!!\");\n\tquest::attack($name);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lizard_Tails",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Works for ogre warriors. Every other class loses the four tails without a reward.",
+   "verified": [
+    "Horgus (npc 49045) spawns: spawn2 14880, chance 100",
+    "Hail -> 'craknek' -> four tails, Horgus.pl:2-7",
+    "Lizard Tail 13354 drops in feerrott (76 NPCs, e.g. 47079, ~88%)",
+    "Ogre warrior: 4x 13354 -> one of 2128, 2130, 2132, 2135, 2136 (patchwork), 2169, 2164, 2165 (raw-hide), 500 exp; all usable by ogres",
+    "Factions 228 and 232 better, 261 worse, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four items and gets nothing; the wiki opens the quest to all classes.",
+     "cites": [
+      "content/quests/oggok/Horgus.pl:13",
+      "content/plugins/check_handin.pl:13",
+      "wiki:Lizard_Tails"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki reward is a piece of Raw-Hide armor; five of the eight possible rewards are Large Patchwork pieces.",
+     "cites": [
+      "content/quests/oggok/Horgus.pl:16",
+      "wiki:Lizard_Tails"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Drop the class test and test the race first, so refused items reach return_items.",
+     "file": "content/quests/oggok/Horgus.pl",
+     "code": "if (($race eq \"Ogre\") && plugin::check_handin(\\%itemcount, 13354 => 4)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lizard_Meat_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Works for ogre warriors but gives a random armor piece instead of the Rusty Two Handed Battle Axe. Other classes lose the meat.",
+   "verified": [
+    "Kogna (npc 49044) spawns: spawn2 14879, chance 100",
+    "Hail -> 'real tuff craknek' -> four lizard meats, Kogna.pl:2-6",
+    "Lizard Meat 13410 drops in feerrott (47063, 47064, ~88%)",
+    "Ogre warrior: 4x 13410 -> the same armor list as Horgus, 500 exp, factions 228 and 232 better, 261 worse",
+    "Rusty Two Handed Battle Axe 5025 exists"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four meats and gets nothing; the wiki lists all classes and has a troll shaman doing the quest.",
+     "cites": [
+      "content/quests/oggok/Kogna.pl:10",
+      "content/plugins/check_handin.pl:13",
+      "wiki:Lizard_Meat_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The reward is copied from Horgus: random patchwork or raw-hide armor. The wiki gives a Rusty Two Handed Battle Axe.",
+     "cites": [
+      "content/quests/oggok/Kogna.pl:13",
+      "items:5025",
+      "wiki:Lizard_Meat_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable or better. The script has no check.",
+     "cites": [
+      "content/quests/oggok/Kogna.pl:10",
+      "wiki:Lizard_Meat_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 10-13: test amiable faction first, no race or class test, axe as reward (from the wiki).",
+     "file": "content/quests/oggok/Kogna.pl",
+     "code": "if (($faction <= 4) && plugin::check_handin(\\%itemcount, 13410 => 4)) {\n    quest::emote(\"waves his meaty hands.\");\n    quest::say(\"Yous really did it. Mebbe you tuff Craknek after all.\");\n    quest::summonitem(5025); # Rusty Two Handed Battle Axe"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Marda",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:grobb"
+   ],
+   "summary": "The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Marda answers it with the text for a different note.",
+   "verified": [
+    "Marda (npc 49041) spawns: spawn2 14876, chance 100",
+    "Tattered Note 18884 comes only from grobb/a_prisoner.lua:18-20 for Ochre Liquid 13376",
+    "13376 comes only from innothule/Forager_Grik.lua:10-12, and no NPC has that name; the NPC is Forager_Grikk (46011)",
+    "The text of 18884 (books 458) names Zimbittle; the B'Dynn text belongs to 18885 (books 463), which nothing gives or takes",
+    "18884 -> Empty Jar 1892, Spirit of Wolf 15278, 8450 exp, faction 394 +20 (Marda.pl:29-35)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The note 18884 can't be obtained: the script of the step before it has a misspelt file name and never loads.",
+     "cites": [
+      "content/quests/innothule/Forager_Grik.lua:10",
+      "npc_types:46011",
+      "content/quests/grobb/a_prisoner.lua:18"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "For the Zimbittle note Marda speaks the lines for the other note and sends the player to North Ro. She never asks for Zimbittle's Pouch, the item she takes next.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:31",
+      "books:458",
+      "items:18885",
+      "wiki:Marda's_Secret_Mission"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "After the note is accepted she also says 'I can't use this right now', because the else belongs to the second if only.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:37",
+      "content/quests/oggok/Marda.pl:44"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki gives a low level spell here and no jar (it lists Drowsy, Endure Disease, Spirit of Bear, Summon Drink). The Empty Jar has no use in any script.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:30",
+      "content/quests/oggok/Marda.pl:34",
+      "items:1892",
+      "wiki:Marda's_Secret_Mission"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Rename innothule/Forager_Grik.lua to Forager_Grikk.lua (git mv), content unchanged. Grikk is also hostile to ogres; see repo:innothule/Forager_Grik in innothule part 1.",
+     "file": "content/quests/innothule/Forager_Grikk.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Grikk.. Please leave me be. I but a humble forager. My people are starving.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13375})) then\n\t\te.self:Say(\"Grrrikk.. This is Groak's vial!! He must be in danger. Here. Return this liquid to him. Be quick!\");\n\t\te.other:SummonItem(13376);\n\t\te.other:Ding();\n\t\te.other:Faction(251,20,0);\n\t\te.other:AddEXP(500);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Use the wiki's text for the Zimbittle note, drop the jar (line 30), and make line 37 an elsif. Zimbittle's Pouch 17929 has no source yet either; that belongs to wiki:Marda's_Secret_Mission.",
+     "file": "content/quests/oggok/Marda.pl",
+     "code": "quest::say(\"I see you finally decided to return. Hmmm. What is this? Those little hoppers have done well. What!! So the troll scum have been aiding our foes, the lizards!! The lizard mystics are trained by this troll shaman called Zimbittle. Find him!! Kill him. Bring me his shaman pouch!! Now!!\");\n...\nelsif(plugin::check_handin(\\%itemcount, 17929 => 1)) { #Zimbittle's Pouch"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Mooglan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Ogre shadowknight newbie armor plus a venom sac hand-in for Mooglan's Sword of Darkness. It works; the content is later than this client.",
+   "verified": [
+    "Mooglan (npc 49086) spawns: spawn2 14921, chance 100",
+    "Kit 51380 and molds 51370-51376 are given on request; the 7 material recipes exist with the kit as container (8524-8536) and match the text",
+    "In a forge each material plus its mold gives the armor piece: 51314-51320 (recipes odd ids 8525-8537)",
+    "'trust' -> 4x Jungle Spider Poison Sac 55210, ~15% from a_jungle_spider in feerrott (47051, 47066, 47094)",
+    "55210 x4 -> 55211 (SHD/OGR, id fits the client), 10850 exp, Mooglan.pl:46-50; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Newbie armor set and follow-up weapon from after this client: the wiki calls the newbie armor items 'not classic' and has no page for this NPC. Keep it as an extra, or remove the NPC's spawn and script.",
+     "cites": [
+      "wiki:Pristine_Scarab_Eye",
+      "wiki:Lion_Mane",
+      "content/quests/oggok/Mooglan.pl:7"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:oggok/Murak",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Ogre shaman newbie armor plus a scale hand-in for Murak's Staff of Protection. It works, but wrong items are lost; the content is later than this client.",
+   "verified": [
+    "Murak (npc 49085) spawns: spawn2 14920, chance 100",
+    "Kit 51378 and molds 51349-51355 are given on request; the 7 material recipes exist with the kit as container (8586, 8588, 8590, 8592, 8594, 8596, 9884) and match the text",
+    "In a forge each material plus its mold gives the armor piece: 51293-51299 (recipes 8587-8597 odd ids and 9885)",
+    "'job' -> 4x Lizardman Mystic Scale 55208, ~15% from mystics in feerrott (47125, 47146) and ~19% in rathemtn (50128)",
+    "55208 x4 -> 55209 (SHM/OGR, id fits the client), 5425 exp, Murak.pl:46-50"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Newbie armor set and follow-up weapon from after this client: the wiki calls the newbie armor items 'not classic' and has no page for this NPC. Keep it as an extra, or remove the NPC's spawn and script.",
+     "cites": [
+      "wiki:Pristine_Scarab_Eye",
+      "wiki:Lion_Mane",
+      "content/quests/oggok/Murak.pl:7"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "EVENT_ITEM has no return_items, so any other item given to him is lost. If he stays, add plugin::return_items(\\%itemcount); before line 52.",
+     "cites": [
+      "content/quests/oggok/Murak.pl:45",
+      "content/quests/oggok/Murak.pl:52"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:oggok/Ogomok",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "Berserker newbie armor plus a bandit sash hand-in for the Axe of the Strongbear. This client has no Berserkers: remove the NPC's spawn and script.",
+   "verified": [
+    "Ogomok (npc 49075) spawns: spawn2 14910, chance 100",
+    "The Axe of the Strongbear 55399 and the Strongbear Coif 55377 have class mask 32768 (Berserker only); Berserker is class 16 in server/common/classes.h",
+    "4x Bandit Sash 12100 -> 55399, 10850 exp, Ogomok.pl:57-62; a_bandit drops the sash in rathemtn (50026, 50027, 50028)",
+    "The seven Strongbear material recipes exist with kit 55398 (8824, 8826, 8828, 8831, 8832, 8835, 8836)"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The whole script is for Berserkers, a class this client doesn't have. Remove spawn2 14910 and Ogomok.pl.",
+     "cites": [
+      "content/quests/oggok/Ogomok.pl:5",
+      "content/quests/oggok/Ogomok.pl:11",
+      "items:55399",
+      "spawn2:14910",
+      "server/common/classes.h:43"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The class test uses == on text, which is always true in Perl, so every class is offered armor and an axe it can't use.",
+     "cites": [
+      "content/quests/oggok/Ogomok.pl:5",
+      "items:55399"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "EVENT_ITEM has no return_items, so any other item given to him is lost.",
+     "cites": [
+      "content/quests/oggok/Ogomok.pl:55",
+      "content/quests/oggok/Ogomok.pl:64"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Murdunk's_Palace",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The shadowknight's tattered note is taken for the Green Stained Skin Tunic*, with the wiki's factions.",
+   "verified": [
+    "starting_items 120 gives note 18789 to ogre shadowknights in oggok; its text row is books 581",
+    "Soonog (npc 49038) spawns: spawn2 14873, chance 100; he prompts within 50 units (Soonog.pl:1-11)",
+    "18789 -> 13527 (AC 3, SHD/OGR, as on the wiki), 100 exp, Soonog.pl:31-39",
+    "Factions 261 +100, 228 +50, 312 -15, 308 -15: same directions as the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page lists the class as Warrior; its text, the note and the tunic are for shadowknights, as on the server.",
+     "cites": [
+      "wiki:Guild_Summons_-_Murdunk's_Palace",
+      "starting_items:120"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Lizard_Meat_No_2",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Four lizard meats give the Rusty Two Handed Sword with the right factions, but the wiki's faction requirement is missing.",
+   "verified": [
+    "Soonog (npc 49038) spawns: spawn2 14873, chance 100",
+    "Hail -> 'greenblood' -> four lizards' meat, Soonog.pl:14-19; the words differ from the wiki but lead to the same hand-in",
+    "Lizard Meat 13410 drops in feerrott (47063, 47064, ~88%)",
+    "4x 13410 -> 5023, 50 exp, 261 +5, 228 +5, 312 -10, 308 -10 (Soonog.pl:41-49); wrong items are returned",
+    "Every ogre of Rallos Zek starts at amiable on 261 (race +50, deity +75, warrior -25), so a gate locks none of them out"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says the quest can't be done at indifferent. The script has no check.",
+     "cites": [
+      "content/quests/oggok/Soonog.pl:41",
+      "wiki:Lizard_Meat_No_2"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require amiable or better; refused meat then goes back through return_items.",
+     "file": "content/quests/oggok/Soonog.pl",
+     "code": "elsif (($faction <= 4) && plugin::check_handin(\\%itemcount, 13410 => 4)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Froglock_Tadpole_Fleshies",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirement is missing.",
+   "verified": [
+    "Zulort (npc 49042) spawns: spawn2 14877, chance 100",
+    "Hail -> 'gonna help' -> four froglok tadpole fleshies, Zulort.pl:14-19",
+    "Froglok Tadpole Flesh 13187 drops at ~29% from a_froglok_tad in innothule (46014) and feerrott (47057)",
+    "4x 13187 -> 15093 (spell 93, shaman can use it), 100 exp, faction 394 +10 (Zulort.pl:34-38); wrong items are returned",
+    "An ogre shaman of Rallos Zek starts at +200 on 394, which is amiable"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs better than indifferent. The script has no check.",
+     "cites": [
+      "content/quests/oggok/Zulort.pl:34",
+      "wiki:Froglock_Tadpole_Fleshies"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Require amiable or better; refused flesh then goes back through return_items.",
+     "file": "content/quests/oggok/Zulort.pl",
+     "code": "if (($faction <= 4) && plugin::check_handin(\\%itemcount, 13187 => 4)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Greenblood_Rock",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The shaman's tattered note is taken for the Dirty Patched Fur Tunic*.",
+   "verified": [
+    "starting_items 119 gives note 18788 to ogre shamans in oggok; its text row is books 582",
+    "Zulort (npc 49042) spawns: spawn2 14877, chance 100; he prompts within 50 units (Zulort.pl:1-11)",
+    "18788 -> 13526 (AC 2, SHM/OGR, as on the wiki item page), 100 exp, faction 394 +100 (Zulort.pl:46-51)"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's reward box says Tin Patched Tunic* (13518, gnome and froglok only); its own text says Dirty Patched Fur Tunic*, which is what the script gives.",
+     "cites": [
+      "wiki:Guild_Summons_-_Greenblood_Rock",
+      "items:13518",
+      "items:13526"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

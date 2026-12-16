@@ -1,0 +1,215 @@
+{
+ "zone": "befallen",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:befallen/#Sir_Ariam_Arcanum",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "ERA_MISMATCH",
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:felwithea"
+   ],
+   "summary": "A quest from after this client: both main branches hand out a bridle for a Luclin horse. The scroll and token hand-ins work; the horse does not exist in this client.",
+   "verified": [
+    "a_skeletal_excavator (36004, 36006) spawns at 4 points; its death has a 20% chance to spawn #a_skeletal_foreman 36092, whose death spawns #Sir_Ariam_Arcanum 36091",
+    "[Knights of Truth] and [The Dead] each give bridle 31492 and scroll 18474, then Ariam depops",
+    "Sir_Artanis (8074) spawns in freportn: scroll gives 6400 exp, 6sp 10cp and faction; bridle gives 31496, 6400 exp and faction",
+    "Xon_Quexill (42063) spawns in neriakc: scroll gives 6400 exp, 8sp and faction; bridle gives 31496, 6400 exp and faction",
+    "Arrias_Arcanum (61027) spawns in felwithea: token 31493 gives 31495, 300 exp, 5sp and faction",
+    "Wrong items are returned by Ariam, Artanis, Xon and Arrias; scroll text ScrlBrnDed is in books",
+    "Not established: how the client draws and targets Ariam's race 127 (it does know the race, as Invisible Man), and what it does when the bridle is clicked"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Era evidence: both the Freeport and the Neriak branch are written around a bridle that casts spell 2867 Summon Horse, a mount of race 216. The client's spell data ends at id 2010 and its race names at 213, so bridles 31492 and 31496 have no use here. Remove the quest, or keep it without the bridle.",
+     "cites": [
+      "items:31492",
+      "items:31496",
+      "spells_new:2867",
+      "server/zone/trilogy_client.cpp:5498",
+      "server/common/races.h:368",
+      "import/proxeeus_db-full.sql:758775"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The Felwithe branch starts only on 'who are you' or 'what are you', which none of Ariam's earlier lines suggests, and he depops after either note.",
+     "cites": [
+      "content/quests/befallen/#Sir_Ariam_Arcanum.lua:16",
+      "content/quests/befallen/#Sir_Ariam_Arcanum.lua:10",
+      "content/quests/befallen/#Sir_Ariam_Arcanum.lua:15"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for Ariam or this quest. It lists no related quests for Sir Artanis or Arrias, and doubts that Arrias is on P99.",
+     "cites": [
+      "wiki:Sir_Artanis",
+      "wiki:Arrias_Arcanum"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest: delete this script, so the foreman's death no longer spawns Ariam.",
+     "file": "content/quests/befallen/#a_skeletal_foreman.lua",
+     "code": "-- delete this file"
+    },
+    {
+     "text": "To keep it instead: stop handing out the bridle: delete lines 8 and 13 and cut the bridle sentences from lines 7 and 12. The scroll, its rewards and the token branch still work.",
+     "file": "content/quests/befallen/#Sir_Ariam_Arcanum.lua",
+     "code": "e.other:SummonItem(18474);\neq.depop();"
+    },
+    {
+     "text": "If it is kept, make the Felwithe branch reachable: add the keyword [Who are you] to the hail text on line 3; line 16 already accepts it.",
+     "file": "content/quests/befallen/#Sir_Ariam_Arcanum.lua",
+     "code": "e.self:Say(\"My thanks for destroying these minions of Befallen's masters. This accursed place rends my soul trying to twist me to its purposes. My time here is short, so I must get this [task] done quickly. [Who are you], that you would aid me?\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:befallen/#Wraps_McGee",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "ERA_MISMATCH"
+   ],
+   "summary": "A Halloween event NPC from after this client. It never spawns and should be removed.",
+   "verified": [
+    "#Wraps_McGee (36098) has no spawnentry row and no script spawns it",
+    "Items 84091, 84092 and 84093 exist but are above 65535",
+    "Tasty Candy 6800 exists and fits the client",
+    "Task 220 is not in tasks"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Nothing spawns #Wraps_McGee: no spawn group holds it and no script calls it.",
+     "cites": [
+      "npc_types:36098",
+      "content/quests/befallen/#Wraps_McGee.lua:1"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Era evidence: a holiday event whose gifts Sand, Chunk of Coal and Pocket Lint have ids above 65535, so this client never sees them.",
+     "cites": [
+      "content/quests/befallen/#Wraps_McGee.lua:8",
+      "items:84091",
+      "items:84092",
+      "items:84093"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The script updates task 220, which does not exist, and the client has no tasks.",
+     "cites": [
+      "content/quests/befallen/#Wraps_McGee.lua:9",
+      "tasks:220 absent"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Retire it: delete the script. It is a later holiday event, and nothing else uses it.",
+     "file": "content/quests/befallen/#Wraps_McGee.lua",
+     "code": "-- delete this file"
+    }
+   ]
+  },
+  {
+   "id": "repo:befallen/Zeek",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:grobb",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:lavastorm",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:neriaka"
+   ],
+   "summary": "Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb all work, but three of the four clues are blank when opened, and the second Bregna in Neriak swallows the crate.",
+   "verified": [
+    "Bregna (52023) spawns in grobb and gives note 18651 on 'find da poshuns', grobb/Bregna.lua:16",
+    "18652 drops in nektulos from 8 halfling NPCs sharing spawns such as spawn2 223947 (Gollee 25077, Himmel 25093)",
+    "18653 drops from fire drakes 27007, 27016, 27019 in lavastorm",
+    "18654 drops from willowisps 22024, 22030, 22037 in ecommons",
+    "Zeek (36055) spawns: spawn2 11597, at the wiki's location; 4 clues give crate 13984 and 100 exp; wrong items are returned",
+    "Crate 13984 to Bregna in grobb gives Kaglari Mana Doll 12212 and 100 exp, grobb/Bregna.lua:22"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Notes 18651, 18653 and 18654 point to texts NNARiddleone, NNARiddlethree and NNARiddlefour, which are not in books. Opening them shows nothing, so the player is never told about the halflings' trail, the willowisps or Befallen. Only 18652 can be read.",
+     "cites": [
+      "items:18651",
+      "items:18653",
+      "items:18654",
+      "books:NNARiddlethree absent",
+      "server/zone/client.cpp:2833"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Bregna in Neriak (40012) spawns and gives the same note, but her hand-in wants item 77522, which does not exist, and returns nothing. A player who brings her the no-drop crate loses it.",
+     "cites": [
+      "content/quests/neriaka/Bregna.pl:22",
+      "content/quests/neriaka/Bregna.pl:28",
+      "items:77522 absent",
+      "npc_types:40012"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has the three riddles and Zeek but no quest, and gives the doll only to Urako's Big Mistake. It places the Third Riddle on willowisps in West Commonlands; here only those in East Commonlands drop it, which still fits the riddle.",
+     "cites": [
+      "wiki:Zeek",
+      "wiki:Third_Riddle_for_the_Troll",
+      "wiki:Kaglari_Mana_Doll",
+      "lootdrop_entries:45864/18654"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the two missing riddle texts (from the wiki). The text of NNARiddleone (Note to the Troll) is in neither the wiki nor the database: it must come from another period source, or be written to point to the halflings in Nektulos.",
+     "sql": "INSERT INTO books (name, txtfile, language) VALUES ('NNARiddlethree', 'In the land of the common are beings of light. A fourth clue will drop when you learn what to fight.', 0), ('NNARiddlefour', 'You have done well, you have done right, the potions are almost within your sight. In a place not to far, where the dead live again, is the place you must seek for a fellow named...', 0);"
+    },
+    {
+     "text": "Make the Neriak Bregna take the real crate and return everything else (replace EVENT_ITEM). If she does not belong in this era, remove her spawn instead; that is for the neriaka audit.",
+     "file": "content/quests/neriaka/Bregna.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 13984 => 1)) {\n    quest::say(\"Now Kaglari won't be mad at Bregna.\");\n    quest::summonitem(12212);\n    quest::ding();\n    quest::exp(100);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "player.lua runs a later-era Halloween check when a bard or rogue zones in. It reads e.other, which this event does not set, so the script errors. If that were fixed, it would spawn 36102, which is Gynok_Moltor here, not a wisp. Its items can't be obtained, so the file should be removed.",
+   "cites": [
+    "content/quests/befallen/player.lua:3",
+    "content/quests/befallen/player.lua:4",
+    "npc_types:36102",
+    "server/zone/client_packet.cpp:786"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,479 @@
+{
+ "zone": "neriaka",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:neriaka/Andara_C-Luzz",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:neriakb",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: the bow step of the Ebon Mask newbie armor line for rogues. It can't be done, because Andara's script lies in the wrong zone folder. Remove it.",
+   "verified": [
+    "Selzar_L`Crit (npc 42085, neriakc) starts the line with [armor] and [bow] and sends the player to Andara at The Bleek Fletcher in Neriak Commons: Selzar_L-Crit.pl:18",
+    "Andara_C`Luzz (npc 41095) spawns only in neriakb: spawn2 6734; neriakb has no script for her",
+    "16166, 19582 and 19583 all drop in nektulos",
+    "Reward 19611 Ebon Short Bow exists (dark elf rogue) and has no other source"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The script is in neriaka, but Andara stands in neriakb. It never runs, so she takes the mamba skin and the bow without a word; the no-drop hair comes back.",
+     "cites": [
+      "content/quests/neriaka/Andara_C-Luzz.pl:7",
+      "npc_types:41095",
+      "spawn2:6734"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the same line has Kanthu M'Rekkor's Ashen Bone Mail, made from halfling bones that the wiki marks \"not classic\".",
+     "cites": [
+      "content/quests/neriakc/Kanthu_M-Rekkor.pl:16",
+      "wiki:Halfling_Ulna",
+      "wiki:Halfling_Foot_Bones",
+      "content/quests/neriakc/Selzar_L-Crit.pl:18"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script together with the Ebon Mask newbie armor line in neriakc. To keep the line instead, move this file to content/quests/neriakb/Andara_C-Luzz.pl and add plugin::return_items(\\%itemcount); at the end of EVENT_ITEM.",
+     "file": "content/quests/neriaka/Andara_C-Luzz.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriaka/Bregna",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:lavastorm",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:grobb"
+   ],
+   "summary": "This Bregna gives the first clue of the lost potions, but wants an item that doesn't exist and swallows the real crate. The quest can only be finished at the Bregna in Grobb, who takes the crate for the same reward.",
+   "verified": [
+    "Bregna (npc 40012) spawns: spawn2 224981, chance 100",
+    "[shaman Darkone] -> [big mistake] -> Note to the Troll 18651: Bregna.pl:14-22",
+    "The other clues and Zeek (befallen) work and give Crate of Potions 13984: befallen/Zeek.lua:12, traced in audit/results/befallen.1.json",
+    "The Bregna in Grobb (npc 52023) spawns: spawn2 5797; he takes the crate and gives the same doll, with no faction or class check: grobb/Bregna.lua:22-26",
+    "Reward 12212 Kaglari Mana Doll exists and matches the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in asks for item 77522, which doesn't exist. The potions are the Crate of Potions, 13984. Nothing tells the player to take them to Grobb instead.",
+     "cites": [
+      "content/quests/neriaka/Bregna.pl:28",
+      "items:77522 absent",
+      "items:13984",
+      "content/quests/befallen/Zeek.lua:12",
+      "content/quests/grobb/Bregna.lua:22"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "EVENT_ITEM returns nothing, so the no-drop crate and every wrong item are lost.",
+     "cites": [
+      "content/quests/neriaka/Bregna.pl:26",
+      "items:13984"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The note 18651 has no text in books and opens blank, so the player isn't told where to look next.",
+     "cites": [
+      "items:18651",
+      "books:NNARiddleone absent"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for Bregna, places this NPC only in Grobb, and does not list him among Neriak's NPCs. It gives the doll to Urako. Nothing found shows when he came to Neriak.",
+     "cites": [
+      "wiki:Bregna",
+      "wiki:Neriak_Foreign_Quarter",
+      "wiki:Bregna's_Big_Mistake"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the real crate and return everything else. This is the fix already given in audit/results/grobb.1.json. If he doesn't belong in this era, delete his spawn instead (spawn2 224981).",
+     "file": "content/quests/neriaka/Bregna.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 13984 => 1)) {\n    quest::say(\"Phew!  Me are safe from Kaglari's beating.  Dank yoo, $name.  Take dis.\");\n    quest::summonitem(12212);\n    quest::ding();\n    quest::exp(100);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add a books row for the note: name 'NNARiddleone', language 0. Its text is in neither the wiki nor the database: take it from a period source, or write one that points to the halflings in Nektulos, who carry the second clue."
+    }
+   ]
+  },
+  {
+   "id": "repo:neriaka/Exterminator_Filrog",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gives a Bat Wing. Both work; the wiki has no quest for it.",
+   "verified": [
+    "Exterminator_Filrog (npc 40004) spawns: spawn2 14636, chance 100",
+    "4x Rat Whiskers 13071 -> 1pp 1gp 1sp 1cp, 5 exp and factions 370, 334, 270: Exterminator_Filrog.pl:24-31",
+    "Piece of Rat Fur 13064 -> Bat Wing 13068: Exterminator_Filrog.pl:20-22",
+    "Rat Whiskers and rat fur drop from common rats (npcs 2010, 10013)",
+    "Wrong items and wrong counts are returned: Exterminator_Filrog.pl:34"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The rat fur branch checks only the fur, so anything given with it is lost.",
+     "cites": [
+      "content/quests/neriaka/Exterminator_Filrog.pl:20"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki knows Filrog only in Grobb and lists no quest for him. Nothing found shows the era of this one.",
+     "cites": [
+      "wiki:Exterminator_Filrog",
+      "wiki:Neriak_Foreign_Quarter"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: use check_handin in the fur branch, so that a fur given with other items is handed back.",
+     "file": "content/quests/neriaka/Exterminator_Filrog.pl",
+     "code": "if(scalar(grep { $_ > 0 } keys %itemcount) == 1 && plugin::check_handin(\\%itemcount, 13064 => 1)){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tempi",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:oasis"
+   ],
+   "summary": "Words of Haunting and Words of Collection (Beza) can be earned. Words of Possession and Words of Collection (Caza) can't: the Charred Dagger and the Eye of Guk drop nowhere.",
+   "verified": [
+    "X`Ta_Tempi (npc 40044) spawns: spawn2 14677, chance 100; all wiki keywords answered",
+    "Haunting 11836: 7037 (dry bone skeletons) and 10518 (dark boned skeletons) drop in unrest, 10020 is sold: X-Ta_Tempi.pl:100",
+    "Beza 11858: 10520 drops from Garanel_Rucksif (63062), 10524 from kor ghoul wizards (66001), 10022 is sold: X-Ta_Tempi.pl:121",
+    "Possession 11815: 10516 drops and 10019 is sold, but 7036 has no source: X-Ta_Tempi.pl:79",
+    "Caza 11864: 10521 drops from spectres and 10023 is sold, but 10526 has no source: X-Ta_Tempi.pl:141",
+    "Factions 239 and 303 better, 278, 275, 245 and 1522 worse, as on the wiki; wrong items are returned: X-Ta_Tempi.pl:161"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Words of Possession: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tempi.pl:79",
+      "items:7036",
+      "loottable_entries:4193/16772",
+      "wiki:Charred_Dagger",
+      "wiki:A_carrion_ghoul"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Words of Collection (Caza): the Eye of Guk has no source. On the wiki it drops from a Guk ghoul wizard; here that loot table lacks it.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tempi.pl:141",
+      "items:10526",
+      "loottable_entries:3588/14351",
+      "wiki:Eye_of_Guk",
+      "wiki:A_guk_ghoul_wizard"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "She asks for 'barbed bone chips' and 'dark bone chips' without a number. The wiki's text says two, and the script needs two.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tempi.pl:41",
+      "content/quests/neriaka/X-Ta_Tempi.pl:44",
+      "wiki:Necromancer_Words_-_X`Ta_Tempi"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed names alone, such as [Possession], get no reply; 'words of possession' does. [Words] gets none either. The wiki has the same phrases.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tempi.pl:34",
+      "content/quests/neriaka/X-Ta_Tempi.pl:40"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tempi.pl:93",
+      "faction_list:1522"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the carrion ghouls of Unrest drop the Charred Dagger. The wiki's rate is 6% of a 35% group, about 2%. Tempi and Timpi both need it; run this once.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('4193_A_Carrion_Ghoul_Charred_Dagger'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 7036, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (4193, @ld, 1, 1, 1, 2.1);"
+    },
+    {
+     "text": "Let the Guk ghoul wizards (66157, 66158) drop the Eye of Guk. The wiki has no rate; 22% is what the Eye of Kor has here.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('3588_A_Guk_Ghoul_Wizard_Eye'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 10526, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3588, @ld, 1, 1, 1, 22);"
+    },
+    {
+     "text": "Say the number, with the wiki's words (line 41; line 44 the same with 'two dark bone chips').",
+     "file": "content/quests/neriaka/X-Ta_Tempi.pl",
+     "code": "quest::say(\"From the Estate of Unrest, bring two barbed bone chips - From Castle Mistmoore, a dagger charred - From a merchant bring a stone of blood - Words of Possession will be your reward.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Timpi",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:oasis",
+    "CROSS_ZONE:fearplane"
+   ],
+   "summary": "Words of Rupturing, Requisition and the Suffering can be earned. Words of Detachment can't: the Charred Dagger drops nowhere.",
+   "verified": [
+    "X`Ta_Timpi (npc 40001) spawns: spawn2 14618, chance 100",
+    "Rupturing 11837: 1343 drops from festering hags (63000) and 10515 from dry bone skeletons (63004) in unrest, 10020 is sold: X-Ta_Timpi.pl:100",
+    "Requisition 11865: 13151 drops from boogeymen (72036), 10298 from worry wraiths (72013) in fearplane, 10024 is sold: X-Ta_Timpi.pl:121",
+    "Suffering 11851: 10519 drops from ice boned skeletons in befallen, 10521 from spectres, 10021 is sold: X-Ta_Timpi.pl:141",
+    "Detachment 11835: 10517 drops and 10019 is sold, but 7036 has no source: X-Ta_Timpi.pl:79",
+    "Wrong items are returned: X-Ta_Timpi.pl:161"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Words of Detachment: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Timpi.pl:79",
+      "items:7036",
+      "loottable_entries:4193/16772",
+      "wiki:Charred_Dagger",
+      "wiki:A_carrion_ghoul"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Her text gives no numbers: two dull bone chips, two ebon wands and two iced bone chips are needed. The wiki's text has none either. The ebon wands drop in Unrest, not in Mistmoore as she says.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Timpi.pl:41",
+      "content/quests/neriaka/X-Ta_Timpi.pl:44",
+      "content/quests/neriaka/X-Ta_Timpi.pl:50",
+      "lootdrop_entries:4216/10515"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed names alone, such as [Detachment], get no reply; 'words of detachment' does. [Words] gets none either, while the wiki has one for it.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Timpi.pl:34",
+      "content/quests/neriaka/X-Ta_Timpi.pl:40",
+      "wiki:Necromancer_Words_-_X`Ta_Timpi"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Timpi.pl:93",
+      "faction_list:1522"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the carrion ghouls of Unrest drop the Charred Dagger. The wiki's rate is 6% of a 35% group, about 2%. Tempi and Timpi both need it; run this once.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('4193_A_Carrion_Ghoul_Charred_Dagger'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 7036, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (4193, @ld, 1, 1, 1, 2.1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tompi",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:oasis",
+    "CROSS_ZONE:fearplane"
+   ],
+   "summary": "Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark Paths can't: the Eye of Urd drops nowhere.",
+   "verified": [
+    "X`Ta_Tompi (npc 40002) spawns: spawn2 14619, chance 100",
+    "Allure 11829: 10083 drops from carrion ghouls in unrest, 14160 from glyphed familiars (59070) in mistmoore, 10035 and 10019 are sold: X-Ta_Tompi.pl:79",
+    "Acquisition 11866: 13150, 13152 and 8331 drop in fearplane (72008, 72021, 72014), 10024 is sold: X-Ta_Tompi.pl:121",
+    "Obligation 11863: 10525 drops from jin ghoul wizards (66017, 66124), 10521 from spectres, 10023 is sold: X-Ta_Tompi.pl:141",
+    "Dark Paths 11850: 10520 drops and 10021 is sold, but 10523 has no source: X-Ta_Tompi.pl:100",
+    "Wrong items are returned: X-Ta_Tompi.pl:161"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Words of Dark Paths: the Eye of Urd has no source. On the wiki it drops from an urd ghoul wizard in Lower Guk; here that loot table lacks it. The Eye is also taken by Miadera Shadowfyre in Paineel.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tompi.pl:100",
+      "items:10523",
+      "loottable_entries:3580/14319",
+      "wiki:Eye_of_Urd",
+      "wiki:An_urd_ghoul_wizard",
+      "content/quests/paineel/Miadera_Shadowfyre.pl:19"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She asks for 'a wand charred'. The item is just called Wand and drops from glyphed familiars. The wiki doesn't have her text for this.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tompi.pl:41",
+      "items:14160",
+      "wiki:Wand"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed names alone, such as [Allure], get no reply; 'words of allure' does. [Words] gets none either.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tompi.pl:34",
+      "content/quests/neriaka/X-Ta_Tompi.pl:40"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists.",
+     "cites": [
+      "content/quests/neriaka/X-Ta_Tompi.pl:93",
+      "faction_list:1522"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the urd ghoul wizards (66010, 66015, 66087, 66089, 66112) drop the Eye of Urd. The rate of 20% is from the wiki.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('3580_An_Urd_Ghoul_Wizard_Eye'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 10523, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3580, @ld, 1, 1, 1, 20);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Neriak)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Sal Drana only greets, and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Sal_Drana (npc 40066) spawns: spawn2 14699, chance 100",
+    "Sal_Drana.pl has one reply, to the hail, and no EVENT_ITEM",
+    "No npc_types row for Jarlen; no script gives or takes item 1838",
+    "Bag of Bread Loaves 1838 exists and drops at 22% in runnyeye (17 NPCs, all spawn)",
+    "The wiki's factions are ids 236, 334 and 370, and NPCs use them",
+    "Era: the wiki dates Jarlen to spring 2001"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Sal never offers the job and doesn't take the bread. The no-drop bag comes back without a reward.",
+     "cites": [
+      "content/quests/neriaka/Sal_Drana.pl:1",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Neriak)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His other offer, [baker], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 7 gold. That quest is wiki:Muffin_Quests; here it only matters for his dialogue.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:1839"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Sal's script. Text, factions and the 1 to 3 platinum are from the wiki. Unknown: the faction amounts (these are the wiki's for his muffins, which change the same three) and the exp (115000 is the value worked out for the same quest in audit/results/feerrott.1.json). [baker] has no answer until the muffin quest exists.",
+     "file": "content/quests/neriaka/Sal_Drana.pl",
+     "code": "sub EVENT_SAY {\n\tif($text=~/hail/i) {\n\t\tquest::say(\"Greetings to you. It seems we have a bit of a food shortage. I'm afraid I may be out of certain supplies. However, King Thex in his benevolent wisdom has authorized us merchants to look to the Teir`Dal and those friendly to our causes for assistance with this matter. Would you be [willing to assist] us?\");\n\t}\n\telsif($text=~/willing to assist/i) {\n\t\tquest::say(\"Very well. There are two ways you may help us to keep our supplies stocked. If you are a [baker] you may use your skills to personally keep our supplies maintained at acceptable levels. If you are willing to travel then you can help us keep the supply lines open by personally delivering [food shipments]. You will be compensated in either case.\");\n\t}\n\telsif($text=~/food shipment/i) {\n\t\tquest::say(\"An adventurous sort, very good. Then travel to the Southern Plains of Karana and locate the centaur baker there. He has a large supply of grain and we have been authorized to secure shipments of bread loaves from this individual. Tell him you are there to secure a shipment of bread loaves for the people of Neriak. You shall be compensated upon your return.\");\n\t}\n}\n\nsub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 1838 => 1)) { # Bag of Bread Loaves\n\t\tquest::say(\"You have returned and none too soon! Thank you very much, I will put this bread on sale immediately. Here is your reward as promised. Thank you very much.\");\n\t\tquest::faction(236,2); # Dark Bargainers\n\t\tquest::faction(334,1); # Dreadguard Outer\n\t\tquest::faction(370,1); # Dreadguard Inner\n\t\tquest::ding();\n\t\tquest::exp(115000);\n\t\tquest::givecash(0,0,0,int(rand(3))+1);\n\t}\n\tplugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The files Guard_F`Lok.lua and Guard_N`Mar.lua never run, although both guards spawn here (40081, 40085): the server looks for the name with '-' instead of '`'. Their combat and death lines are lost. Rename them to Guard_F-Lok.lua and Guard_N-Mar.lua. The guard files in neriakb with '`' have the same fault.",
+   "cites": [
+    "content/quests/neriaka/Guard_F`Lok.lua:1",
+    "content/quests/neriaka/Guard_N`Mar.lua:1",
+    "server/zone/quest_parser_collection.cpp:809",
+    "npc_types:40081",
+    "npc_types:40085"
+   ]
+  }
+ ]
+}

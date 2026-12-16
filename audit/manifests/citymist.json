@@ -1,0 +1,643 @@
+{
+ "zone": "citymist",
+ "long_name": "The City of Mist",
+ "zone_id": 90,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 9,
+  "scripts": 11,
+  "scripts_by_kind": {
+   "flavour": 3,
+   "handin": 6,
+   "scripted_event": 2
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Brain_Bite_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "overthere"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "citymist/a_human_skeleton.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Brain_Bite_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "citymist/a_human_skeleton.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "timorous"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "citymist/Wraith_of_Jaxion.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Guard_of_Ik_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shadow_Knight_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "overthere"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "citymist/Lhranc.pl",
+    "citymist/Marl_Kastane.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "citymist/#Lord_Rak-Ashiir.lua",
+    "citymist/#Neh-Ashiir.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "citymist/#Lhranc.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Lhranc",
+   "npcs": [
+    {
+     "id": 90187,
+     "name": "#Lhranc",
+     "level": 63,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     38214
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "citymist/#Lord_Rak-Ashiir.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lord Rak-Ashiir",
+   "npcs": [
+    {
+     "id": 90174,
+     "name": "#Lord_Rak`Ashiir",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1673
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "citymist/#Neh-Ashiir.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Neh-Ashiir",
+   "npcs": [
+    {
+     "id": 90184,
+     "name": "#Neh`Ashiir",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1681
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "citymist/90181.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Neh`Ashiir",
+   "npcs": [
+    {
+     "id": 90181,
+     "name": "#Neh`Ashiir_",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     404
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "citymist/Captain_of_the_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Captain of the Guard",
+   "npcs": [
+    {
+     "id": 90104,
+     "name": "Captain_of_the_Guard",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90107,
+     "name": "Captain_of_the_Guard",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90119,
+     "name": "Captain_of_the_Guard",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "citymist/Lhranc.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Lhranc",
+   "npcs": [
+    {
+     "id": 90093,
+     "name": "Lhranc",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "cure",
+    "curse",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     14367,
+     14368,
+     14369,
+     14370,
+     14384
+    ],
+    "npc_ids": [
+     90187
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::say": 4,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shadow_Knight_Epic_Quest"
+   ]
+  },
+  {
+   "path": "citymist/Marl_Kastane.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Marl Kastane",
+   "npcs": [
+    {
+     "id": 38214,
+     "name": "Marl_Kastane",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     14383,
+     14384
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shadow_Knight_Epic_Quest"
+   ]
+  },
+  {
+   "path": "citymist/Wraith_of_Jaxion.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Wraith of Jaxion",
+   "npcs": [
+    {
+     "id": 90185,
+     "name": "Wraith_of_Jaxion",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     10620,
+     10633
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "citymist/a_black_reaver.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a black reaver",
+   "npcs": [
+    {
+     "id": 90004,
+     "name": "a_black_reaver",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 90005,
+     "name": "a_black_reaver",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 90006,
+     "name": "a_black_reaver",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     90004,
+     90005,
+     90006,
+     90174,
+     90180,
+     90184
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "citymist/a_human_skeleton.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a human skeleton",
+   "npcs": [
+    {
+     "id": 90167,
+     "name": "a_human_skeleton",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90170,
+     "name": "a_human_skeleton",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12963,
+     12966
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Brain_Bite_(Evil)",
+    "Brain_Bite_(Good)"
+   ]
+  },
+  {
+   "path": "citymist/an_army_behemoth.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an army behemoth",
+   "npcs": [
+    {
+     "id": 90037,
+     "name": "an_army_behemoth",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90041,
+     "name": "an_army_behemoth",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90081,
+     "name": "an_army_behemoth",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90132,
+     "name": "an_army_behemoth",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 90146,
+     "name": "an_army_behemoth",
+     "level": 43,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

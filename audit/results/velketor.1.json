@@ -1,0 +1,55 @@
+{
+ "zone": "velketor",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Bled (112055) also stands at (106, 119) all the time, with a 600 s respawn. The wiki says he appears only when Bledrek dies, which #Bledrek.pl does correctly. His twin Kerd has no spawn point. Remove spawn2 30311.",
+   "cites": [
+    "spawn2:30311",
+    "spawnentry:111255/112055",
+    "content/quests/velketor/#Bledrek.pl:2",
+    "wiki:Bled"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Keljemor, Leljemor and Velketor's Experiment, which the wiki lists in this zone, have no row in npc_types. Their drops Drake Skull Helm (25557), Tiny Velium Gargoyle (25556), Girdle of Wurmslaying (25581), Stein of Bitter Cold (25577) and Poisoned Whip (25575) have no other source. No script takes any of them. Fix: copy #Meljemor (112050) and #Failed_Experiment (112068), and give the copies the loot from the wiki. The wiki describes Keljemor's spots without coordinates and gives none for the other two.",
+   "cites": [
+    "wiki:Keljemor",
+    "wiki:Leljemor",
+    "wiki:Velketors_Experiment",
+    "npc_types:112050",
+    "npc_types:112068",
+    "items:25557",
+    "items:25556",
+    "items:25581",
+    "items:25577",
+    "items:25575"
+   ]
+  },
+  {
+   "category": "Items/Obtainability",
+   "severity": "degrades",
+   "text": "Tijoely (112059) can't drop Tijoely's Dancing Rapier (25346), and nothing else does. His lootdrop 28737 holds only the bracelet and the earring; the wiki gives the rapier about 30%. Fix: add item 25346 to lootdrop 28737.",
+   "cites": [
+    "lootdrop_entries:28737",
+    "items:25346",
+    "npc_types:112059",
+    "wiki:Tijoely"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "a_crystalline_shard (112047) has loot but no spawn point and no script spawns it. The wiki says traps near the Brood Master and Brood Mother often spawn it. Trap data is not in the snapshot, so whether it appears could not be established.",
+   "cites": [
+    "npc_types:112047",
+    "wiki:A_crystalline_shard"
+   ]
+  }
+ ]
+}
