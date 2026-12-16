@@ -1,0 +1,128 @@
+{
+ "zone": "hole",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:hole/#Pellillo_Cogswin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:necropolis",
+    "CROSS_ZONE:chardok"
+   ],
+   "summary": "A later-era page quest. Its items can't be seen by this client and both torn pages are unobtainable; remove the NPC and its scripts.",
+   "verified": [
+    "#Pellillo_Cogswin (39038) spawns: spawn2 20192",
+    "All five quest items have ids above 65535: 67029, 67030, 67044, 67053, 67054",
+    "No wiki page names Pellillo or the pages",
+    "Stiggle's step spawns npc 123150, which doesn't exist",
+    "#Tani_Cogswin (103040) and #Historian_Silren_Di`zok (103217) have no spawn point"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the client never sees items above id 65535. Saying 'favor' puts two notes on the cursor that the player can't see.",
+     "cites": [
+      "content/quests/hole/#Pellillo_Cogswin.pl:28",
+      "items:67053",
+      "items:67054",
+      "server/zone/trilogy_client.cpp:8055"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The left page has no source, and the right page comes from a historian who is only spawned by an NPC that never spawns.",
+     "cites": [
+      "items:67029",
+      "content/quests/chardok/#Historian_Silren_Di-zok.pl:3",
+      "content/quests/necropolis/#an_Odd_Looking_Spider.pl:12",
+      "npc_types:123150 absent"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take Pellillo out of the zone and delete hole/#Pellillo_Cogswin.pl, necropolis/#an_Odd_Looking_Spider.pl, chardok/#Tani_Cogswin.pl and chardok/#Historian_Silren_Di-zok.pl.",
+     "sql": "DELETE FROM spawn2 WHERE id = 20192;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shiny_Robe_of_the_Underfoot_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gukbottom"
+   ],
+   "summary": "Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist.",
+   "verified": [
+    "Kejar_the_Mighty (39131) spawns: spawn2 25993, the same place as on the wiki",
+    "Shining Metallic Robes 1360 drop ~34% from the_ghoul_arch_magus (66156, 66161), who spawns in gukbottom (spawn2 14409, 20 of 100)",
+    "The server registers quest::ChooseRandom only; no script or plugin defines chooserandom",
+    "Robe 8960 and hunk 8961 exist and match the wiki items",
+    "Hail leads to [lost], lost asks for the robes: Kejar_the_Mighty.pl:3-6"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "quest::chooserandom doesn't exist; the name is ChooseRandom. The handler stops there, after the thanks, so the robes are gone and no reward or exp comes.",
+     "cites": [
+      "content/quests/hole/Kejar_the_Mighty.pl:13",
+      "server/zone/embparser_api.cpp:6021"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: there is no return_items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/hole/Kejar_the_Mighty.pl:10"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says the hunk is the more common reward (6 of 8 hand-ins); the script means 50/50.",
+     "cites": [
+      "content/quests/hole/Kejar_the_Mighty.pl:13",
+      "wiki:Shiny_Robe_of_the_Underfoot_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "He scowls at every race (Minions of Underfoot, -600 or worse) and attacks, and nothing raises that faction. He doesn't see invisible, but a fight must not have started when the robes are given. The wiki has him hostile too and suggests charm.",
+     "cites": [
+      "npc_types:39131",
+      "npc_faction:19936",
+      "wiki:Shiny_Robe_of_the_Underfoot_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Call the function that exists and return unused items. Three hunks to one robe follows the wiki's 8 hand-ins.",
+     "file": "content/quests/hole/Kejar_the_Mighty.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 1360 => 1)) {\n    quest::say(\"You found it, I am so pleased! Here is your reward\");\n    quest::summonitem(quest::ChooseRandom(8961, 8961, 8961, 8960));\n    quest::ding();\n    quest::exp(369005);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Two epic NPCs leave with quest::depop(), which switches their spawn point off until the zone shuts down: the Ghost of Glohnor (shadow knight) and Jaeil the Wretched (ranger). A second player in a busy zone can't go on. Use quest::depop_withtimer(). Neither returns wrong items. The epics are audited in other parts.",
+   "cites": [
+    "content/quests/hole/#Ghost_of_Glohnor.pl:7",
+    "content/quests/hole/Jaeil_the_Wretched.pl:44",
+    "spawn2:226292",
+    "spawn2:20203"
+   ]
+  }
+ ]
+}

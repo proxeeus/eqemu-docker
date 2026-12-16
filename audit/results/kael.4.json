@@ -1,0 +1,228 @@
+{"zone": "kael", "part": 4,
+ "quests": [
+  {"id": "wiki:Enchanter_Kael_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan"],
+   "summary": "All seven hand-ins work at ally, but a player below ally loses the items and the Kromrif faction hit is missing.",
+   "verified": [
+    "Stoem_Lekbar (npc 113187) spawns: spawn2 27998, chance 100",
+    "Primary faction is Kromzek 448 (npc_faction 6003), so the script's ally check is the one the wiki asks for",
+    "Seven pairs of 3 gems + 1 silk piece match the wiki: 25837+24926, 25807+24921, 25818+24923, 25841+24925, 25832+24927, 25816+24922, 25829+24924",
+    "Silk pieces 24921-24927 drop in templeveeshan (2%), gems drop in velketor, sirens, cobaltscar, wakening and necropolis",
+    "Rewards 25426-25432 exist and their stats and effects match the wiki item pages",
+    "Wrong items at ally come back: kael/Stoem_Lekbar.pl:116"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.", "cites": ["content/quests/kael/Stoem_Lekbar.pl:121", "items:24921"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.", "cites": ["content/quests/kael/Stoem_Lekbar.pl:48", "faction_list:419", "wiki:Enchanter_Kael_Armor_Quests"]}],
+   "fixes": [
+    {"text": "Return the items in the below-ally branch.", "file": "content/quests/kael/Stoem_Lekbar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"},
+    {"text": "Add the Kromrif hit next to each of the seven King Tormax hits. The wiki gives no amount; 20 mirrors the other hits of the script.", "file": "content/quests/kael/Stoem_Lekbar.pl", "code": "quest::faction(419,20); # Kromrif"}]},
+
+  {"id": "wiki:The_Supply_Run_-_Wakening_Land", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:wakening"],
+   "summary": "Svekk sells the sack for 500 gold, but Korzak Stonehammer has no hand-in, and Svekk's whole dialogue fails with a Lua error.",
+   "verified": [
+    "Svekk_Fangbinder (npc 113167) spawns: spawn2 27975, chance 100",
+    "500 gold or 50 platinum gives Giant Sack of Supplies 25266: items.lua compares the total in copper",
+    "Korzak_Stonehammer (npc 119053, 119127, 119145, 119149) spawns in wakening: spawn2 30436",
+    "The only Korzak script is wakening/Korzak_Stonehammer.lua, with event_combat only, so the no-drop sack comes back to the player",
+    "string:findi calls pattern:case_insensitive_pattern(), which a table doesn't have; nothing else in lua_modules redefines findi"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Korzak has no event_trade: the sack is returned and the player gets no text, exp or faction.", "cites": ["content/quests/wakening/Korzak_Stonehammer.lua:1", "items:25266"]},
+    {"category": "Script", "severity": "degrades", "text": "Line 9 passes a table to findi, which takes a string. Every message to Svekk stops there with an error, so he never answers anyone.", "cites": ["content/quests/kael/Svekk_Fangbinder.lua:9", "content/lua_modules/string_ext.lua:12"]},
+    {"category": "Script", "severity": "degrades", "text": "Even with line 9 fixed there is no answer to \"wakening land\": the text that names Korzak and the price is missing.", "cites": ["content/quests/kael/Svekk_Fangbinder.lua:8", "wiki:The_Supply_Run_-_Wakening_Land"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Korzak's follow-up about stolen helmets is unsolved on the wiki too: no item, dropper or reward is known.", "cites": ["wiki:The_Supply_Run_-_Wakening_Land"]}],
+   "fixes": [
+    {"text": "Add the hand-in. Text from the wiki. It gives no amounts; the faction and exp values mirror Fjloaren's hand-in of the same sack (eastwastes/Fjloaren_Icebane.pl:15-19).", "file": "content/quests/wakening/Korzak_Stonehammer.lua", "code": "function event_say(e)\n\tif(e.message:findi(\"helmets\") and e.other:GetFaction(e.self) < 8) then\n\t\te.self:Say(\"Recently helmets have been stolen from our workers. One of them reported seeing one of those wretched flying monkey beasts carry one off. Having those helmets back would be very useful.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 25266})) then -- Giant Sack of Supplies\n\t\te.self:Say(\"It's about time the supplies got here. Not like it's a long trip from the center of Kael to us out here. Payment? I already paid Wenglawks for the supplies I ordered. Don't give me any trouble, little one. I have enough trouble with the missing [helmets].\");\n\t\te.other:Faction(448,10); -- Kromzek\n\t\te.other:Faction(419,10); -- Kromrif\n\t\te.other:Faction(406,-30); -- Coldain\n\t\te.other:Faction(430,-30); -- Claws of Veeshan\n\t\te.other:QuestReward(e.self,0,0,0,0,0,250);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Replace lines 8-9 by a loop over the keywords.", "file": "content/quests/kael/Svekk_Fangbinder.lua", "code": "\tlocal messages = {\"hail\", \"supplies\", \"giants\", \"eastern wastes\", \"wakening land\", \"great divide\", \"klezendian\"};\n\tlocal known = false;\n\tfor _, word in ipairs(messages) do\n\t\tif(e.message:findi(word)) then known = true; end\n\tend\n\tif(known and e.other:GetFaction(e.self) > 5) then"},
+    {"text": "Add the missing answer before the klezendian branch (text from the wiki).", "file": "content/quests/kael/Svekk_Fangbinder.lua", "code": "\telseif(e.message:findi(\"wakening land\")) and (e.other:GetFaction(e.self) <= 5) then\n\t\te.self:Say(\"Korzak Stonehammer is the name of the man whom we usually deliver to in the Wakening Land. His men are attempting to expand Kael further into that accursed forest. If you buy a pack of supplies and deliver it to him I am sure he would repay you handsomely. A single pack will only cost you a mere five hundred pieces of gold.\");"}]},
+
+  {"id": "repo:kael/Svekk_Fangbinder", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:greatdivide", "CROSS_ZONE:crystal"],
+   "summary": "Middle steps of the wiki quest The Supply Run - Great Divide: both hand-ins work, but the clue for the crystal is never spoken and the wrong faction drops.",
+   "verified": [
+    "Line 50: Bekerak's Letter to Svekk 25267 -> Supply Voucher 25270",
+    "25267 comes from Bekerak_Coldbones (npc 118011, spawn2 26991) for the sack 25266: greatdivide/Bekerak_Coldbones.pl:16",
+    "Line 57: voucher 25270 + Klezendian Crystal 25271 -> Large Supply Sack 25269",
+    "25271 drops from 13 spawning NPCs in crystal, such as a_Ry`Gorr_oracle (npc 121008)",
+    "25269 goes to Bekerak for Kromrif Battle Totem 25268: greatdivide/Bekerak_Coldbones.pl:26",
+    "Unused items are returned: kael/Svekk_Fangbinder.lua:66"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "His voucher text asks the player about [Klezendian], but line 9 fails on every message, so the answer that names the Crystal Caverns is never given.", "cites": ["content/quests/kael/Svekk_Fangbinder.lua:9", "content/quests/kael/Svekk_Fangbinder.lua:30", "content/lua_modules/string_ext.lua:12"]},
+    {"category": "Faction", "severity": "degrades", "text": "Both hand-ins lower Yelinak (436) while the script's comment says CoV, which is 430. Coldain (406) isn't lowered, unlike at Bekerak's steps.", "cites": ["content/quests/kael/Svekk_Fangbinder.lua:56", "content/quests/kael/Svekk_Fangbinder.lua:63", "faction_list:436", "wiki:The_Supply_Run_-_Eastern_Wastes"]}],
+   "fixes": [
+    {"text": "Replace lines 8-9 by a loop over the keywords.", "file": "content/quests/kael/Svekk_Fangbinder.lua", "code": "\tlocal messages = {\"hail\", \"supplies\", \"giants\", \"eastern wastes\", \"wakening land\", \"great divide\", \"klezendian\"};\n\tlocal known = false;\n\tfor _, word in ipairs(messages) do\n\t\tif(e.message:findi(word)) then known = true; end\n\tend\n\tif(known and e.other:GetFaction(e.self) > 5) then"},
+    {"text": "Replace lines 48, 56 and 63. The wiki gives no amounts; -30 is what Bekerak's script uses for both.", "file": "content/quests/kael/Svekk_Fangbinder.lua", "code": "\t\te.other:Faction(430, -30); --CoV\n\t\te.other:Faction(406, -30); --Coldain"}]},
+
+  {"id": "wiki:Wizard_Kael_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan"],
+   "summary": "All seven hand-ins work at ally, but a player below ally loses the items and the gloves text asks for too few gems.",
+   "verified": [
+    "Ulkar_Jollkarek (npc 113159) spawns: spawn2 27967, chance 100",
+    "Primary faction is Kromzek 448 (npc_faction 6003); the wiki also asks for ally",
+    "Seven pairs of 3 gems + 1 silk piece match the wiki: 25837+24926, 25807+24921, 25818+24923, 25841+24925, 25832+24927, 25816+24922, 25829+24924",
+    "Silk pieces 24921-24927 drop in templeveeshan; all gems drop from spawning NPCs",
+    "Rewards 25405-25411 exist and match the wiki item pages",
+    "Wrong items at ally come back: kael/Ulkar_Jollkarek.pl:119"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.", "cites": ["content/quests/kael/Ulkar_Jollkarek.pl:124", "items:24921"]},
+    {"category": "Script", "severity": "degrades", "text": "The gloves text asks for \"a crushed topaz\", but the hand-in needs three, so a player who follows it is turned away without a hint.", "cites": ["content/quests/kael/Ulkar_Jollkarek.pl:32", "content/quests/kael/Ulkar_Jollkarek.pl:88"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Kromrif (419) is never raised. This wiki page lists no factions, but the pages of the sister armor quests in Kael do.", "cites": ["content/quests/kael/Ulkar_Jollkarek.pl:51", "wiki:Enchanter_Kael_Armor_Quests"]}],
+   "fixes": [
+    {"text": "Return the items in the below-ally branch.", "file": "content/quests/kael/Ulkar_Jollkarek.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"},
+    {"text": "Correct the gloves text.", "file": "content/quests/kael/Ulkar_Jollkarek.pl", "code": "quest::say(\"For this fine pair of gloves you must seek out and return to me a pair of ancient silk gloves and three crushed topazes.\");"}]},
+
+  {"id": "wiki:Shadowknight_Kael_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan"],
+   "summary": "All seven hand-ins work at ally, but a player below ally loses the items, \"leggings\" gets no answer and the Kromrif hit is missing.",
+   "verified": [
+    "Veldern_Blackhammer (npc 113162) spawns: spawn2 27970, chance 100",
+    "Primary faction is Kromzek 448 (npc_faction 6003); the wiki asks for ally with Kromzek",
+    "Seven pairs of 3 gems + 1 plate piece match the wiki: 25831+24905, 25814+24900, 25821+24902, 25838+24904, 25832+24906, 25825+24901, 25833+24903",
+    "Plate pieces 24900-24906 drop in templeveeshan; all gems drop from spawning NPCs",
+    "Rewards 25349-25355 exist and match the wiki item pages",
+    "Wrong items at ally come back: kael/Veldern_Blackhammer.pl:123"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.", "cites": ["content/quests/kael/Veldern_Blackhammer.pl:128", "items:24900"]},
+    {"category": "Script", "severity": "degrades", "text": "He offers \"leggings\", but only \"greaves\" is answered, so a player who follows his text doesn't learn what the legs need.", "cites": ["content/quests/kael/Veldern_Blackhammer.pl:21", "content/quests/kael/Veldern_Blackhammer.pl:38"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.", "cites": ["content/quests/kael/Veldern_Blackhammer.pl:55", "faction_list:419", "wiki:Shadowknight_Kael_Armor_Quests"]}],
+   "fixes": [
+    {"text": "Return the items in the below-ally branch.", "file": "content/quests/kael/Veldern_Blackhammer.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"},
+    {"text": "Accept both words at line 38.", "file": "content/quests/kael/Veldern_Blackhammer.pl", "code": "    if ($text=~/greaves|leggings/i) {"},
+    {"text": "Add the Kromrif hit next to each of the seven King Tormax hits. The wiki gives no amount; 20 mirrors the other hits of the script.", "file": "content/quests/kael/Veldern_Blackhammer.pl", "code": "quest::faction(419,20); # Kromrif"}]},
+
+  {"id": "wiki:Vkjor's_Major_Task", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:westwastes"],
+   "summary": "Dialogue and hand-in are fine, but two of the three dragons don't exist, so their claws can't be obtained.",
+   "verified": [
+    "Vkjor (npc 113180, 113276, 113365) always spawns: spawn2 27987, chances 33+33+34",
+    "The dialogue leads from hail to the three children: kael/Vkjor.lua:3-14",
+    "Claws 25128 + 25129 + 25127 -> Silver Steel Gauntlets 25078 with the four factions of the wiki: kael/Vkjor.lua:29-35",
+    "Draazak (npc 120019) spawns in westwastes, spawn2 30605, and drops claw 25129 at about 4.5%: lootdrop 27519 rolls at 9% and gives the claw or Dragon Meat 22807, equal weights",
+    "No npc_types row is called Jerigozia or Veredenia; 25127 and 25128 have no source",
+    "Wrong items come back: kael/Vkjor.lua:37"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Jerigozia and Veredenia don't exist. The wiki puts them at Draazak's spawn point (33% and 34%); here spawn group 119034 holds only Draazak.", "cites": ["spawnentry:119034/120019", "wiki:Jerigozia", "wiki:Veredenia"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Bloody Claw of Jerigozia and Bloody Claw of Veredenia drop from nothing and no script gives them.", "cites": ["items:25128", "items:25127", "content/quests/kael/Vkjor.lua:29"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says both dragons don't exist on P99 and may delete the pages. The script and the items are here, so the quest is judged as in era.", "cites": ["wiki:Jerigozia", "wiki:Vkjor's_Major_Task"]}],
+   "fixes": [
+    {"text": "Create both dragons from Draazak's row and let them share his spawn point. Level, class, HP, AC, hits and spawn chances are from the wiki. The claw chance isn't known; 4.5 is Draazak's. Veredenia's spell list (wizard, Frost Breath) must still be chosen in npc_spells; 0 means no spells. The wiki's spell scroll drops are left out.", "sql": "INSERT INTO loottable (name, mincash, maxcash, avgcoin) VALUES ('Jerigozia', 30, 7200, 0);\nSET @lt1 = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Jerigozia_Claw');\nSET @ld1 = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld1, 25128, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt1, @ld1, 1, 1, 1, 4.5);\nINSERT INTO npc_types (name, lastname, level, race, class, bodytype, hp, mana, gender, texture, helmtexture, herosforgemodel, size, hp_regen_rate, hp_regen_per_second, mana_regen_rate, loottable_id, merchant_id, greed, alt_currency_id, npc_spells_id, npc_spells_effects_id, npc_faction_id, adventure_template_id, trap_template, mindmg, maxdmg, attack_count, npcspecialattks, special_abilities, aggroradius, assistradius, face, luclin_hairstyle, luclin_haircolor, luclin_eyecolor, luclin_eyecolor2, luclin_beardcolor, luclin_beard, drakkin_heritage, drakkin_tattoo, drakkin_details, armortint_id, armortint_red, armortint_green, armortint_blue, d_melee_texture1, d_melee_texture2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, Corrup, PhR, see_invis, see_invis_undead, qglobal, AC, npc_aggro, spawn_limit, attack_speed, attack_delay, findable, STR, STA, DEX, AGI, _INT, WIS, CHA, see_hide, see_improved_hide, trackable, isbot, exclude, ATK, Accuracy, Avoidance, slow_mitigation, version, maxlevel, scalerate, private_corpse, unique_spawn_by_name, underwater, isquest, emoteid, spellscale, healscale, no_target_hotkey, raid_target, armtexture, bracertexture, handtexture, legtexture, feettexture, light, walkspeed, peqid, unique_, fixed, ignore_despawn, show_name, untargetable, charm_ac, charm_min_dmg, charm_max_dmg, charm_attack_delay, charm_accuracy_rating, charm_avoidance_rating, charm_atk, skip_global_loot, rare_spawn, stuck_behavior, flymode, model, always_aggro, exp_mod, heroic_strikethrough, faction_amount, keeps_sold_items, is_parcel_merchant, multiquest_enabled) SELECT 'Jerigozia', lastname, 58, race, 1, bodytype, 35000, mana, gender, texture, helmtexture, herosforgemodel, size, hp_regen_rate, hp_regen_per_second, mana_regen_rate, @lt1, merchant_id, greed, alt_currency_id, 0, npc_spells_effects_id, npc_faction_id, adventure_template_id, trap_template, 148, 338, attack_count, npcspecialattks, special_abilities, aggroradius, assistradius, face, luclin_hairstyle, luclin_haircolor, luclin_eyecolor, luclin_eyecolor2, luclin_beardcolor, luclin_beard, drakkin_heritage, drakkin_tattoo, drakkin_details, armortint_id, armortint_red, armortint_green, armortint_blue, d_melee_texture1, d_melee_texture2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, Corrup, PhR, see_invis, see_invis_undead, qglobal, 250, npc_aggro, spawn_limit, attack_speed, attack_delay, findable, STR, STA, DEX, AGI, _INT, WIS, CHA, see_hide, see_improved_hide, trackable, isbot, exclude, ATK, Accuracy, Avoidance, slow_mitigation, version, maxlevel, scalerate, private_corpse, unique_spawn_by_name, underwater, isquest, emoteid, spellscale, healscale, no_target_hotkey, raid_target, armtexture, bracertexture, handtexture, legtexture, feettexture, light, walkspeed, peqid, unique_, fixed, ignore_despawn, show_name, untargetable, charm_ac, charm_min_dmg, charm_max_dmg, charm_attack_delay, charm_accuracy_rating, charm_avoidance_rating, charm_atk, skip_global_loot, rare_spawn, stuck_behavior, flymode, model, always_aggro, exp_mod, heroic_strikethrough, faction_amount, keeps_sold_items, is_parcel_merchant, multiquest_enabled FROM npc_types WHERE id = 120019;\nSET @n1 = LAST_INSERT_ID();\nINSERT INTO loottable (name, mincash, maxcash, avgcoin) VALUES ('Veredenia', 30, 7200, 0);\nSET @lt2 = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Veredenia_Claw');\nSET @ld2 = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld2, 25127, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt2, @ld2, 1, 1, 1, 4.5);\nINSERT INTO npc_types (name, lastname, level, race, class, bodytype, hp, mana, gender, texture, helmtexture, herosforgemodel, size, hp_regen_rate, hp_regen_per_second, mana_regen_rate, loottable_id, merchant_id, greed, alt_currency_id, npc_spells_id, npc_spells_effects_id, npc_faction_id, adventure_template_id, trap_template, mindmg, maxdmg, attack_count, npcspecialattks, special_abilities, aggroradius, assistradius, face, luclin_hairstyle, luclin_haircolor, luclin_eyecolor, luclin_eyecolor2, luclin_beardcolor, luclin_beard, drakkin_heritage, drakkin_tattoo, drakkin_details, armortint_id, armortint_red, armortint_green, armortint_blue, d_melee_texture1, d_melee_texture2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, Corrup, PhR, see_invis, see_invis_undead, qglobal, AC, npc_aggro, spawn_limit, attack_speed, attack_delay, findable, STR, STA, DEX, AGI, _INT, WIS, CHA, see_hide, see_improved_hide, trackable, isbot, exclude, ATK, Accuracy, Avoidance, slow_mitigation, version, maxlevel, scalerate, private_corpse, unique_spawn_by_name, underwater, isquest, emoteid, spellscale, healscale, no_target_hotkey, raid_target, armtexture, bracertexture, handtexture, legtexture, feettexture, light, walkspeed, peqid, unique_, fixed, ignore_despawn, show_name, untargetable, charm_ac, charm_min_dmg, charm_max_dmg, charm_attack_delay, charm_accuracy_rating, charm_avoidance_rating, charm_atk, skip_global_loot, rare_spawn, stuck_behavior, flymode, model, always_aggro, exp_mod, heroic_strikethrough, faction_amount, keeps_sold_items, is_parcel_merchant, multiquest_enabled) SELECT 'Veredenia', lastname, 55, race, 12, bodytype, 35000, mana, gender, texture, helmtexture, herosforgemodel, size, hp_regen_rate, hp_regen_per_second, mana_regen_rate, @lt2, merchant_id, greed, alt_currency_id, 0, npc_spells_effects_id, npc_faction_id, adventure_template_id, trap_template, 148, 338, attack_count, npcspecialattks, special_abilities, aggroradius, assistradius, face, luclin_hairstyle, luclin_haircolor, luclin_eyecolor, luclin_eyecolor2, luclin_beardcolor, luclin_beard, drakkin_heritage, drakkin_tattoo, drakkin_details, armortint_id, armortint_red, armortint_green, armortint_blue, d_melee_texture1, d_melee_texture2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, Corrup, PhR, see_invis, see_invis_undead, qglobal, 260, npc_aggro, spawn_limit, attack_speed, attack_delay, findable, STR, STA, DEX, AGI, _INT, WIS, CHA, see_hide, see_improved_hide, trackable, isbot, exclude, ATK, Accuracy, Avoidance, slow_mitigation, version, maxlevel, scalerate, private_corpse, unique_spawn_by_name, underwater, isquest, emoteid, spellscale, healscale, no_target_hotkey, raid_target, armtexture, bracertexture, handtexture, legtexture, feettexture, light, walkspeed, peqid, unique_, fixed, ignore_despawn, show_name, untargetable, charm_ac, charm_min_dmg, charm_max_dmg, charm_attack_delay, charm_accuracy_rating, charm_avoidance_rating, charm_atk, skip_global_loot, rare_spawn, stuck_behavior, flymode, model, always_aggro, exp_mod, heroic_strikethrough, faction_amount, keeps_sold_items, is_parcel_merchant, multiquest_enabled FROM npc_types WHERE id = 120019;\nSET @n2 = LAST_INSERT_ID();\nUPDATE spawnentry SET chance = 33 WHERE spawngroupID = 119034 AND npcID = 120019;\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (119034, @n1, 33), (119034, @n2, 34);"}]},
+
+  {"id": "wiki:Vkjor's_Minor_Task", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:iceclad", "CROSS_ZONE:frozenshadow"],
+   "summary": "Vkjor never gives the Large Note because of a wrong API call, and Graktar has no script for either hand-in.",
+   "verified": [
+    "Vkjor always spawns: spawn2 27987; his dialogue up to \"ice wurm\" works at amiable or better",
+    "SummonCursorItem is not registered in Lua or Perl and not in lua_modules; SummonItem is (server/zone/lua_client.cpp:3961)",
+    "Graktar_Bluehammer (npc 110024, 110076, 110078) spawns in iceclad: spawn2 27780, grid 48",
+    "No script for Graktar by name or id in iceclad or global",
+    "Signet Ring 25193 drops from Daman (npc 111032), Nosja and the undead wedding guests in frozenshadow"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "e.other:SummonCursorItem doesn't exist, so the handler stops after Vkjor's line and the Large Note 25102, whose only source this is, never arrives.", "cites": ["content/quests/kael/Vkjor.lua:17", "items:25102"]},
+    {"category": "Script", "severity": "blocks", "text": "Graktar has no script: the note and the Signet Ring give nothing, and Graktar's Signet Ring 25192 has no source.", "cites": ["npc_types:110076", "items:25192", "wiki:Vkjor's_Minor_Task"]},
+    {"category": "Faction", "severity": "degrades", "text": "Two of the three Graktars (110024 and 110078, 67% of spawns) are General KOS and attack every player; the wiki calls him factionless, as 110076 is.", "cites": ["npc_types:110024", "npc_types:110078", "npc_faction:19471", "wiki:Graktar_Bluehammer"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Vkjor calls the brother Vkalth and sends the player to the Eastern Wastes, Graktar calls him Felkak and walks in Iceclad. The wiki has the same mismatch.", "cites": ["content/quests/kael/Vkjor.lua:16", "wiki:Vkjor's_Minor_Task"]}],
+   "fixes": [
+    {"text": "Use the existing method at line 17.", "file": "content/quests/kael/Vkjor.lua", "code": "\t\t\te.other:SummonItem(25102); -- Large note"},
+    {"text": "Add Graktar's script. Items, texts, 5 platinum and faction directions are from the wiki. Amounts of faction and exp are not on the wiki; the values here mirror the giant supply quests and need a decision.", "file": "content/quests/iceclad/Graktar_Bluehammer.lua", "new": true, "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 25102})) then -- Large Note\n\t\te.self:Say(\"So, Vkjor has sent you to assist me? He must want me back fighting in the arena as soon as possible if he'd send a mercenary out here to help me. My brother Felkak went missing no less than a fortnight ago. He told me he was traveling to the great Eastern Wastes to hunt, however, I have found no sign of him. My younger brother often lied about where he was going in order to be 'free'. Take my ring and search the lands for one that looks exactly like it. If my brother is alive, show him this ring and he will give you his, to prove to me that he is alive. If he is dead... Bring me his ring as proof that he is. I have heard that he may be near the Tower of Frozen Shadows but many times have I warned him not to enter that dread place. You may wish to begin your search in that area.\");\n\t\te.other:QuestReward(e.self,0,0,0,0,25192,250); -- Graktar's Signet Ring\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 25193})) then -- Signet Ring\n\t\te.self:Emote(\"swipes the ring from your outstretched hand. 'Yes, this is Felkak's ring, a twin of my own. He would never part with this willingly so this is truly a sign of his passing. I thank you for delivering this news to me. Though it saddens me deeply, at least I will know now what has become of him. One day I may return to the arena but for now I must wander these lands to cool the fury of my heart. Please take what little coins I have as thanks in return.'\");\n\t\te.other:Faction(419,10); -- Kromrif\n\t\te.other:Faction(448,10); -- Kromzek\n\t\te.other:Faction(406,-30); -- Coldain\n\t\te.other:Faction(430,-30); -- Claws of Veeshan\n\t\te.other:QuestReward(e.self,0,0,0,5,0,250);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"},
+    {"text": "Give all three Graktars the factionless entry.", "sql": "UPDATE npc_types SET npc_faction_id = 5738 WHERE id IN (110024, 110078);"}]},
+
+  {"id": "wiki:Demise_of_Blizzent", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:greatdivide", "SCRIPT_ONLY_DIFF"],
+   "summary": "Works at ally, but below ally Vorken keeps the fang without a word.",
+   "verified": [
+    "Vorken_Iceshard (npc 113283) spawns: spawn2 27802, 34% next to two nobles",
+    "Blizzent (npc 118110) spawns in greatdivide: spawn2 27089, 27090, 27091, condition 1 is met",
+    "Bllizent's Fang 25117 drops at 100%: loottable 20191",
+    "The text leads from \"motives\" over \"dragons\" and \"great deeds\" to \"please you\": kael/Vorken_Iceshard.pl:9-35",
+    "Fang -> Dragonhide Belt 25049, which matches the wiki; the four factions have the wiki's direction: kael/Vorken_Iceshard.pl:48-67"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally the hand-in does nothing and the no-drop fang is lost: EVENT_ITEM has no else branch with return_items.", "cites": ["content/quests/kael/Vorken_Iceshard.pl:46", "items:25117"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script asks for ally with Kromrif for talk and hand-in; the wiki names no minimum faction.", "cites": ["content/quests/kael/Vorken_Iceshard.pl:2", "wiki:Demise_of_Blizzent"]}],
+   "fixes": [
+    {"text": "Add an else branch after line 70.", "file": "content/quests/kael/Vorken_Iceshard.pl", "code": "  else {\n    quest::say(\"You must prove your dedication to Kael Drakkal and the Kromrif clan before I will speak to you.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Vambraces_of_Avoidance_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:eastwastes", "SCRIPT_ONLY_DIFF"],
+   "summary": "Works at ally, but below ally Vorken keeps the head without a word.",
+   "verified": [
+    "Vorken_Iceshard (npc 113283) spawns: spawn2 27802, 34% next to two nobles",
+    "The text leads from \"allegiances\" over \"power\", \"story\", \"Beleveios\" and \"murder\" to \"family\": kael/Vorken_Iceshard.pl:6-26",
+    "Ekelng_Thunderstone (npc 116117) spawns in eastwastes: spawn2 26720, chance 100",
+    "Head of Ekelng Thunderstone 25116 drops at 100%: loottable 4689",
+    "Head -> Vambraces of Avoidance 25048, which matches the wiki; the four factions have the wiki's direction"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below ally the hand-in does nothing and the no-drop head is lost: EVENT_ITEM has no else branch with return_items.", "cites": ["content/quests/kael/Vorken_Iceshard.pl:46", "items:25116"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script asks for ally with Kromrif for talk and hand-in; the wiki names no minimum faction.", "cites": ["content/quests/kael/Vorken_Iceshard.pl:2", "wiki:Vambraces_of_Avoidance_Quest"]}],
+   "fixes": [
+    {"text": "Add an else branch after line 70.", "file": "content/quests/kael/Vorken_Iceshard.pl", "code": "  else {\n    quest::say(\"You must prove your dedication to Kael Drakkal and the Kromrif clan before I will speak to you.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Cleric_Kael_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan"],
+   "summary": "Dialogue and all seven hand-ins work at ally, but a player below ally loses the items and the Kromrif faction hit is missing.",
+   "verified": [
+    "Vylleam_Vyaeltor (npc 113185) spawns: spawn2 27996, chance 100",
+    "Primary faction is Kromzek 448 (npc_faction 6003); the wiki also asks for ally",
+    "Seven pairs of 3 gems + 1 plate piece match the wiki: 25841+24905, 25805+24900, 25815+24902, 25836+24904, 25840+24906, 25827+24901, 25838+24903",
+    "Plate pieces 24900-24906 drop in templeveeshan; all gems drop from spawning NPCs",
+    "Rewards 25391-25397 exist and match the wiki item pages",
+    "Wrong items at ally come back: kael/Vylleam_Vyaeltor.pl:121"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.", "cites": ["content/quests/kael/Vylleam_Vyaeltor.pl:126", "items:24900"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.", "cites": ["content/quests/kael/Vylleam_Vyaeltor.pl:53", "faction_list:419", "wiki:Cleric_Kael_Armor_Quests"]}],
+   "fixes": [
+    {"text": "Return the items in the below-ally branch.", "file": "content/quests/kael/Vylleam_Vyaeltor.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"},
+    {"text": "Add the Kromrif hit next to each of the seven King Tormax hits. The wiki gives no amount; 20 mirrors the other hits of the script.", "file": "content/quests/kael/Vylleam_Vyaeltor.pl", "code": "quest::faction(419,20); # Kromrif"}]},
+
+  {"id": "wiki:Shaman_Kael_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:templeveeshan"],
+   "summary": "Six of seven pieces work at ally; the greaves take the wrong gem, and a player below ally loses the items.",
+   "verified": [
+    "Yeeldan_Spiritcaller (npc 113184) spawns: spawn2 27995, chance 100",
+    "Primary faction is Kromzek 448 (npc_faction 6003); the wiki also asks for ally",
+    "Six pairs match the wiki: 25841+24912, 25805+24907, 25815+24909, 25836+24911, 25840+24913, 25838+24910",
+    "The greaves take 25632 Chipped Onyx (a_geonid in crystal, 3.5%) + 24908; eight other Velious armor scripts with this gem set take 25827 Chipped Onyx Sapphire",
+    "Chain pieces 24907-24913 drop in templeveeshan; all gems drop from spawning NPCs",
+    "Rewards 25356-25362 exist; their stats match the wiki item pages"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The greaves need three Chipped Onyx 25632 instead of Chipped Onyx Sapphire 25827, which the wiki and the matching cleric and druid quests use. A player with the right gem is turned away.", "cites": ["content/quests/kael/Yeeldan_Spiritcaller.pl:99", "content/quests/kael/Vylleam_Vyaeltor.pl:100", "items:25632", "items:25827", "wiki:Shaman_Kael_Armor_Quests"]},
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.", "cites": ["content/quests/kael/Yeeldan_Spiritcaller.pl:125", "items:24907"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Kromrif (419) is never raised. This wiki page lists no factions, but the pages of the sister armor quests in Kael do.", "cites": ["content/quests/kael/Yeeldan_Spiritcaller.pl:52", "wiki:Cleric_Kael_Armor_Quests"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The boots cast spell 1594, called Deliriously Nimble here; the wiki says Extinguish Fatigue.", "cites": ["items:25362", "spells_new:1594"]}],
+   "fixes": [
+    {"text": "Take the right gem at line 99.", "file": "content/quests/kael/Yeeldan_Spiritcaller.pl", "code": "    elsif (plugin::check_handin(\\%itemcount, 25827 => 3, 24908 => 1)) { # legs"},
+    {"text": "Name the gem in full at line 36.", "file": "content/quests/kael/Yeeldan_Spiritcaller.pl", "code": "      quest::say(\"You seek leggings? Then provide for me, three chipped onyx sapphires and a pair of ancient tarnished chain leggings. I will give these to you for your service.\");"},
+    {"text": "Return the items in the below-ally branch.", "file": "content/quests/kael/Yeeldan_Spiritcaller.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Tiny_Savages", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:thurgadinb"],
+   "summary": "Both heads can be obtained and both rewards are given.",
+   "verified": [
+    "Yetarr (npc 113134) spawns: spawn2 27939, 50% next to a_visiting_noble",
+    "The text leads from hail over \"Coldain\" and \"Kromrif\" to \"assassinate\": kael/Yetarr.pl:5-19",
+    "Grand_Huntsman_Darral (npc 129022) drops head 25122 at 100% and Royal_Scribe_Kaavin (npc 129021) head 25123 at 100%; both always spawn in thurgadinb",
+    "25122 -> Coldain Skin Boots 25027, 25123 -> Coldain Skin Gloves 25026; both match the wiki",
+    "Factions 419, 448, 429 better and 430 worse, as on the wiki; wrong items come back"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The wiki says he talks from dubious with King Tormax; the script has no check. His own faction is Kromzek (448), and players who are threatening or scowling there are attacked.", "cites": ["content/quests/kael/Yetarr.pl:4", "npc_faction:6003", "server/zone/aggro.cpp:533"]}],
+   "fixes": []},
+
+  {"id": "repo:kael/a_bag_of_supplies", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:wakening"],
+   "summary": "A step of the wiki quest Crest of the Fauns: the hand-in works, but the target then stays gone until Kael is restarted.",
+   "verified": [
+    "a_bag_of_supplies (npc 113429) spawns: spawn2 30802 at (2497, -556), the place the wiki names",
+    "Bag of Crushed Herbs 24860 and the empty bag 17862 come from wakening/Shamus_Aghllsews.pl:18",
+    "4 Crystallized Sulfur 16976 in bag 17862 -> Bag of Sulfur 24861: recipe 8681",
+    "24860 + 24861 -> Pile of Rubble 22855, which Shamus takes for Crest of the Fauns 24865: wakening/Shamus_Aghllsews.pl:23",
+    "The explosion is spell 1644 Pillar of Flame on the player, as on the wiki",
+    "MED: race 127 with body type 66 has no model; bodytypes.h says it can be targeted, and this was not tested in the client"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "quest::depop() disables the spawn timer, so after one player's hand-in the bag doesn't come back until the zone restarts and nobody else can do the step.", "cites": ["content/quests/kael/a_bag_of_supplies.pl:8", "server/zone/questmgr.cpp:170", "server/zone/spawn2.cpp:358", "spawn2:30802"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Pile of Rubble can be traded and isn't lore; the wiki says LORE NO DROP, weight 1.0.", "cites": ["items:22855", "wiki:Pile_of_Rubble"]}],
+   "fixes": [
+    {"text": "Start the respawn timer (1680 s) when the bag goes.", "file": "content/quests/kael/a_bag_of_supplies.pl", "code": "    quest::depop_withtimer();"}]},
+
+  {"id": "wiki:Wage_War_Upon_The_Coldain", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:eastwastes", "CROSS_ZONE:greatdivide"],
+   "summary": "Heads raise faction, but the faction check is wrong: dubious and apprehensive players are refused and lose their heads.",
+   "verified": [
+    "a_kromrif_recruiter (npc 113059, 113060, 113122, 113298, 113299, 113366) spawns: spawn2 27845, 27846, 27913",
+    "Coldain Head 30081 drops from 160 spawning NPCs",
+    "Head -> Kromrif +10, Kromzek +8, Coldain -17, Claws of Veeshan -30: directions and amounts as on the wiki (\"-20 or more\")",
+    "Primary faction is Kromrif 419; most races start at -550, threatening, and reach dubious at -500 after five heads",
+    "An invisible player counts as indifferent (server/zone/client.cpp:8148), so the wiki's way to hand in while invisible works"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The check refuses 6 and 7 (apprehensive, dubious) and accepts 8 and 9 (threatening, scowls). The wiki says he talks at dubious or better and refuses worse. Players on the way up hit the gap from -500 to -1.", "cites": ["content/quests/kael/a_kromrif_recruiter.pl:5", "content/quests/kael/a_kromrif_recruiter.pl:22", "wiki:Wage_War_Upon_The_Coldain"]},
+    {"category": "Script", "severity": "degrades", "text": "When the check refuses a hand-in, the heads are kept without text, exp or faction.", "cites": ["content/quests/kael/a_kromrif_recruiter.pl:22", "items:30081"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Several heads at once are returned, because check_handin wants exactly one. The wiki says four at a time work.", "cites": ["content/quests/kael/a_kromrif_recruiter.pl:23", "content/plugins/check_handin.pl:7"]}],
+   "fixes": [
+    {"text": "Use the same correct check for talking (line 5).", "file": "content/quests/kael/a_kromrif_recruiter.pl", "code": "  if ($faction < 8) { # dubious or better"},
+    {"text": "Replace EVENT_ITEM: dubious or better, one to four heads, everything else returned.", "file": "content/quests/kael/a_kromrif_recruiter.pl", "code": "sub EVENT_ITEM {\n  my $heads = $itemcount{30081} || 0;\n  if ($faction < 8 && $heads > 0 && plugin::check_handin(\\%itemcount, 30081 => $heads)) {\n    quest::say(\"Very good, $name. Slay more of the beasts and your name will be known by all of the Kromrif!\");\n    quest::ding();\n    foreach my $i (1 .. $heads) {\n      quest::exp(5000);\n      quest::faction(419,10); #kromrif\n      quest::faction(448,8); #kromzek\n      quest::faction(430,-30); #CoV\n      quest::faction(406,-17); #coldain\n    }\n  }\n  else {\n    plugin::return_items(\\%itemcount);\n  }\n}"}]}
+ ],
+ "zone_issues": []}

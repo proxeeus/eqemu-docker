@@ -1,0 +1,179 @@
+{"zone": "freportn", "part": 1,
+ "quests": [
+  {"id": "wiki:Paladin_Message", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:commons"],
+   "summary": "The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone.",
+   "verified": [
+    "Theron_Rolius (npc 8075), Mojax_Hikspin (21050, 21120) and Eestyana_Naestra (8050) spawn; their keywords lead to each other",
+    "Mojax shares spawn group 20109 with Skipynn_Stoneheart (33%), who can be killed",
+    "Milk 13087 -> Duggin_Scumber (npc 21136), commons/Mojax_Hikspin.pl:20-27; milk is sold by 76 spawned merchants",
+    "Duggin drops Note 18822 at 100% (loottable 88167, lootdrop 88792) and runs on grid 2 in zone 21, which has 7 waypoints",
+    "Note 18822 -> Courage 9985, 9 copper, 500 exp, freportn/Eestyana_Naestra.lua:12",
+    "Factions 281, 362, 311 get better and 271, 330 get worse, as on the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The reward is always Spell: Courage* (cleric and paladin only). The wiki has a random pick that also includes Marr's Sustenance, Wrist Pouch, Buckler and Potion of Disease Warding; 13869 and 14003 exist but nothing gives them.", "cites": ["content/quests/freportn/Eestyana_Naestra.lua:14", "items:13869", "items:14003", "wiki:Paladin_Message"]},
+    {"category": "Faction", "severity": "degrades", "text": "Mojax has no faction check. On the wiki he wants amiable with Knights of Truth and answers 'You have yet to earn my trust.' below that.", "cites": ["content/quests/commons/Mojax_Hikspin.pl:20", "npc_faction:2630", "wiki:Paladin_Message"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Duggin appears beside Mojax as soon as the milk is given. On the wiki Mojax rests for a minute and walks first, and he can also drop the note on his walk.", "cites": ["content/quests/commons/Mojax_Hikspin.pl:27", "wiki:Paladin_Message"]}],
+   "fixes": [
+    {"text": "Pick the reward at random. The list is from the wiki; its odds aren't known, so they are equal here. Buckler 9001 is the one that shops sell.", "file": "content/quests/freportn/Eestyana_Naestra.lua", "code": "e.other:SummonItem(eq.ChooseRandom(9985,13869,17001,9001,14003)); -- line 14: Courage, Marr's Sustenance, Wrist Pouch, Buckler, Potion of Disease Warding"},
+    {"text": "Check the faction before taking the milk, so that return_items gives it back.", "file": "content/quests/commons/Mojax_Hikspin.pl", "code": "if ($faction > 4 && $itemcount{13087}) {\n  quest::say(\"You have yet to earn my trust.\");\n}\nelsif (plugin::check_handin(\\%itemcount, 13087 => 1)) {"}]},
+
+  {"id": "wiki:Zimel's_Blades_(SoulFire)", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:freportw", "CROSS_ZONE:freporte", "CROSS_ZONE:ecommons", "CROSS_ZONE:highkeep", "CROSS_ZONE:mistmoore", "CROSS_ZONE:paw"],
+   "summary": "SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check.",
+   "verified": [
+    "Note: 4x champagne 13829 -> Bunker Cell 12196 (Tykar_Renlin.lua:16) + Bog Juice 16581 (recipe 1259) + Edible Goo 13498 (recipe 1046) -> H. K. 102 12143 (a_prisoner.lua:20) -> Sealed Note 18936 (Assistant_Kiolna.lua:10)",
+    "Testimony: Cloth Shirt 1004 -> 13865, Spider Venom Sac 14018 -> 12144, both tokens -> Guard_Willia 8110 -> Token of Truth 13866 (100%) -> Testimony 18828, Merko_Quetalis.lua:23-45",
+    "Hilt 12197 drops at 100% from Xicotl (npc 59152, 60% of spawn 11767 in mistmoore)",
+    "Sword: Sir_Lucan_D`Lere 9018 dies -> 9147 spawns -> Testimony of Truth 18827 (100%) -> Brilliant Sword of Faith 13947, Valeron_Dushire.lua:40",
+    "Brother_Hayle (npc 18071) spawns in paw: 18936 -> 18937, then 18937 + 13947 + 18828 + 12197 -> SoulFire 5504 at warmly or better with Priests of Life (341)",
+    "Story line works: Kalatrina 18817 -> Guard_Alayle -> flier 18818 -> Groflah (freportn by day, freporte by night through spawn conditions 1 and 2) -> 18819",
+    "Narl branch works: note 18896 -> [house] -> Squire_Narl 22196 -> head 13867 (100%)",
+    "SoulFire 5504 matches the wiki item: 23/45, STR 7, WIS 7, 5 charges of spell 13"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Below warmly, Brother Hayle keeps the note, testimony, hilt and sword: check_handin removes them from the hand-in before the faction is looked at, so return_items has nothing left to give back.", "cites": ["content/quests/paw/Brother_Hayle.pl:41", "content/quests/paw/Brother_Hayle.pl:63", "content/plugins/check_handin.pl:15"]},
+    {"category": "Faction", "severity": "degrades", "text": "Valeron gives the Brilliant Sword of Faith at any faction. The wiki asks for warmly with Knights of Truth.", "cites": ["content/quests/freportn/Valeron_Dushire.lua:40", "npc_faction:3290", "wiki:Zimel's_Blades_(SoulFire)"]},
+    {"category": "Script", "severity": "degrades", "text": "Altunic keeps wrong items: his EVENT_ITEM never calls return_items.", "cites": ["content/quests/ecommons/Altunic_Jartin.pl:17", "content/quests/ecommons/Altunic_Jartin.pl:65"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Krazen Loosh, the guard who comes for Alayle, says lines about a 'towering wall of stone' that belong to another NPC.", "cites": ["content/quests/freportw/Krazen_Loosh.lua:7", "content/quests/freportw/Krazen_Loosh.lua:30"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Tykar keeps 1 to 3 champagnes and doesn't remember them: only 4 in one hand-in give the blanket.", "cites": ["content/quests/freporte/Tykar_Renlin.lua:16", "content/quests/freporte/Tykar_Renlin.lua:23"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The strongbox key goes to Assistant Kiolna, not to Bank Clerk Jaylin. Jaylin sends the player to her.", "cites": ["content/quests/highkeep/Bank_Clerk_Jaylin.lua:3", "content/quests/highkeep/Assistant_Kiolna.lua:10", "wiki:Zimel's_Blades_(SoulFire)"]}],
+   "fixes": [
+    {"text": "Check the faction before taking the four items; return_items at the end then gives them back. Remove the old inner if/else.", "file": "content/quests/paw/Brother_Hayle.pl", "code": "if ($faction > 2 && $itemcount{18937} && $itemcount{13947} && $itemcount{18828} && $itemcount{12197}) {\n  quest::say(\"You have not yet proven yourself!\");\n}\nelsif (plugin::check_handin(\\%itemcount, 18937 => 1, 13947 => 1, 18828 => 1, 12197 => 1)) {\n  # lines 45 to 59 as they are\n}"},
+    {"text": "Ask for warmly or better; otherwise return_items on line 51 gives the testimony back.", "file": "content/quests/freportn/Valeron_Dushire.lua", "code": "elseif(e.other:GetFaction(e.self) <= 2 and item_lib.check_turn_in(e.trade, {item1 = 18827})) then -- line 40"},
+    {"text": "Return unused items at the end of EVENT_ITEM, before the brace on line 65.", "file": "content/quests/ecommons/Altunic_Jartin.pl", "code": "plugin::return_items(\\%itemcount);"}]},
+
+  {"id": "repo:freportn/#Elder_Spirit_of_Enlightenment", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "EPIC", "CROSS_ZONE:lakerathe", "CROSS_ZONE:airplane", "CROSS_ZONE:warrens"],
+   "summary": "Start of the shaman epic 1.5 from after this client; it can't run because the NPC never spawns.",
+   "verified": [
+    "#Elder_Spirit_of_Enlightenment (npc 8115) has no spawn and no script spawns it",
+    "The script starts from the finished epic 1.0 (Spear of Fate 10651) and speaks of Taelosia and Discord",
+    "Its reward 57400 requires level 65 and clicks spell 6241; the cap is 60 and the client's spells end at 2010",
+    "Hand-in items 52921, 57083, 57084 and 57614 have no working source"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Later-era quest that can't run. Leave it unspawned, or delete the script.", "cites": ["content/quests/freportn/#Elder_Spirit_of_Enlightenment.pl:130", "npc_types:8115", "items:57400"]}],
+   "fixes": []},
+
+  {"id": "repo:freportn/#Gubbly_Gippledo", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:sro", "CROSS_ZONE:rathemtn"],
+   "summary": "Marr's Ring quest of the playable frogloks, from after this client; it can't run because the NPC never spawns.",
+   "verified": [
+    "#Gubbly_Gippledo (npc 8017 and 8111) has no spawn and no script spawns it",
+    "Both are race 330; the client's race names end at 213",
+    "Ring 55029 (Moldrak Drin, sro) and gem 55030 (ghouls) do drop, but nobody takes them",
+    "Reward 55032 and note 55031 have no other source"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Later-era quest that can't run. Leave it unspawned; the ring and gem drops could be removed with it.", "cites": ["content/quests/freportn/#Gubbly_Gippledo.lua:18", "npc_types:8017", "npc_types:8111"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The text asks for three gems and the ring, the script takes one gem and the ring.", "cites": ["content/quests/freportn/#Gubbly_Gippledo.lua:11", "content/quests/freportn/#Gubbly_Gippledo.lua:18"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Marsheart's_Chords", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new Freeport bard gets the note, hands it in and gets the tunic.",
+   "verified": [
+    "Note 18747 is starting item 82 for human and half-elf bards in zone 8, where start_zones puts them",
+    "The note's text is in books as FreeBarGM01",
+    "Caskin_Marsheart (npc 8068) spawns: spawn2 13417",
+    "18747 -> Colorfully Patched Tunic* 13571 and exp, Caskin_Marsheart.lua:35; the rest is returned",
+    "Factions 284, 281, 262 get better and 304, 285 get worse, as on the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Caskin also holds dialogue of the druid epic 1.5 (druid_epic = 3, Soulbinder Grunson). It has no effect on this quest.", "cites": ["content/quests/freportn/Caskin_Marsheart.lua:21"]}],
+   "fixes": []},
+
+  {"id": "wiki:Piranha_Hunting", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made.",
+   "verified": [
+    "Celsar_Vestagon (npc 8042) spawns: spawn2 13391; [piranha] gives Empty Fish Sack 17936 (4 slots)",
+    "a_piranha (npc 8012) spawns at spawn2 13348 and 13360; Fresh Piranha 13871 drops at 9.5%, also in qrg and tox",
+    "tradeskill_recipe_entries has no row for 17936, 13871 or 13872, and nothing else gives 13872",
+    "13872 -> 23 copper and 200 exp is scripted, Celsar_Vestagon.lua:15",
+    "Killing a piranha lowers 271 and 296 and raises 281 (npc_faction 846), as on the wiki"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Sack of Piranha 13872 can't be made: no recipe uses Empty Fish Sack 17936 as its container, and there is no other source.", "cites": ["items:13872", "items:17936", "content/quests/freportn/Celsar_Vestagon.lua:8", "wiki:Piranha_Hunting"]},
+    {"category": "Faction", "severity": "degrades", "text": "Two faction changes are reversed: Priests of Marr (362) gets worse and Dismal Rage (271) gets better. The wiki has the opposite.", "cites": ["content/quests/freportn/Celsar_Vestagon.lua:19", "content/quests/freportn/Celsar_Vestagon.lua:21", "wiki:Piranha_Hunting"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says that a cleric spell or potion is sometimes given too. It names no item, and the script gives only copper.", "cites": ["content/quests/freportn/Celsar_Vestagon.lua:24", "wiki:Piranha_Hunting"]}],
+   "fixes": [
+    {"text": "Add the sack's recipe. Its settings copy recipe 9135, another quest bag that takes 4 of one item.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Sack of Piranha', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 13872, 1, 0, 0, 0, 0), (@r, 13871, 0, 0, 4, 0, 0), (@r, 17936, 0, 0, 0, 0, 1);"},
+    {"text": "Correct the directions. The amounts are from the wiki.", "file": "content/quests/freportn/Celsar_Vestagon.lua", "code": "e.other:Faction(281,20,0); -- knights of truth\ne.other:Faction(362,4,0); -- priests of marr\ne.other:Faction(330,-3,0); -- freeport militia\ne.other:Faction(271,-3,0); -- dismal rage\ne.other:Faction(311,2,0); -- steel warriors"}]},
+
+  {"id": "repo:freportn/Edwardian_Holyblade", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:ecommons"],
+   "summary": "Truthbringer newbie armor from after this client: the four-bracer hand-in for the Longsword of Marr works, the armor part can't be done.",
+   "verified": [
+    "Edwardian_Holyblade (npc 8015) spawns: spawn2 13364",
+    "The quest's kit 119465 has an id above 65535, so the client never sees it; recipes 8881 to 8887 all need it",
+    "The wiki page of the NPC lists no related quest",
+    "Bracers 9927, 9928, 9929 and 9930 drop at 100% from four guards that spawn in ecommons",
+    "9927 + 9928 + 9929 + 9930 -> Longsword of Marr 9936, Edwardian_Holyblade.lua:40; the rest is returned"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The assembly kit 119465 never shows on the Trilogy client, so no Truthbringer armor can be made. Remove the armor dialogue, or give the kit an id below 65536.", "cites": ["content/quests/freportn/Edwardian_Holyblade.lua:8", "items:119465", "tradeskill_recipe:8881"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He offers [ready to begin my tests] but listens for 'ready to begin your tests'.", "cites": ["content/quests/freportn/Edwardian_Holyblade.lua:5", "content/quests/freportn/Edwardian_Holyblade.lua:6"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The sword can still be earned, but the final test only asks to kill one militia soldier and never mentions the four bracers. Remove the hand-in with the rest if the quest goes.", "cites": ["content/quests/freportn/Edwardian_Holyblade.lua:33", "content/quests/freportn/Edwardian_Holyblade.lua:40"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Hall_of_Truth_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new cleric of Mithaniel Marr gets the note, hands it in and gets the tunic.",
+   "verified": [
+    "Note 18735 is starting item 70 for human clerics of deity 208 in zone 8, where start_zones puts them",
+    "The note's text is in books as FreeClrGM01 and names Eestyana",
+    "Eestyana_Naestra (npc 8050) spawns: spawn2 13399",
+    "18735 -> Faded Purple Tunic* 13554 and exp, Eestyana_Naestra.lua:34; the rest is returned",
+    "Factions 281, 362, 311 get better and 271, 330 get worse, as on the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Her welcome text differs from the wiki, and the script adds 1pp 7gp 5cp that the wiki doesn't have. It is the same coin line as in the branch above.", "cites": ["content/quests/freportn/Eestyana_Naestra.lua:35", "content/quests/freportn/Eestyana_Naestra.lua:44", "wiki:Guild_Summons_-_Hall_of_Truth_Cleric"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Hall_of_Truth_Paladin", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new paladin of Mithaniel Marr gets the note, hands it in and gets the tunic.",
+   "verified": [
+    "Note 18737 is starting item 72 for human and half-elf paladins of deity 208 in zone 8, where start_zones puts them",
+    "The note's text is in books as FreePalGM01 and names Valeron",
+    "Valeron_Dushire (npc 8077) spawns: spawn2 13426",
+    "18737 -> Faded Purple Tunic* 13554 and exp, Valeron_Dushire.lua:26; the rest is returned",
+    "Factions 281, 362, 311 get better and 271, 330 get worse, as on the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "His welcome text is longer than the wiki's.", "cites": ["content/quests/freportn/Valeron_Dushire.lua:27", "wiki:Guild_Summons_-_Hall_of_Truth_Paladin"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Temple_of_Marr_Paladin", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new paladin of Erollisi Marr gets the note, hands it in and gets a tunic, though not the one that the wiki names.",
+   "verified": [
+    "Note 18738 is starting item 73 for human and half-elf paladins of deity 204 in zone 8, where start_zones puts them",
+    "The note's text is in books as FreePalGM02 and names Gygus",
+    "Gygus_Remnara (npc 8037) spawns: spawn2 13386",
+    "18738 -> White and Blue Tunic* 13556 and exp, Gygus_Remnara.lua:10; the rest is returned",
+    "Factions 362, 281 get better and 330 gets worse, as on the wiki"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki gives the Faded Purple Tunic*, the script the White and Blue Tunic*. Both have AC 2 for CLR and PAL, and the script gives the same tunic to the temple's clerics.", "cites": ["content/quests/freportn/Gygus_Remnara.lua:12", "items:13556", "items:13554", "wiki:Guild_Summons_-_Temple_of_Marr_Paladin"]}],
+   "fixes": []},
+
+  {"id": "repo:freportn/Eestyana_Naestra", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:commons"],
+   "summary": "This hand-in is the last step of wiki:Paladin_Message: the note is taken and the reward is given.",
+   "verified": [
+    "Eestyana_Naestra (npc 8050) spawns: spawn2 13399",
+    "Note 18822 -> Spell: Courage* 9985, 9 copper and 500 exp, Eestyana_Naestra.lua:12",
+    "18822 drops at 100% from Duggin_Scumber (npc 21136)",
+    "Wrong items are returned on line 46"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Line 23 tests the same note again, so the branch for wiki:Errand_for_Wolten never runs. That defect and its fix (note 18816) are in the report of that quest; the missing random reward is in wiki:Paladin_Message.", "cites": ["content/quests/freportn/Eestyana_Naestra.lua:12", "content/quests/freportn/Eestyana_Naestra.lua:23", "items:18816", "wiki:Errand_for_Wolten"]}],
+   "fixes": []},
+
+  {"id": "repo:freportn/Felisity_Starbright", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:nektulos", "CROSS_ZONE:feerrott", "CROSS_ZONE:innothule"],
+   "summary": "Freeport end of the bard mail (wiki:Going_Postal): the letters from Nektulos, Feerrott and Innothule are taken and paid.",
+   "verified": [
+    "Felisity_Starbright (npc 8102) spawns: spawn2 13451",
+    "18158 from Travis_Two_Tone (npc 25042, nektulos), 18157 from Drizda_Tunesinger (47152, feerrott), 18155 from Dark_Deathsinger (46007, innothule); all three spawn",
+    "Each letter is given for 'deliver to Freeport', and each has a hand-in with gold and exp",
+    "Faction 284, 281, 262 get better and 304, 285 get worse, as on the wiki",
+    "Wrong items are returned on line 41"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The branch for letter 18159 can't be used: nothing gives that letter. The other Freeport routes use pouches for Ton Twostring instead.", "cites": ["content/quests/freportn/Felisity_Starbright.lua:20", "items:18159", "content/quests/freportn/Ton_Twostring.lua:23"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Temple_of_Marr_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new cleric of Erollisi Marr gets the note, hands it in and gets the tunic.",
+   "verified": [
+    "Note 18736 is starting item 71 for human clerics of deity 204 in zone 8, where start_zones puts them",
+    "The note's text is in books as FreeClrGM02 and names Tholius",
+    "Tholius_Quey (npc 8051) spawns: spawn2 13400",
+    "18736 -> White and Blue Tunic* 13556 and exp, Tholius_Quey.lua:14; the rest is returned",
+    "Factions 362, 281 get better and 330 gets worse, as on the wiki"],
+   "issues": [],
+   "fixes": []}
+ ],
+ "zone_issues": []}

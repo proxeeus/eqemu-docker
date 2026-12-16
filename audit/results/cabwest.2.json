@@ -1,0 +1,20 @@
+{"zone": "cabwest", "part": 2,
+ "quests": [
+  {"id": "wiki:Legion_Lager_Quest", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "MED", "tags": [],
+   "summary": "Nothing of this quest exists here: Trooper Neozite is not in the database and has no script. The wiki itself calls the quest unsolved or broken and says he may have been removed from the game in 2000, so it can't be shown to belong on a 2001 server.",
+   "verified": [
+    "No npc_types name contains Neozite, and no script in content/quests mentions him",
+    "The 14 troopers that spawn in cabwest (npcs 82018-82025, 82028-82033) all have other names, and none of their scripts mentions the lager",
+    "Legion Lager 12463 can be brewed: recipe 1342 from Giant Blood Sac 12671, Bottle 16598, Deadbone Barley 12464 and Flask of Bloodwater 12616; brew barrels are objects 6 and 10 in cabeast",
+    "The lager still has uses: Trooper_Gummin in fieldofbone (The Restraining Order) and #an_injured_traveller in warslikswood take it",
+    "The five wiki factions exist: 440, 441, 442, 444, 445"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Trooper Neozite, the only NPC of the quest, doesn't exist, so it can't be started. The wiki gives no certain zone (West Cabilis, Warsliks or Field of Bone) and no location.",
+     "cites": ["wiki:Trooper_Neozite", "wiki:Legion_Lager_Quest", "audit/manifests/cabwest.json:558"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki marks the NPC page as not classic and with non-P99 content, and says he was possibly removed in 2000. His dialogue, the experience and the coin amount are not recorded.",
+     "cites": ["wiki:Trooper_Neozite", "wiki:Legion_Lager_Quest"]}],
+   "fixes": [
+    {"text": "Recommended: leave the quest out. If it is wanted anyway, add an npc_types row Trooper_Neozite (copy trooper 82025) with a spawn group, spawnentry and spawn2 row near the Warsliks Woods zone line in cabwest, plus this script. Unknown, to be chosen: exact spawn point, dialogue, experience and coin. Neither the wiki nor the database has them. The faction amount 5 is taken from fieldofbone/Trooper_Gummin.pl, which gives the same five factions for a lager.",
+     "file": "content/quests/cabwest/Trooper_Neozite.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 12463 => 1)) { # Legion Lager\n    quest::faction(441,5); # Legion of Cabilis\n    quest::faction(440,5); # Cabilis Residents\n    quest::faction(445,5); # Scaled Mystics\n    quest::faction(442,5); # Crusaders of Greenmist\n    quest::faction(444,5); # Swift Tails\n    # quest::exp(...) and quest::givecash(...): amounts unknown\n  }\n  plugin::return_items(\\%itemcount);\n}"}]}],
+ "zone_issues": []}

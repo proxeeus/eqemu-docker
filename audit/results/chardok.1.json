@@ -1,0 +1,400 @@
+{
+ "zone": "chardok",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:chardok/#Tani_Cogswin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:hole"
+   ],
+   "summary": "Later era: the Chardok step of Pellillo Cogswin's 'Page 38' quest. It can't run, since Tani never spawns and the client can't see any of its items. Remove it.",
+   "verified": [
+    "#Pellillo_Cogswin (39038) spawns in hole, spawn2 20192, and gives Note to Tani 67054",
+    "#Tani_Cogswin (103040) has no spawn point and no script spawns her",
+    "Note 67054, torn page 67030 and Restored Page 38 (67044) all have ids above 65535",
+    "Tani's hand-in spawns the historian 103217 and signals him; he adds 67030 to his loot"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Every item of the quest has an id above 65535, so the Trilogy client never sees it. This also marks it as later content.",
+     "cites": [
+      "items:67054",
+      "items:67030",
+      "items:67044"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Tani Cogswin never spawns, so the note can't be handed in and the historian never appears.",
+     "cites": [
+      "npc_types:103040",
+      "content/quests/chardok/#Tani_Cogswin.pl:13"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No return_items in EVENT_ITEM: she would keep any other item.",
+     "cites": [
+      "content/quests/chardok/#Tani_Cogswin.pl:10"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the two Chardok scripts (#Tani_Cogswin.pl and #Historian_Silren_Di-zok.pl), and the other steps of the quest in hole (#Pellillo_Cogswin.pl)."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Di'Zok_Signet_of_Service_Quest",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:droga"
+   ],
+   "summary": "Later era (Chardok revamp). The skin and salt hand-ins work, but Telcha can never give the Signet, whatever the player's faction.",
+   "verified": [
+    "Herald_Telcha (103027) spawns: spawn2 25309",
+    "2 salts 16972 or 1 skin 22135 give +10 Brood of Di`Zok and 8000 exp, Herald_Telcha.pl:40-51",
+    "Salts and skins drop from spawned goblins in frontiermtns and dalnir",
+    "Signet 5728 exists and its stats match the wiki; its only working source would be Herald_Telcha.pl:24"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki puts this quest in the Chardok Revamp (late 2001). That patch came after this client, whose spells end at 2010, while the ring's spell is 2018.",
+     "cites": [
+      "wiki:Di'Zok_Signet_of_Service_Quest",
+      "wiki:Category:Chardok_Revamp_Era",
+      "spells_new:2018"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Telcha has primary faction 0, so the server always reports 'indifferent' (5) to her script. She answers 'I serve the sarnak' with 'Away with you!' at any standing and never gives the Signet.",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:16",
+      "npc_faction:6296",
+      "server/zone/client.cpp:8173",
+      "server/zone/embparser.cpp:1498"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also gives Sarnak Collective (307) +3 per hand-in; the script never raises it, and gives Brood of Di`Zok +10 instead of +3.",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:42",
+      "wiki:Di'Zok_Signet_of_Service_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The hand-ins lower 'Mountain Death Clan' (5024), which no NPC has. The wiki names Goblins of Mountain Death (259).",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:43",
+      "faction_list:5024",
+      "faction_list:259"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script gives the ring from level 50; the wiki says 51.",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:22",
+      "wiki:Di'Zok_Signet_of_Service_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "If the revamp stays: read the player's standing with Brood of Di`Zok (451) instead of $faction, at the top of EVENT_SAY and EVENT_ITEM. Giving Telcha a primary faction would also work, but then she attacks the KOS players who should be able to hand in skins.",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "my $faction = $client->GetFactionLevel($client->CharacterID(), $npc->GetNPCTypeID(), $client->GetRace(), $client->GetClass(), $client->GetDeity(), 451, $npc);"
+    },
+    {
+     "text": "Add the Sarnak Collective gain to both hand-ins (+3 is from the wiki).",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "quest::faction(307,3);"
+    },
+    {
+     "text": "Lower Goblins of Mountain Death instead, in every hand-in (the wiki gives about -1 per hand-in to Telcha).",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "quest::faction(259,-1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Regal_Band_of_Bathezid_Quest",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:droga",
+    "CROSS_ZONE:frontiermtns",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "Later era (Chardok revamp). It can't be finished: the Signet is never given, the goblin traitor has no quest script in Droga, and three more steps are broken.",
+   "verified": [
+    "a_goblin_traitor 81281 (droga, spawn2 223103), a_sarnak_spy 92107 (19595), a_shady_goblin 79056 (25030) and an_angry_goblin 81131 (222847, 34% of its spawn group) spawn",
+    "Insignia 6475 drops in droga, nurga and frontiermtns",
+    "Skargus 81476 is spawned only by an_angry_goblin.lua:22 and always drops head 6476",
+    "Head 6476 + Signet 5728 -> ring 5727, Herald_Telcha.pl:52",
+    "npc_types.qglobal is 0 for 92107 and 79056, and embparser.cpp:1337 exports globals only to NPCs with that flag"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki puts this quest in the Chardok Revamp (late 2001). That patch came after this client, whose spells end at 2010, while the ring's spell is 2018.",
+     "cites": [
+      "wiki:Regal_Band_of_Bathezid_Quest",
+      "wiki:Category:Chardok_Revamp_Era",
+      "spells_new:2018"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Telcha has primary faction 0, so the server always reports 'indifferent' (5) to her script. She answers 'I serve the sarnak' with 'Away with you!' at any standing and never gives the Signet.",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:16",
+      "npc_faction:6296",
+      "server/zone/client.cpp:8173",
+      "server/zone/embparser.cpp:1498"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The traitor's quest script is in frontiermtns, where he doesn't exist. In droga he uses a Lua file with only a death emote, so there is no dialogue, no Traitor's note (6472) and the global RegalBandBathezid is never set.",
+     "cites": [
+      "content/quests/frontiermtns/a_goblin_traitor.pl:25",
+      "content/quests/droga/a_goblin_traitor.lua:1",
+      "spawn2:223103"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The traitor's primary faction is Goblins of Cleaving Tooth (257), so the script's 'warmly' check would read the wrong faction. The wiki puts him with the Di`Zok.",
+     "cites": [
+      "content/quests/frontiermtns/a_goblin_traitor.pl:8",
+      "npc_faction:3478",
+      "wiki:A_goblin_traitor"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The Perl scripts of the spy and the shady goblin read RegalBandBathezid, but both NPCs have qglobal = 0, so the server never passes it. The spy says nothing and gives no Forged Note; the courier returns the note and insignia.",
+     "cites": [
+      "server/zone/embparser.cpp:1337",
+      "npc_types:92107",
+      "npc_types:79056",
+      "content/quests/frontiermtns/a_sarnak_spy.pl:8",
+      "content/quests/warslikswood/a_shady_goblin.pl:20"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "With the global set, the angry goblin's hand-in stops with an error: check_turn_in takes (trade, items) but is called with the NPC first. The Report (6474) is lost and Skargus never spawns.",
+     "cites": [
+      "content/quests/droga/an_angry_goblin.lua:18",
+      "content/lua_modules/items.lua:3"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The ring's click spell 2018 (Aegis of Bathezid) is past the client's last spell, 2010: its name and cast aren't shown.",
+     "cites": [
+      "items:5727",
+      "spells_new:2018"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The hand-ins lower 'Mountain Death Clan' (5024), which no NPC has. The wiki names Goblins of Mountain Death (259).",
+     "cites": [
+      "content/quests/chardok/Herald_Telcha.pl:56",
+      "faction_list:5024",
+      "faction_list:259"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "If the revamp stays: read the player's standing with Brood of Di`Zok (451) instead of $faction, at the top of EVENT_SAY and EVENT_ITEM. Giving Telcha a primary faction would also work, but then she attacks the KOS players who should be able to hand in skins.",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "my $faction = $client->GetFactionLevel($client->CharacterID(), $npc->GetNPCTypeID(), $client->GetRace(), $client->GetClass(), $client->GetDeity(), 451, $npc);"
+    },
+    {
+     "text": "If the revamp stays: give the Droga traitor the quest. Add these handlers to his Lua file and delete the frontiermtns copy.",
+     "file": "content/quests/droga/a_goblin_traitor.lua",
+     "code": "local function trusted(e)\n\treturn e.other:GetFactionLevel(e.other:CharacterID(), e.self:GetNPCTypeID(), e.other:GetRace(), e.other:GetClass(), e.other:GetDeity(), 451, e.self) <= 2\nend\n\nfunction event_say(e)\n\tif(not trusted(e)) then return end\n\tlocal qglobals = eq.get_qglobals(e.self, e.other)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"...\") -- text: frontiermtns/a_goblin_traitor.pl:10\n\telseif(qglobals[\"RegalBandBathezid\"] == \"1\" and e.message:findi(\"plan\")) then\n\t\te.self:Say(\"...\") -- text: line 14\n\telseif(qglobals[\"RegalBandBathezid\"] == \"1\" and e.message:findi(\"evidence\")) then\n\t\te.self:Say(\"...\") -- text: line 18\n\t\te.other:SummonItem(6472)\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\")\n\tif(trusted(e) and item_lib.check_turn_in(e.trade, {item1 = 5728})) then\n\t\te.self:Say(\"...\") -- text: line 29\n\t\te.other:SummonItem(5728)\n\t\teq.set_global(\"RegalBandBathezid\", \"1\", 5, \"Y1\")\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Let the server pass quest globals to the spy and the shady goblin.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id IN (92107, 79056);"
+    },
+    {
+     "text": "Call check_turn_in with the trade first.",
+     "file": "content/quests/droga/an_angry_goblin.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 6474})) then -- Report to Skargus"
+    },
+    {
+     "text": "Lower Goblins of Mountain Death instead, in every hand-in (the wiki gives about -1 per hand-in to Telcha).",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "quest::faction(259,-1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Niblek's_Gems",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The quest works from start to finish, but Niblek keeps anything else he is given, gems included.",
+   "verified": [
+    "Niblek (103125) spawns: spawn2 25574; he has no faction, so he talks to everyone",
+    "hail -> treasures -> want, Niblek.pl:4-12",
+    "Ruby 10035 is sold by Svena_Ironforge (2068, qeynos2); Black Sapphire 10036 drops from Lord_Nagafen (32040)",
+    "10036 + 10035 -> Piece of a medallion 19964 and 1000 exp, Niblek.pl:16-19",
+    "19964 is the top shard of the Kylong medallion; Professor_Akabao.pl:19 takes it"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "EVENT_ITEM returns nothing. One gem handed in alone, two of the same gem, or any wrong item is lost.",
+     "cites": [
+      "content/quests/chardok/Niblek.pl:15",
+      "items:10036",
+      "items:10035"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin and return what is left.",
+     "file": "content/quests/chardok/Niblek.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 10036 => 1, 10035 => 1)) {\n    quest::say(\"I much happy now!! I want shiny tings for long time! I give you ugly broken necklace now!\");\n    quest::summonitem(19964);\n    quest::ding(); quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Spirit_Wracked_Cord_Quest",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:charasis",
+    "CROSS_ZONE:sebilis"
+   ],
+   "summary": "Later era (Chardok revamp). It can't be finished: the Regal Band can't be obtained, and ally with the Queen's faction is out of reach.",
+   "verified": [
+    "Queen_Velazul_Di`zok (103055) spawns: spawn2 25390; primary faction Sarnak Collective 307",
+    "Urn 6477 drops 33% from Drusella_Sathir (105153)",
+    "Sinew 6478 drops 50% from Trakanon (89154) and 3% from sebilite_juggernaut (89002)",
+    "6477 + 6478 + 5727 -> cord 5723 and the ring back, Queen_Velazul_Di-zok.pl:28",
+    "The only spawned NPC that raises 307 is a_wayward_wyvern in westwastes, +1 per kill"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki puts this quest in the Chardok Revamp (late 2001). That patch came after this client, whose spells end at 2010, while the ring's spell is 2018.",
+     "cites": [
+      "wiki:Spirit_Wracked_Cord_Quest",
+      "wiki:Category:Chardok_Revamp_Era",
+      "spells_new:2018"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The quest needs the Regal Band of Bathezid (5727), which can't be obtained: see Regal_Band_of_Bathezid_Quest.",
+     "cites": [
+      "content/quests/chardok/Queen_Velazul_Di-zok.pl:28",
+      "content/quests/chardok/Herald_Telcha.pl:16"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The Queen talks and trades only at ally with Sarnak Collective (307). Races start at -1000 and ally is 1100, yet Telcha's hand-ins raise only Brood of Di`Zok. The wiki gives both.",
+     "cites": [
+      "content/quests/chardok/Queen_Velazul_Di-zok.pl:4",
+      "content/quests/chardok/Herald_Telcha.pl:42",
+      "faction_list_mod:3947",
+      "npc_faction:3965",
+      "server/common/ruletypes.h:1021"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The cord has no worn effect here; the wiki lists Aura of Battle (worn).",
+     "cites": [
+      "items:5723",
+      "wiki:Spirit_Wracked_Cord"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The hand-ins lower 'Mountain Death Clan' (5024), which no NPC has. The wiki names Goblins of Mountain Death (259).",
+     "cites": [
+      "content/quests/chardok/Queen_Velazul_Di-zok.pl:34",
+      "faction_list:5024",
+      "faction_list:259"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "If the revamp stays: fix the two ring quests, and raise Sarnak Collective in Telcha's hand-ins (+3 is from the wiki).",
+     "file": "content/quests/chardok/Herald_Telcha.pl",
+     "code": "quest::faction(307,3);"
+    },
+    {
+     "text": "Lower Goblins of Mountain Death instead of faction 5024 (the amount is not on the wiki; -30 is the script's value).",
+     "file": "content/quests/chardok/Queen_Velazul_Di-zok.pl",
+     "code": "quest::faction(259,-30);"
+    },
+    {
+     "text": "Give the cord its worn effect. Find the right id first: spells_new has two spells named Aura of Battle (1327 and 1499), and no item uses either."
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Chardok is populated with its late-2001 revamp: NPCs the wiki marks 'Chardok Revamp Era' spawn here, such as Herald Telcha, Loremaster Piza`tak and Grand Herbalist Mak`ha. The revamp came after this client.",
+   "cites": [
+    "npc_types:103027",
+    "npc_types:103215",
+    "npc_types:103139",
+    "wiki:Loremaster_Piza`tak",
+    "wiki:Grand_Herbalist_Mak`ha"
+   ]
+  }
+ ]
+}

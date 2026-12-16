@@ -1,0 +1,304 @@
+{
+ "zone": "karnor",
+ "long_name": "Karnor's Castle",
+ "zone_id": 102,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 9,
+  "scripts": 4,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "handin": 3
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Brain_Bite_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "overthere"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "karnor/a_human_skeleton.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Brain_Bite_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "karnor/a_human_skeleton.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "timorous"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "karnor/Spirit_of_Venril_Sathir.pl",
+    "karnor/Venril_Sathirs_remains.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Medallion_of_the_Kylong_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "karnor/Spirit_of_Venril_Sathir.pl",
+    "karnor/Venril_Sathirs_remains.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Lost_Circle",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "karnor/Spirit_of_Venril_Sathir.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Spirit of Venril Sathir",
+   "npcs": [
+    {
+     "id": 102123,
+     "name": "Spirit_of_Venril_Sathir",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     15392
+    ],
+    "npc_ids": [
+     102126
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "karnor/Venril_Sathirs_remains.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Venril Sathirs remains",
+   "npcs": [
+    {
+     "id": 102099,
+     "name": "Venril_Sathirs_remains",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     10295
+    ],
+    "npc_ids": [
+     102123
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "karnor/a_drolvarg_pawbuster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a drolvarg pawbuster",
+   "npcs": [
+    {
+     "id": 102122,
+     "name": "a_drolvarg_pawbuster",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "karnor/a_human_skeleton.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a human skeleton",
+   "npcs": [
+    {
+     "id": 102097,
+     "name": "a_human_skeleton",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "item_ids": [
+     12964,
+     12967
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Brain_Bite_(Evil)",
+    "Brain_Bite_(Good)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2682 @@
+{
+ "zone": "sro",
+ "long_name": "Southern Desert of Ro",
+ "zone_id": 35,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 3,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 4,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 9,
+  "scripts": 30,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 20,
+   "handin": 8,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Evil_Research",
+   "bucket": "MATCHED",
+   "title": "Evil Research",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Evil_Research",
+   "wiki_revision": 404025,
+   "start_zones": [
+    "sro"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "northkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Enchanter, Magician, Necromancer, Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Smith Tv`ysa",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "sro"
+     ],
+     "wiki_zones": [
+      "sro"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Greater Lightstone",
+     "db_ids": [
+      10400
+     ]
+    },
+    {
+     "name": "Lightstone",
+     "db_ids": [
+      10300
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Concordance of Research",
+     "db_ids": [
+      17504
+     ]
+    },
+    {
+     "name": "Runes and Research Volume I",
+     "db_ids": [
+      18175
+     ]
+    },
+    {
+     "name": "Runes and Research Volume II",
+     "db_ids": [
+      18176
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Dark Bargainers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      236
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "Dreadguard Inner",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      370
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "northkarana/Mrysila.lua",
+     "npc": "Mrysila",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 10300,
+         "name": "Lightstone",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18175,
+         "name": "Runes and Research Volume I",
+         "random": true
+        },
+        {
+         "id": 18176,
+         "name": "Runes and Research Volume II",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 14500,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 10400,
+         "name": "Greater Lightstone",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17504,
+         "name": "Concordance of Research"
+        }
+       ],
+       "factions": [],
+       "exp": 16000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "sro/Smith_Tv-ysa.lua",
+     "npc": "Smith Tv-ysa",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 10300,
+         "name": "Lightstone",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18175,
+         "name": "Runes and Research Volume I",
+         "random": true
+        },
+        {
+         "id": 18176,
+         "name": "Runes and Research Volume II",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 137200,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 10400,
+         "name": "Greater Lightstone",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17504,
+         "name": "Concordance of Research"
+        }
+       ],
+       "factions": [
+        {
+         "id": 370,
+         "name": "Dreadguard Inner",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": 10
+        },
+        {
+         "id": 236,
+         "name": "Dark Bargainers",
+         "value": 10
+        }
+       ],
+       "exp": 320000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too."
+   }
+  },
+  {
+   "id": "wiki:Ortallius'_Cutthroat_Rings",
+   "bucket": "MATCHED",
+   "title": "Ortallius' Cutthroat Rings",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Ortallius'_Cutthroat_Rings",
+   "wiki_revision": 465039,
+   "start_zones": [
+    "sro"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "nro",
+    "oasis"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 7,
+   "min_level_text": "7",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Dervish Cutthroat",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "nro",
+      "oasis",
+      "sro"
+     ],
+     "wiki_zones": [
+      "commons",
+      "nro",
+      "sro"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Dervish Thug",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "nro",
+      "oasis",
+      "sro"
+     ],
+     "wiki_zones": [
+      "commons",
+      "nro"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ortallius",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "sro"
+     ],
+     "wiki_zones": [
+      "sro"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Cutthroat Insignia Ring",
+     "db_ids": [
+      1903
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Temple Of Sol Ro",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5031
+     ]
+    },
+    {
+     "name": "Shadowed Men",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      416
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "sro/Ortallius.lua",
+     "npc": "Ortallius",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 1903,
+         "name": "Cutthroat Insignia Ring",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5015,
+         "name": "Rusty Scythe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5019,
+         "name": "Rusty Long Sword",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5021,
+         "name": "Rusty Scimitar",
+         "random": true
+        },
+        {
+         "id": 5022,
+         "name": "Rusty Bastard Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 5024,
+         "name": "Rusty Halberd",
+         "random": true
+        },
+        {
+         "id": 5025,
+         "name": "Rusty Two Handed Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5015,
+         "name": "Rusty Scythe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5019,
+         "name": "Rusty Long Sword",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5021,
+         "name": "Rusty Scimitar",
+         "random": true
+        },
+        {
+         "id": 5022,
+         "name": "Rusty Bastard Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 5024,
+         "name": "Rusty Halberd",
+         "random": true
+        },
+        {
+         "id": 5025,
+         "name": "Rusty Two Handed Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5015,
+         "name": "Rusty Scythe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5019,
+         "name": "Rusty Long Sword",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5020,
+         "name": "Rusty Battle Axe",
+         "random": true
+        },
+        {
+         "id": 5021,
+         "name": "Rusty Scimitar",
+         "random": true
+        },
+        {
+         "id": 5022,
+         "name": "Rusty Bastard Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 5024,
+         "name": "Rusty Halberd",
+         "random": true
+        },
+        {
+         "id": 5025,
+         "name": "Rusty Two Handed Battle Axe",
+         "random": true
+        },
+        {
+         "id": 3040,
+         "name": "Blackened Iron Coif",
+         "random": true
+        },
+        {
+         "id": 3042,
+         "name": "Blackened Iron Collar",
+         "random": true
+        },
+        {
+         "id": 3043,
+         "name": "Blackened Iron Mail",
+         "random": true
+        },
+        {
+         "id": 3044,
+         "name": "Blackened Iron Spaulder",
+         "random": true
+        },
+        {
+         "id": 3046,
+         "name": "Blackened Iron Waistband",
+         "random": true
+        },
+        {
+         "id": 3047,
+         "name": "Blackened Iron Armplates",
+         "random": true
+        },
+        {
+         "id": 3048,
+         "name": "Blackened Iron Bracers",
+         "random": true
+        },
+        {
+         "id": 3049,
+         "name": "Blackened Iron Gloves",
+         "random": true
+        },
+        {
+         "id": 3050,
+         "name": "Blackened Iron Legplates",
+         "random": true
+        },
+        {
+         "id": 3051,
+         "name": "Blackened Iron Boots",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 5031,
+         "name": "Temple Of Sol Ro",
+         "value": 1
+        },
+        {
+         "id": 416,
+         "name": "Shadowed Men",
+         "value": -3
+        }
+       ],
+       "exp": 160000,
+       "gives_coin": {
+        "copper": 8,
+        "silver": 4
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses."
+   }
+  },
+  {
+   "id": "wiki:Rathmana's_Traveling_Offer",
+   "bucket": "MATCHED",
+   "title": "Rathmana's Traveling Offer",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Rathmana's_Traveling_Offer",
+   "wiki_revision": 441195,
+   "start_zones": [
+    "sro"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Rathmana Allin",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "sro"
+     ],
+     "wiki_zones": [
+      "sro"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Rotted Illegible Scroll",
+     "db_ids": [
+      13360
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Temple Of Sol Ro",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      5031
+     ]
+    },
+    {
+     "name": "Shadowed Men",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      416
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "sro/Rathmana_Allin.lua",
+     "npc": "Rathmana Allin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [],
+       "gives": [
+        {
+         "id": 15022,
+         "name": "Spell: Force Snap",
+         "random": true
+        },
+        {
+         "id": 15035,
+         "name": "Spell: Bind Affinity",
+         "random": true
+        },
+        {
+         "id": 15038,
+         "name": "Spell: Lightning Bolt",
+         "random": true
+        },
+        {
+         "id": 15039,
+         "name": "Spell: Quickness",
+         "random": true
+        },
+        {
+         "id": 15303,
+         "name": "Spell: Whirl till you hurl",
+         "random": true
+        },
+        {
+         "id": 15328,
+         "name": "Spell: Column of Fire",
+         "random": true
+        },
+        {
+         "id": 15355,
+         "name": "Spell: Engulfing Darkness",
+         "random": true
+        },
+        {
+         "id": 15364,
+         "name": "Spell: Banshee Aura",
+         "random": true
+        },
+        {
+         "id": 15445,
+         "name": "Spell: Lifedraw",
+         "random": true
+        },
+        {
+         "id": 16425,
+         "name": "Spell: Charm",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        },
+        {
+         "id": 13360,
+         "name": "Rotted Illegible Scroll",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 415,
+         "name": "Temple of Solusek Ro",
+         "value": 1
+        },
+        {
+         "id": 416,
+         "name": "Shadowed Men",
+         "value": -1
+        }
+       ],
+       "exp": 100,
+       "requires_coin": {
+        "gold": 30
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish: 30 gold buys one random scroll."
+   }
+  },
+  {
+   "id": "repo:sro/#Bratoq_Jiplup",
+   "bucket": "REPO_ONLY",
+   "title": "Bratoq Jiplup (sro)",
+   "script": "sro/#Bratoq_Jiplup.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 57991,
+     "name": "Clouded Glass Vial"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 35152,
+     "name": "#Bratoq_Jiplup",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [],
+     "gives": [
+      {
+       "id": 57991,
+       "name": "Clouded Glass Vial"
+      }
+     ],
+     "factions": [],
+     "exp": 0,
+     "requires_coin": {
+      "platinum": 2000
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: sells the vial for the shaman quest of the Spirit Sentinel, which needs an item from Taelosia. The NPC never spawns; remove the script."
+   },
+   "chain_links": [
+    {
+     "item_id": 57991,
+     "to": "lakeofillomen/#Spirit_Sentinel.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:sro/#Saeko_L-Vinec",
+   "bucket": "REPO_ONLY",
+   "title": "Saeko L-Vinec (sro)",
+   "script": "sro/#Saeko_L-Vinec.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 35054,
+     "name": "#Saeko_L`Vinec",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 67004,
+       "name": "Note to Saeko",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of Sazan K`Jartan's froglok poison quest in Neriak. The note she wants can't be obtained or seen in this client. Remove her spawn and the script together with Sazan's."
+   }
+  },
+  {
+   "id": "repo:sro/Dahdd_Jonne",
+   "bucket": "REPO_ONLY",
+   "title": "Dahdd Jonne (sro)",
+   "script": "sro/Dahdd_Jonne.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 40901,
+     "name": "Reinforced Satchel of Abu-Kar"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 35060,
+     "name": "Dahdd_Jonne",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 2,
+     "requires": [
+      {
+       "id": 55272,
+       "name": "Jilsua's Note",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 7,
+     "requires": [
+      {
+       "id": 55265,
+       "name": "Rujarkian Orc Hide",
+       "qty": 1
+      },
+      {
+       "id": 55266,
+       "name": "Stone Frog Skin",
+       "qty": 1
+      },
+      {
+       "id": 55267,
+       "name": "Bloodguard Mummy Wrappings",
+       "qty": 1
+      },
+      {
+       "id": 40900,
+       "name": "Satchel of Abu-Kar",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 40901,
+       "name": "Reinforced Satchel of Abu-Kar"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: last step of the Satchel of Abu-Kar upgrade, with materials from the adventure dungeons. It can't be reached, because Kayci Strahtin never spawns. Remove it with the rest of the chain."
+   },
+   "chain_links": [
+    {
+     "item_id": 40900,
+     "from": "everfrost/Kizpi_Taelwx.pl"
+    },
+    {
+     "item_id": 55265,
+     "from": "ecommons/Kayci_Strahtin.pl"
+    },
+    {
+     "item_id": 55266,
+     "from": "nro/Shelie_Dikop.pl"
+    },
+    {
+     "item_id": 55267,
+     "from": "butcher/Jilsuia_Lluarea.pl"
+    },
+    {
+     "item_id": 55272,
+     "from": "butcher/Jilsuia_Lluarea.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:sro/Dible_Hedledrap",
+   "bucket": "REPO_ONLY",
+   "title": "Dible Hedledrap (sro)",
+   "script": "sro/Dible_Hedledrap.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 35055,
+     "name": "Dible_Hedledrap",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 258,
+     "requires": [],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "unresolved": [
+      "requirement"
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: takes back Wayfarers Brotherhood stones for adventure points. None of the stones has a source that spawns, so he has no use here. Remove his spawn and the script."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Bard_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "sro/Andad_Filla.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Journeyman's_Boots_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kilij's_Plans",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Research_Aid",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "northkarana"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "sro/Smith_Tv-ysa.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "sro/Ortallius.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Runescale_Cloak_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Terrorantula_Quest",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "misty"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Bayle_List",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "sro/Rathmana_Allin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Summoning_of_Fright",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "sro/#Bratoq_Jiplup.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Bratoq Jiplup",
+   "npcs": [
+    {
+     "id": 35152,
+     "name": "#Bratoq_Jiplup",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     57991
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/#Gargantula.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Gargantula",
+   "npcs": [
+    {
+     "id": 35146,
+     "name": "#Gargantula",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/#Saeko_L-Vinec.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Saeko L-Vinec",
+   "npcs": [
+    {
+     "id": 35054,
+     "name": "#Saeko_L`Vinec",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "last known area"
+   ],
+   "refs": {
+    "item_ids": [
+     67004
+    ],
+    "npc_ids": [
+     35146
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop_withtimer": 1,
+    "quest::emote": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Andad_Filla.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Andad Filla",
+   "npcs": [
+    {
+     "id": 35030,
+     "name": "Andad_Filla",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     20533,
+     20534
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bard_Epic_Quest"
+   ]
+  },
+  {
+   "path": "sro/Dahdd_Jonne.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dahdd Jonne",
+   "npcs": [
+    {
+     "id": 35060,
+     "name": "Dahdd_Jonne",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     40900,
+     40901,
+     55265,
+     55266,
+     55267,
+     55272
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 3,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Dible_Hedledrap.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dible Hedledrap",
+   "npcs": [
+    {
+     "id": 35055,
+     "name": "Dible_Hedledrap",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::addldonpoints": 1,
+    "quest::emote": 2,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Erg_Bluntbruiser.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Erg Bluntbruiser",
+   "npcs": [
+    {
+     "id": 35153,
+     "name": "Erg_Bluntbruiser",
+     "level": 10,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Farwein_Windrun.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Farwein Windrun",
+   "npcs": [
+    {
+     "id": 35067,
+     "name": "Farwein_Windrun",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 69
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     41000
+    ]
+   },
+   "api_calls": {
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::say": 5,
+    "quest::setglobal": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Magus_Jerira.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Magus Jerira",
+   "npcs": [
+    {
+     "id": 35066,
+     "name": "Magus_Jerira",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "butcherblock",
+    "commonlands",
+    "everfrost",
+    "hail",
+    "nedaria",
+    "north ro"
+   ],
+   "refs": {
+    "item_ids": [
+     41000
+    ]
+   },
+   "api_calls": {
+    "eq.say_link": 6,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Ortallius.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ortallius",
+   "npcs": [
+    {
+     "id": 35036,
+     "name": "Ortallius",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "dervish cutthroats",
+    "hail",
+    "join the crusade"
+   ],
+   "refs": {
+    "faction_ids": [
+     416,
+     5031
+    ],
+    "item_ids": [
+     1903,
+     3040,
+     3042,
+     3043,
+     3044,
+     3046,
+     3047,
+     3048,
+     3049,
+     3050,
+     3051,
+     5013,
+     5014,
+     5015,
+     5016,
+     5019,
+     5020,
+     5021,
+     5022,
+     5023,
+     5024,
+     5025,
+     7041,
+     12348,
+     12349
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ortallius'_Cutthroat_Rings",
+    "Rogue_Redemption"
+   ]
+  },
+  {
+   "path": "sro/Rathmana_Allin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Rathmana Allin",
+   "npcs": [
+    {
+     "id": 35056,
+     "name": "Rathmana_Allin",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "business",
+    "hail",
+    "offer",
+    "traveling"
+   ],
+   "refs": {
+    "faction_ids": [
+     415,
+     416
+    ],
+    "item_ids": [
+     13360,
+     15022,
+     15035,
+     15038,
+     15039,
+     15303,
+     15328,
+     15355,
+     15364,
+     15445,
+     16425,
+     18808,
+     18809,
+     18810,
+     18961
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rathmana's_Traveling_Offer",
+    "The_Bayle_List"
+   ]
+  },
+  {
+   "path": "sro/Sandgiant_Husam.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sandgiant Husam",
+   "npcs": [
+    {
+     "id": 35124,
+     "name": "Sandgiant_Husam",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Selephra_Giztral.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Selephra Giztral",
+   "npcs": [
+    {
+     "id": 35065,
+     "name": "Selephra_Giztral",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Smith_Tv-ysa.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Smith Tv-ysa",
+   "npcs": [
+    {
+     "id": 35032,
+     "name": "Smith_Tv`ysa",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Concordance of Research",
+    "hail",
+    "interested"
+   ],
+   "refs": {
+    "faction_ids": [
+     236,
+     334,
+     370
+    ],
+    "item_ids": [
+     10300,
+     10400,
+     17504,
+     18175,
+     18176
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Evil_Research",
+    "Research_Aid"
+   ]
+  },
+  {
+   "path": "sro/Soulbinder_Silandra.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Soulbinder Silandra",
+   "npcs": [
+    {
+     "id": 35068,
+     "name": "Soulbinder_Silandra",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::soulbinder_say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/Terrorantula.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Terrorantula",
+   "npcs": [
+    {
+     "id": 35144,
+     "name": "Terrorantula",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     15
+    ],
+    "npc_ids": [
+     35069
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_Dervish_Cutthroat.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Dervish Cutthroat",
+   "npcs": [
+    {
+     "id": 35012,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35015,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35016,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35040,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35048,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35072,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35073,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35074,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35083,
+     "name": "a_Dervish_Cutthroat",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35085,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35090,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35098,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35099,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35100,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35102,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35120,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35121,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35125,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35130,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35132,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35133,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35136,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_darkweed_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a darkweed snake",
+   "npcs": [
+    {
+     "id": 35027,
+     "name": "a_darkweed_snake",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35041,
+     "name": "a_darkweed_snake",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35089,
+     "name": "a_darkweed_snake",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_desert_madman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a desert madman",
+   "npcs": [
+    {
+     "id": 35071,
+     "name": "a_desert_madman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35115,
+     "name": "a_desert_madman",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35119,
+     "name": "a_desert_madman",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35138,
+     "name": "a_desert_madman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_drybone_skeleton.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a drybone skeleton",
+   "npcs": [
+    {
+     "id": 35033,
+     "name": "a_drybone_skeleton",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35137,
+     "name": "a_drybone_skeleton",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_giant_rattlesnake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a giant rattlesnake",
+   "npcs": [
+    {
+     "id": 35046,
+     "name": "a_giant_rattlesnake",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_moss_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a moss snake",
+   "npcs": [
+    {
+     "id": 35053,
+     "name": "a_moss_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_rattlesnake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a rattlesnake",
+   "npcs": [
+    {
+     "id": 35134,
+     "name": "a_rattlesnake",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/a_tree_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a tree snake",
+   "npcs": [
+    {
+     "id": 35022,
+     "name": "a_tree_snake",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35023,
+     "name": "a_tree_snake",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35024,
+     "name": "a_tree_snake",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/an_ancient_cyclops.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an ancient cyclops",
+   "npcs": [
+    {
+     "id": 35139,
+     "name": "an_ancient_cyclops",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/an_orc_centurion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc centurion",
+   "npcs": [
+    {
+     "id": 35011,
+     "name": "an_orc_centurion",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35034,
+     "name": "an_orc_centurion",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35052,
+     "name": "an_orc_centurion",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/an_orc_cleric.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc cleric",
+   "npcs": [
+    {
+     "id": 35008,
+     "name": "an_orc_cleric",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35044,
+     "name": "an_orc_cleric",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35092,
+     "name": "an_orc_cleric",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/an_orc_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc warrior",
+   "npcs": [
+    {
+     "id": 35007,
+     "name": "an_orc_warrior",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35009,
+     "name": "an_orc_warrior",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35039,
+     "name": "an_orc_warrior",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35042,
+     "name": "an_orc_warrior",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35043,
+     "name": "an_orc_warrior",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35116,
+     "name": "an_orc_warrior",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/dry_bones_skeleton.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "dry bones skeleton",
+   "npcs": [
+    {
+     "id": 35077,
+     "name": "dry_bones_skeleton",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35110,
+     "name": "dry_bones_skeleton",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "sro/orc_oracle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "orc oracle",
+   "npcs": [
+    {
+     "id": 35091,
+     "name": "orc_oracle",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 35129,
+     "name": "orc_oracle",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

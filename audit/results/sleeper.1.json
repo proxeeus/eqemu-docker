@@ -1,0 +1,156 @@
+{
+ "zone": "sleeper",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:sleeper/encounters/Sleeper",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "Killing the four warders wakes Kerafyrm, who leaves the tomb and appears in Skyshrine. The warder count is unreliable, and in Skyshrine he arrives without warning time, teleports at the wrong points and never leaves.",
+   "verified": [
+    "script_init.lua loads the encounter (server/zone/lua_parser.cpp:1121); encounter events count in HasQuestSub, so signals and deaths reach it",
+    "Warders 128090-128093 spawn: spawn2 227557, 227562, 227561, 227556, respawn 7 days",
+    "4th death -> signal 1 to StaticShoutOne 128134 (spawn2 227615) after 2.5 s -> #The_Sleeper 128094 is replaced by #Kerafyrm 128136",
+    "Grid 37 of zone 128 has 52 waypoints; at the last one (index 51) #Kerafyrm.lua signals npc 114508 in skyshrine and depops",
+    "Dragon shouts on signal 1 exist for Nagafen 32040, Vox 73057, Wuoshi 119112, Klandicar 120084 and Phara Dar 108510, if their zones are up",
+    "Skyshrine: npc 114508 spawns (spawn2 30850), warns the zone and spawns 128136 on grid 37 of zone 114 (199 waypoints, number 99 missing)",
+    "Kerafyrm's faction 20249 is hostile to 472, 430 and 436, which covers nearly all of Skyshrine's NPCs",
+    "Not tested: whether the navmesh carries him along both grids, and whether sleeper runs as a static zone (launcher_zones is not in the snapshot)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The script counts warder deaths in memory instead of checking that all four are dead. A restart or shutdown of the zone between kills loses the count, so four dead warders may not wake the Sleeper until they respawn after 7 days. In a zone that stays up, a respawned warder killed twice counts twice, so he can wake while another warder lives.",
+     "cites": [
+      "content/quests/sleeper/encounters/Sleeper.lua:7",
+      "content/quests/sleeper/encounters/Sleeper.lua:43",
+      "content/quests/sleeper/encounters/Sleeper.lua:45",
+      "spawn2:227556",
+      "server/zone/zone.cpp:1598"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "In Skyshrine, Kerafyrm leaves only at waypoint index 200, but his grid has 199 waypoints, so the index ends at 198. The grid is a patrol (type 3), so he turns back and roams the zone, killing, until the zone shuts down.",
+     "cites": [
+      "content/quests/skyshrine/#Kerafyrm.lua:22",
+      "grid:114/37",
+      "grid_entries:114/37/200",
+      "server/zone/waypoints.cpp:360"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The three Skyshrine teleports fire at the wrong waypoints. The index starts at 0 and the grid skips number 99, so indexes 59, 61 and 158 are one stop past the teleport targets: he has to walk the gaps the teleports were meant to bridge and is then set back. They should fire at 57, 59 and 156.",
+     "cites": [
+      "content/quests/skyshrine/#Kerafyrm.lua:12",
+      "content/quests/skyshrine/#Kerafyrm.lua:15",
+      "content/quests/skyshrine/#Kerafyrm.lua:18",
+      "grid_entries:114/37/59",
+      "grid_entries:114/37/61",
+      "grid_entries:114/37/159",
+      "content/quests/skyshrine/#The_Sleeper.lua:1"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Skyshrine warning tells players to flee, but the timer is 600 and Lua timers are in milliseconds, so he appears 0.6 seconds later.",
+     "cites": [
+      "content/quests/skyshrine/A_Guardian_of_the_Shrine.lua:23",
+      "content/quests/skyshrine/A_Guardian_of_the_Shrine.lua:18",
+      "server/zone/lua_general.cpp:312"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Each warder also has its own script with a death shout, and both run, so two death lines show. All four files use Ventani's text. They can be deleted.",
+     "cites": [
+      "content/quests/sleeper/#Hraashna_the_Warder.lua:2",
+      "content/quests/sleeper/#Nanzata_the_Warder.lua:2",
+      "content/quests/sleeper/#Tukaarak_the_Warder.lua:2",
+      "content/quests/sleeper/#Ventani_the_Warder.lua:2",
+      "server/zone/quest_parser_collection.cpp:391"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Jaled Dar's shade (123011) is sent the wake-up signal but has no event_signal, so he says nothing.",
+     "cites": [
+      "content/quests/sleeper/encounters/Sleeper.lua:5",
+      "content/quests/necropolis/Jaled_Dar-s_shade.lua:11"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says the event ran once per server, after which the warders no longer spawn. Here the warders respawn after 7 days and the Sleeper returns at the next zone start, so it can be repeated.",
+     "cites": [
+      "wiki:Kerafyrm",
+      "wiki:Sleeper's_Tomb",
+      "spawn2:227560",
+      "spawn2:227556",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "#Kerafyrm has 350,000,000 hit points; the wiki and the sleeping #The_Sleeper have 3,500,000.",
+     "cites": [
+      "npc_types:128136",
+      "npc_types:128094",
+      "wiki:Kerafyrm"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Wake the Sleeper when no other warder is alive, instead of counting deaths. Replace lines 43-51 and remove TOTAL_WARDERS.",
+     "file": "content/quests/sleeper/encounters/Sleeper.lua",
+     "code": "for _, id in ipairs(WARDER_TYPES) do\n\tif ( id ~= e.self:GetNPCTypeID() ) then\n\t\tlocal warder = eq.get_entity_list():GetNPCByNPCTypeID(id);\n\t\tif ( warder and warder.valid ) then\n\t\t\treturn;\n\t\tend\n\tend\nend\neq.signal(CONTROLLER_TYPE, 1, 2500);"
+    },
+    {
+     "text": "Use the real waypoint indexes for the three teleports and leave at the last waypoint.",
+     "file": "content/quests/skyshrine/#Kerafyrm.lua",
+     "code": "function event_waypoint_arrive(e)\n\tif ( e.wp == 57 ) then\n\t\te.self:GMMove(-1079, 1590, 16.20, 0);\n\telseif ( e.wp == 59 ) then\n\t\te.self:GMMove(660, -60, 6.20, 0);\n\telseif ( e.wp == 156 ) then\n\t\te.self:GMMove(1198, 1231, 6.20, 0);\n\telseif ( e.wp == e.self:GetMaxWp() - 1 ) then\n\t\teq.depop();\n\tend\nend"
+    },
+    {
+     "text": "Give the delay in milliseconds. 600 was probably meant as seconds; the 2001 value is not known from any source here, so choose it and then test.",
+     "file": "content/quests/skyshrine/A_Guardian_of_the_Shrine.lua",
+     "code": "eq.set_timer(\"sleeper\", 600 * 1000);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "A_wardstone (128074) has a script that knocks intruders back, but no spawn point in this zone. The wiki's zone page doesn't list it, so its intended place is unknown.",
+   "cites": [
+    "content/quests/sleeper/A_wardstone.lua:1",
+    "npc_types:128074"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "#Gozer_The_Gatekeeper, titled Instance Master, stands at the entrance. He has no script and does nothing, and the wiki does not list him. He looks like a leftover of an instance system; his spawn can be removed.",
+   "cites": [
+    "npc_types:128137",
+    "spawn2:227555",
+    "wiki:Sleeper's_Tomb"
+   ]
+  }
+ ]
+}

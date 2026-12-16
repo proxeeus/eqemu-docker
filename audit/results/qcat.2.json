@@ -1,0 +1,534 @@
+{
+ "zone": "qcat",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Gharin's_Note_(evil)",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:qrg"
+   ],
+   "summary": "Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the forged note and the ending at Te'Anara can't be reached.",
+   "verified": [
+    "Nomaria_Doseniar (npc 45086) spawns: spawn2 1149; her script has only EVENT_SAY",
+    "Gharin (1081) spawns: spawn2 15029; 4x Crows Special Brew 13799 -> Sealed Letter 18807, qeynos/Gharin.lua:15",
+    "Brew 13799 is sold by Crow (2063) in qeynos2: merchantlist 500071 slot 3",
+    "The forged note is item 18806 (filename QEYFakeNote; books has its text, which matches the wiki). No script or drop gives it",
+    "Te`Anara (3035) spawns: spawn2 6786; her script takes 18713, 18807 and 18809, not 18806"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Nomaria has no EVENT_ITEM. She keeps the letter (18807 can be traded) and gives neither the forged note, the 8 silver nor the faction changes.",
+     "cites": [
+      "content/quests/qcat/Nomaria_Doseniar.pl:1",
+      "items:18807",
+      "wiki:Gharin's_Note_(evil)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Te'Anara has no hand-in for the forged note 18806, the last step of the quest.",
+     "cites": [
+      "content/quests/qrg/Te-Anara.lua:51",
+      "items:18806",
+      "wiki:Gharin's_Note_(evil)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hand-in to Nomaria. Bloodsabers +50 and 8 silver are from the wiki. The other amounts are not on the wiki; the ones here are placeholders with the wiki's directions. The line she says is on the wiki.",
+     "file": "content/quests/qcat/Nomaria_Doseniar.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 18807 => 1)) { #Sealed Letter, real\n    quest::say(\"...\"); #line from the wiki\n    quest::summonitem(18806); #Sealed Letter, forged\n    quest::ding();\n    quest::givecash(0,8,0,0);\n    quest::faction(221,50); #Bloodsabers\n    quest::faction(262,-5); #Guards of Qeynos\n    quest::faction(296,5); #Opal Dark Briar\n    quest::faction(341,-5); #Priests of Life\n    quest::faction(230,5); #Corrupt Qeynos Guards\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add the forged note to Te'Anara, before return_items. The line is on the wiki; the amounts are not: these mirror her branch for the real note. The exp is unknown.",
+     "file": "content/quests/qrg/Te-Anara.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 18806})) then -- Sealed Letter, forged\n\t\te.self:Say(\"...\"); -- line from the wiki\n\t\te.other:Ding();\n\t\te.other:Faction(272,-10,0); -- Jaggedpine Treefolk\n\t\te.other:Faction(302,-10,0); -- Protectors of Pine\n\t\te.other:Faction(343,-10,0); -- Surefall Protected Animals\n\t\te.other:Faction(324,15,0); -- Unkempt Druids\n\t\te.other:Faction(262,-10,0); -- Guards of Qeynos\n\t\te.other:AddEXP(16000);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Magician",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Magicians start here with the note, and Perkon Malok takes it for the tunic, factions and experience.",
+   "verified": [
+    "Perkon Malok (npc 45083) spawns: spawn2 1146",
+    "Starting item 129 gives note 18850 to human Bertoxxulous Magicians in qcat; start_zones puts them there",
+    "The note's text is in books (QEYEvilMAG1) and names the NPC",
+    "Note 18850 -> Stained Purple Robe* 13595, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Perkon_Malok.pl:25"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's reward is the Dirty Purple Robe*. The script gives the Stained Purple Robe* (13595), with the same slot, AC, weight and classes.",
+     "cites": [
+      "content/quests/qcat/Perkon_Malok.pl:27",
+      "items:13595",
+      "items:13596",
+      "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Magician"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qcat/Ranthor_Bekesna",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A dead duplicate of Rocthar Bekesna's Scourge Warrior quests; no such NPC exists.",
+   "verified": [
+    "No npc_types row is called Ranthor_Bekesna, so the script never loads",
+    "Rocthar_Bekesna.pl has the same dialogue and the same hand-in: Lukas Hergo's Head 20175 -> Rusty Scourge Warrior Broadsword 20176, line 49",
+    "The wiki page Unmuz_Tukore puts the sister quests (Scourge Knight Armor) in the Luclin era"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Unused script. Remove it: Rocthar does the same job.",
+     "cites": [
+      "content/quests/qcat/Ranthor_Bekesna.pl:18",
+      "content/quests/qcat/Rocthar_Bekesna.pl:49"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the file. Nothing refers to it.",
+     "file": "content/quests/qcat/Ranthor_Bekesna.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Enchanter",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Enchanters start here with the note, and Reania Jukle takes it for the tunic, factions and experience.",
+   "verified": [
+    "Reania Jukle (npc 45082) spawns: spawn2 1145",
+    "Starting item 130 gives note 18851 to human Bertoxxulous Enchanters in qcat; start_zones puts them there",
+    "The note's text is in books (QEYEvilENC1) and names the NPC",
+    "Note 18851 -> Dirty Purple Robe* 13596, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Reania_Jukle.pl:35"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The note is called Blood Stained Note, not 'a tattered note' as on the wiki. Its text is the same.",
+     "cites": [
+      "items:18851",
+      "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Enchanter"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Clothspinner_Sisters_(evil)",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastkarana",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so there is no reward.",
+   "verified": [
+    "Rihtur_Fullome (npc 45087) spawns: spawn2 1150; his script has only EVENT_SAY, and the dialogue matches the wiki",
+    "Milea_Clothspinner (15055) spawns: spawn2 13165; she always drops Monogrammed Cloth 13302: lootdrop 88818",
+    "Second way to the cloth: Nerissa (2036, spawn2 15164) gives note 18801 from level 4, Milea trades it for 13302",
+    "Only qeynos2/Nerissa_Clothspinner.lua:35, the good ending, takes the cloth"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Rihtur has no EVENT_ITEM. The cloth is no-drop, so it comes back, without faction or experience.",
+     "cites": [
+      "content/quests/qcat/Rihtur_Fullome.pl:12",
+      "items:13302",
+      "wiki:The_Clothspinner_Sisters_(evil)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hand-in. The minimum faction (amiable) and the directions are from the wiki. The amounts are not on the wiki: the values here are placeholders, with the exp of Nerissa's good ending.",
+     "file": "content/quests/qcat/Rihtur_Fullome.pl",
+     "code": "sub EVENT_ITEM {\n  if($faction <= 4 && plugin::check_handin(\\%itemcount, 13302 => 1)) { #Monogrammed Cloth\n    quest::say(\"Hah! Well done indeed!\");\n    quest::ding();\n    quest::faction(221,10); #Bloodsabers\n    quest::faction(262,-5); #Guards of Qeynos\n    quest::faction(230,5); #Corrupt Qeynos Guards\n    quest::faction(296,5); #Opal Dark Briar\n    quest::faction(341,-5); #Priests of Life\n    quest::exp(3000);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Warrior",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Warriors start here with the note, and Rocthar Bekesna takes it for the tunic, factions and experience.",
+   "verified": [
+    "Rocthar Bekesna (npc 45080) spawns: spawn2 1143",
+    "Starting item 132 gives note 18853 to human and half-elf Bertoxxulous Warriors in qcat; start_zones 18 and 65 put them there",
+    "The note's text is in books (QEYEvilWAR1) and names the NPC",
+    "Note 18853 -> Ruined Training Tunic* 13598, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Rocthar_Bekesna.pl:38"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's reward is the Dirty Training Tunic*. The script gives the Ruined Training Tunic* (13598): same AC 3 and weight, and warriors can wear it.",
+     "cites": [
+      "content/quests/qcat/Rocthar_Bekesna.pl:40",
+      "items:13598",
+      "items:13572",
+      "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Warrior"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qcat/Rocthar_Bekesna",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "The Scourge Warrior weapon quest, from the Luclin newbie armor sets: it works from Lukas Hergo's head to Illie Roln's finished sword.",
+   "verified": [
+    "Lukas_Hergo (npc 12114) spawns in qey2hh1: spawn2 8009; he always drops his head 20175",
+    "Head 20175 -> Rusty Scourge Warrior Broadsword 20176, qcat/Rocthar_Bekesna.pl:49",
+    "Forge recipe 9997: 20176 + Sharpening Stone 12056 (sold in freportn, rivervale) -> 20177; qeynos and qeynos2 have forges",
+    "Illie_Roln (45076, spawn2 1140) takes 20177 + Giant King Snake Skin 19946 -> 20262, qcat/Illie_Roln.pl:46",
+    "Era: the wiki page Unmuz_Tukore puts the Scourge armor quests in Luclin"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "He asks for a 'Tarnished Scourge Warrior Sword'; the forged item is called Sharp Scourge Warrior Broadsword.",
+     "cites": [
+      "content/quests/qcat/Rocthar_Bekesna.pl:50",
+      "items:20177"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Note to Illie Roln has no text and opens blank. No clue is lost: he says where to take it.",
+     "cites": [
+      "items:20205",
+      "content/quests/qcat/Rocthar_Bekesna.pl:21"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later-era content. Keep it as an extra, or remove this hand-in and the 'learn to defend' and 'small task' lines for a strict 2001 server.",
+     "cites": [
+      "content/quests/qcat/Rocthar_Bekesna.pl:49",
+      "wiki:Unmuz_Tukore"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Shadowknight",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Shadowknights start here with the note, and Sragg Bloodheart takes it for the tunic, factions and experience.",
+   "verified": [
+    "Sragg Bloodheart (npc 45091) spawns: spawn2 1153",
+    "Starting item 43 gives note 18706 to human Bertoxxulous Shadowknights in qcat; start_zones puts them there",
+    "The note's text is in books (shadow01) and names the NPC",
+    "Note 18706 -> Ruined Training Tunic* 13598, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Sragg_Bloodheart.pl:14"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:qcat/Torin_Krentar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "The Pestilence Priest armor and mace, a cleric newbie set from the Luclin era: the kit, all seven recipes and the mace work.",
+   "verified": [
+    "Torin_Krentar (npc 45074) spawns: spawn2 1138; note 20207 comes from Xeture_Demiagar.pl:19",
+    "Note 20207 -> Mail Assembly Kit 17124; every offered piece is a keyword that gives its mold (19631-19637)",
+    "Recipes 8614-8620 (forge) and 8621-8627 (kit) match his instructions; the ore, skins and gnoll bones all drop",
+    "Rolon_Banari (2037, spawn2 15165) drops head 20197 -> Xeture -> mace 20198; forge recipe 8628 -> 20199",
+    "20199 + Giant King Snake Skin 19946 -> Pestilence Priest Mace 20261, qcat/Torin_Krentar.pl:44",
+    "Era: same kit and molds as the Scourge Knight set, which the wiki page Unmuz_Tukore puts in Luclin"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The line for the mace reward is made up; the file says the original is missing.",
+     "cites": [
+      "content/quests/qcat/Torin_Krentar.pl:3",
+      "content/quests/qcat/Torin_Krentar.pl:45"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Note to Torin Krentar has no text and opens blank. No clue is lost.",
+     "cites": [
+      "items:20207"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later-era content. Keep it as an extra, or remove the NPC for a strict 2001 server.",
+     "cites": [
+      "content/quests/qcat/Torin_Krentar.pl:1",
+      "wiki:Unmuz_Tukore"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Wizard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Wizards start here with the note, and Trenon Callust takes it for the tunic, factions and experience.",
+   "verified": [
+    "Trenon Callust (npc 45081) spawns: spawn2 1144",
+    "Starting item 131 gives note 18852 to human Bertoxxulous Wizards in qcat; start_zones puts them there",
+    "The note's text is in books (QEYEvilWIZ1) and names the NPC",
+    "Note 18852 -> Dark Purple Robe* 13597, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Trenon_Callust.pl:25"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's reward is the Dirty Purple Robe*. The script gives the Dark Purple Robe* (13597), with the same slot, AC, weight and classes.",
+     "cites": [
+      "content/quests/qcat/Trenon_Callust.pl:27",
+      "items:13597",
+      "items:13596",
+      "wiki:Guild_Summons_-_Shrine_of_Bertoxxulous_Wizard"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qcat/Unmuz_Tukore",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "The first half of the Scourge Knight weapon quest, from the Luclin era: Grennet Stormhand's head gives the rusty saber.",
+   "verified": [
+    "Unmuz_Tukore (npc 45067) spawns: spawn2 1131; he gives note 20206 for Wellis Pestule",
+    "Grennet_Stormhand (2035) spawns in qeynos2: spawn2 15163; he always drops his head 20186",
+    "Head 20186 -> Rusty Scourge Knight Saber 20187, qcat/Unmuz_Tukore.pl:21",
+    "Forge recipe 9996: 20187 + Sharpening Stone 12056 -> 20188, which Wellis takes",
+    "Era: wiki page Unmuz_Tukore, 'In Luclin Era, he starts the Scourge Knight Armor quests'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "He asks for a 'Tarnished Scourge Knight Saber'; the forged item is called Sharp Scourge Knight Saber.",
+     "cites": [
+      "content/quests/qcat/Unmuz_Tukore.pl:22",
+      "items:20188"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Note to Wellis Pestule has no text and opens blank. No clue is lost: he says where to take it.",
+     "cites": [
+      "items:20206",
+      "content/quests/qcat/Unmuz_Tukore.pl:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later-era content. Keep it as an extra, or remove the script for a strict 2001 server; the wiki has the NPC himself as a Classic guildmaster.",
+     "cites": [
+      "content/quests/qcat/Unmuz_Tukore.pl:21",
+      "wiki:Unmuz_Tukore"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Paw_of_Opolla_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:blackburrow",
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:kerraridge",
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring comes only from Gynok Moltor, and Caninel of the optional intro doesn't exist.",
+   "verified": [
+    "Vin_Moltor (npc 45111) spawns 20% of the time: spawn2 223892; 3x Kalish 13016 + Rat Ear Pie 13192 -> Severed Paw 17014, or a 100% drop",
+    "Pie: recipes 1095/1096 (2 Rat Ears or 1 Giant Rat Ear) and 9901; Karn_Tassen sells the spirits and the bowl, McNeal_Jocub the Kalish",
+    "Gynok_Moltor (36102) has a 7% chance every 360 s: spawn2 11600; he drops one of Platinum 13734 (70%), Copper 13733 (20%), Gold 13732 (10%)",
+    "Silver Ring 13731: ground spawn 152 in blackburrow, at the wiki's position and depth",
+    "Recipe 9900: the 4 rings in the Severed Paw 17014 -> Paw of Opolla 13730, can't fail; stats match the wiki",
+    "a_fungus_mutant (65037) drops 14042, 14043 and 14044 in guktop, but no script takes them",
+    "Intro: Micc_Koter (1072) takes a Brandy 13034 and names Caninel; Captain_Tillin gives the Moonstone 10070"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Melixis (74076) has no script, so the three fungi can't be traded for the Copper, Silver and Gold Ring. The Copper Ring is left with one source, Gynok at 20%.",
+     "cites": [
+      "npc_types:74076",
+      "lootdrop_entries:88738/13733",
+      "items:14042",
+      "wiki:Shiny_Rings"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Caninel isn't in npc_types. His script in qey2hh1 can't run, so Micc's clue leads nowhere and a player never learns that the Moltor under Qeynos has the paw.",
+     "cites": [
+      "content/quests/qey2hh1/Caninel.lua:11",
+      "content/quests/qeynos/Micc_Koter.lua:17",
+      "wiki:Caninel"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "High Priestess Mitty, another source of the rings on the wiki, doesn't exist; Khonza Mitty of Kerra does, without loot.",
+     "cites": [
+      "npc_types:74116",
+      "wiki:Paw_of_Opolla_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Vin also takes 18103, which is Rephas' recipe text for the pie and not a pie. Four Giant Rat Ears then replace the baking.",
+     "cites": [
+      "content/quests/qcat/Vin_Moltor.pl:14",
+      "items:18103",
+      "content/quests/qeytoqrg/Rephas.lua:34"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The quest's Gold Ring 13732 also drops from about 150 other NPCs; the wiki has it only from Gynok and Kerra Isle.",
+     "cites": [
+      "items:13732",
+      "wiki:Gold_Ring_(Ring_of_Opolla)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "New script for Melixis, the same as in the kerraridge report for wiki:Shiny_Rings. The lines are on that wiki page. The wiki gives exp without an amount; 1000 is a placeholder.",
+     "file": "content/quests/kerraridge/Melixis.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"...\"); -- line from wiki:Shiny_Rings, mentions [shiny tings]\n\telseif(e.message:findi(\"dull ring\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"kinda shiny\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"really shiny\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"shiny\")) then\n\t\te.self:Say(\"...\"); -- names the three rings\n\tend\nend\n\nlocal function reward(e, ring)\n\te.self:Say(\"...\"); -- one line per ring on the wiki\n\te.other:SummonItem(ring);\n\te.other:Ding();\n\te.other:AddEXP(1000);\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 14042})) then -- Guk Bracket Mildew\n\t\treward(e, 13733); -- Copper Ring\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 14043})) then -- Faerix Spores\n\t\treward(e, 13731); -- Silver Ring\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 14044})) then -- Degenerated Guk Weed\n\t\treward(e, 13732); -- Gold Ring\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Add Caninel at the wiki's position (1340, -13371): human monk, level 45, HP 6173, damage 25-120, respawn 20 minutes. The copy is from the level 45 human monk 6180. His height isn't known: z 68 is from the nearest spawn (spawn2 7833), so check it in game with #loc. Faction 20062 is Merchants of Qeynos. His script then works as it is.",
+     "sql": "INSERT INTO npc_types (name, level, hp, mindmg, maxdmg, loottable_id, merchant_id, npc_faction_id, race, class, bodytype, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable) SELECT 'Caninel', 45, 6173, 25, 120, 0, 0, 20062, race, class, bodytype, 0, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, attack_count, special_abilities, aggroradius, runspeed, MR, CR, DR, FR, PR, see_invis_undead, 189, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable FROM npc_types WHERE id = 6180; SET @npc = LAST_INSERT_ID();\nINSERT INTO spawngroup (name) VALUES ('qey2hh1_Caninel'); SET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'qey2hh1', 0, -13371, 1340, 68, 0, 1200, 0, 0);"
+    }
+   ]
+  },
+  {
+   "id": "repo:qcat/Wellis_Pestule",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "The Scourge Knight armor and the end of the saber quest, from the Luclin era: the kit, all seven recipes and the saber work.",
+   "verified": [
+    "Wellis_Pestule (npc 45075) spawns: spawn2 1139; note 20206 comes from Unmuz_Tukore.pl:10",
+    "Note 20206 -> Mail Assembly Kit 17124; every offered piece is a keyword that gives its mold (19631-19637)",
+    "Recipes 8614-8620 (forge) and 9989-9995 (kit) match his instructions; the ore, wolf skins and decaying bones all drop",
+    "Sharp Scourge Knight Saber 20188 + Giant King Snake Skin 19946 -> Scourge Knight Saber 20260 (SHD, human), line 40",
+    "Era: wiki page Unmuz_Tukore, 'In Luclin Era, he starts the Scourge Knight Armor quests'"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later-era content. Keep it as an extra, or remove the NPC for a strict 2001 server.",
+     "cites": [
+      "content/quests/qcat/Wellis_Pestule.pl:36",
+      "wiki:Unmuz_Tukore"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Temple_of_Bertoxxulous_Cleric",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "New Clerics can hand in the note for the tunic, but the Knights of Thunder loss is missing.",
+   "verified": [
+    "Xeture Demiagar (npc 45089) spawns: spawn2 224823",
+    "Starting item 53 gives note 18716 to human Bertoxxulous Clerics in qcat; start_zones puts them there",
+    "The note's text is in books (evilcl01) and names the NPC",
+    "Note 18716 -> Ruined Training Tunic* 13598, exp 100 and factions 221, 262, 296, 341, 230 in the wiki's directions: qcat/Xeture_Demiagar.pl:30"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The Knights of Thunder loss (280) that the wiki lists for this hand-in is missing. The other five changes are there.",
+     "cites": [
+      "content/quests/qcat/Xeture_Demiagar.pl:34",
+      "faction_list:280",
+      "wiki:Guild_Summons_-_Temple_of_Bertoxxulous_Cleric"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the faction to the hand-in of note 18716. The amount isn't on the wiki; -25 copies the Priests of Life loss.",
+     "file": "content/quests/qcat/Xeture_Demiagar.pl",
+     "code": "quest::faction(280,-25); #Knights of Thunder -- after line 38"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

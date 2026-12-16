@@ -1,0 +1,4199 @@
+{
+ "zone": "chardok",
+ "long_name": "Chardok",
+ "zone_id": 103,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 4,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 3,
+  "quests_from_other_zones": 4,
+  "scripts": 91,
+  "scripts_by_kind": {
+   "flavour": 86,
+   "handin": 4,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Di'Zok_Signet_of_Service_Quest",
+   "bucket": "MATCHED",
+   "title": "Di'Zok Signet of Service Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Di'Zok_Signet_of_Service_Quest",
+   "wiki_revision": 470365,
+   "start_zones": [
+    "chardok"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "droga",
+    "frontiermtns"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Post-Velious",
+   "era_tags": [
+    "Chardok Revamp"
+   ],
+   "era_source": "page",
+   "min_level": 51,
+   "min_level_text": "51",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Herald Telcha",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "chardok"
+     ],
+     "wiki_zones": [
+      "chardok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kunark Goblins",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Green Goblin Skin",
+     "db_ids": [
+      22135
+     ],
+     "qty": 1
+    },
+    {
+     "name": "Mt. Death Mineral Salts",
+     "db_ids": [
+      16972
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Di'Zok Signet of Service",
+     "db_ids": [
+      5728
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Head of Skargus",
+     "db_ids": [
+      6476
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Brood of Di`Zok",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      451
+     ]
+    },
+    {
+     "name": "Sarnak Collective",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      307
+     ]
+    },
+    {
+     "name": "Goblins of Mountain Death",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      259
+     ]
+    },
+    {
+     "name": "Brood of Di`Zok",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      451
+     ]
+    },
+    {
+     "name": "Sarnak Collective",
+     "change": "better",
+     "amount": 3,
+     "db_ids": [
+      307
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "chardok/Herald_Telcha.pl",
+     "npc": "Herald Telcha",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 16972,
+         "name": "Mt. Death Mineral Salts",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 451,
+         "name": "Brood of Di`Zok",
+         "value": 10
+        },
+        {
+         "id": 5024,
+         "name": "Mountain Death Clan",
+         "value": -30
+        }
+       ],
+       "exp": 8000,
+       "match": "required_only"
+      },
+      {
+       "line": 46,
+       "requires": [
+        {
+         "id": 22135,
+         "name": "Green Goblin Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 451,
+         "name": "Brood of Di`Zok",
+         "value": 10
+        },
+        {
+         "id": 5024,
+         "name": "Mountain Death Clan",
+         "value": -30
+        }
+       ],
+       "exp": 8000,
+       "match": "required_only"
+      },
+      {
+       "line": 62,
+       "requires": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "== 1"
+       ],
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "frontiermtns/a_goblin_traitor.pl",
+     "npc": "a goblin traitor",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 5728,
+         "name": "Di'zok Signet of Service",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5728,
+         "name": "Di'zok Signet of Service"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 2"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Later era (Chardok revamp). The skin and salt hand-ins work, but Telcha can never give the Signet, whatever the player's faction."
+   },
+   "npcs_not_in_database": [
+    "Kunark Goblins"
+   ]
+  },
+  {
+   "id": "wiki:Niblek's_Gems",
+   "bucket": "MATCHED",
+   "title": "Niblek's Gems",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Niblek's_Gems",
+   "wiki_revision": 460822,
+   "start_zones": [
+    "chardok"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Hole"
+   ],
+   "era_source": "page",
+   "min_level": 50,
+   "min_level_text": "50+ (not correct, did on level 39)",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Niblek",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "chardok"
+     ],
+     "wiki_zones": [
+      "chardok"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Piece of a medallion",
+     "db_ids": [
+      19956,
+      19957,
+      19958,
+      19959,
+      19960,
+      19961,
+      19962,
+      19963,
+      19964
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Black Sapphire",
+     "db_ids": [
+      10036
+     ]
+    },
+    {
+     "name": "Green Goblin Skin",
+     "db_ids": [
+      22135
+     ]
+    },
+    {
+     "name": "Mt. Death Mineral Salts",
+     "db_ids": [
+      16972
+     ]
+    },
+    {
+     "name": "Ruby",
+     "db_ids": [
+      10035,
+      12896
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "chardok/Niblek.pl",
+     "npc": "Niblek",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 10036,
+         "name": "Black Sapphire",
+         "qty": 1
+        },
+        {
+         "id": 10035,
+         "name": "Ruby",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19964,
+         "name": "Piece of a medallion"
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The quest works from start to finish, but Niblek keeps anything else he is given, gems included."
+   }
+  },
+  {
+   "id": "wiki:Regal_Band_of_Bathezid_Quest",
+   "bucket": "MATCHED",
+   "title": "Regal Band of Bathezid Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Regal_Band_of_Bathezid_Quest",
+   "wiki_revision": 342117,
+   "start_zones": [
+    "chardok"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "droga",
+    "frontiermtns",
+    "warslikswood"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Post-Velious",
+   "era_tags": [
+    "Chardok Revamp"
+   ],
+   "era_source": "page",
+   "min_level": 51,
+   "min_level_text": "51",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An angry goblin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "droga"
+     ],
+     "wiki_zones": [
+      "droga"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A goblin traitor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "droga"
+     ],
+     "wiki_zones": [
+      "droga"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Herald Telcha",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "chardok"
+     ],
+     "wiki_zones": [
+      "chardok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Sarnak Spy",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "frontiermtns"
+     ],
+     "wiki_zones": [
+      "frontiermtns"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A shady goblin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Warlord Skargus",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "droga"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Di'Zok Signet of Service",
+     "db_ids": [
+      5728
+     ]
+    },
+    {
+     "name": "Drogan Warlord's Insignia",
+     "db_ids": [
+      6475
+     ]
+    },
+    {
+     "name": "Forged Note to Courier",
+     "db_ids": [
+      6471
+     ]
+    },
+    {
+     "name": "Head of Skargus",
+     "db_ids": [
+      6476
+     ]
+    },
+    {
+     "name": "Regal Band of Bathezid",
+     "db_ids": [
+      5727
+     ]
+    },
+    {
+     "name": "Report to Skargus",
+     "db_ids": [
+      6474
+     ]
+    },
+    {
+     "name": "Traitor's note",
+     "db_ids": [
+      6472
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Forged Note to Courier",
+     "db_ids": [
+      6471
+     ]
+    },
+    {
+     "name": "Regal Band of Bathezid",
+     "db_ids": [
+      5727
+     ]
+    },
+    {
+     "name": "Traitor's note",
+     "db_ids": [
+      6472
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "chardok/Herald_Telcha.pl",
+     "npc": "Herald Telcha",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 52,
+       "requires": [
+        {
+         "id": 6476,
+         "name": "Head of Skargus",
+         "qty": 1
+        },
+        {
+         "id": 5728,
+         "name": "Di'zok Signet of Service",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid"
+        }
+       ],
+       "factions": [
+        {
+         "id": 451,
+         "name": "Brood of Di`Zok",
+         "value": 50
+        },
+        {
+         "id": 5024,
+         "name": "Mountain Death Clan",
+         "value": -30
+        }
+       ],
+       "exp": 50000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 62,
+       "requires": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "== 1"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "droga/an_angry_goblin.lua",
+     "npc": "an angry goblin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 6474,
+         "name": "Report to Skargus",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "npc_refs": [
+        {
+         "call": "unique_spawn",
+         "npc_id": 81476
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "frontiermtns/a_goblin_traitor.pl",
+     "npc": "a goblin traitor",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 5728,
+         "name": "Di'zok Signet of Service",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5728,
+         "name": "Di'zok Signet of Service"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "faction_gate": [
+        "<= 2"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "frontiermtns/a_sarnak_spy.pl",
+     "npc": "a sarnak spy",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 6472,
+         "name": "Traitor's note",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "warslikswood/a_shady_goblin.pl",
+     "npc": "a shady goblin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 6475,
+         "name": "Drogan Warlord's Insignia",
+         "qty": 1
+        },
+        {
+         "id": 6471,
+         "name": "Forged Note to Courier",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 6474,
+         "name": "Report to Skargus"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Later era (Chardok revamp). It can't be finished: the Signet is never given, the goblin traitor has no quest script in Droga, and three more steps are broken."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "droga/Warlord_Skargus.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "droga/a_goblin_traitor.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "frontiermtns/#a_goblin_traitor.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Spirit_Wracked_Cord_Quest",
+   "bucket": "MATCHED",
+   "title": "Spirit Wracked Cord Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Spirit_Wracked_Cord_Quest",
+   "wiki_revision": 437755,
+   "start_zones": [
+    "chardok"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "charasis",
+    "sebilis"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": "spirit_wracked_cord",
+   "era": "Post-Velious",
+   "era_tags": [
+    "Chardok Revamp"
+   ],
+   "era_source": "page",
+   "min_level": 55,
+   "min_level_text": "55",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Drusella Sathir",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "charasis"
+     ],
+     "wiki_zones": [
+      "charasis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Queen Velazul Di`zok",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "chardok"
+     ],
+     "wiki_zones": [
+      "chardok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sebilite Juggernaut",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "sebilis"
+     ],
+     "wiki_zones": [
+      "sebilis"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Trakanon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "sebilis"
+     ],
+     "wiki_zones": [
+      "sebilis"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Regal Band of Bathezid",
+     "db_ids": [
+      5727
+     ]
+    },
+    {
+     "name": "Spirit Wracked Cord",
+     "db_ids": [
+      5723
+     ]
+    },
+    {
+     "name": "Spirit Wracked Urn",
+     "db_ids": [
+      6477
+     ]
+    },
+    {
+     "name": "Undead Dragon Sinew",
+     "db_ids": [
+      6478
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Spirit Wracked Cord",
+     "db_ids": [
+      5723
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "chardok/Queen_Velazul_Di-zok.pl",
+     "npc": "Queen Velazul Di-zok",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 6477,
+         "name": "Spirit Wracked Urn",
+         "qty": 1
+        },
+        {
+         "id": 6478,
+         "name": "Undead Dragon Sinew",
+         "qty": 1
+        },
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5727,
+         "name": "Regal Band of Bathezid"
+        },
+        {
+         "id": 5723,
+         "name": "Spirit Wracked Cord"
+        }
+       ],
+       "factions": [
+        {
+         "id": 307,
+         "name": "Sarnak Collective",
+         "value": 50
+        },
+        {
+         "id": 5024,
+         "name": "Mountain Death Clan",
+         "value": -30
+        }
+       ],
+       "exp": 100000,
+       "faction_gate": [
+        "== 1"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Later era (Chardok revamp). It can't be finished: the Regal Band can't be obtained, and ally with the Queen's faction is out of reach."
+   }
+  },
+  {
+   "id": "repo:chardok/#Tani_Cogswin",
+   "bucket": "REPO_ONLY",
+   "title": "Tani Cogswin (chardok)",
+   "script": "chardok/#Tani_Cogswin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 103040,
+     "name": "#Tani_Cogswin",
+     "level": 30,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 67054,
+       "name": "Note to Tani",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "unique_spawn",
+       "npc_id": 103217
+      },
+      {
+       "call": "signalwith",
+       "npc_id": 103217
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Chardok step of Pellillo Cogswin's 'Page 38' quest. It can't run, since Tani never spawns and the client can't see any of its items. Remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Burnished_Wooden_Staff_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "warslikswood"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Medallion_of_the_Kylong_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Lost_Circle",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "chardok/#Historian_Silren_Di-zok.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Historian Silren Di-zok",
+   "npcs": [
+    {
+     "id": 103217,
+     "name": "#Historian_Silren_Di`zok",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     67030
+    ]
+   },
+   "api_calls": {
+    "quest::addloot": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/#Tani_Cogswin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Tani Cogswin",
+   "npcs": [
+    {
+     "id": 103040,
+     "name": "#Tani_Cogswin",
+     "level": 30,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "Who is Historian Selrin"
+   ],
+   "refs": {
+    "item_ids": [
+     67054
+    ],
+    "npc_ids": [
+     103217
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::signalwith": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/Ancient_Guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ancient Guardian",
+   "npcs": [
+    {
+     "id": 103053,
+     "name": "Ancient_Guardian",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/Deathfang.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Deathfang",
+   "npcs": [
+    {
+     "id": 103191,
+     "name": "Deathfang",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/Di-zok_elite_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Di-zok elite guard",
+   "npcs": [
+    {
+     "id": 103090,
+     "name": "Di`zok_elite_guard",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/Grave_Master_Zo-lun.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Grave Master Zo-lun",
+   "npcs": [
+    {
+     "id": 103169,
+     "name": "Grave_Master_Zo`lun",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/Herald_Telcha.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Herald Telcha",
+   "npcs": [
+    {
+     "id": 103027,
+     "name": "Herald_Telcha",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 29
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 35
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 39
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "aid",
+    "cause",
+    "hail",
+    "serve the sarnak",
+    "token"
+   ],
+   "refs": {
+    "faction_ids": [
+     451,
+     5024
+    ],
+    "item_ids": [
+     5727,
+     5728,
+     6476,
+     16972,
+     22135
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::delglobal": 1,
+    "quest::ding": 3,
+    "quest::emote": 1,
+    "quest::exp": 3,
+    "quest::faction": 6,
+    "quest::say": 13,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Di'Zok_Signet_of_Service_Quest",
+    "Regal_Band_of_Bathezid_Quest"
+   ]
+  },
+  {
+   "path": "chardok/Niblek.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Niblek",
+   "npcs": [
+    {
+     "id": 103125,
+     "name": "Niblek",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "treasures",
+    "want"
+   ],
+   "refs": {
+    "item_ids": [
+     10035,
+     10036,
+     19964
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Niblek's_Gems"
+   ]
+  },
+  {
+   "path": "chardok/Queen_Velazul_Di-zok.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Queen Velazul Di-zok",
+   "npcs": [
+    {
+     "id": 103055,
+     "name": "Queen_Velazul_Di`zok",
+     "level": 62,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 17
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "additional components",
+    "hail",
+    "service"
+   ],
+   "refs": {
+    "faction_ids": [
+     307,
+     5024
+    ],
+    "item_ids": [
+     5723,
+     5727,
+     6477,
+     6478
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 5,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Spirit_Wracked_Cord_Quest"
+   ]
+  },
+  {
+   "path": "chardok/a_Block_Foreman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Block Foreman",
+   "npcs": [
+    {
+     "id": 103116,
+     "name": "a_Block_Foreman",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Captain.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Captain",
+   "npcs": [
+    {
+     "id": 103017,
+     "name": "a_Di`zok_Captain",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Channeler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Channeler",
+   "npcs": [
+    {
+     "id": 103026,
+     "name": "a_Di`zok_Channeler",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Conscript.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Conscript",
+   "npcs": [
+    {
+     "id": 103021,
+     "name": "a_Di`zok_Conscript",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Cryptmaster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Cryptmaster",
+   "npcs": [
+    {
+     "id": 103094,
+     "name": "a_Di`zok_Cryptmaster",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Dragoon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Dragoon",
+   "npcs": [
+    {
+     "id": 103029,
+     "name": "a_Di`zok_Dragoon",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Follower.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Follower",
+   "npcs": [
+    {
+     "id": 103145,
+     "name": "a_Di`zok_Follower",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Gravebinder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Gravebinder",
+   "npcs": [
+    {
+     "id": 103095,
+     "name": "a_Di`zok_Gravebinder",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Guardian",
+   "npcs": [
+    {
+     "id": 103061,
+     "name": "a_Di`zok_Guardian",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Herbalist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Herbalist",
+   "npcs": [
+    {
+     "id": 103009,
+     "name": "a_Di`zok_Herbalist",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 103166,
+     "name": "a_Di`zok_Herbalist",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Jannisary.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Jannisary",
+   "npcs": [
+    {
+     "id": 103058,
+     "name": "a_Di`zok_Jannisary",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Legionnaire.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Legionnaire",
+   "npcs": [
+    {
+     "id": 103048,
+     "name": "a_Di`zok_Legionnaire",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Librarian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Librarian",
+   "npcs": [
+    {
+     "id": 103077,
+     "name": "a_Di`zok_Librarian",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Observer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Observer",
+   "npcs": [
+    {
+     "id": 103142,
+     "name": "a_Di`zok_Observer",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Partisan.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Partisan",
+   "npcs": [
+    {
+     "id": 103019,
+     "name": "a_Di`zok_Partisan",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Recruit.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Recruit",
+   "npcs": [
+    {
+     "id": 103033,
+     "name": "a_Di`zok_Recruit",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Researcher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Researcher",
+   "npcs": [
+    {
+     "id": 103075,
+     "name": "a_Di`zok_Researcher",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Sage.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Sage",
+   "npcs": [
+    {
+     "id": 103078,
+     "name": "a_Di`zok_Sage",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Sergeant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Sergeant",
+   "npcs": [
+    {
+     "id": 103000,
+     "name": "a_Di`zok_Sergeant",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 103148,
+     "name": "a_Di`zok_Sergeant",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Di-zok_Underling.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Di-zok Underling",
+   "npcs": [
+    {
+     "id": 103036,
+     "name": "a_Di`zok_Underling",
+     "level": 43,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Greater_Guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Greater Guardian",
+   "npcs": [
+    {
+     "id": 103130,
+     "name": "a_Greater_Guardian",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Lesser_Guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Lesser Guardian",
+   "npcs": [
+    {
+     "id": 103062,
+     "name": "a_Lesser_Guardian",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Reanimated_Berserker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Reanimated Berserker",
+   "npcs": [
+    {
+     "id": 103093,
+     "name": "a_Reanimated_Berserker",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Reanimated_Champion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Reanimated Champion",
+   "npcs": [
+    {
+     "id": 103144,
+     "name": "a_Reanimated_Champion",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Reanimated_Conscript.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Reanimated Conscript",
+   "npcs": [
+    {
+     "id": 103018,
+     "name": "a_Reanimated_Conscript",
+     "level": 47,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Reanimated_Dragoon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Reanimated Dragoon",
+   "npcs": [
+    {
+     "id": 103052,
+     "name": "a_Reanimated_Dragoon",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Reanimated_Partisan.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Reanimated Partisan",
+   "npcs": [
+    {
+     "id": 103034,
+     "name": "a_Reanimated_Partisan",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Dog_Handler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Dog Handler",
+   "npcs": [
+    {
+     "id": 103112,
+     "name": "a_Sarnak_Dog_Handler",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Foreman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Foreman",
+   "npcs": [
+    {
+     "id": 103010,
+     "name": "a_Sarnak_Foreman",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Herb_Collector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Herb Collector",
+   "npcs": [
+    {
+     "id": 103012,
+     "name": "a_Sarnak_Herb_Collector",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Manager.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Manager",
+   "npcs": [
+    {
+     "id": 103113,
+     "name": "a_Sarnak_Manager",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Physician.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Physician",
+   "npcs": [
+    {
+     "id": 103111,
+     "name": "a_Sarnak_Physician",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Slavedriver.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Slavedriver",
+   "npcs": [
+    {
+     "id": 103013,
+     "name": "a_Sarnak_Slavedriver",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Slavemaster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Slavemaster",
+   "npcs": [
+    {
+     "id": 103020,
+     "name": "a_Sarnak_Slavemaster",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Underboss.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Underboss",
+   "npcs": [
+    {
+     "id": 103137,
+     "name": "a_Sarnak_Underboss",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_Whipcracker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak Whipcracker",
+   "npcs": [
+    {
+     "id": 103147,
+     "name": "a_Sarnak_Whipcracker",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Sarnak_pitboss.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Sarnak pitboss",
+   "npcs": [
+    {
+     "id": 103007,
+     "name": "a_Sarnak_pitboss",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Bloodomen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Bloodomen",
+   "npcs": [
+    {
+     "id": 103060,
+     "name": "a_Shai`din_Bloodomen",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Bonecollector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Bonecollector",
+   "npcs": [
+    {
+     "id": 103045,
+     "name": "a_Shai`din_Bonecollector",
+     "level": 47,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Conscript.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Conscript",
+   "npcs": [
+    {
+     "id": 103150,
+     "name": "a_Shai`din_Conscript",
+     "level": 44,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Hemlock.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Hemlock",
+   "npcs": [
+    {
+     "id": 103050,
+     "name": "a_Shai`din_Hemlock",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Nightfear.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Nightfear",
+   "npcs": [
+    {
+     "id": 103025,
+     "name": "a_Shai`din_Nightfear",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Savant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Savant",
+   "npcs": [
+    {
+     "id": 103076,
+     "name": "a_Shai`din_Savant",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Shai-din_Soultrapper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Shai-din Soultrapper",
+   "npcs": [
+    {
+     "id": 103030,
+     "name": "a_Shai`din_Soultrapper",
+     "level": 44,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Slaveblock_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Slaveblock Guard",
+   "npcs": [
+    {
+     "id": 103115,
+     "name": "a_Slaveblock_Guard",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Tortured_Iksar_Miner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tortured Iksar Miner",
+   "npcs": [
+    {
+     "id": 103001,
+     "name": "a_Tortured_Iksar_Miner",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Treasury_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Treasury Guard",
+   "npcs": [
+    {
+     "id": 103044,
+     "name": "a_Treasury_Guard",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Veteran_Drillmaster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Veteran Drillmaster",
+   "npcs": [
+    {
+     "id": 103028,
+     "name": "a_Veteran_Drillmaster",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_Veteran_Overseer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Veteran Overseer",
+   "npcs": [
+    {
+     "id": 103149,
+     "name": "a_Veteran_Overseer",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_bloodhound.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai bloodhound",
+   "npcs": [
+    {
+     "id": 103015,
+     "name": "a_chokidai_bloodhound",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_bonesnapper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai bonesnapper",
+   "npcs": [
+    {
+     "id": 103043,
+     "name": "a_chokidai_bonesnapper",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_fleshripper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai fleshripper",
+   "npcs": [
+    {
+     "id": 103054,
+     "name": "a_chokidai_fleshripper",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_growler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai growler",
+   "npcs": [
+    {
+     "id": 103022,
+     "name": "a_chokidai_growler",
+     "level": 44,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_herbsniffer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai herbsniffer",
+   "npcs": [
+    {
+     "id": 103003,
+     "name": "a_chokidai_herbsniffer",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_lasher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai lasher",
+   "npcs": [
+    {
+     "id": 103098,
+     "name": "a_chokidai_lasher",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_mangler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai mangler",
+   "npcs": [
+    {
+     "id": 103014,
+     "name": "a_chokidai_mangler",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_mauler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai mauler",
+   "npcs": [
+    {
+     "id": 103108,
+     "name": "a_chokidai_mauler",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_pitfighter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai pitfighter",
+   "npcs": [
+    {
+     "id": 103109,
+     "name": "a_chokidai_pitfighter",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_rootdigger.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai rootdigger",
+   "npcs": [
+    {
+     "id": 103002,
+     "name": "a_chokidai_rootdigger",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_sniffer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai sniffer",
+   "npcs": [
+    {
+     "id": 103035,
+     "name": "a_chokidai_sniffer",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_sunderfiend.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai sunderfiend",
+   "npcs": [
+    {
+     "id": 103189,
+     "name": "a_chokidai_sunderfiend",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_tearer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai tearer",
+   "npcs": [
+    {
+     "id": 103024,
+     "name": "a_chokidai_tearer",
+     "level": 49,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_terror.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai terror",
+   "npcs": [
+    {
+     "id": 103006,
+     "name": "a_chokidai_terror",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_wardog.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai wardog",
+   "npcs": [
+    {
+     "id": 103047,
+     "name": "a_chokidai_wardog",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/a_chokidai_whelp.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a chokidai whelp",
+   "npcs": [
+    {
+     "id": 103032,
+     "name": "a_chokidai_whelp",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Ancient_Guardian.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Ancient Guardian",
+   "npcs": [
+    {
+     "id": 103129,
+     "name": "an_Ancient_Guardian",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Apprentice_Herbalist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Apprentice Herbalist",
+   "npcs": [
+    {
+     "id": 103004,
+     "name": "an_Apprentice_Herbalist",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Enslaved_Iksar_Miner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Enslaved Iksar Miner",
+   "npcs": [
+    {
+     "id": 103135,
+     "name": "an_Enslaved_Iksar_Miner",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Imperial_Defender.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Imperial Defender",
+   "npcs": [
+    {
+     "id": 103079,
+     "name": "an_Imperial_Defender",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Imperial_Inspector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Imperial Inspector",
+   "npcs": [
+    {
+     "id": 103131,
+     "name": "an_Imperial_Inspector",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Imperial_Officer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Imperial Officer",
+   "npcs": [
+    {
+     "id": 103134,
+     "name": "an_Imperial_Officer",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_Imperial_Wardog.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Imperial Wardog",
+   "npcs": [
+    {
+     "id": 103110,
+     "name": "an_Imperial_Wardog",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_accused_traitor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an accused traitor",
+   "npcs": [
+    {
+     "id": 103138,
+     "name": "an_accused_traitor",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_apprentice_kennelmaster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an apprentice kennelmaster",
+   "npcs": [
+    {
+     "id": 103107,
+     "name": "an_apprentice_kennelmaster",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_apprentice_lorekeeper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an apprentice lorekeeper",
+   "npcs": [
+    {
+     "id": 103073,
+     "name": "an_apprentice_lorekeeper",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_imperial_construct.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an imperial construct",
+   "npcs": [
+    {
+     "id": 103089,
+     "name": "an_imperial_construct",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 103091,
+     "name": "an_imperial_construct",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Accountant.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Accountant",
+   "npcs": [
+    {
+     "id": 103117,
+     "name": "an_off_duty_Accountant",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Overseer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Overseer",
+   "npcs": [
+    {
+     "id": 103121,
+     "name": "an_off_duty_Overseer",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Pitboss.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Pitboss",
+   "npcs": [
+    {
+     "id": 103037,
+     "name": "an_off_duty_Pitboss",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 103120,
+     "name": "an_off_duty_Pitboss",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Researcher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Researcher",
+   "npcs": [
+    {
+     "id": 103038,
+     "name": "an_off_duty_Researcher",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Scribe.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Scribe",
+   "npcs": [
+    {
+     "id": 103118,
+     "name": "an_off_duty_Scribe",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "chardok/an_off_duty_Slavemaster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an off duty Slavemaster",
+   "npcs": [
+    {
+     "id": 103119,
+     "name": "an_off_duty_Slavemaster",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  }
+ ]
+}

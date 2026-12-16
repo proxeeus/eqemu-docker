@@ -1,0 +1,847 @@
+{
+ "zone": "grobb",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:A_Job_for_Nanrum",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Three fire beetle eyes give a random gem, earring or ore, faction and experience, as on the wiki.",
+   "verified": [
+    "Basher_Nanrum (npc 52012) spawns: spawn2 5783, chance 100",
+    "Hail leads to [job], job names the three eyes: Basher_Nanrum.lua:21-23",
+    "Fire Beetle Eye 10307 drops from 42 spawned NPCs, such as a_fire_beetle (22000) in ecommons",
+    "3x 10307 -> one of 10351, 10026, 10060, 10018, 10006, 10017 (the six wiki rewards): line 31",
+    "DaBashers 235 +10, Broken Skull Clan 222 -5: same direction as the wiki, lines 32-33",
+    "One or two eyes and wrong items come back: lines 36-43"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Urako's_Big_Mistake",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:oggok",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist.",
+   "verified": [
+    "Urako (npc 52062) spawns: spawn2 6052; his keywords lead from hail to [collect Kaglari skeletons]",
+    "The Baker 12213, The Butcher 12214, The Captain 12215 and The Minstrel 12216 exist as items, but no script or loot gives or takes them",
+    "Chef_Dooga (49062): 3x Pickled Froglok 13452 -> Ogre Butcher Apron 12217, oggok/Chef_Dooga.pl:30; 13452 is recipe 998",
+    "Ship in a Bottle 12218 is sold by Clurg (49049), merchantlist 49014 slot 1",
+    "Lizardman Scout Fife 12198 drops from a_lizardman_scout (47000) in feerrott; only oggok/Bonlarg.pl takes it",
+    "Basher_Nanrum (52012), Basher_Sklama (46002) and Basher_Avisk (52002) spawn",
+    "Kaglari Mana Doll 12212 matches the wiki item",
+    "No script spawns a skeleton in grobb or innothule for this quest"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Urako has no trade handler. He can't take the four skulls or give the doll, and his talk spawns no skeleton.",
+     "cites": [
+      "content/quests/grobb/Urako.lua:11",
+      "content/quests/grobb/Urako.lua:16",
+      "wiki:Urako's_Big_Mistake"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The four skeletons that trade the skulls don't exist. The a_skeleton in Grobb (52056) has no script, and two of its three spawns are disabled, one of them in the bar where the wiki puts the Baker.",
+     "cites": [
+      "npc_types:52056",
+      "spawn2_disabled:6012",
+      "spawn2_disabled:6013",
+      "items:12213",
+      "items:12214",
+      "items:12215",
+      "items:12216"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The three Bashers who show the way don't react: Nanrum not to 'wheres the skeleton', Sklama not to 'seen the captain', and Avisk has no EVENT_SAY at all.",
+     "cites": [
+      "content/quests/grobb/Basher_Nanrum.lua:22",
+      "content/quests/innothule/Basher_Sklama.lua:16",
+      "content/quests/grobb/Basher_Avisk.pl:1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Baker wants Grobb Oven Mittens 12211, which nothing gives. See the quest Oven Mittens.",
+     "cites": [
+      "items:12211",
+      "content/quests/grobb/Carver_Cagrek.lua:14"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Chef Dooga keeps wrong items: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:40"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki apron costs 3 Pickled Froglok and 10 gold. Dooga asks for no gold.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:30",
+      "wiki:Urako's_Big_Mistake"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Trolls start at -1000 with Clurg's faction, so Clurg and Chef Dooga refuse a new troll shaman until he has earned 900. Ogres are fine. Whether this value is right for 2001 could not be established.",
+     "cites": [
+      "faction_list_mod:3061",
+      "npc_faction:141",
+      "server/zone/client_packet.cpp:14759"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create the four skeletons as copies of 52056 without loot. Ids 52111-52113 and 46105 are free in the snapshot; change them in the scripts below if they are taken.",
+     "sql": "INSERT INTO npc_types (id, name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, npc_faction_id, mindmg, maxdmg, attack_delay, AC, runspeed, walkspeed, STR, STA, DEX, AGI, _INT, WIS, CHA, MR, CR, DR, FR, PR) SELECT i.id, n.name, n.level, n.race, n.class, n.bodytype, n.hp, n.gender, n.texture, n.helmtexture, n.size, n.npc_faction_id, n.mindmg, n.maxdmg, n.attack_delay, n.AC, n.runspeed, n.walkspeed, n.STR, n.STA, n.DEX, n.AGI, n._INT, n.WIS, n.CHA, n.MR, n.CR, n.DR, n.FR, n.PR FROM npc_types n JOIN (SELECT 52111 AS id UNION SELECT 52112 UNION SELECT 52113 UNION SELECT 46105) i WHERE n.id = 52056;"
+    },
+    {
+     "text": "Urako: spawn the Baker and take the skulls. The position is that of the disabled skeleton spawn 6013 in the bar. Text, factions and 5pp are from the wiki; faction and experience amounts are unknown, these are placeholders.",
+     "file": "content/quests/grobb/Urako.lua",
+     "code": "-- after the Say of \"collect kaglari skeletons\" (line 12):\n\t\teq.unique_spawn(52111,0,0,-265,156,7,304); -- The Baker\n\n-- at the end of the file:\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 12213, item2 = 12214, item3 = 12215, item4 = 12216})) then\n\t\te.self:Say(\"Ohh, tank you!! Kaglari not hafta do bad tings to Urako!! Me berry berry happy!! Oh, here is da doll, me tanks you a lot!!\");\n\t\te.other:SummonItem(12212); -- Kaglari Mana Doll\n\t\te.other:Ding();\n\t\te.other:Faction(237,10,0); -- Dark Ones\n\t\te.other:Faction(308,10,0); -- Shadowknights of Night Keep\n\t\te.other:AddEXP(1000);\n\t\te.other:GiveCash(0,0,0,5);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "The Baker.",
+     "file": "content/quests/grobb/52111.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Sorry. Nothing to sell at this time. Maybe later. Good day.\");\n\telseif(e.message:findi(\"back to the closet\")) then\n\t\te.self:Say(\"Back to the closet?!! I just got out. I would go back if I had a pair of [Oven Mittens].\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal done = item_lib.check_turn_in(e.trade, {item1 = 12211});\n\tif(done) then\n\t\te.self:Say(\"Ahh!! Oven Mittens!! Kinda' large, don't you think?!! Oh well, now I can bake all I want without burning my hands. OK!! Let's go. I overheard some Basher named Nanrum saying he spotted my friend, The Butcher. You should ask him [wheres the skeleton].\");\n\t\te.other:SummonItem(12213);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\n\tif(done) then\n\t\teq.depop();\n\tend\nend"
+    },
+    {
+     "text": "The Butcher.",
+     "file": "content/quests/grobb/52112.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there!\");\n\telseif(e.message:findi(\"back to the closet\")) then\n\t\te.self:Say(\"Darn!! I was just starting to have fun. Tell you what. You find me a nice Ogre Butcher Apron and I will gladly go back to my cramped quarters.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal done = item_lib.check_turn_in(e.trade, {item1 = 12217});\n\tif(done) then\n\t\te.self:Say(\"Thanks!! Now I'm a real butcher just like Carver Cagrek!! Ok, before you take me back, we need to find my friend The Captain. Last I heard, he was boating around the swamp. Ask the guards outside if they have [seen the captain].\");\n\t\te.other:SummonItem(12214);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\n\tif(done) then\n\t\teq.depop();\n\tend\nend"
+    },
+    {
+     "text": "The Minstrel.",
+     "file": "content/quests/grobb/52113.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Emote(\"stops playing a lively tune.\");\n\t\te.self:Say(\"Come to enjoy my music?\");\n\telseif(e.message:findi(\"back to the closet\")) then\n\t\te.self:Say(\"No!! I'm getting so good!! Even these trolls appreciate my music! <sigh>...fine I'll go. But before I do, I'd like to study a new instrument. I hear that some lizardmen near the ogre city make an interesting instrument called a fife. If you can get me a few samples, say four, I'll gladly go back in the closet.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal done = item_lib.check_turn_in(e.trade, {item1 = 12198, item2 = 12198, item3 = 12198, item4 = 12198});\n\tif(done) then\n\t\te.self:Say(\"Oh good, you got four!! I hope at least one of them is of decent quality. Well, guess I should keep up my end of the bargain. Let's go.\");\n\t\te.other:SummonItem(12216);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\n\tif(done) then\n\t\teq.depop();\n\tend\nend"
+    },
+    {
+     "text": "The Captain.",
+     "file": "content/quests/innothule/46105.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Yes?\");\n\telseif(e.message:findi(\"back to the closet\")) then\n\t\te.self:Say(\"If I must...but only if I can take a bit of my former life with me inside the closet. Since my boat is broken, bring me a Ship in a Bottle and I will accept my fate.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal done = item_lib.check_turn_in(e.trade, {item1 = 12218});\n\tif(done) then\n\t\te.self:Say(\"At least I can dream I'm on this ship out on the wide open sea...Thanks friend. Having my friend The Minstrel playing music would make that closet easier. I heard Basher Avisk trying to hum a tune that I know The Minstrel plays a lot. Better ask him about the [tune] he's always humming.\");\n\t\te.other:SummonItem(12215);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\n\tif(done) then\n\t\teq.depop();\n\tend\nend"
+    },
+    {
+     "text": "Nanrum points to the Butcher. The spot is on Cagrek's platform, 10 units from him (floor 6 in grobb.map).",
+     "file": "content/quests/grobb/Basher_Nanrum.lua",
+     "code": "\telseif(e.message:findi(\"wheres the skeleton\") or e.message:findi(\"where's the skeleton\")) then\n\t\te.self:Say(\"Yeah!! Me see that bone man. He over by da Carver. He tink he butcher or sumting!!\");\n\t\teq.unique_spawn(52112,0,0,-459,367,9,258); -- The Butcher"
+    },
+    {
+     "text": "Sklama points to the Captain. The place is from the wiki (-1640, 800 as /loc, so x 800, y -1640); the ground there is -26 in innothule.map.",
+     "file": "content/quests/innothule/Basher_Sklama.lua",
+     "code": "\telseif(e.message:findi(\"seen the captain\")) then\n\t\te.self:Say(\"The bone captain? Him funny ting. Him ask me where ta find a boat. Me says me seen wun up north, but it not so gud boat. Lotsa holes. He go anyway. Mebbe him sink, mebbe not.\");\n\t\teq.unique_spawn(46105,0,0,800,-1640,-23,0); -- The Captain"
+    },
+    {
+     "text": "Avisk points to the Minstrel. The wiki gives only 'on the throne at the top of the Shaman guild': these coordinates are read from grobb.map (the raised seat over the pool next to Urako), so check them in the game with #loc.",
+     "file": "content/quests/grobb/Basher_Avisk.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::emote(\"stops humming to himself and turns to look at you.\");\n    quest::say(\"Hey dere.\");\n  }\n  if ($text=~/tune/i) {\n    quest::say(\"Yous like da toon me hum? Me hum gud! Me hears it sumtimes when me walks by da Dark Ones place. Dey gots strong majik back dere, me gets funny feeling in me tummy.\");\n    quest::unique_spawn(52113,0,0,-457,3,73,0); # The Minstrel\n  }\n}"
+    },
+    {
+     "text": "Add the mittens hand-in to Carver Cagrek: see the fix of the quest Oven Mittens."
+    },
+    {
+     "text": "Return unused items: last line of Chef Dooga's EVENT_ITEM, after line 40.",
+     "file": "content/quests/oggok/Chef_Dooga.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Bregna",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:lavastorm",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:neriaka"
+   ],
+   "summary": "Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era.",
+   "verified": [
+    "Bregna (npc 52023) spawns: spawn2 5797; 'find da poshuns' gives Note 18651, Bregna.lua:16",
+    "Clues: 18652 drops in nektulos (Gollee 25077, Himmel 25093), 18653 from fire drakes in lavastorm, 18654 from willowisps in ecommons",
+    "Zeek (36055) spawns in befallen and gives Crate 13984 for the four notes: befallen/Zeek.lua:12",
+    "Crate 13984 -> Kaglari Mana Doll 12212 and 100 experience, Bregna.lua:22-26",
+    "Wrong items are returned: Bregna.lua:33",
+    "Aid Garuuk: none of its four items has a source in this world"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Notes 18651, 18653 and 18654 have no text in books and open blank, so nothing tells the player about the halflings, the willowisps or Zeek. Only 18652 can be read.",
+     "cites": [
+      "items:18651",
+      "items:18653",
+      "items:18654",
+      "books:NNARiddleone absent"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Bregna in Neriak (40012) gives the same note, but asks for item 77522, which doesn't exist, and returns nothing. She keeps the no-drop crate.",
+     "cites": [
+      "content/quests/neriaka/Bregna.pl:22",
+      "content/quests/neriaka/Bregna.pl:28",
+      "items:77522 absent",
+      "npc_types:40012"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Aid Garuuk branch can't be done: its items drop only from NPCs of the Planes of Power zones 204 and 205, or not at all, and Garuuk has no script. Later era: remove it.",
+     "cites": [
+      "content/quests/grobb/Bregna.lua:27",
+      "items:26632",
+      "items:26640",
+      "npc_types:202123"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for Bregna, only the riddle items and Zeek. It gives the doll to Urako's Big Mistake.",
+     "cites": [
+      "wiki:Bregna",
+      "wiki:Third_Riddle_for_the_Troll",
+      "wiki:Zeek"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the two missing riddle texts (from the wiki). The text of NNARiddleone (Note to the Troll) is in neither the wiki nor the database: take it from a period source, or write one that points to the halflings in Nektulos.",
+     "sql": "INSERT INTO books (name, txtfile, language) VALUES ('NNARiddlethree', 'In the land of the common are beings of light. A fourth clue will drop when you learn what to fight.', 0), ('NNARiddlefour', 'You have done well, you have done right, the potions are almost within your sight. In a place not to far, where the dead live again, is the place you must seek for a fellow named...', 0);"
+    },
+    {
+     "text": "Let the Neriak Bregna take the real crate and return everything else.",
+     "file": "content/quests/neriaka/Bregna.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 13984 => 1)) {\n    quest::say(\"Phew!  Me are safe from Kaglari's beating.  Dank yoo, $name.  Take dis.\");\n    quest::summonitem(12212);\n    quest::ding();\n    quest::exp(100);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Remove the later-era Aid Garuuk branch (lines 27-31).",
+     "file": "content/quests/grobb/Bregna.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:HEHE_Meat_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oggok",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:neriaka"
+   ],
+   "summary": "The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults.",
+   "verified": [
+    "Carver_Cagrek (npc 52024) spawns: spawn2 5799; hail leads to [hehe meat], which names the three meats and the recipe",
+    "HEHE Meat 13368 is sold by Chef_Dooga (49062): merchantlist 500688 slot 4",
+    "Tattered Recipe 18940 drops 100% from Nerbilik (69064), who spawns in oot at the wiki's place; its text is in books",
+    "3x 13368 + 18940 -> Grobb Cleaver 5413, Carver_Cagrek.lua:21; the stats match the wiki",
+    "Dooga gives Preserved Leg 13384, and the Gobbler (40040) pays gloves, cleaver or quartz, 3sp 3gp and +10 Neriak Ogre: The_Gobbler.pl:22-38",
+    "Grub Locker 12203 to Nerbilik pays 2pp and 150 experience: Nerbilik.pl:21-26",
+    "Faction levels: Neriak Ogre (353) has base 0 and no modifiers, so every player starts indifferent (5)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Cagrek gives only the cleaver. DaBashers better, Broken Skull Clan worse, experience and 3 platinum are missing.",
+     "cites": [
+      "content/quests/grobb/Carver_Cagrek.lua:21",
+      "content/quests/grobb/Carver_Cagrek.lua:24",
+      "wiki:HEHE_Meat_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Nerbilik raises Broken Skull Clan (222) for the grub locker. The wiki has it worse.",
+     "cites": [
+      "content/quests/oot/Nerbilik.pl:24",
+      "wiki:HEHE_Meat_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nerbilik tells the player to say [deliver grub locker] to the Gobbler, who doesn't know it. His own 'yes' needs amiable or better ($faction < 5), so a new player gets no locker until he has delivered ten Preserved Legs.",
+     "cites": [
+      "content/quests/oot/Nerbilik.pl:16",
+      "content/quests/neriaka/The_Gobbler.pl:14",
+      "faction_list:353",
+      "server/common/faction.cpp:72"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Chef Dooga says she pays for any of the meats, but Human Flesh or High Elf Flesh alone is kept without pay: there is no such hand-in and no return_items.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:6",
+      "content/quests/oggok/Chef_Dooga.pl:24",
+      "content/quests/oggok/Chef_Dooga.pl:41"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "Trolls start at -1000 with Clurg's faction, so Chef Dooga refuses to sell HEHE Meat to a new troll. Ogres are fine. Whether this value is right for 2001 could not be established.",
+     "cites": [
+      "faction_list_mod:3061",
+      "server/zone/client_packet.cpp:14759"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Gobbler's talk differs: he has no [froggy legs], [Chef Dooga] or [Nerbilik], and gives the Ogre Butcher Gloves in only 1 of 10 deliveries.",
+     "cites": [
+      "content/quests/neriaka/The_Gobbler.pl:9",
+      "content/quests/neriaka/The_Gobbler.pl:25",
+      "wiki:HEHE_Meat_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Cagrek's missing rewards after line 24. 3pp is from the wiki; faction and experience amounts are unknown, these are placeholders.",
+     "file": "content/quests/grobb/Carver_Cagrek.lua",
+     "code": "\t\te.other:Faction(235,10,0); -- Da Bashers\n\t\te.other:Faction(222,-10,0); -- Broken Skull Clan\n\t\te.other:AddEXP(1000);\n\t\te.other:GiveCash(0,0,0,3);"
+    },
+    {
+     "text": "Line 24: lower Broken Skull Clan.",
+     "file": "content/quests/oot/Nerbilik.pl",
+     "code": "quest::faction(222,-10); #Broken Skull Clan"
+    },
+    {
+     "text": "Accept the phrase Nerbilik gives, and drop the faction gate, which the wiki doesn't have (line 14).",
+     "file": "content/quests/neriaka/The_Gobbler.pl",
+     "code": "if($text=~/yes/i || $text=~/deliver grub locker/i){"
+    },
+    {
+     "text": "Pay for single pieces of flesh and return the rest: insert after line 40, before the end of EVENT_ITEM. Coins are from the wiki, faction amounts are placeholders. The wiki lacks the coin for Erudite Meat.",
+     "file": "content/quests/oggok/Chef_Dooga.pl",
+     "code": "elsif (plugin::check_handin(\\%itemcount, 13364 => 1)) { # Human Flesh\n  quest::say(\"MmmmMmm. Human make good meat pies. Here. A little coins for you.\");\n  quest::faction(228,1); quest::faction(274,-1); quest::faction(261,1); quest::faction(232,1); quest::faction(337,1);\n  quest::givecash(7,0,0,0);\n}\nelsif (plugin::check_handin(\\%itemcount, 13365 => 1)) { # High Elf Flesh\n  quest::say(\"High elf!! Now that is a good meat. Goes good with Ogre Swill.\");\n  quest::faction(228,1); quest::faction(274,-1); quest::faction(261,1); quest::faction(232,1); quest::faction(337,1);\n  quest::ding();\n  quest::exp(100);\n  quest::givecash(0,4,0,0);\n}\nplugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Help_Hergor_Get_Fatter",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing.",
+   "verified": [
+    "Hergor (npc 52034) spawns: spawn2 5897; hail leads to [helps Hergor get fatter] and on to Cagrek",
+    "Carver_Cagrek (npc 52024) spawns; his script has no word about the pie and no check for 12191",
+    "Spore Mushroom 12191 drops in innothule: 20% from a_corpse_spore (46100), 6.6% from a_fungus_spore (46017); no script takes it",
+    "Item 12210 'Fungus Spore Pie' (a meal, weight 1.0 as the wiki's Fungus Dung Pie) has no source and no use",
+    "Large Tattered items 2125-2134 and Large Raw-hide items 2161-2172 exist"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Cagrek doesn't answer 'Hergor wants his fungus dung pie' and has no hand-in for 4 Spore Mushrooms.",
+     "cites": [
+      "content/quests/grobb/Carver_Cagrek.lua:9",
+      "content/quests/grobb/Carver_Cagrek.lua:16",
+      "wiki:Help_Hergor_Get_Fatter"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Hergor's trade handler only returns items. He takes no pie and gives no armor.",
+     "cites": [
+      "content/quests/grobb/Hergor.lua:9",
+      "content/quests/grobb/Hergor.lua:11"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The pie can't be obtained. No item is called Fungus Dung Pie; 12210 'Fungus Spore Pie' fits it and is unused.",
+     "cites": [
+      "items:12210",
+      "wiki:Fungus_Dung_Pie"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Cagrek: add the keyword and the hand-in. Text and 5gp are from the wiki; faction and experience amounts are unknown, these are placeholders.",
+     "file": "content/quests/grobb/Carver_Cagrek.lua",
+     "code": "\t-- event_say, before the last end:\n\telseif(e.message:findi(\"fungus dung pie\")) then\n\t\te.self:Say(\"Oh nos!!! Him wants anudder wum?!! Me just makes wum fer him!! You gos ta swamp and gets me sume spore mushrooms. Be carefuls, dey easy ta bash, but sumtimes yous bash dem too gud and dey fall apparts. Gets me four and me can make pie.\");\n\n\t-- event_trade, a new branch:\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 12191, item2 = 12191, item3 = 12191, item4 = 12191})) then\n\t\te.self:Say(\"Gud werk!! Me already, err, founds, dung part of meal. Here we go. One Fungus Dung Pie!! Enjoys.\");\n\t\te.other:SummonItem(12210);\n\t\te.other:Ding();\n\t\te.other:Faction(235,10,0); -- Da Bashers\n\t\te.other:Faction(222,-10,0); -- Broken Skull Clan\n\t\te.other:AddEXP(100);\n\t\te.other:GiveCash(0,0,5,0);"
+    },
+    {
+     "text": "Hergor: take the pie. Text and 2gp are from the wiki, amounts as above. The list holds all large tattered and large raw-hide pieces.",
+     "file": "content/quests/grobb/Hergor.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 12210})) then\n\t\te.self:Say(\"Mmmmm..Mm..Mmm!!! Dat smells gud!! Me gets more fat and get more strength. You dus gud job weekiling. Me gives you dis armer. Now gos away. Me no share pie wit weekling.\");\n\t\te.other:SummonItem(eq.ChooseRandom(2125,2126,2127,2129,2131,2133,2134,2161,2162,2163,2164,2165,2166,2167,2168,2169,2170,2171,2172));\n\t\te.other:Ding();\n\t\te.other:Faction(235,10,0); -- Da Bashers\n\t\te.other:Faction(222,-10,0); -- Broken Skull Clan\n\t\te.other:AddEXP(100);\n\t\te.other:GiveCash(0,0,2,0);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Give the pie its wiki name.",
+     "sql": "UPDATE items SET Name = 'Fungus Dung Pie' WHERE id = 12210 AND Name = 'Fungus Spore Pie';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Oven_Mittens",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them.",
+   "verified": [
+    "Carver_Cagrek (npc 52024) spawns: spawn2 5799; his script has two hand-ins, neither for Froglok Meat",
+    "Froglok Meat 13409 drops from a_froglok (46015), a_froglok_tad (46014) and others in innothule",
+    "Grobb Oven Mittens 12211 matches the wiki item and has no source",
+    "item_lib.check_turn_in can check coins and returns the change"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "No reaction to 'oven mittens' and no hand-in for 3 Froglok Meat and 10 gold. The items and the gold come back.",
+     "cites": [
+      "content/quests/grobb/Carver_Cagrek.lua:9",
+      "content/quests/grobb/Carver_Cagrek.lua:26",
+      "items:12211",
+      "wiki:Oven_Mittens"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the keyword and the hand-in. Text and price are from the wiki; faction and experience amounts are unknown, these are placeholders. It also unblocks Urako's Big Mistake.",
+     "file": "content/quests/grobb/Carver_Cagrek.lua",
+     "code": "\t-- event_say, before the last end:\n\telseif(e.message:findi(\"oven mittens\")) then\n\t\te.self:Say(\"Oven Mittens?!! Whut you need for? You no cook!! If you be tinkin you a cook me will gives you Oven Mittens, but first you brings me tree, not Wun or Too, but Tree Froglok Meats and also gives me Ten gold. You do dis den you get Grobb Oven Mittens.\");\n\n\t-- event_trade, a new branch:\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 13409, item2 = 13409, item3 = 13409, gold = 10})) then\n\t\te.self:Say(\"Bouts time you gets everting!! Here is you Grobb Oven Mittens. Dey good to keep you from hot stuff.\");\n\t\te.other:SummonItem(12211);\n\t\te.other:Ding();\n\t\te.other:Faction(235,10,0); -- Da Bashers\n\t\te.other:Faction(222,-10,0); -- Broken Skull Clan\n\t\te.other:AddEXP(100);"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Carver_Cagrek",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: four Halfling Foot Bones for a Fine Antique Poniard. It works. Remove it if later content isn't wanted.",
+   "verified": [
+    "Carver_Cagrek (npc 52024) spawns: spawn2 5799; hail leads to [special bread], which asks for four feet bones",
+    "Halfling Foot Bones 16183 drop in nektulos, such as from Leatherfoot_Captain (25057) and a_leatherfoot_skeleton (25135)",
+    "4x 16183 -> Fine Antique Poniard 28243 and +15 Grobb Merchants (376), Carver_Cagrek.lua:16-20",
+    "Era: the wiki marks Halfling Foot Bones 'not classic'",
+    "Wrong items are returned: line 26"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for it, no page for the poniard, and marks the bones 'not classic'.",
+     "cites": [
+      "wiki:Halfling_Foot_Bones",
+      "items:28243",
+      "content/quests/grobb/Carver_Cagrek.lua:16"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: remove [special bread] (lines 7-8 and in line 6) and the hand-in (lines 16-20). Keep the HEHE Meat branch.",
+     "file": "content/quests/grobb/Carver_Cagrek.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Exterminator_Filrog",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items.",
+   "verified": [
+    "Exterminator_Filrog (npc 52089) spawns: spawn2 43163; the wiki has him at the same place",
+    "His hail asks for four eyes of the little spiders",
+    "Spiderling Eye 13253 drops from a_jungle_spiderling (52088), which spawns all over grobb",
+    "4x 13253 -> 1cp 1sp 1gp, 5 experience, +10 Grobb Merchants (376): lines 8-12"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four eyes are lost too.",
+     "cites": [
+      "content/quests/grobb/Exterminator_Filrog.pl:7",
+      "content/quests/grobb/Exterminator_Filrog.pl:14"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki knows the NPC but no quest of his.",
+     "cites": [
+      "wiki:Exterminator_Filrog"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items: insert after line 13.",
+     "file": "content/quests/grobb/Exterminator_Filrog.pl",
+     "code": " plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Gardunk",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Beastlord guild summons. The hand-in works, but Beastlord is not a class of this client. Remove it.",
+   "verified": [
+    "Gardunk (npc 52070, Beastlord guildmaster) spawns: spawn2 6076",
+    "Tattered Note 18845 is a starting item of class 15 (Beastlord) only: starting_items 124",
+    "18845 -> Molding Tunic 13576 (Beastlord only), faction and 100 experience: Gardunk.lua:15-22",
+    "Wrong items are returned: line 24"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Beastlord came after this client, so no player starts with the note or can wear the tunic.",
+     "cites": [
+      "items:13576",
+      "starting_items:124",
+      "content/quests/grobb/Gardunk.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn.",
+     "file": "content/quests/grobb/Gardunk.lua",
+     "sql": "DELETE FROM spawn2 WHERE id = 6076 AND zone = 'grobb';"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Gargh",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: five Beastlord newbie tasks for the Dark One's set. All of them work, but Beastlord is not a class of this client. Remove it.",
+   "verified": [
+    "Gargh (npc 52076, Beastlord) spawns: spawn2 6082; his replies lead from each task to the next",
+    "Snake Scales 13070 + Snake Fang 13067 -> 7380; 4x Ruined Wolf Pelt 13782 -> 7381; 2x Spider Legs 13417 -> 7382",
+    "Large Snake Skin 13060 -> 7383; 4x Matted Halfling Hide 22572 -> 7384; all ingredients drop",
+    "Rewards 7380-7384 are for class Beastlord only",
+    "Wrong items are returned: line 60"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "All five rewards are for Beastlords, a class from after this client. The wiki also marks the Matted Halfling Hide 'not classic'.",
+     "cites": [
+      "items:7380",
+      "items:7384",
+      "wiki:Matted_Halfling_Hide",
+      "content/quests/grobb/Gargh.lua:24"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn.",
+     "file": "content/quests/grobb/Gargh.lua",
+     "sql": "DELETE FROM spawn2 WHERE id = 6082 AND zone = 'grobb';"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Goldush",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:guktop"
+   ],
+   "summary": "Later era: Da Basher newbie armor and sword for troll warriors. The sword and five pieces work; the helm can't be made and the gauntlets keyword has a typo. Remove it.",
+   "verified": [
+    "Goldush (npc 52107) spawns: spawn2 223407; he gives kit 55164 and the molds 55172-55178",
+    "Recipes 8377-8387 and 9923-9925 match his texts; grobb has both forge types (object 248 and 253)",
+    "Parts for bracer, armguards, boots, greaves, gauntlets and breastplate drop in innothule; Spiderling Silk 13099 drops in nektulos and other zones",
+    "Froglok Eye 13372 (guktop) + Bull Alligator Spines 51038 (innothule) -> Da Basher Sword 55186 and 1000 experience: line 43",
+    "MED: the era is inferred. The wiki marks one of the breastplate parts, Burly Kobold Ear, 'not classic'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The helm can't be made: Alligator Hide 51007 and Cracked Skeleton Skull 51009 have no source.",
+     "cites": [
+      "items:51007",
+      "items:51009",
+      "tradeskill_recipe:9923"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The script listens for 'guantlets', so his own [Gauntlets] gets no answer and no mold.",
+     "cites": [
+      "content/quests/grobb/Goldush.pl:29",
+      "content/quests/grobb/Goldush.pl:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for a 'Pristine Froglok Eye'. The hand-in takes the plain Froglok Eye; no pristine one exists.",
+     "cites": [
+      "content/quests/grobb/Goldush.pl:38",
+      "content/quests/grobb/Goldush.pl:43",
+      "items:13372"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for Goldush or the armor, and marks Burly Kobold Ear 'not classic'.",
+     "cites": [
+      "wiki:Burly_Kobold_Ear",
+      "items:55186"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn. If it is kept, change 'guantlets' to 'gauntlets' in line 29 and give items 51007 and 51009 a drop in innothule.",
+     "file": "content/quests/grobb/Goldush.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 223407 AND zone = 'grobb';"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Grigdor",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:guktop"
+   ],
+   "summary": "Later era: Bloodwolf newbie armor and axe for Berserkers. The axe hand-in works and the recipes exist, but no class of this client can use the rewards. Remove it.",
+   "verified": [
+    "Grigdor (npc 40071, Berserker) spawns in grobb: spawn2 223346",
+    "He gives kit 55375 and the molds 55368-55374; recipes 9902-9915 exist for all seven pieces",
+    "Froglok Eye 13372 + Bull Alligator Spines 51038 -> Axe of the Bloodwolf 55376: line 54",
+    "Bloodwolf armor 55354-55360 and the axe are for class Berserker only",
+    "Wrong items are returned: line 60"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "All rewards are for Berserkers, a class from after this client.",
+     "cites": [
+      "items:55376",
+      "items:55360",
+      "content/quests/grobb/Grigdor.pl:54"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The bracer and tunic materials are made in a forge, not in the kit as he says.",
+     "cites": [
+      "tradeskill_recipe:9908",
+      "tradeskill_recipe:9914",
+      "content/quests/grobb/Grigdor.pl:24"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The check /berserker./ needs one more character, so the bare word gets no answer.",
+     "cites": [
+      "content/quests/grobb/Grigdor.pl:5"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn.",
+     "file": "content/quests/grobb/Grigdor.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 223346 AND zone = 'grobb';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bone_Chips_Grobb",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing.",
+   "verified": [
+    "Hukulk (npc 52036) spawns: spawn2 5907; hail leads to [want join Nightkeep], which asks for four bone chips",
+    "Bone Chips 13073 drop from a_decaying_skeleton (46008) in innothule",
+    "4x 13073 -> Rusty Two Handed Sword 5023: Hukulk.lua:41-43",
+    "Factions 308 and 235 better, 261 and 222 worse, as on the wiki: lines 45-48",
+    "Wrong items are returned: line 59",
+    "Hukulk's faction is Night Keep (308); he doesn't attack an indifferent player"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience. On the wiki it gives 8% of level 1.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:41",
+      "content/quests/grobb/Hukulk.lua:48",
+      "wiki:Bone_Chips_Grobb"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says indifferent is too low for this quest. The script has no faction check.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:41",
+      "wiki:Bone_Chips_Grobb"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable or better and add experience. The wiki gives a percentage only; 100 is what his other hand-in gives and may need tuning. Below amiable the chips are returned.",
+     "file": "content/quests/grobb/Hukulk.lua",
+     "code": "\telseif (e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13073, item2 = 13073, item3 = 13073, item4 = 13073})) then -- Bone Chips\n\t\t-- lines 42-48 unchanged, then:\n\t\te.other:AddEXP(100);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Night_Keep",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A troll shadowknight starts with the note, and Hukulk takes it for the tunic, faction and experience.",
+   "verified": [
+    "Tattered Note 18792 is the starting item of race 9, class 5 in zone 52: starting_items 123",
+    "The note can be read: books GRBShdGM01 has the wiki's text",
+    "Hukulk (npc 52036) spawns: spawn2 5907",
+    "18792 -> Black and Green Tunic 13530, 100 experience: Hukulk.lua:32-40; the tunic matches the wiki",
+    "Night Keep 308 and DaBashers 235 better, Broken Skull Clan 222 worse: lines 36-39"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Hukulk leaves out the last words, 'Go to Treskar. He give you first lesson in pain.', so nothing sends the player on to Treskar.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:33",
+      "wiki:Guild_Summons_-_Night_Keep"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also lowers Green Blood Knights (261), which the wiki doesn't list. It has a better faction without a name there.",
+     "cites": [
+      "content/quests/grobb/Hukulk.lua:37",
+      "wiki:Guild_Summons_-_Night_Keep"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the last words to line 33.",
+     "file": "content/quests/grobb/Hukulk.lua",
+     "code": "e.self:Say(\"Haaah!! Bow to Hukulk!! Hukulk make you feared.. make you powered! Dark power flow through you! Hate and Fear in your blood! Go to Treskar. He give you first lesson in pain.\");"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Soulbinder Snog offers [bind your soul], but only 'bind my soul' works. He casts spell 2049, which is beyond the client's last spell (2010), so the cast isn't shown.",
+   "cites": [
+    "content/quests/grobb/Soulbinder_Snog.lua:5",
+    "content/quests/grobb/Soulbinder_Snog.lua:6",
+    "spells_new:2049"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Rasrok's story stops halfway: he offers [started] and [path], but the script waits for 'shop near kelethin', which he never says. The coin he asks for has no hand-in.",
+   "cites": [
+    "content/quests/grobb/Rasrok_the_Blotched.lua:18",
+    "content/quests/grobb/Rasrok_the_Blotched.lua:19"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "An a_skeleton (38209) spawns at (-612, -1653, -33), outside the zone: the geometry in grobb.map ends at y -260. Nobody can reach it.",
+   "cites": [
+    "spawn2:223313",
+    "npc_types:38209"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Kragia talks about weapons made of acrylia, a Luclin metal. Later era; it is only talk.",
+   "cites": [
+    "content/quests/grobb/Kragia.lua:10"
+   ]
+  }
+ ]
+}

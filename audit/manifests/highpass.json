@@ -1,0 +1,3266 @@
+{
+ "zone": "highpass",
+ "long_name": "Highpass Hold",
+ "zone_id": 5,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 2,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 13,
+  "scripts": 56,
+  "scripts_by_kind": {
+   "dialogue": 5,
+   "flavour": 43,
+   "handin": 8
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Gnoll_Scalp_Collecting",
+   "bucket": "MATCHED",
+   "title": "Gnoll Scalp Collecting",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Gnoll_Scalp_Collecting",
+   "wiki_revision": 260476,
+   "start_zones": [
+    "highpass"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 11,
+   "min_level_text": "11",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Captain Orben",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Gnoll Scalp",
+     "db_ids": [
+      13792
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Highpass Guards",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      332
+     ]
+    },
+    {
+     "name": "Merchants of Highpass",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      331
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "highpass/Captain_Orben.lua",
+     "npc": "Captain Orben",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13792,
+         "name": "Gnoll Scalp",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13792,
+         "name": "Gnoll Scalp",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13792,
+         "name": "Gnoll Scalp",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13792,
+         "name": "Gnoll Scalp",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps."
+   }
+  },
+  {
+   "id": "wiki:Orc_Scalp_Collecting",
+   "bucket": "MATCHED",
+   "title": "Orc Scalp Collecting",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Orc_Scalp_Collecting",
+   "wiki_revision": 370600,
+   "start_zones": [
+    "highpass"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+ (15-20)",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Captain Ashlan",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Orc Acolyte",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Orc Berserker",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Orc Conscript",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An orc fanatic",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Orc Medic",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An orc mercenary",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An orc soldier",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Orc Warrior",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "highpass",
+      "kithicor",
+      "lakerathe",
+      "oasis",
+      "rathemtn",
+      "sro"
+     ],
+     "wiki_zones": [
+      "highpass",
+      "kithicor",
+      "oasis",
+      "rathemtn",
+      "sro"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Orc Scalp",
+     "db_ids": [
+      13791
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Highpass Guards",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      332
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "Merchants of Highpass",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      331
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "highpass/Captain_Ashlan.lua",
+     "npc": "Captain Ashlan",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13791,
+         "name": "Orc Scalp",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13791,
+         "name": "Orc Scalp",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13791,
+         "name": "Orc Scalp",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13791,
+         "name": "Orc Scalp",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses."
+   }
+  },
+  {
+   "id": "repo:highpass/Jovan",
+   "bucket": "REPO_ONLY",
+   "title": "Jovan (highpass)",
+   "script": "highpass/Jovan.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Jovan",
+   "wiki_npc_page_quests": [
+    "Armor_of_the_Priest_Quests"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 5049,
+     "name": "Jovan",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [
+      {
+       "id": 12114,
+       "name": "Tumpy Tonic",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19006,
+       "name": "Icon of the Fervent"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a Tumpy Tonic gives the Icon of the Fervent. It is a step of the wiki's Armor of the Priest Quests (Vambraces of the Fervent)."
+   },
+   "chain_links": [
+    {
+     "item_id": 19006,
+     "to": "soltemple/Blaize_the_Radiant.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:highpass/Prak",
+   "bucket": "REPO_ONLY",
+   "title": "Prak (highpass)",
+   "script": "highpass/Prak.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Prak",
+   "wiki_npc_page_quests": [
+    "Rogue_Errands"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 18028,
+     "name": "Message to Zannsin"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 5054,
+     "name": "Prak",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 12,
+     "requires": [
+      {
+       "id": 18795,
+       "name": "Letter for Prak",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 329,
+       "name": "Carson McCabe",
+       "value": 10
+      },
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -10
+      },
+      {
+       "id": 332,
+       "name": "Highpass Guards",
+       "value": 10
+      },
+      {
+       "id": 331,
+       "name": "Merchants of Highpass",
+       "value": 10
+      }
+     ],
+     "exp": 500
+    },
+    {
+     "line": 22,
+     "requires": [
+      {
+       "id": 13793,
+       "name": "Stald's Badge",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 18028,
+       "name": "Message to Zannsin"
+      }
+     ],
+     "factions": [
+      {
+       "id": 329,
+       "name": "Carson McCabe",
+       "value": 10
+      },
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": 10
+      },
+      {
+       "id": 304,
+       "name": "Ring of Scale",
+       "value": -10
+      },
+      {
+       "id": 332,
+       "name": "Highpass Guards",
+       "value": 10
+      },
+      {
+       "id": 331,
+       "name": "Merchants of Highpass",
+       "value": 10
+      }
+     ],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands."
+   },
+   "chain_links": [
+    {
+     "item_id": 18028,
+     "to": "qeynos2/Zannsin_Resdinet.lua"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Blackburrow_Stout_Delivery",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:High_Guard_Battlestaff",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Library_Book",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highpass/Dyllin_Starsine.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Messages_For_Neriak",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakc"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Princess_Lenya_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highpass/Marlin_Shirtov.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "highpass/Anson_McBale.lua",
+    "highpass/Stanos_Herkanor.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Errands",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highpass/Bryan_McGee.lua",
+    "highpass/Falyn_Farreach.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Stanos'_Head",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kithicor"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highpass/Stanos_Herkanor.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tarton's_Wheel",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Testament_of_Vanear_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "highpass/Dyllin_Starsine.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Bayle_List",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Waylaid_Courier",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "highpass/Alhareen_the_Just.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Alhareen the Just",
+   "npcs": [
+    {
+     "id": 5040,
+     "name": "Alhareen_the_Just",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Anson_McBale.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Anson McBale",
+   "npcs": [
+    {
+     "id": 5037,
+     "name": "Anson_McBale",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 18
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 37
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 43
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "see stanos"
+   ],
+   "refs": {
+    "item_ids": [
+     28014
+    ],
+    "npc_ids": [
+     5088
+    ]
+   },
+   "api_calls": {
+    "eq.signal": 1,
+    "eq.spawn2": 2,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "highpass/Barn_Bloodstone.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Barn Bloodstone",
+   "npcs": [
+    {
+     "id": 5031,
+     "name": "Barn_Bloodstone",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "blackburrow stout",
+    "golden rooster",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Beef.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Beef",
+   "npcs": [
+    {
+     "id": 5055,
+     "name": "Beef",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Breck_Damison.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Breck Damison",
+   "npcs": [
+    {
+     "id": 5051,
+     "name": "Breck_Damison",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Brenon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brenon",
+   "npcs": [
+    {
+     "id": 5011,
+     "name": "Brenon",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Bryan_McGee.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bryan McGee",
+   "npcs": [
+    {
+     "id": 5056,
+     "name": "Bryan_McGee",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "never stop chopping",
+    "oblong bottle"
+   ],
+   "refs": {
+    "faction_ids": [
+     229,
+     230,
+     329,
+     330,
+     336
+    ],
+    "item_ids": [
+     12348,
+     12365,
+     12366,
+     17984
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Redemption"
+   ]
+  },
+  {
+   "path": "highpass/Captain_Ashlan.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Ashlan",
+   "npcs": [
+    {
+     "id": 5013,
+     "name": "Captain_Ashlan",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 60
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 71
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "hail",
+    "job",
+    "orc",
+    "volunteer"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     329,
+     330,
+     331,
+     332
+    ],
+    "item_ids": [
+     13791
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 5,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Orc_Scalp_Collecting"
+   ]
+  },
+  {
+   "path": "highpass/Captain_Orben.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Captain Orben",
+   "npcs": [
+    {
+     "id": 5036,
+     "name": "Captain_Orben",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 60
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 71
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "gnoll",
+    "hail",
+    "job",
+    "volunteer"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     329,
+     330,
+     331,
+     332
+    ],
+    "item_ids": [
+     13792
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 5,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gnoll_Scalp_Collecting"
+   ]
+  },
+  {
+   "path": "highpass/Commander_Thafer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Commander Thafer",
+   "npcs": [
+    {
+     "id": 5023,
+     "name": "Commander_Thafer",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5132,
+     "name": "Commander_Thafer",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Cordelia_Minster.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Cordelia Minster",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Crenn_Salbet.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crenn Salbet",
+   "npcs": [
+    {
+     "id": 5053,
+     "name": "Crenn_Salbet",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Cyrla_Shadowstepper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Cyrla Shadowstepper",
+   "npcs": [
+    {
+     "id": 5107,
+     "name": "Cyrla_Shadowstepper",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Cytodl_Krish.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Cytodl Krish",
+   "npcs": [
+    {
+     "id": 5005,
+     "name": "Cytodl_Krish",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Dalishea.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Dalishea",
+   "npcs": [
+    {
+     "id": 5009,
+     "name": "Dalishea",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Dyllin_Starsine.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Dyllin Starsine",
+   "npcs": [
+    {
+     "id": 5015,
+     "name": "Dyllin_Starsine",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 15
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "testament of vanear"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.attack": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Library_Book",
+    "Testament_of_Vanear_Quest"
+   ]
+  },
+  {
+   "path": "highpass/Falyn_Farreach.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Falyn Farreach",
+   "npcs": [
+    {
+     "id": 5024,
+     "name": "Falyn_Farreach",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "never stop chopping"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Redemption"
+   ]
+  },
+  {
+   "path": "highpass/Grenix_Mucktail.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Grenix Mucktail",
+   "npcs": [
+    {
+     "id": 5134,
+     "name": "Grenix_Mucktail",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Greth_Truksorn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Greth Truksorn",
+   "npcs": [
+    {
+     "id": 5010,
+     "name": "Greth_Truksorn",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Guard_Becker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Becker",
+   "npcs": [
+    {
+     "id": 5125,
+     "name": "Guard_Becker",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Guard_Ranlem.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Ranlem",
+   "npcs": [
+    {
+     "id": 5000,
+     "name": "Guard_Ranlem",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Guard_Stald.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Stald",
+   "npcs": [
+    {
+     "id": 5119,
+     "name": "Guard_Stald",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Gublink_Furnhorn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gublink Furnhorn",
+   "npcs": [
+    {
+     "id": 5062,
+     "name": "Gublink_Furnhorn",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Hagnis_Shralok.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hagnis Shralok",
+   "npcs": [
+    {
+     "id": 5128,
+     "name": "Hagnis_Shralok",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Jovan.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jovan",
+   "npcs": [
+    {
+     "id": 5049,
+     "name": "Jovan",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 22
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "tonic"
+   ],
+   "refs": {
+    "item_ids": [
+     12114,
+     19006
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Kaden_Gron.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Kaden Gron",
+   "npcs": [
+    {
+     "id": 5050,
+     "name": "Kaden_Gron",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Malik_Zaren.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Malik Zaren",
+   "npcs": [
+    {
+     "id": 5043,
+     "name": "Malik_Zaren",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Marlin_Shirtov.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Marlin Shirtov",
+   "npcs": [
+    {
+     "id": 5131,
+     "name": "Marlin_Shirtov",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "mistress anna",
+    "princess lenya thex"
+   ],
+   "refs": {
+    "faction_ids": [
+     329,
+     331,
+     332
+    ],
+    "item_ids": [
+     13352,
+     20008
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Princess_Lenya_(Quest)"
+   ]
+  },
+  {
+   "path": "highpass/Mutt_Rootlit.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Mutt Rootlit",
+   "npcs": [
+    {
+     "id": 5026,
+     "name": "Mutt_Rootlit",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Barn",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Prak.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Prak",
+   "npcs": [
+    {
+     "id": 5054,
+     "name": "Prak",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "rid of stald"
+   ],
+   "refs": {
+    "faction_ids": [
+     304,
+     329,
+     331,
+     332,
+     336
+    ],
+    "item_ids": [
+     13793,
+     18028,
+     18795
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Recfek_Shralok.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Recfek Shralok",
+   "npcs": [
+    {
+     "id": 5136,
+     "name": "Recfek_Shralok",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Shumpi_Wimahnn.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Shumpi Wimahnn",
+   "npcs": [
+    {
+     "id": 5073,
+     "name": "Shumpi_Wimahnn",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 78
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     41000
+    ]
+   },
+   "api_calls": {
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::say": 6,
+    "quest::setglobal": 7
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Stanos_Herkanor.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Stanos Herkanor",
+   "npcs": [
+    {
+     "id": 5088,
+     "name": "Stanos_Herkanor",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 33
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "circle",
+    "clear your name",
+    "deal",
+    "father's murder",
+    "general",
+    "hail",
+    "hanns",
+    "head",
+    "joren",
+    "story",
+    "tools",
+    "who"
+   ],
+   "refs": {
+    "faction_ids": [
+     230,
+     329,
+     330,
+     331,
+     332
+    ],
+    "item_ids": [
+     7505,
+     7506,
+     11057,
+     18961,
+     28010,
+     28011,
+     28012,
+     28013,
+     28057
+    ],
+    "npc_ids": [
+     5037
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 4,
+    "eq.get_qglobals": 1,
+    "eq.signal": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest",
+    "Stanos'_Head"
+   ]
+  },
+  {
+   "path": "highpass/Vexven_Mucktail.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vexven Mucktail",
+   "npcs": [
+    {
+     "id": 5135,
+     "name": "Vexven_Mucktail",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Volunteer_Delharn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Volunteer Delharn",
+   "npcs": [
+    {
+     "id": 5074,
+     "name": "Volunteer_Delharn",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Volunteer_Renlor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Volunteer Renlor",
+   "npcs": [
+    {
+     "id": 5087,
+     "name": "Volunteer_Renlor",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Vopuk_Shralok.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Vopuk Shralok",
+   "npcs": [
+    {
+     "id": 5127,
+     "name": "Vopuk_Shralok",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/Wres_Corber.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Wres Corber",
+   "npcs": [
+    {
+     "id": 5052,
+     "name": "Wres_Corber",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_Highpass_citizen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Highpass citizen",
+   "npcs": [
+    {
+     "id": 5012,
+     "name": "a_Highpass_citizen",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5014,
+     "name": "a_Highpass_citizen",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5016,
+     "name": "a_Highpass_citizen",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5020,
+     "name": "a_Highpass_citizen",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5022,
+     "name": "a_Highpass_citizen",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5025,
+     "name": "a_Highpass_citizen",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5027,
+     "name": "a_Highpass_citizen",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5028,
+     "name": "a_Highpass_citizen",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5029,
+     "name": "a_Highpass_citizen",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5032,
+     "name": "a_Highpass_citizen",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5033,
+     "name": "a_Highpass_citizen",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5034,
+     "name": "a_Highpass_citizen",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5035,
+     "name": "a_Highpass_citizen",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5044,
+     "name": "a_Highpass_citizen",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5045,
+     "name": "a_Highpass_citizen",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5046,
+     "name": "a_Highpass_citizen",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5048,
+     "name": "a_Highpass_citizen",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5094,
+     "name": "a_Highpass_citizen",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5096,
+     "name": "a_Highpass_citizen",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5097,
+     "name": "a_Highpass_citizen",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5099,
+     "name": "a_Highpass_citizen",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5100,
+     "name": "a_Highpass_citizen",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5101,
+     "name": "a_Highpass_citizen",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5102,
+     "name": "a_Highpass_citizen",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5103,
+     "name": "a_Highpass_citizen",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5104,
+     "name": "a_Highpass_citizen",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5105,
+     "name": "a_Highpass_citizen",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5106,
+     "name": "a_Highpass_citizen",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5120,
+     "name": "a_Highpass_citizen",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5121,
+     "name": "a_Highpass_citizen",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll",
+   "npcs": [
+    {
+     "id": 5081,
+     "name": "a_gnoll",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5111,
+     "name": "a_gnoll",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll_brawler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll brawler",
+   "npcs": [
+    {
+     "id": 5076,
+     "name": "a_gnoll_brawler",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5077,
+     "name": "a_gnoll_brawler",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5090,
+     "name": "a_gnoll_brawler",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll_champion.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll champion",
+   "npcs": [
+    {
+     "id": 5124,
+     "name": "a_gnoll_champion",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll_flamepaw.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll flamepaw",
+   "npcs": [
+    {
+     "id": 5113,
+     "name": "a_gnoll_flamepaw",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5117,
+     "name": "a_gnoll_flamepaw",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll shaman",
+   "npcs": [
+    {
+     "id": 5110,
+     "name": "a_gnoll_shaman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_gnoll_soothsayer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gnoll soothsayer",
+   "npcs": [
+    {
+     "id": 5075,
+     "name": "a_gnoll_soothsayer",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5086,
+     "name": "a_gnoll_soothsayer",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5115,
+     "name": "a_gnoll_soothsayer",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_guard.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "a guard",
+   "npcs": [
+    {
+     "id": 5021,
+     "name": "a_guard",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5030,
+     "name": "a_guard",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5093,
+     "name": "a_guard",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5122,
+     "name": "a_guard",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6014,
+     "name": "a_guard",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6015,
+     "name": "a_guard",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6016,
+     "name": "a_guard",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 6017,
+     "name": "a_guard",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "mistress anna"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/a_smuggler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a smuggler",
+   "npcs": [
+    {
+     "id": 5017,
+     "name": "a_smuggler",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5018,
+     "name": "a_smuggler",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5019,
+     "name": "a_smuggler",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5038,
+     "name": "a_smuggler",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5041,
+     "name": "a_smuggler",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5042,
+     "name": "a_smuggler",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5098,
+     "name": "a_smuggler",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_acolyte.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc acolyte",
+   "npcs": [
+    {
+     "id": 5130,
+     "name": "an_orc_acolyte",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_berserker.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an orc berserker",
+   "npcs": [
+    {
+     "id": 5084,
+     "name": "an_orc_berserker",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_conscript.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc conscript",
+   "npcs": [
+    {
+     "id": 5089,
+     "name": "an_orc_conscript",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5114,
+     "name": "an_orc_conscript",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_fanatic.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc fanatic",
+   "npcs": [
+    {
+     "id": 5001,
+     "name": "an_orc_fanatic",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_medic.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc medic",
+   "npcs": [
+    {
+     "id": 5078,
+     "name": "an_orc_medic",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5083,
+     "name": "an_orc_medic",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_mercenary.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an orc mercenary",
+   "npcs": [
+    {
+     "id": 5085,
+     "name": "an_orc_mercenary",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_scout.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an orc scout",
+   "npcs": [
+    {
+     "id": 5079,
+     "name": "an_orc_scout",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5080,
+     "name": "an_orc_scout",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5082,
+     "name": "an_orc_scout",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 18
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 7
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_soldier.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an orc soldier",
+   "npcs": [
+    {
+     "id": 5108,
+     "name": "an_orc_soldier",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5109,
+     "name": "an_orc_soldier",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "highpass/an_orc_warrior.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an orc warrior",
+   "npcs": [
+    {
+     "id": 5002,
+     "name": "an_orc_warrior",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5003,
+     "name": "an_orc_warrior",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 5112,
+     "name": "an_orc_warrior",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

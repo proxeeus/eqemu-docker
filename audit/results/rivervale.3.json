@@ -1,0 +1,535 @@
+{
+ "zone": "rivervale",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Leatherfoot_Raiders",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check.",
+   "verified": [
+    "Marshal_Anrey (npc 19055) spawns: spawn2 15330",
+    "13761 drops in everfrost, 13075 in oot (npc 69021) and qcat, 13749 in innothule, 13756 in northkarana (npc 13005)",
+    "Four skins -> Leatherfoot Skullcap 13941: Marshal_Anrey.lua:20",
+    "Dragoon Dirk 13942 drops from Ambassador_DVinn (58059, crushbone) and Ambassador_K`Ryn (49092, oggok), both spawn",
+    "13941 + 13942 -> Leatherfoot Raider Skullcap 12259: Marshal_Anrey.lua:26",
+    "12259 has the wiki's stats: AC 7, STR 5, AGI 5, CHA 10, MR 5, one instant charge of Ring of Commons (531)",
+    "Wrong items are returned: line 33"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Anrey asks for 'a grizzly bear skin', but the script takes only Thick Grizzly Bear Skin (13756) and hands Grizzly Bear Skin (9896) back. The wiki ties 9896 to this quest and 13756 to none. His text gives no hint of the other skin.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Anrey.lua:20",
+      "content/quests/rivervale/Marshal_Anrey.lua:13",
+      "items:9896",
+      "items:13756",
+      "wiki:Grizzly_Bear_Skin",
+      "wiki:Thick_Grizzly_Bear_Skin"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Neither hand-in changes faction. The wiki lists Guardians of the Vale, Mayor Gubbin and Storm Reapers better and Dreadguard Outer worse, and for the second one also Merchants of Rivervale better.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Anrey.lua:22",
+      "content/quests/rivervale/Marshal_Anrey.lua:28",
+      "wiki:Leatherfoot_Raiders"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable; the script has no check.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Anrey.lua:20",
+      "wiki:Leatherfoot_Raiders"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His two thank-you lines differ from the wiki, and he gives coin (1s 8c, then 1p 2g 3s 7c) that the wiki doesn't mention.",
+     "cites": [
+      "content/quests/rivervale/Marshal_Anrey.lua:21",
+      "content/quests/rivervale/Marshal_Anrey.lua:31",
+      "wiki:Leatherfoot_Raiders"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 20 and 26: take the skin he asks for, keep the thick one working, and ask for amiable.",
+     "file": "content/quests/rivervale/Marshal_Anrey.lua",
+     "code": "local fac = e.other:GetFaction(e.self);\nif(fac <= 4 and (item_lib.check_turn_in(e.trade, {item1 = 13761,item2 = 9896,item3 = 13075,item4 = 13749}) or item_lib.check_turn_in(e.trade, {item1 = 13761,item2 = 13756,item3 = 13075,item4 = 13749}))) then\n-- line 26\nelseif(fac <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13941,item2 = 13942})) then"
+    },
+    {
+     "text": "Add the faction changes after lines 22 and 28. The wiki gives no amounts; these are the ones Sheriff_Roglio.lua:45-49 uses for the same factions.",
+     "file": "content/quests/rivervale/Marshal_Anrey.lua",
+     "code": "e.other:Faction(263,1,0); -- Guardians of the Vale\ne.other:Faction(286,1,0); -- Mayor Gubbin\ne.other:Faction(355,1,0); -- Storm Reapers\ne.other:Faction(334,-1,0); -- Dreadguard Outer\n-- second hand-in only\ne.other:Faction(292,1,0); -- Merchants of Rivervale"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Mayor_Gubbin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: a step of the Rogue Epic 1.5. It can't be done, since the Jumjum Twist can't be made. Remove the hand-in.",
+   "verified": [
+    "Mayor_Gubbin (npc 19104) spawns: spawn2 15383",
+    "The script itself calls it 'rogue 1.5 handin': line 10",
+    "Jumjum Twist 9475 only comes from recipe 7008, which needs Melon Juice 9578; that needs Cup of Sugar 15961, whose only seller (202135) never spawns",
+    "The letter 13588 goes to Lendel_Deeppockets.lua:80, behind the global Fatestealer, which no script sets",
+    "Wrong items are returned: line 16"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and it can't run: the Jumjum Twist can't be made. Remove the hand-in and keep his greeting.",
+     "cites": [
+      "content/quests/rivervale/Mayor_Gubbin.lua:10",
+      "tradeskill_recipe:7008",
+      "items:9475",
+      "content/quests/rivervale/Lendel_Deeppockets.lua:80"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Megosh_Thistlethorn",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Later era: guild note, Thorn Mail armor errand and machete quest for halfling rangers, whom this client can't create. Both hand-ins work, the last machete step doesn't. Remove it.",
+   "verified": [
+    "Megosh_Thistlethorn (npc 19045) spawns: spawn2 15318",
+    "Note 18432 is the starting item of halfling rangers only: starting_items 32 (class 4, race 11)",
+    "18432 -> tunic 13541 (PAL RNG DRU, HFL): line 37",
+    "19622 x2 and 19623 x2 drop from an_orc_lumberjack (33159, misty) -> 19624: line 46",
+    "19627 -> Bipdo_Hargin (npc 19041, spawns) -> kit 17124; recipes 9535-9541 use it",
+    "Wrong items are returned: line 56"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the note and the final weapon 19687 are for halfling rangers, a combination this client doesn't allow.",
+     "cites": [
+      "starting_items:32",
+      "content/quests/rivervale/Megosh_Thistlethorn.lua:37",
+      "items:19687"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The finished machete can't be handed in: the script is called Bodbin_Gimple, but the NPC is Bodbin_Gimble (19074), so it never runs.",
+     "cites": [
+      "content/quests/rivervale/Bodbin_Gimple.lua:3",
+      "npc_types:19074"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Nillipuss_the_Brownie",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards.",
+   "verified": [
+    "Nillipuss (npc 19015) spawns: spawn2 26162, 100%, 600 s, grid 11",
+    "Jumjum Stalk 13974 ('Nillipuss' Jumjum') drops from him: lootdrop 11848; also from Daleen_Leafsway (19079)",
+    "Reebo_Leafsway (npc 19052) spawns: spawn2 224980",
+    "Keywords nillipuss and lesson answer: Reebo_Leafsway.lua:21-24",
+    "4x 13974 -> one of 15 items: line 39-41; all 15 ids are on the wiki's list and fit the client",
+    "Other items are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in changes no faction. The wiki lists Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.",
+     "cites": [
+      "content/quests/rivervale/Reebo_Leafsway.lua:42",
+      "wiki:Nillipuss_the_Brownie"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "One to three stalks are taken for a line of text, with no reward and no credit for later. A stack given in one trade slot counts as one stalk, so four stalks handed in as a stack are lost too.",
+     "cites": [
+      "content/quests/rivervale/Reebo_Leafsway.lua:45",
+      "content/lua_modules/items.lua:19"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The Compass (12000), one of the 16 rewards on the wiki, is not in the random list.",
+     "cites": [
+      "content/quests/rivervale/Reebo_Leafsway.lua:41",
+      "items:12000",
+      "wiki:Nillipuss_the_Brownie"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The right stalk drops on about 3% of kills (wiki: 40%), but he returns every 10 minutes instead of 2 hours. The other two items called Jumjum Stalk (13973, 13975) are refused, as on the wiki.",
+     "cites": [
+      "lootdrop_entries:11848/13974",
+      "loottable_entries:2962/11848",
+      "wiki:Nillipuss"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Pays 6 gold 4 silver instead of the wiki's 15 silver.",
+     "cites": [
+      "content/quests/rivervale/Reebo_Leafsway.lua:44",
+      "wiki:Nillipuss_the_Brownie"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the Compass and the faction changes (lines 41-42). The wiki gives no amounts; these are the ones Megosh_Thistlethorn.lua:50-53 uses for the same four factions.",
+     "file": "content/quests/rivervale/Reebo_Leafsway.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(10308,8303,8304,10302,10303,10304,10305,10306,10309,17302,12000,12001,10301,17301,17300,12002));\ne.other:Ding();\ne.other:Faction(355,5,0); -- Storm Reapers\ne.other:Faction(286,5,0); -- Mayor Gubbin\ne.other:Faction(292,5,0); -- Merchants of Rivervale\ne.other:Faction(324,-5,0); -- Unkempt Druids"
+    },
+    {
+     "text": "Replace lines 45-47 so that he says his line but return_items on line 48 gives the stalks back.",
+     "file": "content/quests/rivervale/Reebo_Leafsway.lua",
+     "code": "else\n\tfor i = 1, 4 do\n\t\tlocal inst = e.trade[\"item\" .. i];\n\t\tif(inst.valid and inst:GetID() == 13974) then\n\t\t\te.self:Say(\"Oh good! I see you have taught that nasty Nillipuss a thing or two! Good. But it seems to me that he has stolen more jumjum than this. Perhaps he needs another lesson?\");\n\t\t\tbreak;\n\t\tend\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Rellix",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: one step of Chef Chowderly's Award-Winning Recipes. It can't run, since the Note to Rellix has no source. Remove the hand-in.",
+   "verified": [
+    "Rellix (npc 19117) spawns: spawn2 15396",
+    "Note to Rellix 55523 has no drop, merchant or script; Chef Chowderly is not in npc_types",
+    "Case of Dishes 55524 is taken by no script",
+    "The set's other items are Taelosian tuna dishes (55528-55541), a later continent; its only other script is in jaggedpine, a zone this client lacks",
+    "Wrong items are returned: line 20"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and it can't run: nothing gives the note, and the dishes lead nowhere.",
+     "cites": [
+      "content/quests/rivervale/Rellix.lua:14",
+      "items:55523",
+      "items:55528",
+      "content/quests/jaggedpine/Ervonis_Leaflow.pl:32"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Blackburrow_Stout_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction.",
+   "verified": [
+    "Rueppy_Kutpurse (npc 19060) spawns: spawn2 15335",
+    "Each keyword leads to the next: drink, blackburrow stout, smuggle, job, Dark Rivers Flow East: Rueppy_Kutpurse.lua:2-11",
+    "Short Beer 13032 is sold by 154 spawning merchants and can be brewed (recipe 1244)",
+    "Gunrich (npc 33135) spawns: spawn2 12041, 50%, shared with a killable bat; he walks grid 94",
+    "Phrase -> Case 13131: misty/Gunrich.pl:6-8; case -> exp and coin: Rueppy_Kutpurse.lua:23",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Gunrich gives the case only at kindly or better (500). A halfling starts at no more than 125 with Deeppockets, and nothing in this quest raises it. The wiki has the quest for level 1 with no minimum faction, and Rueppy sends anyone.",
+     "cites": [
+      "content/quests/misty/Gunrich.pl:2",
+      "npc_faction:175",
+      "wiki:Blackburrow_Stout_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Handing in the case changes no faction. The wiki lists Deeppockets, Circle of Unseen Hands, Coalition of Tradefolk and Carson McCabe better and Merchants of Rivervale worse.",
+     "cites": [
+      "content/quests/rivervale/Rueppy_Kutpurse.lua:25",
+      "wiki:Blackburrow_Stout_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Most lines of Rueppy and Gunrich differ from the wiki, and the case pays 2p 1g 1s 5c instead of 4s 4c.",
+     "cites": [
+      "content/quests/rivervale/Rueppy_Kutpurse.lua:24",
+      "content/quests/rivervale/Rueppy_Kutpurse.lua:27",
+      "content/quests/misty/Gunrich.pl:7",
+      "wiki:Blackburrow_Stout_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Gunrich serve anyone who is indifferent or better (line 2).",
+     "file": "content/quests/misty/Gunrich.pl",
+     "code": "if($faction <= 5) {"
+    },
+    {
+     "text": "Add the faction changes after line 25. The wiki gives no amounts; these are the ones Toelia_Snuckery.lua:21-25 uses for the same five factions.",
+     "file": "content/quests/rivervale/Rueppy_Kutpurse.lua",
+     "code": "e.other:Faction(241,5,0); -- Deeppockets\ne.other:Faction(223,5,0); -- Circle of Unseen Hands\ne.other:Faction(292,-5,0); -- Merchants of Rivervale\ne.other:Faction(336,5,0); -- Coalition of Tradefolk Underground\ne.other:Faction(329,5,0); -- Carson McCabe"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Shakey_Scarecrow",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: the new head for Shakey, a step of the Rogue Epic 1.5. It can't run, since the Jack-O-Lantern has no source. Remove the hand-in.",
+   "verified": [
+    "Shakey_Scarecrow (npc 19046) spawns: spawn2 15319",
+    "Jack-O-Lantern 11139 has no drop, merchant, recipe or script",
+    "The wiki page Shakey_the_Scarecrow's_Head says the quest was unfinished in classic and was completed as part of the Rogue Epic 1.5",
+    "The global Fatestealer_shak is read by no script",
+    "Wrong items are returned: line 24"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and it can't run: nothing gives the Jack-O-Lantern. Remove lines 16-22 and keep the stuffing hand-in.",
+     "cites": [
+      "content/quests/rivervale/Shakey_Scarecrow.lua:16",
+      "items:11139",
+      "wiki:Shakey_the_Scarecrow's_Head"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Runnyeye_Warbeads_(Rivervale)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked.",
+   "verified": [
+    "Sheriff_Roglio (npc 19058) spawns: spawn2 15333",
+    "Warbeads 13931 drop from a_goblin_warrior (33012, 33013, 33016 and others) in misty",
+    "4x 13931 -> 13023 and 13024, 8 silver, exp: Sheriff_Roglio.lua:40-51",
+    "Factions 263, 286, 355, 292 up and 334 down, as on the wiki",
+    "Text matches the wiki; wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires better than indifferent; the script has no check.",
+     "cites": [
+      "content/quests/rivervale/Sheriff_Roglio.lua:40",
+      "wiki:Runnyeye_Warbeads_(Rivervale)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable or better (line 40).",
+     "file": "content/quests/rivervale/Sheriff_Roglio.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13931,item2 = 13931,item3 = 13931,item4 = 13931})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Sheriff_Roglio",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Guardians of the Vale: the new warrior's note gives the Old Tan Tunic, faction and experience. It works; the wiki has no page for it.",
+   "verified": [
+    "Recruitment Summons 18733 is the starting item of halfling warriors: starting_items 68",
+    "Its text (books RivrWarGM01) sends the player to Sheriff Roglio",
+    "Sheriff_Roglio (npc 19058) spawns: spawn2 15333",
+    "18733 -> tunic 13540 (AC 3, WAR, HFL), 100 exp, factions 263, 286, 355, 292 up, 334 down: lines 30-39",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:rivervale/Silna_Songsmith",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says.",
+   "verified": [
+    "Silna_Songsmith (npc 19113) spawns: spawn2 15392",
+    "Keywords mail, interested, deliver and freeport all answer: lines 10-18",
+    "She gives pouch 18164 and names Ton Twostring: lines 17-18",
+    "Ton_Twostring (npc 8101, freportn) spawns: spawn2 13450",
+    "He is the only taker of 18164 and wants it together with 18166, which only Idia (npc 54180, spawn2 13904, gfaydark) gives, for 'deliver to freeport': gfaydark/Idia.pl:25-27"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Ton tests for pouches 18164 and 18166 in one hand-in, so Silna's pouch alone is returned without pay. A player who also fetches 18166 from Idia and hands in both is paid once, but nothing says so.",
+     "cites": [
+      "content/quests/freportn/Ton_Twostring.lua:23",
+      "content/quests/rivervale/Silna_Songsmith.lua:18",
+      "content/quests/gfaydark/Idia.pl:27"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki this letter goes to Felisity Starbright, who stands in the same guild hall.",
+     "cites": [
+      "wiki:Going_Postal",
+      "content/quests/freportn/Felisity_Starbright.lua:20"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Ton take either pouch (line 23). The same fix is listed under Going Postal.",
+     "file": "content/quests/freportn/Ton_Twostring.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18164}) or item_lib.check_turn_in(e.trade, {item1 = 18166})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Thekela_Meepup",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:beholder"
+   ],
+   "summary": "Later era: Stoutdeacon newbie armor and mace for halfling clerics. All of it works. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "Thekela_Meepup (npc 19064) spawns: spawn2 15339",
+    "Kit 17249 is the container of recipes 9353-9359; molds 22610-22616 and the forge recipes 9360-9366 give all seven pieces",
+    "The ingredients in the text match the recipes, and each has a working source",
+    "Damaged Annals 22668 drop from a_muddite_recordkeeper (16003, 16016, beholder); Pristine Stinger 22696 from a_giant_yellowjacket (33154, misty)",
+    "22668 + 3x 22696 -> Mace of the Stoutdeacon 22697: line 44",
+    "Wrong items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: one of the newbie armor sets, which the wiki calls 'not classic'. It has no page for Stoutdeacon, and its page on Thekela lists no quests.",
+     "cites": [
+      "content/quests/rivervale/Thekela_Meepup.lua:10",
+      "wiki:Thekela_Meepup",
+      "wiki:Pristine_Scarab_Eye"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She hands over the mace without a word.",
+     "cites": [
+      "content/quests/rivervale/Thekela_Meepup.lua:45"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Torn_Pouch",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows.",
+   "verified": [
+    "Toelia_Snuckery (npc 19059) spawns: spawn2 15334",
+    "Torn Old Pouch 13785: ground spawn 80 at (-273, 187, -44.8). The lake floor there is at -48 in rivervale.map, so it can be reached",
+    "Chomper (npc 19001) spawns: spawn2 15261, 50%, shared with a killable trout; always drops Large Ruby 13786",
+    "13785 and 13786 give exp and factions 241, 223, 336, 329 up, 292 down, as on the wiki: lines 18-37",
+    "Wrong items are returned: line 39"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The job needs amiable or better (100): at indifferent she refuses, and below that she doesn't answer. The wiki says indifferent is enough. A halfling who isn't a rogue starts at no more than 75 with Deeppockets. Hand-ins have no check, so the quest can still be done without her text.",
+     "cites": [
+      "content/quests/rivervale/Toelia_Snuckery.lua:6",
+      "content/quests/rivervale/Toelia_Snuckery.lua:8",
+      "faction_list:241",
+      "wiki:The_Torn_Pouch"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The ruby pays no coin (wiki: about 4 copper), the pouch pays 2 copper. The pouch lies at another spot of the lake than on the wiki.",
+     "cites": [
+      "content/quests/rivervale/Toelia_Snuckery.lua:37",
+      "content/quests/rivervale/Toelia_Snuckery.lua:27",
+      "ground_spawns:80",
+      "wiki:The_Torn_Pouch"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the job at indifferent or better and refuse everyone below (lines 6 and 8).",
+     "file": "content/quests/rivervale/Toelia_Snuckery.lua",
+     "code": "elseif(e.message:findi(\"new dishwasher\") and fac > 5) then\n-- line 8\nelseif(e.message:findi(\"new dishwasher\")) then"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

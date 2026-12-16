@@ -1,0 +1,330 @@
+{
+ "zone": "qey2hh1",
+ "part": 2,
+ "quests": [
+  {
+   "id": "repo:qey2hh1/Scary_Miller",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Halloween event NPC from a later era. He isn't in the database and his treats can't be seen by this client. Remove the script.",
+   "verified": [
+    "No npc_types row is called Scary_Miller, so the script never runs",
+    "Treats 84090-84093 have ids above 65535, which the Trilogy client never sees",
+    "Line 9 updates task 220; the client has no task window"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Holiday event (\"trick or treat\") built on a task and items this client can't show, for an NPC that doesn't exist.",
+     "cites": [
+      "content/quests/qey2hh1/Scary_Miller.lua:6",
+      "content/quests/qey2hh1/Scary_Miller.lua:9",
+      "items:84090"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script.",
+     "file": "content/quests/qey2hh1/Scary_Miller.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/Tarnic_McWillows",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Later era: the herb step of Faerik Windrunner's search for Gandak, which leads to the Broken Skull pirates. It can't be done, because nothing gives the Elven Medicine Bag. Remove it.",
+   "verified": [
+    "Tarnic_McWillows (npc 12087) spawns: spawn2 7976",
+    "Hand-in 21987 -> 21988 is written correctly and returns wrong items: Tarnic_McWillows.lua:4-10",
+    "21987 has no source in the database or scripts",
+    "21988 goes to Faerik_Windrunner (npc 54065) for 61004, a charm slot item",
+    "Faerik's text sends players to the Broken Skull trolls (gunthak, expansion 5 in the zone table)"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Nothing gives the Elven Medicine Bag (21987) he asks for, so the antidote and the charm can't be had. He also has no dialogue.",
+     "cites": [
+      "items:21987",
+      "content/quests/qey2hh1/Tarnic_McWillows.lua:4",
+      "content/quests/gfaydark/Faerik_Windrunner.pl:18",
+      "items:61004"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete this script together with content/quests/gfaydark/Faerik_Windrunner.pl.",
+     "file": "content/quests/qey2hh1/Tarnic_McWillows.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/Yiz_Pon",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "This is the first step of wiki:Hollow_Skull_Quest. The letter to Hyrill works, but Yiz spawns Paglan instead of the Splitpaw assassin, so the Hollow Skull can't be had and the Jeweled Skull can't be made.",
+   "verified": [
+    "Yiz_Pon (npc 12167) spawns: spawn2 26163",
+    "The keywords chain in his own text: hurry, assassin, message (Yiz_Pon.lua:4-14)",
+    "Torn Parchment 18010 is given and Hyrill_Pon (npc 9060, spawn2 13574) takes it: freportw/Hyrill_Pon.lua:11",
+    "Line 13 spawns npc 12182, Paglan, a L22 barbarian who drops Barbarian Head 12225 and item 7017",
+    "Hollow Skull 17013 is on no lootdrop and in no script; recipe 6785 needs it as container",
+    "No gnoll assassin exists in npc_types"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The assassin should be a level 15 gnoll that always drops the Hollow Skull (17013) and attacks Yiz. The script spawns Paglan (12182), an NPC of the Langseax quest, and the assassin isn't in the database. The skull has no source at all.",
+     "cites": [
+      "content/quests/qey2hh1/Yiz_Pon.lua:13",
+      "npc_types:12182",
+      "items:17013",
+      "tradeskill_recipe:6785",
+      "wiki:A_Splitpaw_assassin"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Through this, anyone who says \"message\" gets a Paglan, whose head (12225) belongs to the Langseax quest in Halas, without hunting him with Frostbite.",
+     "cites": [
+      "content/quests/qey2hh1/Yiz_Pon.lua:13",
+      "lootdrop_entries:88922/12225",
+      "content/quests/halas/Renth_McLanis.lua:59"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Yiz stands still. On the wiki he wanders to the North Karana zone line and pauses at -568, -14726.",
+     "cites": [
+      "spawn2:26163",
+      "wiki:Yiz_Pon"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His dialogue and keywords differ from the wiki ([beasts], [skull], Hyrill), but his own text leads to the letter.",
+     "cites": [
+      "content/quests/qey2hh1/Yiz_Pon.lua:5",
+      "wiki:Hollow_Skull_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a_Splitpaw_assassin with the Hollow Skull as a sure drop. He copies Splitpaw_Commander (17035, gnoll warrior, level 15) with the Split Paw Clan faction list 19537. The wiki gives 375 hp and hits of 1-46; the copy has 790 hp and 5-30.",
+     "sql": "INSERT INTO loottable (name) VALUES ('a_Splitpaw_assassin'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('a_Splitpaw_assassin'); SET @ld = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 0, 1, 100); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 17013, 1, 0, 100); INSERT INTO npc_types (name, level, loottable_id, npc_faction_id, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'a_Splitpaw_assassin', 15, @lt, 19537, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 17035;"
+    },
+    {
+     "text": "Spawn the assassin instead of Paglan and let him attack Yiz. Replace ASSASSIN_ID with the npc_types id that the SQL above created. The spot is the one the script has now; the wiki gives 1067, -15394 without a height.",
+     "file": "content/quests/qey2hh1/Yiz_Pon.lua",
+     "code": "\t\te.other:SummonItem(18010);\n\t\tlocal assassin = eq.spawn2(ASSASSIN_ID,0,0,-15188.57,1270.43,68.72,218); -- a_Splitpaw_assassin\n\t\tassassin:AddToHateList(e.self,1);\n\t\te.self:Say(\"oh no, there he is!\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/a_wandering_spirit",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "WIKI_GAP",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who served Glaron or Tabien brings their pebble and is sent away. That works; the main path of the same NPC doesn't (see the zone issues).",
+   "verified": [
+    "a_wandering_spirit (npc 12083) spawns: spawn2 7972, grid 167 exists",
+    "Obsidian Pebble 1669 comes from Glaron_the_Wicked (npc 50015, spawn2 10044) for Marr's Promise 1675",
+    "Marble Pebble 1670 comes from Tabien_the_Goodly (npc 50033, spawn2 10086) for Woe 1676 and Envy 1677",
+    "Lines 35, 38 and 41 test both pebbles first, then each one, and need no faction",
+    "depop_with_timer keeps his respawn; other items are returned at line 44"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "With only the Marble Pebble he stays, while the other two failure branches make him leave.",
+     "cites": [
+      "content/quests/qey2hh1/a_wandering_spirit.lua:41",
+      "content/quests/qey2hh1/a_wandering_spirit.lua:40"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki doesn't mention the pebbles or this ending.",
+     "cites": [
+      "wiki:Shaman_Epic_Quest",
+      "items:1669",
+      "items:1670"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(W_Karana_Danin)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Innkeep Danin has no script and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Innkeep_Danin (npc 12102) spawns: spawn2 7996, chance 100, and is a merchant",
+    "No file for Danin in content/quests/qey2hh1 or global, and no script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn is npc 14075",
+    "Bag of Bread Loaves 1838 drops at 22% in runnyeye (17 NPCs, all spawn), as the wiki says",
+    "Era: the wiki dates Jarlen and the bread to spring 2001"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Innkeep Danin has no script: no dialogue, and the no-drop bread comes back without a reward.",
+     "cites": [
+      "npc_types:12102",
+      "spawn2:7996",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(W_Karana_Danin)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His other offer, [muffin supply], is missing too. The Full Muffin Crate (1839) it needs can't be made here; that is wiki:Muffin_Quests.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:1839"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Danin's script. Text, coin and factions are from the wiki. Unknown: the faction amounts (these are the wiki's for the North Karana muffin quest, which changes the same five) and the answers to [know] and [muffin supply]. Exp: the wiki says 1.5-2% at level 20 for Danin, about 20000, doubled because Character:ExpMultiplier is 0.5.",
+     "file": "content/quests/qey2hh1/Innkeep_Danin.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"I knew this would happen. Food is becoming so scarce that I'm starting to run out of stock. You wouldn't happen to [be a baker] yourself or maybe you [know] someone who bakes?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"There is a guy that lives in the plains to the south. I guess the plague hasn't hit that area too bad. Anyway, he's one heck of a baker and makes some quality bread. Go look him up and tell him you want a bag of bread loaves. He's one of those fellas that goes by the name of Meadowgreen.\");\n\telseif(e.message:findi(\"baker\")) then\n\t\te.self:Say(\"Well good! Maybe you can help me restock. If you are a baker, you could help me out by restocking my [muffin supply]. Or if you don't mind a little travel, you can pick up a [shipment of bread] for me.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"Thanks for running that errand for me, you are a life saver. I hate having to turn folks away like that. Here is your payment and you have my deepest thanks.\");\n\t\te.other:Ding();\n\t\te.other:Faction(291,2,0); -- Merchants of Qeynos\n\t\te.other:Faction(223,-1,0); -- Circle of Unseen Hands\n\t\te.other:Faction(219,1,0); -- Antonius Bayle\n\t\te.other:Faction(229,1,0); -- Coalition of Tradefolk\n\t\te.other:Faction(262,1,0); -- Guards of Qeynos\n\t\te.other:AddEXP(40000);\n\t\te.other:GiveCash(0,0,0,math.random(1,3));\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend",
+     "new": true
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(W_Karana_Rislarn)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Innkeep Rislarn only has a greeting and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Innkeep_Rislarn (npc 12103) spawns: spawn2 7997, chance 100, and is a merchant",
+    "Innkeep_Rislarn.lua has only an EVENT_SAY for hail, and no script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn is npc 14075",
+    "Bag of Bread Loaves 1838 drops at 22% in runnyeye (17 NPCs, all spawn), as the wiki says",
+    "Era: the wiki dates Jarlen and the bread to spring 2001"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Innkeep Rislarn's script only answers a hail, and says that he is fully stocked and the plague is over. No quest text and no hand-in: the no-drop bread comes back without a reward.",
+     "cites": [
+      "content/quests/qey2hh1/Innkeep_Rislarn.lua:3",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(W_Karana_Rislarn)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His other offer, [muffin supply], is missing too. The Full Muffin Crate (1839) it needs can't be made here; that is wiki:Muffin_Quests.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:1839"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Rislarn's script. Text, coin and factions are from the wiki. Unknown: the faction amounts (these are the wiki's for the North Karana muffin quest, which changes the same five) and the answers to [know] and [muffin supply]. Exp: the wiki says 1.5-2% at level 20 for Danin, about 20000, doubled because Character:ExpMultiplier is 0.5. Rislarn's own amount isn't given; this uses Danin's.",
+     "file": "content/quests/qey2hh1/Innkeep_Rislarn.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"I knew this would happen. Food is becoming so scarce that I'm starting to run out of stock. You wouldn't happen to [be a baker] yourself or maybe you [know] someone who bakes?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"There is a guy that lives in the plains to the south. I guess the plague hasn't hit that area too bad. Anyway, he's one heck of a baker and makes some quality bread. Go look him up and tell him you want a bag of bread loaves. He's one of those fellas that goes by the name of Meadowgreen.\");\n\telseif(e.message:findi(\"baker\")) then\n\t\te.self:Say(\"Well good! Maybe you can help me restock. If you are a baker, you could help me out by restocking my [muffin supply]. Or if you don't mind a little travel, you can pick up a [shipment of bread] for me.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"Thanks for running that errand for me, you are a life saver. I hate having to turn folks away like that. Here is your payment and you have my deepest thanks.\");\n\t\te.other:Ding();\n\t\te.other:Faction(291,2,0); -- Merchants of Qeynos\n\t\te.other:Faction(223,-1,0); -- Circle of Unseen Hands\n\t\te.other:Faction(219,1,0); -- Antonius Bayle\n\t\te.other:Faction(229,1,0); -- Coalition of Tradefolk\n\t\te.other:Faction(262,1,0); -- Guards of Qeynos\n\t\te.other:AddEXP(40000);\n\t\te.other:GiveCash(0,0,0,math.random(1,3));\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Faction",
+   "severity": "blocks",
+   "text": "Shaman epic (wiki:Shaman_Epic_Quest, in no audit part because it has no start zone): the wandering spirit gives the Shield of Falsehood (1679) and the Sparkling Gem (1668) only at kindly or better, but his faction list 3986 has no primary faction, so GetFaction is always 5 and he never gives them. Spirit_Sentinel in Emerald Jungle has the same gate and the same fault (list 11214), which also stops the later steps. Fix: UPDATE npc_faction SET primaryfaction = 404 WHERE id IN (3986, 11214); both lists are used only by these spirits.",
+   "cites": [
+    "content/quests/qey2hh1/a_wandering_spirit.lua:7",
+    "npc_faction:3986",
+    "npc_faction:11214",
+    "content/quests/emeraldjungle/Spirit_Sentinel.pl:39",
+    "server/zone/client.cpp:8175"
+   ]
+  }
+ ]
+}

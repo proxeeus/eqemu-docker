@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest audit</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--edge:rgba(11,11,11,.1);--track:#ececec;
+--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--extra:#257de0;--none:#9a9a9a;--accent:#1b64be;--code:#f3f3f3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--edge:rgba(255,255,255,.1);
+--track:#303030;--extra:#338ced;--none:#757575;--accent:#84b9f3;--code:#242424}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0}
+.sub{color:var(--ink2);margin:2px 0 18px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:8px}
+.over{padding:16px 18px;margin-bottom:16px}
+.big{font-size:28px;font-weight:600;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;margin-bottom:14px}
+.row small{color:var(--ink2);display:block}
+.bar{display:flex;gap:2px;height:10px;border-radius:4px;overflow:hidden;background:var(--track)}
+.bar i{display:block;min-width:2px}
+.over .bar{height:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend button,.tabs button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+.legend button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.st{white-space:nowrap}.st b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;color:#fff;font-size:11px;margin-right:6px;vertical-align:-2px}
+.bars{position:sticky;top:0;z-index:2;background:var(--page);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+input[type=search]{flex:1 1 220px}
+label.tick{display:flex;gap:6px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;color:var(--ink2);font-size:12px;cursor:pointer;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--code)}
+td .bar{min-width:180px}
+a,.link{color:var(--accent)}
+.link{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+details.q{border-bottom:1px solid var(--line)}details.q:last-child{border:0}
+details.q>summary{list-style:none;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 14px}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary:hover{background:var(--code)}
+.q .meta{color:var(--ink2);font-size:12px}
+.body{padding:2px 14px 16px;max-width:980px}
+.body h3{font-size:13px;margin:14px 0 4px}.body ul,.body ol{margin:0;padding-left:20px}.body li{margin:3px 0;overflow-wrap:anywhere}
+code,pre{font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--code);border-radius:4px}code{padding:1px 4px}
+pre{padding:8px 10px;overflow:auto;margin:6px 0;max-height:360px}
+.done{opacity:.55;text-decoration:line-through}
+.empty{padding:32px;text-align:center;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){details.q>summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Quest audit</h1>
+<p class="sub" id="sub"></p>
+<section class="card over" id="over" aria-label="Overall result"></section>
+<div class="bars">
+  <div class="tabs"><button data-v="zones">Zones</button> <button data-v="quests">Quests</button> <button data-v="findings">Findings</button></div>
+  <input type="search" id="f-text" placeholder="Search name, id, file, item…" aria-label="Search">
+  <select id="f-zone" aria-label="Zone"></select>
+  <select id="f-era" aria-label="Era"></select>
+  <select id="f-cat" aria-label="Issue category"></select>
+  <select id="f-sev" aria-label="Severity"><option value="">Any severity</option><option value="blocks">Blocks</option><option value="degrades">Degrades</option><option value="cosmetic">Cosmetic</option></select>
+  <label class="tick"><input type="checkbox" id="f-open"> Hide fixed</label>
+  <button class="link" id="clear">Clear filters</button>
+</div>
+<div class="card" id="out" aria-live="polite"></div>
+</main>
+<script>
+const D = /*DATA*/null;
+const ST = {COMPLETE:["--good","✓","Complete"],PARTIAL:["--warn","!","Partial"],BROKEN:["--crit","✕","Broken"],MISSING:["--serious","?","Missing"],
+  WIKI_ONLY_UNVERIFIED:["--none","W","Wiki only, unverified"],REPO_ONLY_EXTRA:["--extra","+","Repo only, extra"]};
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S = {v:"zones",text:"",zone:"",era:"",cat:"",sev:"",open:false,status:"",sort:"era",dir:1};
+const Q = D.zones.flatMap(z => z.quests.map(q => ({...q, z:z.z, issues:q.issues||[], fixes:q.fixes||[], hay:JSON.stringify([q.id,q.tags,q.title,q.summary,q.issues,q.fixes,q.verified]).toLowerCase()})));
+const total = D.zones.reduce((a,z)=>a+z.total,0), left = total - Q.length;
+const tag = s => `<span class="st"><b style="background:var(${ST[s][0]})${s==="PARTIAL"?";color:#0b0b0b":""}">${ST[s][1]}</b>${ST[s][2]}</span>`;
+function bar(c, all){
+  const parts = D.statuses.filter(s=>c[s]).map(s=>`<i style="flex:${c[s]};background:var(${ST[s][0]})" title="${ST[s][2]}: ${c[s]}"></i>`).join("");
+  const rest = all - D.statuses.reduce((a,s)=>a+(c[s]||0),0);
+  return `<div class="bar" role="img" aria-label="${D.statuses.filter(s=>c[s]).map(s=>ST[s][2]+" "+c[s]).join(", ")||"not audited"}">${parts}${rest>0?`<i style="flex:${rest}" title="Not audited: ${rest}"></i>`:""}</div>`;
+}
+const count = qs => qs.reduce((c,q)=>(c[q.status]=(c[q.status]||0)+1,c),{});
+const openIssues = is => is.filter(i=>!i.fixed && i.severity!=="cosmetic").length;
+function hitIssue(i){return (!S.cat||i.category===S.cat)&&(!S.sev||i.severity===S.sev)&&(!S.open||!i.fixed)}
+function quests(){
+  const t = S.text.toLowerCase();
+  return Q.filter(q=>(!S.zone||q.z===S.zone)&&(!S.era||q.era===S.era)&&(!S.status||q.status===S.status)&&(!t||q.hay.includes(t)||q.z===t)
+    &&(!(S.cat||S.sev||S.open)||q.issues.some(hitIssue)));
+}
+function overview(){
+  const c = count(Q), done = D.zones.filter(z=>z.done===z.parts).length, all = D.zones.flatMap(z=>z.issues).concat(Q.flatMap(q=>q.issues)), fixed = all.filter(i=>i.fixed).length;
+  $("#sub").textContent = `Updated ${D.made}. Built from audit/results by tools/quest_audit/report.py render.`;
+  $("#over").innerHTML = `<div class="row"><div><div class="big">${Q.length} of ${total}</div><small>quests audited</small></div>
+    <div><div class="big">${done} of ${D.zones.length}</div><small>zones done</small></div>
+    <div><div class="big">${fixed} of ${all.length}</div><small>findings fixed</small></div></div>${bar(c,total)}
+    <div class="legend">${D.statuses.map(s=>`<button data-s="${s}" aria-pressed="${S.status===s}">${tag(s)} ${c[s]||0}</button>`).join("")}${left?`<span style="padding:4px 10px;color:var(--ink2)">Not audited ${left}</span>`:""}</div>`;
+}
+function zonesView(){
+  const t = S.text.toLowerCase(), filtered = S.status||S.cat||S.sev||S.open;
+  let rows = D.zones.map(z=>{
+    const qs = quests().filter(q=>q.z===z.z), all = Q.filter(q=>q.z===z.z);
+    return {z:z.z,name:z.name,era:z.era||"",total:z.total,c:count(filtered?qs:all),n:all.length,hits:qs.length,state:z.done===z.parts?"done":z.done?"in progress":"pending",
+      open:openIssues(z.issues)+all.reduce((a,q)=>a+openIssues(q.issues),0)};
+  }).filter(r=>(!S.zone||r.z===S.zone)&&(!S.era||r.era===S.era)&&(!t||r.z.includes(t)||r.name.toLowerCase().includes(t)||r.hits)&&(!filtered||r.hits));
+  const key = {z:r=>r.name,era:r=>String(D.eras.indexOf(r.era)+10)+r.name,total:r=>r.total,open:r=>r.open,state:r=>r.state}[S.sort];
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*S.dir});
+  const h = (k,l,n)=>`<th ${n?'class="n"':""} data-sort="${k}" tabindex="0" aria-sort="${S.sort===k?(S.dir>0?"ascending":"descending"):"none"}">${l}${S.sort===k?(S.dir>0?" ↑":" ↓"):""}</th>`;
+  return rows.length?`<div class="scroll"><table><thead><tr>${h("z","Zone")}${h("era","Era")}<th>Result</th>${h("total","Quests",1)}${h("open","Open defects",1)}${h("state","Audit")}<th>Report</th></tr></thead><tbody>${rows.map(r=>
+    `<tr class="go" data-zone="${r.z}"><td><button class="link">${esc(r.name)}</button> <span class="meta" style="color:var(--ink2)">${r.z}</span></td><td>${r.era}</td><td>${r.total?bar(r.c,filtered?r.hits:r.total):'<span style="color:var(--ink2)">no quests start here</span>'}</td><td class="n">${r.total}</td><td class="n">${r.open}</td><td>${r.state}</td><td>${r.state==="pending"?"":`<a href="reports/${r.z}.md">report</a>`}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No zone matches these filters.</p>`;
+}
+const cites = c => (c||[]).map(x=>`<code>${esc(x)}</code>`).join(" ");
+const issue = i => `<li class="${i.fixed?"done":""}"><b>${esc(i.category)}</b>, ${i.severity}: ${esc(i.text)} ${cites(i.cites)} <code title="python3 tools/quest_audit/report.py fixed ${i.fid}">${i.fid}</code></li>`;
+function questBody(q){
+  return `<div class="body"><p class="meta">${esc(q.id)} · ${esc([q.era].concat(q.tags||[]).filter(Boolean).join(", "))}</p>
+  <h3>Verified working</h3><ul>${(q.verified||[]).map(v=>`<li>${esc(v)}</li>`).join("")||"<li>Nothing</li>"}</ul>
+  ${q.issues.length?`<h3>Missing or broken</h3><ul>${q.issues.map(issue).join("")}</ul>`:""}
+  ${q.fixes.length?`<h3>Steps to full completion</h3><ol>${q.fixes.map(f=>`<li>${esc(f.text)}${f.file?` <code>${esc(f.file)}</code>`:""}${f.sql?`<pre>${esc(f.sql)}</pre>`:""}${f.code?`<pre>${esc(f.code)}</pre>`:""}</li>`).join("")}</ol>`:""}</div>`;
+}
+let shown = 150;
+function questsView(){
+  const qs = quests();
+  return qs.length?qs.slice(0,shown).map((q,k)=>`<details class="q" data-k="${esc(q.id)}"><summary>${tag(q.status)}<span><b>${esc(q.title)}</b> <span class="meta">${q.z}, confidence ${q.confidence.toLowerCase()}</span><br>${esc(q.summary)}</span></summary></details>`).join("")
+    +(qs.length>shown?`<p class="empty"><button class="link" id="more">Show more (${qs.length-shown} left)</button></p>`:""):`<p class="empty">No quest matches these filters.</p>`;
+}
+function findingsView(){
+  const t = S.text.toLowerCase(), rows = [];
+  for(const z of D.zones){ if(S.zone&&z.z!==S.zone||S.era&&z.era!==S.era) continue;
+    if(!S.status) for(const i of z.issues) rows.push({z:z.z,q:"(zone)",i}); }
+  for(const q of Q) if((!S.zone||q.z===S.zone)&&(!S.era||q.era===S.era)&&(!S.status||q.status===S.status)) for(const i of q.issues) rows.push({z:q.z,q:q.title,id:q.id,i});
+  const order = {blocks:0,degrades:1,cosmetic:2};
+  const r = rows.filter(x=>hitIssue(x.i)&&(!t||JSON.stringify([x.z,x.q,x.i]).toLowerCase().includes(t))).sort((a,b)=>order[a.i.severity]-order[b.i.severity]||a.z.localeCompare(b.z));
+  return r.length?`<div class="scroll"><table><thead><tr><th>Severity</th><th>Zone</th><th>Quest</th><th>Category</th><th>Finding</th><th>Id</th></tr></thead><tbody>${r.slice(0,shown*2).map(x=>
+    `<tr class="${x.i.fixed?"done":""}"><td>${x.i.severity}</td><td>${x.z}</td><td>${x.id?`<button class="link" data-open="${esc(x.id)}">${esc(x.q)}</button>`:x.q}</td><td>${esc(x.i.category)}</td><td style="min-width:320px">${esc(x.i.text)}</td><td><code>${x.i.fid}</code></td></tr>`).join("")}</tbody></table></div>${r.length>shown*2?`<p class="empty"><button class="link" id="more">Show more (${r.length-shown*2} left)</button></p>`:""}`:`<p class="empty">No finding matches these filters.</p>`;
+}
+function draw(){
+  overview();
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.v));
+  $("#out").innerHTML = {zones:zonesView,quests:questsView,findings:findingsView}[S.v]();
+  for(const [k,id] of [["zone","f-zone"],["era","f-era"],["cat","f-cat"],["sev","f-sev"]]) $("#"+id).value = S[k];
+  if($("#f-text").value!==S.text) $("#f-text").value = S.text;
+  $("#f-open").checked = S.open;
+  const h = new URLSearchParams(Object.entries(S).filter(([k,v])=>v&&!["sort","dir"].includes(k)).map(([k,v])=>[k,String(v)]));
+  history.replaceState(null,"","#"+h);
+}
+function set(o){Object.assign(S,o);shown=150;draw()}
+$("#f-zone").innerHTML = `<option value="">All zones</option>`+[...D.zones].sort((a,b)=>a.name.localeCompare(b.name)).map(z=>`<option value="${z.z}">${esc(z.name)}</option>`).join("");
+$("#f-era").innerHTML = `<option value="">All eras</option>`+D.eras.map(e=>`<option>${e}</option>`).join("");
+$("#f-cat").innerHTML = `<option value="">Any category</option>`+D.categories.map(e=>`<option>${esc(e)}</option>`).join("");
+$("#f-text").oninput = e=>set({text:e.target.value.trim()});
+for(const [k,id] of [["zone","f-zone"],["era","f-era"],["cat","f-cat"],["sev","f-sev"]]) $("#"+id).onchange = e=>set({[k]:e.target.value});
+$("#f-open").onchange = e=>set({open:e.target.checked});
+$("#clear").onclick = ()=>set({text:"",zone:"",era:"",cat:"",sev:"",open:false,status:""});
+document.querySelector(".tabs").onclick = e=>e.target.dataset.v&&set({v:e.target.dataset.v});
+$("#over").onclick = e=>{const b=e.target.closest("[data-s]");if(b) set({status:S.status===b.dataset.s?"":b.dataset.s,v:S.v==="zones"?"quests":S.v})};
+$("#out").addEventListener("click",e=>{
+  if(e.target.closest("a")) return;
+  const th=e.target.closest("[data-sort]"), tr=e.target.closest("[data-zone]"), op=e.target.closest("[data-open]");
+  if(e.target.id==="more"){shown+=300;draw()}
+  else if(th) set({sort:th.dataset.sort,dir:S.sort===th.dataset.sort?-S.dir:(["total","open"].includes(th.dataset.sort)?-1:1)});
+  else if(tr) set({zone:tr.dataset.zone,v:"quests"});
+  else if(op){set({v:"quests",text:op.dataset.open.toLowerCase(),zone:"",cat:"",sev:"",open:false});const d=$("details.q");if(d)d.open=true}
+});
+$("#out").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.sort) e.target.click()});
+$("#out").addEventListener("toggle",e=>{const d=e.target;if(d.open&&d.dataset.k&&!d.querySelector(".body")) d.insertAdjacentHTML("beforeend",questBody(Q.find(q=>q.id===d.dataset.k)))},true);
+for(const [k,v] of new URLSearchParams(location.hash.slice(1))) if(k in S) S[k] = k==="open"?v==="true":v;
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+{
+ "zone": "cabeast",
+ "part": 5,
+ "quests": [
+  {
+   "id": "wiki:Scaled_Mystic_Armor_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:timorous",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:kurn",
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:kaesora"
+   ],
+   "summary": "Five of the eight pieces can be earned; the Breastplate, Boots and Vambraces each need an item that nothing drops.",
+   "verified": [
+    "Shezlie (106012, spawn2 16128) and Zazlan (106013, spawn2 16129) spawn; every keyword follows from their own text",
+    "Gauntlets 4985, Greaves 4987, Helm 4990 (Shezlie) and Bracers 4988, Cloak 4991 (Zazlan): all parts have a working drop or recipe",
+    "Breastplate 4989, Boots 4984, Vambraces 4986: hand-ins are right, but 14777 and 14767 have no source of any kind, and 14763 is only in loot table 5773, which no NPC uses",
+    "Raider_Watchman (96006, 96031) and the goblin_spirit_callers spawn; their loottables 11187, 3566, 3567 lack the quest item",
+    "No frenzied gnawer exists in npc_types, but his loot table 5773 'A_Frenzied_Gnawer' does (lootdrops 23089 and 23091)",
+    "Reward stats match the wiki item pages; factions 445, 441, 440 go up"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Breastplate: Watchman's Spectacles (14777) have no source. The wiki has them on the Raider Watchman in Timorous Deep.",
+     "cites": [
+      "items:14777",
+      "loottable:11187",
+      "wiki:Watchman's_Spectacles"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Boots: Spirit Caller Beads (14767) have no source. The wiki has them on the goblin spirit callers.",
+     "cites": [
+      "items:14767",
+      "loottable:3566",
+      "loottable:3567",
+      "wiki:Spirit_Caller_Beads"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Vambraces: the frenzied gnawer of Kaesora, the only source of the Frenzied Gnawer Tail (14763), does not exist. His loot table 5773 is there with the tail, but no NPC uses it.",
+     "cites": [
+      "items:14763",
+      "wiki:A_Frenzied_Gnawer",
+      "loottable:5773",
+      "lootdrop_entries:23089/14763"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Shezlie keeps wrong or incomplete hand-ins such as gems and banded armor: her EVENT_ITEM has no return_items. Zazlan returns them.",
+     "cites": [
+      "content/quests/cabeast/Shezlie_Furscale.pl:62",
+      "content/quests/cabeast/Zazlan_Furscale.pl:63"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Zazlan says nothing when he gives the vambraces.",
+     "cites": [
+      "content/quests/cabeast/Zazlan_Furscale.pl:55"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the spectacles on both Raider Watchmen. The wiki only says rare; 19 is copied from the Exiled Iksar Head and Froglok Treated Planks of the same quests.",
+     "sql": "INSERT INTO lootdrop (name, min_expansion, max_expansion) VALUES ('Raider_Watchman_Spectacles', -1, -1); SET @d := LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 14777, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (11187, @d, 1, 1, 1, 19);"
+    },
+    {
+     "text": "Put the beads on the spirit callers of Warsliks Woods, Lake of Ill Omen and Firiona Vie. The wiki gives no rate; 19 is copied as above.",
+     "sql": "INSERT INTO lootdrop (name, min_expansion, max_expansion) VALUES ('Goblin_Spirit_Caller_Beads', -1, -1); SET @d := LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 14767, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3566, @d, 1, 1, 1, 19), (3567, @d, 1, 1, 1, 19);"
+    },
+    {
+     "text": "Create the frenzied gnawer from the gorged ravener 88069 (race 159, right factions). He gets the existing loot table 5773, where the tail drops at about 3.5% (half of a 7% roll); the wiki says always. Level 37 and warrior are from the wiki; hp and damage are those of Kaesora's level 37 guardian 88010. Id 88095 is free. The wiki places it at the back of the library by the stairs without coordinates: group 87088 (spawn2 20974 at -403, 135, shared with a spectral guardian) is a library spot picked here, and 50 is a chosen chance. Check the spot in game.",
+     "sql": "INSERT INTO npc_types (id, name, level, hp, mindmg, maxdmg, loottable_id, race, class, bodytype, gender, size, hp_regen_rate, mana_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 88095, 'a_frenzied_gnawer', 37, 2637, 19, 75, 5773, race, class, bodytype, gender, size, hp_regen_rate, mana_regen_rate, npc_faction_id, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 88069; UPDATE spawnentry SET chance = 50 WHERE spawngroupID = 87088 AND npcID = 88034; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (87088, 88095, 50);"
+    },
+    {
+     "text": "Return unused items at the end of Shezlie's EVENT_ITEM, after the helm block.",
+     "file": "content/quests/cabeast/Shezlie_Furscale.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Granite_Pebbles",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:swampofnohope"
+   ],
+   "summary": "Two Busted Froglok Slave Shackles give one Pile of Granite Pebbles, experience and the five factions.",
+   "verified": [
+    "The_Toilmaster (106066) spawns: spawn2 16205, grid 53",
+    "an_escaped_froglok 83345 and escaped_froglok_slave 83346 spawn in swampofnohope (group 242709) and always drop shackles 12660",
+    "2x 12660 -> 12689, The_Toilmaster.pl:21; factions 441, 440, 445, 442, 444 go up",
+    "Wrong items and wrong counts are returned, The_Toilmaster.pl:37"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The slaves spawn at 39 ordinary spawn points; no Froglok Escort event is needed as on the wiki.",
+     "cites": [
+      "spawnentry:242709/83345",
+      "wiki:Granite_Pebbles"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also pays 12 copper, and the Toilmaster walks grid 53 all day, not to the alcove at 8pm.",
+     "cites": [
+      "content/quests/cabeast/The_Toilmaster.pl:31",
+      "grid:106/53"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Shestar's_Scaled_Coif_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone"
+   ],
+   "summary": "The coif can be earned and forged, but three scales handed in without 5 gold coins are lost.",
+   "verified": [
+    "Trooper_Shestar (106069) spawns: spawn2 16208",
+    "Loose Scale 12466 drops in cabeast, cabwest and fieldofbone",
+    "3x 12466 + 5 gold -> Unfinished Coif 12468, Trooper_Shestar.pl:12",
+    "Recipe 8820: 12468 + 3x 12466 in a forge (type 17, two in cabeast) -> 12467, trivial 23; a failure gives 12468 back",
+    "12467: AC 4, head, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "check_handin runs before the gold check and removes the scales from the hand-in. With fewer than 5 gold coins (or the fee in platinum or silver) the player gets no coif and return_items has nothing left to return.",
+     "cites": [
+      "content/quests/cabeast/Trooper_Shestar.pl:12",
+      "content/plugins/check_handin.pl:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the gold first, so the scales stay in %itemcount and are returned when the fee is missing.",
+     "file": "content/quests/cabeast/Trooper_Shestar.pl",
+     "code": "  if($gold >= 5 && plugin::check_handin(\\%itemcount, 12466 => 3)) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:cabeast/War_Baron_Eator",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:chardok",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "Two hand-ins for the Mark of Clarity, part of the monk Shackle of Tynnonium quest, which the wiki marks as post-Velious; they can't be done here.",
+   "verified": [
+    "War_Baron_Eator (106080) spawns: spawn2 16219",
+    "Sarnak Hide 22919 (ground spawn 102) and Chokadai Scale 22918 (ground spawn 99) exist",
+    "Dark Grey Tome 18464 and Light Black Tome 18463 have no source",
+    "Mark of Clarity 7881 is used only by dreadlands/Veltar.pl:25 for the Shackle of Tynnonium 4199; the wiki page of 4199 says not classic"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The two tomes have no source, so neither hand-in can be completed. Remove lines 17 to 32, or leave them unused: they do no harm.",
+     "cites": [
+      "content/quests/cabeast/War_Baron_Eator.pl:17",
+      "content/quests/cabeast/War_Baron_Eator.pl:25",
+      "items:18464",
+      "items:18463"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The shackle also needs the Mark of Agility (7879), which has no source.",
+     "cites": [
+      "items:7879",
+      "content/quests/dreadlands/Veltar.pl:25",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Illweed_Parchment_Quest",
+   "status": "MISSING",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:lakeofillomen"
+   ],
+   "summary": "Kobl asks for four illweed reeds, but illweed can't be fished and he has no hand-in.",
+   "verified": [
+    "War_Historian_Kobl (106037) spawns: spawn2 16176",
+    "His script has only EVENT_SAY",
+    "Illweed 12389 and Illweed Parchment 12385 exist, without any source",
+    "fishing has no row for lakeofillomen (zone 85)",
+    "Not settled: the wiki calls the quest unsolved or broken, but quotes a player report that fishing and the reward worked"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Illweed (12389) is in no fishing, drop, forage or merchant table.",
+     "cites": [
+      "items:12389",
+      "content/quests/cabeast/War_Historian_Kobl.pl:12",
+      "wiki:Illweed_Parchment_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "There is no EVENT_ITEM: Kobl keeps the illweed and gives nothing.",
+     "cites": [
+      "content/quests/cabeast/War_Historian_Kobl.pl:13",
+      "items:12385"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The keywords only match with 'what' in front: saying 'unique writing materials' or 'illweed parchment', as shown in brackets, gets no answer.",
+     "cites": [
+      "content/quests/cabeast/War_Historian_Kobl.pl:5",
+      "content/quests/cabeast/War_Historian_Kobl.pl:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make illweed fishable in the Lake of Ill Omen. Skill and chance are unknown; these are the values that other zones' fish use.",
+     "sql": "INSERT INTO fishing (zoneid, Itemid, skill_level, chance, npc_id, npc_chance, min_expansion, max_expansion) VALUES (85, 12389, 50, 100, 0, 0, -1, -1);"
+    },
+    {
+     "text": "Add the hand-in. The five factions are from the wiki. The amounts are unknown: 2 each is copied from The_Toilmaster.pl. The wiki names no experience.",
+     "file": "content/quests/cabeast/War_Historian_Kobl.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 12389 => 4)) {\n    quest::summonitem(12385); # Illweed Parchment\n    quest::faction(440,2); # Cabilis Residents\n    quest::faction(442,2); # Crusaders of Greenmist\n    quest::faction(441,2); # Legion of Cabilis\n    quest::faction(445,2); # Scaled Mystics\n    quest::faction(444,2); # Swift Tails\n    quest::ding();\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Accept the bracketed keywords as they are written in the text.",
+     "file": "content/quests/cabeast/War_Historian_Kobl.pl",
+     "code": "if($text=~/unique writing materials/i){ ... }\nif($text=~/blood ink/i){ ... }\nif($text=~/illweed parchment/i){ ... }"
+    }
+   ]
+  },
+  {
+   "id": "repo:cabeast/Zreezas",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:kaesora"
+   ],
+   "summary": "A step of the Beastlord claw quests (Luclin); the hand-in works but leads nowhere, because Ixthal never spawns.",
+   "verified": [
+    "Zreezas (106119) spawns: spawn2 16258",
+    "Hidden Plans 48062 (citymist) and 48063 (kaesora) drop from a_corrupt_spiritualist",
+    "48062 + 48063 -> Lativ's Plans 48064, Zreezas.pl:14; only Elder_Patriarch_Ixthal.pl:45 takes it",
+    "The end reward, Claw of the Mature Patriarch 48049, is Beastlord only"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "He sends the player to Elder Patriarch Ixthal, who never spawns, so the plans have no use. Two of the three Symbols of Lativ also have no source. Remove the script, or leave it: it still gives 15000 experience for the two plans.",
+     "cites": [
+      "content/quests/cabeast/Zreezas.pl:17",
+      "content/quests/cabeast/Elder_Patriarch_Ixthal.pl:45",
+      "items:48049",
+      "items:48066",
+      "items:48067"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Blood_Ink",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:swampofnohope"
+   ],
+   "summary": "Only Kobl's dialogue exists; the wiki calls it always broken on live, and neither the ink nor the globules are in the item table.",
+   "verified": [
+    "War_Historian_Kobl (106037) spawns: spawn2 16176",
+    "He describes the quest at War_Historian_Kobl.pl:9 and has no EVENT_ITEM",
+    "items has no Blood Ink and no blood globule; the wiki names no reward"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The quest can't be done: its items and reward don't exist here, and the wiki doubts they ever did.",
+     "cites": [
+      "content/quests/cabeast/War_Historian_Kobl.pl:9",
+      "wiki:Blood_Ink"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'blood ink' gets no answer without 'what' in front.",
+     "cites": [
+      "content/quests/cabeast/War_Historian_Kobl.pl:8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the bracketed keywords as they are written in the text.",
+     "file": "content/quests/cabeast/War_Historian_Kobl.pl",
+     "code": "if($text=~/unique writing materials/i){ ... }\nif($text=~/blood ink/i){ ... }\nif($text=~/illweed parchment/i){ ... }"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

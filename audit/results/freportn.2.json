@@ -1,0 +1,490 @@
+{
+ "zone": "freportn",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Behead_the_Freeport_Militia",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction.",
+   "verified": [
+    "Jemoz_Lerkarson (8049) spawns: spawn2 13398; [true organizer] answers without a faction check, line 8",
+    "Captain_Hazran (9109) spawns in freportw: spawn2 13623; drops Human Head 12142 at 100% (lootdrop 89080)",
+    "Head 12142 -> one random scroll (Furor, Root, Center, Fear, Invigor, Healing), 5000 exp and faction: lines 38-47; all six items exist and clerics can use them",
+    "Wrong items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The head hand-in lowers Coalition of Tradefolk Underground (336) and never touches Dismal Rage. The wiki lists Dismal Rage (271) as the one that gets worse, and Jemoz's own faction row has Dismal Rage, not the Coalition.",
+     "cites": [
+      "content/quests/freportn/Jemoz_Lerkarson.lua:44",
+      "wiki:Behead_the_Freeport_Militia",
+      "npc_faction_entries:2342/271",
+      "faction_list:336"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki contradicts itself on the reward: its reward box lists level 34 cleric scrolls (Abundant Food, Atone, Word of Health), its walkthrough says a random low level spell. The script gives scrolls of level 5 to 14.",
+     "cites": [
+      "content/quests/freportn/Jemoz_Lerkarson.lua:40",
+      "wiki:Behead_the_Freeport_Militia"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 44: lower Dismal Rage instead of the Coalition. The wiki gives only the direction, so the amount is the one the script already uses.",
+     "file": "content/quests/freportn/Jemoz_Lerkarson.lua",
+     "code": "e.other:Faction(271,-10,0); -- Dismal Rage"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Corrupt_Guards_(Cleric_version)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction.",
+   "verified": [
+    "Jemoz_Lerkarson (8049) spawns: spawn2 13398",
+    "Dialogue leads from the greeting to the helm request: lines 4-22; it needs amiable, which a human cleric of either Marr starts with on Priests of Marr (362): race +50, deity +75 or +100",
+    "Damaged Militia Helm 13921 drops from 64 spawning guards, such as Guard_Kroon (9014) in freportw at 50%",
+    "Helm 13921 -> 5000 exp and faction only: lines 29-37",
+    "Wrong items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The helm gives no scroll and no heal. The wiki lists a random cleric spell scroll and a cast of minor healing, and the script's own text says 'Here is our thanks' while giving nothing.",
+     "cites": [
+      "content/quests/freportn/Jemoz_Lerkarson.lua:29",
+      "content/quests/freportn/Jemoz_Lerkarson.lua:30",
+      "wiki:Corrupt_Guards_(Cleric_version)"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The helm hand-in lowers Coalition of Tradefolk Underground (336) instead of Dismal Rage (271), which the wiki lists. Theron Rolius lowers Dismal Rage for the same helm.",
+     "cites": [
+      "content/quests/freportn/Jemoz_Lerkarson.lua:34",
+      "wiki:Corrupt_Guards_(Cleric_version)",
+      "content/quests/freportn/Theron_Rolius.lua:27",
+      "faction_list:271"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply to the helm is the one on the wiki page Behead the Freeport Militia, not the 'Excellent! You have begun to show your devotion' line of this page. Both lead to [true organizer].",
+     "cites": [
+      "content/quests/freportn/Jemoz_Lerkarson.lua:30",
+      "wiki:Corrupt_Guards_(Cleric_version)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the scroll and the heal after line 30. The wiki doesn't name the scrolls; this reuses the list of the head hand-in on line 40. The real list is unknown and needs a 2001 source.",
+     "file": "content/quests/freportn/Jemoz_Lerkarson.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(15560,15230,15219,15229,15222,15012));\ne.self:CastSpell(200,e.other:GetID()); -- Minor Healing"
+    },
+    {
+     "text": "Line 34: lower Dismal Rage instead of the Coalition. The wiki gives only the direction, so the amount is the one the script already uses.",
+     "file": "content/quests/freportn/Jemoz_Lerkarson.lua",
+     "code": "e.other:Faction(271,-10,0); -- Dismal Rage"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Palious_Jarten",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: 10 gold for a Cure Disease. The wiki has the NPC but not this service.",
+   "verified": [
+    "Palious_Jarten (8043) spawns: spawn2 13392",
+    "The greeting leads to [cure disease], which names the price: lines 2-5",
+    "10 gold -> casts Cure Disease (213) on the player: lines 12-14; change and items are returned: line 16",
+    "An NPC without enough mana set still casts: server/zone/spells.cpp:471-476"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page of the NPC lists no quest or service.",
+     "cites": [
+      "wiki:Palious_Jarten"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Plur_Etinu",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Three temple services (cure disease, cure poison, light healing) that all work; the wiki has no page for the NPC.",
+   "verified": [
+    "Plur_Etinu (8040) spawns: spawn2 13389",
+    "2x Zombie Skin 13074 -> Cure Disease 213: lines 16-19; drops from zombies in commons and ecommons",
+    "3x Bixie Stinger 14029 -> Cure Poison 203: lines 20-23; drops from bixies in commons and kithicor",
+    "10 gold -> Light Healing 17: lines 24-27",
+    "Wrong items and change are returned: line 29"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for 'zombie flesh', but takes Zombie Skin. An item called Zombie Flesh (16533) exists, though nothing gives or drops it here, so players can't bring the wrong one.",
+     "cites": [
+      "content/quests/freportn/Plur_Etinu.lua:7",
+      "content/quests/freportn/Plur_Etinu.lua:16",
+      "items:16533",
+      "items:13074"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The replies to the two cure hand-ins are marked as made up in the script.",
+     "cites": [
+      "content/quests/freportn/Plur_Etinu.lua:17",
+      "content/quests/freportn/Plur_Etinu.lua:21"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Name the item he takes, on line 7.",
+     "file": "content/quests/freportn/Plur_Etinu.lua",
+     "code": "e.self:Say(\"The affliction which has been cast upon you shall be purged from your body, but first I need two portions of zombie skin to perform the act.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Salinsa_Delfdosan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:sro"
+   ],
+   "summary": "Later era: Ordained newbie armor and mace for human clerics. All of it works. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "MED: the era rests on the wiki's 'not classic' notes on three of its parts; the wiki has no page for Salinsa",
+    "Salinsa_Delfdosan (8016) spawns: spawn2 13365; her text leads from the greeting to the kit 17259, the seven molds and the final mission",
+    "Recipes 10024-10030 use kit 17259 (10 slots) and match her lists; forge recipes 10031-10037 make 9865-9871",
+    "Every component was looked up and has a working source",
+    "Guard_Deisnak (22059) drops Torn Qeynos Newsletter 9931 at 100%; he shares spawn2 11073 in ecommons with two killable namesakes without it (33%)",
+    "Pristine Scarab Eye 9932 drops from sand scarabs in sro at 15%",
+    "9931 + 2x 9932 -> Mace of the Ordained 9937, 2000 exp and faction: lines 44-53; wrong items are returned: line 55"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks Pristine Scarab Eye, Giant Scarab Brain and Lion Mane 'not classic' and as parts of the newbie armor quests.",
+     "cites": [
+      "wiki:Pristine_Scarab_Eye",
+      "wiki:Giant_Scarab_Brain",
+      "wiki:Lion_Mane",
+      "content/quests/freportn/Salinsa_Delfdosan.lua:44"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest, delete this script.",
+     "file": "content/quests/freportn/Salinsa_Delfdosan.lua",
+     "code": "-- delete this file"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportn/Sentry_Andlin",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 1 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Andlin (8058) spawns: spawn2 13407; walks grid 10, which has 2 waypoints",
+    "Full Potion of Marr 12127 comes from Serna_Tasknon.lua:11",
+    "12127 -> 12128, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Andlin.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Boris",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 2 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Boris (8057) spawns: spawn2 13406",
+    "12128 comes from Sentry_Andlin.lua:12",
+    "12128 -> 12129, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Boris.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Gallius",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 3 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Gallius (8055) spawns: spawn2 13404",
+    "12129 comes from Sentry_Boris.lua:12",
+    "12129 -> 12130, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Gallius.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Janeal",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 4 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Janeal (8056) spawns: spawn2 13405",
+    "12130 comes from Sentry_Gallius.lua:12",
+    "12130 -> 12131, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Janeal.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Meighan",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 5 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Meighan (8054) spawns: spawn2 13403",
+    "12131 comes from Sentry_Janeal.lua:12",
+    "12131 -> 12132, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Meighan.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Theo",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 6 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Theo (8053) spawns: spawn2 13402; walks grid 9, which has 2 waypoints",
+    "12132 comes from Sentry_Meighan.lua:12",
+    "12132 -> 12133, 100 exp, faction 362 and 281 up, 330 down: lines 10-17",
+    "Wrong items are returned: line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Theo.lua:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sentry_Warren",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Step 7 of the sentry round in the wiki quest Sentry Xyrin Quest; it works. Only this step is judged here.",
+   "verified": [
+    "Sentry_Warren (8052) spawns: spawn2 13401; walks grid 8, which has 2 waypoints",
+    "12133 comes from Sentry_Theo.lua:12",
+    "12133 -> 12134, 100 exp, faction 362 and 281 up, 330 down: lines 12-19",
+    "Wrong items are returned: line 21",
+    "His reply sends the player to Sentry Xyrin and Styria; [Sisterhood of Erollisi] answers: line 4"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hits are +5, +5 and -10; the wiki shows 1 point each.",
+     "cites": [
+      "content/quests/freportn/Sentry_Warren.lua:16",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Serna_Tasknon",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "The return of the empty bottle, the last step of the wiki quest Sentry Xyrin Quest, works and gives a Divine Aura scroll. Only this step is judged here.",
+   "verified": [
+    "Serna_Tasknon (8038) spawns: spawn2 13387",
+    "Empty Potion of Marr 12135 comes from oot/Sentry_Xyrin.lua:21-23 for 12134; Sentry_Xyrin (69132) spawns: spawn2 224058",
+    "12135 -> Spell: Divine Aura 15207, 1000 exp, faction 362 and 281 up, 330 down: lines 39-46",
+    "Wrong items are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says to take the bottle back to the temple but names no reward for it; the script gives a Divine Aura scroll.",
+     "cites": [
+      "content/quests/freportn/Serna_Tasknon.lua:41",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportn/Sir_Artanis",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "WIKI_GAP",
+    "CROSS_ZONE:befallen",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "A quest from after this client: Sir Ariam's scroll and horse bridle from Befallen. Both hand-ins work, but the horse doesn't exist in this client.",
+   "verified": [
+    "Sir_Artanis (8074) spawns: spawn2 13423; walks grid 11, which has 2 waypoints",
+    "Scroll 18474 and bridle 31492 come from #Sir_Ariam_Arcanum (36091), spawned by the death of #a_skeletal_foreman in befallen",
+    "18474 -> 6400 exp, 6 silver 10 copper, faction: lines 23-32; the reply leads to 'befallen', line 5",
+    "31492 -> Bridle of Sir Ariam 31496, 6400 exp, faction: lines 13-22",
+    "Wrong items are returned: line 34",
+    "MED: what the client does when the bridle is clicked was not established"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Era evidence: both bridles cast spell 2867 Summon Horse. The client's spell data ends at id 2010 and mounts don't work, so the reward has no use here.",
+     "cites": [
+      "items:31496",
+      "items:31492",
+      "spells_new:2867",
+      "content/quests/freportn/Sir_Artanis.lua:15"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The 'received your summons' branch starts a later phylactery quest whose next steps ask for books from the Planes of Power. Nothing in the game tells the player to say it.",
+     "cites": [
+      "content/quests/freportn/Sir_Artanis.lua:2",
+      "content/quests/oot/Assistant_Jeyular.pl:27",
+      "content/quests/oot/Oracle_of_K-Arnon.pl:92"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Letter for the Oracle opens the text of another letter: its filename squqnote is Kamett's note to Duriek.",
+     "cites": [
+      "items:55274",
+      "content/quests/freportn/Sir_Artanis.lua:4"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest, delete this script (and the Befallen side, see repo:befallen/#Sir_Ariam_Arcanum).",
+     "file": "content/quests/freportn/Sir_Artanis.lua",
+     "code": "-- delete this file"
+    },
+    {
+     "text": "To keep the scroll hand-in only: delete lines 2 to 4 and 13 to 22, so line 5 starts the if and line 23 becomes the first check.",
+     "file": "content/quests/freportn/Sir_Artanis.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18474})) then"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

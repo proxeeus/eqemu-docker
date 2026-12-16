@@ -1,0 +1,732 @@
+{
+ "zone": "kael",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Necromancer_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned, but players below ally lose their items on a hand-in and the gloves text asks for one topaz instead of three.",
+   "verified": [
+    "Bjarorm_Mjlorn (npc 113186) spawns: spawn2 27997, chance 100; primary faction Kromzek 448, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 ToV piece + 3 gems) match the wiki checklist: 24926+25837, 24921+25807, 24923+25818, 24925+25841, 24927+25832, 24922+25816, 24924+25829, Bjarorm_Mjlorn.pl",
+    "The ToV pieces drop from 34 spawning NPCs in templeveeshan (lootdrops 80308, 80309)",
+    "All gems drop from spawning NPCs in velketor, sirens, cobaltscar or wakening",
+    "Reward stats match the wiki item pages; all ids are below 65535 and click spells below 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/kael/Bjarorm_Mjlorn.pl:124",
+      "content/quests/kael/Bjarorm_Mjlorn.pl:125"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The gloves text asks for \"a crushed topaz\", but the hand-in needs three, so a player who follows it is turned away without a hint.",
+     "cites": [
+      "content/quests/kael/Bjarorm_Mjlorn.pl:33",
+      "content/quests/kael/Bjarorm_Mjlorn.pl:89"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kromrif (419) is never raised. This wiki page lists no factions, but the pages of the sister armor quests in Kael do.",
+     "cites": [
+      "content/quests/kael/Bjarorm_Mjlorn.pl:53",
+      "wiki:Bard_Kael_Armor_Quests",
+      "npc_faction_entries:6003/419"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/kael/Bjarorm_Mjlorn.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Name three topazes in the gloves text.",
+     "file": "content/quests/kael/Bjarorm_Mjlorn.pl",
+     "code": "quest::say(\"For this fine pair of gloves you must seek out and return to me a pair of ancient silk gloves and three crushed topazes.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Family_Chest_Straps",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kedge"
+   ],
+   "summary": "The hand-in and reward work, but anything else given to Bjoskhua is lost.",
+   "verified": [
+    "Bjoskhua_Blackfist (npcs 113195, 113290) spawns: spawn2 27801, 40% of group 112030, respawn 28 min; he has no faction gate",
+    "Phinigel_Autropos (npc 64001) spawns: spawn2 8604; drops Kedge Backbone 20524 at 100% (loottable 10843)",
+    "20524 -> Flayed Coldain-Skin Leggings 25053, 150000 exp, Bjoskhua_Blackfist.pl:20-28; stats match the wiki",
+    "[study] -> clrakk -> chest straps -> contests of the fist all answer, lines 5-16"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/kael/Bjoskhua_Blackfist.pl:19",
+      "content/quests/kael/Bjoskhua_Blackfist.pl:30"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "No text leads from \"What is it you wish to study?\" to his brother Clrakk, so the player has to know the name. The wiki dialogue has the same gap.",
+     "cites": [
+      "content/quests/kael/Bjoskhua_Blackfist.pl:6",
+      "wiki:The_Family_Chest_Straps"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of EVENT_ITEM.",
+     "file": "content/quests/kael/Bjoskhua_Blackfist.pl",
+     "code": "  else {\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bard_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned, but players below ally lose their items on a hand-in and Kromrif faction is never raised.",
+   "verified": [
+    "Bygloirn_Omorden (npc 113183) spawns: spawn2 27994, chance 100; primary faction Kromzek 448, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 ToV piece + 3 gems) match the wiki checklist: 24905+25831, 24900+25814, 24902+25821, 24904+25838, 24906+25832, 24901+25825, 24903+25833, Bygloirn_Omorden.pl",
+    "The ToV pieces drop from 34 spawning NPCs in templeveeshan (lootdrops 80308, 80309)",
+    "All gems drop from spawning NPCs in velketor, sirens, cobaltscar or wakening",
+    "Reward stats match the wiki item pages; all ids are below 65535 and click spells below 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/kael/Bygloirn_Omorden.pl:128",
+      "content/quests/kael/Bygloirn_Omorden.pl:129"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.",
+     "cites": [
+      "content/quests/kael/Bygloirn_Omorden.pl:57",
+      "wiki:Bard_Kael_Armor_Quests",
+      "npc_faction_entries:6003/419"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/kael/Bygloirn_Omorden.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Add a Kromrif gain next to each of the seven 448 lines. The amount is not on the wiki; 20 is what the script uses for the other giant factions.",
+     "file": "content/quests/kael/Bygloirn_Omorden.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bvellos'_Bounty",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "Both bounties work, but the Giant Scalemail Tunic is missing from the paw rewards.",
+   "verified": [
+    "Captain_Bvellos (npc 113044) spawns: spawn2 27829, chance 100, grid 6 has 9 waypoints",
+    "Coldain Head 30081 -> 10pp 5gp, exp and the wiki's faction amounts (448 +40, 419 +10, 429 +10, 430 -20), lines 23-27 and 42-45",
+    "4 Icepaw Kobold's Paw 25301 -> 25077 or 25084, lines 28-32; 25301 drops from 22 spawning NPCs in velketor",
+    "Coldain Head drops from 160 spawning NPCs; wrong items are returned, line 39",
+    "The word 'mercenaries' in his hail text triggers the bounty text, line 17"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The paw reward picks only Silvery Mask 25077 or Antlered Mask 25084. The wiki also lists Giant Scalemail Tunic 25018.",
+     "cites": [
+      "content/quests/kael/Captain_Bvellos.pl:31",
+      "items:25018",
+      "wiki:Bvellos'_Bounty"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The militia text needs the words \"keep safe\" next to each other, so \"I will keep Kael safe\" gets no answer. The bounties don't depend on it.",
+     "cites": [
+      "content/quests/kael/Captain_Bvellos.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the tunic to the paw reward. The odds are not on the wiki; this makes them equal.",
+     "file": "content/quests/kael/Captain_Bvellos.pl",
+     "code": "quest::summonitem(quest::ChooseRandom(25077,25084,25018));"
+    },
+    {
+     "text": "Accept the wiki phrase.",
+     "file": "content/quests/kael/Captain_Bvellos.pl",
+     "code": "if ($text=~/keep.*safe/i) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Mask_of_War_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:necropolis"
+   ],
+   "summary": "The hand-in is scripted, but the Wurmscale Scroll can't be found because the Chetari Courier never spawns.",
+   "verified": [
+    "Captain_Bvellos (npc 113044) spawns: spawn2 27829; [work] and [proof] answer, lines 8-13",
+    "Wurmscale Scroll 1718 -> Mask of War 25024, line 33; stats match the wiki",
+    "1718 drops only from Chetari_Courier (npcs 123102, 123117), loottable 380 at 19%; no script gives it",
+    "Neither courier has a spawnentry row and no script spawns them",
+    "The wiki puts the courier at 25% on (608, -1325); that is spawn2 28589, group 122106, which holds only a_Chetari_worker"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Chetari_Courier is in no spawn group, so the only source of Wurmscale Scroll is missing.",
+     "cites": [
+      "npc_types:123102",
+      "npc_types:123117",
+      "spawnentry:122106/123102 absent",
+      "spawnentry:122106/123028"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says indifferent is not enough for this hand-in; the script has no check.",
+     "cites": [
+      "content/quests/kael/Captain_Bvellos.pl:33",
+      "wiki:Mask_of_War_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add both courier versions to the worker's spawn group at 25% in total, the place and chance from the wiki.",
+     "sql": "UPDATE spawnentry SET chance = 75 WHERE spawngroupID = 122106 AND npcID = 123028;\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (122106, 123102, 13), (122106, 123117, 12);"
+    },
+    {
+     "text": "Require amiable (4) or better for the scroll; below that it falls through to return_items.",
+     "file": "content/quests/kael/Captain_Bvellos.pl",
+     "code": "elsif ($faction <= 4 && plugin::check_handin(\\%itemcount, 1718 => 1)) {#Wurmscale Scroll"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Strife_to_the_Coldain",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "Both hand-ins give the right reward, but the wrong dragon faction drops and the faction requirement is missing.",
+   "verified": [
+    "Clrakk_Blackfist (npcs 113020, 113258) spawns: spawn2 27804, 40% of group 112033",
+    "Deaen_Greyforge (npc 116176) spawns: spawn2 26767 in eastwastes, at the wiki's location; loottable 88404 holds 25114 and 25115",
+    "Hand 25115 -> Mask of Malediction 25054, line 19; Legs 25114 -> Dark Spear of Venom 25051, line 26; as on the wiki",
+    "Wrong items are returned, line 35"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-ins lower Yelinak (436). The wiki says Claws of Veeshan (430), and the script's own comment says cov.",
+     "cites": [
+      "content/quests/kael/Clrakk_Blackfist.lua:24",
+      "content/quests/kael/Clrakk_Blackfist.lua:31",
+      "faction_list:430"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says amiable is not enough for the hand-in; the script has no check.",
+     "cites": [
+      "content/quests/kael/Clrakk_Blackfist.lua:19",
+      "content/quests/kael/Clrakk_Blackfist.lua:26",
+      "wiki:Strife_to_the_Coldain"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use Claws of Veeshan on lines 24 and 31.",
+     "file": "content/quests/kael/Clrakk_Blackfist.lua",
+     "code": "e.other:Faction(430, -20); --cov"
+    },
+    {
+     "text": "Require kindly (3) or better on both hand-ins; otherwise return_items on line 35 gives the piece back.",
+     "file": "content/quests/kael/Clrakk_Blackfist.lua",
+     "code": "if (e.other:GetFaction(e.self) <= 3 and item_lib.check_turn_in(e.trade, {item1 = 25115})) then\n...\nelseif (e.other:GetFaction(e.self) <= 3 and item_lib.check_turn_in(e.trade, {item1 = 25114})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Monk_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned, but players below ally lose their items on a hand-in and Kromrif faction is never raised.",
+   "verified": [
+    "Dagron_Stonecutter (npc 113188) spawns: spawn2 27999, chance 100; primary faction Kromzek 448, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 ToV piece + 3 gems) match the wiki checklist: 24919+25831, 24914+25814, 24916+25821, 24918+25838, 24920+25832, 24915+25825, 24917+25833, Dagron_Stonecutter.pl",
+    "The ToV pieces drop from 34 spawning NPCs in templeveeshan (lootdrops 80308, 80309)",
+    "All gems drop from spawning NPCs in velketor, sirens, cobaltscar or wakening",
+    "Reward stats match the wiki item pages; all ids are below 65535 and click spells below 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/kael/Dagron_Stonecutter.pl:120",
+      "content/quests/kael/Dagron_Stonecutter.pl:121"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.",
+     "cites": [
+      "content/quests/kael/Dagron_Stonecutter.pl:49",
+      "wiki:Monk_Kael_Armor_Quests",
+      "npc_faction_entries:6003/419"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The boots text asks for \"ancient tarnished boots\", but the hand-in takes Ancient Leather Boots 24917. The wiki quotes the same text.",
+     "cites": [
+      "content/quests/kael/Dagron_Stonecutter.pl:35",
+      "content/quests/kael/Dagron_Stonecutter.pl:105"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/kael/Dagron_Stonecutter.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Add a Kromrif gain next to each of the seven 448 lines. The amount is not on the wiki; 20 is what the script uses for the other giant factions.",
+     "file": "content/quests/kael/Dagron_Stonecutter.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Dragon_Heads",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:westwastes"
+   ],
+   "summary": "Both heads give the right reward at kindly or better, but amiable players are refused and lose the no-drop head.",
+   "verified": [
+    "Dlammaz_Stormslayer (npc 113191) spawns: spawn2 27806, 33% of group 112035; the other two in the group are killable giants",
+    "Great Dragon's Head 25119 -> Cloak of the Maelstrom 25023, line 40; Greater Dragon's Head 25118 -> Frostbringer 25022, line 46",
+    "25118 drops from 10 spawning dragons in westwastes; 25119 from Ionat (120017) and #Nintal (120041)",
+    "Factions 429, 448 better and 436, 405 worse as on the wiki, lines 57-60",
+    "All dialogue keywords follow from the text before them, lines 6-29"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below the faction gate the NPC says \"I will do nothing to aid the likes of you\" and keeps the head: that branch has no return_items.",
+     "cites": [
+      "content/quests/kael/Dlammaz_Stormslayer.pl:64",
+      "content/quests/kael/Dlammaz_Stormslayer.pl:65"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Talk and hand-in need kindly (3); the wiki says amiable is enough.",
+     "cites": [
+      "content/quests/kael/Dlammaz_Stormslayer.pl:5",
+      "content/quests/kael/Dlammaz_Stormslayer.pl:38",
+      "wiki:Dragon_Heads"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His primary faction is Kromzek (448); the wiki says King Tormax.",
+     "cites": [
+      "npc_faction:19957",
+      "wiki:Dlammaz_Stormslayer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch.",
+     "file": "content/quests/kael/Dlammaz_Stormslayer.pl",
+     "code": "  else {\n    quest::say(\"I will do nothing to aid the likes of you.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Accept amiable on lines 5 and 38.",
+     "file": "content/quests/kael/Dlammaz_Stormslayer.pl",
+     "code": "if ($faction <= 4) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wenglawks_The_Traitor",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:westwastes"
+   ],
+   "summary": "Works from start to finish, but the same letter is also handed out free by two newbie quest NPCs.",
+   "verified": [
+    "Fjokar_Frozenshard (npc 113153) spawns: spawn2 27961, chance 100",
+    "Shardwing_Courier (npc 120052) spawns: spawn2 30691 in westwastes, grid 12 has 3 waypoints; drops Sealed Letter 1717 at 100%",
+    "1717 (lore 'Sealed Letter to Wenglawks') -> Frozen Shard 25030 and 1107392 exp, line 33; stats match the wiki",
+    "Factions 448, 429 better and 405, 436 worse as on the wiki, lines 36-39",
+    "Wrong items are returned, line 45"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Letter 1717 is also given without any work by Tergon Brenclog and Larn Brugal and dropped by Eichvul, who should hand out other letters. Anyone Fjokar doesn't attack can trade it for 1.1 million exp. The fix belongs to those quests.",
+     "cites": [
+      "content/quests/akanon/Tergon_Brenclog.lua:14",
+      "content/quests/freportw/Larn_Brugal.lua:11",
+      "lootdrop_entries:1516/1717",
+      "wiki:Sealed_Letter"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Coldain_Books_of_Tactics",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "Brell's Divine Strategy works with all four rewards; the second book, War Tactics of the Frostreavers, neither drops nor is accepted.",
+   "verified": [
+    "Gkrean_Prophet_of_Tallon (npc 113155) spawns: spawn2 27963, 50% of group 112187",
+    "Brell's Divine Strategy 24987 drops at 3.5% from a_coldain_missionary (10 npcs, loottable 7131) in eastwastes",
+    "24987 -> one of 25037, 25038, 25039, 25042 and 50000 exp, line 20; the four rewards of the wiki",
+    "Factions 419, 448, 429 better and 430 worse as on the wiki, lines 16-19",
+    "[teach] -> 'teach me' -> [serve the Temple] answer, lines 4-7; wrong items are returned, line 23"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "War Tactics of the Frostreavers (24988) should give a Book of Tactics; the script doesn't take it.",
+     "cites": [
+      "content/quests/kael/Gkrean_Prophet_of_Tallon.lua:14",
+      "items:24988",
+      "wiki:Coldain_Books_of_Tactics"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "24988 has no source. The wiki says a coldain missionary in Eastern Wastes drops it.",
+     "cites": [
+      "items:24988",
+      "lootdrop_entries:28521/24988 absent",
+      "wiki:War_Tactics_of_the_Frostreavers"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the second book after line 20. The wiki confirms the item and factions; the amounts are those of the first book.",
+     "file": "content/quests/kael/Gkrean_Prophet_of_Tallon.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 24988})) then\n\te.self:Say(\"You are a brave little beast to gain this tome. Let me impart a bit of wisdom to you. Tactics must change - if you do not ever adapt to new surroundings, environments and rules, you will surely perish.\");\n\te.other:Faction(419, 30); --kromrif\n\te.other:Faction(448, 30); --kromzek\n\te.other:Faction(429, 30); --king tormax\n\te.other:Faction(430, -90); --CoV\n\te.other:QuestReward(e.self, 0,0,0,0,25038, 50000);"
+    },
+    {
+     "text": "Add the book to the missionaries' drop. Its chance is not on the wiki; this shares the existing roll equally.",
+     "sql": "UPDATE lootdrop_entries SET chance = 34 WHERE lootdrop_id = 28521 AND item_id = 24987;\nUPDATE lootdrop_entries SET chance = 33 WHERE lootdrop_id = 28521 AND item_id = 28072;\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (28521, 24988, 1, 0, 33);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gleed's_Bow",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide"
+   ],
+   "summary": "The tail gives the bow, but Gleed can never tell the player to fetch it, and the faction check and dragon faction are wrong.",
+   "verified": [
+    "Gleed_Dragonhunter (npcs 113127, 113234, 113373) spawns: spawn2 27921, 75% of group 112149",
+    "Vluudeen (npc 118157) spawns: spawn2 30971 in greatdivide, respawn 600 s, condition 1 is met; drops tail 25137 at 7%",
+    "25137 -> Bow of the Huntsman 25033 and 10000 exp, lines 25-31; 25033 matches the wiki item, 30512 is another bow",
+    "Dialogue works up to 'waste', lines 5-14; wrong items are returned, line 33",
+    "eq.Race is defined in neither server/zone nor content/lua_modules; Client:Race is, client_ext.lua:95"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The last step listens for \"hung the beasts\", a typo for \"hunt the beasts\", so the request for Vluudeen's tail is never given.",
+     "cites": [
+      "content/quests/kael/Gleed_Dragonhunter.lua:15"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Even with the typed typo the line fails: it calls eq.Race(), which doesn't exist.",
+     "cites": [
+      "content/quests/kael/Gleed_Dragonhunter.lua:16",
+      "content/lua_modules/client_ext.lua:95"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in lowers Yelinak (436). The wiki says Claws of Veeshan (430), and the script's own comment says cov.",
+     "cites": [
+      "content/quests/kael/Gleed_Dragonhunter.lua:30",
+      "faction_list:430"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for indifferent or better at the hand-in; the script checks faction only for talking.",
+     "cites": [
+      "content/quests/kael/Gleed_Dragonhunter.lua:25",
+      "content/quests/kael/Gleed_Dragonhunter.lua:4",
+      "wiki:Gleed's_Bow"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Vluudeen drops the tail at 7% every 10 minutes; the wiki says always, on a 3-day spawn.",
+     "cites": [
+      "loottable_entries:7170/28677",
+      "spawn2:30971",
+      "wiki:Vluudeen"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Fix the keyword and the race call on lines 15-16.",
+     "file": "content/quests/kael/Gleed_Dragonhunter.lua",
+     "code": "elseif (e.message:findi(\"hunt the beasts\")) then\n\te.self:Say(\"You will, little one? One such as yourself is a hunter? I did not know your kind had any skill in such things. In fact, I do not believe your kind could hunt a wurm, not without my wonderful bow. I will not simply hand it to a foolish \"..e.other:Race()..\". Hunt down some big game before you bother talking to me again. Perhaps if you bring me the tail of the elusive Vluudeen.\");"
+    },
+    {
+     "text": "Use Claws of Veeshan on line 30.",
+     "file": "content/quests/kael/Gleed_Dragonhunter.lua",
+     "code": "e.other:Faction(430, -30); --cov"
+    },
+    {
+     "text": "Require indifferent (5) or better on line 25; below that return_items gives the tail back.",
+     "file": "content/quests/kael/Gleed_Dragonhunter.lua",
+     "code": "if (e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 25137})) then -- Vluudeens Tail"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ranger_Kael_Armor_Quests",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned and wrong items come back.",
+   "verified": [
+    "Gragek_Mjlorkigar (npc 113190) spawns: spawn2 28001, chance 100; primary faction Kromzek 448, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 ToV piece + 3 gems) match the wiki checklist: 24912+25831, 24907+25814, 24909+25821, 24911+25838, 24913+25832, 24908+25825, 24910+25833, Gragek_Mjlorkigar.pl",
+    "The ToV pieces drop from 34 spawning NPCs in templeveeshan (lootdrops 80308, 80309)",
+    "All gems drop from spawning NPCs in velketor, sirens, cobaltscar or wakening",
+    "Reward stats match the wiki item pages; all ids are below 65535 and click spells below 2010",
+    "Items come back on a wrong hand-in and below ally, line 122"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He says \"These are not the pieces I need.\" after every hand-in, successful ones too, because the return code sits outside the if chain.",
+     "cites": [
+      "content/quests/kael/Gragek_Mjlorkigar.pl:122",
+      "content/quests/kael/Gragek_Mjlorkigar.pl:123"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracer text asks for an \"ancient tarnished chain wristguard\"; the item is Ancient Tarnished Chain Bracer 24911.",
+     "cites": [
+      "content/quests/kael/Gragek_Mjlorkigar.pl:29",
+      "items:24911"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kromrif (419) is never raised. This wiki page lists no factions, but the pages of the sister armor quests in Kael do.",
+     "cites": [
+      "content/quests/kael/Gragek_Mjlorkigar.pl:52",
+      "wiki:Monk_Kael_Armor_Quests",
+      "npc_faction_entries:6003/419"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the refusal in an else of the hand-in chain, as the sister scripts do, and return items without it below ally.",
+     "file": "content/quests/kael/Gragek_Mjlorkigar.pl",
+     "code": "    else {\n      plugin::return_items(\\%itemcount);\n      quest::say(\"These are not the pieces I need.\");\n    }\n  }\n  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Custom_Plate_Helms_-_Kael_Drakkel",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor",
+    "CROSS_ZONE:thurgadinb",
+    "CROSS_ZONE:necropolis"
+   ],
+   "summary": "All eight helms are exchanged correctly at kindly or better, but below that Korin keeps the helm without a word.",
+   "verified": [
+    "Grand_Armsmith_Korin (npc 113163) spawns: spawn2 27971, chance 100, at the wiki's location",
+    "25349->31520, 25433->31524, 25370->31521, 25391->31523, 25384->31522, 30507->2610, 25194->2611, 26025->2612, lines 22-37",
+    "Every original helm can be obtained: five from the Kael armor quests, 30507 from Dain, 25194 from King Tormax, 26025 from Zlandicar",
+    "The custom helms have the stats of the originals and material 240, which the client maps to a helm per race (eqgame.exe.c:6171)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below kindly valid_turn_in stays true, so return_items is skipped: the helm, such as a Crown of the Kromzek Kings, is lost without a message.",
+     "cites": [
+      "content/quests/kael/Grand_Armsmith_Korin.lua:19",
+      "content/quests/kael/Grand_Armsmith_Korin.lua:21",
+      "content/quests/kael/Grand_Armsmith_Korin.lua:47"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Extra items given together with a helm are lost, because return_items runs only when no helm matched.",
+     "cites": [
+      "content/quests/kael/Grand_Armsmith_Korin.lua:47"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Start with false, set it true only on a match, and always return what is left.",
+     "file": "content/quests/kael/Grand_Armsmith_Korin.lua",
+     "code": "local valid_turn_in = false;\n\nif (e.other:GetFaction(e.self) <= 3) then --Kindly or lower\n\tlocal helms = {[25349]=31520,[25433]=31524,[25370]=31521,[25391]=31523,[25384]=31522,[30507]=2610,[25194]=2611,[26025]=2612};\n\tfor old, new in pairs(helms) do\n\t\tif (item_lib.check_turn_in(e.trade, {item1 = old})) then\n\t\t\te.other:SummonItem(new);\n\t\t\tvalid_turn_in = true;\n\t\t\tbreak;\n\t\tend\n\tend\n\tif (valid_turn_in) then\n\t\te.self:Say(\"Here you are \"..e.other:Race()..\" just as I promised. May it guard you well.\");\n\tend\nend\nitem_lib.return_items(e.self, e.other, e.trade);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Druid_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned, but players below ally lose their items on a hand-in and Kromrif faction is never raised.",
+   "verified": [
+    "Jaglorm_Ygorr (npc 113160) spawns: spawn2 27968, chance 100; primary faction Kromzek 448, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 ToV piece + 3 gems) match the wiki checklist: 24919+25841, 24914+25805, 24916+25815, 24918+25836, 24920+25840, 24915+25827, 24917+25838, Jaglorm_Ygorr.pl",
+    "The ToV pieces drop from 34 spawning NPCs in templeveeshan (lootdrops 80308, 80309)",
+    "All gems drop from spawning NPCs in velketor, sirens, cobaltscar or wakening",
+    "Reward stats match the wiki item pages; all ids are below 65535 and click spells below 2010"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop ToV piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/kael/Jaglorm_Ygorr.pl:120",
+      "content/quests/kael/Jaglorm_Ygorr.pl:121"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki lists Kromrif as better after each hand-in; the script never changes 419.",
+     "cites": [
+      "content/quests/kael/Jaglorm_Ygorr.pl:49",
+      "wiki:Druid_Kael_Armor_Quests",
+      "npc_faction_entries:6003/419"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/kael/Jaglorm_Ygorr.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Add a Kromrif gain next to each of the seven 448 lines. The amount is not on the wiki; 20 is what the script uses for the other giant factions.",
+     "file": "content/quests/kael/Jaglorm_Ygorr.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

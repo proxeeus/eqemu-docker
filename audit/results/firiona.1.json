@@ -1,0 +1,584 @@
+{
+ "zone": "firiona",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Brain_Bite_(Good)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:trakanon",
+    "CROSS_ZONE:karnor",
+    "CROSS_ZONE:citymist"
+   ],
+   "summary": "All gem, bottle and soul hand-ins work and give the scroll, but each bottle given to a skeleton switches off its only spawn point until the zone restarts, and the main faction reward goes to a faction no NPC uses.",
+   "verified": [
+    "Despondo (npc 84187) spawns: spawn2 19079; onyx 10027, star rose quartz 10021, peridot 10028 -> bottles 12962, 12964, 12963, Despondo.pl:33-46",
+    "Hampton: a_human_skeleton in trakanon, spawn2 24199, always up until someone hands in the bottle, 12962 -> 12965",
+    "Ryla: npc 102097 in karnor, spawn2 21010, 25%, 12964 -> 12967",
+    "Mardon: npcs 90167/90170 in citymist, spawn2 16935, 36%, 12963 -> 12966",
+    "12965 + 12966 + 12967 -> Scroll of Brain Bite 12968 (spell 752), Despondo.pl:48-51",
+    "Race NONE on the scroll doesn't stop scribing: rule Character:RestrictSpellScribing is false"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The three skeletons leave with quest::depop() after the bottle hand-in. Each has only one spawn point, and the call switches it off until the zone shuts down, so the next player finds no skeleton there. In karnor and citymist the other NPCs of that spawn point stay away too.",
+     "cites": [
+      "content/quests/trakanon/a_human_skeleton.pl:22",
+      "content/quests/karnor/a_human_skeleton.pl:22",
+      "content/quests/citymist/a_human_skeleton.pl:22",
+      "spawn2:24199",
+      "spawn2:21010",
+      "spawn2:16935",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The reward raises faction 1022 (Firiona Vie), which no spawned NPC uses. Despondo and the town use 248 (Inhabitants of Firiona Vie).",
+     "cites": [
+      "content/quests/firiona/Despondo.pl:52",
+      "faction_list:1022",
+      "npc_faction_entries:19233/248"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The hint with the three places only answers to 'where are their souls', which no text of Despondo mentions.",
+     "cites": [
+      "content/quests/firiona/Despondo.pl:26"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Hampton: replace quest::depop() on line 22, so that the spawn point comes back after its normal 10 minutes.",
+     "file": "content/quests/trakanon/a_human_skeleton.pl",
+     "code": "quest::depop_withtimer();"
+    },
+    {
+     "text": "Ryla: replace quest::depop() on line 22, so that the spawn point comes back after its normal 10 minutes.",
+     "file": "content/quests/karnor/a_human_skeleton.pl",
+     "code": "quest::depop_withtimer();"
+    },
+    {
+     "text": "Mardon: replace quest::depop() on line 22, so that the spawn point comes back after its normal 10 minutes.",
+     "file": "content/quests/citymist/a_human_skeleton.pl",
+     "code": "quest::depop_withtimer();"
+    },
+    {
+     "text": "Raise faction 248 instead of 1022.",
+     "file": "content/quests/firiona/Despondo.pl",
+     "code": "quest::faction(248,20);  # Inhabitants of Firiona Vie"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Good)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:dreadlands",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:karnor",
+    "CROSS_ZONE:trakanon",
+    "CROSS_ZONE:timorous"
+   ],
+   "summary": "The four components can be had and give the spell, but none of the five faction changes happen.",
+   "verified": [
+    "Marlyn_McMerin (npc 84192) spawns: spawn2 19084; 12942 + 12945 + 12944 + 12943 -> 12941 (spell 754), Marlyn_McMerin.pl:55-58",
+    "Clay 12942 drops from army behemoths in citymist, powder 12944 from yun shamans in trakanon, bone chips 12943 from #skeletal_warlord in karnor",
+    "Crushed Diamonds 12945: ground spawn 52 in timorous at the wiki's location",
+    "Other way: dufrenite 10073 -> gem_cutter_skeleton (spawn2 17227) -> 12946; recipe 9181 with pestle 12947 -> 12945, the diamond comes back on a failure",
+    "Pestle 12947 drops from spectral guardians in kaesora and spectral partisans in trakanon"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in changes no faction. The wiki has Firiona Vie, Emerald Warriors and Storm Guard better, Legion of Cabilis and Pirates of Gunthak worse.",
+     "cites": [
+      "content/quests/firiona/Marlyn_McMerin.pl:55",
+      "wiki:Cannibalize_II_(Good)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The scroll is named 'Spell: Cannibalize II' here and McMerin's Feast on the wiki. It teaches the same spell.",
+     "cites": [
+      "items:12941",
+      "wiki:McMerin's_Feast"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Marlyn's and the gem cutter's lines are improvised, as their comments say. They still lead to every component.",
+     "cites": [
+      "content/quests/firiona/Marlyn_McMerin.pl:33",
+      "content/quests/dreadlands/gem_cutter_skeleton.pl:22"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the faction changes next to the exp reward. The wiki gives only the directions; the amounts are those of Despondo in the same town.",
+     "file": "content/quests/firiona/Marlyn_McMerin.pl",
+     "code": "quest::faction(248,20);\nquest::faction(326,20);\nquest::faction(312,20);\nquest::faction(441,-60);\nquest::faction(313,-60);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Kwinn's_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "The pack, the four drops, the combine and the tail all work.",
+   "verified": [
+    "#Kwinn_the_Outlander (npc 84061) spawns: spawn2 18828, 100%, grid 38 with 12 waypoints",
+    "Keywords lead from hail to the Empty Pack 17038 (4 slots), #Kwinn_the_Outlander.pl:5-16",
+    "Mane 12824 drops in lakeofillomen, choppers 12825 in warslikswood, plume 12827 in overthere, fist 12826 in lakeofillomen",
+    "Recipe 8676 (no-fail) in 17038 -> Full Kwinn Pack 12828",
+    "12828 -> Mechanical Iksar Tail 12822 and 25000 exp, line 21-24; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki calls Kwinn a rare spawn. Here he is always up.",
+     "cites": [
+      "spawn2:18828",
+      "wiki:Kwinn's_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:firiona/#Realla_Segoan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:dreadlands",
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Start of Al'Kabor's Research (Ring of the Messenger). The whole chain works and the wiki doesn't have it.",
+   "verified": [
+    "#Realla_Segoan (npc 84161) spawns: spawn2 19053; [help collect the research notes] -> Research Binder 17088 (6 slots), line 23-25",
+    "Notes 6061 (dalnir), 6062 and 6063 (kaesora), 6064 and 6065 (citymist), 6066 (dreadlands) drop from spawned NPCs",
+    "Recipe 8675 (container 17088) -> Bound Research Notes 6067",
+    "Noilgin_Mindtune (npc 84162, spawn2 19054): 6067 -> 6069, Noilgin_Mindtune.pl:11-13",
+    "Lanivon_Baxer (npc 38064, spawn2 7575 in tox): 6069 -> Ring of the Messenger 1573 and 85000 exp, Lanivon_Baxer.pl:11-14"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for this quest; it only notes that Lanivon Baxer is there 'for a research quest'. When it was introduced couldn't be established. All its zones and items fit the client.",
+     "cites": [
+      "wiki:Lanivon_Baxer",
+      "wiki:Noilgin_Mindtune",
+      "content/quests/firiona/#Realla_Segoan.pl:24"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Shaman_Spells_(Good)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Each of the four scrolls gives one of the four reward scrolls at random.",
+   "verified": [
+    "Alex_McDarnin (npc 84173) spawns: spawn2 19065, at the wiki's location",
+    "Keywords lead from hail to the list of scrolls, Alex_McDarnin.pl:4-11",
+    "Cripple 19269, Spirit of Scale 19238, Talisman of Jasinth 19264, Cannibalize III 19272 are accepted and drop from spawned NPCs",
+    "Rewards 19267, 19271, 19274, 19266 are the wiki's four; spells 1571, 1584, 1587, 1573 are known to the client",
+    "Wrong items are returned, line 24"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:firiona/Alex_McDarnin",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The same hand-ins as the wiki quest Shaman Spells (Good), and they work.",
+   "verified": [
+    "Alex_McDarnin.pl:16-19 takes 19269, 19238, 19264 or 19272, the wiki's four scrolls",
+    "Line 21 gives one of 19267, 19271, 19274, 19266, the wiki's four rewards",
+    "Alex_McDarnin (npc 84173) spawns: spawn2 19065"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:firiona/Allaria_Sneakyfeet",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "First step of Rozzut's Whistler: she gives the plans, but the weapon can't be made, and the wiki marks it as not classic.",
+   "verified": [
+    "Allaria_Sneakyfeet (npc 84209) spawns: spawn2 19100, 50% with Fyrefly",
+    "'I am worthy' -> Rozzuts plans 18347, line 11-13; the text opens (books.name RozzPlan)",
+    "The plans ask for Frontier Ore 12880, Gem of Nimbleness 6552 and 500pp for Dapper Blackhammer (butcher)",
+    "The wiki pages of Rozzut's Whistler and Dapper Blackhammer carry the 'Not classic' notice; that is the only evidence for the era"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Frontier Ore 12880 has no source, so Rozzut's Whistler 6551 can't be obtained and the plans lead nowhere.",
+     "cites": [
+      "items:12880",
+      "content/quests/butcher/Dapper_Blackhammer.pl:14",
+      "wiki:Rozzut's_Whistler"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove content/quests/firiona/Allaria_Sneakyfeet.pl together with butcher/Dapper_Blackhammer.pl, or leave it as flavour text. To keep the quest, Frontier Ore needs a drop on the goblins of a mine; the plans don't name the zone."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudnint",
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:emeraldjungle",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:overthere",
+    "CROSS_ZONE:cabeast"
+   ],
+   "summary": "The tambourine can be earned, but the combine makes another quest's box, three coins lack their own sources, and the faction and exp rewards are missing.",
+   "verified": [
+    "Assistant_Buford (npc 84201) spawns: spawn2 19093; Star of Odus 10059 (sold in erudnint) -> Tin Box 17045 (6 slots), Assistant_Buford.pl:16-18",
+    "All six coins 12770, 12934, 12935, 12936, 12937, 12939 drop from a kly imprecator in dalnir at 2.6-2.9% each",
+    "12935 also drops from failed crypt raiders in kaesora, 12939 from Captain of the Guard in citymist",
+    "Recipe 8658 (no-fail) in 17045 -> 12829 -> Nostrolo Tambourine 12940, line 21-22",
+    "Item 12938 Full Coin Collection Box exists and has no source or use"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The combine makes Tin Box 12829 (lore 'property of Rinmark'), the box of the Cabilis monk quest, instead of the unused Full Coin Collection Box 12938. Master Niska gives 12829 to anyone who says 'personal courier', and it can be traded, so the coins can be skipped. Master Rinmark also accepts the coin box.",
+     "cites": [
+      "tradeskill_recipe_entries:111277",
+      "content/quests/firiona/Assistant_Buford.pl:21",
+      "content/quests/cabeast/Master_Niska.pl:24",
+      "content/quests/timorous/an_Iksar_master.pl:64",
+      "items:12938"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Three coins lack the source the wiki names: Torsis Ton 12770 can't be foraged in the Emerald Jungle, bloodgill goblins don't drop Veksar Gran 12936 and scorpikis scroungers don't drop Danak Gran 12937. Only the kly imprecators in Dalnir have them.",
+     "cites": [
+      "forage:62",
+      "lootdrop_entries:1340/12770",
+      "lootdrop_entries:1340/12936",
+      "lootdrop_entries:1340/12937",
+      "loottable:3744",
+      "loottable:6361",
+      "wiki:Ancient_Coin"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The final hand-in changes none of the wiki's five factions and gives no experience.",
+     "cites": [
+      "content/quests/firiona/Assistant_Buford.pl:21",
+      "wiki:Rare_Coins"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Buford says nothing when he takes the box and gives the tambourine.",
+     "cites": [
+      "content/quests/firiona/Assistant_Buford.pl:21"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the combine make the Full Coin Collection Box.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 12938 WHERE id = 111277 AND recipe_id = 8658 AND item_id = 12829;"
+    },
+    {
+     "text": "Take 12938, and add the wiki's line, the factions and exp. The wiki gives no amounts: the factions are those of Despondo in the same town, the exp is that of Marlyn McMerin.",
+     "file": "content/quests/firiona/Assistant_Buford.pl",
+     "code": "if (plugin::check_handin(\\%itemcount,12938=>1)) {\n  quest::emote(\"takes the box, reaches into a crate and grabs a tambourine to give you. 'Great!! Now, my collection is almost complete. Here is a gift. A composer accidently left behind a crate of these, perhaps it can be of some use to you.'\");\n  quest::summonitem(12940);\n  quest::exp(45000);\n  quest::faction(248,20);\n  quest::faction(326,20);\n  quest::faction(312,20);\n  quest::faction(441,-60);\n  quest::faction(313,-60);\n}"
+    },
+    {
+     "text": "Add the three sources. The wiki gives no rates ('Rarity?'): the 15% is that of the Ik Gran on Captain of the Guard (44% x 34%), and the forage weight equals the Emerald Orange. Adjust both if wanted.",
+     "sql": "INSERT INTO forage (zoneid, Itemid, level, chance) VALUES (94, 12770, 0, 100);\nINSERT INTO lootdrop (name) VALUES ('Veksar_Gran');\nSET @d = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 12936, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3744, @d, 1, 1, 1, 15);\nINSERT INTO lootdrop (name) VALUES ('Danak_Gran');\nSET @d = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 12937, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (6361, @d, 1, 1, 1, 15);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wizard_Spells_(Good)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Each of the four scrolls gives one of the four reward scrolls at random.",
+   "verified": [
+    "Barnal_Flamehand (npc 84172) spawns: spawn2 19064, at the wiki's location",
+    "'I will aid you in your duty' leads to the list of scrolls, Barnal_Flamehand.pl:5",
+    "19315, 19322, 19318, 19319 are accepted and drop from spawned NPCs",
+    "Rewards 19329, 19320, 19324, 19317 are the wiki's four; spells 1648, 1627, 1656, 1634 are known to the client",
+    "Wrong items are returned, line 22"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The text offers [aid me in my duty], but only 'aid you in your duty' gets an answer. Repeating the bracketed words does nothing.",
+     "cites": [
+      "content/quests/firiona/Barnal_Flamehand.pl:3",
+      "content/quests/firiona/Barnal_Flamehand.pl:5"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept both wordings.",
+     "file": "content/quests/firiona/Barnal_Flamehand.pl",
+     "code": "if($text=~/aid (you|me) in (your|my) duty/i){"
+    }
+   ]
+  },
+  {
+   "id": "repo:firiona/Barnal_Flamehand",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The same hand-ins as the wiki quest Wizard Spells (Good), and they work.",
+   "verified": [
+    "Barnal_Flamehand.pl:14-17 takes 19315, 19322, 19318 or 19319, the wiki's four scrolls",
+    "Line 19 gives one of 19329, 19320, 19324, 19317, the wiki's four rewards",
+    "Barnal_Flamehand (npc 84172) spawns: spawn2 19064"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Captain_Nealith's_Brother",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The note drops and gives the Glaive of Marltek, but the main faction reward goes to Kaladim Merchants and wrong items are lost.",
+   "verified": [
+    "Captain_Nealith (npc 84157) spawns: spawn2 19044; 'What about your sibling?' is answered, Captain_Nealith.pl:20",
+    "#a_drolvarg_scavenger (npc 84409): spawn2 19051 at the two tents, 34% of the group; it speaks the wiki's lines",
+    "Bloodsoaked Note 18076 drops 10% from it only and opens (books.name Marltek1)",
+    "18076 -> Glaive of Marltek 12978, 14pp and exp, line 47-57; its stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The comment says Inhabitants of Firiona Vie, but the id is 5027, Kaladim Merchants, which no NPC has. It should be 248.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:52",
+      "faction_list:5027",
+      "faction_list:248"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No return_items: any wrong item handed in is kept, no-drop items included.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:58"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The scavenger is up more often than on the wiki (34% against 2%) but drops the note 10% of the time (wiki: always on the NPC page, not every time on the quest page). The overall odds come out similar, though its death line always speaks of a note.",
+     "cites": [
+      "spawnentry:83216/84409",
+      "lootdrop_entries:89155/18076",
+      "wiki:A_drolvarg_scavenger"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reward is 14 platinum; the wiki says some gold.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:50",
+      "wiki:Captain_Nealith's_Brother"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the right faction.",
+     "file": "content/quests/firiona/Captain_Nealith.pl",
+     "code": "quest::faction(248,50); # +Inhabitants of Firiona Vie"
+    },
+    {
+     "text": "Return unused items at the end of EVENT_ITEM. It works with the changed canine hand-in of Drolvarg Teeth, which must use check_handin.",
+     "file": "content/quests/firiona/Captain_Nealith.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Drolvarg_Teeth",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "Four canines in four trade slots give the full reward, but canines handed in any other way are lost and one faction is missing.",
+   "verified": [
+    "Captain_Nealith (npc 84157) spawns: spawn2 19044; hail and 'join the defense' lead to the teeth, Captain_Nealith.pl:8-18",
+    "Canine 12977 drops from 47 spawned NPCs, in firiona among others",
+    "4 x 12977 -> 7 Elven Trail Mix 13155, 3g 12s 7c, exp, line 27-45",
+    "Factions 248, 312, 441, 313 change in the wiki's direction, line 41-44"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No return_items: everything else handed in is kept, no-drop items included. A single canine, a stack of canines in one trade slot (it counts as 1) or any wrong item is lost.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:27",
+      "content/quests/firiona/Captain_Nealith.pl:58",
+      "items:12977"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Emerald Warriors (326) is not raised.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:41",
+      "faction_list:326",
+      "wiki:Drolvarg_Teeth"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Nealith takes the canines one at a time and answers the first three with 'Good work'. Here he needs four at once and says all the lines together; his own text asks for four.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:27",
+      "wiki:Drolvarg_Teeth"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The exp is far above the wiki. 2847312 is 4% of a level 38 character's total, not 4% of that level: the level is 5.06 million wide, so it is 56% before the server's multipliers (0.5 and the zone's), on every hand-in and at any level.",
+     "cites": [
+      "content/quests/firiona/Captain_Nealith.pl:45",
+      "server/zone/exp.cpp:1041",
+      "wiki:Drolvarg_Teeth"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin, which removes the canines from the list, raise faction 326 and return the rest at the end of EVENT_ITEM. For the 4% the comment wants, use exp 202500 (4% of 5062800) instead of 2847312.",
+     "file": "content/quests/firiona/Captain_Nealith.pl",
+     "code": "if (plugin::check_handin(\\%itemcount, 12977 => 4))\n{\n\t# keep the existing emotes, items, cash and factions, and add:\n\tquest::faction(326,1); # Emerald Warriors\n}\n# ... note hand-in unchanged ...\nplugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:firiona/Drake_Mountainstorm",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Step of the wiki quest The Bones of Darak Lightforge (Special Fire Emerald). It works, but any other item handed in is lost.",
+   "verified": [
+    "Drake_Mountainstorm (npc 84301) spawns: spawn2 25924",
+    "Ping Fuzzlecutter (freportw) and Brisha_Fyrestone.pl:5 lead the player to him",
+    "Fire Emerald 10033 (sold and dropped) -> Special Fire Emerald 10013, line 5-7",
+    "10013 is a component of recipe 8599 (Full Gem Bag 6710) in container 17512"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "quest::return_items doesn't exist, so the handler stops there: anything but a single fire emerald, also two at once, is kept although he says he has no need for it.",
+     "cites": [
+      "content/quests/firiona/Drake_Mountainstorm.pl:11",
+      "content/plugins/check_handin.pl:27"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Call the plugin function.",
+     "file": "content/quests/firiona/Drake_Mountainstorm.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Spells_(Good)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Each of the four scrolls gives one of the four reward scrolls at random.",
+   "verified": [
+    "Frist_Furtun (npc 84177) spawns: spawn2 19069, at the wiki's location",
+    "Keywords lead from hail to the list of scrolls, Frist_Furtun.lua:2-7",
+    "Death Pact 19203, Upheaval 19205 and 19233, Yaulp IV 19209, Reckoning 19212 are accepted and drop from spawned NPCs",
+    "Rewards 19210, 19224, 19420, 19206 are the wiki's four; spells 1721, 1538, 1726, 1520 are known to the client",
+    "Wrong items are returned, line 20"
+   ],
+   "issues": [],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Leftover debug shouts in the boat scripts reach every player in the zone: 'WATCHER FV SPAWN' and a French line with a swear word each time the Maiden's Voyage is called, and 'WATCHER SPAWNED' from the zoner. Remove the quest::shout lines.",
+   "cites": [
+    "content/quests/firiona/84401.pl:9",
+    "content/quests/firiona/84401.pl:17",
+    "content/quests/firiona/#ZonerToTimorous.pl:9",
+    "spawn2:225088"
+   ]
+  }
+ ]
+}

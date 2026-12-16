@@ -1,0 +1,216 @@
+{"zone": "neriakc", "part": 2,
+ "quests": [
+  {"id": "repo:neriakc/Medron_Y-Lask", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos"],
+   "summary": "Later era: the last step of Ulraz S`Lon's shadowknight shield. It works, but Medron keeps wrong items. Remove it together with Ulraz's line.",
+   "verified": [
+    "Medron_Y`Lask (npc 42014) spawns: spawn2 14742, chance 100",
+    "Frame 19571 comes from Ulraz_S-Lon.pl:46, whose text sends the player to Medron",
+    "Hides 16170 drop from a_basilisk_hatchling (25073, 25074) in nektulos, ~29%; both spawn",
+    "2x 16170 + 19571 -> Scaled Femur Shield 19610 (SHD, dark elf), 1000 exp, factions 236/370/334 up: lines 8-16",
+    "MED: the era rests on the shared kit and patterns, see repo:neriakc/Ulraz_S-Lon"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Wrong items are kept: no return_items in EVENT_ITEM. Handing the frame with a stack of two hides in one slot loses all of it.", "cites": ["content/quests/neriakc/Medron_Y-Lask.pl:7"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki page of Medron names no quest.", "cites": ["wiki:Medron_Y`Lask"]}],
+   "fixes": [
+    {"text": "To remove the quest, delete EVENT_ITEM (lines 7 to 17) and keep the greeting. To keep it, add the return after line 16.", "file": "content/quests/neriakc/Medron_Y-Lask.pl", "code": "plugin::return_items(\\%itemcount);"}]},
+
+  {"id": "wiki:Beta_Neutral", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too.",
+   "verified": [
+    "Mizr_N`Mar (npc 42011) spawns: spawn2 14739, chance 100",
+    "Exactly 50 gold -> item 10531: Mizr_N-Mar.pl:21-24. No faction call in that branch",
+    "Coins in a hand-in reach the script as $gold: server/zone/trilogy_zone.cpp:11853",
+    "Faction 344 Beta Neutral exists and is the primary faction of 61 NPCs",
+    "Rune lore names: 10530 Top, 10531 Middle, 10532 Bottom. 10532 has no source",
+    "Tarn_Visilin (6061), the wiki's cheaper way, has no Beta Neutral change either: Tarn_Visilin.lua:20-23"],
+   "issues": [
+    {"category": "Faction", "severity": "blocks", "text": "The 50 gold branch gives no Beta Neutral (344) faction, which is the whole reward of the quest.", "cites": ["content/quests/neriakc/Mizr_N-Mar.pl:21", "faction_list:344", "wiki:Beta_Neutral"]},
+    {"category": "Script", "severity": "degrades", "text": "Mizr gives the Middle rune 10531. The wiki says his is the Bottom one, 10532. Nothing else gives 10532, and Sultin needs all three for the Incandescent Mask.", "cites": ["content/quests/neriakc/Mizr_N-Mar.pl:23", "items:10531", "items:10532", "content/quests/soltemple/Sultin.pl:56", "wiki:Rune_of_Fortune"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "Mizr's shop also sells the Top rune 10530 at price 0. That rune belongs to Enynti in Mistmoore, and the wiki says Mizr's rune is a hand-in, not a shop item.", "cites": ["merchantlist:500615/6", "items:10530", "wiki:Incandescent_Mask_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "Wrong items and any other sum of coin are kept: EVENT_ITEM returns nothing.", "cites": ["content/quests/neriakc/Mizr_N-Mar.pl:18"]},
+    {"category": "Script", "severity": "cosmetic", "text": "His text never says that a rune costs 50 gold. Sultin and Madame Serena do.", "cites": ["content/quests/neriakc/Mizr_N-Mar.pl:11", "content/quests/soltemple/Sultin.pl:15"]}],
+   "fixes": [
+    {"text": "Give the Bottom rune and the faction. The wiki gives no amount; 10 is what the only other script that raises faction 344 uses (feerrott/#Roror.lua).", "file": "content/quests/neriakc/Mizr_N-Mar.pl", "code": "  if($gold == 50) {\n    quest::say(\"Ahhh - gold. Here is the rune you desire.\");\n    quest::summonitem(10532); # Rune of Fortune (Bottom)\n    quest::faction(344, 10); # Beta Neutral\n  }"},
+    {"text": "Add an else after the Tashania branch that gives back items and coin. Items go first, because return_items does nothing right after a payment.", "file": "content/quests/neriakc/Mizr_N-Mar.pl", "code": "  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"},
+    {"text": "Take the Top rune out of his shop.", "sql": "DELETE FROM merchantlist WHERE merchantid = 500615 AND slot = 6 AND item = 10530;"},
+    {"text": "The Middle rune 10531 then needs its own source: Madame Serena must give it instead of 10530.", "file": "content/quests/qeynos/Madame_Serena.lua", "code": "e.other:SummonItem(10531); -- Rune of Fortune (Middle)"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Dead_Shadowknight", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the tunic, all six faction changes and experience.",
+   "verified": [
+    "Tattered Note 18757 is a starting item for dark elf shadowknights in neriakb and neriakc: starting_items 90",
+    "The note opens its text: books NERShdGM01",
+    "Nezzka_Tolax (npc 42066) spawns: spawn2 14793, chance 100, next to the starting point",
+    "18757 -> Black Training Tunic 13586, 100 exp, factions 239 and 303 up, 278/275/245/1522 down: Nezzka_Tolax.pl:14-25",
+    "13586 matches the wiki item page",
+    "Wrong items are returned: line 28"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Typo in the greeting: 'teh ways'.", "cites": ["content/quests/neriakc/Nezzka_Tolax.pl:9"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "The Primordial Malice loss lands on a faction that no NPC has as its own. There is no used twin.", "cites": ["content/quests/neriakc/Nezzka_Tolax.pl:23", "faction_list:1522"]}],
+   "fixes": []},
+
+  {"id": "wiki:Fire_Beetle_Eyes", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:nektulos"],
+   "summary": "Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable.",
+   "verified": [
+    "Noxhil_V`Sek (npc 42041) spawns: spawn2 14768, chance 100; primary faction 239 The Dead",
+    "Hail -> [menial tasks] -> [collecting beetle eyes] -> Empty Box 17930 (10 slots)",
+    "Fire Beetle Eye 10307 drops from 42 NPCs, all of which spawn",
+    "Recipe 9153: 10x 10307 in container 17930 -> Box of Beetle Eyes 13389, can't fail",
+    "13389 -> Neriak Nectar 13021 or Rotgrub Rye 13022, 16 silver, 17150 exp, factions as on the wiki: lines 30-41",
+    "Wrong items are returned: line 56"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "No faction check. The wiki wants amiable or better, and at apprehensive Noxhil refuses with 'How dare you enter my presence?!'.", "cites": ["content/quests/neriakc/Noxhil_V-Sek.pl:21", "wiki:Fire_Beetle_Eyes"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The keyword is 'collecting beetle eyes', not 'collecting fire beetle eyes'. His own text gives it.", "cites": ["content/quests/neriakc/Noxhil_V-Sek.pl:19"]}],
+   "fixes": [
+    {"text": "Ask for amiable (4) or better before giving the box.", "file": "content/quests/neriakc/Noxhil_V-Sek.pl", "code": "\tif($text=~/collecting beetle eyes/i){\n\t\tif($faction <= 4){\n\t\t\tquest::say(\"Take this chest.  It has been fitted with a mold designed to hold ten beetle eyes.  We require them for further experiments.  Do not return until you fill the chest.\");\n\t\t\tquest::summonitem(17930);#Empty Box\n\t\t}\n\t\telse {\n\t\t\tquest::say(\"How dare you enter my presence?!  In the name of the Dead I should strike you down!\");\n\t\t}\n\t}"}]},
+
+  {"id": "wiki:Mammoth_Tusks_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:everfrost", "CROSS_ZONE:erudsxing"],
+   "summary": "Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used.",
+   "verified": [
+    "Noxhil_V`Sek (npc 42041) spawns: spawn2 14768; the Fire Beetle Eyes hand-in leads to [other components]",
+    "Mammoth Tusks 10124 drop from a_wooly_mammoth (30020, 30030, 30091) in everfrost at ~33% and a_bull_elephant in southkarana at ~25%",
+    "2x 10124 -> one of 15035, 15362, 15445, 28216, 17150 exp and factions: lines 42-55",
+    "Kerra Isle Beetle Eye 13997 drops from Kerra_Isle_beetle (98016) in erudsxing, which spawns",
+    "Empty Chest 17932 (4 slots, lore 'Kerra Isle Fire Beetle Box') exists, but no script, recipe or drop uses it",
+    "Not found: an item for the filled Kerra Isle chest. Beetle Eye Chest 13395 has the lore of Daedet Losaren's Temple of Thunder quest"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The Kerra Isle half is missing. The wiki has Noxhil give a chest to fill with Kerra Isle beetle eyes and take it together with one tusk. Here he asks for two tusks, with text marked as made up.", "cites": ["content/quests/neriakc/Noxhil_V-Sek.pl:26", "content/quests/neriakc/Noxhil_V-Sek.pl:42", "items:17932", "wiki:Mammoth_Tusks_Quest"]},
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "One reward in four is Lesser Summon Corpse. No class can learn spell 2213 here, and the client's spells end at id 2010.", "cites": ["content/quests/neriakc/Noxhil_V-Sek.pl:54", "items:28216", "spells_new:2213"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's one named reward, Engulfing Darkness, also a level 12 necromancer spell, is not in the list.", "cites": ["content/quests/neriakc/Noxhil_V-Sek.pl:54", "items:15355", "wiki:Mammoth_Tusks_Quest"]}],
+   "fixes": [
+    {"text": "Give the Kerra Isle chest on [other components]. Text from the wiki.", "file": "content/quests/neriakc/Noxhil_V-Sek.pl", "code": "\tif($text=~/other components/i){\n\t\tquest::say(\"Take this chest.  This one must be filled with Kerra Isle Beetle eyes.  Before you return the filled chest to me, be sure to also return with a wooly mammoth tusk.  Be quick about it....\");\n\t\tquest::summonitem(17932);#Empty Chest\n\t}"},
+    {"text": "Recipe for the chest: four eyes, since it has four slots. The original filled chest is not in the database, so this uses Box of Beetle Eyes 13389. That also lets the first quest's box count; make a new item instead to prevent it.", "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled, must_learn, quest) VALUES ('Kerra Isle Beetle Eye Box', 75, 0, 0, 1, 1, 'Noxhil V`Sek, Mammoth Tusks', 1, 0, 0); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17932, 0, 0, 0, 0, 1), (@r, 13997, 0, 0, 4, 0, 0), (@r, 13389, 1, 0, 0, 0, 0);"},
+    {"text": "Replace the tusk hand-in on lines 42 to 55 and put it before the box hand-in on line 30, which becomes an elsif, so the box is not taken for the first quest. Keep the faction and exp lines. Spell 15355 replaces 28216.", "file": "content/quests/neriakc/Noxhil_V-Sek.pl", "code": "\tif(plugin::check_handin(\\%itemcount, 10124 => 1, 13389 => 1)){#Mammoth Tusks, filled chest\n\t\tquest::say(\"Excellent work, young one!  You are sure to be an asset to our faction.  Let us see if we can help you on your journey to power.  I believe this can be of assistance to a young necromancer of the Dead.\");\n\t\tquest::faction(239, 5); #The Dead\n\t\tquest::faction(303, 5); #Queen Cristanos Thex\n\t\tquest::faction(278,-10); #King Naythox Thex\n\t\tquest::faction(275,-10); #Keepers of Art\n\t\tquest::faction(245,-10); #Eldritch Collective\n\t\tquest::faction(1522,-10); #Primordial Malice\n\t\tquest::exp(17150);\n\t\tquest::summonitem(quest::ChooseRandom(15035, 15362, 15445, 15355));\n\t}"}]},
+
+  {"id": "repo:neriakc/Pazin_Punox", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:soltemple", "CROSS_ZONE:sro"],
+   "summary": "Later era: the Vein Rot Sketch for later rogue poisons. It can't be done now, since the Burning Rapier can't be earned. Remove lines 8-14 and 17-20.",
+   "verified": [
+    "Pazin_Punox (npc 42073) spawns: spawn2 14801, chance 100",
+    "Burning Rapier 7041 + Lon's Head 9438 -> Vein Rot Sketch 24095: lines 17-20",
+    "Lon_the_Redeemed (80007) spawns in soltemple and drops the head at ~19%",
+    "Era: the sketch is only used by recipes 2928 (Withering Flesh 10272) and 2968 (Wasted Flesh 10273), whose poisons cast spells 2399 and 2400; the client's spells end at 2010",
+    "Same series as the sketches of Lobal Postugger, Expin and Ysanna MacGibbon, all judged later era",
+    "Wrong items are returned: line 24"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Burning Rapier can't be earned: Ortallius wants gems 12348 and 12349. The Case of Spirits for the first lacks Lendel's Grand Lager, and the Tiny Key for the second lacks Noresa's Sparkling Sapphire. That belongs to the wiki's Rogue Redemption.", "cites": ["items:7041", "content/quests/sro/Ortallius.lua:23", "items:12331", "items:12353", "wiki:Rogue_Redemption"]},
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The sketch's poisons cast spells this client doesn't have.", "cites": ["items:10272", "items:10273", "tradeskill_recipe:2928", "tradeskill_recipe:2968"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Nothing he says leads to 'dark assassin', the keyword that starts it.", "cites": ["content/quests/neriakc/Pazin_Punox.pl:8"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the 'dark assassin' and 'vexing you' replies (lines 8-14) and the hand-in (lines 17-20). Keep the hail, the tome hand-in and the item return.", "file": "content/quests/neriakc/Pazin_Punox.pl"}]},
+
+  {"id": "wiki:Guild_Summons_-_Priests_of_Innoruuk", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the tunic, all six faction changes and experience.",
+   "verified": [
+    "Tattered Note 18756 is a starting item for dark elf clerics in neriakb and neriakc: starting_items 89",
+    "The note opens its text: books NERCleGM01",
+    "Perrir_Zexus (npc 42081) spawns: spawn2 14809, chance 100, next to the starting point",
+    "18756 -> Crimson Training Tunic 13585, 100 exp, factions 340 and 278 up, 362/226/341/1522 down: Perrir_Zexus.pl:41-52",
+    "13585 matches the wiki item page",
+    "Wrong items are returned: line 53"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The Primordial Malice loss lands on a faction that no NPC has as its own. There is no used twin.", "cites": ["content/quests/neriakc/Perrir_Zexus.pl:50", "faction_list:1522"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakc/Qrixat_Du-voy", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:oot"],
+   "summary": "Later era: the Neriak start of 'Phylactery Will Get You Nowhere', whose later steps need the Planes of Power. He gives the letter. Remove the script.",
+   "verified": [
+    "Qrixat_Du`voy (npc 42090) spawns: spawn2 14715 at 50%, sharing the spot with a_rodent 42001",
+    "'received your summons' -> Letter for the Oracle 55274: lines 7-10",
+    "Oracle_of_K`Arnon (69044) spawns in oot and takes the letter: Oracle_of_K-Arnon.pl:92; Assistant_Jeyular (69087) spawns too",
+    "Era: Jeyular's steps ask for a book from the Planes of Power and for shadewood clips: Assistant_Jeyular.pl:33-39"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Nothing in the game tells the player to say 'received your summons', and Qrixat doesn't answer a hail.", "cites": ["content/quests/neriakc/Qrixat_Du-voy.pl:7"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Letter for the Oracle opens another letter's text: its filename squqnote is Kamett's note to Duriek.", "cites": ["items:55274"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the script. Sir Artanis in freportn gives the same letter, see repo:freportn/Sir_Artanis.", "file": "content/quests/neriakc/Qrixat_Du-voy.pl"}]},
+
+  {"id": "repo:neriakc/Sazan_K-Jartan", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:sro"],
+   "summary": "Later era: a poison against the Guktan frogloks. It can't be done, since this client never sees any of its items. Remove it.",
+   "verified": [
+    "Sazan_K`Jartan (npc 42076) spawns: spawn2 14804, chance 100",
+    "Era: every item of the quest (67001, 67002, 67003, 67007) has an id above 65535",
+    "67007 -> 67001: lines 41-45; 67007 has no source",
+    "No script takes 67003 or 67001, and no quest script exists for Grimpl or Ryoz",
+    "Only #Saeko_L-Vinec in sro continues the story"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The mortar 67002 and the note 67003 that he hands out never show up in this client.", "cites": ["content/quests/neriakc/Sazan_K-Jartan.pl:14", "content/quests/neriakc/Sazan_K-Jartan.pl:18", "server/zone/trilogy_client.cpp:8055"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Bubbling Concoction has no recipe or other source, so the hand-in can never happen.", "cites": ["items:67007", "content/quests/neriakc/Sazan_K-Jartan.pl:41"]}],
+   "fixes": [
+    {"text": "Later-era content: delete lines 9 to 27 and the hand-in on lines 41 to 45, and drop the [potent poison] sentence on line 6. Keep the other greetings, the combat lines and the item return.", "file": "content/quests/neriakc/Sazan_K-Jartan.pl"}]},
+
+  {"id": "repo:neriakc/Selzar_L-Crit", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos", "CROSS_ZONE:neriakb"],
+   "summary": "Later era: start of the Ebon Mask newbie armor line for rogues, and its rapier. The rapier works, the bow can't be done. Remove it.",
+   "verified": [
+    "Selzar_L`Crit (npc 42085) spawns: spawn2 14813, chance 100",
+    "[armor] gives note 2416, which Kanthu_M-Rekkor.pl:42 takes for the armor kit",
+    "19578 + 19577 + 13060 -> Scaled Bone Rapier 19608, 15000 exp: lines 26-30",
+    "The halfling bones drop from Leatherfoot halflings and the snake skin from a_tree_snake, all in nektulos, and those NPCs spawn",
+    "Era: Kanthu's armor for this line is made from Halfling Ulna and Halfling Foot Bones, which the wiki marks 'not classic'",
+    "Wrong items are returned: line 33"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the bones of this armor line are marked as not classic, and the wiki has no page for Selzar.", "cites": ["wiki:Halfling_Ulna", "wiki:Halfling_Foot_Bones", "content/quests/neriakc/Kanthu_M-Rekkor.pl:16"]},
+    {"category": "Script", "severity": "cosmetic", "text": "[bow] sends the player to Andara C'Luzz in Neriak Commons. Her script is in the neriaka folder, so it never runs.", "cites": ["content/quests/neriakc/Selzar_L-Crit.pl:18", "content/quests/neriaka/Andara_C-Luzz.pl:7", "spawn2:6734"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The request parchment is item 2416 'Note to Kanthuk', a letter of another quest (Wenglawks the Traitor).", "cites": ["content/quests/neriakc/Selzar_L-Crit.pl:12", "items:2416"]}],
+   "fixes": [
+    {"text": "Later-era content: delete EVENT_SAY (lines 6-23) and the bone hand-in (lines 26-30). Keep the tome hand-in and the item return. Remove Kanthu's and Andara's scripts with it.", "file": "content/quests/neriakc/Selzar_L-Crit.pl"}]},
+
+  {"id": "repo:neriakc/Talorial_D-Estalian", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos", "CROSS_ZONE:neriaka"],
+   "summary": "Later era: Unholy Silk newbie armor and the Writ of the Fallen for dark elf necromancers. All of it works. Remove it.",
+   "verified": [
+    "Talorial_D`Estalian (npc 42020) spawns: spawn2 14748, chance 100; Xon Quexill sends new necromancers to him",
+    "Box 17244 and patterns 22583, 22584, 22586-22589 and 22630 come from his keywords: lines 11-42",
+    "His lists match box recipes 8950-8962 and loom recipes 8951-8963, which can't fail; a loom stands in neriaka (object 84)",
+    "Every ingredient has a working drop or merchant",
+    "Binding 17243 + pages 22597-22600 -> Writ of the Fallen 22581: recipe 10004. The pages drop from An_Undead_Steward (25046) in nektulos, ~18% each",
+    "Era: the wiki marks Matted Halfling Hide, used in all seven pieces, and the tome page 'not classic'"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the main component and the tome page are marked as not classic, and the wiki has no page for Talorial.", "cites": ["wiki:Matted_Halfling_Hide", "wiki:Tome_Insert_Page_1", "tradeskill_recipe:8954"]}],
+   "fixes": [
+    {"text": "Later-era content: delete the script. Also cut 'Go bother Talorial for a while' from Xon_Quexill.pl:56.", "file": "content/quests/neriakc/Talorial_D-Estalian.pl"}]},
+
+  {"id": "repo:neriakc/Ulraz_S-Lon", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:nektulos", "CROSS_ZONE:neriakb"],
+   "summary": "Later era: start of the Lodge of the Dead newbie armor for shadowknights, with a sword and a shield. Sword, shield and the starting note all work. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "Ulraz_S`Lon (npc 42064) spawns: spawn2 14791, chance 100",
+    "19574 + 16197 + 19554 -> Rough Sword Blade 19572: line 24; all three drop in nektulos (25047, 25051, 25061)",
+    "Forge recipe 9748: 19572 + Sharpening Stone 12056 -> 19573; a failure gives the blade back",
+    "19573 -> Bone Hilted Long Sword 19607: line 35",
+    "4x Petrified Femur 19570 -> frame 19571: line 46; a_decaying_councilman (25061) drops it at ~29%. Medron Y`Lask finishes the shield",
+    "Note 18757 -> tunic 13586: line 58, the same reward as Nezzka Tolax gives",
+    "Wrong items are returned: line 73",
+    "MED: the era is inferred. The armor step hands out the same kit 17124 and patterns as Selzar's rogue line, whose bones the wiki marks 'not classic'"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Later era: the line is the twin of the Ebon Mask newbie armor, and the wiki page of Ulraz names no quest.", "cites": ["content/quests/neriakb/Krivn_S-Tai.pl:48", "content/quests/neriakc/Kanthu_M-Rekkor.pl:42", "wiki:Halfling_Ulna", "wiki:Ulraz_S`Lon"]}],
+   "fixes": [
+    {"text": "To remove the quest, delete EVENT_SAY (lines 1-21) and the hand-ins on lines 24-57. Keep the note, the tome hand-in and the item return. Remove Krivn_S-Tai.pl (neriakb) and Medron's hand-in with it.", "file": "content/quests/neriakc/Ulraz_S-Lon.pl"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Dead_Necromancer", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the robe, all six faction changes and experience.",
+   "verified": [
+    "Tattered Note 18758 is a starting item for dark elf necromancers in neriakb and neriakc: starting_items 91",
+    "The note opens its text: books NERNecGM01",
+    "Xon_Quexill (npc 42063) spawns: spawn2 14790, chance 100, next to the starting point",
+    "18758 -> Dark Stained Training Robe 13587, 100 exp, factions 239 and 303 up, 278/275/245/1522 down: Xon_Quexill.pl:55-66",
+    "13587 matches the wiki item page",
+    "Wrong items are returned: line 67"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The Primordial Malice loss lands on a faction that no NPC has as its own. There is no used twin.", "cites": ["content/quests/neriakc/Xon_Quexill.pl:64", "faction_list:1522"]}],
+   "fixes": []},
+
+  {"id": "repo:neriakc/Xon_Quexill", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["WIKI_GAP", "ERA_MISMATCH", "CROSS_ZONE:befallen"],
+   "summary": "Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridle hand-ins work, but the horse doesn't exist in this client.",
+   "verified": [
+    "Xon_Quexill (npc 42063) spawns: spawn2 14790, chance 100",
+    "Scroll 18474 and bridle 31492 come from #Sir_Ariam_Arcanum in befallen, see repo:befallen/#Sir_Ariam_Arcanum",
+    "18474 -> 6400 exp, 8 silver, faction: lines 31-42",
+    "31492 -> Bridle of Sir Ariam 31496, 6400 exp, faction: lines 43-54",
+    "MED: what the client does when the bridle is clicked was not established"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Era evidence: both bridles cast spell 2867 Summon Horse. The client's spells end at id 2010 and mounts don't work, so the reward has no use here.", "cites": ["items:31492", "items:31496", "spells_new:2867", "content/quests/neriakc/Xon_Quexill.pl:45"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Xon promises further instructions, but the only follow-up is Qrixat's later-era phylactery errand.", "cites": ["content/quests/neriakc/Xon_Quexill.pl:44", "content/quests/neriakc/Qrixat_Du-voy.pl:7"]}],
+   "fixes": [
+    {"text": "To remove the quest, delete the 'befallen' reply (lines 17-19) and the hand-ins on lines 31 to 54, so line 55 starts the if. Remove the Befallen side with it.", "file": "content/quests/neriakc/Xon_Quexill.pl", "code": "if(plugin::check_handin(\\%itemcount,18758 => 1)){ #Tattered Note"}]}
+ ],
+ "zone_issues": [
+  {"category": "Faction", "severity": "degrades", "text": "Mizr's step of the Coin of Tash quest raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs use 415 Temple of Solusek Ro. Change line 40 to quest::faction(415, 10).", "cites": ["content/quests/neriakc/Mizr_N-Mar.pl:40", "faction_list:5031", "faction_list:415"]}
+ ]}

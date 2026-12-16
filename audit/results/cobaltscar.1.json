@@ -1,0 +1,316 @@
+{
+ "zone": "cobaltscar",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Saucy_Salted_Seadragon_Steak",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:timorous"
+   ],
+   "summary": "The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instead of 2 and 1, and any other mix, the wiki's included, destroys the dragon meat.",
+   "verified": [
+    "Bloogy_Shellcracker 117050/117065 share spawn2 26266 (50/50), same script",
+    "Sea Dragon Meat 22813: 100% Faydedar 96363, 22.5% Kelorek`Dar 117073; script also takes Water Dragon Meat 22812 (40% Faydedar)",
+    "Saltwater Seaweed 19113: fishing rows 122 (oot) and 148 (timorous), skill 50",
+    "Fish Eggs 16498: recipes 7072 and 7073, trivial 135, Tackle Box 17048 and Skinning Knife 21565 obtainable",
+    "Meat + 1x 19113 + 2x 16498 -> 28514, Bloogy_Shellcracker.pl:11-16",
+    "Reward 28514 matches the wiki item page; factions 432 +30, 431 -60 match the wiki directions"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The counts are swapped: the script takes 1 Saltwater Seaweed and 2 Fish Eggs, the wiki 2 seaweed and 1 egg (confirmed there in 2018). The NPC names no counts, so the player can't tell.",
+     "cites": [
+      "content/quests/cobaltscar/Bloogy_Shellcracker.pl:11",
+      "content/quests/cobaltscar/Bloogy_Shellcracker.pl:6",
+      "wiki:Saucy_Salted_Seadragon_Steak"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The first check_handin removes the meat (22812 or 22813) from the item hash before the second one checks eggs and seaweed. If that one fails, the meat is neither rewarded nor returned. A player who follows the wiki loses it.",
+     "cites": [
+      "content/quests/cobaltscar/Bloogy_Shellcracker.pl:11",
+      "content/plugins/check_handin.pl:15"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script also takes Water Dragon Meat, which the wiki only has in the NPC text. The wiki also lists Lord Koi`Doken as a meat source and Butcherblock for the seaweed; neither is in the database. Other sources work.",
+     "cites": [
+      "wiki:Saucy_Salted_Seadragon_Steak",
+      "npc_types:124103",
+      "fishing:122"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the wiki's counts and check each complete combination in one call, so nothing is consumed unless everything matches.",
+     "file": "content/quests/cobaltscar/Bloogy_Shellcracker.pl",
+     "code": "if (plugin::check_handin(\\%itemcount, 22812 => 1, 16498 => 1, 19113 => 2) ||\n    plugin::check_handin(\\%itemcount, 22813 => 1, 16498 => 1, 19113 => 2)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lodizal_Shell_Shield_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:iceclad"
+   ],
+   "summary": "Shell plus 1000 platinum gives the shield, but the shell is lost when it is handed in with too little coin, and the wiki's faction minimum is not checked.",
+   "verified": [
+    "Bungre_Crawcrusher 117048 spawns: spawn2 26264",
+    "Dialogue chain hail -> race -> predators -> Lodizal -> price works; $race is exported as the race name",
+    "Section of Lodizal's Shell 22815: 50% from Lodizal 110099 (spawn2 31169, grid 50)",
+    "Cost check 1000000 copper = 10000 gold; coin is exported for EVENT_ITEM",
+    "Reward 22816 matches the wiki item page; factions 432 +30, 431 -60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "With the shell and less than 10000 gold, givecash runs first. It sets Stop_Return, so return_items returns nothing for 0.3 s and the shell (or any other item given with coin) is lost.",
+     "cites": [
+      "content/quests/cobaltscar/Bungre_Crawcrusher.pl:37",
+      "server/zone/client.cpp:3075",
+      "content/plugins/check_handin.pl:58"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs apprehensive or better. The script has no check, and a dubious player is not attacked, so he can still get the shield.",
+     "cites": [
+      "content/quests/cobaltscar/Bungre_Crawcrusher.pl:27",
+      "wiki:Lodizal_Shell_Shield_Quest",
+      "server/zone/aggro.cpp:331"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the faction gate and return the items before the coin. givecash is not affected by Stop_Return.",
+     "file": "content/quests/cobaltscar/Bungre_Crawcrusher.pl",
+     "code": "if ($faction <= 6 && $cash >= 1000000 && plugin::check_handin(\\%itemcount, 22815 => 1)) {\n  # reward block unchanged\n}\nelse {\n  plugin::return_items(\\%itemcount);\n  if ($cash) {\n    quest::say(\"Sorry stranger, but that is not enough to barter with.\");\n    quest::givecash($copper, $silver, $gold, $platinum);\n  }\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bulthar_Trunks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:sirens"
+   ],
+   "summary": "Both trunk hand-ins give their rewards, but the indifferent faction minimum is not checked.",
+   "verified": [
+    "Chief_Kalan 117051 spawns: spawn2 26270",
+    "Trunk 30067: 15.3% from a_bulthar 117009/117010/117016; two in separate slots -> random gem or jewellery, Chief_Kalan.pl:31",
+    "Herd Leaders Trunk 30068: 20% from #a_bulthar_herdleader 117015 (spawn2 26224) -> spear 22817, Chief_Kalan.pl:25",
+    "All 14 random reward ids exist and fit the client",
+    "Spear 22817 matches the wiki; its 2H piercing type uses the piercing skill for this client (zone/attack.cpp:88)",
+    "Factions 432 +30, 431 -60; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says the rewards need indifferent or better. The script has no check, and every player starts at apprehensive (base -50), so a new player is rewarded at once.",
+     "cites": [
+      "content/quests/cobaltscar/Chief_Kalan.pl:25",
+      "content/quests/cobaltscar/Chief_Kalan.pl:31",
+      "faction_list:432",
+      "wiki:Bulthar_Trunks"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The herd leader's trunk gets the text for normal trunks instead of the line about the herd leader being dead.",
+     "cites": [
+      "content/quests/cobaltscar/Chief_Kalan.pl:26",
+      "wiki:Bulthar_Trunks"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Normal bulthars also drop the herd leader's trunk 30068 (14.4%, about as often as their own). The quest page gives it to the herdleader only, so the spear is easier to get.",
+     "cites": [
+      "lootdrop_entries:14116/30068",
+      "wiki:Bulthar_Trunks"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The random list has Fire Emerald Ring 10049, Ruby and Star Ruby; the wiki lists Emerald Ring and neither gem.",
+     "cites": [
+      "content/quests/cobaltscar/Chief_Kalan.pl:35",
+      "wiki:Bulthar_Trunks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Gate only the two trunk hand-ins (tusks are accepted at dubious). Refused trunks come back through return_items.",
+     "file": "content/quests/cobaltscar/Chief_Kalan.pl",
+     "code": "elsif ($faction <= 5 && plugin::check_handin(\\%itemcount, 30068 => 1)) {\n  quest::say(\"With the Bulthar herd leader dead we can hope that they will move on to less occupied waters.\");\n  # rest unchanged\n}\nelsif ($faction <= 5 && plugin::check_handin(\\%itemcount, 30067 => 2)) {\n  # unchanged\n}"
+    },
+    {
+     "text": "Optional: leave the herd leader's trunk to the herdleader.",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 14116 AND item_id = 30068;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ulthork_Tusks_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "Four Ulthork Tusks give a random gem or piece of jewellery, as on the wiki.",
+   "verified": [
+    "Chief_Kalan 117051 spawns: spawn2 26270",
+    "Dialogue hail -> aid the warriors -> ulthork works",
+    "Ulthork Tusks 24874: 19% from 116066, 2-4% from ulthork hunters and warriors in eastwastes; also sirens",
+    "4x 24874 (not stackable, so 4 slots) -> one of 14 ids, Chief_Kalan.pl:18-23; the ids are the wiki's list",
+    "Factions 432 +30, 431 -60; wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No experience is given; the wiki log shows some.",
+     "cites": [
+      "content/quests/cobaltscar/Chief_Kalan.pl:18",
+      "wiki:Ulthork_Tusks_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a small exp reward; the amount is not on the wiki.",
+     "file": "content/quests/cobaltscar/Chief_Kalan.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crustacean_Shell_Armor_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Two Barracuda Livers give the Bladder of Acidic Ooze.",
+   "verified": [
+    "Qarrgy_Scallopgobbler 117047/117060 share spawn2 26263 (50/50), same script",
+    "Dialogue hail -> crustacean shell armor -> burning process works",
+    "Barracuda Liver 30059: 9.5% from a_coldwater_barracuda 117024-117027",
+    "2x 30059 (not stackable) -> 30060, Qarrgy_Scallopgobbler.pl:44-46; both items match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The hand-in text is made up; the real line is on the wiki page of Captain Nalot's rum quest.",
+     "cites": [
+      "content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl:45",
+      "wiki:Captain_Nalot's_Triple_Strength_Rum"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bladder has no use yet: its next step, Pythic Urson in Thurgadin, has no script. That belongs to Captain Nalot's Triple Strength Rum, not to this quest.",
+     "cites": [
+      "npc_types:115119",
+      "wiki:Captain_Nalot's_Triple_Strength_Rum"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the made-up emote with the one on the wiki page Captain_Nalot's_Triple_Strength_Rum (knife, livers, protective bladder).",
+     "file": "content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Emerald_Dragonscale_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "Emerald Dragon Scales, Ulthork Tusks and a Fine Plate Breastplate give the Emerald Dragonscale Tunic.",
+   "verified": [
+    "Qarrgy_Scallopgobbler 117047/117060: spawn2 26263",
+    "Dialogue hail -> other materials -> emerald dragon scales works",
+    "Emerald Dragon Scales 22823: 19% from Wuoshi 119112 (spawn2 30576)",
+    "Ulthork Tusks 24874 drop in eastwastes and sirens",
+    "Fine Plate Breastplate 21004: recipe 3740, mold 22028 and ore 10465 sold by Liln_Sedder 1112",
+    "22823+24874+21004 -> 11635, Qarrgy_Scallopgobbler.pl:30-35; stats match the wiki",
+    "Factions 432 +30, 431 -60; wrong items are returned"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Kelorek's_Scales",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:sirens"
+   ],
+   "summary": "The bracer can be obtained, but the script wants a warrior-only no-drop Fine Steel Bracer from frozenshadow instead of the crafted Fine Plate Bracer.",
+   "verified": [
+    "Qarrgy_Scallopgobbler 117047/117060: spawn2 26263",
+    "Sea Dragon Scales 22814: 22.5% from Kelorek`Dar 117073 (spawn2 31166)",
+    "Shell Necklace 28515: 1.19% from a_siren_enticer 125027/125028/125036, 0.84% from #a_siren_seductress 125038",
+    "Fine Steel Bracer 3509 does drop (3-4.4%, oozing_flesh and an_ancient_mummy, frozenshadow), so the hand-in can be finished",
+    "Fine Plate Bracer 21009: recipe 3994, trivial 168 as on the wiki, mold 22001 sold by Liln_Sedder 1112",
+    "Reward 11589 matches the wiki; factions 432 +30, 431 -60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in checks item 3509 Fine Steel Bracer (magic, lore, no drop, warrior only). The NPC asks for an unstained crafted bracer, which is Fine Plate Bracer 21009 as on the wiki; that one is handed back.",
+     "cites": [
+      "content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl:37",
+      "content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl:25",
+      "items:3509",
+      "items:21009",
+      "wiki:Kelorek's_Scales"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The quest page has the necklace on neriad weavers; here sirens drop it, which agrees with the wiki item page (siren enticer).",
+     "cites": [
+      "lootdrop_entries:1713/28515",
+      "wiki:Ornately_Runed_Shell_Necklace"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the Fine Plate Bracer.",
+     "file": "content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl",
+     "code": "elsif (plugin::check_handin(\\%itemcount, 22814 => 1, 28515 => 1, 21009 => 1)) {"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

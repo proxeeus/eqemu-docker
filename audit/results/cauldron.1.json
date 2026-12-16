@@ -1,0 +1,73 @@
+{
+ "zone": "cauldron",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Poison_Sales",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost.",
+   "verified": [
+    "Conium_Darkblade (npc 70002) spawns: spawn2 9868, where the wiki puts him",
+    "Hail offers [Wasp Poison] and that keyword gives the price, Conium_Darkblade.pl:6-12",
+    "Giant Wasp Venom Sac 13260 drops in gfaydark from npcs 54005, 54012, 54017 and 54031, 17 to 29%",
+    "3 x 13260 + 30 gold -> Regalis Poison 14032, line 22-25",
+    "Giant Wasp Venom 14024 exists and can also be brewed, recipe 2978",
+    "Wrong items are returned, line 32"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong reward: the script gives Regalis Poison (14032). The wiki and Conium's own words name Giant Wasp Venom, which is 14024.",
+     "cites": [
+      "content/quests/cauldron/Conium_Darkblade.pl:25",
+      "content/quests/cauldron/Conium_Darkblade.pl:10",
+      "items:14024",
+      "items:14032",
+      "wiki:Poison_Sales"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Coin is lost unless it is exactly 30 gold pieces. 3 platinum, or 2 platinum and 10 gold, is worth the same, but the player gets only the sacs back.",
+     "cites": [
+      "content/quests/cauldron/Conium_Darkblade.pl:22",
+      "content/quests/cauldron/Conium_Darkblade.pl:32"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience; the wiki says the player gains some.",
+     "cites": [
+      "content/quests/cauldron/Conium_Darkblade.pl:25",
+      "wiki:Poison_Sales"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the quest for Rogues from level 8. The script checks neither, and the poison is usable by all classes.",
+     "cites": [
+      "content/quests/cauldron/Conium_Darkblade.pl:22",
+      "items:14024",
+      "wiki:Poison_Sales"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 22-26 with the first block and line 32 with the second: accept 30 gold in any coins, give Giant Wasp Venom and experience, and hand coin back when it doesn't fit. The coin must come after return_items, which gives nothing back right after a payment. The experience amount is not in the wiki or the repository; 100 is a placeholder to set.",
+     "file": "content/quests/cauldron/Conium_Darkblade.pl",
+     "code": "  my $paid = $platinum * 1000 + $gold * 100 + $silver * 10 + $copper;\n  my $sold = 0;\n  if ($paid == 3000 && plugin::check_handin(\\%itemcount, 13260 => 3)) {\n    quest::emote(\"looks over his shoulder and then to and fro.\");\n    quest::say(\"Eh, you didn't get this from meh.\");\n    quest::summonitem(14024); # Giant Wasp Venom\n    quest::exp(100); # placeholder, set the amount\n    $sold = 1;\n  }\n\n  # replaces line 32\n  plugin::return_items(\\%itemcount);\n  if ($paid > 0 && !$sold) {\n    quest::givecash($copper, $silver, $gold, $platinum);\n  }"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

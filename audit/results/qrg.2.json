@@ -1,0 +1,102 @@
+{"zone": "qrg", "part": 2,
+ "quests": [
+  {"id": "repo:qrg/Lerian_Wyndrunner", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:jaggedpine", "CROSS_ZONE:tox", "CROSS_ZONE:southkarana"],
+   "summary": "Later era: five middle steps of the druid Armor of the Pine, which is finished in Jaggedpine Forest. None of the five hand-ins can be done. Remove the script.",
+   "verified": [
+    "Lerian_Wyndrunner (npc 3016) spawns: spawn2 6757, chance 100",
+    "Era: his parts 8865 and 8871 go to Cheyloh Greenwood in jaggedpine (#Cheyloh_Greenwood.pl:93 and :99); the client has no files for that zone",
+    "Line 31 needs 8766 and 8767 (no source) and 8765 (drops only from npc 181212, which never spawns)",
+    "Line 40 needs 8797 (no source) and 8799 (18 NPCs drop it, none spawns)",
+    "Lines 49, 58 and 67 need 8873, 8878, 8792 or 8866; 8873, 8878 and 8792 have no source, and recipe 5830 for 8866 needs 8792",
+    "Wrong items are returned, line 77"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "Later era: the armor is ordered and finished by Cheyloh Greenwood in Jaggedpine Forest, which the wiki marks not classic (released after Luclin).",
+     "cites": ["wiki:Jaggedpine_Forest", "content/quests/jaggedpine/#Cheyloh_Greenwood.pl:93", "content/quests/qrg/Lerian_Wyndrunner.lua:5"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Every hand-in needs at least one item without a source: Jaggedpine Sap, Dew of the Hatchling, Shark Rib, Shadowjade Moss, Shadowjade Fern Seeds or Shadowjade Fern Leaves.",
+     "cites": ["items:8766", "items:8767", "items:8797", "items:8792", "items:8873", "items:8878", "content/quests/qrg/Lerian_Wyndrunner.lua:31"]}
+   ],
+   "fixes": [
+    {"text": "Later-era content: delete this script, together with the Armor of the Pine scripts in jaggedpine. Nothing else uses it.", "file": "content/quests/qrg/Lerian_Wyndrunner.lua"}
+   ]},
+  {"id": "repo:qrg/Qaelin_Hailstorm", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: gives followers of Karana a Mark of Karana for cultural fletching. The client never sees the item, so it is useless here. Remove the script.",
+   "verified": [
+    "Qaelin_Hailstorm (npc 3042) spawns: spawn2 6793, chance 100; also a merchant, list 345092",
+    "Era: Mark of Karana 66172 has an id above 65535, and the wiki marks it 'not classic'",
+    "'need a mark' gives 66172 to deity 207 (Karana) only, lines 6 to 9; others get a refusal",
+    "The mark is only used in recipes 2298, 2300 and 2304, which also need items above 65535 (kit 66163)",
+    "Other items are returned, line 18"
+   ],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "The Trilogy client never sees item 66172: Qaelin says 'Here you go' and the player sees nothing arrive.",
+     "cites": ["content/quests/qrg/Qaelin_Hailstorm.lua:9", "items:66172", "server/zone/trilogy_client.cpp:8055", "wiki:Mark_of_Karana"]},
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "Three of the six goods in this shop are also above 65535 and invisible: Small Brick of Steel, Large Brick of Steel and Fletching of the Storm Lord.",
+     "cites": ["merchantlist:345092/1", "merchantlist:345092/5", "merchantlist:345092/6"]}
+   ],
+   "fixes": [
+    {"text": "Later-era content: delete this script. The shop can stay for its nocks (8050 to 8052).", "file": "content/quests/qrg/Qaelin_Hailstorm.lua"},
+    {"text": "Take the three invisible goods out of the shop.", "sql": "DELETE FROM merchantlist WHERE merchantid = 345092 AND item IN (66168, 66169, 66174);"}
+   ]},
+  {"id": "repo:qrg/Salmekia_Treherth", "status": "REPO_ONLY_EXTRA", "confidence": "MED",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeytoqrg", "CROSS_ZONE:blackburrow", "CROSS_ZONE:qcat"],
+   "summary": "Later era: Pine Druid newbie armor and the Pine Druid Scimitar. Both work in full, but the set is of the kind the wiki calls \"not classic\".",
+   "verified": [
+    "Salmekia_Treherth (npc 3037) spawns: spawn2 6788, chance 100",
+    "Curing Kit 17125 and patterns 19555 to 19561 come from the replies, lines 4 to 27; recipes 8464 to 8470 match the parts named",
+    "Parts: Silk Thread 16486 (recipe 5926), rat and bat parts in qeytoqrg, ruined gnoll leather 20119 and 20169 to 20174 in blackburrow, snake skin 19945 in qcat",
+    "a_bloodsaber_defiler (npc 3004, spawn2 6737) always drops head 20268 -> Rusty Pine Druid Scimitar 20258, line 40",
+    "20258 + Sharpening Stone 12056 in a forge -> 20259 (recipe 8471, trivial 23); 20259 + 13915 + 19945 -> Pine Druid Scimitar 20265, line 50",
+    "Factions 272, 302, 343 and 262 go up, 324 down; all exist. Wrong items are returned, line 61",
+    "MED: the era is inferred. The wiki page lists no quest; the same kit and patterns serve Tilkzog_Mournunder and Yuin_Starchaser, whose wiki pages say 'not classic'"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki lists no quest for this NPC and has no page for the Pine Druid pieces. It calls the newbie armor sets not classic.",
+     "cites": ["wiki:Salmekia_Treherth", "wiki:Pristine_Scarab_Eye", "wiki:Tilkzog_Mournunder", "wiki:Yuin_Starchaser"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "The line for the last hand-in is made up (the script says so) and lacks the player's name: 'be upon you !'.",
+     "cites": ["content/quests/qrg/Salmekia_Treherth.lua:51"]}
+   ],
+   "fixes": [
+    {"text": "For a strict 2001 server, delete this script but keep the NPC: this is a druid guildmaster and is on the wiki. If the armor sets are kept, nothing here needs a repair.", "file": "content/quests/qrg/Salmekia_Treherth.lua"}
+   ]},
+  {"id": "repo:qrg/Sivina_Lutewhisper", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "The Surefall Glade to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them.",
+   "verified": [
+    "Sivina_Lutewhisper (npc 3006) spawns: spawn2 6743, chance 100",
+    "'deliver to qeynos' gives Bardic Letter (Qeynos) 18150: line 10",
+    "Tralyn_Marsinger (npc 1132) spawns: spawn2 15079",
+    "18150 -> up to 6 gold, 100 exp and five factions: Tralyn_Marsinger.lua:13-23; his '(18150 or 18151)' is just 18150 in Lua, the letter she gives",
+    "The whole quest is judged under wiki:Going_Postal"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "She asks 'Will you [deliver] mail to [Qeynos] for me?', but the natural answer, 'I will deliver mail to Qeynos', hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Qeynos' alone get no reply.",
+     "cites": ["content/quests/qrg/Sivina_Lutewhisper.lua:4", "content/quests/qrg/Sivina_Lutewhisper.lua:7", "content/quests/qrg/Sivina_Lutewhisper.lua:8", "wiki:Going_Postal"]}
+   ],
+   "fixes": [
+    {"text": "Test for the delivery before 'mail': put this branch right after the hail branch and remove the old one on lines 8 to 10.",
+     "file": "content/quests/qrg/Sivina_Lutewhisper.lua",
+     "code": "elseif(e.message:findi(\"deliver\") or e.message:findi(\"qeynos\")) then\n\te.self:Say(\"Take this letter to Tralyn Marsinger in Qeynos.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18150);\nelseif(e.message:findi(\"mail\")) then"}
+   ]},
+  {"id": "wiki:Guild_Summons_-_Jaggedpine_Treefolk", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A new druid hands the starting note to Te'Anara and gets the tunic, faction and experience.",
+   "verified": [
+    "Te`Anara (npc 3035) spawns: spawn2 6786 at -441, -209, chance 100",
+    "Tattered Note 18713 is a starting item: starting_items 50, druid, human and half-elf, zone 3; druids of both races start there (start_zones 31, 32, 76, 77)",
+    "The note opens: its file druid01 is books 210, with the wiki's text",
+    "18713 -> Dried Grass Tunic* 13510 and 100 exp, Te-Anara.lua:31-40; the item matches the wiki (AC 2, chest, druid)",
+    "Factions 272, 302, 343 and 262 go up, 324 down, as on the wiki; 343 is the wiki's QRG Protected Animals and NPCs use it",
+    "Wrong items are returned, line 62"
+   ],
+   "issues": [], "fixes": []}
+ ],
+ "zone_issues": []}

@@ -1,0 +1,4522 @@
+{
+ "zone": "cabwest",
+ "long_name": "Cabilis West",
+ "zone_id": 82,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 7,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 7,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 4,
+  "scripts": 37,
+  "scripts_by_kind": {
+   "dialogue": 2,
+   "flavour": 20,
+   "gives_without_handin": 1,
+   "handin": 14
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Bone_Granite_Powder_Quest",
+   "bucket": "MATCHED",
+   "title": "Bone Granite Powder Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Bone_Granite_Powder_Quest",
+   "wiki_revision": 189330,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 3,
+   "min_level_text": "3",
+   "classes": "Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Jondin",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Bone Granite Powder",
+     "db_ids": [
+      12442
+     ],
+     "qty": 1
+    },
+    {
+     "name": "Forging Hammer",
+     "db_ids": [
+      6027
+     ],
+     "qty": 1
+    },
+    {
+     "name": "Pile of Granite Pebbles",
+     "db_ids": [
+      12689
+     ],
+     "qty": 1
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Kromdul Toothpick",
+     "db_ids": [
+      12443
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Brood of Kotiz",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      443
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Bone Chips",
+    "Forging Hammer",
+    "Pile of Granite Pebbles"
+   ],
+   "scripts": [
+    {
+     "path": "cabwest/Jondin.pl",
+     "npc": "Jondin",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12442,
+         "name": "Bone Granite Powder",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12443,
+         "name": "Kromdul Toothpick"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 28080,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed."
+   }
+  },
+  {
+   "id": "wiki:Fern_Flower_Collection",
+   "bucket": "MATCHED",
+   "title": "Fern Flower Collection",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Fern_Flower_Collection",
+   "wiki_revision": 346982,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "swampofnohope"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": "Any",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Haggle Baron Klok",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jondin",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man eating creeper",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man eating fern",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man Eating Plant",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man Eating Shrub",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man Eating Vine",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Fern Flower",
+     "db_ids": []
+    },
+    {
+     "name": "Fern Flower Pouch",
+     "db_ids": [
+      17025
+     ]
+    },
+    {
+     "name": "Full Fern Flower Pouch",
+     "db_ids": []
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Fern Flower Pouch",
+     "db_ids": [
+      17025
+     ]
+    },
+    {
+     "name": "Frogskin Shield",
+     "db_ids": [
+      9026
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Brood of Kotiz",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      443
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      441
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Fern Flower",
+    "Fern Flower Pouch",
+    "Frogskin Shield",
+    "Full Fern Flower Pouch"
+   ],
+   "scripts": [
+    {
+     "path": "cabwest/Jondin.pl",
+     "npc": "Jondin",
+     "dialogue_overlap": 0.86,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Jondin hands out the pouch, but the Fern Flower, the full pouch, the recipe and the hand-in don't exist."
+   }
+  },
+  {
+   "id": "wiki:Keeper_Rott's_Pages",
+   "bucket": "MATCHED",
+   "title": "Keeper Rott's Pages",
+   "match": {
+    "confidence": "low",
+    "reason": null
+   },
+   "wiki_page": "Keeper_Rott's_Pages",
+   "wiki_revision": 435065,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "warslikswood"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 18,
+   "min_level_text": "18+",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Goblin Soothsayer",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "lakeofillomen",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "droga",
+      "lakeofillomen",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Goblin Spirit Caller",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "firiona",
+      "lakeofillomen",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Keeper Rott",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "An Illegible Note",
+     "db_ids": [
+      12854,
+      12855,
+      12856,
+      12857
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "cabwest/Keeper_Rott.pl",
+     "npc": "Keeper Rott",
+     "dialogue_overlap": 0.73,
+     "handins": [
+      {
+       "line": 25,
+       "requires": [
+        {
+         "id": 12854,
+         "name": "Illegible Note",
+         "qty": 1
+        },
+        {
+         "id": 12855,
+         "name": "Illegible Note",
+         "qty": 1
+        },
+        {
+         "id": 12856,
+         "name": "Illegible Note",
+         "qty": 1
+        },
+        {
+         "id": 12857,
+         "name": "Illegible Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 16426,
+         "name": "Spell: Intensify Death"
+        }
+       ],
+       "factions": [
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 3
+        },
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 3
+        }
+       ],
+       "exp": 1000,
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The dialogue and the hand-in are there, but page 1 of the four notes drops nowhere."
+   }
+  },
+  {
+   "id": "wiki:Legion_Lager_Quest",
+   "bucket": "WIKI_ONLY",
+   "title": "Legion Lager Quest",
+   "match": {
+    "confidence": null,
+    "reason": "npc_not_in_database"
+   },
+   "wiki_page": "Legion_Lager_Quest",
+   "wiki_revision": 193383,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All (Iksar)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Trooper Neozite",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "cabwest",
+      "fieldofbone"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Legion Lager",
+     "db_ids": [
+      12463
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    },
+    {
+     "name": "Cabilis Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      440
+     ]
+    },
+    {
+     "name": "Scaled Mystics",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      445
+     ]
+    },
+    {
+     "name": "Crusaders Of Greenmist",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      442
+     ]
+    },
+    {
+     "name": "Swift Tails",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      444
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "Nothing of this quest exists here: Trooper Neozite is not in the database and has no script. The wiki itself calls the quest unsolved or broken and says he may have been removed from the game in 2000, so it can't be shown to belong on a 2001 server."
+   },
+   "npcs_not_in_database": [
+    "Trooper Neozite"
+   ]
+  },
+  {
+   "id": "wiki:Necro_Spells",
+   "bucket": "MATCHED",
+   "title": "Necro Spells",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Necro_Spells",
+   "wiki_revision": 421115,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "fieldofbone",
+    "lakeofillomen"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 6,
+   "min_level_text": "6+",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Decaying Skeleton",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "cabeast",
+      "ecommons",
+      "everfrost",
+      "feerrott",
+      "fieldofbone",
+      "freporte",
+      "freportw",
+      "gfaydark",
+      "innothule",
+      "kerraridge",
+      "lakeofillomen",
+      "misty",
+      "nektulos",
+      "nro",
+      "paineel",
+      "qeynos2",
+      "qeytoqrg",
+      "qrgtoqrg",
+      "rathemtn",
+      "sharvahl",
+      "steamfont",
+      "swampofnohope",
+      "tox",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "lakeofillomen",
+      "swampofnohope",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Keeper Bile",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A large scorpion",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "fieldofbone"
+     ],
+     "wiki_zones": [
+      "fieldofbone"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A sabertooth cub",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Brittle Iksar Skull",
+     "db_ids": [
+      12739
+     ]
+    },
+    {
+     "name": "Large Scorpion Pincer",
+     "db_ids": [
+      12659
+     ]
+    },
+    {
+     "name": "Sabertooth Cub Canine",
+     "db_ids": [
+      12426
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Brood of Kotiz",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      443
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "cabwest/Keeper_Bile.pl",
+     "npc": "Keeper Bile",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 12739,
+         "name": "Brittle Iksar Skull",
+         "qty": 1
+        },
+        {
+         "id": 12659,
+         "name": "Large Scorpion Pincer",
+         "qty": 1
+        },
+        {
+         "id": 12426,
+         "name": "Sabertooth Cub Canine",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15221,
+         "name": "Spell: Sense the Dead",
+         "random": true
+        },
+        {
+         "id": 15225,
+         "name": "Spell: Endure Cold",
+         "random": true
+        },
+        {
+         "id": 15229,
+         "name": "Spell: Fear",
+         "random": true
+        },
+        {
+         "id": 15331,
+         "name": "Spell: Reclaim Energy",
+         "random": true
+        },
+        {
+         "id": 15338,
+         "name": "Spell: Cavorting Bones",
+         "random": true
+        },
+        {
+         "id": 15339,
+         "name": "Spell: Coldlight",
+         "random": true
+        },
+        {
+         "id": 15340,
+         "name": "Spell: Disease Cloud",
+         "random": true
+        },
+        {
+         "id": 15341,
+         "name": "Spell: Lifetap",
+         "random": true
+        },
+        {
+         "id": 15342,
+         "name": "Spell: Locate Corpse",
+         "random": true
+        },
+        {
+         "id": 15343,
+         "name": "Spell: Siphon Strength",
+         "random": true
+        },
+        {
+         "id": 15344,
+         "name": "Spell: Clinging Darkness",
+         "random": true
+        },
+        {
+         "id": 15346,
+         "name": "Spell: Grim Aura",
+         "random": true
+        },
+        {
+         "id": 15347,
+         "name": "Spell: Numb the Dead",
+         "random": true
+        },
+        {
+         "id": 15348,
+         "name": "Spell: Poison Bolt",
+         "random": true
+        },
+        {
+         "id": 15491,
+         "name": "Spell: Leering Corpse",
+         "random": true
+        },
+        {
+         "id": 15502,
+         "name": "Spell: Lifespike",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 10,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "paineel/a_decaying_skeleton.pl",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Skullcap_Quests",
+   "bucket": "MATCHED",
+   "title": "Necromancer Skullcap Quests",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Necromancer_Skullcap_Quests",
+   "wiki_revision": 438807,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "overthere"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 4,
+   "min_level_text": "4+",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A burynai slave",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "droga",
+      "nurga"
+     ],
+     "wiki_zones": [
+      "nurga"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Greater charbone",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "emeraldjungle"
+     ],
+     "wiki_zones": [
+      "emeraldjungle"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Greater Scalebone",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fieldofbone",
+      "kurn",
+      "lakeofillomen",
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "kurn",
+      "lakeofillomen",
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Grype",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A halfling swashbuckler",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "firiona"
+     ],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Heartsting Scorpion",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "fieldofbone"
+     ],
+     "wiki_zones": [
+      "fieldofbone"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Keeper Rott",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Klok Sargin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man eating creeper",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Kyvix",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Rixiz",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Xydoz",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Red Eye Jack",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "firiona"
+     ],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sarnak crypt raider",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Sarnak gem oracle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Sarnak Hatchling",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A sarnak revenant",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A skeleton worker",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Skulking Brutling",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tin Banker Assistant",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Undead Blacksmith",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "dalnir"
+     ],
+     "wiki_zones": [
+      "dalnir"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A wulfware lonewolf",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "dreadlands"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Apprentice Skullcap - 1st Rank",
+     "db_ids": [
+      4260
+     ]
+    },
+    {
+     "name": "Apprentice Skullcap - 2nd Rank",
+     "db_ids": [
+      4261
+     ]
+    },
+    {
+     "name": "Apprentice Skullcap - 3rd Rank",
+     "db_ids": [
+      4262
+     ]
+    },
+    {
+     "name": "Dark Binder Skullcap",
+     "db_ids": [
+      4263
+     ]
+    },
+    {
+     "name": "Ripped Tapestry",
+     "db_ids": [
+      12413
+     ]
+    },
+    {
+     "name": "Sarnak Hatchling Brain",
+     "db_ids": [
+      12408
+     ],
+     "qty": 4
+    },
+    {
+     "name": "Torn Tapestry",
+     "db_ids": [
+      12412,
+      36514
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Apprentice Skullcap - 1st Rank",
+     "db_ids": [
+      4260
+     ]
+    },
+    {
+     "name": "Apprentice Skullcap - 2nd Rank",
+     "db_ids": [
+      4261
+     ]
+    },
+    {
+     "name": "Apprentice Skullcap - 3rd Rank",
+     "db_ids": [
+      4262
+     ]
+    },
+    {
+     "name": "Brood Sack",
+     "db_ids": [
+      17024
+     ]
+    },
+    {
+     "name": "Dark Binder Skullcap",
+     "db_ids": [
+      4263
+     ]
+    },
+    {
+     "name": "Occultist Skullcap",
+     "db_ids": [
+      4264
+     ]
+    },
+    {
+     "name": "Revenant Skullcap",
+     "db_ids": [
+      4265
+     ]
+    },
+    {
+     "name": "Sorcerer Skullcap",
+     "db_ids": [
+      4266
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "A Cracked Femur",
+     "db_ids": [
+      12844
+     ]
+    },
+    {
+     "name": "A Scorpion Telson",
+     "db_ids": [
+      12846,
+      12847
+     ]
+    },
+    {
+     "name": "A Yellow Whip",
+     "db_ids": [
+      12890
+     ]
+    },
+    {
+     "name": "Bog Juice",
+     "db_ids": [
+      16581
+     ]
+    },
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ]
+    },
+    {
+     "name": "Bone Granite Powder",
+     "db_ids": [
+      12442
+     ]
+    },
+    {
+     "name": "Creeper Cabbage",
+     "db_ids": [
+      12845
+     ]
+    },
+    {
+     "name": "Embalming Fluid (Item)",
+     "db_ids": []
+    },
+    {
+     "name": "Evergreen Ivy Ringband",
+     "db_ids": [
+      12851
+     ]
+    },
+    {
+     "name": "Eye of RokGus",
+     "db_ids": [
+      12881
+     ]
+    },
+    {
+     "name": "Flaxen Lock of Hair",
+     "db_ids": [
+      12888
+     ]
+    },
+    {
+     "name": "Forge Hammer of Dalnir",
+     "db_ids": [
+      6038
+     ]
+    },
+    {
+     "name": "Forging Hammer",
+     "db_ids": [
+      6027
+     ]
+    },
+    {
+     "name": "Forsaken Pariah Mask",
+     "db_ids": [
+      12850
+     ]
+    },
+    {
+     "name": "Gem of Yet to Come",
+     "db_ids": [
+      12875
+     ]
+    },
+    {
+     "name": "Green Death Rum",
+     "db_ids": [
+      12610
+     ]
+    },
+    {
+     "name": "Intact Brutling Choppers",
+     "db_ids": [
+      12810
+     ]
+    },
+    {
+     "name": "Jewel of Ganak",
+     "db_ids": [
+      12877
+     ]
+    },
+    {
+     "name": "Pile of Granite Pebbles",
+     "db_ids": [
+      12689
+     ]
+    },
+    {
+     "name": "Rubbing Alcohol",
+     "db_ids": [
+      12418
+     ]
+    },
+    {
+     "name": "Sarnak Raider Brain",
+     "db_ids": [
+      12409
+     ]
+    },
+    {
+     "name": "Shiny Emerald",
+     "db_ids": [
+      12876
+     ]
+    },
+    {
+     "name": "Spectacle",
+     "db_ids": [
+      12101,
+      12848
+     ]
+    },
+    {
+     "name": "Stein",
+     "db_ids": [
+      12862,
+      16547,
+      19742,
+      27171
+     ]
+    },
+    {
+     "name": "Stem of Candlestick",
+     "db_ids": [
+      12276,
+      12853
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Brood Sack",
+    "Ripped Tapestry",
+    "Sorcerer Skullcap",
+    "Torn Tapestry"
+   ],
+   "scripts": [
+    {
+     "path": "cabwest/Master_Kyvix.pl",
+     "npc": "Master Kyvix",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 12420,
+         "name": "Full Component Sack",
+         "qty": 1
+        },
+        {
+         "id": 4262,
+         "name": "Apprentice Skullcap - 3rd Rank",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4263,
+         "name": "Dark Binder Skullcap"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 200,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 55978,
+         "name": "Dusty Tome",
+         "qty": 1
+        },
+        {
+         "id": 4263,
+         "name": "Dark Binder Skullcap",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4264,
+         "name": "Occultist Skullcap"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 200,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 12853,
+         "name": "Stem of Candlestick",
+         "qty": 1
+        },
+        {
+         "id": 12852,
+         "name": "Foot of Candlestick",
+         "qty": 1
+        },
+        {
+         "id": 4264,
+         "name": "Occultist Skullcap",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4265,
+         "name": "Revenant Skullcap"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "gold": 6
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "cabwest/Master_Rixiz.pl",
+     "npc": "Master Rixiz",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 12411,
+         "name": "Preserved Sarnak Brain",
+         "qty": 1
+        },
+        {
+         "id": 4261,
+         "name": "Apprentice Skullcap - 2nd Rank",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4262,
+         "name": "Apprentice Skullcap - 3rd Rank"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 150,
+       "gives_coin": {
+        "gold": 10
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "cabwest/Master_Xydoz.pl",
+     "npc": "Master Xydoz",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 25,
+       "requires": [
+        {
+         "id": 12408,
+         "name": "Sarnak Hatchling Brain",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 4260,
+         "name": "Apprentice Skullcap - 1st Rank"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 4260,
+         "name": "Apprentice Skullcap - 1st Rank",
+         "qty": 1
+        },
+        {
+         "id": 18208,
+         "name": "Mended Tapestry",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 4261,
+         "name": "Apprentice Skullcap - 2nd Rank"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 20
+        },
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 20
+        }
+       ],
+       "exp": 120,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "overthere/93303.pl",
+     "npc": "a skeleton worker",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 12848,
+         "name": "Spectacle",
+         "qty": 1
+        },
+        {
+         "id": 12850,
+         "name": "Forsaken Pariah Mask",
+         "qty": 1
+        },
+        {
+         "id": 12851,
+         "name": "Evergreen Ivy Ringband",
+         "qty": 1
+        },
+        {
+         "id": 12610,
+         "name": "Green Death Rum",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12849,
+         "name": "Metal Key"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "named_in_text"
+      },
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 12848,
+         "name": "Spectacle",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12848,
+         "name": "Spectacle"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "overthere/Tin_Banker_Assistant.pl",
+     "npc": "Tin Banker Assistant",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [
+        {
+         "id": 12849,
+         "name": "Metal Key",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 55978,
+         "name": "Dusty Tome"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "cabwest/Keeper_Rott.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "A wulfware lonewolf"
+   ],
+   "flags": [
+    "non_p99_content"
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Spells_(Cabilis)",
+   "bucket": "MATCHED",
+   "title": "Necromancer Spells (Cabilis)",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Necromancer_Spells_(Cabilis)",
+   "wiki_revision": 381180,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Izarod Fristan",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Izarad Fristan"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "cabwest/Izarod_Fristan.pl",
+     "npc": "Izarod Fristan",
+     "dialogue_overlap": 0.95,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Any of the four scrolls gives one of the four reward scrolls at random."
+   }
+  },
+  {
+   "id": "wiki:Renew_Bones_Quest",
+   "bucket": "MATCHED",
+   "title": "Renew Bones Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Renew_Bones_Quest",
+   "wiki_revision": 349344,
+   "start_zones": [
+    "cabwest"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "dalnir"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 25,
+   "min_level_text": "25",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A coerced revenant",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "dalnir"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Keeper Pain",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabwest"
+     ],
+     "wiki_zones": [
+      "cabwest"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Full Components Chest",
+     "db_ids": []
+    },
+    {
+     "name": "Wand of Pain",
+     "db_ids": [
+      12869
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Component Chest",
+     "db_ids": [
+      17041
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Cockatrice Egg",
+     "db_ids": [
+      12787
+     ]
+    },
+    {
+     "name": "Frost Crystal",
+     "db_ids": [
+      12634
+     ]
+    },
+    {
+     "name": "Giant Hornet Egg",
+     "db_ids": [
+      12765
+     ]
+    },
+    {
+     "name": "Plains Pebble",
+     "db_ids": [
+      12832
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Brood of Kotiz",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      443
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Full Components Chest"
+   ],
+   "scripts": [
+    {
+     "path": "cabwest/Keeper_Pain.pl",
+     "npc": "Keeper Pain",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 12869,
+         "name": "Wand of Pain",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17041,
+         "name": "Component Chest"
+        }
+       ],
+       "factions": [
+        {
+         "id": 443,
+         "name": "Brood of Kotiz",
+         "value": 2
+        },
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 2
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "gold": 4
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Keeper Pain's script is right, but a coerced revenant (Wand of Pain) is missing from Dalnir and the Giant Hornet Egg can't be foraged, so neither hand-in can be done."
+   },
+   "npcs_not_in_database": [
+    "A coerced revenant"
+   ]
+  },
+  {
+   "id": "repo:cabwest/Harbinger_Glosk",
+   "bucket": "REPO_ONLY",
+   "title": "Harbinger Glosk (cabwest)",
+   "script": "cabwest/Harbinger_Glosk.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Trooper_Scale_Armor"
+   ],
+   "wiki_npc_page": "Harbinger_Glosk",
+   "wiki_npc_page_quests": [
+    "Trooper_Scale_Armor"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 48039,
+     "name": "Glosk's Sack"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 82044,
+     "name": "Harbinger_Glosk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 18207,
+       "name": "Guild Summons",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12407,
+       "name": "Drape of the Brood"
+      }
+     ],
+     "factions": [
+      {
+       "id": 443,
+       "name": "Brood of Kotiz",
+       "value": 100
+      },
+      {
+       "id": 441,
+       "name": "Legion of Cabilis",
+       "value": 25
+      }
+     ],
+     "exp": 500
+    },
+    {
+     "line": 46,
+     "requires": [
+      {
+       "id": 12874,
+       "name": "Sceptre of Emperor Vekin",
+       "qty": 1
+      },
+      {
+       "id": 4265,
+       "name": "Revenant Skullcap",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4266,
+       "name": "Sorcerer Skullcap"
+      }
+     ],
+     "factions": [
+      {
+       "id": 441,
+       "name": "Legion of Cabilis",
+       "value": 20
+      },
+      {
+       "id": 443,
+       "name": "Brood of Kotiz",
+       "value": 20
+      }
+     ],
+     "exp": 10000,
+     "gives_coin": {
+      "platinum": 2
+     }
+    },
+    {
+     "line": 57,
+     "requires": [
+      {
+       "id": 48037,
+       "name": "Rogue Marauder's Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 48039,
+       "name": "Glosk's Sack"
+      }
+     ],
+     "factions": [],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The necromancer newbie note, the seventh skullcap (Necromancer Skullcap Quests) and the marauder head all give their reward; the Gem of Reflection that the last one leads to belongs to a later-era quest and can't be made."
+   }
+  },
+  {
+   "id": "repo:cabwest/Izarod_Fristan",
+   "bucket": "REPO_ONLY",
+   "title": "Izarod Fristan (cabwest)",
+   "script": "cabwest/Izarod_Fristan.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Necromancer_Spells_(Cabilis)"
+   ],
+   "wiki_npc_page": "Izarod_Fristan",
+   "wiki_npc_page_quests": [
+    "Necromancer_Spells_(Cabilis)"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19408,
+     "name": "Spell: Scent of Terris"
+    },
+    {
+     "id": 19409,
+     "name": "Spell: Shadowbond"
+    },
+    {
+     "id": 19421,
+     "name": "Spell: Sacrifice"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 82005,
+     "name": "Izarod_Fristan",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19423,
+       "name": "Spell: Convergence",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19297,
+       "name": "Spell: Minion of Shadows",
+       "random": true
+      },
+      {
+       "id": 19421,
+       "name": "Spell: Sacrifice",
+       "random": true
+      },
+      {
+       "id": 19408,
+       "name": "Spell: Scent of Terris",
+       "random": true
+      },
+      {
+       "id": 19409,
+       "name": "Spell: Shadowbond",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19296,
+       "name": "Spell: Defoliation",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19297,
+       "name": "Spell: Minion of Shadows",
+       "random": true
+      },
+      {
+       "id": 19421,
+       "name": "Spell: Sacrifice",
+       "random": true
+      },
+      {
+       "id": 19408,
+       "name": "Spell: Scent of Terris",
+       "random": true
+      },
+      {
+       "id": 19409,
+       "name": "Spell: Shadowbond",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19294,
+       "name": "Spell: Splurt",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19297,
+       "name": "Spell: Minion of Shadows",
+       "random": true
+      },
+      {
+       "id": 19421,
+       "name": "Spell: Sacrifice",
+       "random": true
+      },
+      {
+       "id": 19408,
+       "name": "Spell: Scent of Terris",
+       "random": true
+      },
+      {
+       "id": 19409,
+       "name": "Spell: Shadowbond",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 19299,
+       "name": "Spell: Thrall of Bones",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19297,
+       "name": "Spell: Minion of Shadows",
+       "random": true
+      },
+      {
+       "id": 19421,
+       "name": "Spell: Sacrifice",
+       "random": true
+      },
+      {
+       "id": 19408,
+       "name": "Spell: Scent of Terris",
+       "random": true
+      },
+      {
+       "id": 19409,
+       "name": "Spell: Shadowbond",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The same hand-in as the wiki quest Necromancer Spells (Cabilis); it works for each of the four scrolls."
+   }
+  },
+  {
+   "id": "repo:cabwest/Keeper_Pain",
+   "bucket": "REPO_ONLY",
+   "title": "Keeper Pain (cabwest)",
+   "script": "cabwest/Keeper_Pain.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Renew_Bones_Quest"
+   ],
+   "wiki_npc_page": "Keeper_Pain",
+   "wiki_npc_page_quests": [
+    "Renew_Bones_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 15444,
+     "name": "Spell: Renew Bones"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 82034,
+     "name": "Keeper_Pain",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 12885,
+       "name": "Full Component Chest",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 15444,
+       "name": "Spell: Renew Bones"
+      }
+     ],
+     "factions": [
+      {
+       "id": 443,
+       "name": "Brood of Kotiz",
+       "value": 2
+      },
+      {
+       "id": 441,
+       "name": "Legion of Cabilis",
+       "value": 2
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "This is the last step of the wiki's Renew Bones Quest; the hand-in works, but the Full Component Chest can't be made."
+   }
+  },
+  {
+   "id": "repo:cabwest/Marthor",
+   "bucket": "REPO_ONLY",
+   "title": "Marthor (cabwest)",
+   "script": "cabwest/Marthor.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 82048,
+     "name": "Marthor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 8348,
+       "name": "Trog Brew",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 4199,
+       "name": "Shackle of Tynnonium",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4199,
+       "name": "Shackle of Tynnonium"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of the Tynnonium shackle and Whistling Fists quest for monks, which the wiki marks as post-Velious; neither hand-in can be done, as both items have no source."
+   }
+  },
+  {
+   "id": "repo:cabwest/Trooper_Gegren",
+   "bucket": "REPO_ONLY",
+   "title": "Trooper Gegren (cabwest)",
+   "script": "cabwest/Trooper_Gegren.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Trooper_Gegren",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 82025,
+     "name": "Trooper_Gegren",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 12466,
+       "name": "Loose Scale",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13068,
+       "name": "Bat Wing"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales."
+   }
+  },
+  {
+   "id": "repo:cabwest/a_mortician",
+   "bucket": "REPO_ONLY",
+   "title": "a mortician (cabwest)",
+   "script": "cabwest/a_mortician.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "A_mortician",
+   "wiki_npc_page_quests": [
+    "The_Penance"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 82012,
+     "name": "a_mortician",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A step of the wiki quest The Penance: he hands out the Grotesque Mortar and Pestle on request. Only this step is judged here."
+   }
+  },
+  {
+   "id": "repo:cabwest/an_iksar_hermit",
+   "bucket": "REPO_ONLY",
+   "title": "an iksar hermit (cabwest)",
+   "script": "cabwest/an_iksar_hermit.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "An_iksar_hermit",
+   "wiki_npc_page_quests": [
+    "Necromancer_Skullcap_Quests"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 4267,
+     "name": "Necromancer Skullcap"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 82040,
+     "name": "an_iksar_hermit",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 24,
+     "requires": [
+      {
+       "id": 12886,
+       "name": "Barbed Scaled Whip",
+       "qty": 1
+      },
+      {
+       "id": 4266,
+       "name": "Sorcerer Skullcap",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4267,
+       "name": "Necromancer Skullcap"
+      }
+     ],
+     "factions": [
+      {
+       "id": 441,
+       "name": "Legion of Cabilis",
+       "value": 20
+      },
+      {
+       "id": 443,
+       "name": "Brood of Kotiz",
+       "value": 20
+      }
+     ],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Rank 8 of the Necromancer Skullcap Quests, which the wiki marks as not classic; it can't be finished, because two of the three parts of the whip have no source."
+   },
+   "chain_links": [
+    {
+     "item_id": 4267,
+     "to": "overthere/Ixpacan.pl"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Catfish_Croak_Sandwich_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Penance",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cabwest/Nihilist_Zeegarn.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Restraining_Order",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cabwest/Trooper_Ogmire.pl",
+    "cabwest/Trooper_Ozlot.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Trooper_Scale_Armor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "overthere"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "cabwest/Harbinger_Glosk.pl",
+    "cabwest/Master_Rixiz.pl",
+    "cabwest/Master_Xydoz.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "cabwest/Crusader_Axmo.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crusader Axmo",
+   "npcs": [
+    {
+     "id": 82009,
+     "name": "Crusader_Axmo",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Crusader_Ezrogz.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crusader Ezrogz",
+   "npcs": [
+    {
+     "id": 82006,
+     "name": "Crusader_Ezrogz",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Crusader_Mocdi.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crusader Mocdi",
+   "npcs": [
+    {
+     "id": 82010,
+     "name": "Crusader_Mocdi",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Gryzil.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Gryzil",
+   "npcs": [
+    {
+     "id": 82013,
+     "name": "Gryzil",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Harbinger_Glosk.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Harbinger Glosk",
+   "npcs": [
+    {
+     "id": 82044,
+     "name": "Harbinger_Glosk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": true,
+   "handin_count": 5,
+   "triggers": [
+    "forge of dalnir",
+    "gem of reflection",
+    "hail",
+    "menace",
+    "missing gems",
+    "new revenant"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     4265,
+     4266,
+     12407,
+     12873,
+     12874,
+     14793,
+     14794,
+     18207,
+     48037,
+     48039
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 5,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 5,
+    "quest::emote": 8,
+    "quest::exp": 5,
+    "quest::faction": 4,
+    "quest::givecash": 1,
+    "quest::say": 12,
+    "quest::set_proximity": 1,
+    "quest::summonitem": 6
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Trooper_Scale_Armor"
+   ]
+  },
+  {
+   "path": "cabwest/Izarod_Fristan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Izarod Fristan",
+   "npcs": [
+    {
+     "id": 82005,
+     "name": "Izarod_Fristan",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Hail",
+    "what scrolls?"
+   ],
+   "refs": {
+    "item_ids": [
+     19294,
+     19296,
+     19297,
+     19299,
+     19408,
+     19409,
+     19421,
+     19423
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Spells_(Cabilis)"
+   ]
+  },
+  {
+   "path": "cabwest/Jaxxtz.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Jaxxtz",
+   "npcs": [
+    {
+     "id": 82011,
+     "name": "Jaxxtz",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "dragon kin",
+    "vagnar"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Jondin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jondin",
+   "npcs": [
+    {
+     "id": 82017,
+     "name": "Jondin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "bone chips",
+    "fern flowers",
+    "haggle baron",
+    "simple mission"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     12442,
+     12443,
+     17025
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 6,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bone_Granite_Powder_Quest",
+    "Fern_Flower_Collection"
+   ]
+  },
+  {
+   "path": "cabwest/Kamzar.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Kamzar",
+   "npcs": [
+    {
+     "id": 82016,
+     "name": "Kamzar",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Keeper_Bile.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Keeper Bile",
+   "npcs": [
+    {
+     "id": 82038,
+     "name": "Keeper_Bile",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "interested"
+   ],
+   "refs": {
+    "item_ids": [
+     12426,
+     12659,
+     12739,
+     15221,
+     15225,
+     15229,
+     15331,
+     15338,
+     15339,
+     15340,
+     15341,
+     15342,
+     15343,
+     15344,
+     15346,
+     15347,
+     15348,
+     15491,
+     15502
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ChooseRandom": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necro_Spells"
+   ]
+  },
+  {
+   "path": "cabwest/Keeper_Pain.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Keeper Pain",
+   "npcs": [
+    {
+     "id": 82034,
+     "name": "Keeper_Pain",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "wand of pain"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     12869,
+     12885,
+     15444,
+     17041
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 3,
+    "quest::exp": 1,
+    "quest::faction": 4,
+    "quest::givecash": 1,
+    "quest::say": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Renew_Bones_Quest"
+   ]
+  },
+  {
+   "path": "cabwest/Keeper_Rott.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Keeper Rott",
+   "npcs": [
+    {
+     "id": 82035,
+     "name": "Keeper_Rott",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "additional mission",
+    "chosen occultist",
+    "second two pages"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     12854,
+     12855,
+     12856,
+     12857,
+     16426
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 2,
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 4,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 5,
+    "quest::settimer": 2,
+    "quest::stoptimer": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Keeper_Rott's_Pages"
+   ]
+  },
+  {
+   "path": "cabwest/Lybar.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Lybar",
+   "npcs": [
+    {
+     "id": 82015,
+     "name": "Lybar",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Marthor.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Marthor",
+   "npcs": [
+    {
+     "id": 82048,
+     "name": "Marthor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "master tynn",
+    "tynnonium shackle"
+   ],
+   "refs": {
+    "item_ids": [
+     4199,
+     8348
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 5,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Master_Kyvix.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Master Kyvix",
+   "npcs": [
+    {
+     "id": 82041,
+     "name": "Master_Kyvix",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "apprentice of the third rank",
+    "hail",
+    "keepers grotto",
+    "new components",
+    "true mission"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     4246,
+     4262,
+     4263,
+     4264,
+     4265,
+     12420,
+     12848,
+     12852,
+     12853,
+     17024,
+     55978
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::emote": 1,
+    "quest::exp": 3,
+    "quest::faction": 6,
+    "quest::givecash": 1,
+    "quest::say": 10,
+    "quest::summonitem": 5
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Skullcap_Quests"
+   ]
+  },
+  {
+   "path": "cabwest/Master_Rixiz.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Master Rixiz",
+   "npcs": [
+    {
+     "id": 82042,
+     "name": "Master_Rixiz",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "bidding of the tower",
+    "embalming fluid",
+    "hail",
+    "third rank skullcap"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     4261,
+     4262,
+     10033,
+     12411,
+     14794,
+     14810,
+     14813,
+     17023
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::emote": 1,
+    "quest::exp": 2,
+    "quest::faction": 2,
+    "quest::givecash": 1,
+    "quest::say": 8,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Skullcap_Quests",
+    "Trooper_Scale_Armor"
+   ]
+  },
+  {
+   "path": "cabwest/Master_Xydoz.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Master Xydoz",
+   "npcs": [
+    {
+     "id": 82043,
+     "name": "Master_Xydoz",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "adept at tailoring",
+    "apprentice",
+    "faded tapestry",
+    "hail",
+    "sarnak",
+    "second rank skullcap"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     4260,
+     4261,
+     10032,
+     12408,
+     14793,
+     14811,
+     14831,
+     18208
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::emote": 1,
+    "quest::exp": 3,
+    "quest::faction": 4,
+    "quest::say": 11,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Skullcap_Quests",
+    "Trooper_Scale_Armor"
+   ]
+  },
+  {
+   "path": "cabwest/Mohin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Mohin",
+   "npcs": [
+    {
+     "id": 82014,
+     "name": "Mohin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Nihilist_Yeegarn.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Nihilist Yeegarn",
+   "npcs": [
+    {
+     "id": 82027,
+     "name": "Nihilist_Yeegarn",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Nihilist_Zeegarn.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nihilist Zeegarn",
+   "npcs": [
+    {
+     "id": 82026,
+     "name": "Nihilist_Zeegarn",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "no",
+    "yes"
+   ],
+   "refs": {
+    "item_ids": [
+     12407,
+     18271,
+     18272,
+     24770
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 5,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Penance"
+   ]
+  },
+  {
+   "path": "cabwest/Sartar_the_Unrivaled.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Sartar the Unrivaled",
+   "npcs": [
+    {
+     "id": 82046,
+     "name": "Sartar_the_Unrivaled",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "How did you defeat both masters",
+    "What coin",
+    "What dark lord of fear",
+    "What past",
+    "What realm of heroes",
+    "What rise to power",
+    "What tales",
+    "What tribe",
+    "What truth",
+    "What two masters",
+    "What visits"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 12
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Dagnav.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Dagnav",
+   "npcs": [
+    {
+     "id": 82018,
+     "name": "Trooper_Dagnav",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Eglo.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Eglo",
+   "npcs": [
+    {
+     "id": 82033,
+     "name": "Trooper_Eglo",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Egrephit.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Egrephit",
+   "npcs": [
+    {
+     "id": 82029,
+     "name": "Trooper_Egrephit",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Gegren.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Trooper Gegren",
+   "npcs": [
+    {
+     "id": 82025,
+     "name": "Trooper_Gegren",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 21
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "bat wings"
+   ],
+   "refs": {
+    "item_ids": [
+     12466,
+     13068
+    ]
+   },
+   "api_calls": {
+    "quest::say": 7,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Gryfkyz.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Gryfkyz",
+   "npcs": [
+    {
+     "id": 82023,
+     "name": "Trooper_Gryfkyz",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Hylpik.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Hylpik",
+   "npcs": [
+    {
+     "id": 82028,
+     "name": "Trooper_Hylpik",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Moggoz.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Moggoz",
+   "npcs": [
+    {
+     "id": 82020,
+     "name": "Trooper_Moggoz",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Ogmire.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Ogmire",
+   "npcs": [
+    {
+     "id": 82022,
+     "name": "Trooper_Ogmire",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Restraining_Order"
+   ]
+  },
+  {
+   "path": "cabwest/Trooper_Ozlot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Trooper Ozlot",
+   "npcs": [
+    {
+     "id": 82032,
+     "name": "Trooper_Ozlot",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "hail",
+    "sign the restraining order"
+   ],
+   "refs": {
+    "faction_ids": [
+     440,
+     441,
+     442,
+     444,
+     445
+    ],
+    "item_ids": [
+     12670,
+     18246,
+     18247
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Restraining_Order"
+   ]
+  },
+  {
+   "path": "cabwest/Trooper_Ryzee.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Ryzee",
+   "npcs": [
+    {
+     "id": 82030,
+     "name": "Trooper_Ryzee",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Shyzin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Shyzin",
+   "npcs": [
+    {
+     "id": 82021,
+     "name": "Trooper_Shyzin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Tygar.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Tygar",
+   "npcs": [
+    {
+     "id": 82031,
+     "name": "Trooper_Tygar",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Xaxxot.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Xaxxot",
+   "npcs": [
+    {
+     "id": 82024,
+     "name": "Trooper_Xaxxot",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/Trooper_Yegmesh.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Yegmesh",
+   "npcs": [
+    {
+     "id": 82019,
+     "name": "Trooper_Yegmesh",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/a_mortician.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "a mortician",
+   "npcs": [
+    {
+     "id": 82012,
+     "name": "a_mortician",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "mortar and pestle"
+   ],
+   "refs": {
+    "item_ids": [
+     17092
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "cabwest/an_iksar_hermit.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an iksar hermit",
+   "npcs": [
+    {
+     "id": 82040,
+     "name": "an_iksar_hermit",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "great sorcerer",
+    "lock",
+    "tassel",
+    "whip"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     443
+    ],
+    "item_ids": [
+     4266,
+     4267,
+     12886,
+     17195
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::check_hasitem": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

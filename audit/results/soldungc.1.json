@@ -1,0 +1,256 @@
+{
+ "zone": "soldungc",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:soldungc/#Ghaib_Zilal",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: two hand-ins for a fire longsword in the Caverns of Exile. Neither can be done here. Remove the script.",
+   "verified": [
+    "No npc_types row is named Ghaib_Zilal; spawn2 has no row for soldungc",
+    "Zone soldungc (278) has expansion 5; zone_points and doors have no row to or from it; no script outside its folder moves players there",
+    "The client folder has only soldunga and soldungb files, and eqgame.exe names only those two",
+    "55253 + 55254 + 55255 + 55256 -> vial 55260, line 21; none of the four has a source",
+    "55260 + 55257 + 55258 + 55259 -> sword 55261, line 26; the three sword pieces have no source",
+    "Wrong items are returned, line 30"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the zone is marked expansion 5 in the database and the 2001 client has no soldungc files (only soldunga and soldungb). No zone line or door leads there. Remove the script.",
+     "cites": [
+      "zone:278",
+      "content/quests/soldungc/#Ghaib_Zilal.pl:1"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Ghaib_Zilal is not in the database, and soldungc has no spawns at all, so the script never runs.",
+     "cites": [
+      "content/quests/soldungc/#Ghaib_Zilal.pl:4",
+      "zone:278"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "None of the seven collected items can be obtained. 55255, 55258 and 55259 are in no loot drop; 55253, 55254, 55256 and 55257 are only in loot that no NPC uses.",
+     "cites": [
+      "items:55255",
+      "items:55258",
+      "items:55259",
+      "lootdrop_entries:39132/55253",
+      "lootdrop_entries:39148/55257"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The sword's proc is spell 4369; the client's spells end at 2010.",
+     "cites": [
+      "items:55261"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:soldungc/#Gwaddry_Aethadoc",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: two hand-ins for a haste cloak in the Caverns of Exile. Neither can be done here. Remove the script.",
+   "verified": [
+    "No npc_types row is named Gwaddry_Aethadoc; spawn2 has no row for soldungc",
+    "Zone soldungc (278) has expansion 5; zone_points and doors have no row to or from it; no script outside its folder moves players there",
+    "The client folder has only soldunga and soldungb files, and eqgame.exe names only those two",
+    "61230 + 61231 + 61232 + 61233 -> trinket 61237, line 33; none of the four has a source",
+    "61237 + 61234 + 61235 + 61236 -> cloak 61238, line 38; the three totem pieces have no source",
+    "Wrong items are returned, line 42"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the zone is marked expansion 5 in the database and the 2001 client has no soldungc files (only soldunga and soldungb). No zone line or door leads there. Remove the script.",
+     "cites": [
+      "zone:278",
+      "content/quests/soldungc/#Gwaddry_Aethadoc.pl:1"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Gwaddry_Aethadoc is not in the database, and soldungc has no spawns at all, so the script never runs.",
+     "cites": [
+      "content/quests/soldungc/#Gwaddry_Aethadoc.pl:4",
+      "zone:278"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "None of the seven collected items can be obtained: each is only in loot that no NPC uses.",
+     "cites": [
+      "lootdrop_entries:39104/61230",
+      "lootdrop_entries:39140/61231",
+      "lootdrop_entries:39092/61232",
+      "lootdrop_entries:39116/61233",
+      "lootdrop_entries:40104/61234",
+      "lootdrop_entries:39112/61235",
+      "lootdrop_entries:39120/61236"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Two keywords shown in brackets get no answer: \"gather the components\" needs \"ready to\" before it, and \"collect the pieces of my totem\" must be typed with \"your totem\".",
+     "cites": [
+      "content/quests/soldungc/#Gwaddry_Aethadoc.pl:14",
+      "content/quests/soldungc/#Gwaddry_Aethadoc.pl:26"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:soldungc/#Hunter_Gitog",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: repeatable goblin head hand-in in the Caverns of Exile. It can't be done here. Remove the script.",
+   "verified": [
+    "No npc_types row is named Hunter_Gitog; spawn2 has no row for soldungc",
+    "Zone soldungc (278) has expansion 5; zone_points and doors have no row to or from it; no script outside its folder moves players there",
+    "The client folder has only soldunga and soldungb files, and eqgame.exe names only those two",
+    "4 x Brain-Scorched Goblin Head 55252 -> 55240 and exp, line 19; the head has no source",
+    "Wrong items are returned, line 26"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the zone is marked expansion 5 in the database and the 2001 client has no soldungc files (only soldunga and soldungb). No zone line or door leads there. Remove the script.",
+     "cites": [
+      "zone:278",
+      "content/quests/soldungc/#Hunter_Gitog.pl:1"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Hunter_Gitog is not in the database, and soldungc has no spawns at all, so the script never runs.",
+     "cites": [
+      "content/quests/soldungc/#Hunter_Gitog.pl:4",
+      "zone:278"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Brain-Scorched Goblin Head has no source of any kind.",
+     "cites": [
+      "items:55252"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No NPC has the faction it raises, Tribe Vrodak (1732).",
+     "cites": [
+      "faction_list:1732",
+      "content/quests/soldungc/#Hunter_Gitog.pl:23"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:soldungc/#Kiliki",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the same goblin head hand-in as Hunter Gitog's, for the other tribe. It can't be done here. Remove the script.",
+   "verified": [
+    "No npc_types row is named Kiliki; spawn2 has no row for soldungc",
+    "Zone soldungc (278) has expansion 5; zone_points and doors have no row to or from it; no script outside its folder moves players there",
+    "The client folder has only soldunga and soldungb files, and eqgame.exe names only those two",
+    "4 x Brain-Scorched Goblin Head 55252 -> 55240 and exp, line 13; the head has no source",
+    "Wrong items are returned, line 20"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: the zone is marked expansion 5 in the database and the 2001 client has no soldungc files (only soldunga and soldungb). No zone line or door leads there. Remove the script.",
+     "cites": [
+      "zone:278",
+      "content/quests/soldungc/#Kiliki.pl:1"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Kiliki is not in the database, and soldungc has no spawns at all, so the script never runs.",
+     "cites": [
+      "content/quests/soldungc/#Kiliki.pl:4",
+      "zone:278"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Brain-Scorched Goblin Head has no source of any kind.",
+     "cites": [
+      "items:55252"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No NPC has the faction it lowers, Tribe Vrodak (1732).",
+     "cites": [
+      "faction_list:1732",
+      "content/quests/soldungc/#Kiliki.pl:18"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The dialogue is a placeholder made up by the script's author.",
+     "cites": [
+      "content/quests/soldungc/#Kiliki.pl:4",
+      "content/quests/soldungc/#Kiliki.pl:9"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The whole soldungc folder (18 scripts) is for a later-era zone that has no spawns here and that the client can't load. The Fireback Queen and lava ring event scripts also use NPC ids 278xxx, none of which exists. Nothing in it can run; remove the folder.",
+   "cites": [
+    "zone:278",
+    "content/quests/soldungc/#fireback_counter.pl:5",
+    "content/quests/soldungc/_.pl:24",
+    "npc_types:278113 absent",
+    "npc_types:278109 absent"
+   ]
+  }
+ ]
+}

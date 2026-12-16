@@ -1,0 +1,34 @@
+{"zone": "nro", "part": 1,
+ "quests": [
+  {"id": "repo:nro/Shelie_Dikop", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:everfrost", "CROSS_ZONE:ecommons", "CROSS_ZONE:butcher", "CROSS_ZONE:sro"],
+   "summary": "Later era: the third step of the Reinforced Satchel of Abu-Kar upgrade from the Lost Dungeons camps. It can't be reached, because Kayci Strahtin never spawns. Remove the chain.",
+   "verified": [
+    "Shelie_Dikop (npc 34131) spawns: spawn2 223403",
+    "Kayci's Note 55269 -> Shelie's Note 55270 and Stone Frog Skin 55266, nro/Shelie_Dikop.pl:2; wrong items come back",
+    "Only ecommons/Kayci_Strahtin (npc 22107) gives 55269, and he has no spawn point",
+    "Chain: everfrost/Kizpi_Taelwx -> ecommons/Kayci_Strahtin -> nro/Shelie_Dikop -> butcher/Jilsuia_Lluarea -> sro/Dahdd_Jonne",
+    "Era: her text places the skin in Takish'Hiz; the Takish-Hiz zones are expansion 6 and later in the zone table, and the client has no files for them"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Kayci's Note (55269) can't be obtained, so this step can't be reached.", "cites": ["items:55269", "npc_types:22107", "content/quests/nro/Shelie_Dikop.pl:2"]}
+   ],
+   "fixes": [
+    {"text": "Remove her spawn and the script, together with the rest of the chain (Kizpi_Taelwx, Kayci_Strahtin, Jilsuia_Lluarea, Dahdd_Jonne).", "file": "content/quests/nro/Shelie_Dikop.pl", "sql": "DELETE FROM spawn2 WHERE id = 223403 AND spawngroupID = 241729;"}
+   ]},
+  {"id": "wiki:The_Broodling", "status": "WIKI_ONLY_UNVERIFIED", "confidence": "MED", "tags": [],
+   "summary": "The wiki calls this event unsolved or broken and gives no name for its second and third creature. Killing Dorn B`Dynn starts nothing here; only an unused tome that fits the story exists.",
+   "verified": [
+    "Dorn_B`Dynn (npc 34082) spawns: spawn2 816, chance 100",
+    "His script only speaks one line on death and spawns nothing, nro/Dorn_B-Dynn.pl:52",
+    "No dark elf spy or broodling NPC exists among the zone's NPCs (ids 34001 to 34149)",
+    "The Charasis Tome 18042 has no source; its book Charasis2 tells of the dungeon and its lost key, as the wiki says",
+    "The other Charasis Tome 1729 drops in Firiona Vie from #a_drachnid_spy (npc 84410), for the crusader tests"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki page is one player's account with a screenshot of December 2000. It lacks the NPC names, the dialogue and the chance, and does not name the tome exactly, so it can't be shown what belongs here. By the wiki's own words the tome has little practical use.", "cites": ["wiki:The_Broodling", "wiki:Charasis_Tome"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Nothing of the event is implemented: Dorn's death spawns no spy, and nothing gives the tome 18042.", "cites": ["content/quests/nro/Dorn_B-Dynn.pl:52", "items:18042"]}
+   ],
+   "fixes": []}
+ ],
+ "zone_issues": []}

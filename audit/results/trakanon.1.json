@@ -1,0 +1,182 @@
+{
+ "zone": "trakanon",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:timorous",
+    "CROSS_ZONE:burningwood",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:chardok",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:dreadlands",
+    "CROSS_ZONE:firiona",
+    "CROSS_ZONE:karnor",
+    "CROSS_ZONE:sebilis",
+    "CROSS_ZONE:skyfire"
+   ],
+   "summary": "Both keys can be earned and open their doors, but Xiblin and Niblek keep wrong items, and three Skyfire named drop the Veeshan's Peak key, so that quest can be skipped.",
+   "verified": [
+    "Emperor_Ganak (95034) spawns: spawn2 24146. 19951 + 19952 -> Trakanon Idol 20883; 7276 + 19953 + 19954 + 19955 -> Key of Veeshan 20884, trakanon/Emperor_Ganak.pl:26 and :33",
+    "Medallions of the Kunzar and Nathsar always drop from froglok_forager 95004 (spawn2 24054) and froglok_hunter 95000 (spawn2 24048); the kill scripts spawn the next one of the cycle",
+    "Obulus 19953: pieces 19956 (pained_soul 95180), 19957 (rotting_skeleton 86152), 19958 (Ssolet_Dnaas for stave 6353) at Slixin_Klex 87047",
+    "Kylong 19955: pieces 19962 (ground spawn 11), 19963 (Verix_Kyloxs_remains 102106), 19964 (Niblek for 10036 + 10035) at Professor_Akabao 85138",
+    "Jarsath 19954: pieces 19959 (bloodgill marauder 85180), 19960 (ancient Jarsath 84256), 19961 (ground spawn 12) at Xiblin_Fizzlebik 96035",
+    "Ground spawn heights checked against the maps: kaesora z -73 over a floor at -78, swampofnohope z 0 over a floor at -9",
+    "Trakanon's Tooth 7276 drops from Trakanon 89154 in five lootdrops of loottable 331",
+    "Door 3411 (Trakanon's Teeth, key 20883) leads to sebilis, door 3080 (Skyfire, key 20884) to veeshan; zone.flag_needed stops nobody, as it must be the number 1 (server/zone/doors.cpp:288)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Xiblin returns nothing. One or two pieces, or a piece of another medallion, are lost. All nine pieces have the same name and are no-drop, so this happens easily.",
+     "cites": [
+      "content/quests/timorous/Xiblin_Fizzlebik.pl:18",
+      "items:19959"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Niblek returns nothing. One gem handed in alone, two of the same gem, or any wrong item is lost.",
+     "cites": [
+      "content/quests/chardok/Niblek.pl:15",
+      "items:10036",
+      "items:10035"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The Key of Veeshan also drops from Eldrig the Old (34%), Black Scar (22%) and the Guardian of Felia (11%) in Skyfire, so the medallions and Trakanon can be skipped. The wiki says that no mob drops it, and lists it for none of the three.",
+     "cites": [
+      "lootdrop_entries:11032/20884",
+      "lootdrop_entries:11044/20884",
+      "lootdrop_entries:25829/20884",
+      "wiki:Key_of_Veeshan",
+      "wiki:Eldrig_the_Old"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Pieces return sooner than the wiki's 8 hours: 300 s for the ground spawns, 2000 s for the marauder, 600 s for the ancient Jarsath at 20%.",
+     "cites": [
+      "ground_spawns:11",
+      "ground_spawns:12",
+      "spawn2:21752",
+      "spawn2:19246"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has a minimum level of 5 for Old Sebilis; here there is none. Veeshan's Peak asks for level 55, and the wiki names no level for it.",
+     "cites": [
+      "zone:89",
+      "zone:108",
+      "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says that the medallions can be handed in one by one by several characters. Ganak needs all four items in one hand-in and returns anything less.",
+     "cites": [
+      "content/quests/trakanon/Emperor_Ganak.pl:33",
+      "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the three pieces with check_handin and return the rest.",
+     "file": "content/quests/timorous/Xiblin_Fizzlebik.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 19959 => 1, 19960 => 1, 19961 => 1)) {\n    quest::emote(\"tinkers with the three pieces and snaps the pieces together. 'Wow.. You've done it.. but I suddenly feel very.. strange.. This medallion is cursed! Here, you take it!'\");\n    quest::summonitem(19954);\n    quest::exp(100);\n    quest::ding();\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Check both gems with check_handin and return the rest.",
+     "file": "content/quests/chardok/Niblek.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 10036 => 1, 10035 => 1)) {\n    quest::say(\"I much happy now!! I want shiny tings for long time! I give you ugly broken necklace now!\");\n    quest::summonitem(19964);\n    quest::ding();\n    quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Take the key off the three Skyfire named.",
+     "sql": "DELETE FROM lootdrop_entries WHERE item_id = 20884 AND lootdrop_id IN (11032, 11044, 25829);"
+    }
+   ]
+  },
+  {
+   "id": "repo:trakanon/Crusader_Vragor",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:cabwest"
+   ],
+   "summary": "A step of the monk quest for the Whistling Fists, which needs the post-Velious Shackle of Tynnonium; it can't be done because the Crusader's Coffin he wants has no source.",
+   "verified": [
+    "Crusader_Vragor (95106) spawns: spawn2 24307; hail -> rests -> where leads to the hand-in",
+    "18051 + 17031 -> Zhaoku (95207) at -1801, -2260, -365, on the ground there (map floor -369), trakanon/Crusader_Vragor.pl:16",
+    "Stupendous Tome 18051 can be made: recipe 9709",
+    "Zhaoku always drops Thule Touched Bones 7968 (monk only); no script or recipe uses them"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Crusader's Coffin 17031, the empty one, has no source. The mortician in West Cabilis sells 12705 instead, the finished one that summons Golin. The wiki has him sell the empty coffin.",
+     "cites": [
+      "items:17031",
+      "merchantlist:501005/3",
+      "wiki:Crusader's_Coffin"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The quest leads nowhere: no script or recipe takes Zhaoku's bones 7968. The shackle quest it belongs to is post-Velious. Remove the script, or leave it: it does no harm.",
+     "cites": [
+      "items:7968",
+      "content/quests/trakanon/Crusader_Vragor.pl:1",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Only if this quest or the coffin of Golin is wanted: let the mortician sell the empty coffin.",
+     "sql": "UPDATE merchantlist SET item = 17031 WHERE merchantid = 501005 AND slot = 3 AND item = 12705;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "The hunter and forager cycles multiply. Each kill spawns the next of the cycle, and the two original spawn points also return after 300 s. So every kill of an original adds one more NPC for good, until the zone restarts. The wiki has one NPC per cycle at a time. Fix: UPDATE spawn2 SET respawntime = 604800 WHERE id IN (24048, 24054);",
+   "cites": [
+    "spawn2:24048",
+    "spawn2:24054",
+    "content/quests/trakanon/froglok_forager.pl:40",
+    "content/quests/trakanon/froglok_hunter.pl:1",
+    "wiki:Trakanon's_Teeth"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "a_human_skeleton (Brain Bite) leaves with quest::depop, so its spawn point stays off until the zone shuts down. Use quest::depop_withtimer. Also reported with the Brain Bite quests.",
+   "cites": [
+    "content/quests/trakanon/a_human_skeleton.pl:22",
+    "server/zone/spawn2.cpp:357"
+   ]
+  }
+ ]
+}

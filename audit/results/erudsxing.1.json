@@ -1,0 +1,25 @@
+{"zone": "erudsxing", "part": 1,
+ "quests": [
+  {"id": "repo:erudsxing/a_greater_spirit", "status": "PARTIAL", "confidence": "MED",
+   "tags": ["EPIC", "CROSS_ZONE:freportn", "CROSS_ZONE:qey2hh1"],
+   "summary": "The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the Small Gem it can be finished, but Ooglyn also starts the test without a player, so the Small Gem can be had without her or the gem.",
+   "verified": [
+    "Ooglyn (npc 98009) spawns: spawn2 6422, chance 50 of 100, shared with npc 98003",
+    "Opaque Gem 1666 comes from the greater spirits in freportn and starts grid 66; waypoint 7 is its last one and starts the 6 minute timer",
+    "Spawn chain by timers: Ooglyn -> Srafen 98046 -> Dillon 98051 -> Froham 98047 -> Abe 98050 -> a_greater_spirit 98061, all next to the end of grid 66",
+    "Timers are within about two minutes of the wiki at each step; no dialogue is needed to keep the chain going",
+    "[next path] gives the Small Gem 1667, then the spirit leaves, as on the wiki: a_greater_spirit.lua:6",
+    "Small Gem 1667 is taken by a_wandering_spirit (npc 12083, spawn2 7972), qey2hh1/a_wandering_spirit.lua:22"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Ooglyn starts the test by herself. Her everyday grid 7 also has a waypoint 7, only 330 units from her spawn point, and arriving there starts the same 6 minute timer. So some minutes after each spawn she leaves, and Srafen and the rest appear with nobody near. The last greater spirit has no timer: it waits there and gives the Small Gem to anyone who says [next path]. A player who brings her the gem late can lose her on the swim.", "cites": ["content/quests/erudsxing/Ooglyn.lua:22", "content/quests/erudsxing/Ooglyn.lua:29", "content/quests/erudsxing/a_greater_spirit.lua:4", "spawn2:6422", "grid:98/7", "grid:98/66", "server/zone/mob_ai.cpp:1810"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Froham offers [be ere soon], but the script only listens for 'be here soon', so repeating his words gets no answer. The talk is optional.", "cites": ["content/quests/erudsxing/Froham_the_Forgotten.lua:14", "content/quests/erudsxing/Froham_the_Forgotten.lua:15"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "Ooglyn's swim was read from the script and grid 66, not watched in the game. That she reaches the last waypoint is the one link not tested.", "cites": ["content/quests/erudsxing/Ooglyn.lua:22", "grid:98/66"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Ooglyn waits 6 minutes before Srafen appears, 4 on the wiki. Abe leaves 4 minutes after his request, 3 on the wiki.", "cites": ["content/quests/erudsxing/Ooglyn.lua:24", "content/quests/erudsxing/Abe_the_Abandoned.lua:4", "wiki:Shaman_Epic_Quest"]}
+   ],
+   "fixes": [
+    {"text": "Start the timer only on the quest grid (line 22). The same fix is in wiki:Shaman_Epic_Quest.", "file": "content/quests/erudsxing/Ooglyn.lua", "code": "if(e.wp == 7 and e.self:GetGrid() == 66) then"},
+    {"text": "Accept Froham's own wording in line 15.", "file": "content/quests/erudsxing/Froham_the_Forgotten.lua", "code": "elseif(e.message:findi(\"be ere soon\") or e.message:findi(\"be here soon\")) then -- Part of Shaman Epic 1.0"}
+   ]}
+ ],
+ "zone_issues": []}

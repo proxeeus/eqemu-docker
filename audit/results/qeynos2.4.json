@@ -1,0 +1,270 @@
+{"zone": "qeynos2", "part": 4,
+ "quests": [
+  {"id": "repo:qeynos2/Seta_Bakindo", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeytoqrg", "CROSS_ZONE:blackburrow"],
+   "summary": "Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human monks. Both work, apart from a wrong sandal in one recipe. Remove this part of the script if later newbie armor isn't wanted.",
+   "verified": [
+    "Seta_Bakindo (npc 2086) spawns: spawn2 15214, 100%",
+    "Era: the wiki page Silent_fist_problem is marked 'not classic', and the armor is one of the later newbie sets",
+    "Heads 27425 and 27426 drop at 100% from Guard_Sironan (4049) and Guard_Yalroen (4048) in qeytoqrg; gnoll fur 27427 drops from 60 gnolls",
+    "The three items give Hand Wraps 27494, three factions and 300 exp: lines 125-134",
+    "Kit 17270 and patterns 22583-22589 are given by keyword, lines 56-95; recipes 9558-9571 exist for all seven pieces"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Seta asks for Cloth Sandals for the boot material, but the recipe needs Cloth Sleeves.",
+     "cites": ["content/quests/qeynos2/Seta_Bakindo.pl:77", "tradeskill_recipe:9564", "items:1012", "items:1008"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "The three items are checked one after the other, and each check removes its item. Handing in Sironan's Head without the other two loses it.",
+     "cites": ["content/quests/qeynos2/Seta_Bakindo.pl:125", "content/plugins/check_handin.pl:11"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki has only an empty page for this quest, marked as not classic.",
+     "cites": ["wiki:Silent_fist_problem"]}
+   ],
+   "fixes": [
+    {"text": "Later-era content: remove lines 53-101 and 124-135. Keep the discipline training and the Tomer part. If the quest is wanted, check the three items in one call instead.",
+     "file": "content/quests/qeynos2/Seta_Bakindo.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 27425 => 1, 27426 => 1, 27427 => 1)) {"},
+    {"text": "If the armor is wanted, let the sandal recipe use Cloth Sandals.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 1012 WHERE recipe_id = 9564 AND item_id = 1008;"}
+   ]},
+  {"id": "wiki:Sneed's_Rat_Infestation", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "The rat, its head, the coin, the factions and the experience work, but Sneed doesn't give the minor item.",
+   "verified": [
+    "Sneed_Galliway (npc 2067) spawns: spawn2 15195, 100%",
+    "a_mangy_rat (npc 2149) spawns in qeynos2: spawn2 223225, 50%, shared with a_large_rat 2011, which can be killed",
+    "Rat Head 13717 drops at 85% from npc 2149",
+    "Hand-in at Sneed_Galliway.lua:23 gives 4 copper and 250 exp; factions 291, 219, 229, 262 up and 223 down, as on the wiki",
+    "Wrong items are returned: line 35"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades",
+     "text": "The wiki also gives a minor item (Dagger, Water Flask or Torch). The script gives none.",
+     "cites": ["content/quests/qeynos2/Sneed_Galliway.lua:23-33", "wiki:Sneed's_Rat_Infestation"]}
+   ],
+   "fixes": [
+    {"text": "Add a random minor item after line 32. The three items are from the wiki, which gives no chances.",
+     "file": "content/quests/qeynos2/Sneed_Galliway.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(7001,13002,13006)); -- Dagger, Torch, Water Flask"}
+   ]},
+  {"id": "wiki:Brother_Trintle_(Quest)", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qey2hh1"],
+   "summary": "Works: Trintle drops the Busted Prayer Beads and Suuspa rewards them with coin, experience and all five faction changes.",
+   "verified": [
+    "Suuspa_Clanim (npc 2058) spawns: spawn2 15186, 100%",
+    "Brother_Trintle (npc 12057) spawns in qey2hh1: spawn2 7847, 50%, shared with Brother_Chintle 12144, who can be killed",
+    "Busted Prayer Beads 13908 drop from Trintle at about 9.5% (loottable 5099, lootdrop 20396)",
+    "The wiki phrase is answered: Suuspa_Clanim.lua:8",
+    "13908 gives 1000 exp and coin; factions 219, 262, 341, 280 up and 221 down: lines 26-35"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "Half of the beads that Trintle drops are a second item with the same name (lore text 'Estle's Prayer Beads'). Suuspa hands those back.",
+     "cites": ["lootdrop_entries:20396/13909", "lootdrop_entries:20396/13908", "content/quests/qeynos2/Suuspa_Clanim.lua:26"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The coin is 1-20 copper and 1-20 silver. The wiki shows 7 copper.",
+     "cites": ["content/quests/qeynos2/Suuspa_Clanim.lua:35", "wiki:Brother_Trintle_(Quest)"]}
+   ],
+   "fixes": [
+    {"text": "Let Trintle drop only his own beads.",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 20396 AND item_id = 13909;"}
+   ]},
+  {"id": "wiki:Rat_Shaped_Rings", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qey2hh1", "CROSS_ZONE:qcat"],
+   "summary": "Works: the dialogue leads to the rings, Trintle drops one, and Suuspa rewards it.",
+   "verified": [
+    "Suuspa_Clanim (npc 2058) spawns: spawn2 15186, 100%",
+    "Keywords [new disease] and [join the fight] are answered: Suuspa_Clanim.lua:4-7",
+    "Rat Shaped Ring 13301 drops from Brother_Trintle (npc 12057) at about 53%, and is a random reward of qcat/Garuc_Anehm.pl:50-55",
+    "13301 gives 1000 exp and coin; factions 219, 262, 341, 280 up and 221 down: lines 16-25"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The reward text is improvised, and the coin is 1-20 copper and 1-20 silver. The wiki has the original text and shows 1 gold 3 silver.",
+     "cites": ["content/quests/qeynos2/Suuspa_Clanim.lua:17", "content/quests/qeynos2/Suuspa_Clanim.lua:25", "wiki:Rat_Shaped_Rings"]}
+   ],
+   "fixes": [
+    {"text": "Use the text from the wiki on line 17.",
+     "file": "content/quests/qeynos2/Suuspa_Clanim.lua",
+     "code": "e.self:Say(\"You have cleansed Norrath of another follower of the Plaguebringer. You have done well. Take this reward and continue your search for others who wear this ring.\");"}
+   ]},
+  {"id": "repo:qeynos2/Tomer_Instogle", "status": "BROKEN", "confidence": "HIGH", "tags": [],
+   "summary": "The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits for, so he says nothing and never accepts his pack.",
+   "verified": [
+    "Tomer_Instogle (npc 2030) spawns: spawn2 15159, 100%",
+    "Every reply and the hand-in need $FindTomer: Tomer_Instogle.pl:32, 60 and 69",
+    "npc_types.qglobal is 0 for 2030 and 2086, and Perl gets these values only if it is 1: server/zone/embparser.cpp:1337",
+    "Bag of Provisions 20459 comes from line 49 here, behind the same flag. The other source, felwithea/Merchant_Nora.lua:6, is for another quest",
+    "The reward code itself is sound: factions 309, 262, 361 up and 100 exp, lines 70-76"
+   ],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks",
+     "text": "Tomer and Seta have qglobal 0, so $FindTomer and $SetaTomer are never set. Tomer stays silent, and the hand-in on line 69 always fails.",
+     "cites": ["npc_types:2030", "npc_types:2086", "server/zone/embparser.cpp:1337", "content/quests/qeynos2/Tomer_Instogle.pl:69"]},
+    {"category": "Script", "severity": "degrades",
+     "text": "Wrong items are kept, and so is the pack if he isn't ready for it: EVENT_ITEM has no return_items.",
+     "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:67-84"]},
+    {"category": "Script", "severity": "degrades",
+     "text": "Nothing leads a player into the quest. Tomer should tell his story to anyone who hails him, but is silent until Seta is asked about 'Tomer Instogle', and no text says to do that.",
+     "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:32", "content/quests/qeynos2/Seta_Bakindo.pl:102", "wiki:Tomer's_Rescue"]},
+    {"category": "Faction", "severity": "degrades",
+     "text": "The wiki says the quest isn't available at indifferent faction. The script has no faction check.",
+     "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:45", "wiki:Tomer's_Rescue"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The pack is a Bag of Provisions here. On the wiki it is the Ruined Backpack, which exists but has no source.",
+     "cites": ["content/quests/qeynos2/Tomer_Instogle.pl:49", "items:13769", "items:20459"]}
+   ],
+   "fixes": [
+    {"text": "Let both NPCs read the flags.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id IN (2030, 2086);"},
+    {"text": "Replace line 32, so that Tomer talks to everybody who isn't at the last step.",
+     "file": "content/quests/qeynos2/Tomer_Instogle.pl",
+     "code": "if(!defined $qglobals{\"FindTomer\"} || $qglobals{\"FindTomer\"} == 1) {"},
+    {"text": "Replace line 45, so that he needs amiable faction before he hands over the pack (refusal text from the wiki).",
+     "file": "content/quests/qeynos2/Tomer_Instogle.pl",
+     "code": "if($text=~/backpack/i && $faction > 4) {\n   quest::say(\"Don't take this personally, but I can't trust you with such matters.\");\n}\nelsif($text=~/backpack/i) {"},
+    {"text": "Return other items: add this after line 83, before the end of EVENT_ITEM.",
+     "file": "content/quests/qeynos2/Tomer_Instogle.pl",
+     "code": "plugin::return_items(\\%itemcount);"}
+   ]},
+  {"id": "wiki:Cure_Disease_(Qeynos)", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: bandages and Bog Juice make Tonmerk cast a disease cure.",
+   "verified": [
+    "Tonmerk_Plorsin (npc 2089) spawns: spawn2 15217, 100%",
+    "[cure disease] names both items: Tonmerk_Plorsin.lua:4-5",
+    "Bandages 13009 are sold in qeynos; Bog Juice 16581 is brewed with recipe 1259 from a bottle, Snake Scales and a Water Flask",
+    "16581 + 13009 cast Counteract Disease (96) on the player: lines 34-36",
+    "Wrong items are returned: line 44"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "He casts Counteract Disease. The wiki calls the reward Cure Disease.",
+     "cites": ["content/quests/qeynos2/Tonmerk_Plorsin.lua:36", "spells_new:96", "wiki:Cure_Disease_(Qeynos)"]}
+   ],
+   "fixes": []},
+  {"id": "wiki:Cure_Poison_(Qeynos)", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: a Snake Fang makes Tonmerk cast a poison cure.",
+   "verified": [
+    "Tonmerk_Plorsin (npc 2089) spawns: spawn2 15217, 100%",
+    "[cure poison] names the fang: Tonmerk_Plorsin.lua:6-7",
+    "Snake Fang 13067 drops from 88 NPCs, all of which spawn",
+    "13067 casts Counteract Poison (95) on the player: lines 37-39"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "He casts Counteract Poison. The wiki calls the reward Cure Poison.",
+     "cites": ["content/quests/qeynos2/Tonmerk_Plorsin.lua:39", "spells_new:95", "wiki:Cure_Poison_(Qeynos)"]}
+   ],
+   "fixes": []},
+  {"id": "wiki:Heal_Yourself", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: Tonmerk heals for 5 gold, though with a weaker spell than on the wiki.",
+   "verified": [
+    "Tonmerk_Plorsin (npc 2089) spawns: spawn2 15217, 100%",
+    "[healing] names the price: Tonmerk_Plorsin.lua:8-9",
+    "5 gold casts spell 17 on the player: lines 40-42",
+    "Extra coin and items are returned: line 44"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "He casts Light Healing (17, at most 33 points). The wiki shows 65 points, which fits Healing (12).",
+     "cites": ["content/quests/qeynos2/Tonmerk_Plorsin.lua:42", "spells_new:17", "spells_new:12", "wiki:Heal_Yourself"]}
+   ],
+   "fixes": [
+    {"text": "Cast Healing on line 42.",
+     "file": "content/quests/qeynos2/Tonmerk_Plorsin.lua",
+     "code": "e.self:CastSpell(12,e.other:GetID());"}
+   ]},
+  {"id": "wiki:Putrid_Skeletons", "status": "MISSING", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeytoqrg"],
+   "summary": "No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and three of the items aren't in the database. The NPCs and the rib bone are there.",
+   "verified": [
+    "Roesager_Thusten (2059), Priestess_Jahnda (2078) and, in qeytoqrg, Niclaus_Ressinn (4060) spawn at 100%",
+    "Roesager_Thusten.lua answers only a hail; Niclaus_Ressinn.lua has no event_trade; Priestess_Jahnda.lua takes only the Tattered Note 18714",
+    "Putrid Rib Bone 13722 drops at about 44% from a_putrid_skeleton (4137, 4148) in qeytoqrg: spawn2 8329 and 8328, a third of the spawns each",
+    "Note to Niclaus 18970 exists with its text (books row 635), but has no source",
+    "Potions 14003 and 14007 exist. Pouch of Evidence, Shield of Nife and Skullcap of Rodcet Nife don't"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "Roesager doesn't answer 'Niclaus Ressinn', so the note can't be had.",
+     "cites": ["content/quests/qeynos2/Roesager_Thusten.lua:1-5", "items:18970", "wiki:Putrid_Skeletons"]},
+    {"category": "Script", "severity": "blocks",
+     "text": "Niclaus has no hand-in. He keeps a rib bone that a player gives him.",
+     "cites": ["content/quests/qeytoqrg/Niclaus_Ressinn.lua:1-35", "items:13722"]},
+    {"category": "Script", "severity": "blocks",
+     "text": "Jahnda has no hand-in for the Pouch of Evidence, so there is no reward.",
+     "cites": ["content/quests/qeynos2/Priestess_Jahnda.lua:25-39"]},
+    {"category": "Items/Obtainability", "severity": "blocks",
+     "text": "The Pouch of Evidence, the Shield of Nife and the Skullcap of Rodcet Nife are not in the items table.",
+     "cites": ["wiki:Pouch_of_Evidence", "wiki:Shield_of_Nife", "wiki:Skullcap_of_Rodcet_Nife"]}
+   ],
+   "fixes": [
+    {"text": "Create the three items with the wiki's stats. 13720, 13721 and 13723 are free and low enough for the client. Icons and models are placeholders, copied from Rat Head, Round Shield and Cloth Cap.",
+     "sql": "INSERT INTO items (id, Name, lore, idfile, icon, material, color, itemclass, itemtype, magic, nodrop, norent, loregroup, weight, size, classes, races, slots, stacksize, sellrate, acha, dr, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 13720, 'Pouch of Evidence', 'Pouch of Evidence', idfile, icon, material, color, itemclass, itemtype, 1, 1, 1, -1, 50, 3, 65535, 65535, 0, 1, sellrate, -5, -10, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 13717; INSERT INTO items (id, Name, lore, idfile, icon, material, color, itemclass, itemtype, magic, nodrop, norent, loregroup, weight, size, classes, races, slots, stacksize, sellrate, ac, astr, asta, awis, acha, hp, dr, mr, pr, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 13721, 'Shield of Nife', 'Shield of Nife', idfile, icon, material, color, itemclass, itemtype, 1, 1, 1, -1, 75, 3, 6, 65, 16384, 1, sellrate, 11, -1, 1, 1, 1, 10, 3, 10, 3, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 9002; INSERT INTO items (id, Name, lore, idfile, icon, material, color, itemclass, itemtype, magic, nodrop, norent, loregroup, weight, size, classes, races, slots, stacksize, sellrate, ac, hp, dr, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 13723, 'Skullcap of Rodcet Nife', 'Skullcap of Rodcet Nife', idfile, icon, material, color, itemclass, itemtype, 0, 1, 1, -1, 2, 1, 15343, 80, 4, 1, sellrate, 1, 4, 4, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 1001;"},
+    {"text": "Give the note: add this to event_say, after line 3. Text from the wiki. It says that the note is refused at 'apprehensive or low indifferent'; the check here lets indifferent through.",
+     "file": "content/quests/qeynos2/Roesager_Thusten.lua",
+     "code": "\telseif(e.message:findi(\"niclaus\") and e.other:GetFaction(e.self) < 6) then\n\t\te.self:Say(\"Niclaus Ressinn? Have you seen him? He is one of our paladins who was sent out to investigate the undead sightings in Qeynos Hills. I have a message from Jahnda for him, but I must continue my own search here in Qeynos. Could you take this to Niclaus? Your help would be appreciated.\");\n\t\te.other:SummonItem(18970); -- Note to Niclaus"},
+    {"text": "Add Niclaus's two hand-ins. Text, coin and the rib bone's faction amounts are from the wiki. It gives no amounts for the note, so 5, 1, 2, -1, 1 are placeholders. The exp is its estimate at level 9; adjust it to this server's rate.",
+     "file": "content/quests/qeytoqrg/Niclaus_Ressinn.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18970})) then -- Note to Niclaus\n\t\te.self:Say(\"Oh, things are becoming dire here in Norrath. May Rodcet protect us! I have gathered most of the evidence I will need to present to Jahnda, but I could still use your assistance with one final piece. I need to recover a rib bone from one of the undead beasts that wander these hills. Be sure the rib bone comes from one of the putrid skeletons. They are the spawn of Bertoxxulous.\");\n\t\te.other:Faction(341,5,0);\n\t\te.other:Faction(280,1,0);\n\t\te.other:Faction(262,2,0);\n\t\te.other:Faction(221,-1,0);\n\t\te.other:Faction(219,1,0);\n\t\te.other:GiveCash(4,0,0,0);\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 13722})) then -- Putrid Rib Bone\n\t\te.self:Say(\"Excellent! Rodcet smiles upon us this day! Here, please take this pouch of evidence to Jahnda in the Temple of Life. She will know what we must do. I will remain here to keep an eye out for the minions of Bertoxxulous. Also, accept this small reward as a token of my appreciation of your efforts to rid Norrath of the influence of the Plaguebringer.\");\n\t\te.other:Ding();\n\t\te.other:SummonItem(13720); -- Pouch of Evidence\n\t\te.other:Faction(341,50,0);\n\t\te.other:Faction(280,15,0);\n\t\te.other:Faction(262,25,0);\n\t\te.other:Faction(221,-12,0);\n\t\te.other:Faction(219,7,0);\n\t\te.other:AddEXP(16371);\n\t\te.other:GiveCash(6,2,1,0);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"},
+    {"text": "Add the pouch to Jahnda's event_trade, after line 36. The chances follow the wiki's record of 24 rewards (15, 7, 2, 0); the skullcap's share is a guess.",
+     "file": "content/quests/qeynos2/Priestess_Jahnda.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 13720})) then -- Pouch of Evidence\n\t\te.self:Say(\"Excellent work! You are surely under the protection and guidance of the Prime Healer. This evidence will help us greatly to convince Antonius and the guild leaders of Qeynos that the Bloodsabers are here and seek to destroy all we have worked so long for.\");\n\t\tlocal roll = math.random(25);\n\t\tlocal reward = 14007; -- Potion of Light Healing\n\t\tif(roll == 25) then\n\t\t\treward = 13723; -- Skullcap of Rodcet Nife\n\t\telseif(roll > 22) then\n\t\t\treward = 13721; -- Shield of Nife\n\t\telseif(roll > 15) then\n\t\t\treward = 14003; -- Potion of Disease Warding\n\t\tend\n\t\te.other:SummonItem(reward);\n\t\te.other:Ding();\n\t\te.other:Faction(341,50,0);\n\t\te.other:Faction(280,15,0);\n\t\te.other:Faction(262,25,0);\n\t\te.other:Faction(221,-12,0);\n\t\te.other:Faction(219,7,0);\n\t\te.other:AddEXP(16371);\n\t\te.other:GiveCash(0,0,5,0);"}
+   ]},
+  {"id": "wiki:Recharge_Prayer_Beads", "status": "MISSING", "confidence": "HIGH", "tags": [],
+   "summary": "Tyokan has no hand-in for the beads or the 100 gold and gives both back. The beads themselves can be had.",
+   "verified": [
+    "Tyokan_Mekase (npc 2004) spawns: spawn2 15103, 50%, shared with Whysia_Flock 2111",
+    "Tyokan_Mekase.lua:12 takes only the strongbox key 13306; line 17 returns everything else",
+    "Prayer Beads 13296 come from qeynos2/Enic_Ruklin.lua:30 and freportn/Eestyana_Naestra.lua:23",
+    "Used-up beads stay in the inventory and can be handed in: server/common/inventory_profile.cpp:415-430",
+    "He belongs to faction 291, so an amiable check can be met"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "The recharge doesn't exist: no text and no hand-in for Prayer Beads 13296 and 100 gold.",
+     "cites": ["content/quests/qeynos2/Tyokan_Mekase.lua:9-18", "items:13296", "wiki:Recharge_Prayer_Beads"]},
+    {"category": "NPC/Spawn", "severity": "degrades",
+     "text": "Tyokan should be there by day and Whysia by night. They share the spot by a 50% roll instead, and the winner stays until killed.",
+     "cites": ["spawnentry:1015/2004", "spawnentry:1015/2111", "content/quests/qeynos2/Whysia_Flock.lua:7"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The beads hold 2 charges here and 1 on the wiki.",
+     "cites": ["items:13296", "wiki:Prayer_Beads"]}
+   ],
+   "fixes": [
+    {"text": "Add this after line 15. Texts and the amiable gate are from the wiki. It takes beads and gold in one hand-in; beads alone bring up the request and are returned.",
+     "file": "content/quests/qeynos2/Tyokan_Mekase.lua",
+     "code": "\telseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13296, gold = 100})) then\n\t\te.self:Say(\"I see your beads need to be charged. Very well, here you are. Use them and good health to you!!!\");\n\t\te.other:SummonItem(13296); -- Prayer Beads, full charges\n\telseif(e.other:GetFaction(e.self) < 5 and e.trade.item1.valid and e.trade.item1:GetID() == 13296) then\n\t\te.self:Say(\"As instructed by High Priestess Jahnda I must ask for the beads and a donation of 100 gold coins.\");"},
+    {"text": "Put Tyokan on the day condition and Whysia on the night one. Same fix as in wiki:Blessed_Oil (qey2hh1); run it once. In qeynos2 condition 1 is the day and 2 the night.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('qeynos2_whysia_night'); SET @sg = LAST_INSERT_ID(); UPDATE spawnentry SET spawngroupID = @sg, chance = 100 WHERE spawngroupID = 1015 AND npcID = 2111; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 1015 AND npcID = 2004; INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid, path_when_zone_idle, _condition, cond_value) SELECT @sg, zone, version, x, y, z, heading, respawntime, variance, pathgrid, path_when_zone_idle, 2, 1 FROM spawn2 WHERE id = 15103; UPDATE spawn2 SET _condition = 1, cond_value = 1 WHERE id = 15103;"}
+   ]},
+  {"id": "wiki:The_Package", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos", "CROSS_ZONE:qeytoqrg"],
+   "summary": "Ghil gives the package and Den takes it, but Den doesn't accept the four skins he asks for, and Ghil doesn't take the note, so the gloves can't be had.",
+   "verified": [
+    "Ghil_Starn (npc 2084) spawns: spawn2 15212, 100%; Den_Magason (npc 1153) spawns in qeynos by day: spawn2 223974, condition 1",
+    "[package] gives Package for Den 13784: Ghil_Starn.lua:8-10",
+    "qeynos/Den_Magason.lua:33-41 takes 13784; factions 291, 219, 229, 262 up and 223 down, as on the wiki",
+    "All four skins drop: Snake Scales 13070, High Quality Bear Skin 13752, High Quality Wolf Skin 13755, Bat Fur 13069",
+    "Note for Ghil 18796 (with text, books row 641) and Brown Leather Gloves 1049 exist, but no script gives them"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks",
+     "text": "Den asks for four skins but has no hand-in for them, and returns them. The Note for Ghil can't be had.",
+     "cites": ["content/quests/qeynos/Den_Magason.lua:34", "content/quests/qeynos/Den_Magason.lua:43", "items:18796"]},
+    {"category": "Script", "severity": "blocks",
+     "text": "Ghil has no event_trade, so nothing takes the note or gives the gloves. He also keeps tradable items that a player hands him.",
+     "cites": ["content/quests/qeynos2/Ghil_Starn.lua:1-12", "items:1049"]},
+    {"category": "Faction", "severity": "degrades",
+     "text": "The wiki requires amiable faction. Ghil gives the package to anyone he talks to.",
+     "cites": ["content/quests/qeynos2/Ghil_Starn.lua:8", "wiki:The_Package"]}
+   ],
+   "fixes": [
+    {"text": "Add the skins after line 41. The factions are the wiki's. It gives neither the text nor the amount of gold, so the text and the 2 gold are placeholders. Same fix as in repo:qeynos/Den_Magason.",
+     "file": "content/quests/qeynos/Den_Magason.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 13070, item2 = 13752, item3 = 13755, item4 = 13069})) then\n\t\te.self:Say(\"These will do just fine. Here, take this note back to Ghil for me.\");\n\t\te.other:Ding();\n\t\te.other:SummonItem(18796); -- Note for Ghil\n\t\te.other:Faction(291,2,0);\n\t\te.other:Faction(223,-2,0);\n\t\te.other:Faction(219,2,0);\n\t\te.other:Faction(229,2,0);\n\t\te.other:Faction(262,2,0);\n\t\te.other:AddEXP(200);\n\t\te.other:GiveCash(0,0,2,0);"},
+    {"text": "Add Ghil's hand-in at the end of the file. Reward and faction directions are from the wiki; text, amounts, coin and exp are unknown there and are placeholders in the size of Den's.",
+     "file": "content/quests/qeynos2/Ghil_Starn.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18796})) then -- Note for Ghil\n\t\te.self:Say(\"So Denny got the package. Good work. Here, take these for your trouble.\");\n\t\te.other:Ding();\n\t\te.other:SummonItem(1049); -- Brown Leather Gloves\n\t\te.other:Faction(223,2,0);\n\t\te.other:Faction(230,2,0);\n\t\te.other:Faction(273,2,0);\n\t\te.other:Faction(291,-2,0);\n\t\te.other:Faction(262,-2,0);\n\t\te.other:AddEXP(200);\n\t\te.other:GiveCash(0,0,2,0);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"},
+    {"text": "Ask for amiable faction before the package: replace line 8. The refusal text isn't on the wiki and is a placeholder.",
+     "file": "content/quests/qeynos2/Ghil_Starn.lua",
+     "code": "\telseif(e.message:findi(\"package\") and e.other:GetFaction(e.self) > 4) then\n\t\te.self:Say(\"I don't know you well enough to trust you with that.\");\n\telseif(e.message:findi(\"package\")) then"}
+   ]}
+ ],
+ "zone_issues": []}

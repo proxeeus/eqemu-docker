@@ -1,0 +1,703 @@
+{
+ "zone": "kaladimb",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Gnome_Take",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:akanon"
+   ],
+   "summary": "Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628.",
+   "verified": [
+    "Jeet (npc 67018) spawns: spawn2 15662, 50%",
+    "Jeet's npc_faction 2339 has primaryfaction 0, so $faction is 5; key, bad take and good take all need <= 4 (Jeet.pl:44, 89, 100)",
+    "Scrubbers 55001, 55010 and 55035 spawn in akanon; key 12164 -> take 12162 or 12167 at clockwork_scrubber.lua:24",
+    "Takes -> Jeet.pl:89-109: 12167 gives 2 silver and 10009, 10015 or 10500; 12162 gives Silver Stud 10005",
+    "Wrong items are returned in both scripts"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "blocks",
+     "text": "Jeet has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the job, the key and both hand-ins never pass.",
+     "cites": [
+      "npc_faction:2339",
+      "server/zone/client.cpp:8175",
+      "content/quests/kaladimb/Jeet.pl:44",
+      "content/quests/kaladimb/Jeet.pl:89",
+      "content/quests/kaladimb/Jeet.pl:100"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "miner628 is a local variable inside event_spawn. In event_say and event_trade it is nil, so no scrubber answers '628' or takes the key.",
+     "cites": [
+      "content/quests/akanon/clockwork_scrubber.lua:4",
+      "content/quests/akanon/clockwork_scrubber.lua:12",
+      "content/quests/akanon/clockwork_scrubber.lua:19"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jeet shares his only spawn point 50/50 with Mater, who never leaves. When Mater wins the roll, Jeet is missing until somebody kills the level 61 Mater or the zone restarts. The wiki lists the two at different spots.",
+     "cites": [
+      "spawnentry:66035/67018",
+      "spawnentry:66035/67019",
+      "wiki:Jeet",
+      "wiki:Mater"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.",
+     "cites": [
+      "content/quests/kaladimb/Jeet.pl:95",
+      "content/quests/kaladimb/Jeet.pl:106",
+      "faction_list:244",
+      "faction_list:5008"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The bad take gives a Bead Necklace, Malachite or ore and 2 silver. The wiki also lists Bloodstone, Copper Amulet, Copper Band, Golden Ear Stud, Lapis Lazuli and Silver Earring.",
+     "cites": [
+      "content/quests/kaladimb/Jeet.pl:98",
+      "wiki:The_Gnome_Take"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make Miners Guild 628 Jeet's primary faction; only he uses this row. A dwarven rogue of Brell then starts amiable (50 race + 50 class + 50 deity; amiable is 100).",
+     "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 2339;"
+    },
+    {
+     "text": "Keep the flag on the scrubber itself, so that all three handlers see it.",
+     "file": "content/quests/akanon/clockwork_scrubber.lua",
+     "code": "function event_spawn(e)\n\tif (math.random(100) <= 5) then\n\t\te.self:SetEntityVariable(\"miner628\", \"1\");\n\tend\nend\n\n-- event_say:\n\tif (e.message:findi(\"628\") and e.self:GetEntityVariable(\"miner628\") == \"1\") then\n-- event_trade:\n\tif (e.self:GetEntityVariable(\"miner628\") == \"1\" and item_lib.check_turn_in(e.trade, {item1 = 12164})) then"
+    },
+    {
+     "text": "Give Jeet the first spot and Mater the second. Exterminator Vin then needs a spawn point of his own; no source here gives its coordinates. Myre keeps his other spawn group 66013.",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66035 AND npcID = 67019; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66035 AND npcID = 67018; DELETE FROM spawnentry WHERE spawngroupID = 66027 AND npcID IN (67006, 67016); UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66027 AND npcID = 67019;"
+    },
+    {
+     "text": "Use faction 5008 in place of 244 on every line that has it (75, 85, 95, 106).",
+     "file": "content/quests/kaladimb/Jeet.pl",
+     "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Miners_Pick",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back.",
+   "verified": [
+    "Mater (npc 67019) spawns: spawn2 15654 (34%) and 15662 (50%)",
+    "Mater's npc_faction 16820 has primaryfaction 0, so $faction is 5; Mater.pl:24 and :58 need <= 4",
+    "Boog_Mudtoe (npc 69090) spawns: spawn2 12325, 14%; drops Ogre Head 13316 at 50%",
+    "Head 13316 + 300 gold -> Mining Pick 12161, Mater.pl:58-67; too little money returns head and coin",
+    "12161 matches the wiki: 7/31, rogue, dwarf"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "blocks",
+     "text": "Mater has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the head never pass.",
+     "cites": [
+      "npc_faction:16820",
+      "server/zone/client.cpp:8175",
+      "content/quests/kaladimb/Mater.pl:24",
+      "content/quests/kaladimb/Mater.pl:58"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Glorin Binfurr gives the hint about the Ocean of Tears only for 'fishing spot', which nothing suggests. He doesn't answer 'Mudtoe', so Mater's clue leads nowhere.",
+     "cites": [
+      "content/quests/butcher/Glorin_Binfurr.lua:18",
+      "content/quests/kaladimb/Mater.pl:36",
+      "wiki:Miners_Pick"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Mater shares both his spawn points, with Jeet and with Exterminator Vin and Myre. In about one zone start in three neither roll gives Mater.",
+     "cites": [
+      "spawnentry:66035/67019",
+      "spawnentry:66027/67019"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.",
+     "cites": [
+      "content/quests/kaladimb/Mater.pl:65",
+      "faction_list:244",
+      "faction_list:5008"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make Miners Guild 628 Mater's primary faction; only he uses this row. A dwarven rogue of Brell then starts amiable (50 race + 50 class + 50 deity; amiable is 100).",
+     "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 16820;"
+    },
+    {
+     "text": "Let Glorin answer to the Mudtoes.",
+     "file": "content/quests/butcher/Glorin_Binfurr.lua",
+     "code": "\telseif(e.message:findi(\"mudtoe\")) then"
+    },
+    {
+     "text": "Give Jeet the first spot and Mater the second. Exterminator Vin then needs a spawn point of his own; no source here gives its coordinates. Myre keeps his other spawn group 66013.",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66035 AND npcID = 67019; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66035 AND npcID = 67018; DELETE FROM spawnentry WHERE spawngroupID = 66027 AND npcID IN (67006, 67016); UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66027 AND npcID = 67019;"
+    },
+    {
+     "text": "Use faction 5008 in place of 244 on every line that has it (65, 82).",
+     "file": "content/quests/kaladimb/Mater.pl",
+     "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bone_Chips_(Kaladim)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Works: four Bone Chips give coin, a random item, faction and experience.",
+   "verified": [
+    "Gunlok_Jure (npc 67028) spawns: spawn2 15669, 100%",
+    "4x 13073 -> 7 copper, 10 silver, exp 25700 and one of 2116, 2122, 5013, 5014, 5016, 5023, 6011, 13002, 13003: Gunlok_Jure.pl:19-27",
+    "Dwarf skeletons 68002, 68016, 68034 and 68041 spawn in butcher; 516 spawning NPCs drop 13073",
+    "Factions 227, 274 and 293 go up, as on the wiki",
+    "Wrong items are returned: line 41"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki asks for indifferent faction, but its own notes report a hand-in at apprehensive. The script has no check.",
+     "cites": [
+      "content/quests/kaladimb/Gunlok_Jure.pl:19",
+      "wiki:Bone_Chips_(Kaladim)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists ten more small patchwork and tattered pieces as rewards, and no Rusty Short Sword.",
+     "cites": [
+      "content/quests/kaladimb/Gunlok_Jure.pl:21",
+      "wiki:Bone_Chips_(Kaladim)"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Tumpy_Tonics",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kaladima",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in.",
+   "verified": [
+    "Trantor_Everhot (npc 67033) spawns: spawn2 15673, 100%",
+    "Tumpy_Irontoe (npc 60011) spawns in kaladima: spawn2 15603",
+    "Kiola Nut 13340 is sold by Cleonae_Kalen (69075 and 69110, one of them always at spawn2 12281 in oot), merchantlist slot 7",
+    "13340 + Water Flask 13006 -> Tumpy Tonic 12114: kaladima/Tumpy_Irontoe.pl:11-14",
+    "2x 12114, or one after the other -> Dwarven Wire 12111, exp and five factions as on the wiki: Trantor_Everhot.pl:23-51",
+    "Trantor returns wrong items: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tumpy has no return_items: a nut without water, two nuts or any other item is lost.",
+     "cites": [
+      "content/quests/kaladima/Tumpy_Irontoe.pl:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Trantor's tonic counter is shared by all players. A single tonic from one player lets the next one get the wire for a single tonic.",
+     "cites": [
+      "content/quests/kaladimb/Trantor_Everhot.pl:4",
+      "content/quests/kaladimb/Trantor_Everhot.pl:36"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin and return the rest.",
+     "file": "content/quests/kaladima/Tumpy_Irontoe.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 13340 => 1, 13006 => 1)) {\n    quest::say(\"Here you go. One Tumpy Tonic. Don't drink that too fast now.\");\n    quest::summonitem(12114);\n    quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladimb/Brenthalion_Aleslammer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Later era: Underfoot Defenders newbie armor and claymore for dwarven paladins. All of it works. Remove it: he also takes Datur Nightseer's place half the time.",
+   "verified": [
+    "Era: the wiki marks Green Goblin Head and Insignia of Greenblood 'not classic', used for the Kaladim newbie armor quests",
+    "Brenthalion_Aleslammer (npc 67004) spawns: spawn2 15652, 50%",
+    "Kit 17249 and molds 19631-19637 come from his keywords, lines 11-48",
+    "His lists match kit recipes 9154-9166 (even ids); forge recipes 9155-9167 (odd ids) give 27585-27591; Kaladim has forges",
+    "Every component has a working source",
+    "2396 + 28065 + 28066 -> Claymore 26077, lines 52-59; all three drop",
+    "Wrong items are returned: line 61"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks two of the needed items as non-classic and has no page for him, the armor or the sword.",
+     "cites": [
+      "wiki:Green_Goblin_Head",
+      "wiki:Insignia_of_Greenblood",
+      "content/quests/kaladimb/Brenthalion_Aleslammer.pl:38",
+      "content/quests/kaladimb/Brenthalion_Aleslammer.pl:52"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "He holds the only spawn point of the classic guildmaster Datur Nightseer 50% of the time. See the paladins' guild summons.",
+     "cites": [
+      "spawnentry:66025/67004",
+      "spawnentry:66025/67029"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest, delete the script and take him out of Datur's spawn group.",
+     "file": "content/quests/kaladimb/Brenthalion_Aleslammer.pl",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66025 AND npcID = 67004; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66025 AND npcID = 67029;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Aviak_Chicks",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Works: four Aviak Chick Talons give a random piece of small patchwork armor at amiable faction.",
+   "verified": [
+    "Bumle_Reminjar (npc 67026) spawns: spawn2 15667; primary faction 227, so amiable can be reached (Gunlok's bone chips raise it)",
+    "Dialogue hail -> birdmen -> destroy the krag chicks: lines 2-14",
+    "a_Krag_chick (68011, 68024, 68044) spawn in butcher and drop 12157",
+    "4x 12157 -> one of 2116, 2118, 2120, 2123, 2124, exp 5000, factions 227, 274, 293 up: lines 27-35",
+    "Wrong items are returned: line 47"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply to the hand-in is worded differently and points to the [elders].",
+     "cites": [
+      "content/quests/kaladimb/Bumle_Reminjar.pl:28",
+      "wiki:Aviak_Chicks"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Aviak_Talons",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Works: four Aviak Talons give 2 platinum, 5 gold, 4 silver, faction and experience.",
+   "verified": [
+    "Bumle_Reminjar (npc 67026) spawns: spawn2 15667",
+    "The chick reply names [elders]; line 16 answers at amiable",
+    "a_Krag_elder (npc 68155) spawns in butcher, spawn2 9569, and drops 12158 at 22%; krag warriors in steamfont drop it too",
+    "4x 12158 -> 2pp 5gp 4sp, exp 80000, factions 227, 274, 293 up: lines 36-44",
+    "Wrong items are returned: line 47"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has him offer this at kindly; the script asks for amiable.",
+     "cites": [
+      "content/quests/kaladimb/Bumle_Reminjar.pl:36",
+      "wiki:Aviak_Talons"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Butcherblock has one krag elder spawn point, so four talons take long there.",
+     "cites": [
+      "spawn2:9569",
+      "wiki:Aviak_Talons"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:kaladimb/Crovsar_Dirkbringer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Later era: Apprentice Miners newbie armor and a pick for dwarven rogues. All of it works. Remove it.",
+   "verified": [
+    "Era: it is the rogue twin of Brenthalion's set; the wiki calls the Kaladim newbie armor quests non-classic and marks the Golden Bandit Tooth of this tunic the same way",
+    "Crovsar_Dirkbringer (npc 67003) spawns: spawn2 15651, 100%",
+    "Kit 17247 and molds 19631-19637 come from his keywords, lines 11-50",
+    "His lists match kit recipes 9175, 9177, 9179, 9274, 9276, 9278, 9280; forge recipes 9176-9281 give 27592-27598",
+    "Every component has a working source",
+    "28067 + 2x 28068 -> Sharpened Mining Pick 26078: line 60; both drop in butcher",
+    "Wrong items are returned: line 67"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the Kaladim newbie armor quests and one of his components as non-classic, and has no page for him or the armor.",
+     "cites": [
+      "wiki:Green_Goblin_Head",
+      "wiki:Golden_Bandit_Tooth",
+      "content/quests/kaladimb/Crovsar_Dirkbringer.pl:47"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the quest, delete the script. Mater's welcome text (line 75) also sends new rogues to Crovsar.",
+     "file": "content/quests/kaladimb/Crovsar_Dirkbringer.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Paladins_of_the_Underfoot",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time.",
+   "verified": [
+    "Datur_Nightseer (npc 67029) spawns: spawn2 15652, 50%, grid 11",
+    "Folded Parchment 18768 is starting item 99 for dwarven paladins; its text KALPalGM01 exists",
+    "18768 -> Dusty Tunic 13514, factions 227 +100, 274 +100, 293 +75: Datur_Nightseer.pl:20-26, no faction check",
+    "Wrong items are returned: line 39"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Datur shares his only spawn point 50/50 with Brenthalion Aleslammer, who never leaves. When Brenthalion wins the roll, a new paladin can't hand in the note until somebody kills the level 61 Brenthalion or the zone restarts.",
+     "cites": [
+      "spawnentry:66025/67029",
+      "spawnentry:66025/67004",
+      "spawn2:15652"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists experience; the script gives none.",
+     "cites": [
+      "content/quests/kaladimb/Datur_Nightseer.pl:20",
+      "wiki:Guild_Summons_-_Paladins_of_the_Underfoot"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Keep the spot for Datur. If Brenthalion is wanted, give him a spawn point of his own; the wiki has no place for him.",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66025 AND npcID = 67004; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 66025 AND npcID = 67029;"
+    },
+    {
+     "text": "Add a little experience; the amount is not known. Mater's note gives 100.",
+     "file": "content/quests/kaladimb/Datur_Nightseer.pl",
+     "code": "      quest::exp(100);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Parrying_Pick_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back.",
+   "verified": [
+    "Diggins (npc 67017) spawns: spawn2 15661, 100%",
+    "Diggins' npc_faction 16788 has primaryfaction 0, so $faction is 5; Diggins.pl:33, :44 and :79 need <= 4",
+    "Crytil, Keldyn and Barma Dunfire spawn in butcher (spawn2 9261, 9566, 9275) and drop 12170, 12172 and 12174",
+    "Rondo_Dunfire (npc 58010) spawns in crushbone: spawn2 6, 16%; drops 12178",
+    "Four tongues -> Parrying Pick 12166: lines 79-88; stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "blocks",
+     "text": "Diggins has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the tongues never pass.",
+     "cites": [
+      "npc_faction:16788",
+      "server/zone/client.cpp:8175",
+      "content/quests/kaladimb/Diggins.pl:33",
+      "content/quests/kaladimb/Diggins.pl:79"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.",
+     "cites": [
+      "content/quests/kaladimb/Diggins.pl:85",
+      "faction_list:244",
+      "faction_list:5008"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make Miners Guild 628 Diggins's primary faction; only he uses this row. A dwarven rogue of Brell then starts amiable (50 race + 50 class + 50 deity; amiable is 100).",
+     "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 16788;"
+    },
+    {
+     "text": "Use faction 5008 in place of 244 on every line that has it (74, 85).",
+     "file": "content/quests/kaladimb/Diggins.pl",
+     "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Runnyeye_Warbeads_(Kaladim_Rogue)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent.",
+   "verified": [
+    "Diggins (npc 67017) spawns: spawn2 15661, 100%",
+    "a_goblin_warrior (68141, 68143, 68196) spawn in butcher and drop RunnyEye Warbeads 13931; 37 spawning NPCs drop it",
+    "4x 13931 -> 4 silver, one of 7007-7010, exp 5000: Diggins.pl:68-78, no faction check",
+    "Wrong items are returned: line 97"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Diggins has no primary faction, so $faction is always 5. He answers [member of 628] and [guild tasks] only with a refusal, and nobody hears what to bring.",
+     "cites": [
+      "npc_faction:16788",
+      "server/zone/client.cpp:8175",
+      "content/quests/kaladimb/Diggins.pl:11",
+      "content/quests/kaladimb/Diggins.pl:22"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.",
+     "cites": [
+      "content/quests/kaladimb/Diggins.pl:74",
+      "faction_list:244",
+      "faction_list:5008"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make Miners Guild 628 Diggins's primary faction; only he uses this row. A dwarven rogue of Brell then starts amiable (50 race + 50 class + 50 deity; amiable is 100).",
+     "sql": "UPDATE npc_faction SET primaryfaction = 322 WHERE id = 16788;"
+    },
+    {
+     "text": "Use faction 5008 in place of 244 on every line that has it (74, 85).",
+     "file": "content/quests/kaladimb/Diggins.pl",
+     "code": "quest::faction(5008, -10); # Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladimb/Diggins",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: a step of the Rogue Epic 1.5. It can't be finished, since the Satchel of Smithed Relics has no source. Remove it.",
+   "verified": [
+    "Era: the script names it 'Rogue Epic 1.5' (lines 54 and 89)",
+    "'small job' gives a level 46 rogue satchel 8775 and note 52331: lines 55-59; none of his texts mention it",
+    "No recipe uses bag 8775 or makes 9813, and nothing else gives 9813",
+    "The 9813 hand-in only talks; its flag is a comment ('Add global'): line 92"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: Rogue Epic 1.5 dialogue and hand-in.",
+     "cites": [
+      "content/quests/kaladimb/Diggins.pl:54",
+      "content/quests/kaladimb/Diggins.pl:89"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The satchel 9813 he asks for can't be made, the list 52331 opens blank, and the hand-in gives nothing.",
+     "cites": [
+      "items:9813",
+      "items:8775",
+      "items:52331",
+      "content/quests/kaladimb/Diggins.pl:92"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete lines 54-64 and 89-93.",
+     "file": "content/quests/kaladimb/Diggins.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladimb/Dravel_Axethrasher",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the Berserker guild summons. The hand-in works, but Berserker is not a class of this client. Remove it.",
+   "verified": [
+    "Dravel_Axethrasher (npc 67087, class 35) spawns: spawn2 42923",
+    "Blood-Smeared Note 36000 is starting item 139, for class 16 (Berserker) only",
+    "36000 -> Tattered Miner's Tunic 36006, Berserker only: Dravel_Axethrasher.pl:36-41",
+    "Wrong items are returned: line 43"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: guildmaster and guild note of the Berserker class.",
+     "cites": [
+      "content/quests/kaladimb/Dravel_Axethrasher.pl:36",
+      "items:36006"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "His [tome] reply is a popup window, which this client never shows.",
+     "cites": [
+      "content/quests/kaladimb/Dravel_Axethrasher.pl:21"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove him, delete the script and his spawn.",
+     "file": "content/quests/kaladimb/Dravel_Axethrasher.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 42923;"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladimb/Exterminator_Vin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time.",
+   "verified": [
+    "Exterminator_Vin (npc 67006) spawns: spawn2 15654, 33%",
+    "Rat Whiskers 13071 drop from 103 spawning NPCs; the wiki names the Infected Rat in North Kaladim as one",
+    "4x 13071 -> 1 gold, 1 silver, 1 copper; factions 312, 274, 293, 290 up, 232 down: Exterminator_Vin.pl:8-16"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/kaladimb/Exterminator_Vin.pl:7"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Vin shares his only spawn point with Mater (34%) and Myre (33%), who never leave. He is missing until somebody kills them or the zone restarts.",
+     "cites": [
+      "spawnentry:66027/67006",
+      "spawnentry:66027/67019",
+      "spawnentry:66027/67016"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for this NPC and lists no Kaladim quest for Rat Whiskers.",
+     "cites": [
+      "wiki:Rat_Whiskers"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of EVENT_ITEM, after the if block (line 16).",
+     "file": "content/quests/kaladimb/Exterminator_Vin.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Give Vin a spawn point and spawn group of his own in kaladimb, with chance 100. His coordinates are in no source here; pick a free place near the current one (215, 504, -33.38). Then remove him from group 66027.",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 66027 AND npcID = 67006;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Faction",
+   "severity": "blocks",
+   "text": "Datur Nightseer has no primary faction, so $faction is always 5. His '$faction <= 4' test for the Chalice Case 12279 never passes: he hands the case back and nobody gets the Cape of Underfoot 12281. His guild note hand-in has no faction test and works. Part of wiki:Chalice_of_Conquest_Quest, judged in butcher.1, which has the fix.",
+   "cites": [
+    "npc_faction:16819",
+    "npc_types:67029",
+    "content/quests/kaladimb/Datur_Nightseer.pl:27",
+    "server/zone/client.cpp:8175",
+    "wiki:Chalice_of_Conquest_Quest"
+   ]
+  }
+ ]
+}

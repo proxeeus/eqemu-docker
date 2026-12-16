@@ -1,0 +1,626 @@
+{
+ "zone": "skyshrine",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Spider_Legs_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The hand-in and reward work, but killing the spiders costs far more shrine faction than the quest gives.",
+   "verified": [
+    "#Sentry_Kale (npc 114575) spawns: spawn2 226461, 33% of a group with the two other Sentry Kales",
+    "a_crystal_spider (npc 114586) spawns at the four wiki places: spawn2 226504, 226506, 226507, 226508",
+    "Velium Spider Leg 29080 drops at 50%: lootdrop 89314; the wiki says about 50%",
+    "4x 29080 -> Ring of the Chameleon 29063, 4 pp, exp: #Sentry_Kale.lua:14-19; wrong items come back, line 21",
+    "The other two Kales return the legs: Sentry_Kale.lua and ##Sentry_Kale.lua end with return_items",
+    "Factions 430 and 436 go up, 448 goes down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The spiders use the shrine's own faction set: each kill costs 30 Claws of Veeshan and 30 Yelinak, so four legs cost at least 120 of each and the hand-in gives back 10. The wiki lists no factions for them and says that shrine inhabitants don't assist them.",
+     "cites": [
+      "npc_types:114586",
+      "npc_faction_entries:18170/430",
+      "npc_faction_entries:18170/436",
+      "content/quests/skyshrine/#Sentry_Kale.lua:16",
+      "wiki:A_crystal_spider"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Always gives the ring and exactly 4 pp; the wiki says 0-4 pp and not always the ring.",
+     "cites": [
+      "content/quests/skyshrine/#Sentry_Kale.lua:19",
+      "wiki:Spider_Legs_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Spiders respawn after 10 minutes; the wiki says 3 hours.",
+     "cites": [
+      "spawn2:226504",
+      "wiki:Spider_Legs_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the spiders off the shrine faction. Without a faction they are indifferent, cost nothing to kill and get no help from guards.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 0 WHERE id = 114586;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Hsagra's_Wrath_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:westwastes",
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "Can be done from start to finish, but nothing checks the amiable faction that the wiki requires.",
+   "verified": [
+    "Lawyla (114006), Jualicn (114004) and the four dragons (120014, 120017, 120018, 120019) spawn at 100%",
+    "Jualicn gives token 1908 and Lexicon 17061: Jualicn.pl:13, 23; the Lexicon has 4 slots",
+    "Each dragon takes 1908, gives rune 1893-1896 and returns the token until the other three runes are held: westwastes/*.pl:8-18",
+    "Recipe 8457: four runes in container 17061 -> Teachings 1898, can't fail",
+    "a_kromzek_spy (114492) turns into #a_kromzek_spy (114141) in combat; both drop head 1897 at 100%: lootdrop 42012",
+    "Noble_Helssen (113108) spawns in kael and drops scale 1899 at 100%: lootdrop 1804",
+    "1897 + 1898 + 1899 -> scroll 19470, spell 1311, WIZ: Lawyla.pl:57-73; wrong items come back, line 81"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; neither the dialogue nor the hand-in checks faction. The shrine's dragons attack only at threatening or scowls, so indifferent to dubious players can do it.",
+     "cites": [
+      "content/quests/skyshrine/Lawyla.pl:1",
+      "content/quests/skyshrine/Lawyla.pl:57",
+      "wiki:Hsagra's_Wrath_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lawyla only answers to the full phrases with \"I\", for example \"I study the art of sorcery\"; repeating the bracketed words alone gets no answer.",
+     "cites": [
+      "content/quests/skyshrine/Lawyla.pl:11",
+      "content/quests/skyshrine/Lawyla.pl:27"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Each dragon leaves after a token hand-in. Derasinal, Draazak and Entariz return after 8 hours, Ionat after 10 minutes, so a second wizard may have to wait. The wiki doesn't mention it.",
+     "cites": [
+      "content/quests/westwastes/Derasinal.pl:19",
+      "spawn2:30600",
+      "spawn2:30603",
+      "spawn2:30604",
+      "spawn2:30605"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Lawyla stands at (x 990, y 270, z 324) on an upper tower floor; the wiki puts her near Jualicn at (1573, 2334).",
+     "cites": [
+      "spawn2:28917",
+      "wiki:Lawyla"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Answer and accept the three items only at amiable or better (faction 4 or lower). Add the gate as the first line of each handler.",
+     "file": "content/quests/skyshrine/Lawyla.pl",
+     "code": "sub EVENT_SAY {\n  if ($faction > 4) {\n    quest::say(\"You must prove your dedication to the Claws of Veeshan before I will speak to you.\");\n    return;\n  }\n  # ... rest unchanged\n\nsub EVENT_ITEM {\n  if ($faction > 4) {\n    plugin::return_items(\\%itemcount);\n    return;\n  }\n  # ... rest unchanged"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Necromancer_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Abudan_Fe`Dhar (npc 114268) spawns: spawn2 226482, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24982+25837, 24977+25807, 24979+25818, 24981+25841, 24983+25832, 24978+25816, 24980+25829, Abudan_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31161-31167 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Abudan_Fe-Dhar.pl:82",
+      "content/quests/skyshrine/Abudan_Fe-Dhar.pl:83"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Abudan_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Paladin_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Adwetram_Fe`Dhar (npc 114267) spawns: spawn2 226486, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24961+25831, 24956+25814, 24958+25821, 24960+25838, 24962+25832, 24957+25825, 24959+25833, Adwetram_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31119-31125 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Adwetram_Fe-Dhar.pl:78",
+      "content/quests/skyshrine/Adwetram_Fe-Dhar.pl:79"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Adwetram_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shaman_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Asteinnon_Fe`Dhar (npc 114263) spawns: spawn2 226490, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24968+25841, 24963+25805, 24965+25815, 24967+25836, 24969+25840, 24964+25827, 24966+25838, Asteinnon_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31105-31111 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Asteinnon_Fe-Dhar.pl:79",
+      "content/quests/skyshrine/Asteinnon_Fe-Dhar.pl:80"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Wolf Caller's Boots cast Deliriously Nimble (1594); the wiki item page says Extinguish Fatigue (spell 417).",
+     "cites": [
+      "items:31111",
+      "spells_new:1594",
+      "spells_new:417",
+      "wiki:Wolf_Caller's_Boots"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Asteinnon_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "repo:skyshrine/Charayan_the_Crusader",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later-era quest for parts of the Ancients in the awakened Sleeper's Tomb; it can't be started or finished here and can stay off.",
+   "verified": [
+    "__Charayan_the_Crusader (npc 114242) has no spawn entry, and its name doesn't match the script's file name",
+    "Claws 9347, 9348, 9349 and 9409 have no source in the database or scripts",
+    "No NPC named Kildrukaun, Tjudawos, Vyskudra or Zeixshi-Kar exists in npc_types",
+    "The P99 wiki has no page for the Crusaders or the Ancients"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Post-2001 content: one of four Crusader scripts of one quest line, and that line's rewards include Monk/Beastlord pieces that Vah Shir can wear (30391, 30396). Nothing spawns and no required item drops. Leave it unused or remove the script.",
+     "cites": [
+      "content/quests/skyshrine/Charayan_the_Crusader.pl:40",
+      "content/quests/skyshrine/Grendish_the_Crusader.pl:65",
+      "npc_types:114242",
+      "items:30391"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Were it used: no return of wrong items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/skyshrine/Charayan_the_Crusader.pl:39"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Leuz's_Task",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:westwastes"
+   ],
+   "summary": "Can be finished and all three rewards work, but the faction gate is too strict, Charisa raises the wrong faction and she eats a second set of tools.",
+   "verified": [
+    "Commander_Leuz (npc 114227 or 114410) always spawns: spawn2 226462, 50% each, same script",
+    "Scout Tools 29683 from \"accept this task\": Commander_Leuz.pl:11-13",
+    "Scout_Charisa (npc 120000) spawns: spawn2 30581, 10 hours, as on the wiki",
+    "Tools 29683 load the encounter, which spawns #a_Kromzek_Captain 120115 and 7 warriors 120121: encounters/Scout_Charisa.lua:2-9",
+    "The captain drops Broken disk 29684 at 100%: lootdrop 30292",
+    "29684 -> report 29688 + robe 29685; 29685 -> bracer 29686; 29686 -> talisman 29687: Scout_Charisa.lua:19-33",
+    "Report 29688 -> faction and exp: Commander_Leuz.pl:22-27; reward stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Leuz only talks at warmly or ally. The wiki requires amiable, so kindly and amiable players get silence and no Scout Tools.",
+     "cites": [
+      "content/quests/skyshrine/Commander_Leuz.pl:2",
+      "wiki:Leuz's_Task"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Charisa raises faction 362 (Priests of Marr) where the comment and the wiki say Yelinak (436), for the tools and for the disk.",
+     "cites": [
+      "content/quests/westwastes/Scout_Charisa.lua:15",
+      "content/quests/westwastes/Scout_Charisa.lua:22",
+      "faction_list:362",
+      "faction_list:436"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A second set of Scout Tools given during the 20 minutes after the first is lost: check_turn_in takes them out of the trade before scoutTurn is tested, so return_items has nothing to return.",
+     "cites": [
+      "content/quests/westwastes/Scout_Charisa.lua:10",
+      "content/lua_modules/items.lua:65"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Charisa also turns the talisman back into the robe, which the wiki doesn't list.",
+     "cites": [
+      "content/quests/westwastes/Scout_Charisa.lua:35",
+      "wiki:Leuz's_Task"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The same Charisa stays for 20 minutes; the wiki has a second version for 15.",
+     "cites": [
+      "content/quests/westwastes/Scout_Charisa.lua:12",
+      "wiki:Leuz's_Task"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "#Scout_Charisa.pl is dead: no NPC has that name.",
+     "cites": [
+      "content/quests/westwastes/#Scout_Charisa.pl:3",
+      "npc_types:120000"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Open the task at amiable or better.",
+     "file": "content/quests/skyshrine/Commander_Leuz.pl",
+     "code": "  if ($faction<=4) { # amiable or better"
+    },
+    {
+     "text": "Raise Yelinak instead of Priests of Marr, on lines 15 and 22.",
+     "file": "content/quests/westwastes/Scout_Charisa.lua",
+     "code": "e.other:Faction(436,30);  --Yelinak"
+    },
+    {
+     "text": "Test scoutTurn first, so unused tools are returned.",
+     "file": "content/quests/westwastes/Scout_Charisa.lua",
+     "code": "if (scoutTurn == 0) and item_lib.check_turn_in(e.trade, {item1 = 29683}) then -- Scout Tools"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rogue_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Crendatha_Fe`Dhar (npc 114265) spawns: spawn2 226488, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24968+25831, 24963+25814, 24965+25821, 24967+25838, 24969+25832, 24964+25825, 24966+25833, Crendatha_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31126-31132 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Crendatha_Fe-Dhar.pl:78",
+      "content/quests/skyshrine/Crendatha_Fe-Dhar.pl:79"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Crendatha is level 1; the other five armor quest givers in this part are level 35. Her hit points match theirs.",
+     "cites": [
+      "npc_types:114265",
+      "npc_types:114263"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "\"What leggings?\" from the wiki gets no answer; the keyword is \"greaves\", which her own list names.",
+     "cites": [
+      "content/quests/skyshrine/Crendatha_Fe-Dhar.pl:31",
+      "content/quests/skyshrine/Crendatha_Fe-Dhar.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Crendatha_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wizard_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Elaend_Fe`Dhar (npc 114261) spawns: spawn2 226479, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24982+25837, 24977+25807, 24979+25818, 24981+25841, 24983+25832, 24978+25816, 24980+25829, Elaend_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31154-31160 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Elaend_Fe-Dhar.pl:81",
+      "content/quests/skyshrine/Elaend_Fe-Dhar.pl:82"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Elaend_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ancient_Dragon_Tome",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael",
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:frozenshadow",
+    "CROSS_ZONE:cobaltscar"
+   ],
+   "summary": "The quest giver never spawns, and the recipe for the tome needs a lore item twice and gives the final reward instead of the tome.",
+   "verified": [
+    "__Evreth_Menesez (npc 114280) has no spawn entry; he is the only NPC with that name",
+    "The four sections drop: 12546 in kael, 12547 in greatdivide, 12548 in frozenshadow, 12549 in cobaltscar",
+    "Script: binding 17166 at line 13, Complete Dragon Tome 12550 -> Orb 12558 at lines 20-22, gate $faction == 1",
+    "The wiki page has a \"not classic\" banner without a date; the wiki page of Evreth himself is marked Velious and has no banner",
+    "The map has a floor at z 40 at the wiki position (x -517, y 141)"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Evreth Menesez never spawns, so nobody gives the binding or takes the tome.",
+     "cites": [
+      "npc_types:114280",
+      "wiki:Evreth_Menesez"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "His name is __Evreth_Menesez, so the script Evreth_Menesez.pl wouldn't run for him even if he spawned.",
+     "cites": [
+      "npc_types:114280",
+      "content/quests/skyshrine/Evreth_Menesez.pl:3"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Recipe 8516 asks for section 12548 twice and never for 12549. 12548 is lore, so the combine can't be made.",
+     "cites": [
+      "tradeskill_recipe_entries:110452",
+      "tradeskill_recipe_entries:110453",
+      "items:12548",
+      "items:12549"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Recipe 8516 makes the Orb 12558 instead of the Complete Dragon Tome 12550 that the script takes; 12550 has no source.",
+     "cites": [
+      "tradeskill_recipe_entries:110454",
+      "content/quests/skyshrine/Evreth_Menesez.pl:20",
+      "items:12550"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below ally the hand-in keeps the items: return_items only runs inside the ally branch. Dialogue below ally is silent.",
+     "cites": [
+      "content/quests/skyshrine/Evreth_Menesez.pl:19",
+      "content/quests/skyshrine/Evreth_Menesez.pl:32"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the NPC the name that the script uses and place him at the wiki position. Floor height from the zone map. Heading is unknown (0 used); respawn is unknown, 600 s is what the other shrine NPCs use.",
+     "sql": "UPDATE npc_types SET name = 'Evreth_Menesez' WHERE id = 114280; INSERT INTO spawngroup (name) VALUES ('skyshrine_Evreth_Menesez'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 114280, 100); INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'skyshrine', 0, -517, 141, 43.7, 0, 600, 0, 0);"
+    },
+    {
+     "text": "Use the fourth section and make the tome.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 12549 WHERE id = 110453 AND recipe_id = 8516; UPDATE tradeskill_recipe_entries SET item_id = 12550 WHERE id = 110454 AND recipe_id = 8516; UPDATE tradeskill_recipe SET name = 'Complete Dragon Tome' WHERE id = 8516;"
+    },
+    {
+     "text": "Return items below ally too.",
+     "file": "content/quests/skyshrine/Evreth_Menesez.pl",
+     "code": "  else {\n    quest::say(\"I have no need of this, $name.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Skyshrine_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:velketor"
+   ],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Fardonad_Fe`Dhar (npc 114273) spawns: spawn2 226483, chance 100; primary faction 430, gate $faction == 1 as on the wiki",
+    "Seven hand-ins (1 armor piece + 3 gems) match the wiki checklist: 24961+25841, 24956+25805, 24958+25815, 24960+25836, 24962+25840, 24957+25827, 24959+25838, Fardonad_Fe-Dhar.pl",
+    "The armor pieces drop from 22 spawning NPCs in templeveeshan, for example lootdrops 27573 and 80049",
+    "All seven gems drop from spawning NPCs in velketor, sirens, wakening or cobaltscar",
+    "Rewards 31140-31146 match the wiki item pages in AC, stats and resists",
+    "At ally, wrong items come back; 430 and 436 go up and 448 goes down"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.",
+     "cites": [
+      "content/quests/skyshrine/Fardonad_Fe-Dhar.pl:78",
+      "content/quests/skyshrine/Fardonad_Fe-Dhar.pl:79"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch of EVENT_ITEM.",
+     "file": "content/quests/skyshrine/Fardonad_Fe-Dhar.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "repo:skyshrine/Grendish_the_Crusader",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Two later-era Monk/Beastlord hand-ins for the awakened Sleeper's Tomb; neither can be started or finished here and the script can stay off.",
+   "verified": [
+    "__Grendish_the_Crusader (npc 114245) has no spawn entry, and its name doesn't match the script's file name",
+    "Fangs 9335-9338, Wyvern Heart 9299 and Gargoyle Stone 9302 have no source in the database or scripts",
+    "Rewards 30391 and 30396 are for Monk and Beastlord only and allow Vah Shir",
+    "No NPC named Kildrukaun, Tjudawos, Vyskudra or Zeixshi-Kar exists in npc_types"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Post-2001 content: every item is Monk/Beastlord only, and Beastlord is a later class. Nothing spawns and no required item drops. Leave it unused or remove the script.",
+     "cites": [
+      "content/quests/skyshrine/Grendish_the_Crusader.pl:63",
+      "content/quests/skyshrine/Grendish_the_Crusader.pl:67",
+      "npc_types:114245",
+      "items:9335",
+      "items:30391",
+      "items:30396"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Were it used: no return of wrong items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/skyshrine/Grendish_the_Crusader.pl:62"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

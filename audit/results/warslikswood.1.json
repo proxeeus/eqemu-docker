@@ -1,0 +1,85 @@
+{"zone": "warslikswood", "part": 1,
+ "quests": [
+  {"id": "repo:warslikswood/#an_injured_traveller", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:cabeast"],
+   "summary": "A step of the Beastlord claw quests (Luclin). It can't be done: the traveller doesn't exist, and neither does a spawn for the NPC who sends you.",
+   "verified": [
+    "No npc_types row is named an_injured_traveller or Welgaz, and no script spawns one",
+    "Legion Lager 12463 + Noodles 8175 -> Welgaz's Note 48051, #an_injured_traveller.pl:11; both items can be made",
+    "Only Elder_Patriarch_Ixthal.pl:33 takes the note, with Claw of the Scout 48046, for Claw of the Apprentice 48047; both claws are for class BST only",
+    "Elder_Patriarch_Ixthal (npc 106125) has no spawn point (see cabeast.3)"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The script has no NPC, and its note is only useful in a Beastlord quest line whose quest giver never spawns. Beastlord isn't a class of this client.",
+     "cites": ["content/quests/warslikswood/#an_injured_traveller.pl:11", "content/quests/cabeast/Elder_Patriarch_Ixthal.pl:33", "items:48046", "items:48047", "npc_types:106125"]}],
+   "fixes": [
+    {"text": "Delete the script together with Elder_Patriarch_Ixthal.pl, or leave it: it never runs.",
+     "file": "content/quests/warslikswood/#an_injured_traveller.pl"}]},
+
+  {"id": "wiki:Watcher_Torches", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:lakeofillomen"],
+   "summary": "Three torches give Captain Gideen's reward, experience and all five faction gains. Only the coin differs from the wiki.",
+   "verified": [
+    "Captain_Gideen (npc 79083) spawns: spawn2 25177, at the wiki's location",
+    "'Hail' -> [goblin watchers] -> asks for three torches, Captain_Gideen.pl:2-7",
+    "Watcher Signal Torch 12441 drops from a_goblin_watcher: 13% in warslikswood (79057, 79060, 79072), 22% in lakeofillomen (85076); it isn't lore",
+    "3x 12441 -> 3 silver, 10 exp, +5 with factions 440, 441, 442, 444 and 445, as on the wiki, Captain_Gideen.pl:12-20",
+    "Wrong items and too few torches come back, Captain_Gideen.pl:22"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "He pays 3 silver; the wiki's log shows 7 silver.",
+     "cites": ["content/quests/warslikswood/Captain_Gideen.pl:19", "wiki:Watcher_Torches"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic",
+     "text": "The wiki's reward box lists an Aloe Swatch (12357), which the script doesn't give. The wiki's own log of the hand-in doesn't show one either.",
+     "cites": ["content/quests/warslikswood/Captain_Gideen.pl:12", "items:12357", "wiki:Watcher_Torches"]}],
+   "fixes": [
+    {"text": "Optional: pay 7 silver (from the wiki).",
+     "file": "content/quests/warslikswood/Captain_Gideen.pl",
+     "code": "  quest::givecash(0,7,0,0);"}]},
+
+  {"id": "repo:warslikswood/Lurking_Hopeful", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "EPIC", "CROSS_ZONE:lakeofillomen"],
+   "summary": "The last trial of the Berserker epic. The class is from after this client and the trial can't be started or finished. Remove it.",
+   "verified": [
+    "Lurking_Hopeful (npc 79115) spawns: spawn2 25244. He only answers Berserkers above level 45, Lurking_Hopeful.pl:11",
+    "Medal of Mastery 60210 is for class BER only and can't be earned: the epic stops at its first trial (see lakeofillomen.1, Keras_McArik)",
+    "npc 79127, which he spawns, is The_Fabled_Grachnist_The_Destroyer here, not the Raving Goblinmaster",
+    "Grids 78 to 82 of zone 79, which the trial walks, have no waypoints",
+    "Wrong items and coin are returned, Lurking_Hopeful.pl:46-49"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic",
+     "text": "Later era: Berserker isn't a class of the 2001 client. The NPC is silent for everyone else.",
+     "cites": ["content/quests/warslikswood/Lurking_Hopeful.pl:11", "items:60210"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic",
+     "text": "The trial's NPC ids belong to other NPCs here: 79127 and 79126 are Fabled named NPCs, 79128 is #a_forest_giant and 79129 is goblin_warlord. The scripts Ferocious_Goblin.pl and a_frantic_goblin.pl match no NPC, so the goblins would never signal back.",
+     "cites": ["content/quests/warslikswood/Lurking_Hopeful.pl:39", "content/quests/warslikswood/79127.pl:64", "npc_types:79126", "npc_types:79127", "npc_types:79128", "npc_types:79129"]},
+    {"category": "Grid", "severity": "cosmetic",
+     "text": "The goblinmaster's five paths are empty, so he would never reach the waypoints that spawn the waves.",
+     "cites": ["content/quests/warslikswood/79127.pl:20", "content/quests/warslikswood/79127.pl:62", "grid:78/79"]},
+    {"category": "Script", "severity": "cosmetic",
+     "text": "The lockout global 'raving' is never read, because npc_types.qglobal is 0.",
+     "cites": ["content/quests/warslikswood/Lurking_Hopeful.pl:27", "npc_types:79115"]}],
+   "fixes": [
+    {"text": "Stop him from spawning, and delete Lurking_Hopeful.pl, 79126.pl, 79127.pl, Ferocious_Goblin.pl and a_frantic_goblin.pl, together with the rest of the Berserker epic.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (25244, 0, 1);"}]},
+
+  {"id": "wiki:Burnished_Wooden_Staff_Quest", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:chardok"],
+   "summary": "The stave from Chardok gives the top shard of the Obulus medallion, and the shard is used in the next quest.",
+   "verified": [
+    "Ssolet_Dnaas (npc 79098) spawns: spawn2 25192, at the wiki's location",
+    "'Hail' -> 'search' -> asks for the staff, Ssolet_Dnaas.pl:4-9",
+    "Burnished Wooden Stave 6353 drops in chardok from npcs 103018 and 103034 (50%), 103093 (33%) and 103135 (16.5%); all spawn",
+    "6353 -> 19958, lore 'Top shard of the Obulus Medallion', plus 1000 exp, Ssolet_Dnaas.pl:13-17",
+    "Slixin_Klex.lua:19 in burningwood takes 19958 for the Medallion of the Obulus",
+    "Wrong items are returned, Ssolet_Dnaas.pl:19"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic",
+     "text": "The wiki says the hand-in works at apprehensive; the script has no faction check. His primary faction is Cabilis Residents, so he attacks most non-Iksar, as the wiki describes.",
+     "cites": ["content/quests/warslikswood/Ssolet_Dnaas.pl:13", "npc_faction:19354", "wiki:Burnished_Wooden_Staff_Quest"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic",
+     "text": "The stave drops only from the reanimated skeletons and the enslaved miners. The wiki ties the reanimated ones to the Chardok revamp, which is later than this client; before it, sarnaks dropped the stave. If the revamp is taken out, the stave has to go on the sarnaks.",
+     "cites": ["lootdrop_entries:9133/6353", "lootdrop_entries:41353/6353", "lootdrop_entries:26041/6353", "lootdrop_entries:16089/6353", "wiki:Burnished_Wooden_Staff_Quest"]}],
+   "fixes": []}
+ ],
+ "zone_issues": []}

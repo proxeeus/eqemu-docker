@@ -1,0 +1,554 @@
+{
+ "zone": "airplane",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Wizard_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist.",
+   "verified": [
+    "Wizard_Schrock (npc 71047) spawns: spawn2 6607; the platform to the quest room (door 1250) needs no key",
+    "Books 18530/18531 -> Neasin_Leornic 71092 / Abec_Ianor 71079 for 5 minutes, Wizard_Schrock.lua:17-26",
+    "Concentration 20930+20741+20742 -> 1272, Focus 20937+20743+20744 -> 1271, Meditation 20944+20745+20746 -> 1273, Neasin_Leornic.lua:22-37",
+    "Conception 20951+20747+20748 -> 11686, Visualization 20958+20749+20750 -> 14556, Abec_Ianor.lua:24-31",
+    "Every item above drops from an NPC that spawns, boss chains included (Key_Master, Noble_Dojorn, the bee scripts, Sirran)",
+    "Preparation: 20753+20965+20751+20758 -> Nargon's Staff 11685, Abec_Ianor.lua:36. Ivory Pendant 20758 drops from a_soul_tamer 71100 (~10%), an_essence_tamer 71071 and an_essence_carrier 71070, which come when spirits that spawn are killed. Large Sky Sapphire 20752 is taken by no script",
+    "Amulet of the Void 27710 exists, but nothing gives it"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Preparation: the script checks Ivory Pendant 20758 where Abec's text and the wiki have the Large Sky Sapphire 20752. The sapphire comes back, and nothing tells the player to bring a pendant. With the pendant the hand-in works.",
+     "cites": [
+      "content/quests/airplane/Abec_Ianor.lua:36",
+      "content/quests/airplane/Abec_Ianor.lua:16",
+      "items:20758",
+      "items:20752",
+      "wiki:Large_Sky_Sapphire"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Abec offers to replace the Amulet of Planar Transference (14556) with a better one, and the wiki names Amulet of the Void (27710) as the reward, but there is no such hand-in and 27710 can't be obtained.",
+     "cites": [
+      "content/quests/airplane/Abec_Ianor.lua:18",
+      "content/quests/airplane/Abec_Ianor.lua:31",
+      "items:27710",
+      "wiki:Wizard_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wizard Schrock keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Wizard_Schrock.lua:15",
+      "content/quests/airplane/Wizard_Schrock.lua:27"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The word 'test' is checked before the test names and 'finished', so 'test of conception' or the wiki's 'I have already finished all tests' only repeats the choice. The bare words work.",
+     "cites": [
+      "content/quests/airplane/Abec_Ianor.lua:9",
+      "content/quests/airplane/Neasin_Leornic.lua:9"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the wizard's Large Sky Sapphire in the Test of Preparation.",
+     "file": "content/quests/airplane/Abec_Ianor.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20753, item2 = 20965, item3 = 20751, item4 = 20752})) then"
+    },
+    {
+     "text": "Add the amulet trade before the final 'end' of the if chain, in the form Clarisa uses for the Fae Amulet.",
+     "file": "content/quests/airplane/Abec_Ianor.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 14556})) then -- amulet of planar transference\n\t\te.other:SummonItem(27710); -- amulet of the void\n\t\te.self:Say(\"Excellent! Take this.\");\n\t\te.other:Ding();"
+    },
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Wizard_Schrock.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Move the 'test' branch to the end of the if chain in both apprentices' event_say.",
+     "file": "content/quests/airplane/Abec_Ianor.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All six tests can be finished, but the Test of Protection takes the wrong diamond, from island 7, and Deric doesn't mention the Mithril Bands.",
+   "verified": [
+    "Josin_Faithbringer (npc 71052) spawns: spawn2 6612; books 18540/18541 -> Alan_Harten 71080 / Deric_Lennox 71083",
+    "Courage 20933+20807+20806 -> 14563, Skill 20808+20939+20809 -> 27716, Alan_Harten.lua:20-27",
+    "Protection 20946+20829+20811 -> 27717, Alan_Harten.lua:32; 20829 drops from #Sister_of_the_Spire 71076",
+    "Resolution 20813+20812+20954 -> 14562, Theurgy 20815+20816+20814+20961 -> 27718, Weak 20817+20968+20819+20818 -> 11691, Deric_Lennox.lua:20-33",
+    "Every item the scripts take drops from an NPC that spawns",
+    "Faintly Glowing Diamond 20810 (lore 'Glowing Diamond') drops on island 4 and is taken by no script"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Protection: the script wants the no-drop Glowing Diamond 20829 of the Sister of the Spire (island 7, a bard item) and gives back the Faintly Glowing Diamond 20810 (island 4) that the wiki lists. Alan's 'Glowing Diamond' is the lore name of both.",
+     "cites": [
+      "content/quests/airplane/Alan_Harten.lua:32",
+      "content/quests/airplane/Alan_Harten.lua:14",
+      "items:20810",
+      "items:20829",
+      "wiki:Faintly_Glowing_Diamond"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of the Weak: Deric names three items, but the script also needs Mithril Bands 20819 from the Eye of Veeshan. Only the wiki tells the player.",
+     "cites": [
+      "content/quests/airplane/Deric_Lennox.lua:14",
+      "content/quests/airplane/Deric_Lennox.lua:32",
+      "items:20819",
+      "wiki:Cleric_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Josin Faithbringer keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Josin_Faithbringer.lua:15",
+      "content/quests/airplane/Josin_Faithbringer.lua:25"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Alan and Deric offer trades for the old rewards but have no reply or hand-in. The old items (Darkwood Aegis 9201, Glowing Pauldrons 4323, Theurgist 11692) have no source, and the tests give the new versions.",
+     "cites": [
+      "content/quests/airplane/Alan_Harten.lua:8",
+      "content/quests/airplane/Deric_Lennox.lua:8",
+      "items:9201",
+      "items:4323",
+      "items:11692"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the Faintly Glowing Diamond in the Test of Protection.",
+     "file": "content/quests/airplane/Alan_Harten.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20946, item2 = 20810, item3 = 20811})) then"
+    },
+    {
+     "text": "Name all four items in Deric's text (line 14).",
+     "file": "content/quests/airplane/Deric_Lennox.lua",
+     "code": "Bring me there lad, a Efreeti Standard, a Manna Nectar, Mithril Bands, and a Shimmering Topaz. Yup, that'll do it."
+    },
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Josin_Faithbringer.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bard_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All six tests can be finished, but Tone takes the Light Woolen Mantle instead of the mask, and Wind also needs a Glowing Diamond that nobody asks for.",
+   "verified": [
+    "Cilin_Spellsinger (npc 71042) spawns: spawn2 6602; books 18543/18542 -> Denise_Songweaver 71082 / Clarisa_Spiritsong 71081",
+    "Pitch 20947+20824+20825 -> 27722, Voice 20940+20822+20823 -> 27721, Denise_Songweaver.lua:20-27",
+    "Brass 20830+20961+20828+20829 -> 27724, Harmony 20831+20968+20832+20833 -> 10852, Clarisa_Spiritsong.lua:23-36",
+    "Tone: 20933+20823+20820 -> Mask of Song 27720, Denise_Songweaver.lua:32; mantle 20823 drops ~20% from Keeper_of_Souls 71075. Light Woolen Mask 20821 (Gorgalosk) is taken by no script",
+    "Wind: 20953+20826+20827+20829 -> Fae Amulet 14565, Clarisa_Spiritsong.lua:29; Glowing Diamond 20829 drops ~8% from #Sister_of_the_Spire 71076",
+    "Fae Amulet 14565 -> Amulet of the Fae 27723, Clarisa_Spiritsong.lua:41",
+    "check_turn_in fails when any listed item is missing, lua_modules/items.lua:32"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Tone: the script checks the Light Woolen Mantle 20823 (Keeper of Souls, the Voice item) instead of the Light Woolen Mask 20821. Denise asks for a 'light woolen cloak', which doesn't exist. The mask is refused; the mantle works.",
+     "cites": [
+      "content/quests/airplane/Denise_Songweaver.lua:32",
+      "content/quests/airplane/Denise_Songweaver.lua:14",
+      "items:20823",
+      "items:20821",
+      "wiki:Bard_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Wind: the script also needs a Glowing Diamond 20829 (Sister of the Spire), an item of the Brass test. Neither Clarisa nor the wiki asks for it, so the three named items alone are given back.",
+     "cites": [
+      "content/quests/airplane/Clarisa_Spiritsong.lua:29",
+      "content/quests/airplane/Clarisa_Spiritsong.lua:13",
+      "items:20829",
+      "wiki:Bard_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Cilin_Spellsinger.lua:15",
+      "content/quests/airplane/Cilin_Spellsinger.lua:25"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Denise asks whether the player has come for trade but has no reply or hand-in. The old items (2710, 2711, 14564) have no source, and her tests give the new versions.",
+     "cites": [
+      "content/quests/airplane/Denise_Songweaver.lua:8",
+      "items:2710",
+      "items:2711",
+      "items:14564"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the Light Woolen Mask in the Test of Tone, and say 'mask' instead of 'cloak' on line 14.",
+     "file": "content/quests/airplane/Denise_Songweaver.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20933, item2 = 20821, item3 = 20820})) then"
+    },
+    {
+     "text": "Drop the Glowing Diamond from the Test of Wind.",
+     "file": "content/quests/airplane/Clarisa_Spiritsong.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20953, item2 = 20826, item3 = 20827})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Cilin_Spellsinger.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Cilin_Spellsinger",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost.",
+   "verified": [
+    "Cilin_Spellsinger (npc 71042) spawns: spawn2 6602",
+    "'tested in song' -> 'denise' gives Dark Song 18543, 'clarisa' gives The Flute 18542, Cilin_Spellsinger.lua:4-11",
+    "18543 -> Denise_Songweaver 71082, 18542 -> Clarisa_Spiritsong 71081, Cilin_Spellsinger.lua:17-24",
+    "Both books have text: books AIRBrdBk1 and AIRBrdBk2"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Cilin_Spellsinger.lua:15",
+      "content/quests/airplane/Cilin_Spellsinger.lua:25"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Cilin leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8.",
+     "cites": [
+      "spawn2:6602",
+      "content/quests/airplane/Cilin_Spellsinger.lua:20",
+      "wiki:Plane_of_Sky",
+      "wiki:Josin_Faithbringer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Cilin_Spellsinger.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Paladin_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All four tests can be finished, but Sacrifice and Love also need a Large Sky Diamond that nobody mentions.",
+   "verified": [
+    "Dason_Goldblade (npc 71037) spawns: spawn2 6594; books 18526/18527 -> Gregori_Lightbringer 71089 / Dirkog_Steelhand 71077",
+    "Spirit 20943+20869+20868 -> Girdle of Faith 2716, Dirkog_Steelhand.lua:26; 'not a son of innoruuk' leads to 'ready to get started'",
+    "Compassion 20725+20964+20726+20727 -> Truvinan 11682, Gregori_Lightbringer.lua:26",
+    "Sacrifice 20950+20721+20722+20727 -> Aldryn 27708 and Love 20957+20723+20724+20727 -> Zephyrwind 11681, Gregori_Lightbringer.lua:32 and :38",
+    "Zephyrwind 11681 -> Thelvorn 27709, Gregori_Lightbringer.lua:44",
+    "Every item drops from an NPC that spawns; Large Sky Diamond 20727 drops 11% from Eye_of_Veeshan 71065"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tests of Sacrifice and Love: the script needs a Large Sky Diamond 20727 (Eye of Veeshan, an item of the Compassion test) as a fourth item. Neither Gregori nor the wiki asks for it, so the three named items alone are given back.",
+     "cites": [
+      "content/quests/airplane/Gregori_Lightbringer.lua:32",
+      "content/quests/airplane/Gregori_Lightbringer.lua:38",
+      "content/quests/airplane/Gregori_Lightbringer.lua:16",
+      "content/quests/airplane/Gregori_Lightbringer.lua:18",
+      "items:20727",
+      "wiki:Paladin_Plane_of_Sky_Tests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Dason_Goldblade.lua:15",
+      "content/quests/airplane/Dason_Goldblade.lua:25"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The procs of Zephyrwind and Thelvorn (6845) and Truvinan (6846) are above the client's last spell id 2010, so it shows no effect. Spells 115 and 117 have the same names and the same damage and resist values.",
+     "cites": [
+      "items:11681",
+      "items:27709",
+      "items:11682",
+      "spells_new:6845",
+      "spells_new:115",
+      "spells_new:6846",
+      "spells_new:117"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Aldryn, Blade of the Ocean is usable by seven races here; the wiki has Human and Erudite only.",
+     "cites": [
+      "items:27708",
+      "wiki:Aldryn,_Blade_of_the_Ocean"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Gregori checks the word 'test' before the test names, so 'test of love' only repeats the choice. The bare words work.",
+     "cites": [
+      "content/quests/airplane/Gregori_Lightbringer.lua:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Drop the Large Sky Diamond from the Test of Sacrifice (line 32).",
+     "file": "content/quests/airplane/Gregori_Lightbringer.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20950, item2 = 20721, item3 = 20722})) then"
+    },
+    {
+     "text": "Drop it from the Test of Love (line 38).",
+     "file": "content/quests/airplane/Gregori_Lightbringer.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20957, item2 = 20723, item3 = 20724})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Dason_Goldblade.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Use the spell ids that the client knows for the three procs.",
+     "sql": "UPDATE items SET proceffect = 115 WHERE id IN (11681, 27709) AND proceffect = 6845; UPDATE items SET proceffect = 117 WHERE id = 11682 AND proceffect = 6846;"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Dason_Goldblade",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost.",
+   "verified": [
+    "Dason_Goldblade (npc 71037) spawns: spawn2 6594",
+    "'pure' -> 'gregori' gives Virtuous Knight 18526, 'dirkog' gives Walk with Evil 18527, Dason_Goldblade.lua:4-11",
+    "18526 -> Gregori_Lightbringer 71089, 18527 -> Dirkog_Steelhand 71077, Dason_Goldblade.lua:17-24",
+    "Both books have text: books AIRPalBk1 and AIRPalBk2"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Dason_Goldblade.lua:15",
+      "content/quests/airplane/Dason_Goldblade.lua:25"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Dason leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8.",
+     "cites": [
+      "spawn2:6594",
+      "content/quests/airplane/Dason_Goldblade.lua:20",
+      "wiki:Plane_of_Sky",
+      "wiki:Josin_Faithbringer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Dason_Goldblade.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Fiery_Avenger",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:neriakb",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:paw",
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:permafrost"
+   ],
+   "summary": "The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books.",
+   "verified": [
+    "Torn books 19071 (Nagafen 34%, Severilous, Talendor) and 19070 (Vox, Gorenaire 50%) drop from NPCs that spawn",
+    "Books + 1000pp -> Book of Scale 18302 at Rysva_To`Biath 41042 (neriakb) or Rineval_Talyas 2041 (qeynos2); both spawn",
+    "18302 -> Phylactery 19072, oot/Oracle_of_K-Arnon.pl:74; Oracle 69044 spawns: spawn2 12211",
+    "19072 to Lich_of_Miragul 30145 (not immune to charm, level 45) spawns Miragul 30134: head 19073 and robe 1254, both 100%",
+    "Charm clears the hate list (spell_effects.cpp:805), so the hand-in to a friend's pet should be accepted; read in the code, not tried",
+    "500pp to Dirkog_Steelhand -> Inte_Akera 71091 in the windmill, Dirkog_Steelhand.lua:32",
+    "SoulFire 5504 -> 18033, Ghoulbane 5403 -> 18034, then 18033+18034+19073+1254 -> Fiery Avenger 11050, Inte_Akera.lua:32-41",
+    "SoulFire comes from paw/Brother_Hayle.pl:41: its four items have sources, but that chain (Zimel's Blades) wasn't traced here"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Inte Akera accepts items only at ally (1100) with Deepwater Knights. The wiki confirms the start of warmly (750). Below ally he gives the items back without saying why.",
+     "cites": [
+      "content/quests/airplane/Inte_Akera.lua:31",
+      "npc_faction:1613",
+      "wiki:The_Fiery_Avenger"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Rysva removes both dragon books before she looks at the coin. With less than 1000pp the hand-in falls through to the else branch with nothing left to return: books and coin are lost. Rineval Talyas handles this correctly.",
+     "cites": [
+      "content/quests/neriakb/Rysva_To-Biath.pl:27",
+      "content/quests/neriakb/Rysva_To-Biath.pl:35",
+      "content/plugins/check_handin.pl:13",
+      "content/quests/qeynos2/Rineval_Talyas.lua:14"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.",
+     "cites": [
+      "content/quests/airplane/Dason_Goldblade.lua:15",
+      "content/quests/airplane/Dason_Goldblade.lua:25"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "The Lich of Miragul, a skeleton necromancer, has body type 1 (humanoid), so a necromancer's charms refuse him as 'not undead'; only an enchanter or bard can charm him. That he should be undead (3) is inferred: 763 of the 802 skeleton NPCs are.",
+     "cites": [
+      "npc_types:30145",
+      "spells_new:1624",
+      "server/zone/spells.cpp:2251",
+      "wiki:Lich_of_Miragul"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Inte Akera stays until he is killed, because his depop timer is commented out. The wiki has him leave after five minutes. The Lich respawns in 20 minutes here, in about 7 days on the wiki.",
+     "cites": [
+      "content/quests/airplane/Inte_Akera.lua:4",
+      "spawn2:224068",
+      "wiki:Inte_Akera",
+      "wiki:Lich_of_Miragul"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The procs of Fiery Avenger (6862) and Ghoulbane (6846) are above the client's last spell id 2010, so it shows no effect. Spells 657 and 117 have the same names and the same damage and resist values.",
+     "cites": [
+      "items:11050",
+      "items:5403",
+      "spells_new:6862",
+      "spells_new:657",
+      "spells_new:117"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The Oracle lowers Oracle of Marud (403), a faction that no NPC has.",
+     "cites": [
+      "content/quests/oot/Oracle_of_K-Arnon.pl:78",
+      "faction_list:403"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept warmly or better (lower is better).",
+     "file": "content/quests/airplane/Inte_Akera.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 2) then"
+    },
+    {
+     "text": "Test the coin before check_handin takes the books.",
+     "file": "content/quests/neriakb/Rysva_To-Biath.pl",
+     "code": "elsif($platinum >= 1000 && plugin::check_handin(\\%itemcount, 19071 => 1, 19070 => 1)) {"
+    },
+    {
+     "text": "Return unused items at the end of event_trade.",
+     "file": "content/quests/airplane/Dason_Goldblade.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Make the Lich undead.",
+     "sql": "UPDATE npc_types SET bodytype = 3 WHERE id = 30145;"
+    },
+    {
+     "text": "Use the spell ids that the client knows for the two procs.",
+     "sql": "UPDATE items SET proceffect = 657 WHERE id = 11050 AND proceffect = 6862; UPDATE items SET proceffect = 117 WHERE id = 5403 AND proceffect = 6846;"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Grid",
+   "severity": "cosmetic",
+   "text": "Overseer_of_Air spawns the Hand of Veeshan on grid 48, which has no row and no waypoints in this zone, so the Hand has no path to walk.",
+   "cites": [
+    "content/quests/airplane/Overseer_of_Air.lua:12",
+    "grid:71/48 absent"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "zone": "crystal",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:crystal/a_geonid",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:thurgadina"
+   ],
+   "summary": "This is the Crystal Caverns step of the wiki quest The Velium Focus. The hand-in itself works, but the focus it takes can't be obtained, because Phenocryst has no script.",
+   "verified": [
+    "a_geonid (npcs 121055, 121058-121061, 121067) spawns, for example spawn2 26386, 26392, 26398",
+    "Velium Focus 1693 -> Velium Focus 1701 and Geonid Collective 458 +10, crystal/a_geonid.lua:4-7; both items exist",
+    "The QuestReward call matches server/zone/lua_client.cpp:3814",
+    "Wrong items come back: a_geonid.lua:9",
+    "Focus 1693 has no source in the database or scripts; Normon_Stonetooth (115050) gives 1692, which no script takes"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The altered Velium Focus 1693 that a geonid takes has no source. On the wiki Phenocryst (119024, Wakening Land) gives it for Normon's focus 1692, but he has no script. The focus 1701 from this step also has no use without him.",
+     "cites": [
+      "items:1693",
+      "items:1701",
+      "npc_types:119024",
+      "content/quests/crystal/a_geonid.lua:4",
+      "content/quests/thurgadina/Normon_Stonetooth.pl:33",
+      "wiki:The_Velium_Focus"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script raises Geonid Collective by 10 here. The wiki mentions a faction gain only when the focus goes back to Phenocryst.",
+     "cites": [
+      "content/quests/crystal/a_geonid.lua:6",
+      "wiki:The_Velium_Focus"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Phenocryst a script that turns focus 1692 into 1693. This is the part that unblocks the geonid; the complete script for all his steps is in the audit of wiki:The_Velium_Focus (thurgadina.2). Nothing in a_geonid.lua has to change.",
+     "file": "content/quests/wakening/Phenocryst.lua",
+     "new": true,
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1692})) then -- Velium Focus from Normon\n\t\te.self:Emote(\"speaks to you from within your mind, 'You know the stone! Please help us!'\");\n\t\te.other:SummonItem(1693); -- altered focus for a geonid in Crystal Caverns\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "a_coldain_miner.lua has a small c, while the four miners here are called a_Coldain_miner. Their combat line loads only on a file system that ignores case. Rename the file.",
+   "cites": [
+    "content/quests/crystal/a_coldain_miner.lua:1",
+    "npc_types:121033",
+    "server/zone/quest_parser_collection.cpp:841"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Scout Grandan (121017) never spawns, so his combat line can't run. No quest needs him.",
+   "cites": [
+    "npc_types:121017",
+    "content/quests/crystal/Scout_Grandan.lua:1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,763 @@
+{
+ "zone": "oasis",
+ "long_name": "Oasis of Marr",
+ "zone_id": 37,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 4,
+  "scripts": 12,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 8,
+   "scripted_event": 3
+  }
+ },
+ "quests": [],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Brell_Serilis_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ortallius'_Cutthroat_Rings",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "sro"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Tarton's_Wheel",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Yuio's_Illness",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "stonebrunt"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "oasis/#Boat_Controller.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Boat Controller",
+   "npcs": [
+    {
+     "id": 37160,
+     "name": "#Boat_Controller",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96353,
+     "name": "#Boat_Controller",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     37070
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 2,
+    "quest::set_proximity": 1,
+    "quest::signalwith": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/#Translocator_Tradil.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Translocator Tradil",
+   "npcs": [
+    {
+     "id": 37066,
+     "name": "#Translocator_Tradil",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "travel to timorous"
+   ],
+   "refs": {
+    "zone_ids": [
+     96
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/#ZonerToTimorous.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToTimorous",
+   "npcs": [
+    {
+     "id": 37158,
+     "name": "#ZonerToTimorous",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     96
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/Barrel_Barge.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Barrel Barge",
+   "npcs": [
+    {
+     "id": 37070,
+     "name": "Barrel_Barge",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     96353
+    ],
+    "grid_ids": [
+     107
+    ],
+    "npc_ids": [
+     37070,
+     96353
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::debugshout": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::shout": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/Taldrik_Stumpystout.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Taldrik Stumpystout",
+   "npcs": [
+    {
+     "id": 37061,
+     "name": "Taldrik_Stumpystout",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/a_Dervish_Cutthroat.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Dervish Cutthroat",
+   "npcs": [
+    {
+     "id": 37011,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37050,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37051,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37076,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37084,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37090,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37110,
+     "name": "a_Dervish_Cutthroat",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37116,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37117,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37127,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37131,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37132,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37133,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37134,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37139,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37140,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37141,
+     "name": "a_Dervish_Cutthroat",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37143,
+     "name": "a_Dervish_Cutthroat",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37144,
+     "name": "a_Dervish_Cutthroat",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37145,
+     "name": "a_Dervish_Cutthroat",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/a_Dervish_Thug.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Dervish Thug",
+   "npcs": [
+    {
+     "id": 37044,
+     "name": "a_Dervish_Thug",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 18
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/a_desert_madman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a desert madman",
+   "npcs": [
+    {
+     "id": 37005,
+     "name": "a_desert_madman",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37007,
+     "name": "a_desert_madman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37010,
+     "name": "a_desert_madman",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37038,
+     "name": "a_desert_madman",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37125,
+     "name": "a_desert_madman",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37142,
+     "name": "a_desert_madman",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/a_spectre.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a spectre",
+   "npcs": [
+    {
+     "id": 37019,
+     "name": "a_spectre",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37020,
+     "name": "a_spectre",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37021,
+     "name": "a_spectre",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37039,
+     "name": "a_spectre",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37111,
+     "name": "a_spectre",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/an_orc_priest.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc priest",
+   "npcs": [
+    {
+     "id": 37015,
+     "name": "an_orc_priest",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37040,
+     "name": "an_orc_priest",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37069,
+     "name": "an_orc_priest",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/an_orc_warrior.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an orc warrior",
+   "npcs": [
+    {
+     "id": 37014,
+     "name": "an_orc_warrior",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37017,
+     "name": "an_orc_warrior",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37018,
+     "name": "an_orc_warrior",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37026,
+     "name": "an_orc_warrior",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37032,
+     "name": "an_orc_warrior",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37035,
+     "name": "an_orc_warrior",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oasis/dry_bones_skeleton.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "dry bones skeleton",
+   "npcs": [
+    {
+     "id": 37013,
+     "name": "dry_bones_skeleton",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 37016,
+     "name": "dry_bones_skeleton",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

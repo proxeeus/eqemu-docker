@@ -1,0 +1,753 @@
+{
+ "zone": "soltemple",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Staff_of_Temperate_Flux_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:soldunga"
+   ],
+   "summary": "The quest works from start to finish, but Gardern and Romar Sunto keep wrong or incomplete hand-ins, and three of the four parts are no-drop.",
+   "verified": [
+    "Gardern (npc 80034) spawns: spawn2 7745",
+    "Heart of Fire 10548: inferno_goblin_wizard 31024/31100/31111 in soldunga, about 100%",
+    "Heart of Frost 10549: a_goblin_wizard 73038/73044/73086 in permafrost, about 80%",
+    "Rod of Bone 10550: a_stone_skeleton 51097 in lakerathe (spawn2 11731, 11732), about 44%",
+    "Darkwood Staff 6048 from Romar_Sunto (80026) for a Lambent Stone 10000",
+    "All four -> 6342 with faction 415 up and 416 down, Gardern.pl:25-31",
+    "6342 has click spell 824 LowerElement at level 20, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gardern keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. The hearts and the rod are lore, no-drop quest items, so a hand-in with one part missing costs all of them.",
+     "cites": [
+      "content/quests/soltemple/Gardern.pl:22",
+      "content/quests/soltemple/Gardern.pl:50"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Romar Sunto keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything.",
+     "cites": [
+      "content/quests/soltemple/Romar_Sunto.pl:33",
+      "content/quests/soltemple/Romar_Sunto.pl:81"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "In both wizard branches use check_handin instead of the %itemcount tests, so the items are taken off the list, and return the rest at the end of EVENT_ITEM.",
+     "file": "content/quests/soltemple/Gardern.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10548 => 1, 10549 => 1, 10550 => 1, 6048 => 1)) { ... } # Staff\n  if(plugin::check_handin(\\%itemcount, 10551 => 1, 6338 => 1, 10557 => 1, 14364 => 1)) { ... } # Wand\n  if(plugin::check_handin(\\%itemcount, 10034 => 2, 10000 => 1)) { ... } # Lambent Sapphire\n  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Return what Romar doesn't want: add an else after the last elsif of EVENT_ITEM.",
+     "file": "content/quests/soltemple/Romar_Sunto.pl",
+     "code": "  else {\n    plugin::return_items(\\%itemcount);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Weeping_Wand_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "The wand can be made, but the silvered guard that Gardern names never spawns, so the Silver Wand comes only from another lizardman in the Feerrott, and wrong hand-ins are lost.",
+   "verified": [
+    "Gardern (npc 80034) spawns: spawn2 7745",
+    "Silver Wand 6338: a_silvered_Tae_Ew_observer 47092, feerrott spawn2 9186, 33%, drop about 45%",
+    "Bloodblack Wand 10551: giant skeletons 50001/50012/50030/50036 in rathemtn, about 30%",
+    "Twice-Woven Silk 10557: fairy and faerie guards 57123/57051/57053 in lfaydark",
+    "Scepter of Sorrow 14364: Flower 14362 (ground_spawns 8) to Ssynthi 59154, mistmoore/Ssynthi.pl:16",
+    "All four -> 6341 with faction 415 up and 416 down, Gardern.pl:34-40",
+    "6341: 2 charges of spell 24 at level 20, stats as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "a_silvered_guard (48433) in Cazic Thule, the source that Gardern and the wiki name, never spawns: its chance in the spawn group is 0. Nothing points the player to the Feerrott lizardman that has the wand.",
+     "cites": [
+      "spawnentry:240961/48433",
+      "spawn2:222630",
+      "content/quests/soltemple/Gardern.pl:18",
+      "wiki:Weeping_Wand_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gardern keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. All four parts are lore and no-drop.",
+     "cites": [
+      "content/quests/soltemple/Gardern.pl:22",
+      "content/quests/soltemple/Gardern.pl:50"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the silvered guard spawn. 33 is the chance of his twin in the Feerrott (spawn group 46485); the original rate is not known.",
+     "sql": "UPDATE spawnentry SET chance = 33 WHERE spawngroupID = 240961 AND npcID = 48433;"
+    },
+    {
+     "text": "In both wizard branches use check_handin instead of the %itemcount tests, so the items are taken off the list, and return the rest at the end of EVENT_ITEM.",
+     "file": "content/quests/soltemple/Gardern.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10548 => 1, 10549 => 1, 10550 => 1, 6048 => 1)) { ... } # Staff\n  if(plugin::check_handin(\\%itemcount, 10551 => 1, 6338 => 1, 10557 => 1, 14364 => 1)) { ... } # Wand\n  if(plugin::check_handin(\\%itemcount, 10034 => 2, 10000 => 1)) { ... } # Lambent Sapphire\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Caduceus_of_Sacrament_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "Gavel has the hand-in, but the Icon and the Ingot of Sacrament have no source in the game, so the caduceus can't be made.",
+   "verified": [
+    "Gavel_the_Temperant (npc 80031) spawns: spawn2 7739",
+    "Gavel.pl:42 wants 2x 16507, 19016 and 19015, and gives 6407 with faction 415 up and 416 down",
+    "19015 and 19016 exist, but have no drop, ground spawn, merchant, recipe or script",
+    "Ostorm (80013) turns Enchanted Platinum 16507 into Magnetized 19049, Ostorm.pl:51",
+    "mistmoore has two ground spawns: 14362 and 6705",
+    "6407 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Icon of Sacrament has no source. The wiki has it as a ground spawn in the jail of Castle Mistmoore at -68, 280.",
+     "cites": [
+      "items:19016",
+      "wiki:Icon_of_Sacrament"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The Ingot of Sacrament has no source. The wiki has it on a giant skeleton in the ruins of the Rathe Mountains at -600, -1600; the loot of the giant skeletons lacks it.",
+     "cites": [
+      "items:19015",
+      "loottable:4415",
+      "wiki:Caduceus_of_Sacrament_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The script takes plain Enchanted Platinum Bars (16507) where the wiki has Magnetized ones (19049). A player with the right bars gets them back.",
+     "cites": [
+      "content/quests/soltemple/Gavel_the_Temperant.pl:42",
+      "items:19049",
+      "wiki:Caduceus_of_Sacrament_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Ostorm returns nothing he can't use. Two enchanted bars in one trade are both lost, and of a stack he gives back one bar only.",
+     "cites": [
+      "content/quests/soltemple/Ostorm.pl:51",
+      "content/quests/soltemple/Ostorm.pl:55"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gavel never mentions Sacrament: he lists only the reverent, the constant and the devout, so nothing in game leads to this quest.",
+     "cites": [
+      "content/quests/soltemple/Gavel_the_Temperant.pl:8"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The else belongs to the shield check only, so Gavel adds \"I don't need this.\" after he has taken the parts of this quest.",
+     "cites": [
+      "content/quests/soltemple/Gavel_the_Temperant.pl:67"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the icon in the Mistmoore jail. x and y are from the wiki, z is that of the NPC at the same place (spawn2 226378); the wiki gives no respawn time, 600 seconds is a choice.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES (59, 0, 280, -68, -234, 280, -68, 0, 'IT67_ACTORDEF', 19016, 1, 'Icon of Sacrament, Caduceus of Sacrament quest', 600, 1);"
+    },
+    {
+     "text": "Add the ingot to the giant skeletons of the Rathe Mountains. The wiki names only the one in the ruins (nearest: spawn2 10080, npc 50030) and no rate; 100 is what the Ingot of the Devout has. Loot table 4415 is shared by 50001, 50012, 50030 and 50036: give 50030 a loot table of its own if only the ruins should have it.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Ingot_of_Sacrament'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 19015, 1, 0, 100, 1); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (4415, @ld, 1, 1, 1, 100);"
+    },
+    {
+     "text": "Ask for the magnetized bars.",
+     "file": "content/quests/soltemple/Gavel_the_Temperant.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount,19049 => 2, 19016 => 1, 19015 => 1)) {"
+    },
+    {
+     "text": "Make the last three checks elsif, so the else covers all four.",
+     "file": "content/quests/soltemple/Gavel_the_Temperant.pl",
+     "code": "  elsif(plugin::check_handin(\\%itemcount,19049 => 2, 19016 => 1, 19015 => 1)) { ... }\n  elsif(plugin::check_handin(\\%itemcount,19047 => 2, 19011 => 1, 19012 => 1)) { ... }\n  elsif(plugin::check_handin(\\%itemcount,19048 => 2, 19013 => 1, 19014 => 1)) { ... }\n  else { ... }"
+    },
+    {
+     "text": "Name the fourth virtue and say what it needs. The original text is not on the wiki, so this wording is new.",
+     "file": "content/quests/soltemple/Gavel_the_Temperant.pl",
+     "code": "  # line 8: ... those of the [reverent], the [constant], the [devout], and the one of [Sacrament].\n  if($text=~/sacrament/i){\n    quest::say(\"The icon was lost in the jail of Castle Mistmoore, and the ingot was carried off by a giant skeleton in the ruins of the Rathe Mountains. Bring me the Ingot of Sacrament, the Icon of Sacrament, and two magnetized platinum bars and I will forge them into a reward for you.\");\n  }"
+    },
+    {
+     "text": "Ostorm: give one bar for each bar handed in, also from a stack, and return the rest. Use check_handin in his other item branches too.",
+     "file": "content/quests/soltemple/Ostorm.pl",
+     "code": "  foreach my $s ([$item1, $item1_charges], [$item2, $item2_charges], [$item3, $item3_charges], [$item4, $item4_charges]) {\n    next unless $s->[0] == 16507;\n    quest::summonitem(19049, $s->[1] > 0 ? $s->[1] : 1);\n  }\n  delete $itemcount{16507};\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shield_of_the_Devout_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "The shield can be made if the bars go to Vilissia one at a time; she keeps both when the player hands her two at once.",
+   "verified": [
+    "Gavel_the_Temperant (npc 80031) spawns: spawn2 7739; Vilissia (80014): spawn2 7721",
+    "Ingot 19013: a_glacier_bear 30069 in everfrost (spawn2 335, 43283), always",
+    "Icon 19014: Minotaur_Sentry 56149 in steamfont (spawn2 7055, 7056), always",
+    "Enchanted Platinum 16507 (enchanter spell 670) -> Vulcanized 19048, Vilissia.pl:55",
+    "2x 19048 + 19013 + 19014 -> 9427 with faction 415 up and 416 down, Gavel.pl:60; wrong items come back",
+    "9427 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The quest needs two vulcanized bars, but Vilissia only handles one bar per trade. Two enchanted bars in one trade are both lost, of a stack she gives back one bar only, and she returns no wrong items.",
+     "cites": [
+      "content/quests/soltemple/Vilissia.pl:55",
+      "content/quests/soltemple/Vilissia.pl:60"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Vilissia: give one bar for each bar handed in, also from a stack, use check_handin in the other branches, and return the rest.",
+     "file": "content/quests/soltemple/Vilissia.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 2352 => 1, 2368 => 1, 10558 => 1, 2367 => 1)) { ... } # mask\n  if(plugin::check_handin(\\%itemcount, 2332 => 1, 10553 => 1, 10554 => 1, 10555 => 1)) { ... } # cloak\n  if(plugin::check_handin(\\%itemcount, 10035 => 2, 10000 => 1)) { ... } # Lambent Ruby\n  foreach my $s ([$item1, $item1_charges], [$item2, $item2_charges], [$item3, $item3_charges], [$item4, $item4_charges]) {\n    next unless $s->[0] == 16507;\n    quest::summonitem(19048, $s->[1] > 0 ? $s->[1] : 1);\n  }\n  delete $itemcount{16507};\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Circlet_of_Mist_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cauldron",
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:unrest"
+   ],
+   "summary": "The circlet can be made, but Joyce sends the player to the wrong zone for the Ring of Evoluoy and keeps wrong hand-ins.",
+   "verified": [
+    "Joyce (npc 80035) spawns: spawn2 7746",
+    "Globe of Mist 10545: a_festering_hag 63000/63037/63074 in unrest, about 44%",
+    "Water Ring 10546: aqua_goblin_tidal_lord 70016/70025/70027 in cauldron, about 20%",
+    "Ring of Evoluoy 10547: alligators 48211, 48246-48248, 48273, 48283, 48284 in cazicthule, about 44%",
+    "Sapphire 10034 is sold by 20 merchants that spawn",
+    "All four -> 2358 with faction 415 up and 416 down, Joyce.pl:35-40",
+    "2358 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joyce says the Ring of Evoluoy is on an alligator in the Feerrott, but the alligators there don't have it. The wiki text says Cazic Thule, where it does drop.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:11",
+      "loottable:87743",
+      "loottable:2216",
+      "wiki:Circlet_of_Mist_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joyce keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. Three of the parts are no-drop.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:33",
+      "content/quests/soltemple/Joyce.pl:62"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No experience is given, unlike in the other item quests of this temple. The wiki page doesn't mention any.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:39",
+      "content/quests/soltemple/Gardern.pl:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Name the right zone.",
+     "file": "content/quests/soltemple/Joyce.pl",
+     "code": "    quest::say(\"I will be needing the proper components to craft the circlet of mist. Bring me a Globe of Mist from a festering hag, a Water Ring from a Tidal Lord in Dagnor's Cauldron, a Ring of Evoluoy from an alligator in Cazic Thule, and a Sapphire. Do this, I will craft it for you.\");"
+    },
+    {
+     "text": "Use check_handin in all four branches, give the experience that the other wizard and cleric quests here give, and return the rest at the end.",
+     "file": "content/quests/soltemple/Joyce.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10545 => 1, 10547 => 1, 10034 => 1, 10546 => 1)) { ... } # circlet\n  if(plugin::check_handin(\\%itemcount, 10539 => 1, 10542 => 1, 10540 => 1, 10541 => 1)) { ... } # bracelet\n  if(plugin::check_handin(\\%itemcount, 10543 => 1, 10026 => 1, 10544 => 1, 2363 => 1)) { ... } # boots\n  if(plugin::check_handin(\\%itemcount, 2361 => 1, 2362 => 1, 15109 => 1, 2360 => 1)) { ... } # robe\n  # in each branch, after the faction lines:\n  #   quest::ding(); quest::exp(1000);\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Clay_Bracelet_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "The bracelet can be made, but Joyce keeps wrong or incomplete sets of the four no-drop runes.",
+   "verified": [
+    "Joyce (npc 80035) spawns: spawn2 7746",
+    "10539 Findlegrob 50045 (spawn2 10115), 10540 Bindlegrob 50049 (10119), 10541 Sindlegrob 50048 (10118), all in rathemtn, about 100%",
+    "10542: a_goblin_headmaster 69102/69107 in oot (spawn2 12188, 50% together), about 34%",
+    "All four -> 2359 with faction 415 up and 416 down, Joyce.pl:42-47",
+    "2359 casts Eye of Zomm (323) at level 20, stats as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joyce keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. The four runes share one name, so a wrong set is easy to hand in.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:33",
+      "content/quests/soltemple/Joyce.pl:62"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No experience is given, unlike in the other item quests of this temple. The wiki page doesn't mention any.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:46",
+      "content/quests/soltemple/Gardern.pl:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin in all four branches, give the experience that the other wizard and cleric quests here give, and return the rest at the end.",
+     "file": "content/quests/soltemple/Joyce.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10545 => 1, 10547 => 1, 10034 => 1, 10546 => 1)) { ... } # circlet\n  if(plugin::check_handin(\\%itemcount, 10539 => 1, 10542 => 1, 10540 => 1, 10541 => 1)) { ... } # bracelet\n  if(plugin::check_handin(\\%itemcount, 10543 => 1, 10026 => 1, 10544 => 1, 2363 => 1)) { ... } # boots\n  if(plugin::check_handin(\\%itemcount, 2361 => 1, 2362 => 1, 15109 => 1, 2360 => 1)) { ... } # robe\n  # in each branch, after the faction lines:\n  #   quest::ding(); quest::exp(1000);\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Earthen_Boots_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:mistmoore"
+   ],
+   "summary": "The boots can be made, but the hand-in gives no experience and Joyce keeps wrong hand-ins.",
+   "verified": [
+    "Joyce (npc 80035) spawns: spawn2 7746",
+    "Stone Marker 10543: a_glyphed_guard 59042/59045/59077 in mistmoore, about 88%",
+    "Heart of Stone 10544: a_stone_skeleton 51097 in lakerathe, about 44%",
+    "Soiled Boots 2363: a_froglok_tonta_knight 65145 in guktop (spawn2 14099, 34%), about 20%",
+    "Cat's Eye Agate 10026 is sold by 54 merchants that spawn",
+    "All four -> 2357 with faction 415 up and 416 down, Joyce.pl:49-54",
+    "2357 casts Invisibility versus Animal (894), stats as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience; the wiki shows some.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:49",
+      "content/quests/soltemple/Joyce.pl:53",
+      "wiki:Earthen_Boots_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joyce keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. Three of the parts are no-drop.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:33",
+      "content/quests/soltemple/Joyce.pl:62"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The click of the boots needs level 20 here, level 1 on the wiki.",
+     "cites": [
+      "items:2357",
+      "wiki:Earthen_Boots"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin in all four branches, give the experience that the other wizard and cleric quests here give, and return the rest at the end.",
+     "file": "content/quests/soltemple/Joyce.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10545 => 1, 10547 => 1, 10034 => 1, 10546 => 1)) { ... } # circlet\n  if(plugin::check_handin(\\%itemcount, 10539 => 1, 10542 => 1, 10540 => 1, 10541 => 1)) { ... } # bracelet\n  if(plugin::check_handin(\\%itemcount, 10543 => 1, 10026 => 1, 10544 => 1, 2363 => 1)) { ... } # boots\n  if(plugin::check_handin(\\%itemcount, 2361 => 1, 2362 => 1, 15109 => 1, 2360 => 1)) { ... } # robe\n  # in each branch, after the faction lines:\n  #   quest::ding(); quest::exp(1000);\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Robe_of_the_Elements_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:soldunga"
+   ],
+   "summary": "The robe can be made, but Joyce keeps wrong or incomplete hand-ins.",
+   "verified": [
+    "Joyce (npc 80035) spawns: spawn2 7746",
+    "Fire Goblin Skin 2361: 19 goblins that spawn in soldunga, such as cinder_goblin_wizard 31089, about 22%",
+    "Frost Goblin Skin 2362: an_elite_goblin_guard 73067/73072/73073 and others in permafrost, about 44%",
+    "Twice-Woven Cloak 2360: a_faerie_guard 54041/54058 in gfaydark and a_fairy_guard 57123 in lfaydark, about 88%",
+    "Elemental Armor 15109 is sold by Sinon_Loarpe 1014, Jonbe_Kressi 9041 and others",
+    "All four -> 1356 with faction 415 up and 416 down, Joyce.pl:56-61",
+    "1356 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joyce keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. The two skins and the cloak are no-drop.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:33",
+      "content/quests/soltemple/Joyce.pl:62"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No experience is given, unlike in the other item quests of this temple. The wiki page doesn't mention any.",
+     "cites": [
+      "content/quests/soltemple/Joyce.pl:60",
+      "content/quests/soltemple/Gardern.pl:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin in all four branches, give the experience that the other wizard and cleric quests here give, and return the rest at the end.",
+     "file": "content/quests/soltemple/Joyce.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 10545 => 1, 10547 => 1, 10034 => 1, 10546 => 1)) { ... } # circlet\n  if(plugin::check_handin(\\%itemcount, 10539 => 1, 10542 => 1, 10540 => 1, 10541 => 1)) { ... } # bracelet\n  if(plugin::check_handin(\\%itemcount, 10543 => 1, 10026 => 1, 10544 => 1, 2363 => 1)) { ... } # boots\n  if(plugin::check_handin(\\%itemcount, 2361 => 1, 2362 => 1, 15109 => 1, 2360 => 1)) { ... } # robe\n  # in each branch, after the faction lines:\n  #   quest::ding(); quest::exp(1000);\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Respecialization",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A ruby resets the five specialization skills to 49 as it should, but Ostorm keeps any other item or sum of coin.",
+   "verified": [
+    "Ostorm (npc 80013) spawns: spawn2 7720",
+    "Ruby 10035 is sold by 24 merchants that spawn",
+    "Ostorm.pl:23-34 sets skills 43-47 to 49 if higher, gives faction 415 up, 416 down and experience",
+    "43-47 are the five specializations: server/common/skills.h:77-81",
+    "Client::SetSkill saves the skill and tells the client, server/zone/client.cpp:2185; trilogy_client.cpp:1208 translates the packet",
+    "After it, one skill can pass 50 again: GetMaxSkillAfterSpecializationRules, client.cpp:3383",
+    "Exactly 50 gold gives faction, Ostorm.pl:36"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Ostorm keeps everything else: two rubies at once, wrong items, and any sum but exactly 50 gold (5 platinum, for one).",
+     "cites": [
+      "content/quests/soltemple/Ostorm.pl:22",
+      "content/quests/soltemple/Ostorm.pl:36",
+      "content/quests/soltemple/Ostorm.pl:55"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Only the full phrases 'steal my memories' and 'losing my memories' are understood. The bracketed words, such as 'steal memories' or 'memories', get no answer. The wiki's phrases work.",
+     "cites": [
+      "content/quests/soltemple/Ostorm.pl:8",
+      "content/quests/soltemple/Ostorm.pl:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin for the items and return the rest, items first and then coin, when nothing matched.",
+     "file": "content/quests/soltemple/Ostorm.pl",
+     "code": "  my $done = 0;\n  if(plugin::check_handin(\\%itemcount, 10035 => 1)) { $done = 1; ... } # ruby\n  if($gold == 50) { $done = 1; ... }\n  if(plugin::check_handin(\\%itemcount, 10031 => 2, 10000 => 1)) { $done = 1; ... } # Lambent Fire Opal\n  # magnetized platinum as in the fix of the Caduceus of Sacrament Quest, with $done = 1\n  if(!$done) {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    },
+    {
+     "text": "Accept the bracketed words as well.",
+     "file": "content/quests/soltemple/Ostorm.pl",
+     "code": "  if($text=~/steal.*memories/i) { ... }\n  if($text=~/losing.*memories/i) { ... }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Darkwood_Staff_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A Lambent Stone gives the Darkwood Staff as it should, but Romar Sunto keeps wrong hand-ins.",
+   "verified": [
+    "Romar_Sunto (npc 80026) spawns: spawn2 7734",
+    "'darkwood staves' leads to the Lambent Stone, Romar_Sunto.pl:14",
+    "Lambent Stone 10000 drops from 28 NPCs that spawn, such as GrimFeather 13110 in northkarana and a_sand_giant 34147 in nro",
+    "10000 -> 6048 with faction 415 up, 416 down and experience, Romar_Sunto.pl:35-41",
+    "6048 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Romar Sunto keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. Two Lambent Stones in one trade are lost too.",
+     "cites": [
+      "content/quests/soltemple/Romar_Sunto.pl:33",
+      "content/quests/soltemple/Romar_Sunto.pl:81"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what he doesn't want, items first and then coin: add an else after the last elsif of EVENT_ITEM.",
+     "file": "content/quests/soltemple/Romar_Sunto.pl",
+     "code": "  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Incandescent_Mask_quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both sellers give the wrong one, so the mask can't be made.",
+   "verified": [
+    "Sultin (npc 80025) spawns: spawn2 7733",
+    "Sultin.pl:56 wants 2352, 10530, 10531 and 10532 for 2350",
+    "Lore names: 10530 Top, 10531 Middle, 10532 Bottom",
+    "10530 Top: Enynti 59064/59136 in mistmoore, about 100%, as on the wiki",
+    "Madame_Serena (1092) gives 10530, Mizr_N`Mar (42011) gives 10531; nothing gives 10532",
+    "Glowing Mask 2352: a_skeletal_monk 65072/65110 in guktop (spawn2 14155) and in unrest, about 88%",
+    "2350 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Rune of Fortune (Bottom) 10532 can't be obtained. The wiki has it from Mizr N`Mar for 50 gold, but his script gives the Middle rune 10531.",
+     "cites": [
+      "items:10532",
+      "content/quests/neriakc/Mizr_N-Mar.pl:23",
+      "wiki:Rune_of_Fortune"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Madame Serena gives the Top rune 10530, which Enynti drops, instead of the Middle rune 10531 that the wiki has for her.",
+     "cites": [
+      "content/quests/qeynos/Madame_Serena.lua:54",
+      "items:10530",
+      "items:10531",
+      "wiki:Rune_of_Fortune"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Sultin keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. All parts of the mask are no-drop.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:27",
+      "content/quests/soltemple/Sultin.pl:64"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable faction for the mask and says that Sultin keeps the items below it. The script has no check.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:56",
+      "wiki:Incandescent_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "a_froglok_scryer (65148) in Upper Guk doesn't drop the Glowing Mask, which the wiki lists for it. The skeletal monk that Sultin names does.",
+     "cites": [
+      "loottable:149",
+      "wiki:Glowing_Mask"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Mizr gives the Bottom rune.",
+     "file": "content/quests/neriakc/Mizr_N-Mar.pl",
+     "code": "    quest::summonitem(10532); # Rune of Fortune (Bottom)"
+    },
+    {
+     "text": "Madame Serena gives the Middle rune. Do both changes together, or the Middle rune loses its only source.",
+     "file": "content/quests/qeynos/Madame_Serena.lua",
+     "code": "\t\te.other:SummonItem(10531); -- Rune of Fortune (Middle)"
+    },
+    {
+     "text": "Check the faction for the mask, use check_handin in the other branches and return the rest.",
+     "file": "content/quests/soltemple/Sultin.pl",
+     "code": "  if($faction <= 4 && plugin::check_handin(\\%itemcount, 2352 => 1, 10530 => 1, 10531 => 1, 10532 => 1)) { ... } # Mask\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:soltemple/Syllina",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The Shadow Silk step of the wiki's ShadowBound Armor Quests: 50 gold buys the recipe, which is right, but Syllina keeps wrong items and wrong coin.",
+   "verified": [
+    "Syllina (npc 80017) spawns: spawn2 7724",
+    "'shadow lore', then 'shadow silk' name the price of 50 gold, Syllina.pl:7 and 28",
+    "50 gold or more -> the recipe in text, faction 415 up and 416 down, Syllina.pl:36-40",
+    "The text agrees with recipes 6121 shadow silk, 6122 large and 6123 inky"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Syllina returns nothing: 5 platinum instead of 50 gold, or a wrong item, is lost without an answer. Of more than 50 gold she keeps the rest.",
+     "cites": [
+      "content/quests/soltemple/Syllina.pl:33",
+      "content/quests/soltemple/Syllina.pl:36",
+      "content/quests/soltemple/Syllina.pl:69"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use check_handin in the three item branches and give everything back, items first and then coin, when no branch matched.",
+     "file": "content/quests/soltemple/Syllina.pl",
+     "code": "  my $done = 0;\n  if($gold >= 50) { $done = 1; ... }\n  if(plugin::check_handin(\\%itemcount, 16484 => 1, 13239 => 1, 2309 => 1, 10535 => 1)) { $done = 1; ... } # Robe\n  if(plugin::check_handin(\\%itemcount, 14363 => 1, 13234 => 1, 10534 => 1, 16485 => 1)) { $done = 1; ... } # Gloves\n  if(plugin::check_handin(\\%itemcount, 14364 => 1, 13180 => 1, 10533 => 1, 16483 => 1)) { $done = 1; ... } # Boots\n  if(!$done) {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Acumen_Mask_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "The mask can be made, but Vilissia keeps wrong or incomplete hand-ins.",
+   "verified": [
+    "Vilissia (npc 80014) spawns: spawn2 7721",
+    "Glowing Mask 2352: a_skeletal_monk 65072/65110 in guktop and 63007/63027/63039 in unrest, about 88%",
+    "Patch of Shadow 2368: a_shadowed_man, such as 14149-14151 in southkarana, about 18%",
+    "Darkbone Skull 10558: a_greater_dark_bone 63033/63034/63035 in unrest, about 9%",
+    "Bonechipped Mask 2367: a_goblin_headmaster 69102/69107 in oot, about 33%",
+    "All four -> 2366 with faction 415 up, 416 down and experience, Vilissia.pl:28-34",
+    "2366 casts Gaze (529) at level 20, stats as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Vilissia keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. Three of the parts are no-drop.",
+     "cites": [
+      "content/quests/soltemple/Vilissia.pl:25",
+      "content/quests/soltemple/Vilissia.pl:60"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Vilissia: give one bar for each bar handed in, also from a stack, use check_handin in the other branches, and return the rest.",
+     "file": "content/quests/soltemple/Vilissia.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 2352 => 1, 2368 => 1, 10558 => 1, 2367 => 1)) { ... } # mask\n  if(plugin::check_handin(\\%itemcount, 2332 => 1, 10553 => 1, 10554 => 1, 10555 => 1)) { ... } # cloak\n  if(plugin::check_handin(\\%itemcount, 10035 => 2, 10000 => 1)) { ... } # Lambent Ruby\n  foreach my $s ([$item1, $item1_charges], [$item2, $item2_charges], [$item3, $item3_charges], [$item4, $item4_charges]) {\n    next unless $s->[0] == 16507;\n    quest::summonitem(19048, $s->[1] > 0 ? $s->[1] : 1);\n  }\n  delete $itemcount{16507};\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Runescale_Cloak_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:lavastorm",
+    "CROSS_ZONE:oasis"
+   ],
+   "summary": "The cloak can be made, but Vilissia keeps wrong or incomplete hand-ins.",
+   "verified": [
+    "Vilissia (npc 80014) spawns: spawn2 7721",
+    "Lizardscale Cloak 2332: Tae_Ew_Templar 48365 in cazicthule (spawn2 222500, 34%), about 70%",
+    "Rune of Scale 10553: crocodiles in guktop, such as a_saltwater_croc 65068, about 14%",
+    "10554: a_deepwater_crocodile 37029/37108 and a_deepwater_caiman 37025 in oasis, about 20%",
+    "10555: a_firescale_crocodile 27014/27032/27037 in lavastorm (spawn2 9954), about 45%",
+    "All four -> 2364 with faction 415 up, 416 down and experience, Vilissia.pl:37-43",
+    "2364 stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Vilissia keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. The three runes are no-drop and share one name.",
+     "cites": [
+      "content/quests/soltemple/Vilissia.pl:25",
+      "content/quests/soltemple/Vilissia.pl:60"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The file isn't valid UTF-8: the dashes in two of her texts are single stray bytes that show as a wrong character.",
+     "cites": [
+      "content/quests/soltemple/Vilissia.pl:12",
+      "content/quests/soltemple/Vilissia.pl:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Vilissia: give one bar for each bar handed in, also from a stack, use check_handin in the other branches, and return the rest.",
+     "file": "content/quests/soltemple/Vilissia.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 2352 => 1, 2368 => 1, 10558 => 1, 2367 => 1)) { ... } # mask\n  if(plugin::check_handin(\\%itemcount, 2332 => 1, 10553 => 1, 10554 => 1, 10555 => 1)) { ... } # cloak\n  if(plugin::check_handin(\\%itemcount, 10035 => 2, 10000 => 1)) { ... } # Lambent Ruby\n  foreach my $s ([$item1, $item1_charges], [$item2, $item2_charges], [$item3, $item3_charges], [$item4, $item4_charges]) {\n    next unless $s->[0] == 16507;\n    quest::summonitem(19048, $s->[1] > 0 ? $s->[1] : 1);\n  }\n  delete $itemcount{16507};\n  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

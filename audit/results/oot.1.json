@@ -1,0 +1,495 @@
+{
+ "zone": "oot",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Sentry_Xyrin_Quest",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour.",
+   "verified": [
+    "Serna_Tasknon 8038 (spawn2 13387) gives 12127 at amiable or better with Priests of Marr, Serna_Tasknon.lua:9-11",
+    "Andlin, Boris, Gallius, Janeal, Meighan, Theo, Warren (8058-8052) all spawn and pass 12128 to 12134 on in that order",
+    "12134 -> Empty Potion 12135, 100 exp, faction 362 and 281 up, 330 down, Sentry_Xyrin.lua:21-28",
+    "12135 -> Divine Aura 15207 at Serna_Tasknon.lua:39-46",
+    "Sentry_Xyrin 69132 spawns: spawn2 224058, on the undead island",
+    "Harpoon 5414 is placed at (-6963, -886, 139); the zone map has ground there at 135.3, so it can be reached",
+    "MED: that she really covers the boat route and so reaches waypoint 5 was read from the movement code, not tried"
+   ],
+   "issues": [
+    {
+     "category": "Grid",
+     "severity": "degrades",
+     "text": "'Potion of Marr' starts grid 62, which is now the boat's route from Butcherblock. She runs about 18000 units east to (10784, 1151) and back. The harpoon appears near the spectres only when she reaches waypoint 5 at (7777, -729), roughly 14 minutes later, where nobody hears her.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:13",
+      "content/quests/oot/Sentry_Xyrin.lua:37",
+      "grid:69/62",
+      "content/quests/oot/69150.pl:22",
+      "content/quests/oot/69153.pl:27"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The order is wrong. The wiki has her take the potion, fight for six minutes and leave the harpoon. Here asking about the potion is enough for the harpoon, and the player who does the whole sentry round gets no harpoon: she takes the potion and vanishes.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:13",
+      "content/quests/oot/Sentry_Xyrin.lua:22",
+      "content/quests/oot/Sentry_Xyrin.lua:28",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:2",
+      "content/quests/oot/Sentry_Xyrin.lua:28",
+      "content/quests/oot/Sentry_Xyrin.lua:39",
+      "content/quests/oot/Sentry_Xyrin.lua:45",
+      "spawn2:224058",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Sentry Warren sends the player to Styria Fearnon, but she has no reply about Sentry Xyrin, so nothing in the game leads to the island. On the wiki 'Where is Sentry Xyrin?' gets an answer and makes Xyrin spawn; here Xyrin simply stands there.",
+     "cites": [
+      "content/quests/freportn/Sentry_Warren.lua:13",
+      "content/quests/oot/Styria_Fearnon.pl:14",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "She never attacks the undead by herself: npc_aggro is 0 and her faction has no primary faction and no entries. The wiki has her fight gargoyles, skeletons and spectres.",
+     "cites": [
+      "npc_types:69132",
+      "npc_faction:10737",
+      "wiki:Sentry_Xyrin"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The faction hits are +5, +5 and -10; the wiki shows 1 point each. The Divine Aura scroll for the empty bottle isn't on the wiki.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:25",
+      "content/quests/freportn/Serna_Tasknon.lua:41",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the script: the potion starts the stand, the harpoon falls where she is after six minutes (from the wiki), and she respawns normally. The energized line is from the wiki.",
+     "file": "content/quests/oot/Sentry_Xyrin.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Shhhh!! Keep quiet! Can you not tell this island is inhabited by undead? I wish to take the fight to them, but I am weak from the [boat disaster].\");\n\telseif(e.message:findi(\"boat disaster\")) then\n\t\te.self:Say(\"I was returning to my temple in Freeport in a small boat when the storm hit. I soon found myself shipwrecked on this evil island of undead. The words of Marr tell me to destroy these beings, but I am far too weak. If I only had a sip of the [Potion of Marr].\");\n\telseif(e.message:findi(\"potion of marr\")) then\n\t\te.self:Say(\"The Potion of Marr was created for the Sentries of Passion. It makes us alert and energetic. It will work only on sentries such as myself. It is distributed by Serna Tasknon of the Temple of Marr in Freeport.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 12134})) then\n\t\te.self:Say(\"Ahhhh! I am energized! Come! Let us show these undead the greatness of Erollisi Marr!\");\n\t\te.other:SummonItem(12135);\n\t\te.other:Ding();\n\t\te.other:Faction(362,5,0);\n\t\te.other:Faction(330,-10,0);\n\t\te.other:Faction(281,5,0);\n\t\te.other:AddEXP(100);\n\t\te.self:SetRunning(true);\n\t\teq.start(88);                -- new grid, up to the spectres\n\t\teq.set_timer(\"leave\",360000); -- 6 minutes\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend\n\nfunction event_timer(e)\n\tif(e.timer == \"leave\") then\n\t\teq.stop_timer(\"leave\");\n\t\te.self:Say(\"Many thanks to all who aided in this battle. I offer you this, a weapon I found on a slain Erudite paladin. May Marr watch over his soul and may Marr guide yours. Now I must go.\");\n\t\teq.create_ground_object(5414, e.self:GetX(), e.self:GetY(), e.self:GetZ(), 0, 1800000); -- deepwater harpoon\n\t\teq.depop_with_timer();\n\tend\nend"
+    },
+    {
+     "text": "Give her a path of her own on the island. Grid 88 is free in this zone; the points are taken from the skeletons' grids 10 and 13.",
+     "sql": "INSERT INTO grid (id, zoneid, type, type2) VALUES (88, 69, 3, 0);\nINSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause, centerpoint) VALUES\n(88, 69, 1, -7168.5, -794, 52.6, -1, 0, 0),\n(88, 69, 2, -7147.5, -827.88, 71.8, -1, 0, 0),\n(88, 69, 3, -7040.5, -915, 139, -1, 0, 0),\n(88, 69, 4, -6995.5, -877.88, 132.9, -1, 0, 0),\n(88, 69, 5, -6914.5, -885, 152.1, -1, 45, 0);"
+    },
+    {
+     "text": "Let her fight the undead: skeletons and spectres have primary faction 5015, gargoyles 426. Her own hits are from the wiki.",
+     "sql": "UPDATE npc_types SET npc_aggro = 1 WHERE id = 69132;\nUPDATE npc_faction SET primaryfaction = 362 WHERE id = 10737;\nINSERT INTO npc_faction_entries (npc_faction_id, faction_id, value, npc_value, temp) VALUES (10737, 362, -30, 1, 0), (10737, 281, -10, 1, 0), (10737, 330, 10, 0, 0), (10737, 5015, 0, -1, 0), (10737, 426, 0, -1, 0);"
+    },
+    {
+     "text": "Add Styria's answer in EVENT_SAY. The wiki only describes it, so this wording is not the original.",
+     "file": "content/quests/oot/Styria_Fearnon.pl",
+     "code": "if($text=~/xyrin/i){\n\tquest::say(\"Sentry Xyrin? She never arrived here. She must have been shipwrecked on one of the islands nearby. Please find her!\");\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/#Marrey_McGrannel",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: one step of a Beastlord quest about Discord and the sphinxes. Its NPC never spawns, so nothing runs. Remove it.",
+   "verified": [
+    "#Marrey_McGrannel (69137) is in no spawn group and no script spawns her",
+    "The text addresses beastlords and names Discord and Muada (lines 3, 44, 49)",
+    "Letter 57008 is given only by five scripts whose NPCs never spawn",
+    "Line 57 gives only text; line 61 needs global muadalet at 7"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Later era: a Beastlord quest, a class this client doesn't have. The NPC never spawns, so neither hand-in can happen.",
+     "cites": [
+      "content/quests/oot/#Marrey_McGrannel.pl:3",
+      "content/quests/oot/#Marrey_McGrannel.pl:49",
+      "npc_types:69137"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete oot/#Marrey_McGrannel.pl with the other steps: cazicthule/#Ikpug_Giblod.pl, jaggedpine/#Rashara_Wrualla.pl, overthere/#Irionu_Bastun.pl and westwastes/#Diddugu.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Assistant_Jeyular",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the book hand-ins of the quest 'Phylactery Will Get You Nowhere', which needs the Planes of Power. No step after the Oracle works. Remove it.",
+   "verified": [
+    "Assistant_Jeyular (69087) spawns: spawn2 12299",
+    "Era: the text sends the player to the Planes of Power (lines 27, 33); Firebone Notebook 26744 drops only in the Plane of Disease (205)",
+    "The six steps test $phylactory, which Perl never sets because npc_types.qglobal is 0: each hand-in then asks for an empty count and fails, check_handin.pl:7",
+    "Wrong items, and the books too, are kept: no return_items in the file"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "None of the six book steps can succeed: the NPC's qglobal flag is 0, so $phylactory is always empty. The books handed in are lost.",
+     "cites": [
+      "content/quests/oot/Assistant_Jeyular.pl:14",
+      "content/quests/oot/Assistant_Jeyular.pl:44",
+      "npc_types:69087",
+      "server/zone/embparser.cpp:1337",
+      "content/plugins/check_handin.pl:7"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Era evidence: Firebone Notebook (Plane of Disease) and Sanguine Tome have no drop that spawns, and the finished Phylactery casts spell 4424, above the client's last spell 2010.",
+     "cites": [
+      "items:26744",
+      "items:27930",
+      "items:55298",
+      "spells_new:4424"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the later-era quest: delete Assistant_Jeyular.pl and Raotin_teawel.pl, and lines 92 to 95 of Oracle_of_K-Arnon.pl. The letters come from freportn/Sir_Artanis.lua:2-4 and neriakc/Qrixat_Du-voy.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Kaiaren",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: an unfinished Monk Epic 2.0 script. No NPC in this zone uses it. Remove it.",
+   "verified": [
+    "No Kaiaren spawns in oot; Kaiaren (95105) and #Kaiaren (95209) belong to trakanon, which has its own script",
+    "The file marks itself as Monk Epic 2.0 and sends the player to the 'discord-filled lands' (lines 6, 60)",
+    "Line 46 has 0000 as item ids; sash 48127 and symbols 48129 and 48130 have no source"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Later era: Monk Epic 2.0. No NPC loads the script, its first hand-in has placeholder ids, and the items of the second don't exist in the game.",
+     "cites": [
+      "content/quests/oot/Kaiaren.pl:6",
+      "content/quests/oot/Kaiaren.pl:46",
+      "content/quests/oot/Kaiaren.pl:52",
+      "items:48127",
+      "npc_types:95105"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete content/quests/oot/Kaiaren.pl. The epic 1.0 script in trakanon is a different file."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tome_of_Ages",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:neriakb"
+   ],
+   "summary": "All the Oracle's answers are there, and the Book of Scale gives Miragul's Phylactery.",
+   "verified": [
+    "Oracle_of_K`Arnon (69044) spawns: spawn2 12211; his file matches the name",
+    "hail -> seek -> Tome of Ages -> books -> each book: every keyword is in the text before it, lines 16-66",
+    "Book of Scale 18302 for torn books 19070 and 19071 plus 1000pp at Rineval_Talyas 2041 (qeynos2) or Rysva_To`Biath 41042 (neriakb); both spawn",
+    "19071 drops from Lord Nagafen, 19070 from Lady Vox; both have other sources",
+    "18302 -> Phylactery 19072, exp, Oracle of K`Arnon up, Oracle of Marud down, lines 74-81",
+    "Wrong items are returned: line 97"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "He lowers Oracle of Marud (403), as on the wiki, but no NPC has that faction.",
+     "cites": [
+      "content/quests/oot/Oracle_of_K-Arnon.pl:78",
+      "faction_list:403",
+      "wiki:Tome_of_Ages"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Book of Turmoil he also asks for can't be had: Rysva wants a Dark Elf Decapitated Head (13846), which has no source. That is the separate quest Book of Turmoil Quest, judged with neriakc.",
+     "cites": [
+      "content/quests/oot/Oracle_of_K-Arnon.pl:83",
+      "items:13846",
+      "content/quests/neriakb/Rysva_To-Biath.pl:17",
+      "wiki:Book_of_Turmoil_Quest"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:oot/Oracle_of_K-Arnon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:neriakc"
+   ],
+   "summary": "Later era: the Letter for the Oracle starts the phylactery quest of the Planes of Power era. The hand-in works but leads nowhere. Remove lines 92 to 95.",
+   "verified": [
+    "Letter 55274 comes from Sir_Artanis.lua:4 (freportn) or Qrixat_Du-voy.pl:9 (neriakc); both NPCs spawn",
+    "55274 -> text and global phylactory 1, lines 92-95",
+    "The next NPC, Assistant_Jeyular 69087, can't read that global (qglobal 0), so the trail ends there"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Era evidence: the next steps name the Planes of Power and need an item from the Plane of Disease. The letter is taken and the quest then stops at the assistant.",
+     "cites": [
+      "content/quests/oot/Oracle_of_K-Arnon.pl:92",
+      "content/quests/oot/Assistant_Jeyular.pl:27",
+      "content/quests/oot/Assistant_Jeyular.pl:33",
+      "items:26744"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The letter opens another letter's text: its filename squqnote is the note to Duriek.",
+     "cites": [
+      "items:55274"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the later-era quest: delete Assistant_Jeyular.pl and Raotin_teawel.pl, and lines 92 to 95 of Oracle_of_K-Arnon.pl. The letters come from freportn/Sir_Artanis.lua:2-4 and neriakc/Qrixat_Du-voy.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Raotin_teawel",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the last step of the phylactery quest, a Velious armor piece and a token for an Oracle robe or tunic. The token can't be earned. Remove it.",
+   "verified": [
+    "Raotin_Teawel (69086) spawns: spawn2 12298; his wiki page has the banner 'not classic'",
+    "Token of Service 55291 comes only from Assistant_Jeyular.pl:44, whose check never succeeds (his qglobal flag is 0)",
+    "Rewards 55296 and 55297 exist; lines 121 and 126 swap one for the other",
+    "Other items are returned: line 131"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Token of Service can't be earned, so no robe or tunic can be had. Its quest needs the Planes of Power.",
+     "cites": [
+      "content/quests/oot/Raotin_teawel.pl:9",
+      "content/quests/oot/Assistant_Jeyular.pl:44",
+      "items:55291",
+      "wiki:Raotin_Teawel"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "One of the 'robes' he takes is the cleric Bracer of Stability (25496), surely a wrong id. The file name also has a small t, so it loads only on a file system that ignores case.",
+     "cites": [
+      "content/quests/oot/Raotin_teawel.pl:44",
+      "items:25496",
+      "npc_types:69086"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "To remove the later-era quest: delete Assistant_Jeyular.pl and Raotin_teawel.pl, and lines 92 to 95 of Oracle_of_K-Arnon.pl. The letters come from freportn/Sir_Artanis.lua:2-4 and neriakc/Qrixat_Du-voy.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Sentry_Xyrin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here.",
+   "verified": [
+    "Sentry_Xyrin (69132) spawns: spawn2 224058",
+    "Last of Potion of Marr 12134 comes from Sentry_Warren.lua:14",
+    "12134 -> Empty Potion 12135, 100 exp, faction 362 and 281 up, 330 down, lines 21-27",
+    "12135 -> Divine Aura 15207 at Serna_Tasknon.lua:39",
+    "Wrong items are returned: line 30"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:2",
+      "content/quests/oot/Sentry_Xyrin.lua:28",
+      "content/quests/oot/Sentry_Xyrin.lua:39",
+      "content/quests/oot/Sentry_Xyrin.lua:45",
+      "spawn2:224058",
+      "server/zone/spawn2.cpp:357"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki she is energized and marches on the undead. Here she says she is summoned elsewhere and leaves. See wiki:Sentry_Xyrin_Quest for the full script.",
+     "cites": [
+      "content/quests/oot/Sentry_Xyrin.lua:22",
+      "wiki:Sentry_Xyrin_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "At lines 28, 39 and 45, keep the respawn. The full rewrite under wiki:Sentry_Xyrin_Quest includes this.",
+     "file": "content/quests/oot/Sentry_Xyrin.lua",
+     "code": "eq.depop_with_timer();"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bracers_of_Erollisi_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given.",
+   "verified": [
+    "Styria_Fearnon (69008) spawns: spawn2 12164",
+    "hail -> Pirates of Gunthak -> adventurers leads to the task, lines 16-26",
+    "Bracers 13337 drop 80% from Capt_Surestout 69023, one of three versions at spawn2 12184; all can be killed",
+    "13337 -> one of 13339, 13342, 7017, 13340, plus 5 gold 5 silver and 250 exp, lines 31-40",
+    "Factions 246, 279, 310 and 226 up, 234 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop.",
+     "cites": [
+      "content/quests/oot/Styria_Fearnon.pl:30",
+      "content/quests/oot/Styria_Fearnon.pl:56",
+      "server/zone/trading.cpp:785"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply is a variant of the earring text ('retchid'). The wiki has her thank the player for the bracers and speak of a dwarven smith's work.",
+     "cites": [
+      "content/quests/oot/Styria_Fearnon.pl:32",
+      "wiki:Bracers_of_Erollisi_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items: add this before the closing brace of EVENT_ITEM at line 56.",
+     "file": "content/quests/oot/Styria_Fearnon.pl",
+     "code": "   plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Pirate_Earrings",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "One earring at a time works. Two or more in one hand-in are lost, and so are wrong items.",
+   "verified": [
+    "Styria_Fearnon (69008) spawns: spawn2 12164",
+    "hail -> Pirates of Gunthak -> adventurers leads to the task, lines 16-26",
+    "Earring 13336 drops 100% from a_pirate 69147, Capt_Surestout 69023 and Gornit 69094; all spawn",
+    "13336 -> one of 13339, 13342, 7017, 13340, plus 4 gold 1 silver and 100 exp, lines 43-52",
+    "Factions 246, 279, 310 and 226 up, 234 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She promises a reward for each earring, but the check accepts exactly one. Two to four earrings in one trade match nothing and are kept.",
+     "cites": [
+      "content/quests/oot/Styria_Fearnon.pl:25",
+      "content/quests/oot/Styria_Fearnon.pl:43",
+      "content/plugins/check_handin.pl:8"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop.",
+     "cites": [
+      "content/quests/oot/Styria_Fearnon.pl:30",
+      "content/quests/oot/Styria_Fearnon.pl:56",
+      "server/zone/trading.cpp:785"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace the earring block (lines 43 to 53) so each earring pays, and return the rest. The text and amounts are unchanged.",
+     "file": "content/quests/oot/Styria_Fearnon.pl",
+     "code": "   for my $n (4, 3, 2, 1) {\n      next unless plugin::check_handin(\\%itemcount, 13336 => $n); # Pirate Earrings\n      quest::say(\"Good work. That is one less pirate to worry about. We do not have much, but take this as payment.\");\n      for (1 .. $n) {\n         quest::faction(246, 5);   # Faydarks Champions\n         quest::faction(279, 5);   # King Tearis Thex\n         quest::faction(310, 5);   # Soldiers of Tunare\n         quest::faction(226, 5);   # Clerics of Tunare\n         quest::faction(234, -10); # Crushbone Orcs\n         quest::ding(); quest::exp(100);\n         quest::givecash(0,1,4,0);\n         quest::summonitem(quest::ChooseRandom(13339,13342,7017,13340));\n      }\n      last;\n   }\n   plugin::return_items(\\%itemcount);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Wiltin Windwalker (69143) is in no spawn group and no script. The wiki puts him at the pirate camp on Seafury Island, 10%, with a buccaneer as placeholder (spawn2 12163). His open Quiver of Kithicor is needed for the Ivy Etched leggings; the fix is in kithicor.1.",
+   "cites": [
+    "npc_types:69143",
+    "spawn2:12163",
+    "lootdrop_entries:88956/17978",
+    "wiki:Wiltin_Windwalker"
+   ]
+  }
+ ]
+}

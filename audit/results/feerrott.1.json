@@ -1,0 +1,305 @@
+{
+ "zone": "feerrott",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:feerrott/#Emissary_Shinsere",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:rathemtn",
+    "CROSS_ZONE:lakerathe"
+   ],
+   "summary": "Ambush step of the Guja quest for Froglok player characters, a race this client doesn't have; it can't be done here.",
+   "verified": [
+    "#Emissary_Shinsere (npc 47068) spawns: spawn2 8877, chance 100",
+    "Era: Sugal only talks to $race eq \"Froglok\" (rathemtn/Sugal_The_Fist.pl:3) and is himself race 330; the client's race names end at 213",
+    "Sugal_The_Fist (npc 46052) has no spawn and is the only source of the token 63105 (rathemtn/Sugal_The_Fist.pl:132)",
+    "Cazic_Cenobite (npc 47206) exists and is spawned only by this script"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The token the emissary wants (63105) doesn't exist, and the quest giver Sugal never spawns, so the hand-in can't happen.",
+     "cites": [
+      "content/quests/feerrott/#Emissary_Shinsere.pl:6",
+      "items:63105 absent",
+      "npc_types:46052"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The hand-in has further faults: $mob on line 11 is never set (it should be $mob1), so the handler stops there and the champion doesn't attack; and 47206 is a Cazic Cenobite, not Thugat the Champion.",
+     "cites": [
+      "content/quests/feerrott/#Emissary_Shinsere.pl:11",
+      "npc_types:47206"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The script has no return_items, so the emissary keeps any item a player gives him by mistake.",
+     "cites": [
+      "content/quests/feerrott/#Emissary_Shinsere.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script, and the emissary's spawn point with it: the NPC has no other purpose here.",
+     "file": "content/quests/feerrott/#Emissary_Shinsere.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 8877 AND zone = 'feerrott';"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Annaelia_Wylassi",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:charasis",
+    "CROSS_ZONE:fearplane",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "A step of the post-Velious monk quest for the Whistling Fists: the hand-in works and gives the Resonant Bone Chips, but they lead nowhere because the rest of the quest can't be done.",
+   "verified": [
+    "Annaelia_Wylassi (npc 47154) spawns: spawn2 9155, chance 100",
+    "Hail > [interested] names all four items; the hand-in gives 7984 and returns wrong items (Annaelia_Wylassi.lua:14-20)",
+    "Human Blood 22514, Jade Inlaid Coffin 17355 and Vial of Clear Mana 10252 (spell 540, scroll sold by npc 6055) can be obtained",
+    "Essence Emerald 9963 comes from the necromancer spell Sacrifice (1768): server/zone/client.cpp:4613 summons rule Spells:SacrificeItemID = 9963. The dossier calls it unobtainable because it doesn't read the C++",
+    "Era: the quest needs the Shackle of Tynnonium (4199), which the wiki page marks as a post-Velious item",
+    "The end reward is Whistling Fists 7836 from fearplane/Cazic_Thule.lua:23"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The bones have no use. They belong in the Satchel of Flayed Skin (17364), but no recipe uses that bag, and nothing makes the Satchel of Cazic-Thule (8226) that Cazic Thule wants.",
+     "cites": [
+      "items:7984",
+      "items:17364",
+      "items:8226",
+      "content/quests/fearplane/Cazic_Thule.lua:23"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The bag itself needs the Shackle of Tynnonium, which can't be earned: two of its three marks (7879 and 7881) have no working source.",
+     "cites": [
+      "content/quests/charasis/Gandan_Tailfist.pl:15",
+      "content/quests/dreadlands/Veltar.pl:25",
+      "wiki:Shackle_of_Tynnonium"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script, or leave it out of use together with the rest of the Whistling Fists quest. As it is, players can spend an Essence Emerald on bones without a use.",
+     "file": "content/quests/feerrott/Annaelia_Wylassi.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Aqaar_Aluram",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:cazicthule"
+   ],
+   "summary": "Phobonomicon hand-in of the revamped Cazic-Thule; it can't be done because the NPCs that drop its parts don't spawn.",
+   "verified": [
+    "Aqaar_Aluram (npc 47132) spawns: spawn2 9116, chance 100; the script returns wrong items (Aqaar_Aluram.lua:20)",
+    "Era: the wiki page of the reward, Medallion of the Arcane Scientists (8732), says not classic, from the post-revamp zone",
+    "Phobonomicon 8720 only comes from recipe 9006 in the Crude Bone Altar (17520)",
+    "None of the four parts (8717, 18989, 8719, 8718) nor the altar can be obtained; npcs 48054, 48080, 48115 and 48426 have no spawn"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Phobonomicon (8720) can't be made: its parts and the altar drop from revamp NPCs that don't spawn, or have no source at all.",
+     "cites": [
+      "tradeskill_recipe:9006",
+      "items:8720",
+      "npc_types:48054",
+      "npc_types:48080",
+      "npc_types:48426"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The answer to the hand-in is invented, by the script's own comment, and no dialogue asks for the book.",
+     "cites": [
+      "content/quests/feerrott/Aqaar_Aluram.lua:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the hand-in on lines 14-19 and keep the dialogue and return_items.",
+     "file": "content/quests/feerrott/Aqaar_Aluram.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Drizda_Tunesinger",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter.",
+   "verified": [
+    "Drizda_Tunesinger (npc 47152) spawns: spawn2 9153, chance 100",
+    "'deliver to freeport' gives the Bardic Letter 18157 (Drizda_Tunesinger.lua:8-10)",
+    "Felisity_Starbright (npc 8102) spawns: spawn2 13451; she takes 18157 on its own and pays 6-9 gold, 80 exp and faction (freportn/Felisity_Starbright.lua:10-18)",
+    "Factions 284, 281 and 262 go up, 304 and 285 down, as on wiki:Going_Postal; only the amounts differ",
+    "The route is the wiki's Feerrott to Freeport; the other routes are audited under wiki:Going_Postal"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She asks 'Will you [deliver] mail [to Freeport] for me?', but 'I will deliver mail to Freeport', the answer the wiki gives for this quest, hits the 'mail' branch first and repeats the courier speech. Only the exact words 'deliver to Freeport' work.",
+     "cites": [
+      "content/quests/feerrott/Drizda_Tunesinger.lua:5",
+      "content/quests/feerrott/Drizda_Tunesinger.lua:6",
+      "content/quests/feerrott/Drizda_Tunesinger.lua:8",
+      "wiki:Going_Postal"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 4-11, so that the delivery is tested first and words may stand between 'deliver' and the city.",
+     "file": "content/quests/feerrott/Drizda_Tunesinger.lua",
+     "code": "\telseif(e.message:findi(\"deliver.*freeport\")) then\n\t\te.self:Say(\"Take this letter to Felisity Starbright. You can find her at the bard guild hall. I'm sure she will compensate you for your trouble.\");\n\t\te.other:SummonItem(18157);\n\telseif(e.message:findi(\"interested\")) then\n\t\te.self:Say(\"I have messages that need to go to - well, right now I have one that needs to go to Freeport.  Will you [deliver] mail [to Freeport] for me?\");\n\telseif(e.message:findi(\"mail\")) then\n\t\te.self:Say(\"The League of Antonican Bards has a courier system made up of travelers and adventurers.  We pay good gold to anyone who will take messages from bards such as myself to one of our more distant offices.  Are you [interested]?\");\n\tend"
+    }
+   ]
+  },
+  {
+   "id": "repo:feerrott/Scout_Ahlikal",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:emeraldjungle",
+    "CROSS_ZONE:stonebrunt"
+   ],
+   "summary": "The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal has no source.",
+   "verified": [
+    "Scout_Ahlikal (npc 47197) spawns: spawn2 25747, chance 100; race 130, the Vah Shir",
+    "Era: the dialogue sends players back to Elder Dumul in Shar Vahl; zone sharvahl has expansion 3 and is not in the Trilogy world",
+    "Elder_Animist_Dumul (npcs 74240 and 155040) never spawns",
+    "The seal 9031 is only given back by scouts who want it or a totem first; Totem of the Spider 9032 has no source"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Official Seal of the Khati Sha (9031) can't be obtained, so neither hand-in is reachable.",
+     "cites": [
+      "items:9031",
+      "npc_types:155040",
+      "content/quests/feerrott/Scout_Ahlikal.lua:10"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The script calls for a yellow spider but spawns 47205, #Norrath_Adventurer, an ogre without loot. The Totem of the Spider (9032) drops from nothing.",
+     "cites": [
+      "content/quests/feerrott/Scout_Ahlikal.lua:13",
+      "npc_types:47205",
+      "items:9032"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the scout and his script: he is a Vah Shir waiting for word from a Luclin city.",
+     "file": "content/quests/feerrott/Scout_Ahlikal.lua",
+     "sql": "DELETE FROM spawn2 WHERE id = 25747 AND zone = 'feerrott';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Feerrott)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Innkeep_Morpa (npc 47145) spawns: spawn2 9133, chance 100, and works as a merchant",
+    "No file for Morpa in content/quests/feerrott, and no script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brothers Ulan (14073), Shakrn (14075) and Coloth (14123) exist in southkarana",
+    "Bag of Bread Loaves 1838 exists and drops at 22% from Sporali in runnyeye (lootdrops 1732 and 88127), as the wiki says",
+    "Era: the wiki dates the quest to spring 2001",
+    "The wiki's Merchants of Ogguk is faction 338, Merchants of Oggok"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Innkeep Morpa has no script: no dialogue, and the no-drop bread comes back without a reward.",
+     "cites": [
+      "npc_types:47145",
+      "spawn2:9133",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Feerrott)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The other quest she offers, [muffins], is missing too: on the wiki she and Innkeep Gub take a Full Muffin Crate (1839) for 8 gold and faction. No script takes it. That quest is wiki:Muffin_Quests; here it only matters for her dialogue.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "items:1839",
+      "content/quests/feerrott/Innkeep_Gub.lua:1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add Morpa's script. Dialogue, coin and the factions 338 and 228 are from the wiki. Unknown: the Oggok Guards amount (1 used here). Exp: the wiki's percentages come to about 57,000 in the server's level formula, and Character:ExpMultiplier 0.5 halves what a script gives, hence 115000; its newer notes say about 1% at level 24, which would be 33000.",
+     "file": "content/quests/feerrott/Innkeep_Morpa.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Huh? Oh hi. Weeze got a [problem] here. It not gud.\");\n\telseif(e.message:findi(\"problem\")) then\n\t\te.self:Say(\"Da problem is dat weeze running low on sum kinds of foods. Weeze low on [muffins] and weeze also low on [loaves of bread]. Tink you can help us?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"You go to Plains of Karana. You look for Jarlen Meadowgreen. You tells him dat you there to get Bread Loaves for us. Weeze pay you when you get back. Tanks.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1838})) then -- Bag of Bread Loaves\n\t\te.self:Say(\"You nice for getting bread loaves for us. You take some money. Weeze happy now dat weeze got more bread for sale. You maybe check back later if weeze run out of bread again.\");\n\t\te.other:Ding();\n\t\te.other:Faction(338,4,0); -- Merchants of Oggok\n\t\te.other:Faction(228,3,0); -- Clurg\n\t\te.other:Faction(337,1,0); -- Oggok Guards, amount unknown\n\t\te.other:AddEXP(115000);\n\t\te.other:GiveCash(0,0,math.random(0,9),math.random(1,3));\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki).",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

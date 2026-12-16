@@ -1,0 +1,4368 @@
+{
+ "zone": "kithicor",
+ "long_name": "Kithicor Forest",
+ "zone_id": 20,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 8,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 7,
+  "cross_zone_quests_starting_here": 3,
+  "quests_from_other_zones": 8,
+  "scripts": 32,
+  "scripts_by_kind": {
+   "dialogue": 2,
+   "flavour": 9,
+   "gives_without_handin": 1,
+   "handin": 16,
+   "scripted_event": 4
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Bearskin_Gloves_Quest",
+   "bucket": "MATCHED",
+   "title": "Bearskin Gloves Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Bearskin_Gloves_Quest",
+   "wiki_revision": 157472,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 7,
+   "min_level_text": "7",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Bear Cub",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Black Bear",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "ecommons",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "rathemtn"
+     ],
+     "wiki_zones": [
+      "ecommons",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "rathemtn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Brown Bear",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "akanon",
+      "qey2hh1",
+      "qeytoqrg",
+      "qrg",
+      "qrgtoqrg",
+      "rathemtn"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Ged Twigborn",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Polar Bear",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "everfrost"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bearskin Gloves",
+     "db_ids": [
+      2314
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "High Quality Bear Skin",
+     "db_ids": [
+      13752,
+      13800
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kithicor/Ged_Twigborn.pl",
+     "npc": "Ged Twigborn",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13752,
+         "name": "High Quality Bear Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2314,
+         "name": "Bearskin Gloves"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 25
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "lakeofillomen/4005.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "A Polar Bear"
+   ]
+  },
+  {
+   "id": "wiki:Grim's_Tiger_Revenge",
+   "bucket": "MATCHED",
+   "title": "Grim's Tiger Revenge",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Grim's_Tiger_Revenge",
+   "wiki_revision": 471007,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Temple"
+   ],
+   "era_source": "page",
+   "min_level": 25,
+   "min_level_text": "25+",
+   "classes": "Monk",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Brollus Hoost",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Eenot",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Grim Oakfist",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kobb",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Reggit",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tallyn Starwatch",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Collar of Neshika",
+     "db_ids": [
+      12367
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Peculiar Tiger Pelt",
+     "db_ids": [
+      12342
+     ]
+    },
+    {
+     "name": "Strange Tiger Pelt",
+     "db_ids": [
+      12343
+     ]
+    },
+    {
+     "name": "Unusual Tiger Pelt",
+     "db_ids": [
+      12341
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Ashen Order",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      361
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Silent Fist Clan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      309
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kithicor/#Eenot.lua",
+     "npc": "Eenot",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "kithicor/Grim_Oakfist.pl",
+     "npc": "Grim Oakfist",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 58,
+       "requires": [
+        {
+         "id": 12341,
+         "name": "Unusual Tiger Pelt",
+         "qty": 1
+        },
+        {
+         "id": 12342,
+         "name": "Peculiar Tiger Pelt",
+         "qty": 1
+        },
+        {
+         "id": 12343,
+         "name": "Strange Tiger Pelt",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12367,
+         "name": "Collar of Neshika"
+        }
+       ],
+       "factions": [
+        {
+         "id": 361,
+         "name": "Ashen Order",
+         "value": 10
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 10
+        },
+        {
+         "id": 309,
+         "name": "Silent Fist Clan",
+         "value": 10
+        }
+       ],
+       "exp": 150000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "kithicor/Eenot.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.2
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ivy_Etched_Armor_Quests",
+   "bucket": "MATCHED",
+   "title": "Ivy Etched Armor Quests",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Ivy_Etched_Armor_Quests",
+   "wiki_revision": 468019,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "lfaydark",
+    "soltemple",
+    "steamfont"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Temple"
+   ],
+   "era_source": "page",
+   "min_level": 35,
+   "min_level_text": "35",
+   "classes": "Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Anite Gemcutter",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Aqua goblin tidal lord",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "cauldron"
+     ],
+     "wiki_zones": [
+      "cauldron"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Brownie Outcast",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A deathly usher",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Flouting Gargoyle",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gandari",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "GrimFeather",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "northkarana"
+     ],
+     "wiki_zones": [
+      "northkarana"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gunlok Jure",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Inferno goblin wizard",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "soldunga"
+     ],
+     "wiki_zones": [
+      "soldunga"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Jeering Gargoyle",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Leaf Falldim",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Leering Gargoyle",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lord Searfire",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "soltemple"
+     ],
+     "wiki_zones": [
+      "soltemple"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Maldyn the Unkempt",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "rathemtn"
+     ],
+     "wiki_zones": [
+      "rathemtn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Meldrath The Malignant",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "steamfont"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priestess Ghalea",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rathmana Allin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "sro"
+     ],
+     "wiki_zones": [
+      "sro"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Redwind",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "everfrost"
+     ],
+     "wiki_zones": [
+      "everfrost"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Slaythe the Slayer",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "gukbottom"
+     ],
+     "wiki_zones": [
+      "gukbottom"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tarskuk",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "rathemtn"
+     ],
+     "wiki_zones": [
+      "rathemtn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Thistle Underbrush",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Wiltin Windwalker",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Bar of Ronium",
+     "db_ids": [
+      12305
+     ]
+    },
+    {
+     "name": "Ruby",
+     "db_ids": [
+      10035,
+      12896
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Rune of Ivy",
+     "db_ids": [
+      10566,
+      10567,
+      10568,
+      10569
+     ]
+    },
+    {
+     "name": "Skull of Meldrath",
+     "db_ids": [
+      10571
+     ]
+    },
+    {
+     "name": "Sol Cauldron",
+     "db_ids": [
+      17977
+     ]
+    },
+    {
+     "name": "Star of Odus",
+     "db_ids": [
+      10059
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Ivy Etched Boots",
+     "db_ids": [
+      3192
+     ]
+    },
+    {
+     "name": "Ivy Etched Bracer",
+     "db_ids": [
+      3189
+     ]
+    },
+    {
+     "name": "Ivy Etched Gauntlets",
+     "db_ids": [
+      3190
+     ]
+    },
+    {
+     "name": "Ivy Etched Helm",
+     "db_ids": [
+      3181
+     ]
+    },
+    {
+     "name": "Ivy Etched Leggings",
+     "db_ids": [
+      3191
+     ]
+    },
+    {
+     "name": "Ivy Etched Sleeves",
+     "db_ids": [
+      3188
+     ]
+    },
+    {
+     "name": "Ivy Etched Tunic",
+     "db_ids": [
+      3184
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Broken Bow Part A",
+     "db_ids": [
+      12320
+     ]
+    },
+    {
+     "name": "Broken Bow Part B",
+     "db_ids": [
+      12321
+     ]
+    },
+    {
+     "name": "Cyclops Charm",
+     "db_ids": [
+      10570
+     ]
+    },
+    {
+     "name": "Enchanted Platinum Bar",
+     "db_ids": [
+      16507
+     ]
+    },
+    {
+     "name": "Fairy Dust",
+     "db_ids": [
+      12106
+     ]
+    },
+    {
+     "name": "Fire Emerald",
+     "db_ids": [
+      10033
+     ]
+    },
+    {
+     "name": "Heart of Fire",
+     "db_ids": [
+      10548
+     ]
+    },
+    {
+     "name": "Melatite",
+     "db_ids": [
+      12297
+     ]
+    },
+    {
+     "name": "Mistmoore Granite",
+     "db_ids": [
+      12306
+     ]
+    },
+    {
+     "name": "Platinum Bar",
+     "db_ids": [
+      16503
+     ]
+    },
+    {
+     "name": "Quiver of Kithicor - open",
+     "db_ids": [
+      17978
+     ]
+    },
+    {
+     "name": "Sands of Ro",
+     "db_ids": []
+    },
+    {
+     "name": "Sapphire",
+     "db_ids": [
+      10034,
+      12898
+     ]
+    },
+    {
+     "name": "Star Ruby",
+     "db_ids": [
+      10032
+     ]
+    },
+    {
+     "name": "Water Ring",
+     "db_ids": [
+      10546
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Sol Cauldron"
+   ],
+   "scripts": [
+    {
+     "path": "kithicor/Gandari.pl",
+     "npc": "Gandari",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 10569,
+         "name": "Rune of Ivy",
+         "qty": 1
+        },
+        {
+         "id": 10546,
+         "name": "Water Ring",
+         "qty": 1
+        },
+        {
+         "id": 10033,
+         "name": "Fire Emerald",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3189,
+         "name": "Ivy Etched Bracer"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 37,
+       "requires": [
+        {
+         "id": 10566,
+         "name": "Rune of Ivy",
+         "qty": 1
+        },
+        {
+         "id": 10570,
+         "name": "Cyclops Charm",
+         "qty": 1
+        },
+        {
+         "id": 10034,
+         "name": "Sapphire",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3181,
+         "name": "Ivy Etched Helm"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 47,
+       "requires": [
+        {
+         "id": 10548,
+         "name": "Heart of Fire",
+         "qty": 1
+        },
+        {
+         "id": 10568,
+         "name": "Rune of Ivy",
+         "qty": 1
+        },
+        {
+         "id": 10032,
+         "name": "Star Ruby",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 3188,
+         "name": "Ivy Etched Sleeves"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 57,
+       "requires": [
+        {
+         "id": 10571,
+         "name": "Skull of Meldrath",
+         "qty": 1
+        },
+        {
+         "id": 10567,
+         "name": "Rune of Ivy",
+         "qty": 1
+        },
+        {
+         "id": 10035,
+         "name": "Ruby",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 3184,
+         "name": "Ivy Etched Tunic"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kithicor/Leaf_Falldim.pl",
+     "npc": "Leaf Falldim",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 12321,
+         "name": "Broken Bow Part B",
+         "qty": 1
+        },
+        {
+         "id": 12320,
+         "name": "Broken Bow Part A",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3190,
+         "name": "Ivy Etched Gauntlets"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 38,
+       "requires": [
+        {
+         "id": 12305,
+         "name": "Bar of Ronium",
+         "qty": 1
+        },
+        {
+         "id": 12306,
+         "name": "Mistmoore Granite",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3192,
+         "name": "Ivy Etched Boots"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 47,
+       "requires": [
+        {
+         "id": 10059,
+         "name": "Star of Odus",
+         "qty": 1
+        },
+        {
+         "id": 12328,
+         "name": "Quiver of Kithicor - full",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3191,
+         "name": "Ivy Etched Leggings"
+        }
+       ],
+       "factions": [
+        {
+         "id": 269,
+         "name": "Kithicor Residents",
+         "value": null
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": null
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": null
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -60
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "soltemple/Lord_Searfire.pl",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lionskin_Gloves_Quest",
+   "bucket": "MATCHED",
+   "title": "Lionskin Gloves Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Lionskin_Gloves_Quest",
+   "wiki_revision": 22123,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "eastkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 14,
+   "min_level_text": "14",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ged Twigborn",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Highland Lion",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "northkarana"
+     ],
+     "wiki_zones": [
+      "northkarana"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Lionskin Gloves",
+     "db_ids": [
+      2315
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kithicor/Ged_Twigborn.pl",
+     "npc": "Ged Twigborn",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 13766,
+         "name": "High Quality Lion Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2315,
+         "name": "Lionskin Gloves"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 96
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold."
+   }
+  },
+  {
+   "id": "wiki:Morin's_Sword",
+   "bucket": "MATCHED",
+   "title": "Morin's Sword",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Morin's_Sword",
+   "wiki_revision": 459206,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qey2hh1"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": "Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ghoul Messenger",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A minotaur patriarch",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "gukbottom"
+     ],
+     "wiki_zones": [
+      "gukbottom"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Morin Shadowbane",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Strategic Map of Kithicor",
+     "db_ids": [
+      16548
+     ]
+    },
+    {
+     "name": "Ebony Bladed Sword",
+     "db_ids": [
+      5405
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Short Sword of Morin",
+     "db_ids": [
+      5422
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kithicor/Morin_Shadowbane.pl",
+     "npc": "Morin Shadowbane",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 16548,
+         "name": "Strategic Map of Kithicor",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5422,
+         "name": "Short Sword of Morin"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 5405,
+         "name": "Ebony Bladed Sword",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5422,
+         "name": "Short Sword of Morin"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Both ways to the Short Sword of Morin work: the Strategic Map from the Ghoul Messenger and the Ebony Bladed Sword from the minotaur patriarch."
+   }
+  },
+  {
+   "id": "wiki:Ratskin_Gloves_Quest",
+   "bucket": "MATCHED",
+   "title": "Ratskin Gloves Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Ratskin_Gloves_Quest",
+   "wiki_revision": 215589,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ged Twigborn",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Giant Rat",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "befallen",
+      "innothule",
+      "kaladimb",
+      "qeytoqrg",
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Ratskin Gloves",
+     "db_ids": [
+      2312
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Kithicor Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      269
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Ratskin Gloves"
+   ],
+   "scripts": [
+    {
+     "path": "kithicor/Ged_Twigborn.pl",
+     "npc": "Ged Twigborn",
+     "dialogue_overlap": 0.01,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 13054,
+         "name": "Giant Rat Pelt",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 6
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "befallen/a_giant_rat.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "kaladimb/Giant_Rat.pl",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Stanos'_Head",
+   "bucket": "MATCHED",
+   "title": "Stanos' Head",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Stanos'_Head",
+   "wiki_revision": 417798,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "highpass",
+    "lakerathe",
+    "steamfont"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Epic Quests"
+   ],
+   "era_source": "page",
+   "min_level": 50,
+   "min_level_text": "50",
+   "classes": "Bard, Rogue",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Anson McBale",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highpass"
+     ],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Eldreth",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "lakerathe"
+     ],
+     "wiki_zones": [
+      "lakerathe"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Founy Jestands",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "kaladimb"
+     ],
+     "wiki_zones": [
+      "kaladimb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "General V`ghera",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Malka Rale",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "qcat"
+     ],
+     "wiki_zones": [
+      "qcat"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Renux Herkanor",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "qey2hh1",
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2",
+      "steamfont"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Stanos Herkanor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "highpass"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tani N`Mar",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Yendar Starpyre",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "steamfont"
+     ],
+     "wiki_zones": [
+      "steamfont"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Book of Souls",
+     "db_ids": [
+      28016
+     ]
+    },
+    {
+     "name": "Bottle of Milk",
+     "db_ids": [
+      13087
+     ]
+    },
+    {
+     "name": "Combined Parchment",
+     "db_ids": [
+      28012
+     ]
+    },
+    {
+     "name": "Guise of the Coercer",
+     "db_ids": [
+      2475
+     ]
+    },
+    {
+     "name": "Head of Stanos",
+     "db_ids": [
+      28058
+     ]
+    },
+    {
+     "name": "Scribbled Parchment",
+     "db_ids": [
+      10629,
+      21699,
+      28053
+     ]
+    },
+    {
+     "name": "Sealed Box",
+     "db_ids": [
+      28057
+     ]
+    },
+    {
+     "name": "Stained Parchment Bottom",
+     "db_ids": [
+      28011
+     ]
+    },
+    {
+     "name": "Stained Parchment Top",
+     "db_ids": [
+      28010
+     ]
+    },
+    {
+     "name": "Stanos' Pouch",
+     "db_ids": [
+      28014
+     ]
+    },
+    {
+     "name": "Tattered Parchment",
+     "db_ids": [
+      28055
+     ]
+    },
+    {
+     "name": "Translated Parchment",
+     "db_ids": [
+      18961,
+      28015
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Guise of the Coercer",
+     "db_ids": [
+      2475
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Book of Souls",
+    "Stanos' Pouch"
+   ],
+   "scripts": [
+    {
+     "path": "highpass/Stanos_Herkanor.lua",
+     "npc": "Stanos Herkanor",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 28010,
+         "name": "Stained Parchment Top",
+         "qty": 1
+        },
+        {
+         "id": 28011,
+         "name": "Stained Parchment Bottom",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28012,
+         "name": "Combined Parchment"
+        }
+       ],
+       "factions": [
+        {
+         "id": 332,
+         "name": "Highpass Guards",
+         "value": 5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 10
+        },
+        {
+         "id": 331,
+         "name": "Merchants of Highpass",
+         "value": 5
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": 5
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 5
+        }
+       ],
+       "exp": 500,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 62,
+       "requires": [
+        {
+         "id": 18961,
+         "name": "Translated Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28057,
+         "name": "Sealed Box"
+        }
+       ],
+       "factions": [
+        {
+         "id": 332,
+         "name": "Highpass Guards",
+         "value": 5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 10
+        },
+        {
+         "id": 331,
+         "name": "Merchants of Highpass",
+         "value": 5
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": 5
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 5
+        }
+       ],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kithicor/#General_V-ghera.pl",
+     "npc": "General V-ghera",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 28058,
+         "name": "Head of Stanos",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2475,
+         "name": "Guise of the Coercer"
+        }
+       ],
+       "factions": [
+        {
+         "id": 420,
+         "name": "Fallen of Bloody Kithicor",
+         "value": 20
+        }
+       ],
+       "exp": 500000,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "lakerathe/Eldreth.pl",
+     "npc": "Eldreth",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13087,
+         "name": "Bottle of Milk",
+         "qty": 2
+        },
+        {
+         "id": 28012,
+         "name": "Combined Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28053,
+         "name": "Scribbled Parchment"
+        }
+       ],
+       "factions": [
+        {
+         "id": 342,
+         "name": "Order of Three",
+         "value": 20
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 296,
+         "name": "Opal Darkbriar",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "requires_coin": {
+        "platinum": 100
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "steamfont/Yendar_Starpyre.pl",
+     "npc": "Yendar Starpyre",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 28053,
+         "name": "Scribbled Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 28055,
+         "name": "Tattered Parchment"
+        }
+       ],
+       "factions": [],
+       "exp": 50000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux."
+   }
+  },
+  {
+   "id": "wiki:The_Orc_Impaler",
+   "bucket": "WIKI_ONLY",
+   "title": "The Orc Impaler",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_has_other_handins"
+   },
+   "wiki_page": "The_Orc_Impaler",
+   "wiki_revision": 313811,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "lfaydark"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 35,
+   "min_level_text": "35",
+   "classes": "Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bryn Fynndel",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ghoul boss",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Glidara Myllar",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "also_spelled": [
+      "Glidara"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Morin Shadowbane",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Shadowman Leader",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lfaydark"
+     ],
+     "wiki_zones": [
+      "lfaydark"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Ghoul Boss' Log Book",
+     "db_ids": [
+      20637
+     ]
+    },
+    {
+     "name": "Orders for Bryn",
+     "db_ids": [
+      20639
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Glidara's Ring",
+     "db_ids": [
+      20640
+     ]
+    },
+    {
+     "name": "Orc Impaler",
+     "db_ids": [
+      7330
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Shadowed Code Book",
+     "db_ids": [
+      20636
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "kithicor/Morin_Shadowbane.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": 0.03
+    },
+    {
+     "script": "lfaydark/Bryn_Fynndel.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wolfskin_Gloves_Quest",
+   "bucket": "MATCHED",
+   "title": "Wolfskin Gloves Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Wolfskin_Gloves_Quest",
+   "wiki_revision": 22128,
+   "start_zones": [
+    "kithicor"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Black Wolf",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "feerrott",
+      "gfaydark",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "qey2hh1"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Ged Twigborn",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "kithicor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A shadow wolf",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "feerrott",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "qey2hh1",
+      "southkarana"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Wolfskin Gloves",
+     "db_ids": [
+      2313
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "kithicor/Ged_Twigborn.pl",
+     "npc": "Ged Twigborn",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 13755,
+         "name": "High Quality Wolf Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2313,
+         "name": "Wolfskin Gloves"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 13
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold."
+   }
+  },
+  {
+   "id": "repo:kithicor/#Adjuntant_D-kan",
+   "bucket": "REPO_ONLY",
+   "title": "Adjuntant D-kan (kithicor)",
+   "script": "kithicor/#Adjuntant_D-kan.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 30,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "unique_spawn",
+       "npc_id": 20252
+      },
+      {
+       "call": "signalwith",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "An older copy with a misspelled name that never loads. The Sealed Box step of wiki:Rogue_Epic_Quest at this NPC runs from #Adjutant_D-kan.pl and works, so this file can be deleted."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#Advisor_C-zatl",
+   "bucket": "REPO_ONLY",
+   "title": "Advisor C-zatl (kithicor)",
+   "script": "kithicor/#Advisor_C-zatl.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Advisor_C`Zatl",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 20055,
+     "name": "#Advisor_C`zatl",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 500,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#Brigadier_G-tav",
+   "bucket": "REPO_ONLY",
+   "title": "Brigadier G-tav (kithicor)",
+   "script": "kithicor/#Brigadier_G-tav.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Brigadier_G`tav",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 20061,
+     "name": "#Brigadier_G`tav",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 500,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#Ioltos_V-ghera",
+   "bucket": "REPO_ONLY",
+   "title": "Ioltos V-ghera (kithicor)",
+   "script": "kithicor/#Ioltos_V-ghera.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Ioltos_V`ghera",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 20062,
+     "name": "#Ioltos_V`ghera",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 500,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#Tasi_V-ghera",
+   "bucket": "REPO_ONLY",
+   "title": "Tasi V-ghera (kithicor)",
+   "script": "kithicor/#Tasi_V-ghera.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Tasi_V`ghera",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 20063,
+     "name": "#Tasi_V`ghera",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 500,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/#War_Priestess_T-zan",
+   "bucket": "REPO_ONLY",
+   "title": "War Priestess T-zan (kithicor)",
+   "script": "kithicor/#War_Priestess_T-zan.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "War_Priestess_T`zan",
+   "wiki_npc_page_quests": [
+    "Rogue_Epic_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 20064,
+     "name": "#War_Priestess_T`zan",
+     "level": 59,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 9,
+     "requires": [
+      {
+       "id": 28057,
+       "name": "Sealed Box",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 500,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 20252
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works."
+   },
+   "chain_links": [
+    {
+     "item_id": 28057,
+     "from": "highpass/Stanos_Herkanor.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:kithicor/player",
+   "bucket": "REPO_ONLY",
+   "title": "player (kithicor)",
+   "script": "kithicor/player.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Player-side half of two Halloween tasks (212 and 213); it never fires because the tasks, their targets and the quest giver are not in the database."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Brell_Serilis_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Bug_Collection",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "misty"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Call_of_Flame_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "kithicor/Kithicor.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Cleric_Supplies",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Collect_Drops_of_Shadow",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "mistmoore"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kithicor/Giz_X-Tin.pl",
+    "kithicor/Teir-Dal_Reaver.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kithicor/Giz_X-Tin.pl",
+    "kithicor/Teir-Dal_Reaver.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kithicor/#Adjutant_D-kan.pl",
+    "kithicor/#Coercer_Q-ioul.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "kithicor/#Adjuntant_D-kan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Adjuntant D-kan",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 7,
+    "quest::signalwith": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#Adjutant_D-kan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Adjutant D-kan",
+   "npcs": [
+    {
+     "id": 20065,
+     "name": "#Adjutant_D`kan",
+     "level": 53,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/#Advisor_C-zatl.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Advisor C-zatl",
+   "npcs": [
+    {
+     "id": 20055,
+     "name": "#Advisor_C`zatl",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#Brigadier_G-tav.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Brigadier G-tav",
+   "npcs": [
+    {
+     "id": 20061,
+     "name": "#Brigadier_G`tav",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#Coercer_Q-ioul.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Coercer Q-ioul",
+   "npcs": [
+    {
+     "id": 20054,
+     "name": "#Coercer_Q`ioul",
+     "level": 58,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/#Eenot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Eenot",
+   "npcs": [
+    {
+     "id": 20253,
+     "name": "#Eenot",
+     "level": 18,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Grim's_Tiger_Revenge"
+   ]
+  },
+  {
+   "path": "kithicor/#General_V-ghera.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "General V-ghera",
+   "npcs": [
+    {
+     "id": 20252,
+     "name": "#General_V`ghera",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 32
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Stanos"
+   ],
+   "refs": {
+    "faction_ids": [
+     420
+    ],
+    "item_ids": [
+     2475,
+     28058
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::say": 2,
+    "quest::shout": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Stanos'_Head"
+   ]
+  },
+  {
+   "path": "kithicor/#Ioltos_V-ghera.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ioltos V-ghera",
+   "npcs": [
+    {
+     "id": 20062,
+     "name": "#Ioltos_V`ghera",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#Tasi_V-ghera.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Tasi V-ghera",
+   "npcs": [
+    {
+     "id": 20063,
+     "name": "#Tasi_V`ghera",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#Translocator_Salsera.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Translocator Salsera",
+   "npcs": [
+    {
+     "id": 20251,
+     "name": "#Translocator_Salsera",
+     "level": 70,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "highkeep"
+   ],
+   "refs": {
+    "zone_ids": [
+     6
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::saylink": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/#War_Priestess_T-zan.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "War Priestess T-zan",
+   "npcs": [
+    {
+     "id": 20064,
+     "name": "#War_Priestess_T`zan",
+     "level": 59,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28057
+    ],
+    "npc_ids": [
+     20252
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/Brollus_Hoost.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Brollus Hoost",
+   "npcs": [
+    {
+     "id": 20191,
+     "name": "Brollus_Hoost",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "battle staff",
+    "hail",
+    "tallus holton"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/Eenot.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Eenot",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::shout": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/Gandari.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Gandari",
+   "npcs": [
+    {
+     "id": 20085,
+     "name": "Gandari",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "bracers",
+    "hail",
+    "helm",
+    "ivy armor",
+    "sleeve",
+    "tunic"
+   ],
+   "refs": {
+    "faction_ids": [
+     269,
+     272,
+     302,
+     324
+    ],
+    "item_ids": [
+     3181,
+     3184,
+     3188,
+     3189,
+     10032,
+     10033,
+     10034,
+     10035,
+     10546,
+     10548,
+     10566,
+     10567,
+     10568,
+     10569,
+     10570,
+     10571
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 4,
+    "quest::exp": 4,
+    "quest::faction": 16,
+    "quest::say": 10,
+    "quest::summonitem": 4
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ivy_Etched_Armor_Quests"
+   ]
+  },
+  {
+   "path": "kithicor/Ged_Twigborn.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Ged Twigborn",
+   "npcs": [
+    {
+     "id": 20081,
+     "name": "Ged_Twigborn",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "bear",
+    "clothes",
+    "gloves",
+    "hail",
+    "rat",
+    "wolf"
+   ],
+   "refs": {
+    "item_ids": [
+     2313,
+     2314,
+     2315,
+     13054,
+     13752,
+     13755,
+     13766
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 4,
+    "quest::say": 7,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bearskin_Gloves_Quest",
+    "Lionskin_Gloves_Quest",
+    "Ratskin_Gloves_Quest",
+    "Wolfskin_Gloves_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/Giz_X-Tin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Giz X-Tin",
+   "npcs": [
+    {
+     "id": 20058,
+     "name": "Giz_X`Tin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     20446,
+     20447
+    ],
+    "npc_ids": [
+     20190
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/Grim_Oakfist.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Grim Oakfist",
+   "npcs": [
+    {
+     "id": 20220,
+     "name": "Grim_Oakfist",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 33
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 57
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 77
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "fellow monk",
+    "mission in the woods",
+    "treant fists"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     309,
+     361
+    ],
+    "grid_ids": [
+     137,
+     138,
+     139
+    ],
+    "item_ids": [
+     12341,
+     12342,
+     12343,
+     12367
+    ],
+    "npc_ids": [
+     20253,
+     20254,
+     20255
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 3,
+    "quest::say": 8,
+    "quest::summonitem": 1,
+    "quest::unique_spawn": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Grim's_Tiger_Revenge"
+   ]
+  },
+  {
+   "path": "kithicor/Kithicor.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kithicor",
+   "npcs": [
+    {
+     "id": 20074,
+     "name": "Kithicor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     269,
+     272,
+     302,
+     324
+    ],
+    "item_ids": [
+     20877,
+     20878
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::faction": 4,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Call_of_Flame_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/Leaf_Falldim.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Leaf Falldim",
+   "npcs": [
+    {
+     "id": 20066,
+     "name": "Leaf_Falldim",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Hail",
+    "bow of kithicor",
+    "earn the ivy etched boots",
+    "ivy etched leggings",
+    "maldyn greenburn",
+    "retrieve the bow",
+    "small item"
+   ],
+   "refs": {
+    "faction_ids": [
+     269,
+     272,
+     302,
+     324
+    ],
+    "item_ids": [
+     3190,
+     3191,
+     3192,
+     10059,
+     12305,
+     12306,
+     12320,
+     12321,
+     12328
+    ]
+   },
+   "api_calls": {
+    "plugin::returnUnusedItems": 1,
+    "plugin::takeItems": 2,
+    "plugin::takeItemsCoin": 1,
+    "quest::exp": 3,
+    "quest::faction": 12,
+    "quest::say": 10,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ivy_Etched_Armor_Quests"
+   ]
+  },
+  {
+   "path": "kithicor/Morin_Shadowbane.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Morin Shadowbane",
+   "npcs": [
+    {
+     "id": 20071,
+     "name": "Morin_Shadowbane",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "acquire some information",
+    "another service",
+    "darkness",
+    "fine weapons",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     5405,
+     5422,
+     16548
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": [
+    "Morin's_Sword"
+   ]
+  },
+  {
+   "path": "kithicor/Teir-Dal_Reaver.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Teir-Dal Reaver",
+   "npcs": [
+    {
+     "id": 20190,
+     "name": "Teir`Dal_Reaver",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "kithicor/a_bixie.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a bixie",
+   "npcs": [
+    {
+     "id": 20015,
+     "name": "a_bixie",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_bixie_drone.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a bixie drone",
+   "npcs": [
+    {
+     "id": 20004,
+     "name": "a_bixie_drone",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_black_cat.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a black cat",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::RandomRoam": 2,
+    "quest::settimer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_darkweed_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a darkweed snake",
+   "npcs": [
+    {
+     "id": 20017,
+     "name": "a_darkweed_snake",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 20035,
+     "name": "a_darkweed_snake",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_fallen_werewolf.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "a fallen werewolf",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    },
+    {
+     "event": "EVENT_CAST_ON",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::SetAnim": 1,
+    "quest::depop": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_moss_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a moss snake",
+   "npcs": [
+    {
+     "id": 20039,
+     "name": "a_moss_snake",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_teir-dal_assassin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a teir-dal assassin",
+   "npcs": [
+    {
+     "id": 20056,
+     "name": "a_teir`dal_assassin",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/a_tree_snake.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a tree snake",
+   "npcs": [
+    {
+     "id": 20006,
+     "name": "a_tree_snake",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 20027,
+     "name": "a_tree_snake",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 20030,
+     "name": "a_tree_snake",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/player.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TASK_STAGE_COMPLETE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     420
+    ],
+    "item_ids": [
+     87319
+    ]
+   },
+   "api_calls": {
+    "quest::faction": 1,
+    "quest::setglobal": 1,
+    "quest::summonitem": 1,
+    "quest::updatetaskactivity": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/skeleton_trooper.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "skeleton trooper",
+   "npcs": [
+    {
+     "id": 20125,
+     "name": "skeleton_trooper",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::RandomRoam": 2,
+    "quest::settimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kithicor/zombie_trooper.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "zombie trooper",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "plugin::RandomRoam": 2,
+    "quest::settimer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  }
+ ]
+}

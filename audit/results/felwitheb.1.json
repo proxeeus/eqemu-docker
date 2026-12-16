@@ -1,0 +1,357 @@
+{
+ "zone": "felwitheb",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:felwitheb/Elishia_Leafrunner",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:jaggedpine"
+   ],
+   "summary": "Later era: the letter errand between Elishia and her grandson in Jaggedpine Forest. It can't be started, since this client has no files for jaggedpine. Remove the script.",
+   "verified": [
+    "Elishia_Leafrunner (npc 62017) spawns: spawn2 13328",
+    "Letter to Elishia 8969 comes only from jaggedpine/#Jeremy_Leafrunner.pl:16",
+    "#Jeremy_Leafrunner (npc 181202) never spawns: spawn2 20685 is in jaggedpine",
+    "Her hand-in itself works and returns wrong items: Elishia_Leafrunner.lua:10-18"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and it can't be started or finished: Jeremy gives the first letter and takes the reply, and he stands in jaggedpine.",
+     "cites": [
+      "items:8969",
+      "npc_types:181202",
+      "content/quests/jaggedpine/#Jeremy_Leafrunner.pl:16"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Anyone who says 'letter back to him' gets Letter to Jeremy 8970, without the first letter. Nobody in reach takes it.",
+     "cites": [
+      "content/quests/felwitheb/Elishia_Leafrunner.lua:2",
+      "items:8970"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script, or leave it: it does no harm.",
+     "file": "content/quests/felwitheb/Elishia_Leafrunner.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwitheb/Kinool_Goldsinger",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The high elf enchanter's guild summons works from start to finish. The wiki lists 'Guild Summons - Enchanter' for Felwithe but has no page for it.",
+   "verified": [
+    "Kinool_Goldsinger (npc 62020) spawns: spawn2 13331",
+    "Enrollment Letter 18778: starting item 109 for high elf enchanters in zone 62; its text (books FELEncGM01) names Kinool",
+    "start_zones 285-289 put high elf enchanters in zone 62 beside him",
+    "18778 -> Torn Training Robe 13593, 100 exp, factions 275, 279, 246 up and 239 down: Kinool_Goldsinger.lua:40-48",
+    "Robe 13593: AC 2, WIZ MAG ENC, HIE, as on its wiki page",
+    "Wrong items are returned: line 55"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons page lists this quest without a page of its own.",
+     "cites": [
+      "wiki:Guild_Summons"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His welcome sends new players to Yuin Starchaser, whom the wiki marks 'not classic'. Cut that sentence if Yuin is removed.",
+     "cites": [
+      "content/quests/felwitheb/Kinool_Goldsinger.lua:41",
+      "wiki:Yuin_Starchaser"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Bat_Wings",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked.",
+   "verified": [
+    "Niola_Impholder (npc 62021) spawns: spawn2 13332",
+    "'hail' -> 'fetch' -> four Bat Wing 13068: Niola_Impholder.lua:14-17, 30",
+    "Sylvan bats in gfaydark drop 13068 (npcs 54014, 54280, 54021, 54029, 54044, 54186); merchants sell it too",
+    "Rewards 15310 (spell 310, magician 1) and 15332 (spell 332, magician 8): both within the client's spells",
+    "Factions 275, 279, 246 up, 239 down, as on the wiki",
+    "Wrong items are returned: line 54"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires indifferent or better. The script has no check and Niola doesn't attack on sight (npc_aggro 0), so apprehensive and worse players are rewarded too. The wiki's own note about hand-ins made while scowling speaks against a strict check.",
+     "cites": [
+      "content/quests/felwitheb/Niola_Impholder.lua:30",
+      "wiki:Bat_Wings",
+      "npc_types:62021"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the wings only at indifferent or better (line 30). Otherwise line 54 hands them back.",
+     "file": "content/quests/felwitheb/Niola_Impholder.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 5 and item_lib.check_turn_in(e.trade, {item1 = 13068,item2 = 13068,item3 = 13068,item4 = 13068})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwitheb/Niola_Impholder",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The high elf magician's guild summons works from start to finish. The wiki lists 'Guild Summons - Magician' for Felwithe but has no page for it.",
+   "verified": [
+    "Niola_Impholder (npc 62021) spawns: spawn2 13332",
+    "Enrollment Letter 18777: starting item 108 for high elf magicians in zone 62; its text (books FELMagGM01) names Niola",
+    "start_zones 280-284 put high elf magicians in zone 62 beside her",
+    "18777 -> Faded Training Robe 13592, 100 exp, factions 275, 279, 246 up and 239 down: Niola_Impholder.lua:39-47",
+    "Robe 13592: AC 2, WIZ MAG ENC, HIE",
+    "Wrong items are returned: line 54"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons page lists this quest without a page of its own.",
+     "cites": [
+      "wiki:Guild_Summons"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Her welcome sends new players to Yuin Starchaser, whom the wiki marks 'not classic'. Cut that sentence if Yuin is removed.",
+     "cites": [
+      "content/quests/felwitheb/Niola_Impholder.lua:40",
+      "wiki:Yuin_Starchaser"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Black_Wolf_Skin_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked.",
+   "verified": [
+    "Tarker_Blazetoss (npc 62019) spawns: spawn2 13330",
+    "'hail' -> 'perform a task' -> Black Wolf Skin 13758: Tarker_Blazetoss.lua:14-17, 39",
+    "a_black_wolf (npc 54011) spawns in gfaydark (spawn2 13770) and drops 13758 at 14% (lootdrop 12355)",
+    "Rusty Dagger 7007, Bandages 13009 and Worn Great Staff 6012 match the wiki",
+    "Factions 275, 279, 246 up, 239 down, as on the wiki",
+    "Wrong and extra items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The ring is Simple Copper Ring 58094 (no-drop, magic, worth nothing) instead of Copper Band 10004.",
+     "cites": [
+      "content/quests/felwitheb/Tarker_Blazetoss.lua:41",
+      "items:58094",
+      "items:10004",
+      "wiki:Black_Wolf_Skin_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better. The script has no check and Tarker doesn't attack on sight (npc_aggro 0), so anyone is rewarded.",
+     "cites": [
+      "content/quests/felwitheb/Tarker_Blazetoss.lua:39",
+      "wiki:Black_Wolf_Skin_Quest",
+      "npc_types:62019"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The scroll is 59964, a second copy of Spell: Numbing Cold that only Tarker gives. Merchants sell 15374. Both teach spell 374.",
+     "cites": [
+      "content/quests/felwitheb/Tarker_Blazetoss.lua:41",
+      "items:59964",
+      "items:15374"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Copper Band 10004 and the normal scroll 15374 (line 41).",
+     "file": "content/quests/felwitheb/Tarker_Blazetoss.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(7007,13009,10004,15374,6012));"
+    },
+    {
+     "text": "Accept the skin only at amiable or better (line 39). Otherwise line 49 hands it back.",
+     "file": "content/quests/felwitheb/Tarker_Blazetoss.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13758})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_The_Amethyst_Palace",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The high elf wizard's guild summons works from start to finish; only the robe's name differs from the wiki.",
+   "verified": [
+    "Tarker_Blazetoss (npc 62019) spawns: spawn2 13330",
+    "Enrollment Letter 18779: starting item 110 for high elf wizards in zone 62; its text (books FELWizGM01) names Tarker",
+    "start_zones 274-279 put high elf wizards in zone 62 beside him",
+    "18779 -> Singed Training Robe 13594, 100 exp, factions 275, 279, 246 up and 239 down: Tarker_Blazetoss.lua:30-38",
+    "Wrong items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki gives Faded Blue Robe* (13542), but its own item page calls that the Order of Three robe. The script gives Singed Training Robe* 13594, 'Keepers of the Art Robe', with the same AC, weight and classes.",
+     "cites": [
+      "wiki:Guild_Summons_-_The_Amethyst_Palace",
+      "wiki:Faded_Blue_Robe*",
+      "items:13594",
+      "items:13542"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His welcome adds a part the wiki lacks, about Yuin Starchaser, whom the wiki marks 'not classic', and [trades]. Cut the sentence about Yuin if he is removed.",
+     "cites": [
+      "content/quests/felwitheb/Tarker_Blazetoss.lua:31",
+      "wiki:Yuin_Starchaser"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:felwitheb/Yuin_Starchaser",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Later era: Art Keeper newbie armor and the Art Keepers Initiate Staff. Both work in full, but the wiki marks the NPC \"not classic\". Remove it.",
+   "verified": [
+    "Yuin_Starchaser (npc 62036) spawns: spawn2 13347",
+    "All seven patterns match recipes 8854-8860 in Curing Kit 17125, with the counts he names",
+    "Parts can be had: pollens 20290-20292 and scales 20269-20271 in gfaydark, Woven Spider Silk 9914, Silk Thread 16486 from recipe 5926",
+    "Spell book 20293 drops at 92% from an_orc_thaumaturgist (npc 58043, spawn2 117) -> rough staff 20296: Yuin_Starchaser.lua:40",
+    "20296 + 20271 + 20274 (arboreans in gfaydark) -> staff 20332: line 50",
+    "Wrong items are returned: line 60"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks this NPC 'not classic' and says he was removed from its server.",
+     "cites": [
+      "wiki:Yuin_Starchaser"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take him out of the world, and cut the sentence about him from the guild masters' welcomes (Kinool_Goldsinger.lua:41, Niola_Impholder.lua:40, Tarker_Blazetoss.lua:31).",
+     "sql": "DELETE FROM spawn2 WHERE id = 13347;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bard_Mail",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:felwithea",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer.",
+   "verified": [
+    "Tacar_Tissleplay (npc 61069) spawns: spawn2 13305 in felwithea; the wiki's 'Tascar' is a misspelling",
+    "'deliver to kelethin' -> letter 18161: Tacar_Tissleplay.lua:20-22",
+    "Jakum_Webdancer (npc 54181, spawn2 13905) takes 18161: 3-6 gp, 50 exp: Jakum_Webdancer.pl:14-16",
+    "Travis_Two_Tone (npc 25042, spawn2 11316): 'deliver to Freeport' -> letter 18158: Travis_Two_Tone.pl:21-23",
+    "Felisity_Starbright (npc 8102, spawn2 13451) takes 18158: 6-9 gp, 80 exp: Felisity_Starbright.lua:10-18",
+    "Factions 284, 281, 262 up and 304, 285 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Felwithe: Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'deliver' and 'Kelethin' alone do nothing, and 'I will deliver mail to Kelethin' hits the 'mail' branch first. Only the exact words 'deliver to Kelethin' work, and he never says them.",
+     "cites": [
+      "content/quests/felwithea/Tacar_Tissleplay.lua:16",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:19",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:20"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Nektulos: Travis ignores his own keywords [interested], [mail], [deliver] and [Freeport]. Only 'what mail', 'I am interested' and 'deliver to Freeport' work.",
+     "cites": [
+      "content/quests/nektulos/Travis_Two_Tone.pl:13",
+      "content/quests/nektulos/Travis_Two_Tone.pl:17",
+      "content/quests/nektulos/Travis_Two_Tone.pl:21"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki pays 1-16 gp at random and gives +5/+1/-1 faction. Jakum pays 3-6 gp and gives +10/-30.",
+     "cites": [
+      "content/quests/gfaydark/Jakum_Webdancer.pl:16",
+      "wiki:Bard_Mail"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Tacar: put this branch right after 'hail', before 'mail', and remove the old one (lines 20-22).",
+     "file": "content/quests/felwithea/Tacar_Tissleplay.lua",
+     "code": "elseif(e.message:findi(\"deliver\") or e.message:findi(\"kelethin\")) then\n\te.self:Say(\"Take this letter to Jakum Webdancer in Kelethin.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18161);"
+    },
+    {
+     "text": "Travis: replace the body of EVENT_SAY (lines 9-24).",
+     "file": "content/quests/nektulos/Travis_Two_Tone.pl",
+     "code": "if($text=~/hail/i){\n\tquest::say(\"Hail, $name - Are you [interested] in helping the League of Antonican Bards by delivering some [mail]?\");\n}\nelsif($text=~/deliver|freeport/i){\n\tquest::say(\"Take this letter to Felisity Starbright in Freeport.  You can find her at the bard guild hall.  I am sure she will compensate you for your troubles.\");\n\tquest::summonitem(18158);\n}\nelsif($text=~/interested/i){\n\tquest::say(\"I have messages that need to go to - well, right now I have one that needs to go to Freeport.  Will you [deliver] mail to [Freeport] for me?\");\n}\nelsif($text=~/mail/i){\n\tquest::say(\"The League of Antonican Bards has a courier system made up of travelers and adventurers.  We pay good gold to anyone who will take messages from bards such as myself to one of our more central offices.  Are you [interested]?\");\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

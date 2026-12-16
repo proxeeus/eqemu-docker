@@ -1,0 +1,259 @@
+{"zone": "akanon", "part": 3,
+ "quests": [
+  {"id": "wiki:Going_Postal", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:gfaydark", "CROSS_ZONE:butcher", "CROSS_ZONE:erudnext", "CROSS_ZONE:qeynos", "CROSS_ZONE:feerrott", "CROSS_ZONE:freportn", "CROSS_ZONE:felwithea", "CROSS_ZONE:highkeep", "CROSS_ZONE:halas", "CROSS_ZONE:innothule", "CROSS_ZONE:kaladima", "CROSS_ZONE:nektulos", "CROSS_ZONE:rivervale", "CROSS_ZONE:qrg", "CROSS_ZONE:qey2hh1"],
+   "summary": "13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair.",
+   "verified": [
+    "All 19 bards spawn at chance 100, e.g. Lyra_Lyrestringer (npc 55155, spawn2 15582) and Jakum_Webdancer (npc 54181, spawn2 13905)",
+    "Ak'Anon: 'kelethin' gives 18163 (Lyra_Lyrestringer.lua:11-13); Jakum takes it and pays 6-9 gp, 80 exp and factions (Jakum_Webdancer.pl:25)",
+    "Also work: Felwithe 18161, Kaladim 18162, Feerrott 18157, Nektulos 18158, Innothule to Freeport 18155, Halas 18153, Surefall and West Karana 18150",
+    "Also work: Freeport to Kelethin 18167, to High Keep 18156, to Qeynos 18165; Qeynos to High Keep 18152",
+    "items.check_turn_in compares one id per slot, so (18150 or 18151) is just 18150 (content/lua_modules/items.lua)",
+    "Factions 284, 281, 262 up and 304, 285 down as on the wiki; only the amounts differ"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Erudin, High Keep and Innothule to Qeynos: Tralyn tests (18150 or 18151) and (18153 or 18154), which in Lua are just 18150 and 18153. The letters from Ticar (18151), Lislia and Dark Deathsinger (18154) are handed back.", "cites": ["content/quests/qeynos/Tralyn_Marsinger.lua:13", "content/quests/qeynos/Tralyn_Marsinger.lua:24", "content/quests/erudnext/Ticar_Lorestring.lua:10", "content/quests/highkeep/Lislia_Goldtune.lua:11", "content/quests/innothule/Dark_Deathsinger.lua:20"]},
+    {"category": "Script", "severity": "degrades", "text": "Kelethin, High Keep and Rivervale to Freeport: Ton Twostring only accepts the pouches 18164 and 18166 together. A single delivery is handed back. A player who brings Idia's pouch 18166 and one 18164 from Lislia or Silna in the same trade is paid once, but nothing says so.", "cites": ["content/quests/freportn/Ton_Twostring.lua:23", "content/quests/gfaydark/Idia.pl:27", "content/quests/highkeep/Lislia_Goldtune.lua:8", "content/quests/rivervale/Silna_Songsmith.lua:18"]},
+    {"category": "Script", "severity": "blocks", "text": "Butcherblock to Kelethin: Siltria Marwind has no dialogue and never gives her letter 18160, though Jakum accepts it.", "cites": ["content/quests/butcher/Siltria_Marwind.lua:1", "content/quests/gfaydark/Jakum_Webdancer.pl:25", "items:18160"]},
+    {"category": "Script", "severity": "degrades", "text": "Rivervale: Silna gives the pouch 18164 for Ton. On the wiki this letter goes to Felisity Starbright, who accepts 18159, a letter nobody gives.", "cites": ["content/quests/rivervale/Silna_Songsmith.lua:18", "content/quests/freportn/Felisity_Starbright.lua:20", "wiki:Going_Postal"]},
+    {"category": "Script", "severity": "degrades", "text": "Qeynos to Freeport is missing: Eve offers Highpass only.", "cites": ["content/quests/qeynos/Eve_Marsinger.lua:5", "wiki:Going_Postal"]},
+    {"category": "Script", "severity": "degrades", "text": "The obvious answer to '[deliver] mail to [Kelethin]' fails. 'I will deliver mail to Kelethin' hits the 'mail' branch first at Lyra, Eve and most Lua bards, and the others want the exact words 'deliver to <city>', which no text shows.", "cites": ["content/quests/akanon/Lyra_Lyrestringer.lua:7", "content/quests/qeynos/Eve_Marsinger.lua:8", "content/quests/erudnext/Ticar_Lorestring.lua:8", "content/quests/kaladima/Kilam_Oresinger.pl:18"]},
+    {"category": "Script", "severity": "degrades", "text": "Lislia only answers the full sentence 'I am interested in delivering mail'; her own keywords [interested] and [mail] do nothing.", "cites": ["content/quests/highkeep/Lislia_Goldtune.lua:4"]},
+    {"category": "Script", "severity": "degrades", "text": "Dark Deathsinger offers Highpass or Freeport, but the script answers Qeynos or Freeport, as the wiki has it.", "cites": ["content/quests/innothule/Dark_Deathsinger.lua:15", "content/quests/innothule/Dark_Deathsinger.lua:18"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki sends the High Keep and Innothule mail for Qeynos to Eve; the scripts send it to Tralyn, next to her.", "cites": ["wiki:Going_Postal", "content/quests/highkeep/Lislia_Goldtune.lua:10"]}
+   ],
+   "fixes": [
+    {"text": "Tralyn: test each letter on its own. Line 13 as below; line 24 the same way with 18153 and 18154.", "file": "content/quests/qeynos/Tralyn_Marsinger.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18150}) or item_lib.check_turn_in(e.trade, {item1 = 18151})) then"},
+    {"text": "Ton: accept either pouch (line 23).", "file": "content/quests/freportn/Ton_Twostring.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18164}) or item_lib.check_turn_in(e.trade, {item1 = 18166})) then"},
+    {"text": "Siltria: add the dialogue the other bards use, and her letter 18160.", "file": "content/quests/butcher/Siltria_Marwind.lua", "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hail, \" .. e.other:GetName() .. \" - Are you [interested] in helping the League of Antonican Bards by delivering some [mail]?\");\n\telseif(e.message:findi(\"deliver.*kelethin\")) then\n\t\te.self:Say(\"Take this letter to Jakum Webdancer in Kelethin. You can find him at the bard guild hall. I am sure he will compensate you for your troubles.\");\n\t\te.other:SummonItem(18160);\n\telseif(e.message:findi(\"interested\")) then\n\t\te.self:Say(\"I have messages that need to go to - well, right now I have one that needs to go to Kelethin. Will you [deliver] mail to [Kelethin] for me?\");\n\telseif(e.message:findi(\"mail\")) then\n\t\te.self:Say(\"The League of Antonican Bards has a courier system made up of travelers and adventurers. We pay good gold to anyone who will take messages from bards such as myself to one of our more central offices. Are you [interested]?\");\n\tend\nend"},
+    {"text": "Silna: give the letter for Felisity (lines 17-18).", "file": "content/quests/rivervale/Silna_Songsmith.lua", "code": "e.self:Say(\"Take this letter to Felisity Starbright in Freeport. You can find her at the bard guild hall. I am sure she will compensate you for your troubles.\");\ne.other:SummonItem(18159);"},
+    {"text": "Eve: put these branches first, before 'interested' and 'mail', remove the old 'deliver' branch, and add Freeport to her offer on line 5. Which letter she used for Freeport is unknown; Felisity accepts 18155, 18157, 18158 and 18159.", "file": "content/quests/qeynos/Eve_Marsinger.lua", "code": "elseif(e.message:findi(\"deliver.*freeport\")) then\n\te.self:Say(\"Take this letter to Felisity Starbright in Freeport. You can find her at the bard guild hall. I am sure she will compensate you for your troubles.\");\n\te.other:SummonItem(18155);\nelseif(e.message:findi(\"deliver\")) then\n\te.self:Say(\"Take this pouch to Lislia Goldtune in Highpass. You can find her at the entrance to HighKeep. I am sure she will compensate you for your troubles.\");\n\te.other:SummonItem(18152);"},
+    {"text": "Every bard: move the delivery branch above the 'mail' branch and let words stand between 'deliver' and the city. Lua as below; in the Perl files use /deliver.*kelethin/i and the like.", "file": "content/quests/akanon/Lyra_Lyrestringer.lua", "code": "elseif(e.message:findi(\"deliver.*kelethin\")) then"},
+    {"text": "Lislia: answer her own keywords (line 4), after the two delivery branches.", "file": "content/quests/highkeep/Lislia_Goldtune.lua", "code": "elseif(e.message:findi(\"interested\") or e.message:findi(\"mail\")) then"},
+    {"text": "Dark Deathsinger: offer the cities the script serves (line 15).", "file": "content/quests/innothule/Dark_Deathsinger.lua", "code": "e.self:Say(\"I have messages that need to go to Qeynos and to Freeport.  Will you [deliver] mail to [Qeynos] or [Freeport] for me?\");"}
+   ]},
+
+  {"id": "wiki:Rusted_Black_Boxes", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:steamfont"],
+   "summary": "Works: two rusted blackboxes give coin, experience and the wiki's factions.",
+   "verified": [
+    "Manik_Compolten (npc 55118) spawns: spawn2 15560, chance 100",
+    "'experienced fighter' gives the task: Manik_Compolten.lua:9",
+    "Rusted Blackbox 13208 drops at 88% from rogue_clockwork (npcs 56009, 56015, 56026) in steamfont and is not lore",
+    "2x 13208 -> coin, 1000 exp, factions 255, 333, 288 up and 1604, 238 down: lines 24-33",
+    "Other items are returned: line 56"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Pays 2pp 1gp 3sp 1cp; the wiki says 1-2 gp, 3 sp, 1 cp. GiveCash's fourth argument is platinum.", "cites": ["content/quests/akanon/Manik_Compolten.lua:27", "wiki:Rusted_Black_Boxes"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "No faction check. The wiki's notes contradict each other on the level needed, so none can be set from them.", "cites": ["content/quests/akanon/Manik_Compolten.lua:24", "wiki:Rusted_Black_Boxes"]}
+   ],
+   "fixes": [
+    {"text": "Pay what the wiki lists.", "file": "content/quests/akanon/Manik_Compolten.lua", "code": "e.other:GiveCash(1,3,math.random(1,2),0);"}
+   ]},
+
+  {"id": "repo:akanon/Mimtia_Zethkog", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont"],
+   "summary": "Plague Knight armor for gnome shadowknights: works for all seven pieces; the wiki has no page for it.",
+   "verified": [
+    "Mimtia_Zethkog (npc 55024) spawns: spawn2 42907, chance 100",
+    "Parchment 10987 comes from Garret_Zethkog.lua:20 ('defend ourselves')",
+    "10987 -> Mail Assembly Kit 17124 (8 slots): Mimtia_Zethkog.lua:37-39; her text names all seven pieces",
+    "Molds 19631-19637 -> Crude Bronze parts 19690-19696 in a forge; Ak'Anon has a forge (object type 17)",
+    "Recipes 9734-9740 in kit 17124 match her instructions and give 11367-11373",
+    "Parts 10966-10972 drop from clockworks in steamfont and akanon; cat pelts 13783, 12084 and 12085 and bricks 19697 are obtainable",
+    "Other items are returned: line 42"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "She doesn't answer a hail.", "cites": ["content/quests/akanon/Mimtia_Zethkog.lua:3"]}
+   ],
+   "fixes": []},
+
+  {"id": "wiki:Tiny_Skeletons", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:northkarana"],
+   "summary": "Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny skeletons, so the bones don't exist.",
+   "verified": [
+    "Watchman_Dexlin (npc 13112) spawns: spawn2 9850, 50/50 with Bilbis_Briar (npc 13075)",
+    "'brave fighter' gives Empty Tin Box 17986 (4 slots) and starts the timer: Watchman_Dexlin.lua:17-20",
+    "a_tiny_skeleton is npc 13118 (L15, loottable 87532, 100% bones 12377); it has no spawn2 and no script spawns it",
+    "Recipe 9859: 4x 12377 in box 17986 -> Box Full of Tiny Bones 12376",
+    "12376 -> 12378 at Dexlin (line 27), 12378 -> Watchman Boots 12379, 4pp, exp and factions at Narron_Jenork.lua:59-68",
+    "Boots 12379 match the wiki (AC 5, STA 5, Spirit of Wolf)"
+   ],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "The script spawns npc 13120, a grizzly bear, five times. The tiny skeleton is 13118, the only source of the Very Tiny Crumpled Skeleton (12377).", "cites": ["content/quests/northkarana/Watchman_Dexlin.lua:43", "npc_types:13120", "npc_types:13118", "items:12377"]},
+    {"category": "Script", "severity": "degrades", "text": "The 'spawns' timer is never stopped: five more mobs appear every 10 seconds until Dexlin is gone.", "cites": ["content/quests/northkarana/Watchman_Dexlin.lua:20", "content/quests/northkarana/Watchman_Dexlin.lua:41"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "One spawn point has y 10351, far outside the zone (spawns there run from y -4217 to 1427). It looks like 1035.1 without its decimal point.", "cites": ["content/quests/northkarana/Watchman_Dexlin.lua:44"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki asks for amiable faction; the script has no check. Dexlin's primary faction is Miners Guild 628, not Gem Choppers.", "cites": ["content/quests/northkarana/Watchman_Dexlin.lua:17", "npc_faction:3331", "wiki:Tiny_Skeletons"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "No day cycle: when the L45 merchant Bilbis Briar wins the 50/50 roll, he stays and Dexlin can't appear until somebody kills him or the zone restarts. The wiki has one of the two appear each morning and Dexlin leave at 8 PM.", "cites": ["spawn2:9850", "spawnentry:12149/13075", "wiki:Tiny_Skeletons"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "The spawned mobs get grid 106, which has no waypoints in this zone. They should stand still anyway.", "cites": ["grid:106/13", "content/quests/northkarana/Watchman_Dexlin.lua:43"]}
+   ],
+   "fixes": [
+    {"text": "Spawn the skeletons once, with the right NPC, when the box is given. Replace lines 17-21 and delete event_timer. 1035.1 is inferred. The line for low faction is unknown.", "file": "content/quests/northkarana/Watchman_Dexlin.lua", "code": "elseif(e.message:findi(\"brave fighter\") and e.other:GetFaction(e.self) <= 4) then\n\te.self:Say(\"Very good. Take this tin box.  Fill each slot with the remains of the tiny undead, should you find them here.  I know not how many there exists, but I am sure that if I return this full tin box shall suffice.  Be quick, I have other matters to to tend to.  I shall depart when next my sun dial points to eight.\");\n\te.other:SummonItem(17986);\n\tif(not eq.get_entity_list():IsMobSpawnedByNpcTypeID(13118)) then\n\t\teq.spawn2(13118,0,0,-1839,829,18,0);\n\t\teq.spawn2(13118,0,0,-2149,1035.1,18,0);\n\t\teq.spawn2(13118,0,0,-1713,1075,17,0);\n\t\teq.spawn2(13118,0,0,-1690,363,-7,0);\n\t\teq.spawn2(13118,0,0,-2604,222,-44,0);\n\tend\nend"},
+    {"text": "Make Gem Choppers Dexlin's primary faction, so the check uses it (only he has this npc_faction row).", "sql": "UPDATE npc_faction SET primaryfaction = 255 WHERE id = 3331;"},
+    {"text": "Tie the spawn point to condition 1, which spawn events 320 and 319 switch on at hour 7 and off at hour 21 (its name says NightMobs, but it is the day one; repop on change). The server counts hours from 1, so that is 6 AM to 8 PM, the wiki's hours, and the 50/50 roll happens every morning.", "sql": "UPDATE spawn2 SET _condition = 1, cond_value = 1 WHERE id = 9850;"}
+   ]},
+
+  {"id": "repo:akanon/Narron_Jenork", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont"],
+   "summary": "Initiate Watchman armor and long sword for gnome warriors: works; the wiki has no page for it.",
+   "verified": [
+    "Narron_Jenork (npc 55117) spawns: spawn2 15559, chance 100",
+    "'ready to be tested' gives kit 17255 (10 slots); each armor keyword gives its mold 22610-22616: lines 14-45",
+    "Recipes 8365-8371 (materials in kit 17255) and 8435-8441 (forge) match his text and give 9084-9090",
+    "All components have a working source, e.g. Diloperia's Bracer 9173 drops 100% from npc 56089, bamboo 13770 from npc 56122",
+    "9111, 9112, 9113 and 9114 drop from clockworks, minotaurs and young ebon drakes in steamfont",
+    "Those four -> Initiate Watchman's Long Sword 9115 (WAR, GNM): lines 55-58",
+    "Other items are returned: line 70"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The sword hand-in gives no faction or experience, and its text is marked as made up.", "cites": ["content/quests/akanon/Narron_Jenork.lua:56"]}
+   ],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Dark_Reflection_Warrior", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting note gives the tunic, factions and experience.",
+   "verified": [
+    "Note 18759 is starting item 92 (class 1, race 12, deity 201, zone 55); its text AKAEWarGM1 is in books",
+    "Naygog_Mitope (npc 55120) spawns: spawn2 15429, chance 100",
+    "18759 -> Tin Patched Tunic* 13518, 100 exp, faction 238 up, 245, 255 and 240 down: Naygog_Mitope.lua:45-53",
+    "Item 13518 matches the wiki (AC 2, WAR CLR SHD ROG, GNM)",
+    "Other items are returned: line 55"
+   ],
+   "issues": [], "fixes": []},
+
+  {"id": "repo:akanon/Naygog_Mitope", "status": "BROKEN", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont"],
+   "summary": "The Yulcabis axe quest runs to its last step, where the smith gives the shadowknight sword instead of the warrior's battle axe.",
+   "verified": [
+    "'further instruction' names the target: Naygog_Mitope.lua:19",
+    "Yulcabis (npc 56099) spawns: spawn2 7263, chance 100, and drops his axe 10990 at 100%",
+    "10990 -> Dull Dark Reflection Axe 10995, 1000 exp, factions: lines 34-44",
+    "Recipe 10021: 10995 + Sharpening Stone 12056 in a forge -> Sharp Dark Reflection Axe 11082",
+    "Ebon Drake Scales 11086 drop from a_lesser_ebon_drake (npcs 56008, 56020) in steamfont",
+    "Clockwork_SmithXIII (npc 55021) spawns: spawn2 15448; 11082 + 11086 -> 11078: Clockwork_SmithXIII.lua:36-39",
+    "Plague Warrior Battle Axe 11077 (WAR, GNM) exists, and no script gives it"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "For the sharpened axe the smith gives 11078, the Plague Knight Short Sword (shadowknight only), though he says 'an axe for you'. The warrior's reward 11077 can't be obtained.", "cites": ["content/quests/akanon/Clockwork_SmithXIII.lua:39", "items:11078", "items:11077"]}
+   ],
+   "fixes": [
+    {"text": "In the axe branch (11082 + 11086, line 39) give the battle axe.", "file": "content/quests/akanon/Clockwork_SmithXIII.lua", "code": "e.other:SummonItem(11077); -- Plague Warrior Battle Axe"}
+   ]},
+
+  {"id": "repo:akanon/Rebbie_Romblerum", "status": "PARTIAL", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:steamfont"],
+   "summary": "Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie never mentions the coif.",
+   "verified": [
+    "Rebbie_Romblerum (npc 55023) spawns: spawn2 42904, chance 100",
+    "Parchment 10988 comes from Kaxon_Frennor.lua:18 ('serve as a rogue')",
+    "10988 -> Mail Assembly Kit 17124: Rebbie_Romblerum.lua:41-43",
+    "Keywords give patterns 19555-19561: lines 8-35",
+    "Recipes 9834-9840 in kit 17124 match her text and give 11087-11093",
+    "Clockwork parts 10959-10964 and 10976 and scales 10973-10975 drop in steamfont; silk thread 16486 is recipe 5926",
+    "Other items are returned: line 46"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Her list of pieces leaves out [plague rust coif], though the script, pattern 19555 and recipe 9840 for it exist. Nothing leads the player to it.", "cites": ["content/quests/akanon/Rebbie_Romblerum.lua:42", "content/quests/akanon/Rebbie_Romblerum.lua:32", "tradeskill_recipe:9840"]}
+   ],
+   "fixes": [
+    {"text": "Name the coif in the hand-in text: change the end of line 42.", "file": "content/quests/akanon/Rebbie_Romblerum.lua", "code": "Do you wish to craft a [plague rust coif], a [plague rust bracer], [plague rust gloves], [plague rust boots], [plague rust sleeves], [plague rust leggings], or a [plague rust tunic]."}
+   ]},
+
+  {"id": "wiki:Guild_Summons_-_Dark_Reflection_Enchanter", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: the starting letter gives the robe, factions and experience.",
+   "verified": [
+    "Letter 18703 is starting item 40 (class 14, race 12, deity 201, zone 55); its text AKAEEncGM1 is in books",
+    "Rilgor_Plegnog (npc 55121) spawns: spawn2 15562, chance 100",
+    "18703 -> Dark Gold Felt Robe* 13524, 100 exp, faction 238 up, 245, 255 and 240 down: Rilgor_Plegnog.lua:29-37",
+    "Item 13524 matches the wiki (AC 2, NEC WIZ MAG ENC, GNM)",
+    "Other items are returned: line 44"
+   ],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Scrap_Metal_Quest", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:steamfont"],
+   "summary": "Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given.",
+   "verified": [
+    "Sanfyrd_Featherhead (npc 55090) spawns: spawn2 15522, chance 100",
+    "Scrap Metal 13198 drops at 22% from runaway clockworks (npcs 56051, 56072, 56081) in steamfont",
+    "4x 13198 -> random item, factions 255, 333, 288 up and 238, 1604 down, 1000 exp, coin: Sanfyrd_Featherhead.lua:21-31",
+    "Random items: rusty weapons 5013-5016, 5019, 5020, Gnome Glow Rod 12340, Contraption 17033",
+    "Other items are returned: line 56"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "degrades", "text": "Earring of Fire Reflection (10303) and Small Scarab Helm (2175) are listed as rewards but are not in the random list. The helm's own wiki page also names this quest; the earring's doesn't.", "cites": ["content/quests/akanon/Sanfyrd_Featherhead.lua:23", "wiki:Scrap_Metal_Quest", "wiki:Small_Scarab_Helm", "items:10303", "items:2175"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's Tinmizer's Fabulous Compactor is not in the database; the script gives Tinmizer's Stupendous Contraption, which the wiki also ties to this quest.", "cites": ["items:17033", "wiki:Scrap_Metal_Quest", "wiki:Tinmizer's_Stupendous_Contraption"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The reward text is marked as not official.", "cites": ["content/quests/akanon/Sanfyrd_Featherhead.lua:22"]}
+   ],
+   "fixes": [
+    {"text": "Add both items and the compactor 17980 to the random list on line 23. This is the same final line as in wiki:Tinmizer's_Fabulous_Compactor_(Quest) (akanon.4): change it once. 17980 is a new item, so run that entry's INSERT first, or leave 17980 out until it exists. The rates are unknown; here each is as rare as the Contraption.", "file": "content/quests/akanon/Sanfyrd_Featherhead.lua", "code": "e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033,10303,2175,17980));"}
+   ]},
+
+  {"id": "repo:akanon/Sanfyrd_Featherhead", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "A Planes of Power hand-in (wires, boar horn, energy shard, grease for a Note to Fimli). It can't be done here; remove it.",
+   "verified": [
+    "Hand-in 9426 + 28618 + 29906 + 28165 -> Note to Fimli 15980: Sanfyrd_Featherhead.lua:32-35",
+    "9426 and 28165 drop only from zone 206 NPCs (poinnovation), 29906 from zone 209 (bothunder), 28618 from zone 210 (postorms); none of them spawn",
+    "No script takes 15980",
+    "Nothing in his dialogue mentions these items"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "All four items come only from Planes of Power zones and have no spawning source.", "cites": ["content/quests/akanon/Sanfyrd_Featherhead.lua:32", "items:9426", "items:28618", "items:29906", "items:28165"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The reward, Note to Fimli (15980), leads nowhere: no script takes it.", "cites": ["content/quests/akanon/Sanfyrd_Featherhead.lua:34", "items:15980"]}
+   ],
+   "fixes": [
+    {"text": "Remove lines 32-35.", "file": "content/quests/akanon/Sanfyrd_Featherhead.lua"}
+   ]},
+
+  {"id": "wiki:Bugglegupp_(Quest)", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:steamfont"],
+   "summary": "Works from start to finish, but the amiable faction the wiki asks for is not checked.",
+   "verified": [
+    "Tergon_Brenclog (npc 55133) spawns: spawn2 42905, chance 100; 'help tergon' gives the task: Tergon_Brenclog.lua:6",
+    "Bugglegupp (npc 56157, L10) spawns: spawn2 7145 in steamfont, chance 50, grid 94 has waypoints",
+    "Iron Pellet 13333 drops from him at 88%",
+    "13333 -> Elementalkin: Earth 15058 plus one random magician spell: lines 29-32",
+    "Factions 245, 255, 333 up and 238, 239 down, 150 exp: lines 33-39",
+    "Other items are returned: line 60"
+   ],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The wiki asks for at least amiable faction; the script has no check.", "cites": ["content/quests/akanon/Tergon_Brenclog.lua:29", "wiki:Bugglegupp_(Quest)"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Gives two spells, and the random list also has Elementaling: Air and Earth. The wiki lists Elementalkin: Air and Earth and Elementaling: Fire and Water.", "cites": ["content/quests/akanon/Tergon_Brenclog.lua:31", "wiki:Bugglegupp_(Quest)"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The pellet drops at 88%; the wiki says always.", "cites": ["lootdrop_entries:10192/13333", "wiki:Bugglegupp"]}
+   ],
+   "fixes": [
+    {"text": "Require amiable (4) or better on the hand-in, line 29; the pellet is then handed back by return_items. His refusal text is unknown.", "file": "content/quests/akanon/Tergon_Brenclog.lua", "code": "if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13333})) then"}
+   ]},
+
+  {"id": "wiki:Tergon's_Spellbook_Quest", "status": "PARTIAL", "confidence": "MED", "tags": ["CROSS_ZONE:freportw", "CROSS_ZONE:crushbone"],
+   "summary": "Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose.",
+   "verified": [
+    "'travel abroad' gives Sealed Letter 1717: Tergon_Brenclog.lua:12-14",
+    "Dooly_Jonkers (npc 9076) spawns: spawn2 13590; 'retlon brenclog' points to Crushbone: freportw/Dooly_Jonkers.lua",
+    "Retlon_Brenclog (npc 58017) spawns: spawn2 8, chance 33; takes 1717, names the prophet, gives factions and 500 exp: Retlon_Brenclog.lua:22-29",
+    "#The_Prophet (npc 58031) spawns: spawn2 58, chance 25; drops Tergon's Spellbook 13387 at 22%",
+    "13387 -> factions 245, 255, 333 up, 238, 239 down, 150 exp, and the [defector] lead: Tergon_Brenclog.lua:40-48"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Tergon says 'here is your reward for such effort' and gives no item. The wiki says an item, usually a scroll; its newer write-up lists only factions, hence MED.", "cites": ["content/quests/akanon/Tergon_Brenclog.lua:41", "wiki:Tergon's_Spellbook_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "Dooly only answers 'Retlon Brenclog'. Tergon calls him just 'my brother Retlon', and the wiki's 'Where is Retlon?' gets no answer, so the lead to Crushbone is missed.", "cites": ["content/quests/freportw/Dooly_Jonkers.lua:4", "content/quests/akanon/Tergon_Brenclog.lua:13"]},
+    {"category": "Faction", "severity": "degrades", "text": "Retlon's letter hand-in doesn't lower Dark Reflection, as it does on the wiki.", "cites": ["content/quests/crushbone/Retlon_Brenclog.lua:24", "wiki:Tergon's_Spellbook_Quest"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Retlon has no reply to 'get me out' or 'spellbook', and leaves on taking the letter, right after asking for key 15.", "cites": ["content/quests/crushbone/Retlon_Brenclog.lua:2", "content/quests/crushbone/Retlon_Brenclog.lua:29"]}
+   ],
+   "fixes": [
+    {"text": "Give a spell for the spellbook, after line 41. The wiki doesn't name the scrolls; until they are known, use the list of his Bugglegupp reward.", "file": "content/quests/akanon/Tergon_Brenclog.lua", "code": "e.other:SummonItem(eq.ChooseRandom(15400,15397,15399,15398,15317,15058));"},
+    {"text": "Dooly: answer the first name (line 4).", "file": "content/quests/freportw/Dooly_Jonkers.lua", "code": "elseif(e.message:findi(\"retlon\")) then"},
+    {"text": "Retlon: lower Dark Reflection with the letter, after line 27. The amount is unknown; this is his hit on The Dead.", "file": "content/quests/crushbone/Retlon_Brenclog.lua", "code": "e.other:Faction(238,-2,0); -- Dark Reflection"},
+    {"text": "Retlon: add the two replies (text from the wiki).", "file": "content/quests/crushbone/Retlon_Brenclog.lua", "code": "elseif(e.message:findi(\"get me out\")) then\n\te.self:Say(\"I am from Ak'Anon! I must return a [spellbook] to the Eldritch Collective.\");\nelseif(e.message:findi(\"spellbook\")) then\n\te.self:Say(\"What?! I am stuck here and you are worried about a spellbook?! Forget that! Just get the keys to my shackles from one of the orcs! HURRY!\");"}
+   ]},
+
+  {"id": "wiki:Toko's_Head", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:oot"],
+   "summary": "Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants.",
+   "verified": [
+    "'defector' gives the task: Tergon_Brenclog.lua:16-17",
+    "Toko_Binlittle (npcs 69042, 69101, 69121) spawns in oot: spawn2 12208, one of the three every 600 s",
+    "All three use loottable 5446: Gnome Meat, gizmos and Drop of Grease, no head",
+    "Teir`Dal Head 13388 has no drop, merchant, recipe or script source",
+    "13388 -> Elemental Grimoire 17502, 300 exp, factions 245, 255, 333 up, 238, 239 down: lines 49-58"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Teir`Dal Head (13388) can't be obtained. The wiki has Toko always drop it; his loottable 5446 lacks it.", "cites": ["items:13388", "loottable:5446", "content/quests/akanon/Tergon_Brenclog.lua:49", "wiki:Toko_Binlittle"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The Elemental Grimoire has 10 slots and weighs 4.0; the wiki says 4 slots and 0.4.", "cites": ["items:17502", "wiki:Elemental_Grimoire"]}
+   ],
+   "fixes": [
+    {"text": "Add the head to Toko's loot at 100% (rate from the wiki). Only the three Tokos use loottable 5446.", "sql": "INSERT INTO lootdrop (name) VALUES ('5446_Toko_Binlittle_Quest'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13388, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (5446, @ld, 1, 1, 1, 100);"}
+   ]}
+ ],
+ "zone_issues": []}

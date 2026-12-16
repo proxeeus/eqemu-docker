@@ -1,0 +1,545 @@
+{
+ "zone": "kaladima",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Crushbone_Belts",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Belts give armor, coin and experience, but never faction, and other items given with a belt are lost.",
+   "verified": [
+    "Canloe_Nusback (npc 60020) spawns: spawn2 15612, chance 100",
+    "Crushbone Belt 13318 drops from 33 spawning NPCs, e.g. npc 58035 in crushbone",
+    "Hand-ins of 1, 2, 3 or 4 belts (13318) reward items 2124, 2120, 2120, 2113 (Canloe_Nusback.pl:24-48)",
+    "'I am ready to serve Kaladim' and 'what Crushbone orcs' answer as on the wiki",
+    "Factions 312, 274, 293, 290, 232 exist; the script has no faction call"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No hand-in changes faction. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse. This is how a disliked player earns Kaladim's favor.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:24",
+      "wiki:Crushbone_Belts",
+      "faction_list:312"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The belt branches only count belts, and the return is in the else. Anything else in the trade is lost: one belt with one or two shoulderpads takes the pads for nothing.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:24",
+      "content/quests/kaladima/Canloe_Nusback.pl:54"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reward is fixed by the number of belts, so only 3 of the wiki's 12 armor pieces can come from belts alone. Two belts pay 600 exp, less than the 1500 for one, and three belts give one piece.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:39",
+      "content/quests/kaladima/Canloe_Nusback.pl:44",
+      "wiki:Crushbone_Belts"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He answers 'I am ready to serve Kaladim' and 'what Crushbone orcs', not the bracketed words alone. 'Who are the Mudtoes' gets no answer, only 'what Mudtoes'.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:5",
+      "content/quests/kaladima/Canloe_Nusback.pl:17"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_ITEM: reward each belt and each pair of shoulderpads, change faction, and give the rest back. Reward lists and coin are from the wiki. The wiki gives no faction amounts; 5 is what the small repeatable hand-ins in kaladimb use (Trantor_Everhot.pl:27). Exp is the script's own for one and four belts (a pair of pads counts as four belts in the wiki's notes).",
+     "file": "content/quests/kaladima/Canloe_Nusback.pl",
+     "code": "sub EVENT_ITEM {\n\tmy $belts = int($itemcount{13318} || 0);     # Crushbone Belt\n\tmy $pads  = int($itemcount{13319} || 0);     # Crushbone Shoulderpads\n\tmy $pairs = int($pads / 2);\n\tif($belts > 0 || $pairs > 0) {\n\t\tquest::say(\"Good work, warrior! Now continue with your training. Only on the battlefield can one become a great warrior.\");\n\t\tquest::ding();\n\t\tfor (1 .. $belts) {\n\t\t\tquest::summonitem(quest::ChooseRandom(2113..2124));   # patchwork and tattered pieces\n\t\t\tquest::givecash(int(rand(10)), int(rand(10)), 1, 0);\n\t\t\tquest::exp(1500);\n\t\t\tcanloe_faction();\n\t\t}\n\t\tfor (1 .. $pairs) {\n\t\t\tquest::summonitem(quest::ChooseRandom(10017, 10018, 5024, 6014, 2116, 2119, 2120, 2124));\n\t\t\tquest::givecash(5, 0, 3, 0);\n\t\t\tquest::exp(5500);\n\t\t\tcanloe_faction();\n\t\t}\n\t\t# return_items gives nothing right after a reward, so hand the rest back here\n\t\tdelete $itemcount{13318};\n\t\t$itemcount{13319} = $pads % 2;\n\t\tforeach my $id (keys %itemcount) {\n\t\t\tnext if(!$id);\n\t\t\tquest::summonitem($id) for (1 .. $itemcount{$id});\n\t\t}\n\t\treturn;\n\t}\n\tif($pads == 1) {\n\t\tquest::say(\"Yes, yes!! You have slain one legionnaire, but I reward for proof of two. Certainly you do not find another battle with the legionnaires difficult!!\");\n\t}\n\tplugin::try_tome_handins(\\%itemcount, $class, 'Warrior');\n\tplugin::return_items(\\%itemcount);\n}\n\nsub canloe_faction {\n\tquest::faction(312, 5);   # Storm Guard\n\tquest::faction(274, 5);   # Kazon Stormhammer\n\tquest::faction(293, 5);   # Miners Guild 249\n\tquest::faction(290, 5);   # Merchants of Kaladim\n\tquest::faction(232, -5);  # Craknek Warriors\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Crushbone_Shoulderpads_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Canloe promises a reward for two legionnaire shoulderpads, but gives them back. He only pays for two pads with two belts, or for one pad with one Deathfist pad.",
+   "verified": [
+    "Canloe_Nusback (npc 60020) spawns: spawn2 15612",
+    "Crushbone Shoulderpads 13319 drop at 7.92% from orc_legionnaire 58008, 58026, 58036 in crushbone",
+    "2x 13319 + 2x 13318 -> Small Tattered Shoulderpads 2117, 4500 exp, 4 silver (line 34); 13319 + Deathfist Shoulderpads 13917 -> Turquoise 10017, 1600 exp, 1 gold (line 49)",
+    "Belt 13318 drops all over crushbone; Deathfist Shoulderpads 13917 drop from orc_legionnaire 22031, 22171, 22172 in ecommons",
+    "Two 13319 alone reach the else branch and return_items (lines 54-57)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Two Crushbone Shoulderpads (13319) match no branch and come back, although Canloe asks for exactly that. The only ways to use them are two pads plus two belts, or one pad plus one Deathfist pad from the Commonlands, and no text mentions either.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:34",
+      "content/quests/kaladima/Canloe_Nusback.pl:49",
+      "content/quests/kaladima/Canloe_Nusback.pl:54",
+      "wiki:Crushbone_Shoulderpads_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Even the branches that take pads change no faction; the wiki has the same five changes as for the belts.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:49",
+      "faction_list:312"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "One pad alone comes back without his line about wanting proof of two.",
+     "cites": [
+      "content/quests/kaladima/Canloe_Nusback.pl:54",
+      "wiki:Crushbone_Shoulderpads_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_ITEM with this version, the same as for wiki:Crushbone_Belts. It rewards each pair of pads with one of the wiki's 8 items and 3 gold 5 copper. Faction amounts (5) and exp (5500) are not on the wiki; see the belts quest for where they come from. It drops the branch for a Deathfist pad, which no text mentions.",
+     "file": "content/quests/kaladima/Canloe_Nusback.pl",
+     "code": "sub EVENT_ITEM {\n\tmy $belts = int($itemcount{13318} || 0);     # Crushbone Belt\n\tmy $pads  = int($itemcount{13319} || 0);     # Crushbone Shoulderpads\n\tmy $pairs = int($pads / 2);\n\tif($belts > 0 || $pairs > 0) {\n\t\tquest::say(\"Good work, warrior! Now continue with your training. Only on the battlefield can one become a great warrior.\");\n\t\tquest::ding();\n\t\tfor (1 .. $belts) {\n\t\t\tquest::summonitem(quest::ChooseRandom(2113..2124));   # patchwork and tattered pieces\n\t\t\tquest::givecash(int(rand(10)), int(rand(10)), 1, 0);\n\t\t\tquest::exp(1500);\n\t\t\tcanloe_faction();\n\t\t}\n\t\tfor (1 .. $pairs) {\n\t\t\tquest::summonitem(quest::ChooseRandom(10017, 10018, 5024, 6014, 2116, 2119, 2120, 2124));\n\t\t\tquest::givecash(5, 0, 3, 0);\n\t\t\tquest::exp(5500);\n\t\t\tcanloe_faction();\n\t\t}\n\t\t# return_items gives nothing right after a reward, so hand the rest back here\n\t\tdelete $itemcount{13318};\n\t\t$itemcount{13319} = $pads % 2;\n\t\tforeach my $id (keys %itemcount) {\n\t\t\tnext if(!$id);\n\t\t\tquest::summonitem($id) for (1 .. $itemcount{$id});\n\t\t}\n\t\treturn;\n\t}\n\tif($pads == 1) {\n\t\tquest::say(\"Yes, yes!! You have slain one legionnaire, but I reward for proof of two. Certainly you do not find another battle with the legionnaires difficult!!\");\n\t}\n\tplugin::try_tome_handins(\\%itemcount, $class, 'Warrior');\n\tplugin::return_items(\\%itemcount);\n}\n\nsub canloe_faction {\n\tquest::faction(312, 5);   # Storm Guard\n\tquest::faction(274, 5);   # Kazon Stormhammer\n\tquest::faction(293, 5);   # Miners Guild 249\n\tquest::faction(290, 5);   # Merchants of Kaladim\n\tquest::faction(232, -5);  # Craknek Warriors\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladima/Dirjadak_Barbrawler",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Later era: Axebringer newbie armor and the Gem-Etched Battle Axe for dwarf warriors. Both can be finished, but the wiki dates the quest to Ykesha. Remove it.",
+   "verified": [
+    "Dirjadak_Barbrawler (npc 60018) spawns: spawn2 15610, chance 100",
+    "Stein 28063 drops at 25% from aqua_goblin_marauder 68140 and an_aqua_goblin 68142, 68186 in butcher; Krag Claw 28064 at 17.6% from a_Krag_chick (68011)",
+    "2x 28064 + 28063 -> Gem-Etched Battle Axe 26076 (Dirjadak_Barbrawler.pl:57)",
+    "Kit 17247 and molds 19631-19637 are given; recipes 9384-9397 match the parts he names",
+    "wiki Dirjadak`s_Chipped_Stein: not classic, used for the LoY-era quest 'Axebringers Final Favor'"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the stein 'not classic' and dates the mug quest to Legacy of Ykesha, and marks the Giant Scarab Claw for the armguards 'not classic'. Remove the dialogue after the greeting and the hand-in, or keep it as a custom extra.",
+     "cites": [
+      "wiki:Dirjadak`s_Chipped_Stein",
+      "wiki:Giant_Scarab_Claw",
+      "content/quests/kaladima/Dirjadak_Barbrawler.pl:57"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "There is no class or race check, so anyone gets the kit and molds. Only dwarf warriors can use the axe.",
+     "cites": [
+      "content/quests/kaladima/Dirjadak_Barbrawler.pl:8",
+      "items:26076"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Peg Leg has the stein at 100%, but he can't be killed: his EVENT_DEATH ends with quest::spawn2, whose return value cancels the death (read from the source, not tried in the game). The stein has to come from the aqua goblins.",
+     "cites": [
+      "content/quests/butcher/Peg_Leg.pl:17",
+      "server/zone/attack.cpp:2664",
+      "loottable_entries:4882/87799",
+      "loottable_entries:1513/87790"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Stormguard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting letter gives the tunic, all five faction changes and experience.",
+   "verified": [
+    "Recruitment Letter 18766 is a starting item for dwarf warriors (starting_items 97, zone 60); its text KALWarGM01 names Furtog",
+    "Dwarf warriors start in kaladima (start_zones 219, 220)",
+    "Furtog_Ogrebane (npc 60023) spawns: spawn2 15615, chance 100",
+    "18766 -> tunic 13515, factions 312, 274, 293, 290 up and 232 down, 100 exp (Furtog_Ogrebane.pl:37-47)",
+    "Wrong items come back (Furtog_Ogrebane.pl:61)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His reply also sends the player to Dirjadak Barbrawler for later-era newbie armor and offers [trades] books. Neither is in the wiki's text. The books work.",
+     "cites": [
+      "content/quests/kaladima/Furtog_Ogrebane.pl:38",
+      "content/quests/kaladima/Furtog_Ogrebane.pl:26",
+      "wiki:Guild_Summons_-_Stormguard"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Fresh_Baked_Muffins_(Kaladim)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Gretta talks about the job, but never gives the Muffin Crate, the crate has no recipe, and she has no hand-in.",
+   "verified": [
+    "Gretta_Mottle (npc 60000) spawns: spawn2 15592, 50% shared with Buggle_Palkin 60084",
+    "Muffin Crate 17881 (10 slots) and Full Muffin Crate 1839 exist, but no script, drop or merchant has them",
+    "No tradeskill_recipe uses 17881 or 1839",
+    "Baking recipe 1048 makes Muffin 13014, the one that merchants sell; Muffin 13487 is used by no recipe, merchant or script"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The reply to 'bake muffins' stops after 'help me with the bakin' and gives nothing. There is no EVENT_ITEM for the full crate.",
+     "cites": [
+      "content/quests/kaladima/Gretta_Mottle.pl:8",
+      "content/quests/kaladima/Gretta_Mottle.pl:9",
+      "items:17881"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "There is no recipe to turn muffins in the Muffin Crate into a Full Muffin Crate.",
+     "cites": [
+      "items:1839",
+      "items:17881"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Baked muffins are the same item as the ones merchants sell for 7 copper. The wiki says they differ and only baked ones fit the crate. Without that, ten bought muffins would earn 7 gold each time.",
+     "cites": [
+      "tradeskill_recipe_entries:6644",
+      "items:13014",
+      "items:13487",
+      "wiki:Muffin_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She only answers 'what help to bake', 'what bake muffins' and 'what fetch some bread'. The bracketed words alone, or the wiki's 'I will help to bake', get no reply.",
+     "cites": [
+      "content/quests/kaladima/Gretta_Mottle.pl:5",
+      "content/quests/kaladima/Gretta_Mottle.pl:8",
+      "content/quests/kaladima/Gretta_Mottle.pl:11"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Gretta and her night assistant Buggle share the spot at 50% each, not by day and night as Buggle himself says and the wiki has it.",
+     "cites": [
+      "spawnentry:59013/60000",
+      "spawnentry:59013/60084",
+      "content/quests/kaladima/Buggle_Palkin.pl:3"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Gretta's script; it covers this quest and wiki:The_Bread_Shipment_(Kaladim). Text, coin and faction amounts are from the wiki. Exp isn't on the wiki; 115000 is the value worked out for the sister quest in audit/results/feerrott.1.json.",
+     "file": "content/quests/kaladima/Gretta_Mottle.pl",
+     "code": "sub EVENT_SAY {\n\tif($text=~/hail/i) {\n\t\tquest::say(\"Greetings, $name. I'm Gretta Mottle. Tumpy has been kind enough to let me set up my bakery in his fine establishment here. Unfortunately, with that nasty plague corruptin' the crops in the Plains of Karana, things are goin' a bit slow for me. I keep runnin' out of bread and muffins to sell. Because of flour bein' easily spoiled now, it takes longer to make 'em just right. My assistant Buggle is still learnin' how to cook. Hehe.. All he can make is Meat Pie. If I don't get any [help to bake] soon I won't be able to keep the supply up with the demand.\");\n\t}\n\telsif($text=~/help to bake/i) {\n\t\tquest::say(\"Glad to hear it. Are ye thinkin' of helpin' me to [bake muffins] or did ye want to [fetch some bread] for me?\");\n\t}\n\telsif($text=~/bake muffins/i) {\n\t\tquest::say(\"Ah, if ye want to help me with the bakin', take this Muffin Crate, fill it up with some of your freshly baked Muffins, then seal them in so they won't become stale. I sure hope you can make 'em good enough.\");\n\t\tquest::summonitem(17881); # Muffin Crate\n\t}\n\telsif($text=~/fetch some bread/i) {\n\t\tquest::say(\"The only one who can make bread almost as good as I can is Jarlen Meadowgreen. He lives a long way off though.. in the southern Plains of Karana. If ye travel there, tell him that you are there to pick up some bread loaves for me.\");\n\t}\n}\n\nsub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 1839 => 1)) { # Full Muffin Crate\n\t\tquest::emote(\"smells the aroma in the air and says, 'Mmm... Mmm... That sure smells good. You truly are a fine baker. Here, take this payment for such fine bakin.'\");\n\t\tgretta_reward();\n\t\tquest::givecash(0, 0, 7, 0);\n\t}\n\telsif(plugin::check_handin(\\%itemcount, 1838 => 1)) { # Bag of Bread Loaves\n\t\tquest::say(\"Well now, what do we have here? You actually went out of your way to fetch bread for me? Thank ye so kindly. Please accept this as payment for your service.\");\n\t\tgretta_reward();\n\t\tquest::givecash(0, 0, 0, int(rand(3)) + 1);\n\t}\n\tplugin::return_items(\\%itemcount);\n}\n\nsub gretta_reward {\n\tquest::ding();\n\tquest::faction(290, 2);  # Merchants of Kaladim\n\tquest::faction(312, 1);  # Storm Guard\n\tquest::faction(322, -1); # Miners Guild 628\n\tquest::faction(293, 1);  # Miners Guild 249\n\tquest::faction(274, 1);  # Kazon Stormhammer\n\tquest::exp(115000);\n}"
+    },
+    {
+     "text": "Add the crate recipe (tradeskill 75, no fail, crate replaced, as recipe 1406) and let baking make Muffin 13487, so that bought muffins don't fit. That 13487 is the baked one is an inference: it has the same name and icon, and no merchant sells it. Pandos and Wenbie only take 13014, which merchants sell.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('full muffin crate', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17881, 0, 0, 0, 0, 1), (@r, 13487, 0, 0, 10, 0, 0), (@r, 1839, 1, 0, 0, 0, 0); UPDATE tradeskill_recipe_entries SET item_id = 13487 WHERE recipe_id = 1048 AND item_id = 13014 AND successcount = 6;"
+    },
+    {
+     "text": "Optional: Gretta from 6am to 8pm, Buggle at night (hours from the wiki). Server hours run from 1 to 24.",
+     "sql": "UPDATE spawnentry SET min_time = 6, max_time = 19, chance = 100 WHERE spawngroupID = 59013 AND npcID = 60000; UPDATE spawnentry SET min_time = 20, max_time = 5, chance = 100 WHERE spawngroupID = 59013 AND npcID = 60084;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Kaladim)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and she has no hand-in for the bread.",
+   "verified": [
+    "Gretta_Mottle (npc 60000) spawns: spawn2 15592; her script has only EVENT_SAY",
+    "No script takes or gives item 1838",
+    "No npc_types row for Jarlen; his brother Shakrn is npc 14075",
+    "Bag of Bread Loaves 1838 drops at 22% in runnyeye (17 NPCs, all spawn)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Gretta has no hand-in. The no-drop bread comes back without a reward.",
+     "cites": [
+      "content/quests/kaladima/Gretta_Mottle.pl:11",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Kaladim)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gretta only answers with 'what' in front: 'what help to bake', 'what fetch some bread'. The bracketed words alone get no reply.",
+     "cites": [
+      "content/quests/kaladima/Gretta_Mottle.pl:5",
+      "content/quests/kaladima/Gretta_Mottle.pl:11"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Gretta's script, the same version as for wiki:Fresh_Baked_Muffins_(Kaladim). Text and the 1 to 3 platinum are from the wiki. Unknown: the faction amounts (these are the wiki's for her muffins, which change the same five) and the exp (115000 is the value worked out in audit/results/feerrott.1.json).",
+     "file": "content/quests/kaladima/Gretta_Mottle.pl",
+     "code": "sub EVENT_SAY {\n\tif($text=~/hail/i) {\n\t\tquest::say(\"Greetings, $name. I'm Gretta Mottle. Tumpy has been kind enough to let me set up my bakery in his fine establishment here. Unfortunately, with that nasty plague corruptin' the crops in the Plains of Karana, things are goin' a bit slow for me. I keep runnin' out of bread and muffins to sell. Because of flour bein' easily spoiled now, it takes longer to make 'em just right. My assistant Buggle is still learnin' how to cook. Hehe.. All he can make is Meat Pie. If I don't get any [help to bake] soon I won't be able to keep the supply up with the demand.\");\n\t}\n\telsif($text=~/help to bake/i) {\n\t\tquest::say(\"Glad to hear it. Are ye thinkin' of helpin' me to [bake muffins] or did ye want to [fetch some bread] for me?\");\n\t}\n\telsif($text=~/bake muffins/i) {\n\t\tquest::say(\"Ah, if ye want to help me with the bakin', take this Muffin Crate, fill it up with some of your freshly baked Muffins, then seal them in so they won't become stale. I sure hope you can make 'em good enough.\");\n\t\tquest::summonitem(17881); # Muffin Crate\n\t}\n\telsif($text=~/fetch some bread/i) {\n\t\tquest::say(\"The only one who can make bread almost as good as I can is Jarlen Meadowgreen. He lives a long way off though.. in the southern Plains of Karana. If ye travel there, tell him that you are there to pick up some bread loaves for me.\");\n\t}\n}\n\nsub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 1839 => 1)) { # Full Muffin Crate\n\t\tquest::emote(\"smells the aroma in the air and says, 'Mmm... Mmm... That sure smells good. You truly are a fine baker. Here, take this payment for such fine bakin.'\");\n\t\tgretta_reward();\n\t\tquest::givecash(0, 0, 7, 0);\n\t}\n\telsif(plugin::check_handin(\\%itemcount, 1838 => 1)) { # Bag of Bread Loaves\n\t\tquest::say(\"Well now, what do we have here? You actually went out of your way to fetch bread for me? Thank ye so kindly. Please accept this as payment for your service.\");\n\t\tgretta_reward();\n\t\tquest::givecash(0, 0, 0, int(rand(3)) + 1);\n\t}\n\tplugin::return_items(\\%itemcount);\n}\n\nsub gretta_reward {\n\tquest::ding();\n\tquest::faction(290, 2);  # Merchants of Kaladim\n\tquest::faction(312, 1);  # Storm Guard\n\tquest::faction(322, -1); # Miners Guild 628\n\tquest::faction(293, 1);  # Miners Guild 249\n\tquest::faction(274, 1);  # Kazon Stormhammer\n\tquest::exp(115000);\n}"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Blyle_Bundin's_Head",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and Hogunk has no hand-in for them.",
+   "verified": [
+    "Hogunk_Ventille (npc 60021) spawns: spawn2 15613; 'I am a warrior of the Stormguard' gives the job",
+    "Blyle_Bundin (npc 68226) exists, but has no spawnentry row",
+    "Bundin's Head 12156 drops only from him; Trumpy's head 12136 is another item",
+    "Rusty Axe 5014 is the normal one: no other Rusty Axe is visible to this client",
+    "Hogunk's EVENT_ITEM has only discipline tomes and the return"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Blyle Bundin is in no spawn group, so the head can't be obtained.",
+     "cites": [
+      "npc_types:68226",
+      "items:12156",
+      "wiki:Blyle_Bundin"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Hogunk doesn't take the head and the axe; both would come back without a reward.",
+     "cites": [
+      "content/quests/kaladima/Hogunk_Ventille.pl:12",
+      "wiki:Blyle_Bundin's_Head"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Once he spawns, Blyle would drop the head only 44% and the axe 22% of the time. The wiki tells the player to loot both and gives no odds.",
+     "cites": [
+      "loottable_entries:12165/48660",
+      "loottable_entries:12165/48657"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Blyle is level 5 in the database and 7 on the wiki. The wiki says his axe is not a normal Rusty Axe, but names no other item.",
+     "cites": [
+      "npc_types:68226",
+      "wiki:Blyle_Bundin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Hogunk's EVENT_ITEM. Text and the 6 gold are from the wiki. 'A Bronze Weapon' is taken as any of the plain bronze weapons. Faction amounts and exp are not on the wiki; these are the ones Byzar Bloodforge gives in the same guild (Byzar_Bloodforge.pl:42-51).",
+     "file": "content/quests/kaladima/Hogunk_Ventille.pl",
+     "code": "sub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 12156 => 1, 5014 => 1)) { # Bundin's Head, Rusty Axe\n\t\tquest::say(\"I shall display this in the guard hall. Let it be a warning to all those who dare to run from battle. As for you. That was splendid work, but next remember to wrap decapitated heads in something drip proof. Those stains will never come off!! Oh yes, and here is your reward.\");\n\t\tquest::summonitem(quest::ChooseRandom(5026..5037, 6019, 6021..6025, 7012..7016)); # bronze weapons\n\t\tquest::ding();\n\t\tquest::faction(312, 15);  # Storm Guard\n\t\tquest::faction(274, 15);  # Kazon Stormhammer\n\t\tquest::faction(293, 15);  # Miners Guild 249\n\t\tquest::faction(290, 15);  # Merchants of Kaladim\n\t\tquest::faction(232, -15); # Craknek Warriors\n\t\tquest::exp(10000);\n\t\tquest::givecash(0, 0, 6, 0);\n\t}\n\t#do all other handins first with plugin, then let it do disciplines\n\tplugin::try_tome_handins(\\%itemcount, $class, 'Warrior');\n\tplugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Spawn Blyle at the wiki's location (165, 2476) and let him walk between the wiki's four points. Order, pauses and respawn time (600 s, as the other spawns there) are assumptions; check the heights in game.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('butcher_Blyle_Bundin'); SET @sg = LAST_INSERT_ID(); SET @g = (SELECT MAX(id) + 1 FROM grid WHERE zoneid = 68); INSERT INTO grid (id, zoneid, type, type2) VALUES (@g, 68, 3, 0); INSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause) VALUES (@g, 68, 1, 2039, 1272, 0, -1, 30), (@g, 68, 2, 2441, 17, 0, -1, 30), (@g, 68, 3, 2042, 120, 0, -1, 0), (@g, 68, 4, 1765, 115, 0, -1, 30); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 68226, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime, pathgrid) VALUES (@sg, 'butcher', 2476, 165, 0, 0, 600, @g);"
+    },
+    {
+     "text": "Let him always drop both quest items (table 12165 is only his).",
+     "sql": "UPDATE loottable_entries SET probability = 100 WHERE loottable_id = 12165 AND lootdrop_id IN (48657, 48660);"
+    }
+   ]
+  },
+  {
+   "id": "repo:kaladima/Kalameky_Darkfoam",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carving gives the Targ Shield, but anything else is kept.",
+   "verified": [
+    "Kalameky_Darkfoam (npc 60078) spawns: spawn2 15632, chance 100",
+    "Brass Earring 10351 drops from #orc_taskmaster (npc 58040) at 47.5%",
+    "Slaves 58020 and 58048 spawn and give Small Wood Carving 18906 for it (crushbone/58020.pl:31-33)",
+    "The carving's text CSBNoteDWF2 names Kalameky",
+    "18906 -> Targ Shield 23359 and 30000 exp (Kalameky_Darkfoam.pl:3-5)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: there is no return. He also only looks at the first trade slot, so the carving is lost if it lies in another slot.",
+     "cites": [
+      "content/quests/kaladima/Kalameky_Darkfoam.pl:2",
+      "items:18906"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Targ Shield has AC 8; the wiki's has AC 7.",
+     "cites": [
+      "items:23359",
+      "wiki:Targ_Shield"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the hand-in with the plugin and return the rest.",
+     "file": "content/quests/kaladima/Kalameky_Darkfoam.pl",
+     "code": "sub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 18906 => 1)) { # Small Wood Carving\n\t\tquest::say(\"The slaves...thank you! Here, this will help defend you against those vile orcs.\");\n\t\tquest::summonitem(23359); # Targ Shield\n\t\tquest::ding();\n\t\tquest::exp(30000);\n\t}\n\tplugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Scarab_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "All three pieces can be made with the exact gold, but a wrong hand-in or payment in platinum loses everything, and there is no faction, experience or faction check.",
+   "verified": [
+    "Vacto_Molunel (npc 60019) spawns: spawn2 15611, chance 100",
+    "2x 13849 + 5 gold -> helm 2175; 13133 + 23 gold -> breastplate 2176; 13132 + 2x 13848 + 17 gold -> boots 2177 (Vacto_Molunel.pl:20-31)",
+    "a_worker_scarab 68004 (loottable 5692) drops 13849 and 13848; a_giant_scarab 68026, 68043, 68148 (3291) drop 13132 and 13133",
+    "The Trilogy trade sets $gold to the gold coins given (trilogy_zone.cpp:11853)",
+    "Rewards 2175-2177 match the wiki's stats"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "There is no return_items, so wrong or incomplete hand-ins are kept, with the coin.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:19",
+      "content/quests/kaladima/Vacto_Molunel.pl:32"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Only gold coins count. A player who pays in platinum loses the scarab parts and the money.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:20",
+      "server/zone/trilogy_zone.cpp:11853"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "He offers [scarab boots], but only 'what boots' is answered, so a player who asks for scarab boots never learns the parts and the price.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:6",
+      "content/quests/kaladima/Vacto_Molunel.pl:14"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No hand-in changes faction or gives experience. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:21",
+      "wiki:Scarab_Armor_Quests",
+      "faction_list:312"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki wants at least indifferent for the helm and boots and amiable for the breastplate. The script doesn't check.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:24",
+      "wiki:Scarab_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His replies to the hand-ins are one-line stand-ins for the wiki's text, and the other topics also need 'what' in front.",
+     "cites": [
+      "content/quests/kaladima/Vacto_Molunel.pl:22",
+      "content/quests/kaladima/Vacto_Molunel.pl:5"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_ITEM. Text, prices and faction limits are from the wiki. Faction amounts and exp are not on the wiki: 5 is what small hand-ins in kaladimb give (Trantor_Everhot.pl:27), 1500 is what Canloe gives for a belt.",
+     "file": "content/quests/kaladima/Vacto_Molunel.pl",
+     "code": "sub EVENT_ITEM {\n\tmy $paid = $copper + 10 * $silver + 100 * $gold + 1000 * $platinum;\n\tmy $reward = 0;\n\tif($faction <= 5 && $paid >= 500 && plugin::check_handin(\\%itemcount, 13849 => 2)) {\n\t\t$reward = 2175; $paid -= 500;\n\t\tquest::say(\"Excellent. Here is your helm. Wear it with pride! And be sure to occasionally wipe out the insulating mucus that tends to build up on its underside. It will make your hair fall out. One more thing, would you be interested in [scarab boots] to match your helm?\");\n\t}\n\telsif($faction <= 4 && $paid >= 2300 && plugin::check_handin(\\%itemcount, 13133 => 1)) {\n\t\t$reward = 2176; $paid -= 2300;\n\t\tquest::say(\"If I do say so myself, this is one of the finest breastplates in all of Norrath. I am truly a master at my craft. You might want to wipe out some of the excess scarab goo before wearing, though.\");\n\t}\n\telsif($faction <= 5 && $paid >= 1700 && plugin::check_handin(\\%itemcount, 13132 => 1, 13848 => 2)) {\n\t\t$reward = 2177; $paid -= 1700;\n\t\tquest::say(\"Very good! Let me see here. Thread the legs around like this and... There ya go. Wear them with pride!\");\n\t}\n\tif($reward) {\n\t\tquest::summonitem($reward);\n\t\tquest::ding();\n\t\tquest::faction(312, 5);   # Storm Guard\n\t\tquest::faction(274, 5);   # Kazon Stormhammer\n\t\tquest::faction(293, 5);   # Miners Guild 249\n\t\tquest::faction(290, 5);   # Merchants of Kaladim\n\t\tquest::faction(232, -5);  # Craknek Warriors\n\t\tquest::exp(1500);\n\t}\n\telse {\n\t\tplugin::return_items(\\%itemcount);\n\t}\n\t# change, or the whole sum after a wrong hand-in\n\tif($paid > 0) {\n\t\tquest::givecash($paid % 10, int($paid / 10) % 10, int($paid / 100) % 10, int($paid / 1000));\n\t}\n}"
+    },
+    {
+     "text": "Make the topics answer to the bracketed words.",
+     "file": "content/quests/kaladima/Vacto_Molunel.pl",
+     "code": "if($text=~/rare talent/i){      # line 5\nif($text=~/scarab helm/i){      # line 8\nif($text=~/scarab breastplate/i){   # line 11\nif($text=~/scarab boots/i){     # line 14"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

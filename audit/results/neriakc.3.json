@@ -1,0 +1,146 @@
+{
+ "zone": "neriakc",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Divine_Duty",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist.",
+   "verified": [
+    "Ulazia_W`Selo (npc 42080) spawns: spawn2 14808, 100%",
+    "No script named Ulazia_W-Selo or 42080 in content/quests/neriakc or content/quests/global, and no script mentions her",
+    "Her faction is Priests of Innoruuk (340), which is the one the wiki names, so a faction gate can work",
+    "Spells 12 Healing, 203 Cure Poison and 213 Cure Disease exist and are within the client's spell data",
+    "The same service for gold works with CastSpell in content/quests/halas/Waltor_Felligan.lua:38"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Ulazia W`Selo has no script: she doesn't answer, casts nothing, and keeps the 10, 8 or 6 gold a player gives her.",
+     "cites": [
+      "npc_types:42080",
+      "spawn2:14808",
+      "wiki:Divine_Duty"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki doesn't name the heal. Its message 'You feel much better' fits Healing (12), Greater Healing (15) and Superior Healing (9), but not Light Healing (17).",
+     "cites": [
+      "wiki:Divine_Duty",
+      "spells_new:12",
+      "spells_new:15",
+      "spells_new:9",
+      "spells_new:17"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a script for her. Prices and text are from the wiki. Two values are choices, because the wiki doesn't give them: the heal (12, the weakest that fits the message) and the faction gate (indifferent or better, as for the healer in Halas; the wiki only says 'those liked by the Priests of Innoruuk'). The wiki's extra lines that send the player to 'Master' or 'Mistress Ulazia' are left out, as she would be sending players to herself.",
+     "file": "content/quests/neriakc/Ulazia_W-Selo.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Welcome to the Spires of Innoruuk. May your destiny be paved with the Words of Innoruuk. What is it you seek? [Healing]? [Curing of disease]? [Curing of poison]? That is my divine duty. So commands Master Zexus.\");\n\telseif(e.message:findi(\"heretics\")) then\n\t\te.self:Say(\"Speak not of Teir'Dal Heretics. Those Teir'Dal who do not follow Innoruuk shall be cut down! Master Kerton R`dev of the Spires of Innoruuk is seeing to that.\");\n\telseif(e.message:findi(\"who is innoruuk\")) then\n\t\te.self:Say(\"You speak the name of the Prince of Hate. He is the higher power who set the Teir'Dal upon this land. All Teir'Dal pay homage to him. If they do not, they are surely [heretics]. And, if they are heretics, they surely must die!\");\n\telseif(e.other:GetFaction(e.self) < 6) then\n\t\tif(e.message:findi(\"healing\")) then\n\t\t\te.self:Say(\"So, it is the binding of wounds you desire. I could hardly tell with the smell of sacrifice drifting through the corridors of the Spires of Innoruuk. To be healed, I require a donation of 10 gold coins.\");\n\t\telseif(e.message:findi(\"disease\")) then\n\t\t\te.self:Say(\"Whatever the malady, I can surely rid you of it. First, you must donate 6 gold coins. The power of life is not easily acquired when you follow the unholy might of Innoruuk.\");\n\t\telseif(e.message:findi(\"poison\")) then\n\t\t\te.self:Say(\"So, a toxic substance races to your heart? It is best we stop that at once! Ah... But, before I go on, you must pay the required donation of 8 gold coins.\");\n\t\tend\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tlocal spell = 0;\n\tif(e.other:GetFaction(e.self) < 6) then\n\t\tif(item_lib.check_turn_in(e.trade, {gold = 10})) then\n\t\t\tspell = 12; -- Healing\n\t\telseif(item_lib.check_turn_in(e.trade, {gold = 8})) then\n\t\t\tspell = 203; -- Cure Poison\n\t\telseif(item_lib.check_turn_in(e.trade, {gold = 6})) then\n\t\t\tspell = 213; -- Cure Disease\n\t\tend\n\tend\n\tif(spell > 0) then\n\t\te.self:Say(\"May the breath of life pass through your failing body and cast its foes from you. Unnngh... Praise Innoruuk!\");\n\t\te.self:CastSpell(spell, e.other:GetID());\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Honeybugger_Assassin",
+   "status": "MISSING",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it.",
+   "verified": [
+    "Pazin_Punox (npc 42073) spawns: spawn2 14801; his script only has a hail, the dark assassin dialogue, one hand-in (7041 + 9438) and tomes",
+    "Lil_Honeybugger (npc 33081 and 33129, 50% each) spawns: spawn2 12127 in misty",
+    "The quest item exists: 13890 Halfling Head, lore text 'Lil Honeybugger's Head', NODROP LORE",
+    "No drop, merchant or script gives 13890, and no script takes it",
+    "Killing Lil lowers Deeppockets, Guardians of the Vale, Mayor Gubbin and Merchants of Rivervale, as on the wiki",
+    "Pazin's faction is Hall of the Ebon Mask (5008)"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Lil Honeybugger's Head (13890) can't be obtained: both versions of Lil have no loot table.",
+     "cites": [
+      "items:13890",
+      "npc_types:33081",
+      "npc_types:33129"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Pazin Punox has no dialogue about Lil Honeybugger and no hand-in for her head.",
+     "cites": [
+      "content/quests/neriakc/Pazin_Punox.pl:4",
+      "content/quests/neriakc/Pazin_Punox.pl:16"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page is incomplete: no start keywords, the final text is only a paraphrase, and the reward is just 'garbage from other guild exploits'. It also says Lil drops a Case of Jumjum Juice (13411), while the wiki's item page says no mob drops it; here Ilscent Tagglefoot gives it.",
+     "cites": [
+      "wiki:Honeybugger_Assassin",
+      "wiki:Case_of_Jumjum_Juice",
+      "content/quests/rivervale/Ilscent_Tagglefoot.lua:8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give both versions of Lil a loot table with the head and a bandage (drops from the wiki; the rates are not given there).",
+     "sql": "INSERT INTO loottable (name) VALUES ('Lil_Honeybugger');\nSET @lt = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Lil_Honeybugger_head');\nSET @head = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@head, 13890, 1, 0, 100, 1);\nINSERT INTO lootdrop (name) VALUES ('Lil_Honeybugger_bandage');\nSET @band = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@band, 13009, 1, 0, 100, 1);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @head, 1, 1, 1, 100), (@lt, @band, 1, 1, 1, 100);\nUPDATE npc_types SET loottable_id = @lt WHERE id IN (33081, 33129);"
+    },
+    {
+     "text": "Take the head in Pazin's script, for amiable or better (from the wiki). Also add the start dialogue to EVENT_SAY, in which he promises a 'king's reward' for her head. Unknown: the start keywords and text, the reward item ids, and faction and exp changes. Neither the wiki, the scripts nor the database has them; they need an old quest site or a design choice.",
+     "file": "content/quests/neriakc/Pazin_Punox.pl",
+     "code": "# first lines of EVENT_ITEM, before try_tome_handins\n\tif(($faction <= 4) && plugin::check_handin(\\%itemcount, 13890 => 1)){#Lil Honeybugger's Head\n\t\tquest::say(\"Foolish young elf. This was no contract from King Naythox. I wanted Lil Honeybugger killed before she gave birth to my child. Only a naive dark elf would set foot in Halfling territory. Here's your great reward, garbage from other guild exploits.\");#paraphrased on the wiki\n\t\t#reward item ids unknown\n\t}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Scroll_of_G'han",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "The wiki calls it unsolved and not implemented until long after classic; there is no hand-in or reward to build, and the short background dialogue is missing here.",
+   "verified": [
+    "The wiki page lists only dialogue, says the quest is 'classically broken at this point' and dates its continuation to 2013",
+    "Noxhil_V`Sek (npc 42041) spawns: spawn2 14768",
+    "Noxhil's script has no reply about Innoruuk or the scroll",
+    "No item, book or script in this server mentions G'han",
+    "Noxhil's faction is The Dead (239), as the wiki's dialogue gate needs"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Noxhil doesn't answer 'Who is Innoruuk?' or 'scroll of G'han', the only part the wiki records for classic. It leads nowhere, so nothing is lost but background.",
+     "cites": [
+      "content/quests/neriakc/Noxhil_V-Sek.pl:14",
+      "wiki:Scroll_of_G'han"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: add the two replies to EVENT_SAY (text and the dubious gate are from the wiki).",
+     "file": "content/quests/neriakc/Noxhil_V-Sek.pl",
+     "code": "\tif($text=~/who is innoruuk/i){\n\t\tquest::say(\"He is the Prince of Hate. We are His vessels of destruction. There are no greater servants of Innoruuk than the Dead. His word is law. Once the Teir'Dal obtain the second half of the [scroll of G'han], all Norrath shall be enveloped by His glorious hate.\");\n\t}\n\tif($text=~/scroll of g.han/i){\n\t\tif($faction <= 7){\n\t\t\tquest::say(\"The scroll of G'han was scribed long ago by the great necromancer G'han. With it, we can commune directly with Innoruuk. Unfortunately, one portion of the scroll was taken from us by a rogue who was hired by the Koada'Dal. In Felwithe, it doth lie. The Indigo Brotherhood now attempts to reclaim it.\");\n\t\t} else {\n\t\t\tquest::say(\"When you learn to serve the Dead, then I will find the time to speak of such things.\");\n\t\t}\n\t}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,78 @@
+{"zone": "highpass", "part": 1,
+ "quests": [
+  {"id": "wiki:Orc_Scalp_Collecting", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses.",
+   "verified": [
+    "Captain_Ashlan (npc 5013) spawns at 100%: spawn2 6149, grid 2 exists with 37 waypoints",
+    "Dialogue chain works: [job] -> [Volunteer Watch] -> [orcs], Captain_Ashlan.lua:7-12",
+    "1 to 4 Orc Scalps (13791) in one hand-in are counted, then the reward is given once per scalp, Captain_Ashlan.lua:24-51",
+    "Factions 332 +5, 329, 331, 230 and 330 +2 each: all better, as on the wiki, and all used by NPCs",
+    "Coin is random from 0 to 1pp 3gp 6sp 8cp per scalp; exp 1000 per scalp",
+    "Orc Scalp drops in highpass from orc medics, soldiers, conscripts, scouts and the fanatic (lootdrops of loottables 5669 to 5672 and 20)",
+    "Unneeded items and coin are returned, Captain_Ashlan.lua:57"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player at dubious or worse loses the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back. Ashlan attacks only at scowls and sometimes at threatening, so dubious players (-101 to -500, for example a new dwarf or dark elf) do reach this.",
+     "cites": ["content/quests/highpass/Captain_Ashlan.lua:24", "content/quests/highpass/Captain_Ashlan.lua:53", "content/lua_modules/items.lua:65", "server/common/ruletypes.h:1027"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The orc acolyte, mercenary, warriors and berserker of Highpass never drop a scalp, though the wiki lists them. The berserker has no loot table at all. The other orcs there drop enough.",
+     "cites": ["npc_types:5130", "npc_types:5085", "npc_types:5002", "npc_types:5084", "wiki:Orc_Scalp"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says Ashlan also appears near the gnoll camp at the East Karana end. Here his only spawn and path are at the Kithicor end.",
+     "cites": ["spawn2:6149", "grid:2/5", "wiki:Orc_Scalp_Collecting"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki has fixed coin and faction +2/+1/+1/+1/+1. The script gives random coin and +5/+2/+2/+2/+2.",
+     "cites": ["content/quests/highpass/Captain_Ashlan.lua:37", "content/quests/highpass/Captain_Ashlan.lua:43", "wiki:Orc_Scalp_Collecting"]}],
+   "fixes": [
+    {"text": "Look at the faction before taking the scalps, so that return_items on line 57 gives them back. Put this in place of line 24 and drop the inner fac check (lines 35 and 52 to 55). Use 'fac > 7' here and 'fac < 8' on line 6 if Ashlan should accept dubious players as the wiki says of Captain Orben.",
+     "file": "content/quests/highpass/Captain_Ashlan.lua",
+     "code": "if(fac >= 7) then\n\tif(e.trade.item1.valid or e.trade.item2.valid or e.trade.item3.valid or e.trade.item4.valid) then\n\t\te.self:Say(\"I will not aid beings such as you.\");\n\tend\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13791,item2 = 13791,item3 = 13791,item4 = 13791})) then"}]},
+
+  {"id": "wiki:Gnoll_Scalp_Collecting", "status": "PARTIAL", "confidence": "HIGH", "tags": [],
+   "summary": "Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps.",
+   "verified": [
+    "Captain_Orben (npc 5036) spawns at 100%: spawn2 6179, grid 8 exists with 15 waypoints",
+    "Dialogue chain works: [job] -> [Volunteer Watch] -> [gnolls], Captain_Orben.lua:7-12",
+    "1 to 4 Gnoll Scalps (13792) in one hand-in are counted, then the reward is given once per scalp, Captain_Orben.lua:24-52",
+    "Factions 332 +5, 329, 331, 230 and 330 +2 each: all better, as on the wiki, and all used by NPCs",
+    "Gnoll Scalp drops at 45% from the gnolls of highpass, e.g. npc 5076 (loottable 10879, lootdrop 43516)",
+    "Dubious is level 7 and covers -101 to -500 (rule_values Faction:DubiouslyFactionMinimum)",
+    "Unneeded items and coin are returned, Captain_Orben.lua:57"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The gate is one level too strict. The wiki says dubious or better; 'fac < 7' needs apprehensive or better.",
+     "cites": ["content/quests/highpass/Captain_Orben.lua:6", "content/quests/highpass/Captain_Orben.lua:35", "server/common/faction.h:33", "wiki:Gnoll_Scalp_Collecting"]},
+    {"category": "Script", "severity": "degrades", "text": "Refused players lose the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back.",
+     "cites": ["content/quests/highpass/Captain_Orben.lua:24", "content/quests/highpass/Captain_Orben.lua:53", "content/lua_modules/items.lua:65"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki gives the largest faction gain to Corrupt Qeynos Guards (+2, others +1). The script gives it to Highpass Guards (+5, others +2), as Ashlan does.",
+     "cites": ["content/quests/highpass/Captain_Orben.lua:43", "content/quests/highpass/Captain_Orben.lua:46", "wiki:Gnoll_Scalp_Collecting"]}],
+   "fixes": [
+    {"text": "Accept dubious players in the dialogue (line 6).", "file": "content/quests/highpass/Captain_Orben.lua", "code": "elseif(fac < 8) then"},
+    {"text": "Look at the faction before taking the scalps and accept dubious, so that return_items on line 57 gives refused scalps back. Put this in place of line 24 and drop the inner fac check (lines 35 and 52 to 55).",
+     "file": "content/quests/highpass/Captain_Orben.lua",
+     "code": "if(fac > 7) then\n\tif(e.trade.item1.valid or e.trade.item2.valid or e.trade.item3.valid or e.trade.item4.valid) then\n\t\te.self:Say(\"I will not aid beings such as you.\");\n\tend\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13792,item2 = 13792,item3 = 13792,item4 = 13792})) then"}]},
+
+  {"id": "repo:highpass/Jovan", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:kaladima", "CROSS_ZONE:oot", "CROSS_ZONE:soltemple"],
+   "summary": "Works: a Tumpy Tonic gives the Icon of the Fervent. It is a step of the wiki's Armor of the Priest Quests (Vambraces of the Fervent).",
+   "verified": [
+    "Jovan (npc 5049) spawns at 25%, 50% and 50%: spawn2 6144, 6200, 6221",
+    "His greeting names the tonic, and [tonic] sends the player to Tumpy Irontoe in Kaladim, Jovan.lua:3-5",
+    "Tumpy_Irontoe makes Tumpy Tonic 12114 from Kiola Nut 13340 and Water Flask 13006, kaladima/Tumpy_Irontoe.pl:11",
+    "Kiola Nut is sold by Cleonae_Kalen in oot (merchantlist 500949 slot 7)",
+    "12114 -> Icon of the Fervent 19006 and 1000 exp, then Jovan leaves until his respawn, Jovan.lua:12-17",
+    "The icon is taken by Blaize_the_Radiant, soltemple/Blaize_the_Radiant.pl:54",
+    "Wrong items are returned, Jovan.lua:19"],
+   "issues": [], "fixes": []},
+
+  {"id": "repo:highpass/Prak", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2"],
+   "summary": "Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.",
+   "verified": [
+    "Prak (npc 5054) spawns at 100%: spawn2 6205, grid 12",
+    "Letter for Prak 18795 comes from Zannsin_Resdinet, qeynos2/Zannsin_Resdinet.lua:23; its text row NotetoPrak1 exists (books 560)",
+    "18795 -> request to get rid of Stald, and that phrase triggers the instructions, Prak.lua:4 and 12",
+    "Guard_Stald (npc 5119, L14) spawns at 100% (spawn2 6245) and drops Stald's Badge 13793 at 22%, respawn 10 minutes",
+    "13793 -> Message to Zannsin 18028, Prak.lua:22-24; Zannsin takes it for Black Leather Cloak 1048, Zannsin_Resdinet.lua:34",
+    "Factions 329, 336, 332, 331 better and 304 worse, the same set as Jracol's step on the wiki",
+    "Wrong items are returned, Prak.lua:33"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Message to Zannsin opens blank: there is no books row for Note18028. Prak says where to take it, so no clue is lost.",
+     "cites": ["items:18028", "books:Note18028 absent", "content/quests/highpass/Prak.lua:23"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "Prak tells the player to follow Stald on his patrol, but Stald stands still at one spot. The wiki gives three possible places for him.",
+     "cites": ["content/quests/highpass/Prak.lua:5", "spawn2:6245", "wiki:Rogue_Errands"]}],
+   "fixes": []}],
+ "zone_issues": []}

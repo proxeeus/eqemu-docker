@@ -1,0 +1,670 @@
+{
+ "zone": "gfaydark",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Rain_Caller_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:akanon",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:kedge",
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:felwitheb"
+   ],
+   "summary": "The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong items, and the client can't use the bow's Firestrike charges.",
+   "verified": [
+    "Crate for Tonics 17979 -> 10x 12260 (sold by Ping, npc 9133) -> Crate of Tonic 12336: recipe 9921, no fail",
+    "12336 -> Tattered Toupee 12337; with 2x 12335 and 12338 -> Mane Attraction 12254 -> Glimmering Fairie Wing 12339: Sanfyrd lines 36 and 40, Ping line 30",
+    "Gorilla Hair 12335 drops 80% from hulking gorillas (cazicthule), Lock of Hair 12338 88% from npc 64096 (kedge)",
+    "12339 -> Pouch of Gold Dust 12333: Princess_Joleena.pl:13; she has a 15% chance in group 56021, the others can be killed",
+    "Wooden Heart 12334: 10% per Small Lantern from Jyle in freportw, line 20",
+    "12333 + 12334 + 8401 + 3000 gold -> Rain Caller 8402: Kinool_Goldsinger.lua:49; check_turn_in counts any mix of coins",
+    "Bow stats match the wiki item page"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "degrades",
+     "text": "Firestrike on the Rain Caller is spell 6840. The server sends a click effect to this client only below id 3000, so the bow arrives without its 5 charges. Spell 57, the classic Firestrike, has the same damage and range.",
+     "cites": [
+      "items:8402",
+      "server/zone/trilogy_client.cpp:8064",
+      "server/zone/trilogy_zone.cpp:4972",
+      "spells_new:57",
+      "spells_new:6840"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction changes at three hand-ins. Wiki: Gem Choppers, Merchants of Ak'Anon and King Ak'Anon better, Dark Reflection worse (mane); Fairie better (wing); Keepers of the Art, King Tearis Thex and Faydarks Champions better, The Dead worse (bow).",
+     "cites": [
+      "content/quests/akanon/Sanfyrd_Featherhead.lua:40-43",
+      "content/quests/lfaydark/Princess_Joleena.pl:13-16",
+      "content/quests/felwitheb/Kinool_Goldsinger.lua:49-53",
+      "wiki:Rain_Caller_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Joleena keeps wrong items: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/lfaydark/Princess_Joleena.pl:12-18"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The mane hand-in gives no experience; the wiki log shows some.",
+     "cites": [
+      "content/quests/akanon/Sanfyrd_Featherhead.lua:40",
+      "wiki:Rain_Caller_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Joleena thanks every player as 'Milky'.",
+     "cites": [
+      "content/quests/lfaydark/Princess_Joleena.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the classic Firestrike on the bow.",
+     "sql": "UPDATE items SET clickeffect = 57 WHERE id = 8402 AND clickeffect = 6840;"
+    },
+    {
+     "text": "Add factions and experience after line 42. Amounts are those of Sanfyrd's scrap metal hand-in (lines 24-29); the wiki gives none.",
+     "file": "content/quests/akanon/Sanfyrd_Featherhead.lua",
+     "code": "e.other:Faction(255,3,0);\ne.other:Faction(333,3,0);\ne.other:Faction(288,3,0);\ne.other:Faction(238,-3,0);\ne.other:AddEXP(1000);"
+    },
+    {
+     "text": "Add factions after line 53. The wiki gives the direction only, so the amount 10 is a choice.",
+     "file": "content/quests/felwitheb/Kinool_Goldsinger.lua",
+     "code": "e.other:Faction(275,10,0); -- Keepers of the Art\ne.other:Faction(279,10,0); -- King Tearis Thex\ne.other:Faction(246,10,0); -- Faydarks Champions\ne.other:Faction(239,-10,0); -- The Dead"
+    },
+    {
+     "text": "Use the player's name, raise Fairie (the amount 10 is a choice, the wiki gives none) and return other items.",
+     "file": "content/quests/lfaydark/Princess_Joleena.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 12339 => 1)) {\n    quest::say(\"My wing!! I am so happy!! Thank you $name. You have proved that I can trust giants once again. Please take a Pouch of Fairie Gold Dust. Its magical properties are desired by all.\");\n    quest::faction(388, 10); # Fairie\n    quest::exp(1500);\n    quest::summonitem(12333);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Scouts_Leggings",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:cauldron"
+   ],
+   "summary": "Works: Faldor Hendrys always drops the Emerald Shard that Tylfon wants, and the leggings match the wiki.",
+   "verified": [
+    "Tylfon (npc 54091) spawns: spawn2 13816, chance 100",
+    "Elmion_Hendrys (npc 70005) spawns: cauldron spawn2 9874; he answers 'faldor hendrys' above dubious",
+    "Faldor_Hendrys (npc 2140) spawns: qeynos2 spawn2 26155, grid 104 with 13 waypoints, respawn 8000 s",
+    "Emerald Shard 13322 drops 100%: loottable 88244",
+    "13322 -> Silvermesh Leggings 3315: Tylfon.pl:95; stats match the wiki",
+    "Wrong items are returned: Tylfon.pl:102"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Faldor answers a hail with a line about his library and spell scrolls. The wiki's line is in the script, commented out, and his reply about the gem is missing.",
+     "cites": [
+      "content/quests/qeynos2/Faldor_Hendrys.lua:3-4",
+      "wiki:Faldor_Hendrys"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the wiki's lines.",
+     "file": "content/quests/qeynos2/Faldor_Hendrys.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"What do you want?!! Can't you see I am busy drinking here? You don't even look like you belong here. You can have my seat when I am good and ready to leave, which won't be for a while yet. If I were you I would get lost before I got myself hurt.\");\n\telseif(e.message:findi(\"gem of tunare\")) then\n\t\te.self:Say(\"Listen buddy!! I do NOT know what you are babbling about! If you know what's good for you, then you'd best leave.\");\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Scouts_Cape_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Works: Geeda's token goes to Kelynn in Crushbone, and his note gives the cape.",
+   "verified": [
+    "Geeda (npc 54090) spawns: spawn2 13815, chance 100",
+    "'contributed' -> Useless Token 12184: Geeda.pl:13",
+    "Kelynn (npc 58056) spawns: crushbone spawn2 224152, 50% with an elven slave who can be killed",
+    "12184 -> Crushbone Information 12183: Kelynn.lua:10",
+    "12183 -> Scouts Cape 2914, faction 316 +10, 5000 exp: Geeda.pl:19-24; stats match the wiki",
+    "Wrong items are returned: Geeda.pl:28, Kelynn.lua:16"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "[assist the scouts] gets a reply only as 'will assist the scouts'.",
+     "cites": [
+      "content/quests/gfaydark/Geeda.pl:6",
+      "content/quests/gfaydark/Geeda.pl:8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Match the bracketed words.",
+     "file": "content/quests/gfaydark/Geeda.pl",
+     "code": "if($text=~/assist the scouts/i){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Call_of_Flame_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastkarana",
+    "CROSS_ZONE:kithicor",
+    "CROSS_ZONE:kaladimb",
+    "CROSS_ZONE:soldungb",
+    "CROSS_ZONE:gukbottom",
+    "CROSS_ZONE:mistmoore"
+   ],
+   "summary": "The spell can be earned from start to finish, but Kithicor's faction change is the wrong way round, two NPCs keep wrong items, and the letter has no class or level check.",
+   "verified": [
+    "Letter 20876 -> eggs 20877 -> Symbol 20878 -> Note of Credit 20879 -> Gift 20880: Devin_Ashwood.pl:21, Ganelorn_Oast.lua:12 and 22, Kithicor.pl:9, Aanina_Rockfinder.pl:2",
+    "Burnt Sash 20881 drops 11% from imp protectors (soldungb), Adamantite Band 10151 7.2% from reanimated hands (gukbottom)",
+    "Wakizashi 5408: both fangs (66% each) to an avenging caitiff, npc 59020, mistmoore",
+    "The four items spawn Vance Bearstalker 15195 on grid 163 (15 waypoints): Ganelorn_Oast.lua:27-29",
+    "He always drops Poacher's Head 20882 -> scroll 15691, spell 691: Ganelorn_Oast.lua:37-39",
+    "Ganelorn, Kithicor and Devin spawn at 100%; Aanina 33% in group 66053, shared with two NPCs that can be killed"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The eggs raise Unkempt Druids by 50. The wiki lowers them.",
+     "cites": [
+      "content/quests/kithicor/Kithicor.pl:14",
+      "faction_list:324",
+      "wiki:Call_of_Flame_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Kithicor and Aanina keep wrong items: no return_items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/kithicor/Kithicor.pl:8-17",
+      "content/quests/kaladimb/Aanina_Rockfinder.pl:1-6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Anyone gets the letter. The wiki gives it only to rangers of level 50 and up; others are told \"I'm sorry, I don't trust you with such a task\".",
+     "cites": [
+      "content/quests/gfaydark/Devin_Ashwood.pl:19-22",
+      "wiki:Call_of_Flame_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Kithicor's hand-in gives no experience; the wiki log shows some.",
+     "cites": [
+      "content/quests/kithicor/Kithicor.pl:9-16",
+      "wiki:Call_of_Flame_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Devin speaks Lily's lines, so they show as 'Devin Ashwood Lily Ashwood sulks.' and as one long line of his own.",
+     "cites": [
+      "content/quests/gfaydark/Devin_Ashwood.pl:7",
+      "content/quests/gfaydark/Devin_Ashwood.pl:16-17",
+      "content/quests/gfaydark/Devin_Ashwood.pl:20"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lower Unkempt Druids, give experience (1000, the amount of Ganelorn's hand-ins; the wiki has no number) and return other items.",
+     "file": "content/quests/kithicor/Kithicor.pl",
+     "code": "    quest::faction( 324, -50);\n    quest::exp(1000);\n    quest::summonitem(20878);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Return other items at the end of EVENT_ITEM, after line 5.",
+     "file": "content/quests/kaladimb/Aanina_Rockfinder.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Check class and level before the letter.",
+     "file": "content/quests/gfaydark/Devin_Ashwood.pl",
+     "code": "if ($text=~/I will take him the letter/i) {\n  if ($class eq 'Ranger' && $ulevel >= 50) {\n    quest::emote(\"nods as Lily Ashwood smiles sweetly. 'Thank you sooo much.'\");\n    quest::summonitem(20876);\n  }\n  else {\n    quest::say(\"Lily says, 'I'm sorry, I don't trust you with such a task.'\");\n  }\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Trueshot_Longbow_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kaladima",
+    "CROSS_ZONE:kaladimb",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "The bow can be made, but Maesyn asks for kindly faction where the wiki says amiable, so a new ranger gets no Material Pack.",
+   "verified": [
+    "Maesyn (npc 54088), Trantor (67033), Jyle (9008) and Tumpy (60011) spawn at 100%",
+    "2 Tumpy Tonics 12114, together or one at a time -> Dwarven Wire 12111: Trantor_Everhot.pl:23-51",
+    "Small Lantern 13003 -> Wooden Shards 13824 (90%): freportw/Jyle_Windshot.lua:18-20",
+    "Micro Servo 12113 drops 90% from rogue clockworks (steamfont); Spiderling Silk 13099 is common",
+    "The four parts in Material Pack 17951 -> Pack of Materials 12112: recipe 6783, no fail",
+    "12112 -> Treant Bow Staff 8091, 6 gold, five factions: Maesyn_Trueshot.pl:47-55",
+    "8091 + 12111 + 12113 + Planing Tool 8086 in a Fletching Kit -> Trueshot Longbow 8401: recipe 2274, trivial 235"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The pack needs $faction below 4, which is kindly (500 points). The wiki and the script's own note say amiable. A wood elf ranger of Tunare starts at +150, and 250 after the guild note, and is refused.",
+     "cites": [
+      "content/quests/gfaydark/Maesyn_Trueshot.pl:22-23",
+      "faction_list:246",
+      "server/common/ruletypes.h:1023",
+      "server/common/ruletypes.h:1024",
+      "wiki:Trueshot_Longbow_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tumpy Irontoe keeps wrong items, also a nut or flask handed in alone: no return_items in EVENT_ITEM.",
+     "cites": [
+      "content/quests/kaladima/Tumpy_Irontoe.pl:10-16"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Pack of Materials gives no experience. The wiki log shows some.",
+     "cites": [
+      "content/quests/gfaydark/Maesyn_Trueshot.pl:47-56",
+      "wiki:Trueshot_Longbow_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let amiable players have the pack.",
+     "file": "content/quests/gfaydark/Maesyn_Trueshot.pl",
+     "code": "if($faction < 5) { #Amiable or better"
+    },
+    {
+     "text": "Use check_handin and return the rest.",
+     "file": "content/quests/kaladima/Tumpy_Irontoe.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 13340 => 1, 13006 => 1)) {\n    quest::say(\"Here you go. One Tumpy Tonic. Don't drink that too fast now.\");\n    quest::summonitem(12114);\n    quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Give experience after line 55. The wiki has no amount; 1000 is what Trantor gives.",
+     "file": "content/quests/gfaydark/Maesyn_Trueshot.pl",
+     "code": "quest::exp(1000);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Vest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given.",
+   "verified": [
+    "Linadian spawns: npc 54050 (gfaydark spawn2 13732) and npc 9011 (freportw spawn2 13492), chance 100",
+    "Shoulderpads 13917 and 13319 drop from legionnaires (5.5% and 7.9%), belts 13916 and 13318 from many orcs",
+    "2 pads + 2 belts + 10 gold -> Banded Orc Vest 12187, four factions +1, 150 exp: lines 18-35 in both files",
+    "Vest stats match the wiki; the dialogue needs indifferent or better, as on the wiki",
+    "Wrong items and coin are returned: line 37"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Her text and the wiki want two shoulderpads, one belt and 10 gold, but item3 and item4 are both the belt. Nothing in the game tells the player to bring a second one.",
+     "cites": [
+      "content/quests/gfaydark/Linadian.lua:8",
+      "content/quests/gfaydark/Linadian.lua:18",
+      "content/quests/gfaydark/Linadian.lua:27",
+      "content/quests/freportw/Linadian.lua:8",
+      "content/quests/freportw/Linadian.lua:18",
+      "content/quests/freportw/Linadian.lua:27",
+      "wiki:Orc_Vest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kelethin Merchants rise by 1; the wiki has 5.",
+     "cites": [
+      "content/quests/gfaydark/Linadian.lua:22",
+      "content/quests/gfaydark/Linadian.lua:31",
+      "wiki:Orc_Vest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take one belt, at line 18 and line 27.",
+     "file": "content/quests/gfaydark/Linadian.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13917,item2 = 13917,item3 = 13916,gold = 10})) then -- line 18\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13319,item2 = 13319,item3 = 13318,gold = 10})) then -- line 27"
+    },
+    {
+     "text": "Take one belt, at line 18 and line 27.",
+     "file": "content/quests/freportw/Linadian.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13917,item2 = 13917,item3 = 13916,gold = 10})) then -- line 18\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13319,item2 = 13319,item3 = 13318,gold = 10})) then -- line 27"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/#Second_Fragment_of_Igok",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:rathemtn"
+   ],
+   "summary": "Later era: one step of a froglok wizard quest. It can't be done, since the quest giver doesn't exist. Remove the NPC and the script.",
+   "verified": [
+    "#Second_Fragment_of_Igok (npc 54002) spawns: spawn2 13671, chance 100",
+    "A hail with Attuned Portal Prism 63118 gives Second Igok Fragment 63128: line 4",
+    "Era: the prism is for froglok wizards only, and this client has no froglok players",
+    "Era: the NPC is race 330; the client's race names end at 213",
+    "63118 and 63128 go to Anlut_Heavenfall in rathemtn, who is not in npc_types"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The quest can't be started or finished: Anlut Heavenfall, who gives the prism and takes the fragments, is not in the database.",
+     "cites": [
+      "content/quests/rathemtn/Anlut_Heavenfall.lua:61-65",
+      "items:63118"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The fragment stands in Greater Faydark as race 330, which this client doesn't know.",
+     "cites": [
+      "npc_types:54002",
+      "spawn2:13671"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the NPC out of the world and delete the script.",
+     "file": "content/quests/gfaydark/#Second_Fragment_of_Igok.lua",
+     "sql": "DELETE FROM spawn2 WHERE id = 13671;"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Aliafya_Mistrunner",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Later era: Leafrunner newbie armor and scimitar for wood elf druids. All of it works, but the wiki marks the NPC \"not classic\". Remove it.",
+   "verified": [
+    "Aliafya_Mistrunner (npc 54072) spawns: spawn2 13797, chance 100",
+    "2x Battle Beads 27537 + Battle Plans 27538 -> Scimitar of the Leafrunner 27531, 20000 exp: line 51",
+    "Plans drop 100% from #Lord_Darish (npc 58028), beads 88% from him and Emperor Crush",
+    "Seven materials combine in kit 17366 (recipes 8644, 8777-8782) with the components she names; all can be obtained",
+    "Seven pieces from material and pattern: recipes 8783-8789",
+    "Wrong items are returned: line 56"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks this NPC as not classic and says she was removed from its server.",
+     "cites": [
+      "wiki:Aliafya_Mistrunner"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script, or keep it if newbie armor is wanted.",
+     "file": "content/quests/gfaydark/Aliafya_Mistrunner.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Kilij's_Plans",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:sro"
+   ],
+   "summary": "The plans and three enchanted gold bars give the kilij, but Bilrio keeps every wrong item.",
+   "verified": [
+    "Bilrio_Surecut (npc 54104) spawns: spawn2 13829, chance 100",
+    "Sandgiant_Husam (npc 35124) spawns in sro: spawn2 10853, 45%; drops Kilij Plans 12206 100%",
+    "Enchanted Gold Bar 16506 is made by spell 669 (enchanter 24)",
+    "12206 + 3x 16506 -> Brazen Brass Kilij 5366, 1500 exp, four factions +30: Bilrio_Surecut.pl:23-30",
+    "Stats match the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "EVENT_ITEM has no return_items: the plans or bars handed in alone, or any other item, are lost.",
+     "cites": [
+      "content/quests/gfaydark/Bilrio_Surecut.pl:22-32"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items after line 31.",
+     "file": "content/quests/gfaydark/Bilrio_Surecut.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Hatchets",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Two hatchets give a weapon, coin and the wiki's factions, but there is no experience and the amiable minimum isn't checked.",
+   "verified": [
+    "Dill_Fireshine (npc 54109) spawns: spawn2 13833, chance 100",
+    "orc_hatchetman (npc 54193) has 86 spawn points in gfaydark and drops Orc Hatchet 12108 80%",
+    "2x 12108 -> one of 5047, 5048 and 7032, 1-2 silver, factions 246, 279, 226 and 310 up, 234 down: lines 26-35",
+    "One hatchet is handed back with the wiki's line: lines 37-39",
+    "Wrong items are returned: line 65"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki needs amiable faction; the script takes the hatchets at any standing.",
+     "cites": [
+      "content/quests/gfaydark/Dill_Fireshine.pl:26",
+      "wiki:Orc_Hatchets"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience. The wiki log shows some.",
+     "cites": [
+      "content/quests/gfaydark/Dill_Fireshine.pl:26-36",
+      "wiki:Orc_Hatchets"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists Rusty Short Sword, Rusty Spear and Rusty Two Handed Sword, and not the Cast-Iron Rapier.",
+     "cites": [
+      "content/quests/gfaydark/Dill_Fireshine.pl:28",
+      "wiki:Orc_Hatchets"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check for amiable or better at line 26. Below that, return_items gives the hatchets back.",
+     "file": "content/quests/gfaydark/Dill_Fireshine.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 12108 => 2)) { #Orc Hatchet x 2"
+    },
+    {
+     "text": "Give experience after line 35. The amount is not on the wiki and has to be chosen; 500 is what the Felwithe orc runner quest gives.",
+     "file": "content/quests/gfaydark/Dill_Fireshine.pl",
+     "code": "quest::exp(500);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Runner_(Kelethin)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "The pouch and the letter both give an item, coin and the wiki's factions, but no experience.",
+   "verified": [
+    "orc_runner (npc 68223) spawns at 18 points in butcher, 50% chance",
+    "He drops Sealed Letter 18840 (100%) and Runner Pouch 13226 (44%); the letter's text is in books",
+    "13226 -> Raw-hide Tunic 2140 and 9 gold to 2 platinum: Dill_Fireshine.pl:52-61",
+    "18840 -> Longbow 8003 and 9 gold to 2 platinum: Dill_Fireshine.pl:41-50",
+    "Factions 226, 246, 279 and 310 up, 234 down, as on the wiki",
+    "Wrong items are returned: line 65"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Neither hand-in gives experience. The wiki log shows some at both.",
+     "cites": [
+      "content/quests/gfaydark/Dill_Fireshine.pl:41-51",
+      "content/quests/gfaydark/Dill_Fireshine.pl:52-62",
+      "wiki:Orc_Runner_(Kelethin)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The pouch gives a Raw-hide Tunic, which the wiki doesn't list. Its log shows a Rusty Two Handed Sword, and it also names Rusty Short Sword, Rusty Spear and Tarnished Bastard Sword.",
+     "cites": [
+      "content/quests/gfaydark/Dill_Fireshine.pl:54",
+      "wiki:Orc_Runner_(Kelethin)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give experience after line 50 and after line 61. The amount is not on the wiki; 500 is what the Felwithe version gives for the same items.",
+     "file": "content/quests/gfaydark/Dill_Fireshine.pl",
+     "code": "quest::exp(500);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Pixie_Dust_(Kelethin_Rogue)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lfaydark"
+   ],
+   "summary": "Works: six pixie dust in Expin's pouch give a patchwork piece, coin, experience and faction.",
+   "verified": [
+    "Expin (npc 54030) spawns: spawn2 13673, chance 100",
+    "'new scout of Kelethin' -> Empty Pouch 17957 (6 slots): line 26",
+    "Pixie Dust 12105 drops 100% from pixie tricksters, 57 spawn points in gfaydark",
+    "6x 12105 in 17957 -> Pouch of Pixie Dust 12109: recipe 9134, no fail",
+    "12109 -> one of five patchwork pieces, 2 silver, faction 316 +10, 800 exp: lines 35-40",
+    "Wrong items are returned: line 49"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists only the Patchwork Tunic and has 6 silver 3 copper; the script gives one of five pieces and 2 silver.",
+     "cites": [
+      "content/quests/gfaydark/Expin.pl:13",
+      "content/quests/gfaydark/Expin.pl:38",
+      "wiki:Pixie_Dust_(Kelethin_Rogue)"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:gfaydark/Expin",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: a sketch for rogue poisons. It can't be done, since the Crumpled Piece of Paper has no source. Remove lines 28-31 and 42-46.",
+   "verified": [
+    "Crumpled Piece of Paper 16390 -> Remiss Sketch 24098, 5061818 exp: line 42",
+    "16390 has no source in the database or scripts",
+    "The sketch is only used by recipes 2910 (Confusing Whisper 10288) and 2939 (Dreams of Drusella 10289)",
+    "Era: these poisons use spells 2415 and 2416, and the client's spells end at 2010",
+    "Era: Twilight Worms 24089 for recipe 2939 drop only from npcs of zone 179, who never spawn"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Crumpled Piece of Paper can't be obtained, so the hand-in can never happen.",
+     "cites": [
+      "items:16390",
+      "content/quests/gfaydark/Expin.pl:42"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The sketch's poisons cast spells this client doesn't have.",
+     "cites": [
+      "items:10288",
+      "items:10289",
+      "tradeskill_recipe:2910"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the 'dark assassin' reply (lines 28-31) and the paper hand-in (lines 42-46). Keep the rest for Pixie Dust.",
+     "file": "content/quests/gfaydark/Expin.pl"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

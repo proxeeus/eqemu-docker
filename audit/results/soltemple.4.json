@@ -1,0 +1,433 @@
+{
+ "zone": "soltemple",
+ "part": 4,
+ "quests": [
+  {
+   "id": "wiki:Broom_Of_Trilon_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:najena"
+   ],
+   "summary": "The four items give the Broom of Trilon, with faction and experience, but Vira keeps any wrong item.",
+   "verified": [
+    "Vira (npc 80015) spawns: spawn2 7722; every bracketed keyword in her text has a matching trigger, Vira.pl:5-34",
+    "Broom 16544 + Cyclops Toes 16543 + Griffon Feathers 16538 + Star Ruby 10032 -> 6360, Vira.pl:41-48",
+    "Broom 16544 drops from a_magician in najena (loottable 230, lootdrop 88257)",
+    "Cyclops Toes and Griffon Feathers drop from NPCs that spawn; Star Ruby is sold in qeynos2, freportn and commons",
+    "Faction 415 better and 416 worse, as on the wiki; no faction or class gate"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.",
+     "cites": [
+      "content/quests/soltemple/Vira.pl:38",
+      "content/quests/soltemple/Vira.pl:84",
+      "items:13002",
+      "items:6026"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the focus effect Minion of Air and a click level of 20. Item 6360 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide.",
+     "cites": [
+      "items:6360",
+      "wiki:Broom_of_Trilon"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items as the last line of EVENT_ITEM, after the block at line 80-83 (one fix for all of Vira's quests).",
+     "file": "content/quests/soltemple/Vira.pl",
+     "code": "  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Shovel_Of_Ponz_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:najena"
+   ],
+   "summary": "The four items give the Shovel of Ponz, with faction and experience, but Vira keeps any wrong item.",
+   "verified": [
+    "Vira (npc 80015) spawns: spawn2 7722; every bracketed keyword in her text has a matching trigger, Vira.pl:5-34",
+    "Ruby 10035 + Gargoyle Eye 10014 + Shovel 16545 + Hill Giant Toes 16539 -> 6361, Vira.pl:51-58",
+    "Shovel 16545 drops from a_magician in najena (lootdrop 88257) and an_alligator in cazicthule (lootdrop 8861)",
+    "Gargoyle Eye (oot, mistmoore) and Hill Giant Toes (rathemtn, northkarana) drop from NPCs that spawn; Ruby is sold by 24 merchants that spawn",
+    "Faction 415 better and 416 worse, as on the wiki; no faction or class gate"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.",
+     "cites": [
+      "content/quests/soltemple/Vira.pl:38",
+      "content/quests/soltemple/Vira.pl:84",
+      "items:13002",
+      "items:6026"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the focus effect Minion of Earth and a click level of 20. Item 6361 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide.",
+     "cites": [
+      "items:6361",
+      "wiki:Shovel_of_Ponz"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items as the last line of EVENT_ITEM, after the block at line 80-83 (one fix for all of Vira's quests).",
+     "file": "content/quests/soltemple/Vira.pl",
+     "code": "  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Stein_Of_Ulissa_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:najena"
+   ],
+   "summary": "The four items give the Stein of Ulissa, with faction and experience, but Vira keeps any wrong item.",
+   "verified": [
+    "Vira (npc 80015) spawns: spawn2 7722; every bracketed keyword in her text has a matching trigger, Vira.pl:5-34",
+    "Ice Giant Toes 16540 + Mermaid Scale 16542 + Sapphire 10034 + Stein 16547 -> 6363, Vira.pl:61-68",
+    "Stein 16547 drops from a_magician in najena (loottable 230, lootdrop 88257)",
+    "Ice Giant Toes (everfrost) and Mermaid Scale (kedge) drop from NPCs that spawn; Sapphire is sold in qeynos2 and freportn",
+    "Faction 415 better and 416 worse, as on the wiki; no faction or class gate"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.",
+     "cites": [
+      "content/quests/soltemple/Vira.pl:38",
+      "content/quests/soltemple/Vira.pl:84",
+      "items:13002",
+      "items:6026"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the focus effect Minion of Water and a click level of 20. Item 6363 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide.",
+     "cites": [
+      "items:6363",
+      "wiki:Stein_of_Ulissa"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items as the last line of EVENT_ITEM, after the block at line 80-83 (one fix for all of Vira's quests).",
+     "file": "content/quests/soltemple/Vira.pl",
+     "code": "  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Torch_Of_Alna_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:najena"
+   ],
+   "summary": "The four items give the Torch of Alna, with faction and experience, but Vira keeps any wrong item.",
+   "verified": [
+    "Vira (npc 80015) spawns: spawn2 7722; every bracketed keyword in her text has a matching trigger, Vira.pl:5-34",
+    "Torch 16546 + Fire Drake Scale 16534 + Fire Emerald 10033 + Fire Giant Toes 16541 -> 6362, Vira.pl:71-78",
+    "Torch 16546 drops from a_magician in najena (loottable 230, lootdrop 88257)",
+    "Fire Drake Scale (lavastorm) and Fire Giant Toes (soldungb) drop from NPCs that spawn; Fire Emerald is sold in qeynos2, freportn and commons",
+    "Faction 415 better and 416 worse, as on the wiki; no faction or class gate"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.",
+     "cites": [
+      "content/quests/soltemple/Vira.pl:38",
+      "content/quests/soltemple/Vira.pl:84",
+      "items:13002",
+      "items:6026"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the focus effect Minion of Fire and a click level of 20. Item 6362 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide.",
+     "cites": [
+      "items:6362",
+      "wiki:Torch_of_Alna"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items as the last line of EVENT_ITEM, after the block at line 80-83 (one fix for all of Vira's quests).",
+     "file": "content/quests/soltemple/Vira.pl",
+     "code": "  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:soltemple/Vira",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:gunthak"
+   ],
+   "summary": "One step of the Legacy of Ykesha quest for Primal Remedy. It is after this client and can't be started.",
+   "verified": [
+    "Vial of Liquid 58003 -> Note to Vera 58004, Vira.pl:80-83",
+    "Era: the script's own header says 'primal rememdy, LoY era', and the text speaks of Broken Skull",
+    "Nothing gives 58003 and no script takes 58004",
+    "Vera (npc 224192) is in gunthak, which is not in the Trilogy world"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The vial has no source, the note has no taker, and the other NPC is in a zone this client lacks. Harmless, and best removed.",
+     "cites": [
+      "content/quests/soltemple/Vira.pl:2",
+      "content/quests/soltemple/Vira.pl:80",
+      "items:58003",
+      "items:58004",
+      "npc_types:224192"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: delete lines 80-83.",
+     "file": "content/quests/soltemple/Vira.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Harvester_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:commons"
+   ],
+   "summary": "Can't be done: no NPC that exists drops the Shadowed Scythe, and the note step is missing.",
+   "verified": [
+    "Vurgo (npc 80016) spawns: spawn2 7723",
+    "Script takes 10538+10031+7331+5103 at once -> Harvester 5316, Vurgo.pl:19-20",
+    "Shadowed Scythe 5103 is only in loot tables 532-537 (A_Shadowed_Man) and 1748-1753 (A_Shadowed_Man_Pet), which no NPC uses; no merchant or script gives it. The shadowed men use 10885, whose weapons are Scimitar, Halberd and Rapier",
+    "Fungus Eye 10538 drops from mortuary_fungus in unrest (lootdrop 17641)",
+    "Shadowed Knife 7331 drops from a_goblin_headmaster in oot (spawn2 12188, lootdrop 80022)",
+    "Fire Opal 10031 is sold in freportn and gfaydark",
+    "Vurgo's note exists as item 18944 with a book text (books.name VurgoHarv)",
+    "Wrong items and coin come back, Vurgo.pl:23-30"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Shadowed Scythe (5103) can't be had. On the wiki it drops from shadowed men; here all 16 of them use loottable 10885, which lacks it, and no NPC uses the tables that have it (532-537, pets 1748-1753).",
+     "cites": [
+      "lootdrop_entries:2125/5103",
+      "loottable:532",
+      "loottable:1748",
+      "loottable_entries:10885/43537",
+      "wiki:Shadowed_Scythe"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The scythe alone is refused ('I don't need this') instead of giving the reminder note (18944), so a temporary (no-rent) scythe must be kept until the other three items are found. Vurgo also never names those three items.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:9",
+      "content/quests/soltemple/Vurgo.pl:19",
+      "content/quests/soltemple/Vurgo.pl:24",
+      "items:18944",
+      "wiki:Harvester_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction or experience. The wiki has Temple of Solusek Ro better and Shadowed Men worse at both hand-ins.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:19",
+      "faction_list:415",
+      "faction_list:416",
+      "wiki:Harvester_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed words alone do nothing: the triggers need 'what harvester' and 'what scythe components'.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:5",
+      "content/quests/soltemple/Vurgo.pl:8"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the shadowed men the existing weapon drop of table 532 (lootdrop 2125) as well, at that table's own 7%: the scythe comes at about 0.5% per kill, and the Shadowed Book at 0.4%. The wiki lists the scythe at 9%; raise the probability if it is too rare. Setting their loottable_id to 532 would also work, but makes the shadow items of other quests far rarer (Shadowed Ball 80% to 0.4%, Patch of Shadow 18% to 0.4%). Words of Darkness has the same fix: run it once.",
+     "sql": "INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (10885, 2125, 1, 1, 1, 7);"
+    },
+    {
+     "text": "Replace EVENT_ITEM with the two-step version; add the Words of Darkness branches (see that quest) before the else. Experience and faction amounts aren't on the wiki; these are the ones Vira.pl uses.",
+     "file": "content/quests/soltemple/Vurgo.pl",
+     "code": "sub EVENT_ITEM {\n  my $coin = $copper + 10 * $silver + 100 * $gold + 1000 * $platinum;\n  if (plugin::check_handin(\\%itemcount, 5103 => 1)) { # Shadowed Scythe\n    quest::say(\"A Shadowed Scythe - well done. The weapons of the shadowed men tend to disappear, so I have given you a note to remind me that you have supplied me with a scythe. Give me the note with the following items and I will forge you a Harvester: a fungus eye from a Mortuary Fungus in the Estate of Unrest, a shadowed knife from an island goblin headmaster in the Ocean of Tears, and a fire opal.\");\n    quest::summonitem(18944); # Note (VurgoHarv)\n    quest::faction(415, 15);  # Temple of Solusek Ro\n    quest::faction(416, -15); # Shadowed Men\n    quest::ding();\n    quest::exp(1000);\n  }\n  elsif (plugin::check_handin(\\%itemcount, 18944 => 1, 10538 => 1, 7331 => 1, 10031 => 1)) {\n    quest::summonitem(5316); # Harvester\n    quest::faction(415, 15);  # Temple of Solusek Ro\n    quest::faction(416, -15); # Shadowed Men\n    quest::ding();\n    quest::exp(1000);\n  }\n  else {\n    if ($coin > 0) { quest::givecash($copper, $silver, $gold, $platinum); }\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    },
+    {
+     "text": "Accept the bracketed words, lines 5 and 8.",
+     "file": "content/quests/soltemple/Vurgo.pl",
+     "code": "if($text=~/harvester/i){\n...\nif($text=~/scythe components/i){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Words_of_Darkness_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lakerathe",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:hateplane"
+   ],
+   "summary": "The three books give the Words of Darkness, but the first one drops only in the Plane of Hate, and the note step, the 300 gold, faction and experience are missing.",
+   "verified": [
+    "Vurgo (npc 80016) spawns: spawn2 7723",
+    "Script takes 10536+10537+10529 -> Words of Darkness 10527, Vurgo.pl:21-22",
+    "Book of Darkness 10536 drops from Cyanelle in lakerathe (spawn2 11727, lootdrop 14088, 19%)",
+    "Book of Frost 10537 drops from an_icy_goblin in permafrost (spawn2 865, lootdrop 17640, 9.5%)",
+    "Shadowed Book 10529 always drops from an_Evangelist_of_Hate in hateplane (spawn2 6122, L55-56, 8 h respawn); its only other place is loot tables 532-537 (A_Shadowed_Man), which no NPC uses",
+    "Vurgo's note exists as item 18945 with a book text (books.name VurgoWord)",
+    "Wrong items and coin come back, Vurgo.pl:23-30"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "No shadowed man drops the Shadowed Book, though Vurgo sends the player to them: they use loottable 10885, and the tables that have it (532-537) are unused. The only source is a level 55-56 NPC in the Plane of Hate.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:15",
+      "items:10529",
+      "lootdrop_entries:87883/10529",
+      "lootdrop_entries:2125/10529",
+      "loottable_entries:10885/43537",
+      "wiki:Shadowed_Book"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Shadowed Book alone is refused instead of giving the reminder note (18945), so a temporary (no-rent) book must be kept until both others are found. The player is never told about the Book of Darkness, the Book of Frost or the 300 gold.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:15",
+      "content/quests/soltemple/Vurgo.pl:21",
+      "content/quests/soltemple/Vurgo.pl:24",
+      "items:18945",
+      "wiki:Words_of_Darkness_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The 300 gold are neither asked for nor needed. Coin handed in with the three books, as the wiki says, is kept without a check.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:21",
+      "content/quests/soltemple/Vurgo.pl:22",
+      "wiki:Words_of_Darkness_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "No faction or experience. The wiki has Temple of Solusek Ro better and Shadowed Men worse at both hand-ins.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:21",
+      "faction_list:415",
+      "faction_list:416",
+      "wiki:Words_of_Darkness_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracketed words alone do nothing for the components: the trigger needs 'what word components'.",
+     "cites": [
+      "content/quests/soltemple/Vurgo.pl:14"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the shadowed men the existing weapon drop of table 532 (lootdrop 2125), which holds the book: about one in 240 kills. Players on the wiki report one in 64 to one in 450. This is the same fix as under Harvester_Quest: run it once.",
+     "sql": "INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (10885, 2125, 1, 1, 1, 7);"
+    },
+    {
+     "text": "Add these two branches to the new EVENT_ITEM given under Harvester_Quest, before its else. Experience and faction amounts aren't on the wiki; these are the ones Vira.pl uses.",
+     "file": "content/quests/soltemple/Vurgo.pl",
+     "code": "  elsif (plugin::check_handin(\\%itemcount, 10529 => 1)) { # Shadowed Book\n    quest::say(\"A shadowed book! Well done! The items of the shadowed men tend to disappear, so I have given you a note to remind me that you have supplied me with a book. Give me the note with the following items and I will scribe for you Words of Darkness: a book of darkness from the Erudites in the tower by Lake Rathe, a book of frost from the icy goblin in Permafrost Keep and 300 golden coins.\");\n    quest::summonitem(18945); # Note (VurgoWord)\n    quest::faction(415, 15);  # Temple of Solusek Ro\n    quest::faction(416, -15); # Shadowed Men\n    quest::ding();\n    quest::exp(1000);\n  }\n  elsif ($coin >= 30000 && plugin::check_handin(\\%itemcount, 18945 => 1, 10536 => 1, 10537 => 1)) {\n    quest::say(\"All of the necessary components for me to scribe the Words of Darkness! Very good, adventurer. Take your tome, you have earned it.\");\n    quest::summonitem(10527); # Words of Darkness\n    quest::faction(415, 15);  # Temple of Solusek Ro\n    quest::faction(416, -15); # Shadowed Men\n    quest::ding();\n    quest::exp(1000);\n  }"
+    },
+    {
+     "text": "Accept the bracketed words, lines 11 and 14.",
+     "file": "content/quests/soltemple/Vurgo.pl",
+     "code": "if($text=~/words of darkness/i){\n...\nif($text=~/word components/i){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Darkforge_Armor_Quests",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:lfaydark"
+   ],
+   "summary": "All seven pieces can be made by the two undead knights, with the wiki's components and stats.",
+   "verified": [
+    "an_undead_knight 80000 (spawn2 7704) and an_undead_knight_ 80001 (spawn2 7705) spawn and use different scripts; the dialogue leads to each component list",
+    "Gauntlets 12292+12291+16507 -> 3144, Greaves 12294+12293+2x12297 -> 3145, Boots 12296+12295+2x12106 -> 3146, an_undead_knight.pl:22-39",
+    "Helm 12283+12284+2x13921 -> 3140, Breastplate 12285+12286+2x16507 -> 3141, Vambraces 12288+12287+9023 -> 3142, Bracer 12290+12289+19075 -> 3143, an_undead_knight_.pl:22-45",
+    "All 14 decayed pieces are in lootdrop 88681, on the cazicthule lizards that spawn (a_lizard_crusader and a_lizard_ritualist included)",
+    "Broken Minotaur Lord's Horn 19075 always drops from Minotaur_Lord 56161, which a dying minotaur slaver spawns about 20% of the time (a_minotaur_slaver.pl:18-19; slavers spawn: spawn2 7057-7072)",
+    "Enchanted Platinum Bar 16507 comes from spell 670 (Enchanter 34) on a Platinum Bar; scroll and bar are sold",
+    "Melatite (soldunga), Fairy Dust (lfaydark, gfaydark), Damaged Militia Helm (freportw) and Qeynos Kite Shield (qeynos, qeytoqrg) drop from NPCs that spawn",
+    "Wrong items and coin come back, an_undead_knight.pl:40-47 and an_undead_knight_.pl:46-53"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "With the three-item hand-ins (Gauntlets, Vambraces, Bracer), an extra fourth item or coin given along with them is kept.",
+     "cites": [
+      "content/quests/soltemple/an_undead_knight.pl:22",
+      "content/quests/soltemple/an_undead_knight_.pl:34",
+      "content/quests/soltemple/an_undead_knight_.pl:40"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

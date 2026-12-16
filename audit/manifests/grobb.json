@@ -1,0 +1,6691 @@
+{
+ "zone": "grobb",
+ "long_name": "Grobb",
+ "zone_id": 52,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 18,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 11,
+  "cross_zone_quests_starting_here": 5,
+  "quests_from_other_zones": 12,
+  "scripts": 42,
+  "scripts_by_kind": {
+   "dialogue": 5,
+   "flavour": 19,
+   "gives_without_handin": 1,
+   "handin": 17
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:A_Job_for_Nanrum",
+   "bucket": "MATCHED",
+   "title": "A Job for Nanrum",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "A_Job_for_Nanrum",
+   "wiki_revision": 332697,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Basher Nanrum",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Firebeetles",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Fire Beetle Eye",
+     "db_ids": [
+      10307
+     ],
+     "qty": 3
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Brass Earring",
+     "db_ids": [
+      10351
+     ]
+    },
+    {
+     "name": "Cat's Eye Agate",
+     "db_ids": [
+      10026
+     ]
+    },
+    {
+     "name": "Chunk of Metal Ore",
+     "db_ids": [
+      10060
+     ]
+    },
+    {
+     "name": "Hematite",
+     "db_ids": [
+      10018
+     ]
+    },
+    {
+     "name": "Silver Earring",
+     "db_ids": [
+      10006
+     ]
+    },
+    {
+     "name": "Turquoise",
+     "db_ids": [
+      10017
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Basher_Nanrum.lua",
+     "npc": "Basher Nanrum",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 29,
+       "requires": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 10351,
+         "name": "Brass Earring",
+         "random": true
+        },
+        {
+         "id": 10026,
+         "name": "Cat's Eye Agate",
+         "random": true
+        },
+        {
+         "id": 10060,
+         "name": "Chunk of Metal Ore",
+         "random": true
+        },
+        {
+         "id": 10018,
+         "name": "Hematite",
+         "random": true
+        },
+        {
+         "id": 10006,
+         "name": "Silver Earring",
+         "random": true
+        },
+        {
+         "id": 10017,
+         "name": "Turquoise",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 10
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -5
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      },
+      {
+       "line": 39,
+       "requires": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Three fire beetle eyes give a random gem, earring or ore, faction and experience, as on the wiki."
+   },
+   "npcs_not_in_database": [
+    "Firebeetles"
+   ]
+  },
+  {
+   "id": "wiki:Bone_Chips_Grobb",
+   "bucket": "MATCHED",
+   "title": "Bone Chips Grobb",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Bone_Chips_Grobb",
+   "wiki_revision": 459068,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule",
+    "kaladimb"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Decaying Skeleton",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "cabeast",
+      "ecommons",
+      "everfrost",
+      "feerrott",
+      "fieldofbone",
+      "freporte",
+      "freportw",
+      "gfaydark",
+      "innothule",
+      "kerraridge",
+      "lakeofillomen",
+      "misty",
+      "nektulos",
+      "nro",
+      "paineel",
+      "qeynos2",
+      "qeytoqrg",
+      "qrgtoqrg",
+      "rathemtn",
+      "sharvahl",
+      "steamfont",
+      "swampofnohope",
+      "tox",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "lakeofillomen",
+      "swampofnohope",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hukulk",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rusty Two Handed Sword",
+     "db_ids": [
+      5023
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Hukulk.lua",
+     "npc": "Hukulk",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword"
+        }
+       ],
+       "factions": [
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 10
+        },
+        {
+         "id": 261,
+         "name": "Green Blood Knights",
+         "value": -10
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -25
+        },
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 10
+        }
+       ],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "kaladimb/Gunlok_Jure.pl",
+     "npc": "Gunlok Jure",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 2116,
+         "name": "Small Patchwork Tunic",
+         "random": true
+        },
+        {
+         "id": 2122,
+         "name": "Small Tattered Gloves",
+         "random": true
+        },
+        {
+         "id": 5013,
+         "name": "Rusty Short Sword",
+         "random": true
+        },
+        {
+         "id": 5014,
+         "name": "Rusty Axe",
+         "random": true
+        },
+        {
+         "id": 5016,
+         "name": "Rusty Broad Sword",
+         "random": true
+        },
+        {
+         "id": 5023,
+         "name": "Rusty Two Handed Sword",
+         "random": true
+        },
+        {
+         "id": 6011,
+         "name": "Rusty Mace",
+         "random": true
+        },
+        {
+         "id": 13002,
+         "name": "Torch",
+         "random": true
+        },
+        {
+         "id": 13003,
+         "name": "Small Lantern",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 227,
+         "name": "Clerics of Underfoot",
+         "value": 10
+        },
+        {
+         "id": 274,
+         "name": "Kazon Stormhammer",
+         "value": 10
+        },
+        {
+         "id": 293,
+         "name": "Miners Guild 249",
+         "value": 10
+        }
+       ],
+       "exp": 25700,
+       "gives_coin": {
+        "copper": 7,
+        "silver": 10
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Hukulk.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "paineel/a_decaying_skeleton.pl",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Froglok_Skin_Mask_Quest",
+   "bucket": "MATCHED",
+   "title": "Froglok Skin Mask Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Froglok_Skin_Mask_Quest",
+   "wiki_revision": 342180,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Warrior, Cleric, Shadowknight, Rogue, Shaman, Wizard, Necromancer, Magician, Enchanter",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Spore Guardian",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Treskar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Huge Mushroom Head",
+     "db_ids": [
+      12190
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Froglok Skin Mask",
+     "db_ids": [
+      2308
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Treskar.lua",
+     "npc": "Treskar",
+     "dialogue_overlap": 0.89,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 12190,
+         "name": "Huge Mushroom Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2308,
+         "name": "Froglok Skin Mask"
+        }
+       ],
+       "factions": [
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 50
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -20
+        },
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 50
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -10
+        }
+       ],
+       "exp": 10000,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from start to finish, but one faction change goes to the wrong faction."
+   }
+  },
+  {
+   "id": "wiki:Greenblood_Tunics",
+   "bucket": "MATCHED",
+   "title": "Greenblood Tunics",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Greenblood_Tunics",
+   "wiki_revision": 459545,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Warrior, Cleric, Shadowknight, Rogue, Shaman, Wizard, Necromancer, Magician, Enchanter",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Bonlarg",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "oggok"
+     ],
+     "wiki_zones": [
+      "oggok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Treskar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Black Shadow Tunic",
+     "db_ids": [
+      12199
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Treskar.lua",
+     "npc": "Treskar",
+     "dialogue_overlap": 0.41,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "oggok/Bonlarg.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Da_Bashers",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Da Bashers",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Da_Bashers",
+   "wiki_revision": 458081,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ranjor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Mud Covered Tunic*",
+     "db_ids": [
+      13528
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Ranjor.lua",
+     "npc": "Ranjor",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 18790,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13528,
+         "name": "Mud Covered Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 100
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the Mud Covered Tunic, faction and experience."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Ranjor.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dark_Ones",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Dark Ones",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Dark_Ones",
+   "wiki_revision": 459452,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Kaglari",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Muck Stained Tunic*",
+     "db_ids": [
+      13529
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Dark Ones",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      237
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Kaglari.lua",
+     "npc": "Kaglari",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 44,
+       "requires": [
+        {
+         "id": 18791,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13529,
+         "name": "Muck Stained Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 237,
+         "name": "Dark Ones",
+         "value": 100
+        },
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 25
+        },
+        {
+         "id": 251,
+         "name": "Frogloks of Guk",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the Muck Stained Tunic, faction and experience."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Night_Keep",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Night Keep",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Night_Keep",
+   "wiki_revision": 458086,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Shadowknight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hukulk",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Black and Green Tunic*",
+     "db_ids": [
+      13530
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "with",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Hukulk.lua",
+     "npc": "Hukulk",
+     "dialogue_overlap": 0.66,
+     "handins": [
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 18792,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13530,
+         "name": "Black and Green Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 100
+        },
+        {
+         "id": 261,
+         "name": "Green Blood Knights",
+         "value": -15
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -25
+        },
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 5
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A troll shadowknight starts with the note, and Hukulk takes it for the tunic, faction and experience."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Hukulk.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:HEHE_Meat_Quest",
+   "bucket": "MATCHED",
+   "title": "HEHE Meat Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "HEHE_Meat_Quest",
+   "wiki_revision": 431354,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "neriaka",
+    "oggok",
+    "oot"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": "Warrior, Shadow Knight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Carver Cagrek",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb",
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Chef Dooga",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "oggok"
+     ],
+     "wiki_zones": [
+      "oggok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The Gobbler",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "neriaka"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nerbilik",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nerbilik's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [
+    {
+     "name": "High Elf Flesh",
+     "db_ids": [
+      13365
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Grobb Cleaver",
+     "db_ids": [
+      5413
+     ]
+    },
+    {
+     "name": "Ogre Butcher Gloves",
+     "db_ids": [
+      13386
+     ]
+    },
+    {
+     "name": "Preserved Leg",
+     "db_ids": [
+      13384
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "HEHE Meat",
+     "db_ids": [
+      13368
+     ]
+    },
+    {
+     "name": "Tattered Recipe",
+     "db_ids": [
+      18940
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Clurg",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      228
+     ]
+    },
+    {
+     "name": "Kazon Stormhammer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      274
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Craknek Warriors",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      232
+     ]
+    },
+    {
+     "name": "Oggok Guards",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      337
+     ]
+    },
+    {
+     "name": "Neriak Ogre",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      353
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Carver_Cagrek.lua",
+     "npc": "Carver Cagrek",
+     "dialogue_overlap": 0.76,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 13368,
+         "name": "HEHE Meat",
+         "qty": 3
+        },
+        {
+         "id": 18940,
+         "name": "Tattered Recipe",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5413,
+         "name": "Grobb Cleaver"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "neriaka/The_Gobbler.pl",
+     "npc": "The Gobbler",
+     "dialogue_overlap": 0.0,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13384,
+         "name": "Preserved Leg",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13386,
+         "name": "Ogre Butcher Gloves"
+        },
+        {
+         "id": 13385,
+         "name": "Ogre Meat Cleaver"
+        },
+        {
+         "id": 10021,
+         "name": "Star Rose Quartz"
+        }
+       ],
+       "factions": [
+        {
+         "id": 353,
+         "name": "Neriak Ogre",
+         "value": 10
+        }
+       ],
+       "exp": 875,
+       "gives_coin": {
+        "silver": 3,
+        "gold": 3
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "oggok/Chef_Dooga.pl",
+     "npc": "Chef Dooga",
+     "dialogue_overlap": 0.83,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13364,
+         "name": "Human Flesh",
+         "qty": 1
+        },
+        {
+         "id": 21964,
+         "name": "Erudite Meat",
+         "qty": 1
+        },
+        {
+         "id": 13365,
+         "name": "High Elf Flesh",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13368,
+         "name": "HEHE Meat"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "oot/Nerbilik.pl",
+     "npc": "Nerbilik",
+     "dialogue_overlap": 0.85,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 12203,
+         "name": "Grub Locker",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 10
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": 10
+        }
+       ],
+       "exp": 150,
+       "gives_coin": {
+        "platinum": 2
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults."
+   },
+   "npcs_not_in_database": [
+    "Nerbilik's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Help_Hergor_Get_Fatter",
+   "bucket": "MATCHED",
+   "title": "Help Hergor Get Fatter",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Help_Hergor_Get_Fatter",
+   "wiki_revision": 200790,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Carver Cagrek",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb",
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A fungus spore",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hergor",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ootok",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Spore Mushroom",
+     "db_ids": [
+      12191
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Fungus Dung Pie",
+     "db_ids": []
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "A Spore Mushroom",
+    "Fungus Dung Pie"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Carver_Cagrek.lua",
+     "npc": "Carver Cagrek",
+     "dialogue_overlap": 0.4,
+     "handins": []
+    },
+    {
+     "path": "grobb/Hergor.lua",
+     "npc": "Hergor",
+     "dialogue_overlap": 0.69,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing."
+   }
+  },
+  {
+   "id": "wiki:Hukulk's_Love",
+   "bucket": "MATCHED",
+   "title": "Hukulk's Love",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Hukulk's_Love",
+   "wiki_revision": 345636,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule",
+    "neriaka",
+    "neriakc"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": "Warrior, Cleric, Paladin, Shadowknight",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Guard Lumpin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "neriaka"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hukulk",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lynuga",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ratraz",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Happy Love Bracers",
+     "db_ids": [
+      12202
+     ]
+    },
+    {
+     "name": "Troll Head",
+     "db_ids": [
+      12200,
+      12201,
+      13895,
+      14122
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Helm of Hukulk",
+     "db_ids": [
+      3316
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Neriak Trolls",
+     "change": "worse",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": 50,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Green Blood Knights",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      261
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    },
+    {
+     "name": "DaBashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Hukulk.lua",
+     "npc": "Hukulk",
+     "dialogue_overlap": 0.81,
+     "handins": [
+      {
+       "line": 49,
+       "requires": [
+        {
+         "id": 12201,
+         "name": "Troll Head",
+         "qty": 1
+        },
+        {
+         "id": 12202,
+         "name": "Happy Love Bracers",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 3316,
+         "name": "Helm of Hukulk"
+        }
+       ],
+       "factions": [
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 10
+        },
+        {
+         "id": 261,
+         "name": "Green Blood Knights",
+         "value": -10
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -15
+        },
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 10
+        }
+       ],
+       "exp": 250,
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "innothule/Lynuga.lua",
+     "npc": "Lynuga",
+     "dialogue_overlap": 0.62,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Guard_Lumpin.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "neriaka/Hukulk.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Innoruuk_Recommendation",
+   "bucket": "MATCHED",
+   "title": "Innoruuk Recommendation",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Innoruuk_Recommendation",
+   "wiki_revision": 459216,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "neriakc"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Perrir Zexus",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "neriakc"
+     ],
+     "wiki_zones": [
+      "neriakc"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Savarixsa Zexus",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Saxarivza Zaxun",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "freporte"
+     ],
+     "wiki_zones": [
+      "freporte"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Ball of Golem Clay",
+     "db_ids": [
+      14315,
+      20505
+     ]
+    },
+    {
+     "name": "Leatherfoot Raider Skullcap (drop)",
+     "db_ids": []
+    },
+    {
+     "name": "Ornate Velium Pendant",
+     "db_ids": [
+      30294,
+      30297
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Innoruuk",
+     "change": "better",
+     "amount": 200,
+     "db_ids": [
+      340
+     ]
+    },
+    {
+     "name": "King Naythox Thex",
+     "change": "better",
+     "amount": 30,
+     "db_ids": [
+      278
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": 70,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "worse",
+     "amount": 50,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": 30,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "worse",
+     "amount": 800,
+     "db_ids": [
+      1522
+     ]
+    },
+    {
+     "name": "Priests of Innoruuk",
+     "change": "better",
+     "amount": 10,
+     "db_ids": [
+      340
+     ]
+    },
+    {
+     "name": "King Naythox Thex",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      278
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "worse",
+     "amount": 3,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "worse",
+     "amount": 2,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Primordial Malice",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      1522
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Ball of Golem Clay",
+    "Leatherfoot Raider Skullcap (drop)",
+    "Ornate Velium Pendant"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Savarixsa_Zexus.lua",
+     "npc": "Savarixsa Zexus",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriakc/Perrir_Zexus.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": 0.07
+    }
+   ]
+  },
+  {
+   "id": "wiki:Majik_Power",
+   "bucket": "MATCHED",
+   "title": "Majik Power",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Majik_Power",
+   "wiki_revision": 441783,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All (Shaman)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Decaying Skeleton",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "cabeast",
+      "ecommons",
+      "everfrost",
+      "feerrott",
+      "fieldofbone",
+      "freporte",
+      "freportw",
+      "gfaydark",
+      "innothule",
+      "kerraridge",
+      "lakeofillomen",
+      "misty",
+      "nektulos",
+      "nro",
+      "paineel",
+      "qeynos2",
+      "qeytoqrg",
+      "qrgtoqrg",
+      "rathemtn",
+      "sharvahl",
+      "steamfont",
+      "swampofnohope",
+      "tox",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "lakeofillomen",
+      "swampofnohope",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A froglok tad",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "feerrott",
+      "guktop",
+      "innothule"
+     ],
+     "wiki_zones": [
+      "feerrott",
+      "guktop",
+      "innothule",
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kaglari",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bone Chips",
+     "db_ids": [
+      12694,
+      12695,
+      13073,
+      13326,
+      13327,
+      13328,
+      13329,
+      13330,
+      13331
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Froglok Tadpole Flesh",
+     "db_ids": [
+      13187
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Dark Ones",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      237
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Frogloks of Guk",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      251
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Froglok Tadpole Flesh"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Kaglari.lua",
+     "npc": "Kaglari",
+     "dialogue_overlap": 0.81,
+     "handins": [
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13073,
+         "name": "Bone Chips",
+         "qty": 2
+        },
+        {
+         "id": 13070,
+         "name": "Snake Scales",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 15093,
+         "name": "Spell: Burst of Flame"
+        }
+       ],
+       "factions": [
+        {
+         "id": 237,
+         "name": "Dark Ones",
+         "value": 5
+        },
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 5
+        },
+        {
+         "id": 251,
+         "name": "Frogloks of Guk",
+         "value": -10
+        }
+       ],
+       "exp": 100,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from start to finish, but Kaglari doesn't check for amiable faction."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "paineel/a_decaying_skeleton.pl",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:More_Help_for_Innoruuk",
+   "bucket": "MATCHED",
+   "title": "More Help for Innoruuk",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "More_Help_for_Innoruuk",
+   "wiki_revision": 462917,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "commons",
+    "nro"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Kaglari",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Deathfist Slashed Belt",
+     "db_ids": [
+      13916
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Dark Ones",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      237
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Frogloks of Guk",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      251
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Kaglari.lua",
+     "npc": "Kaglari",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 36,
+       "requires": [
+        {
+         "id": 13916,
+         "name": "Deathfist Slashed Belt",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15272,
+         "name": "Spell: Spirit Pouch"
+        }
+       ],
+       "factions": [
+        {
+         "id": 237,
+         "name": "Dark Ones",
+         "value": 5
+        },
+        {
+         "id": 308,
+         "name": "Shadowknights of Night Keep",
+         "value": 5
+        },
+        {
+         "id": 251,
+         "name": "Frogloks of Guk",
+         "value": -10
+        }
+       ],
+       "exp": 150,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from start to finish, but Kaglari doesn't check for apprehensive faction."
+   }
+  },
+  {
+   "id": "wiki:Newbie_Quest:_Troll_Warrior",
+   "bucket": "MATCHED",
+   "title": "Newbie Quest: Troll Warrior",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Newbie_Quest:_Troll_Warrior",
+   "wiki_revision": 323579,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ranjor",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Mud Covered Tunic",
+     "db_ids": [
+      13528
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Ranjor.lua",
+     "npc": "Ranjor",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 18790,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13528,
+         "name": "Mud Covered Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 235,
+         "name": "DaBashers",
+         "value": 100
+        },
+        {
+         "id": 222,
+         "name": "Broken Skull Clan",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works. It is the same quest as Guild Summons - Da Bashers."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Ranjor.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Oven_Mittens",
+   "bucket": "MATCHED",
+   "title": "Oven Mittens",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Oven_Mittens",
+   "wiki_revision": 115315,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Carver Cagrek",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb",
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Froglok Meat",
+     "db_ids": [
+      13409
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Grobb Oven Mittens",
+     "db_ids": [
+      12211
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Froglok Meat",
+    "Grobb Oven Mittens"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Carver_Cagrek.lua",
+     "npc": "Carver Cagrek",
+     "dialogue_overlap": 0.37,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them."
+   }
+  },
+  {
+   "id": "wiki:Ranjor's_Test",
+   "bucket": "MATCHED",
+   "title": "Ranjor's Test",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Ranjor's_Test",
+   "wiki_revision": 336452,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "innothule"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Warrior, Paladin, Ranger, Shadow Knight",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "A froglok tad",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "feerrott",
+      "guktop",
+      "innothule"
+     ],
+     "wiki_zones": [
+      "feerrott",
+      "guktop",
+      "innothule",
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ranjor",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Froglok Meat",
+     "db_ids": [
+      13409
+     ]
+    },
+    {
+     "name": "Froglok Tadpole Flesh",
+     "db_ids": [
+      13187
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rusty Two Handed Battle Axe",
+     "db_ids": [
+      5025
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Da Bashers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      235
+     ]
+    },
+    {
+     "name": "Broken Skull Clan",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      222
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Froglok Meat",
+    "Froglok Tadpole Flesh",
+    "Rusty Two Handed Battle Axe"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Ranjor.lua",
+     "npc": "Ranjor",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "neriaka/Ranjor.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Urako's_Big_Mistake",
+   "bucket": "MATCHED",
+   "title": "Urako's Big Mistake",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Urako's_Big_Mistake",
+   "wiki_revision": 420608,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "feerrott",
+    "innothule",
+    "oggok"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Basher Avisk",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Basher Nanrum",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Basher Sklama",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Carver Cagrek",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "grobb",
+      "neriaka"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Chef Dooga",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "oggok"
+     ],
+     "wiki_zones": [
+      "oggok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Clurg",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "oggok"
+     ],
+     "wiki_zones": [
+      "oggok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Froglok",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "innothule",
+      "lakerathe",
+      "qcat"
+     ],
+     "wiki_zones": [
+      "innothule",
+      "lakerathe",
+      "qcat"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A lizardman scout",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "feerrott",
+      "rathemtn"
+     ],
+     "wiki_zones": [
+      "feerrott"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "a skeleton",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "commons",
+      "ecommons",
+      "everfrost",
+      "feerrott",
+      "fieldofbone",
+      "grobb",
+      "kerraridge",
+      "kithicor",
+      "lakeofillomen",
+      "lakerathe",
+      "lfaydark",
+      "misty",
+      "najena",
+      "nektulos",
+      "northkarana",
+      "nro",
+      "qcat",
+      "qeynos2",
+      "rathemtn",
+      "southkarana",
+      "sro",
+      "steamfont",
+      "swampofnohope",
+      "tox",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "lakeofillomen",
+      "najena",
+      "swampofnohope",
+      "warslikswood"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Urako",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Froglok Meat",
+     "db_ids": [
+      13409
+     ]
+    },
+    {
+     "name": "Pickled Froglok",
+     "db_ids": [
+      13452
+     ]
+    },
+    {
+     "name": "Ship in a Bottle",
+     "db_ids": [
+      12218
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Kaglari Mana Doll",
+     "db_ids": [
+      12212
+     ]
+    },
+    {
+     "name": "The Baker",
+     "db_ids": [
+      12213
+     ]
+    },
+    {
+     "name": "The Butcher",
+     "db_ids": [
+      12214
+     ]
+    },
+    {
+     "name": "The Captain",
+     "db_ids": [
+      12215
+     ]
+    },
+    {
+     "name": "The Minstrel",
+     "db_ids": [
+      12216
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Grobb Oven Mittens",
+     "db_ids": [
+      12211
+     ]
+    },
+    {
+     "name": "Lizardman Scout Fife",
+     "db_ids": [
+      12198
+     ]
+    },
+    {
+     "name": "Ogre Butcher Apron",
+     "db_ids": [
+      12217
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Dark Ones",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      237
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Froglok Meat",
+    "Kaglari Mana Doll",
+    "Ship in a Bottle",
+    "The Baker",
+    "The Butcher",
+    "The Captain",
+    "The Minstrel"
+   ],
+   "scripts": [
+    {
+     "path": "grobb/Basher_Nanrum.lua",
+     "npc": "Basher Nanrum",
+     "dialogue_overlap": 0.56,
+     "handins": []
+    },
+    {
+     "path": "grobb/Urako.lua",
+     "npc": "Urako",
+     "dialogue_overlap": 0.89,
+     "handins": []
+    },
+    {
+     "path": "oggok/Chef_Dooga.pl",
+     "npc": "Chef Dooga",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13452,
+         "name": "Pickled Froglok",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 12217,
+         "name": "Ogre Butcher Apron"
+        }
+       ],
+       "factions": [
+        {
+         "id": 228,
+         "name": "Clurg",
+         "value": 10
+        },
+        {
+         "id": 232,
+         "name": "Craknek Warriors",
+         "value": 1
+        },
+        {
+         "id": 337,
+         "name": "Oggok Guards",
+         "value": 5
+        },
+        {
+         "id": 261,
+         "name": "Green Blood Knights",
+         "value": 1
+        }
+       ],
+       "exp": 350,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "grobb/Basher_Avisk.pl",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "innothule/Basher_Sklama.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.24
+    },
+    {
+     "script": "oggok/Clurg.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "tox/a_skeleton.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wolf_Meat_for_Wista",
+   "bucket": "MATCHED",
+   "title": "Wolf Meat for Wista",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Wolf_Meat_for_Wista",
+   "wiki_revision": 459627,
+   "start_zones": [
+    "grobb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Black Wolf",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "feerrott",
+      "gfaydark",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "qey2hh1"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Wista",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "grobb"
+     ],
+     "wiki_zones": [
+      "grobb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Wolf Meat",
+     "db_ids": [
+      13403
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Large Bag",
+     "db_ids": [
+      17004
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Grobb Merchants",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      376
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "grobb/Wista.lua",
+     "npc": "Wista",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 13403,
+         "name": "Wolf Meat",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 17004,
+         "name": "Large Bag"
+        }
+       ],
+       "factions": [
+        {
+         "id": 376,
+         "name": "Grobb Merchants",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from the greeting to the Large Bag, but the wiki marks the quest as not classic, without a reason or date, so its era is not established."
+   },
+   "flags": [
+    "non_p99_content"
+   ]
+  },
+  {
+   "id": "repo:grobb/Bregna",
+   "bucket": "REPO_ONLY",
+   "title": "Bregna (grobb)",
+   "script": "grobb/Bregna.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Bregna",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 28740,
+     "name": "Troll Receipt"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 52023,
+     "name": "Bregna",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 22,
+     "requires": [
+      {
+       "id": 13984,
+       "name": "Crate of Potions",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12212,
+       "name": "Kaglari Mana Doll"
+      }
+     ],
+     "factions": [],
+     "exp": 100
+    },
+    {
+     "line": 27,
+     "requires": [
+      {
+       "id": 26632,
+       "name": "Blood Raven Tailfeather",
+       "qty": 1
+      },
+      {
+       "id": 26640,
+       "name": "Wrulon Claw",
+       "qty": 1
+      },
+      {
+       "id": 29921,
+       "name": "Arachnae Fangs",
+       "qty": 1
+      },
+      {
+       "id": 26662,
+       "name": "Swirling Banshee Essence",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 28740,
+       "name": "Troll Receipt"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era."
+   },
+   "chain_links": [
+    {
+     "item_id": 13984,
+     "from": "befallen/Zeek.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Carver_Cagrek",
+   "bucket": "REPO_ONLY",
+   "title": "Carver Cagrek (grobb)",
+   "script": "grobb/Carver_Cagrek.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "HEHE_Meat_Quest",
+    "Help_Hergor_Get_Fatter",
+    "Oven_Mittens"
+   ],
+   "wiki_npc_page": "Carver_Cagrek",
+   "wiki_npc_page_quests": [
+    "HEHE_Meat_Quest",
+    "Help_Hergor_Get_Fatter",
+    "Oven_Mittens"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 28243,
+     "name": "Fine Antique Poniard"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 52024,
+     "name": "Carver_Cagrek",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 16183,
+       "name": "Halfling Foot Bones",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 28243,
+       "name": "Fine Antique Poniard"
+      }
+     ],
+     "factions": [
+      {
+       "id": 376,
+       "name": "Grobb Merchants",
+       "value": 15
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: four Halfling Foot Bones for a Fine Antique Poniard. It works. Remove it if later content isn't wanted."
+   },
+   "chain_links": [
+    {
+     "item_id": 13368,
+     "from": "oggok/Chef_Dooga.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:grobb/Exterminator_Filrog",
+   "bucket": "REPO_ONLY",
+   "title": "Exterminator Filrog (grobb)",
+   "script": "grobb/Exterminator_Filrog.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Exterminator_Filrog",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 52089,
+     "name": "Exterminator_Filrog",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 13253,
+       "name": "Spiderling Eye",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 376,
+       "name": "Grobb Merchants",
+       "value": 10
+      }
+     ],
+     "exp": 5,
+     "gives_coin": {
+      "copper": 1,
+      "silver": 1,
+      "gold": 1
+     }
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items."
+   }
+  },
+  {
+   "id": "repo:grobb/Gardunk",
+   "bucket": "REPO_ONLY",
+   "title": "Gardunk (grobb)",
+   "script": "grobb/Gardunk.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 52070,
+     "name": "Gardunk",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 18845,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13576,
+       "name": "Molding Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 15
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 3
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -2
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Beastlord guild summons. The hand-in works, but Beastlord is not a class of this client. Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Gargh",
+   "bucket": "REPO_ONLY",
+   "title": "Gargh (grobb)",
+   "script": "grobb/Gargh.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 7380,
+     "name": "Dark One's Bracer"
+    },
+    {
+     "id": 7381,
+     "name": "Dark One's Cap"
+    },
+    {
+     "id": 7382,
+     "name": "Dark One's Leggings"
+    },
+    {
+     "id": 7383,
+     "name": "Dark One's Claw"
+    },
+    {
+     "id": 7384,
+     "name": "Dark One's Leather"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 52076,
+     "name": "Gargh",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 24,
+     "requires": [
+      {
+       "id": 13070,
+       "name": "Snake Scales",
+       "qty": 1
+      },
+      {
+       "id": 13067,
+       "name": "Snake Fang",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 7380,
+       "name": "Dark One's Bracer"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 10
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 10
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    },
+    {
+     "line": 31,
+     "requires": [
+      {
+       "id": 13782,
+       "name": "Ruined Wolf Pelt",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 7381,
+       "name": "Dark One's Cap"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 10
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 10
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    },
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 13417,
+       "name": "Spider Legs",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 7382,
+       "name": "Dark One's Leggings"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 10
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 10
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    },
+    {
+     "line": 45,
+     "requires": [
+      {
+       "id": 13060,
+       "name": "Large Snake Skin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 7383,
+       "name": "Dark One's Claw"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 10
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 10
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    },
+    {
+     "line": 52,
+     "requires": [
+      {
+       "id": 22572,
+       "name": "Matted Halfling Hide",
+       "qty": 4
+      }
+     ],
+     "gives": [
+      {
+       "id": 7384,
+       "name": "Dark One's Leather"
+      }
+     ],
+     "factions": [
+      {
+       "id": 237,
+       "name": "Dark Ones",
+       "value": 10
+      },
+      {
+       "id": 308,
+       "name": "Shadowknights of Night Keep",
+       "value": 10
+      },
+      {
+       "id": 251,
+       "name": "Frogloks of Guk",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: five Beastlord newbie tasks for the Dark One's set. All of them work, but Beastlord is not a class of this client. Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Goldush",
+   "bucket": "REPO_ONLY",
+   "title": "Goldush (grobb)",
+   "script": "grobb/Goldush.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55186,
+     "name": "Da Basher Sword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 52107,
+     "name": "Goldush",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 43,
+     "requires": [
+      {
+       "id": 51038,
+       "name": "Bull Alligator Spines",
+       "qty": 1
+      },
+      {
+       "id": 13372,
+       "name": "Froglok Eye",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55186,
+       "name": "Da Basher Sword"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Da Basher newbie armor and sword for troll warriors. The sword and five pieces work; the helm can't be made and the gauntlets keyword has a typo. Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Grigdor",
+   "bucket": "REPO_ONLY",
+   "title": "Grigdor (grobb)",
+   "script": "grobb/Grigdor.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55376,
+     "name": "Axe of the Bloodwolf"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 40071,
+     "name": "Grigdor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 54,
+     "requires": [
+      {
+       "id": 13372,
+       "name": "Froglok Eye",
+       "qty": 1
+      },
+      {
+       "id": 51038,
+       "name": "Bull Alligator Spines",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55376,
+       "name": "Axe of the Bloodwolf"
+      }
+     ],
+     "factions": [],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Bloodwolf newbie armor and axe for Berserkers. The axe hand-in works and the recipes exist, but no class of this client can use the rewards. Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Kugaran",
+   "bucket": "REPO_ONLY",
+   "title": "Kugaran (grobb)",
+   "script": "grobb/Kugaran.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 61101,
+     "name": "Dark Bashers Two-Handed Sword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 52106,
+     "name": "Kugaran",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 64,
+     "requires": [
+      {
+       "id": 19578,
+       "name": "Halfling Clavicle",
+       "qty": 1
+      },
+      {
+       "id": 10299,
+       "name": "Burned Out Lightstone",
+       "qty": 1
+      },
+      {
+       "id": 22601,
+       "name": "Cracked Helm of the Lifebringer",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 61101,
+       "name": "Dark Bashers Two-Handed Sword"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Dark Basher newbie armor and two-handed sword for troll shadowknights. The sword hand-in works, but his text doesn't lead to the armor kit and two recipes are described wrong. Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Prashnak",
+   "bucket": "REPO_ONLY",
+   "title": "Prashnak (grobb)",
+   "script": "grobb/Prashnak.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 52108,
+     "name": "Prashnak",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 68,
+     "requires": [
+      {
+       "id": 16166,
+       "name": "Black Mamba Skin",
+       "qty": 1
+      },
+      {
+       "id": 14550,
+       "name": "Woven Grass Amulet",
+       "qty": 2
+      },
+      {
+       "id": 22620,
+       "name": "Blood Drenched Cloak",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 61100,
+       "name": "Staff of the Spiritcharmer"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Spiritcharmer newbie armor and staff for troll shamans. Both work in full, but the wiki marks the quest \"not classic\". Remove it."
+   }
+  },
+  {
+   "id": "repo:grobb/Ranjor",
+   "bucket": "REPO_ONLY",
+   "title": "Ranjor (grobb)",
+   "script": "grobb/Ranjor.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Guild_Summons_-_Da_Bashers",
+    "Newbie_Quest:_Troll_Warrior",
+    "Ranjor's_Test"
+   ],
+   "wiki_npc_page": "Ranjor",
+   "wiki_npc_page_quests": [
+    "Guild_Summons_-_Da_Bashers",
+    "Ranjor's_Test"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 52048,
+     "name": "Ranjor",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 30,
+     "requires": [
+      {
+       "id": 5014,
+       "name": "Rusty Axe",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 94201,
+       "name": "Bronze Warhammer",
+       "random": true
+      },
+      {
+       "id": 6022,
+       "name": "Bronze Warhammer",
+       "random": true
+      },
+      {
+       "id": 6025,
+       "name": "Bronze Warclub",
+       "random": true
+      },
+      {
+       "id": 7014,
+       "name": "Bronze Spear",
+       "random": true
+      },
+      {
+       "id": 5026,
+       "name": "Bronze Short Sword",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 0,
+     "requires_coin": {
+      "gold": 2
+     }
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client."
+   }
+  },
+  {
+   "id": "repo:grobb/Treskar",
+   "bucket": "REPO_ONLY",
+   "title": "Treskar (grobb)",
+   "script": "grobb/Treskar.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Froglok_Skin_Mask_Quest",
+    "Greenblood_Tunics"
+   ],
+   "wiki_npc_page": "Treskar",
+   "wiki_npc_page_quests": [
+    "Froglok_Skin_Mask_Quest",
+    "Greenblood_Tunics"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 52060,
+     "name": "Treskar",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 35,
+     "requires": [
+      {
+       "id": 13782,
+       "name": "Ruined Wolf Pelt",
+       "qty": 3
+      },
+      {
+       "id": 10307,
+       "name": "Fire Beetle Eye",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 2104,
+       "name": "Patchwork Tunic"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 13088,
+       "name": "Snake Egg",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 2145,
+       "name": "Raw-hide Wristbands",
+       "random": true
+      },
+      {
+       "id": 2140,
+       "name": "Raw-hide Tunic",
+       "random": true
+      },
+      {
+       "id": 2144,
+       "name": "Raw-hide Sleeves",
+       "random": true
+      },
+      {
+       "id": 2137,
+       "name": "Raw-hide Skullcap",
+       "random": true
+      },
+      {
+       "id": 2137,
+       "name": "Raw-hide Skullcap",
+       "random": true
+      },
+      {
+       "id": 2138,
+       "name": "Raw-hide Mask",
+       "random": true
+      },
+      {
+       "id": 2147,
+       "name": "Raw-hide Leggings",
+       "random": true
+      },
+      {
+       "id": 2139,
+       "name": "Raw-hide Gorget",
+       "random": true
+      },
+      {
+       "id": 2146,
+       "name": "Raw-hide Gloves",
+       "random": true
+      },
+      {
+       "id": 2142,
+       "name": "Raw-hide Cloak",
+       "random": true
+      },
+      {
+       "id": 2148,
+       "name": "Raw-hide Boots",
+       "random": true
+      },
+      {
+       "id": 2143,
+       "name": "Raw-hide Belt",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 45,
+     "requires": [
+      {
+       "id": 13916,
+       "name": "Deathfist Slashed Belt",
+       "qty": 3
+      }
+     ],
+     "gives": [
+      {
+       "id": 6031,
+       "name": "Tarnished Warhammer",
+       "random": true
+      },
+      {
+       "id": 5070,
+       "name": "Tarnished Two Handed Sword",
+       "random": true
+      },
+      {
+       "id": 5071,
+       "name": "Tarnished Two Handed Battle Axe",
+       "random": true
+      },
+      {
+       "id": 7024,
+       "name": "Tarnished Spear",
+       "random": true
+      },
+      {
+       "id": 5042,
+       "name": "Tarnished Short Sword",
+       "random": true
+      },
+      {
+       "id": 5047,
+       "name": "Tarnished Scimitar",
+       "random": true
+      },
+      {
+       "id": 6033,
+       "name": "Tarnished Morning Star",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    },
+    {
+     "line": 50,
+     "requires": [
+      {
+       "id": 13403,
+       "name": "Wolf Meat",
+       "qty": 2
+      },
+      {
+       "id": 13070,
+       "name": "Snake Scales",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 6014,
+       "name": "Rusty Warhammer",
+       "random": true
+      },
+      {
+       "id": 5023,
+       "name": "Rusty Two Handed Sword",
+       "random": true
+      },
+      {
+       "id": 6013,
+       "name": "Rusty Two Handed Hammer",
+       "random": true
+      },
+      {
+       "id": 7009,
+       "name": "Rusty Spear",
+       "random": true
+      },
+      {
+       "id": 5013,
+       "name": "Rusty Short Sword",
+       "random": true
+      },
+      {
+       "id": 5021,
+       "name": "Rusty Scimitar",
+       "random": true
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Four small errands in a row (wolf pelts, snake eggs, slashed belts, wolf meat) for starter armor and weapons: all work, and the wiki has no page for them."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Become_PvP_(Ak'Anon)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Erudin)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Freeport)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Halas)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "halas"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Kaladim)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Neriak)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Oggok)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Paineel)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Become_PvP_(Qeynos)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Priest_of_Discord.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bone_Chips_(Kaladim)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladimb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/Hukulk.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Marda's_Secret_Mission",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "grobb/a_prisoner.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "grobb/Basher_Avisk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Avisk",
+   "npcs": [
+    {
+     "id": 52002,
+     "name": "Basher_Avisk",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Banzuk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Banzuk",
+   "npcs": [
+    {
+     "id": 52003,
+     "name": "Basher_Banzuk",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Bibeka.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Bibeka",
+   "npcs": [
+    {
+     "id": 52004,
+     "name": "Basher_Bibeka",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Bugak.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Bugak",
+   "npcs": [
+    {
+     "id": 52005,
+     "name": "Basher_Bugak",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Gamuk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Gamuk",
+   "npcs": [
+    {
+     "id": 52006,
+     "name": "Basher_Gamuk",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Glaum.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Glaum",
+   "npcs": [
+    {
+     "id": 52007,
+     "name": "Basher_Glaum",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Gobzin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Gobzin",
+   "npcs": [
+    {
+     "id": 52008,
+     "name": "Basher_Gobzin",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Kankuk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Kankuk",
+   "npcs": [
+    {
+     "id": 52009,
+     "name": "Basher_Kankuk",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Kumek.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Kumek",
+   "npcs": [
+    {
+     "id": 52010,
+     "name": "Basher_Kumek",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Nagkuma.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Nagkuma",
+   "npcs": [
+    {
+     "id": 52011,
+     "name": "Basher_Nagkuma",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Nanrum.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Basher Nanrum",
+   "npcs": [
+    {
+     "id": 52012,
+     "name": "Basher_Nanrum",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 5
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 19
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "hail",
+    "job"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235
+    ],
+    "item_ids": [
+     10006,
+     10017,
+     10018,
+     10026,
+     10060,
+     10307,
+     10351
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.say_link": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "A_Job_for_Nanrum",
+    "Urako's_Big_Mistake"
+   ]
+  },
+  {
+   "path": "grobb/Basher_Rakguk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Rakguk",
+   "npcs": [
+    {
+     "id": 52013,
+     "name": "Basher_Rakguk",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Razbaz.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Razbaz",
+   "npcs": [
+    {
+     "id": 52014,
+     "name": "Basher_Razbaz",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Roruma.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Roruma",
+   "npcs": [
+    {
+     "id": 52015,
+     "name": "Basher_Roruma",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Stizik.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Stizik",
+   "npcs": [
+    {
+     "id": 52016,
+     "name": "Basher_Stizik",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Sutok.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Sutok",
+   "npcs": [
+    {
+     "id": 52017,
+     "name": "Basher_Sutok",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Uvgin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Uvgin",
+   "npcs": [
+    {
+     "id": 52018,
+     "name": "Basher_Uvgin",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Wisthak.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Wisthak",
+   "npcs": [
+    {
+     "id": 52019,
+     "name": "Basher_Wisthak",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Zabaak.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Zabaak",
+   "npcs": [
+    {
+     "id": 52020,
+     "name": "Basher_Zabaak",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Basher_Zazluk.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Basher Zazluk",
+   "npcs": [
+    {
+     "id": 52091,
+     "name": "Basher_Zazluk",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_AGGRO",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Bregna.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bregna",
+   "npcs": [
+    {
+     "id": 52023,
+     "name": "Bregna",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "big mistake",
+    "find da poshuns",
+    "hail",
+    "shaman darkone"
+   ],
+   "refs": {
+    "item_ids": [
+     12212,
+     13984,
+     18651,
+     26632,
+     26640,
+     26662,
+     28740,
+     29921
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Carver_Cagrek.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Carver Cagrek",
+   "npcs": [
+    {
+     "id": 52024,
+     "name": "Carver_Cagrek",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "hehe meat",
+    "special bread"
+   ],
+   "refs": {
+    "faction_ids": [
+     376
+    ],
+    "item_ids": [
+     5413,
+     13368,
+     16183,
+     18940,
+     28243
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "HEHE_Meat_Quest",
+    "Help_Hergor_Get_Fatter",
+    "Oven_Mittens"
+   ]
+  },
+  {
+   "path": "grobb/Exterminator_Filrog.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Exterminator Filrog",
+   "npcs": [
+    {
+     "id": 52089,
+     "name": "Exterminator_Filrog",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     376
+    ],
+    "item_ids": [
+     13253
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::givecash": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Gardunk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gardunk",
+   "npcs": [
+    {
+     "id": 52070,
+     "name": "Gardunk",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     237,
+     251,
+     308
+    ],
+    "item_ids": [
+     13576,
+     18845
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Gargh.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gargh",
+   "npcs": [
+    {
+     "id": 52076,
+     "name": "Gargh",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "fight like da alligator",
+    "friend of Gardunk",
+    "hail",
+    "learn about da animals",
+    "next part of your training",
+    "one more task",
+    "ready to start"
+   ],
+   "refs": {
+    "faction_ids": [
+     237,
+     251,
+     308
+    ],
+    "item_ids": [
+     7380,
+     7381,
+     7382,
+     7383,
+     7384,
+     13060,
+     13067,
+     13070,
+     13417,
+     13782,
+     22572
+    ]
+   },
+   "api_calls": {
+    "eq.say_link": 6,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Goldush.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Goldush",
+   "npcs": [
+    {
+     "id": 52107,
+     "name": "Goldush",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 42
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "boots",
+    "bracers",
+    "breastplate",
+    "greaves",
+    "guantlets",
+    "hail",
+    "helm",
+    "help",
+    "warrior"
+   ],
+   "refs": {
+    "item_ids": [
+     13372,
+     51038,
+     55164,
+     55172,
+     55173,
+     55174,
+     55175,
+     55176,
+     55177,
+     55178,
+     55186
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 11,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Grigdor.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Grigdor",
+   "npcs": [
+    {
+     "id": 40071,
+     "name": "Grigdor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "armor",
+    "berserker.",
+    "boots",
+    "bracers",
+    "coif",
+    "gloves",
+    "gorget",
+    "leggings",
+    "test",
+    "tunic"
+   ],
+   "refs": {
+    "item_ids": [
+     13372,
+     51038,
+     55368,
+     55369,
+     55370,
+     55371,
+     55372,
+     55373,
+     55374,
+     55375,
+     55376
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 12,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Hergor.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Hergor",
+   "npcs": [
+    {
+     "id": 52034,
+     "name": "Hergor",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "helps hergor get fatter"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Help_Hergor_Get_Fatter"
+   ]
+  },
+  {
+   "path": "grobb/Hukulk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hukulk",
+   "npcs": [
+    {
+     "id": 52036,
+     "name": "Hukulk",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 16
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": true,
+   "handin_count": 3,
+   "triggers": [
+    "hail",
+    "happy love bracer",
+    "helm of Hukulk",
+    "make deal with Hukulk",
+    "want join Nightkeep"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235,
+     261,
+     308
+    ],
+    "item_ids": [
+     3316,
+     5023,
+     12201,
+     12202,
+     13073,
+     13530,
+     18792
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bone_Chips_(Kaladim)",
+    "Bone_Chips_Grobb",
+    "Guild_Summons_-_Night_Keep",
+    "Hukulk's_Love"
+   ]
+  },
+  {
+   "path": "grobb/Kaglari.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Kaglari",
+   "npcs": [
+    {
+     "id": 52041,
+     "name": "Kaglari",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 16
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": true,
+   "handin_count": 3,
+   "triggers": [
+    "hail",
+    "help innoruuk",
+    "wish majik power"
+   ],
+   "refs": {
+    "faction_ids": [
+     237,
+     251,
+     308
+    ],
+    "item_ids": [
+     13070,
+     13073,
+     13529,
+     13916,
+     15093,
+     15272,
+     18791
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Dark_Ones",
+    "Majik_Power",
+    "More_Help_for_Innoruuk"
+   ]
+  },
+  {
+   "path": "grobb/Kragia.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Kragia",
+   "npcs": [
+    {
+     "id": 52042,
+     "name": "Kragia",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "acrylia ore",
+    "bile temper",
+    "finish",
+    "hail",
+    "magical temper",
+    "mold",
+    "old weapon",
+    "secretz",
+    "work"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Kugaran.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kugaran",
+   "npcs": [
+    {
+     "id": 52106,
+     "name": "Kugaran",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 63
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguards",
+    "boots",
+    "bracers",
+    "breastplate",
+    "creating my own armor",
+    "final task",
+    "gauntlets",
+    "greaves",
+    "hail",
+    "helm",
+    "important items",
+    "shadowknight",
+    "various items"
+   ],
+   "refs": {
+    "item_ids": [
+     10299,
+     19578,
+     22601,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616,
+     61096,
+     61101
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Prashnak.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Prashnak",
+   "npcs": [
+    {
+     "id": 52108,
+     "name": "Prashnak",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 66
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "i am a shaman",
+    "want to craft boots",
+    "want to craft bracers",
+    "want to craft coif",
+    "want to craft gauntlets",
+    "want to craft legplates",
+    "want to craft sleeves",
+    "want to craft tunic",
+    "what armor",
+    "what job"
+   ],
+   "refs": {
+    "item_ids": [
+     14550,
+     16166,
+     22620,
+     22671,
+     22672,
+     22673,
+     22674,
+     22675,
+     22676,
+     22677,
+     61095,
+     61100
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 12,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Priest_of_Discord.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Priest of Discord",
+   "npcs": [
+    {
+     "id": 52046,
+     "name": "Priest_of_Discord",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "read",
+    "tome"
+   ],
+   "refs": {
+    "item_ids": [
+     18700
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::pvp": 2,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Become_PvP_(Ak'Anon)",
+    "Become_PvP_(Erudin)",
+    "Become_PvP_(Freeport)",
+    "Become_PvP_(Halas)",
+    "Become_PvP_(Kaladim)",
+    "Become_PvP_(Neriak)",
+    "Become_PvP_(Oggok)",
+    "Become_PvP_(Paineel)",
+    "Become_PvP_(Qeynos)"
+   ]
+  },
+  {
+   "path": "grobb/Ranjor.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ranjor",
+   "npcs": [
+    {
+     "id": 52048,
+     "name": "Ranjor",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "willin ta test"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235
+    ],
+    "item_ids": [
+     5014,
+     5026,
+     6022,
+     6025,
+     7014,
+     13528,
+     18790,
+     94201
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Da_Bashers",
+    "Newbie_Quest:_Troll_Warrior",
+    "Ranjor's_Test"
+   ]
+  },
+  {
+   "path": "grobb/Rasrok_the_Blotched.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Rasrok the Blotched",
+   "npcs": [
+    {
+     "id": 52071,
+     "name": "Rasrok_the_Blotched",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 40
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "What happened next",
+    "bad",
+    "cave",
+    "enough",
+    "hail",
+    "high elves",
+    "iron collar",
+    "legend",
+    "nightmares",
+    "problem",
+    "realm of heroes",
+    "ring",
+    "shop near kelethin",
+    "show you how",
+    "step up production",
+    "voices coming"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Savarixsa_Zexus.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Savarixsa Zexus",
+   "npcs": [
+    {
+     "id": 52055,
+     "name": "Savarixsa_Zexus",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "devoted to innoruuk",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     18148
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Innoruuk_Recommendation"
+   ]
+  },
+  {
+   "path": "grobb/Soulbinder_Snog.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Soulbinder Snog",
+   "npcs": [
+    {
+     "id": 52068,
+     "name": "Soulbinder_Snog",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "bind my soul",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "grobb/Treskar.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Treskar",
+   "npcs": [
+    {
+     "id": 52060,
+     "name": "Treskar",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "another",
+    "final",
+    "hail",
+    "next",
+    "other weak shadowknights",
+    "secret mission",
+    "sent by hukulk",
+    "work"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235,
+     308
+    ],
+    "item_ids": [
+     2104,
+     2137,
+     2138,
+     2139,
+     2140,
+     2142,
+     2143,
+     2144,
+     2145,
+     2146,
+     2147,
+     2148,
+     2308,
+     5013,
+     5021,
+     5023,
+     5042,
+     5047,
+     5070,
+     5071,
+     6013,
+     6014,
+     6031,
+     6033,
+     7009,
+     7024,
+     10307,
+     12190,
+     13070,
+     13088,
+     13403,
+     13782,
+     13916
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Froglok_Skin_Mask_Quest",
+    "Greenblood_Tunics"
+   ]
+  },
+  {
+   "path": "grobb/Urako.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Urako",
+   "npcs": [
+    {
+     "id": 52062,
+     "name": "Urako",
+     "level": 57,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "big mistake",
+    "collect kaglari skeletons",
+    "kaglari mana doll",
+    "shaman darkone"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Urako's_Big_Mistake"
+   ]
+  },
+  {
+   "path": "grobb/Wista.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Wista",
+   "npcs": [
+    {
+     "id": 52065,
+     "name": "Wista",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "sum wolf meat"
+   ],
+   "refs": {
+    "faction_ids": [
+     376
+    ],
+    "item_ids": [
+     13403,
+     17004
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Wolf_Meat_for_Wista"
+   ]
+  },
+  {
+   "path": "grobb/a_prisoner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a prisoner",
+   "npcs": [
+    {
+     "id": 52047,
+     "name": "a_prisoner",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "glib sent me",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     13311,
+     13375,
+     13376,
+     18884
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Marda's_Secret_Mission"
+   ]
+  }
+ ]
+}

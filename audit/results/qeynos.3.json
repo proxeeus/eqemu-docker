@@ -1,0 +1,606 @@
+{
+ "zone": "qeynos",
+ "part": 3,
+ "quests": [
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Steel",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the Recruitment Flyer gives the tunic, experience and the five factions from the wiki.",
+   "verified": [
+    "Flyer 18707 is a starting item for human and half elf warriors of Qeynos (starting_items 44); its text opens (books QEYWarGM01)",
+    "Ebon_Strongbear (npc 1130) spawns: spawn2 15077, 100%",
+    "18707 -> Dirty Training Tunic* 13572, 100 exp, factions 311, 262, 281 up and 230, 330 down, Ebon_Strongbear.lua:65-74",
+    "Tabure_Ahendle (npc 1088) takes the flyer too, for the same tunic",
+    "Tunic stats match the wiki; other items are returned, line 76"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Ebon's answer to the flyer is worded differently and sends the player to Brin Stolunger.",
+     "cites": [
+      "content/quests/qeynos/Ebon_Strongbear.lua:66",
+      "wiki:Guild_Summons_-_Hall_of_Steel"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Ebon_Strongbear",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "Later era: the Battlemaster newbie armor for warriors and the sword errand that ends it. All of it works. Remove it.",
+   "verified": [
+    "Era: the wiki marks Perfect Gnoll Skin, Rat Eye, Lion Tail and Golden Bandit Tooth 'not classic', and Gray Wolf Fang and Rabid Grizzly Skin as Ykesha quest parts",
+    "Guard_Beris (npc 4053) spawns in qeytoqrg: spawn2 8339, 100%, and always drops Studded Coin Purse 27422",
+    "Perfect Gnoll Skin 27421 drops from 66 gnolls that spawn",
+    "3x 27421 + 27422 -> Warsword of the Battlemaster 27492, 5000 exp and five factions, Ebon_Strongbear.lua:55-64",
+    "Kit 17268 and molds 38830-38836 come from his replies; recipes 9367-9380 match his lists and every part has a source",
+    "Other items are returned, line 76"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The errand and the armor are not on the wiki, which marks their parts as not classic.",
+     "cites": [
+      "wiki:Perfect_Gnoll_Skin",
+      "wiki:Rat_Eye",
+      "wiki:Rabid_Grizzly_Skin",
+      "content/quests/qeynos/Ebon_Strongbear.lua:55"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for a 'Matted Lion Pelt'; the recipe wants Matted Greater Cat Pelt.",
+     "cites": [
+      "content/quests/qeynos/Ebon_Strongbear.lua:46",
+      "tradeskill_recipe:9379",
+      "items:9913"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the dialogue on lines 19-48 (and the [new recruit] offer on line 18) and the hand-in on lines 55-64. Keep the flyer hand-in, which is classic.",
+     "file": "content/quests/qeynos/Ebon_Strongbear.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 18707})) then -- becomes the first and only branch"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tesch_Val_Scrolls",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:paw"
+   ],
+   "summary": "All four scrolls together give Karana's Tear, but on their own only Volume 1 is accepted, and the faction raised is one no NPC has.",
+   "verified": [
+    "Edvard_Tommels (npc 1134) spawns: spawn2 15081, 100%",
+    "Volume 1 (18504) and 4 (18507) drop in southkarana, 2 to 4 (18505-18507) in paw, about 3% each",
+    "18504 + 18505 + 18506 + 18507 -> Karana's Tear 12076, 100 exp and coin, Edvard_Tommels.lua:11",
+    "18504 alone -> 100 exp and coin, line 22",
+    "The four volumes have their own texts in books (PAWNOTE5 to PAWNOTE8)",
+    "Karana's Tear matches the wiki; other items are returned, line 33"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Volumes 2, 3 and 4 are handed back when given singly: in Lua (18504 or 18505 or 18506 or 18507) is just 18504. The wiki pays for each volume, and Edvard asks for 'any of the scrolls'.",
+     "cites": [
+      "content/quests/qeynos/Edvard_Tommels.lua:22",
+      "content/quests/qeynos/Edvard_Tommels.lua:5",
+      "items:18505",
+      "items:18506",
+      "items:18507"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Both hand-ins raise faction 121, which no NPC has as its own. The wiki's QeynosCitizen, with Menkes Tabolet and the beggars in it, is 693 here.",
+     "cites": [
+      "content/quests/qeynos/Edvard_Tommels.lua:19",
+      "content/quests/qeynos/Edvard_Tommels.lua:29",
+      "faction_list:121",
+      "faction_list:693",
+      "npc_faction:2600",
+      "wiki:Qeynos_Citizen"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Every hand-in gives 100 experience. The wiki reports about 11% of a level at level 24.",
+     "cites": [
+      "content/quests/qeynos/Edvard_Tommels.lua:20",
+      "content/quests/qeynos/Edvard_Tommels.lua:30",
+      "wiki:Tesch_Val_Scrolls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test each volume on its own (line 22).",
+     "file": "content/quests/qeynos/Edvard_Tommels.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18504}) or item_lib.check_turn_in(e.trade, {item1 = 18505}) or item_lib.check_turn_in(e.trade, {item1 = 18506}) or item_lib.check_turn_in(e.trade, {item1 = 18507})) then"
+    },
+    {
+     "text": "Raise the faction that NPCs use (lines 19 and 29).",
+     "file": "content/quests/qeynos/Edvard_Tommels.lua",
+     "code": "e.other:Faction(693,30,0); -- line 19, Qeynos Citizen\ne.other:Faction(693,5,0); -- line 29"
+    }
+   ]
+  },
+  {
+   "id": "repo:qeynos/Edvard_Tommels",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:paw"
+   ],
+   "summary": "The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 1 and refuses the other three.",
+   "verified": [
+    "Edvard_Tommels (npc 1134) spawns: spawn2 15081, 100%",
+    "18504 -> 100 exp, up to 2pp 6gp 15sp 25cp, Edvard_Tommels.lua:22-31",
+    "18505, 18506 and 18507 drop in paw but match no single hand-in and are returned, line 33"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Volumes 2, 3 and 4 are handed back when given singly: the 'or' list in the check is just 18504.",
+     "cites": [
+      "content/quests/qeynos/Edvard_Tommels.lua:22",
+      "items:18505",
+      "items:18506",
+      "items:18507"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "It raises faction 121, which no NPC has as its own; the used twin is 693.",
+     "cites": [
+      "content/quests/qeynos/Edvard_Tommels.lua:29",
+      "faction_list:121",
+      "faction_list:693"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test each volume on its own (line 22), and raise 693 on line 29. Same fixes as in Tesch Val Scrolls.",
+     "file": "content/quests/qeynos/Edvard_Tommels.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18504}) or item_lib.check_turn_in(e.trade, {item1 = 18505}) or item_lib.check_turn_in(e.trade, {item1 = 18506}) or item_lib.check_turn_in(e.trade, {item1 = 18507})) then\n\t...\n\te.other:Faction(693,5,0); -- Qeynos Citizen"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Find_Lucie_Elron",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qcat",
+    "CROSS_ZONE:qeynos2"
+   ],
+   "summary": "Works with all three men: Guard Elron gives the Golden Locket, Zamel and Endric a Hematite or the Golden Ear Stud.",
+   "verified": [
+    "Cuburt (npc 45116) spawns in qcat: spawn2 25714, 100%; drops Small Tattered Dress 13713 half of the time",
+    "Zamel (1079), Endric (1080) and Guard_Elron (2080) spawn at 100%",
+    "Zamel.lua:29 and Endric.lua:11: 13713 -> Hematite 10018 (2 in 3) or Golden Ear Stud 10320 (1 in 3)",
+    "Guard_Elron.lua:12: 13713 -> Golden Locket 13188 (5 charges of Courage), the one the wiki gives for this quest, and 3 silver",
+    "Factions 262, 219, 291 up and 230, 223 down, as on the wiki",
+    "Keywords lead on from each other; other items are returned in all three scripts"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Zamel and Endric also give 4 silver, which the wiki doesn't list, and the ear stud is 1 in 3 where the wiki calls it rare.",
+     "cites": [
+      "content/quests/qeynos/Zamel.lua:31",
+      "content/quests/qeynos/Zamel.lua:38",
+      "content/quests/qeynos/Endric.lua:20",
+      "wiki:Find_Lucie_Elron"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Guard Elron doesn't check e.joined, so he shouts his battle line again when a fight ends.",
+     "cites": [
+      "content/quests/qeynos2/Guard_Elron.lua:27"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Eve_Marsinger",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The Qeynos end of the Freeport route of the wiki quest Going Postal: Eve takes Ton's pouch and pays for it.",
+   "verified": [
+    "Ton_Twostring (npc 8101) spawns in freportn and gives pouch 18165 for 'deliver to qeynos', freportn/Ton_Twostring.lua:14-16",
+    "Eve_Marsinger (npc 1131) spawns: spawn2 15078, 100%",
+    "18165 -> 1 to 15 gold, 150 exp, factions 284, 281, 262 up and 304, 285 down as on the wiki, Eve_Marsinger.lua:18-28",
+    "Other items are returned, line 30"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Not part of this hand-in: Ton only answers the exact words 'deliver to qeynos'. The defects of the other routes belong to the Going Postal and Ton Twostring entries.",
+     "cites": [
+      "content/quests/freportn/Ton_Twostring.lua:14",
+      "wiki:Going_Postal"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The pouch for Qeynos identifies as 'A Bardic Letter (Kelethin)'.",
+     "cites": [
+      "items:18165"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qeynos/Exterminator_Rasmon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Works: four Rat Whiskers give 4 silver, a little experience and faction. The wiki has no page for this NPC or the quest.",
+   "verified": [
+    "Exterminator_Rasmon (npc 1144) spawns: spawn2 15091, 100%",
+    "Rat Whiskers 13071 drop from 103 NPCs that spawn, rodents in qeynos2 among them",
+    "4x 13071 -> 4 silver, 50 exp, factions 262, 219, 291 up and 230, 223 down, Exterminator_Rasmon.lua:9-18",
+    "Other items are returned, line 20"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no quest for it, and nothing found shows its era.",
+     "cites": [
+      "content/quests/qeynos/Exterminator_Rasmon.lua:9",
+      "wiki:Rat_Whiskers"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The comments name the wrong factions for 230, 223 and 291. The ids and directions are right.",
+     "cites": [
+      "content/quests/qeynos/Exterminator_Rasmon.lua:14",
+      "content/quests/qeynos/Exterminator_Rasmon.lua:16"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Faren's_Tacklebox",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloodsabers instead of Merchants of Qeynos, and the scene that starts the quest is missing.",
+   "verified": [
+    "Faren (npc 1159), Guard_Beren (1090) and Trumpy_Irontoe (1042) spawn at 100%",
+    "Wooden Fishing Tackle 13702 is ground spawn 51 at (155, -144.7, -36.9), respawn 300 s; content/maps/water/qeynos.wtr has water there from about -20 to -40, next to Faren's dock",
+    "13702 -> Hurrieta's Tunic 13129, 200 exp, up to 20 copper, Faren.lua:32-43",
+    "Factions 262, 219 up and 230, 223 down match the wiki",
+    "Trumpy's grid 23 does bring him to Faren (last waypoint, 119.88, -161)",
+    "Other items are returned, Faren.lua:45"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Faren raises Bloodsabers (221), a guild of Qeynos' enemies, where the wiki and the script's own comment say Merchants of Qeynos (291).",
+     "cites": [
+      "content/quests/qeynos/Faren.lua:41",
+      "faction_list:221",
+      "faction_list:291",
+      "wiki:Faren's_Tacklebox"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Trumpy never teases Faren when he reaches him: his script has no waypoint event. That scene is the only place that shows [tacklebox], so nothing tells a player what to ask or look for.",
+     "cites": [
+      "content/quests/qeynos/Trumpy_Irontoe.lua:1",
+      "content/quests/qeynos/Faren.lua:14",
+      "grid:23/1",
+      "wiki:Faren's_Tacklebox"
+     ]
+    },
+    {
+     "category": "Grid",
+     "severity": "cosmetic",
+     "text": "Beren's line to his brother never plays: it waits for waypoint 24, but grid 50 has 24 points and they count from 0, so the last is 23.",
+     "cites": [
+      "content/quests/qeynos/Guard_Beren.lua:14",
+      "grid:50/1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Correct the faction (line 41).",
+     "file": "content/quests/qeynos/Faren.lua",
+     "code": "e.other:Faction(291,4,0); -- Merchants of Qeynos"
+    },
+    {
+     "text": "Start the scene when Trumpy arrives (last of 36 waypoints, 45 s pause). Texts are from the wiki.",
+     "file": "content/quests/qeynos/Trumpy_Irontoe.lua",
+     "code": "function event_waypoint_arrive(e)\n\tif(e.wp == 35) then\n\t\te.self:Say(\"Hey, Fishboy! You dropped something! Bwah ha ha ha!\");\n\t\teq.signal(1159,2);\n\tend\nend\n\nfunction event_signal(e)\n\tif(e.signal == 1) then\n\t\te.self:Say(\"Better start learning, [Skippy].\");\n\t\teq.signal(1159,3);\n\tend\nend"
+    },
+    {
+     "text": "Let Faren answer in event_signal.",
+     "file": "content/quests/qeynos/Faren.lua",
+     "code": "elseif(e.signal == 2) then\n\te.self:Say(\"Huh? What? My [tacklebox]!? You know I can't swim, you rotten [dwarf]!\");\n\teq.signal(1042,1);\nelseif(e.signal == 3) then\n\te.self:Say(\"My name is not Skippy.\");"
+    },
+    {
+     "text": "Use the last waypoint of Beren's grid (line 14).",
+     "file": "content/quests/qeynos/Guard_Beren.lua",
+     "code": "if(e.wp == 23) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Sorcery_Enchanter",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the note gives a training robe, experience and the four factions from the wiki.",
+   "verified": [
+    "Note 18720 is a starting item for human enchanters of Qeynos (starting_items 57); its text opens (books enchan01)",
+    "Mespha_Tevalian (npc 1059) spawns: spawn2 15007, 100%",
+    "18720 -> Faded Blue Robe* 13542, 100 exp, factions 342, 262 up and 221, 296 down, Mespha_Tevalian.lua:27-35",
+    "Other items are returned, line 37"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The quest page lists Blue Training Robe*; she gives Faded Blue Robe*, with the same stats. The wiki's page of that robe calls it an Order of Three guildmaster reward too.",
+     "cites": [
+      "content/quests/qeynos/Mespha_Tevalian.lua:29",
+      "items:13542",
+      "items:13508",
+      "wiki:Faded_Blue_Robe*"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Sorcery_Magician",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the note gives a training robe, experience and the four factions from the wiki. Kinloc doesn't answer a hail.",
+   "verified": [
+    "Note 18719 is a starting item for human magicians of Qeynos (starting_items 56); its text opens (books magicn01)",
+    "Kinloc_Flamepaw (npc 1122) spawns: spawn2 224824, 100%",
+    "18719 -> Used Blue Robe* 13543, 100 exp, factions 342, 262 up and 221, 296 down, Kinloc_Flamepaw.lua:15-23",
+    "Other items are returned, line 25"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Kinloc has no event_say, so the greeting from the wiki is missing.",
+     "cites": [
+      "content/quests/qeynos/Kinloc_Flamepaw.lua:13",
+      "wiki:Guild_Summons_-_Hall_of_Sorcery_Magician"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists Blue Training Robe*; he gives Used Blue Robe*, with the same stats.",
+     "cites": [
+      "content/quests/qeynos/Kinloc_Flamepaw.lua:17",
+      "items:13543",
+      "items:13508"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the greeting from the wiki.",
+     "file": "content/quests/qeynos/Kinloc_Flamepaw.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(string.format(\"Greetings, %s. I am Kinloc Flamepaw, Arch Magician of the Order of Three.\",e.other:GetName()));\n\tend\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_Sorcery_Wizard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the note gives the Blue Training Robe, experience and the four factions from the wiki. Gahlith doesn't answer a hail.",
+   "verified": [
+    "Note 18718 is a starting item for human wizards of Qeynos (starting_items 55); its text opens (books wizard01)",
+    "Gahlith_Wrannstad (npc 1055) spawns: spawn2 15003, 100%",
+    "18718 -> Blue Training Robe* 13508, 100 exp, factions 342, 262 up and 221, 296 down, Gahlith_Wrannstad.lua:34-42",
+    "Robe stats match the wiki; other items are returned, line 45"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He has no answer to a hail; the greeting from the wiki is missing.",
+     "cites": [
+      "content/quests/qeynos/Gahlith_Wrannstad.lua:20",
+      "wiki:Guild_Summons_-_Hall_of_Sorcery_Wizard"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the greeting from the wiki in front of the 'trades' test.",
+     "file": "content/quests/qeynos/Gahlith_Wrannstad.lua",
+     "code": "if(e.message:findi(\"hail\")) then\n\te.self:Say(string.format(\"Greetings, %s. I am Gahlith Wrannstad, Arch Wizard of the Order of Three.\",e.other:GetName()));\nelseif(e.message:findi(\"trades\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bandit_Spectacles",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastkarana"
+   ],
+   "summary": "Gehna explains the bounty and would take two spectacles, but nothing in the world drops one. The spell reward is missing too.",
+   "verified": [
+    "Gehna_Solbenya (npc 1076) spawns: spawn2 15024, 100%; her keywords lead to the task",
+    "Spectacle 12101 (Karana Bandit Binder Spectacle) is in no loot, merchant, ground spawn, recipe or script",
+    "2x 12101 -> 500 exp, 1pp 3gp 1sp, no item, Gehna_Solbenya.lua:25-34",
+    "The bandits of eastkarana (npcs 15018 to 15137) spawn; their loot table 4860 is used by no other NPC",
+    "Spell: Center 15219 and Spell: Endure Poison 15227 exist",
+    "Factions 280, 341, 262 up and 221 down, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Spectacle 12101 has no source. The wiki has the bandits of East Karana drop it.",
+     "cites": [
+      "items:12101",
+      "loottable:4860",
+      "wiki:Bandit_Spectacles"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gehna gives coin but no spell. The wiki has a random scroll, Center or Endure Poison.",
+     "cites": [
+      "content/quests/qeynos/Gehna_Solbenya.lua:34",
+      "items:15219",
+      "items:15227",
+      "wiki:Bandit_Spectacles"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The faction changes are 5, -10, 5, 5; the wiki has 20, -20, 15, 15. The wiki also has her refuse the task (not the hand-in) at amiable.",
+     "cites": [
+      "content/quests/qeynos/Gehna_Solbenya.lua:29",
+      "content/quests/qeynos/Gehna_Solbenya.lua:9",
+      "wiki:Bandit_Spectacles"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the bandits of East Karana drop the spectacle. The wiki gives no rate: the 20% here is a choice.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Karana_Bandit_Spectacle'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 12101, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (4860, @ld, 1, 1, 1, 20);"
+    },
+    {
+     "text": "Give the spell in the spectacle branch, after line 27.",
+     "file": "content/quests/qeynos/Gehna_Solbenya.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(15219,15227)); -- Spell: Center, Spell: Endure Poison"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gharin's_Note_(good)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:qrg"
+   ],
+   "summary": "Works from the four brews to Te'Anara's reward, with the factions from the wiki.",
+   "verified": [
+    "Gharin (npc 1081) spawns: spawn2 15029, 100%",
+    "Crow (npc 2063) spawns in qeynos2 and sells Crows Special Brew 13799 (merchantlist 500071 slot 3), without limit",
+    "4x 13799 -> Sealed Letter 18807, 8000 exp, 4 silver, Gharin.lua:15-28",
+    "The letter's text opens (books QEYRealNote)",
+    "Te`Anara (npc 3035) spawns in qrg and uses qrg/Te-Anara.lua; 18807 -> 16000 exp, 2 gold 8 silver, line 51",
+    "Factions: 262, 219, 291 up, 230, 223 down; then 272, 302, 343, 262 up, 324 down",
+    "Other items are returned in both scripts"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Gharin gives 4 silver and Te'Anara 2 gold 8 silver; the wiki has 1 silver and 2 gold.",
+     "cites": [
+      "content/quests/qeynos/Gharin.lua:28",
+      "content/quests/qrg/Te-Anara.lua:60",
+      "wiki:Gharin's_Note_(good)"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Hero_Bracers_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudsxing",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "Both parts work: Nomala's key gives a bronze sword, the Minotaur Hero's shackles give the Hero Bracers.",
+   "verified": [
+    "Grahan_Rothkar (npc 1064) spawns: spawn2 15012, 100%; the doors near him have no lock or key",
+    "Nomala (npc 98004) spawns in erudsxing: spawn2 6423, 100%; drops Pen Key 20031 about 6% of the time",
+    "20031 -> Bronze Broad Sword 5033 and [second escaped gladiator], Grahan_Rothkar.lua:18",
+    "Slavers 56023-56025 spawn in steamfont; their death spawns Minotaur_Hero 56152 in 21%, a_minotaur_slaver.pl:16, with grid 177",
+    "Minotaur_Hero drops shackles 12188 in 33%",
+    "12188 -> Hero Bracers 12189 (as on the wiki), 10000 exp, 2 platinum and the wiki's five factions, lines 29-39",
+    "Other items are returned, line 58"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki asks for apprehensive to talk; the script has no check. The wiki also confirms the hand-in at dubious, and below that Grahan attacks.",
+     "cites": [
+      "content/quests/qeynos/Grahan_Rothkar.lua:1",
+      "server/zone/aggro.cpp:533",
+      "wiki:Hero_Bracers_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Typing error in his thanks: 'It see ms as though'.",
+     "cites": [
+      "content/quests/qeynos/Grahan_Rothkar.lua:19"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

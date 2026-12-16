@@ -1,0 +1,357 @@
+{
+ "zone": "charasis",
+ "long_name": "The Howling Stones",
+ "zone_id": 105,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 3,
+  "scripts": 4,
+  "scripts_by_kind": {
+   "handin": 2,
+   "scripted_event": 2
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:charasis/An_Iksar_Apparition",
+   "bucket": "REPO_ONLY",
+   "title": "An Iksar Apparition (charasis)",
+   "script": "charasis/An_Iksar_Apparition.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 105112,
+     "name": "An_Iksar_Apparition",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 5,
+     "requires": [
+      {
+       "id": 30994,
+       "name": "Iksar Relics",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "unique_spawn",
+       "npc_id": 105182
+      },
+      {
+       "call": "unique_spawn",
+       "npc_id": 105186
+      },
+      {
+       "call": "unique_spawn",
+       "npc_id": 105183
+      },
+      {
+       "call": "unique_spawn",
+       "npc_id": 105184
+      },
+      {
+       "call": "unique_spawn",
+       "npc_id": 105185
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Last step of Shaman Skull Quest 8, which the wiki dates to Luclin; it can't be started here, and the fight it should spawn doesn't exist."
+   },
+   "chain_links": [
+    {
+     "item_id": 30994,
+     "from": "fieldofbone/Oracle_Vauris.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:charasis/Gandan_Tailfist",
+   "bucket": "REPO_ONLY",
+   "title": "Gandan Tailfist (charasis)",
+   "script": "charasis/Gandan_Tailfist.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 17364,
+     "name": "Satchel of Flayed Skin"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 105154,
+     "name": "Gandan_Tailfist",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 4199,
+       "name": "Shackle of Tynnonium",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4199,
+       "name": "Shackle of Tynnonium"
+      },
+      {
+       "id": 17364,
+       "name": "Satchel of Flayed Skin"
+      }
+     ],
+     "factions": [],
+     "exp": 20000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of the monk quest for the Whistling Fists, which needs the post-Velious Shackle of Tynnonium; the greeting gives its book, but the shackle hand-in can't be done."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Key_to_Charasis_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "swampofnohope"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Spirit_Wracked_Cord_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "chardok"
+   ],
+   "chain": "spirit_wracked_cord",
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "charasis/An_Iksar_Apparition.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "An Iksar Apparition",
+   "npcs": [
+    {
+     "id": 105112,
+     "name": "An_Iksar_Apparition",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     30994
+    ],
+    "npc_ids": [
+     105182,
+     105183,
+     105184,
+     105185,
+     105186
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::unique_spawn": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "charasis/Gandan_Tailfist.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Gandan Tailfist",
+   "npcs": [
+    {
+     "id": 105154,
+     "name": "Gandan_Tailfist",
+     "level": 52,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     4199,
+     17364,
+     18899
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "charasis/Venril_Sathir.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Venril Sathir",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     105187
+    ]
+   },
+   "api_calls": {
+    "quest::unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "charasis/player.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_CLICK_DOOR",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 62
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     17274
+    ]
+   },
+   "api_calls": {
+    "plugin::check_hasitem": 6,
+    "quest::settimer": 1,
+    "quest::stopalltimers": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

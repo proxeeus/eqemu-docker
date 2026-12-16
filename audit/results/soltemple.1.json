@@ -1,0 +1,508 @@
+{
+ "zone": "soltemple",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Wizard_Epic_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "EPIC",
+    "CROSS_ZONE:erudnext",
+    "CROSS_ZONE:halas",
+    "CROSS_ZONE:felwithea",
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:fearplane",
+    "CROSS_ZONE:kedge",
+    "CROSS_ZONE:karnor"
+   ],
+   "summary": "The epic can be finished from Solomen's note to the Staff of the Four by the green oil route; the broken golem in Fear swallows wrong items, and the older Cazic's Skin route has no items.",
+   "verified": [
+    "Dargon (29000) sells Ro's Breath 14330 in slot 27, inside the client's 30-item window; Camin gives 14331, Dargon then spawns Arantir (29089) with a 640 s timer",
+    "Arantir gives ring 14334, Challice (61012) gives 14335, Dargon or Arantir takes it and sets wizepicA",
+    "'the gnome' gives note 18169; Kandin (68109) sets wizepicK, and 'what oil' gives the Golem Sprocket 14319",
+    "a_broken_golem (72074, spawn2 18315) spawns an_enraged_golem (72106), which always drops Green Oil 14349",
+    "Green Oil gives Staff of Gabstik 14339 and note 18168; the note sets wizepicB at Dargon",
+    "Blue Crystal Staff 14337 drops from Phinigel (64001), Gnarled Staff 14338 from #Venril_Sathir (102112), about 16% each",
+    "Three staves give bag 14340 (Arantir_Karondor.lua:43); Solomen (80023) gives 14341 for it, effect spell 1931 fits the client"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The broken golem never returns anything. Every item other than the sprocket that is handed to it is lost.",
+     "cites": [
+      "content/quests/fearplane/a_broken_golem.lua:1",
+      "npc_types:72074"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The older route has no items: Cazic's Skin and Mistletoe Powder have no source. The wiki calls this the pre-revamp way, and the oil replaces it. Kandin still asks for 'a dry brittle skin' or the oil.",
+     "cites": [
+      "items:14332",
+      "items:14333",
+      "content/quests/butcher/Kandin_Firepot.lua:19",
+      "wiki:Wizard_Epic_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The branches for the older route are wrong, should the items ever be added: line 41 wants two Cazic's Skins, which are lore, and line 35 gives Kandin's Bag 14336 instead of the note 18168 that Dargon needs.",
+     "cites": [
+      "content/quests/butcher/Kandin_Firepot.lua:41",
+      "content/quests/butcher/Kandin_Firepot.lua:35",
+      "content/quests/halas/Dargon.lua:19"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No NPC checks Truespirit faction. The wiki says some is needed to go on, but not how much or at which step, so no gate can be named.",
+     "cites": [
+      "wiki:Wizard_Epic_Quest",
+      "content/quests/erudnext/Camin.lua:5",
+      "faction_list:404"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return what the golem doesn't use.",
+     "file": "content/quests/fearplane/a_broken_golem.lua",
+     "code": "\t\teq.depop_with_timer();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Optional, only if the older route is wanted: ask for one skin and give the real note.",
+     "file": "content/quests/butcher/Kandin_Firepot.lua",
+     "code": "e.other:SummonItem(18168); -- line 35, Note to Arantir\nelseif(item_lib.check_turn_in(e.trade, {item1 = 14332})) then -- line 41"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cauldron",
+    "CROSS_ZONE:highpass",
+    "CROSS_ZONE:soldunga",
+    "CROSS_ZONE:kaladima",
+    "CROSS_ZONE:felwithea",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:erudnext",
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:rivervale",
+    "CROSS_ZONE:blackburrow",
+    "CROSS_ZONE:halas",
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:freporte",
+    "CROSS_ZONE:sro"
+   ],
+   "summary": "Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirits, nor the Sparkling Sapphire that Toxdil wants. The scripts of every step are there and work.",
+   "verified": [
+    "Lon (80007) gives note 18955, Conium (70002) gives axe 12366, Bryan McGee (5056) gives Bottle Crate 17984",
+    "Recipe 8790 makes Case of Spirits 12365 in the crate (10 slots); 9 of its 10 drinks have a source",
+    "Blackburrow Swig 12239: recipe 1400 in cask 17970 (drops from 17036); Oblong Bottle: ground spawn 27, 3 units above the sea floor in the zone map",
+    "Lynada (31001) drops 17931 at 55%; Noresa (21069) gives Tiny Key 12352 for it",
+    "Gem Case: ground spawn 28 at floor height, behind a door with lockpick 130 (doors 1630)",
+    "Bubar takes both keys and the case for 12349; Ortallius (35036) takes 12348 and 12349 for Burning Rapier 7041",
+    "Items 12331 and 12353: no merchant, drop, recipe, ground spawn or script gives them"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Sparkling Sapphire 12353 has no source. Noresa Sparkle should sell it. Without it Toxdil gives no Tiny Key 12351, and Bubar gives no Gem of Righteousness.",
+     "cites": [
+      "items:12353",
+      "merchantlist:500360/19",
+      "content/quests/freportw/Toxdil.lua:16",
+      "wiki:Noresa_Sparkle"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Lendel's Grand Lager 12331 has no source. Mac and Flyndia Deeppockets in Rivervale should sell it. Without it there is no Case of Spirits and no Gem of Stamina.",
+     "cites": [
+      "items:12331",
+      "merchantlist:500332/14",
+      "tradeskill_recipe:8790",
+      "wiki:Lendel's_Grand_Lager"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The final reward raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs, Ortallius too, use 415 Temple of Solusek Ro.",
+     "cites": [
+      "content/quests/sro/Ortallius.lua:27",
+      "content/quests/sro/Ortallius.lua:36",
+      "faction_list:5031",
+      "npc_faction:2744"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Bubar has no answer to 'gem case', so nothing in the game names him as the craftsman Noresa speaks of.",
+     "cites": [
+      "content/quests/ecommons/Bubar.pl:3",
+      "content/quests/commons/Noresa_Sparkle.pl:16",
+      "wiki:Rogue_Redemption"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kizdean Gix drops his note about Lynada in about 11% of kills; the wiki says always. It is only a clue.",
+     "cites": [
+      "lootdrop_entries:22248/18954",
+      "wiki:Kizdean_Gix"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the sapphire on Noresa and the lager on both Deeppockets. With the item's sell rate of 50 the sapphire has a base price of 250 pp, before faction and charisma.",
+     "sql": "INSERT INTO merchantlist (merchantid,slot,item,faction_required,classes_required,probability) VALUES (500360,20,12353,-1100,65535,100),(500332,15,12331,-1100,65535,100),(500333,15,12331,-1100,65535,100);"
+    },
+    {
+     "text": "Use the faction that the temple has, in both hand-ins.",
+     "file": "content/quests/sro/Ortallius.lua",
+     "code": "e.other:Faction(415,10,0); -- line 27, Temple of Solusek Ro\ne.other:Faction(415,1,0);  -- line 36"
+    },
+    {
+     "text": "Add Bubar's hint, from the wiki.",
+     "file": "content/quests/ecommons/Bubar.pl",
+     "code": "  if($text =~ /gem case/i) {\n    quest::say(\"Talking of containers? I do not make containers any longer. Provisions are much more profitable. Do you have one of my containers? Most likely you have locked yourself out then. My specialty was the three-lock case. They always lose one of the keys. Hand me the case and at least two of the keys and I can open it for you.\");\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:akanon",
+    "CROSS_ZONE:erudnint",
+    "CROSS_ZONE:felwithea",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:grobb",
+    "CROSS_ZONE:halas",
+    "CROSS_ZONE:kaladima",
+    "CROSS_ZONE:neriakb",
+    "CROSS_ZONE:oggok",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:erudnext"
+   ],
+   "summary": "All ten coins, the pouch, the three enchanters and the scroll work, but three steps raise a faction that nobody has, and Mizr and Romar keep wrong items.",
+   "verified": [
+    "Coins 10780-10789: ground spawns 30-39, one in each of the ten zones; in the zone maps each lies 7 to 43 units above the floor in open space",
+    "Coin Pouch 17511 from Romar (80026), 10 slots; recipe 8888 makes Coin of Tash 10790",
+    "Tarn (6061) 10790 -> 10791, Mizr (42011) 10791 -> 10792, Raine (24021) 10792 -> 10793",
+    "Romar 10793 -> Spell: Tashania 15678 (spell 678), Romar_Sunto.pl:54",
+    "Tome of Tesh 18032 for 50 gold has its text (books 781)",
+    "All four NPCs spawn at 100%"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Tarn, Mizr and Romar raise faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs use 415 Temple of Solusek Ro.",
+     "cites": [
+      "content/quests/highkeep/Tarn_Visilin.lua:14",
+      "content/quests/neriakc/Mizr_N-Mar.pl:40",
+      "content/quests/soltemple/Romar_Sunto.pl:57",
+      "faction_list:5031",
+      "npc_faction:2881"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Mizr and Romar never return what they can't use. Other items, or a sum that isn't 50 gold (at Romar, less than 50), are lost.",
+     "cites": [
+      "content/quests/neriakc/Mizr_N-Mar.pl:18",
+      "content/quests/soltemple/Romar_Sunto.pl:33"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Two coins lie elsewhere than on the wiki: Azia at height -200 (wiki -125) and Beza at -10, on the lowest level (wiki +44, one level up).",
+     "cites": [
+      "ground_spawns:30",
+      "ground_spawns:31",
+      "wiki:Coin_of_Tash_(Tashania)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use faction 415 in Tarn's script.",
+     "file": "content/quests/highkeep/Tarn_Visilin.lua",
+     "code": "e.other:Faction(415,10,0); -- Temple of Solusek Ro"
+    },
+    {
+     "text": "Use faction 415 in Mizr's script (line 40) and end EVENT_ITEM with this else.",
+     "file": "content/quests/neriakc/Mizr_N-Mar.pl",
+     "code": "    quest::faction(415, 10); # line 40\n  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    },
+    {
+     "text": "Use faction 415 in Romar's script (line 57) and end EVENT_ITEM with this else.",
+     "file": "content/quests/soltemple/Romar_Sunto.pl",
+     "code": "    quest::faction(415, 10); # line 57\n  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Incandescent_Armor_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott",
+    "CROSS_ZONE:cazicthule",
+    "CROSS_ZONE:lavastorm",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:mistmoore",
+    "CROSS_ZONE:neriakc",
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:unrest",
+    "CROSS_ZONE:northkarana",
+    "CROSS_ZONE:erudnext",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of Fortune.",
+   "verified": [
+    "Gloves: 2353 from a_shadowed_man, 2356 from Radiant (47200, 48191), 2354 from Tizina (27010) for 50 gold, 2355 from Tarn (6061) for a Bloodstone -> 2351",
+    "Wand: 6338 -> Ezmirella (13097) 6339 -> Raine (24021) 6340, plus dust 12240 from a_dusty_werebat -> 6334",
+    "Mask: Glowing Mask 2352 drops at 88% from a_skeletal_monk in guktop (65072, 65110)",
+    "Runes by lore text: 10530 Top, 10531 Middle, 10532 Bottom; Sultin wants all three (Sultin.pl:56)",
+    "10530 comes from Enynti, Madame Serena and Mizr's shop, 10531 from Mizr's hand-in, 10532 from nowhere",
+    "a_silvered_guard (48433) has chance 0 in group 240961; 6338 drops only from npc 47092 in feerrott"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Incandescent Mask: the Bottom rune 10532 has no source. On the wiki Mizr gives the Bottom and Madame Serena the Middle one. Here Mizr gives the Middle 10531 and Serena the Top 10530, which Enynti already drops.",
+     "cites": [
+      "items:10532",
+      "content/quests/neriakc/Mizr_N-Mar.pl:23",
+      "content/quests/qeynos/Madame_Serena.lua:57",
+      "content/quests/soltemple/Sultin.pl:56",
+      "wiki:Rune_of_Fortune"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Incandescent Wand: Sultin sends the player to the Silvered Guard in Cazic Thule, whose spawn chance is 0. The Silver Wand drops only from a silvered Tae Ew observer in the Feerrott, which no text names.",
+     "cites": [
+      "spawnentry:240961/48433",
+      "content/quests/soltemple/Sultin.pl:11",
+      "npc_types:47092",
+      "wiki:Silver_Wand"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Sultin checks no faction. The wiki wants amiable for the Mask, good faction for the Wand and indifferent for the Gloves.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:38",
+      "content/quests/soltemple/Sultin.pl:47",
+      "content/quests/soltemple/Sultin.pl:56",
+      "wiki:Incandescent_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Sultin and Mizr keep wrong or incomplete hand-ins, such as the plain Silver Wand or three of the four gloves. Coin is lost too.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:27",
+      "content/quests/neriakc/Mizr_N-Mar.pl:18"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Raine's wand step gives no faction. The wiki lists Merchants of Erudin, High Council of Erudin and High Guard of Erudin as better.",
+     "cites": [
+      "content/quests/erudnext/Raine_Beteria.lua:15",
+      "wiki:Incandescent_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Mizr's shop also sells the Top rune 10530 at price 0. The wiki lists only the Bottom rune there.",
+     "cites": [
+      "merchantlist:500615/6",
+      "wiki:Mizr_N`Mar"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Mizr gives the Bottom rune, and an else at the end of EVENT_ITEM returns the rest.",
+     "file": "content/quests/neriakc/Mizr_N-Mar.pl",
+     "code": "    quest::summonitem(10532); # line 23, Rune of Fortune (Bottom)\n  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    },
+    {
+     "text": "Madame Serena gives the Middle rune. Both rune changes are needed together.",
+     "file": "content/quests/qeynos/Madame_Serena.lua",
+     "code": "e.other:SummonItem(10531); -- Rune of Fortune (Middle)"
+    },
+    {
+     "text": "Let the silvered guard spawn, and take the Top rune out of Mizr's shop. The wiki gives no spawn rate, so 25 and the cut of the ritualist from 40 to 15 are a choice that keeps the total at 100.",
+     "sql": "UPDATE spawnentry SET chance = 25 WHERE spawngroupID = 240961 AND npcID = 48433;\nUPDATE spawnentry SET chance = 15 WHERE spawngroupID = 240961 AND npcID = 48289;\nDELETE FROM merchantlist WHERE merchantid = 500615 AND slot = 6 AND item = 10530;"
+    },
+    {
+     "text": "Sultin: check the faction and give back what isn't used. This replaces EVENT_ITEM for the rod, wand, gloves and mask. Amiable (4) and, for the gloves, indifferent (5) are from the wiki.",
+     "file": "content/quests/soltemple/Sultin.pl",
+     "code": "sub EVENT_ITEM {\n  if($faction <= 4 && plugin::check_handin(\\%itemcount, 10087 => 1, 6337 => 1)) {       # Rod\n    quest::say(\"Well done, $name.  Here is your reward.\");\n    Reward(6329);\n  }\n  elsif($faction <= 4 && plugin::check_handin(\\%itemcount, 12240 => 1, 6340 => 1)) {    # Wand\n    quest::say(\"Well done, $name.  Here is your wand.\");\n    Reward(6334);\n  }\n  elsif($faction <= 5 && plugin::check_handin(\\%itemcount, 2353 => 1, 2354 => 1, 2355 => 1, 2356 => 1)) { # Gloves\n    quest::say(\"Four pairs of gloves you have given me ? I will give you one pair in return. We shall see who had the better deal.\");\n    Reward(2351);\n  }\n  elsif($faction <= 4 && plugin::check_handin(\\%itemcount, 2352 => 1, 10530 => 1, 10531 => 1, 10532 => 1)) { # Mask\n    quest::say(\"Fortune favors you .. as will this mask.\");\n    Reward(2350);\n  }\n  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }\n}\n\nsub Reward {\n  my $item = shift;\n  quest::summonitem($item);\n  quest::faction(415, 15);\n  quest::faction(416, -15);\n  quest::ding();\n  quest::exp(1000);\n}"
+    },
+    {
+     "text": "Raine: add the three factions to the wand branch. The wiki gives no amounts; 10 is the amount that Tarn's and Mizr's steps use.",
+     "file": "content/quests/erudnext/Raine_Beteria.lua",
+     "code": "\t\t\te.other:Faction(289,10,0); -- Merchants of Erudin\n\t\t\te.other:Faction(266,10,0); -- High Council of Erudin\n\t\t\te.other:Faction(267,10,0); -- High Guard of Erudin"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tishan's_Kilt_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost",
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "Works from Vilissia's hint to the kilt; only two text blemishes.",
+   "verified": [
+    "Vilissia (80014) answers to the [Tishans Kilt] that her own text offers",
+    "Shadowed Ball 10528 drops at 80% from a_shadowed_man; it is no-rent, as on the wiki",
+    "Trankia (30071 and 30117 share spawn2 337, 50% each) takes 10528 and gives note 18797",
+    "Barbarian Head 10556 drops always from a_froglok_shinta_warrior (65074, 65112) in guktop; it gives note 18798",
+    "Martar_IceBear (30133, 34% of spawn2 159) always drops Warthread Kilt 1347",
+    "1347 + 18797 + 18798 -> Tishan's Kilt 2365, Trankia.lua:24; wrong items come back"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Trankia says '$name' literally, because Lua doesn't fill in Perl variables.",
+     "cites": [
+      "content/quests/everfrost/Trankia.lua:20"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Vilissia's text has raw 0x96 bytes where dashes should be.",
+     "cites": [
+      "content/quests/soltemple/Vilissia.pl:12",
+      "content/quests/soltemple/Vilissia.pl:15"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the player's name in.",
+     "file": "content/quests/everfrost/Trankia.lua",
+     "code": "... should not have trusted Martar. \" .. e.other:GetName() .. \", as a final service, ..."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rod_of_Insidious_Glamour_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:guktop",
+    "CROSS_ZONE:rathemtn",
+    "CROSS_ZONE:highkeep",
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "The rod can be earned, but Sultin doesn't ask for amiable faction, and he and Cynthia keep wrong items.",
+   "verified": [
+    "Golden Rod 6337 drops at 18% from a_froglok_priest (65066, 65108; one of them is always up at spawn2 14134)",
+    "Shining Stone 10085 drops at 18% from a_shadowed_man (14149 and others)",
+    "Cynthia (50035): 10085 + 50 gold -> 10086; Tarn (6061): 10086 + 50 gold -> 10087",
+    "Sultin (80025): 10087 + 6337 -> Rod 6329, faction 415 +15 and 416 -15, Sultin.pl:29",
+    "Rod 6329: CHA 12, effect 298 Alliance, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable or better with Temple of Solusek Ro. Sultin checks nothing, neither for his answer about the rod nor for the hand-in.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:22",
+      "content/quests/soltemple/Sultin.pl:29",
+      "wiki:Rod_of_Insidious_Glamour_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Sultin and Cynthia never return anything. The stone without 50 gold, only one of Sultin's two parts, or any other item or coin is lost.",
+     "cites": [
+      "content/quests/soltemple/Sultin.pl:27",
+      "content/quests/rathemtn/Cynthia.pl:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Cynthia sends the player to 'Highpass Keep'; Tarn stands in High Keep.",
+     "cites": [
+      "content/quests/rathemtn/Cynthia.pl:13",
+      "spawn2:14568"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Sultin: check the faction and give back what isn't used. This replaces EVENT_ITEM for the rod, wand, gloves and mask. Amiable (4) and, for the gloves, indifferent (5) are from the wiki.",
+     "file": "content/quests/soltemple/Sultin.pl",
+     "code": "sub EVENT_ITEM {\n  if($faction <= 4 && plugin::check_handin(\\%itemcount, 10087 => 1, 6337 => 1)) {       # Rod\n    quest::say(\"Well done, $name.  Here is your reward.\");\n    Reward(6329);\n  }\n  elsif($faction <= 4 && plugin::check_handin(\\%itemcount, 12240 => 1, 6340 => 1)) {    # Wand\n    quest::say(\"Well done, $name.  Here is your wand.\");\n    Reward(6334);\n  }\n  elsif($faction <= 5 && plugin::check_handin(\\%itemcount, 2353 => 1, 2354 => 1, 2355 => 1, 2356 => 1)) { # Gloves\n    quest::say(\"Four pairs of gloves you have given me ? I will give you one pair in return. We shall see who had the better deal.\");\n    Reward(2351);\n  }\n  elsif($faction <= 4 && plugin::check_handin(\\%itemcount, 2352 => 1, 10530 => 1, 10531 => 1, 10532 => 1)) { # Mask\n    quest::say(\"Fortune favors you .. as will this mask.\");\n    Reward(2350);\n  }\n  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }\n}\n\nsub Reward {\n  my $item = shift;\n  quest::summonitem($item);\n  quest::faction(415, 15);\n  quest::faction(416, -15);\n  quest::ding();\n  quest::exp(1000);\n}"
+    },
+    {
+     "text": "Sultin: answer about the rod only to amiable players. The refusal is from the wiki.",
+     "file": "content/quests/soltemple/Sultin.pl",
+     "code": "  if($text=~/interested in the rod/i && $faction > 4) {\n   quest::say(\"There is much service to Ro which you must perform. I cannot trust you until you have proven your worth to us.\");\n  }\n  elsif($text=~/interested in the rod/i) {"
+    },
+    {
+     "text": "Cynthia: return the rest. Add this after her if block.",
+     "file": "content/quests/rathemtn/Cynthia.pl",
+     "code": "  else {\n    plugin::return_items(\\%itemcount);\n    quest::givecash($copper, $silver, $gold, $platinum) if($copper || $silver || $gold || $platinum);\n  }"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "a_seeker leaves with quest::depop() when he turns into the plasmatic priest. His spawn point is tied to the night condition, whose next change brings him back, so he is away until the next night instead of 10 minutes. quest::depop_withtimer() would keep the normal respawn.",
+   "cites": [
+    "content/quests/soltemple/80002.pl:12",
+    "spawn2:7706",
+    "spawn_conditions:soltemple/1",
+    "server/zone/spawn2.cpp:622"
+   ]
+  }
+ ]
+}

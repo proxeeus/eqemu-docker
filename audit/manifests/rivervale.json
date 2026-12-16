@@ -1,0 +1,10368 @@
+{
+ "zone": "rivervale",
+ "long_name": "Rivervale",
+ "zone_id": 19,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 20,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 20,
+  "cross_zone_quests_starting_here": 7,
+  "quests_from_other_zones": 5,
+  "scripts": 94,
+  "scripts_by_kind": {
+   "dialogue": 38,
+   "flavour": 17,
+   "gives_without_handin": 5,
+   "handin": 30,
+   "scripted_event": 4
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Blackburrow_Stout_Quest",
+   "bucket": "MATCHED",
+   "title": "Blackburrow Stout Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Blackburrow_Stout_Quest",
+   "wiki_revision": 323587,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Burtle Barrelbelly",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gunrich",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rueppy Kutpurse",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Case of Blackburrow Stout",
+     "db_ids": [
+      13131,
+      13183
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Short Beer",
+     "db_ids": [
+      13032
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "CircleofUnseenHands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "MerchantsofRivervale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "CoalitionofTradeFolkIll",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "CarsonMcCabe",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Rueppy_Kutpurse.lua",
+     "npc": "Rueppy Kutpurse",
+     "dialogue_overlap": 0.15,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13032,
+         "name": "Short Beer",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 5
+       },
+       "match": "required_only"
+      },
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 13131,
+         "name": "Case of Blackburrow Stout",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 5000,
+       "gives_coin": {
+        "copper": 5,
+        "silver": 1,
+        "gold": 1,
+        "platinum": 2
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "misty/Gunrich.pl",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ]
+  },
+  {
+   "id": "wiki:Cleric_Supplies",
+   "bucket": "MATCHED",
+   "title": "Cleric Supplies",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Cleric_Supplies",
+   "wiki_revision": 467839,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "kithicor",
+    "misty"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Beek",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Beek Guinders",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Black Wolf",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "feerrott",
+      "gfaydark",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "qey2hh1"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Ruined Wolf Pelt",
+     "db_ids": [
+      13782
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Berries",
+     "db_ids": [
+      13045
+     ]
+    },
+    {
+     "name": "Black Wolf Skin",
+     "db_ids": [
+      13758
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Priests of Mischief",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      300
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Beek_Guinders.lua",
+     "npc": "Beek Guinders",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 13045,
+         "name": "Berries",
+         "qty": 1
+        },
+        {
+         "id": 13782,
+         "name": "Ruined Wolf Pelt",
+         "qty": 2
+        },
+        {
+         "id": 13758,
+         "name": "Black Wolf Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15014,
+         "name": "Spell: Strike",
+         "random": true
+        },
+        {
+         "id": 15201,
+         "name": "Spell: Flash of Light",
+         "random": true
+        },
+        {
+         "id": 15207,
+         "name": "Spell: Divine Aura",
+         "random": true
+        },
+        {
+         "id": 15208,
+         "name": "Spell: Lull",
+         "random": true
+        },
+        {
+         "id": 16303,
+         "name": "Spell: Gate",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 300,
+         "name": "Priests of Mischief",
+         "value": 10
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 10
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 23,
+        "silver": 13
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: two ruined wolf pelts, a black wolf skin and berries give a cleric spell, coin and the wiki's faction changes."
+   },
+   "npcs_not_in_database": [
+    "Beek"
+   ]
+  },
+  {
+   "id": "wiki:Deputy_Tagil's_Debt",
+   "bucket": "MATCHED",
+   "title": "Deputy Tagil's Debt",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Deputy_Tagil's_Debt",
+   "wiki_revision": 295494,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Deputy Tagil",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Uner Gnarltrunk",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Carrot",
+     "db_ids": [
+      13977,
+      52381
+     ]
+    },
+    {
+     "name": "Fishing Pole",
+     "db_ids": [
+      13100,
+      84004
+     ]
+    },
+    {
+     "name": "Pine Needles",
+     "db_ids": [
+      13083
+     ]
+    },
+    {
+     "name": "Potion of Wisdom",
+     "db_ids": [
+      14014
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "StormReapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "MayorGubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "MerchantsofRivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "UnkemptDruids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "misty/Deputy_Tagil.lua",
+     "npc": "Deputy Tagil",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "rivervale/Uner_Gnarltrunk.lua",
+     "npc": "Uner Gnarltrunk",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [
+        {
+         "id": 13240,
+         "name": "Deputy Tagil's Payment",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13977,
+         "name": "Carrot",
+         "random": true
+        },
+        {
+         "id": 13100,
+         "name": "Fishing Pole",
+         "random": true
+        },
+        {
+         "id": 14014,
+         "name": "Potion of Wisdom",
+         "random": true
+        },
+        {
+         "id": 13083,
+         "name": "Pine Needles",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 1
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 1
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 1
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -1
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check."
+   }
+  },
+  {
+   "id": "wiki:Healing_Spells_from_Hendi",
+   "bucket": "MATCHED",
+   "title": "Healing Spells from Hendi",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Healing_Spells_from_Hendi",
+   "wiki_revision": 462837,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Bixie",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "commons",
+      "kithicor",
+      "misty"
+     ],
+     "wiki_zones": [
+      "commons",
+      "kithicor",
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hendi Mrubble",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A large piranha",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "commons",
+      "feerrott",
+      "kithicor",
+      "nektulos",
+      "powater",
+      "qcat",
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "qcat",
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Piranha Tooth",
+     "db_ids": [
+      13870,
+      13929,
+      13930,
+      13932,
+      13933
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Bixie Stinger",
+     "db_ids": [
+      14029,
+      20994
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Hendi_Mrubble.lua",
+     "npc": "Hendi Mrubble",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 10
+       },
+       "match": "coin_handin"
+      },
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 14029,
+         "name": "Bixie Stinger",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "shared_item_name"
+      },
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13870,
+         "name": "Piranha Tooth",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "All three services work, but half of the piranha teeth that drop are refused for the healing."
+   }
+  },
+  {
+   "id": "wiki:Honey_Jum_Quest",
+   "bucket": "MATCHED",
+   "title": "Honey Jum Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Honey_Jum_Quest",
+   "wiki_revision": 396096,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1 (Solo)",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Bixie",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "kithicor",
+      "misty"
+     ],
+     "wiki_zones": [
+      "commons",
+      "kithicor",
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A bixie queen",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Joogl Honeybugger",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kizzie Mintopp",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bandages",
+     "db_ids": [
+      13009,
+      21779
+     ]
+    },
+    {
+     "name": "Honeycomb",
+     "db_ids": [
+      13953,
+      88124
+     ],
+     "qty": 3
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Honey Jum",
+     "db_ids": [
+      13952
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "misty/Joogl_Honeybugger.pl",
+     "npc": "Joogl Honeybugger",
+     "dialogue_overlap": 0.67,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 13009,
+         "name": "Bandages",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 13009,
+         "name": "Bandages",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13009,
+         "name": "Bandages",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13009,
+         "name": "Bandages",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "rivervale/Kizzie_Mintopp.lua",
+     "npc": "Kizzie Mintopp",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13953,
+         "name": "Honeycomb",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 13952,
+         "name": "Honey Jum"
+        }
+       ],
+       "factions": [
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 5
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 5
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 5
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 5
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -5
+        }
+       ],
+       "exp": 500,
+       "requires_coin": {
+        "gold": 30
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: three honeycombs and 30 gold give the Honey Jum, with the wiki's faction changes."
+   }
+  },
+  {
+   "id": "wiki:Hungry_Deputy",
+   "bucket": "MATCHED",
+   "title": "Hungry Deputy",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Hungry_Deputy",
+   "wiki_revision": 251381,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Daleen Leafsway",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Deputy Eigon",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "misty/Deputy_Eigon.lua",
+     "npc": "Deputy Eigon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 16165,
+         "name": "Sack of Turnips",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 10
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 10
+        },
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": -30
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "rivervale/Daleen_Leafsway.lua",
+     "npc": "Daleen Leafsway",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items."
+   }
+  },
+  {
+   "id": "wiki:Jillin's_Stew",
+   "bucket": "MATCHED",
+   "title": "Jillin's Stew",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Jillin's_Stew",
+   "wiki_revision": 346673,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Blinza Toepopal",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Deputy Lowmot",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Rueppy Kutpurse",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Blinza_Toepopal.lua",
+     "npc": "Blinza Toepopal",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "rivervale/Deputy_Lowmot.lua",
+     "npc": "Deputy Lowmot",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 13959,
+         "name": "Carrot Stew",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 4
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 4
+        },
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 4
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 4
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": -8
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": 7
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead."
+   }
+  },
+  {
+   "id": "wiki:Kevlin_Diggs'_Debt",
+   "bucket": "MATCHED",
+   "title": "Kevlin Diggs' Debt",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Kevlin_Diggs'_Debt",
+   "wiki_revision": 454385,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ace Slighthand",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Do as he",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Mangler",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Ace_Slighthand.lua",
+     "npc": "Ace Slighthand",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 13182,
+         "name": "Kevlin's Debt",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 300,
+       "gives_coin": {
+        "copper": 4,
+        "silver": 10
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: Kevlin's Debt lies on his bed behind Mangler, and Ace pays for it."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "rivervale/Mangler.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Do as he"
+   ]
+  },
+  {
+   "id": "wiki:Leatherfoot_Raiders",
+   "bucket": "MATCHED",
+   "title": "Leatherfoot Raiders",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Leatherfoot_Raiders",
+   "wiki_revision": 423466,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "crushbone",
+    "everfrost",
+    "freporte",
+    "innothule",
+    "northkarana",
+    "oot"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ambassador DVinn",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "crushbone"
+     ],
+     "wiki_zones": [
+      "crushbone"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ambassador K`Ryn",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "oggok"
+     ],
+     "wiki_zones": [
+      "oggok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A bull alligator",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A diseased shark",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "erudnext"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Dorn B`Dynn",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "nro"
+     ],
+     "wiki_zones": [
+      "nro"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A fat alligator",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Froglok Forager",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "innothule",
+      "trakanon"
+     ],
+     "wiki_zones": [
+      "innothule",
+      "trakanon"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Giant water moccasin",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A kobold hunter",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Marshal Anrey",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A young shark",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "erudnext"
+     ],
+     "wiki_zones": [
+      "erudnext"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Alligator Skin",
+     "db_ids": [
+      13749
+     ]
+    },
+    {
+     "name": "Dragoon Dirk",
+     "db_ids": [
+      13942
+     ]
+    },
+    {
+     "name": "Grizzly Bear Skin",
+     "db_ids": [
+      9896
+     ]
+    },
+    {
+     "name": "Leatherfoot Skullcap",
+     "db_ids": [
+      13941
+     ]
+    },
+    {
+     "name": "Polar Bear Skin",
+     "db_ids": [
+      13761
+     ]
+    },
+    {
+     "name": "Shark Skin",
+     "db_ids": [
+      13075,
+      13875
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Leatherfoot Raider Skullcap",
+     "db_ids": [
+      12259,
+      13113,
+      13940
+     ]
+    },
+    {
+     "name": "Leatherfoot Skullcap",
+     "db_ids": [
+      13941
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Grizzly Bear Skin"
+   ],
+   "scripts": [
+    {
+     "path": "rivervale/Marshal_Anrey.lua",
+     "npc": "Marshal Anrey",
+     "dialogue_overlap": 0.58,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 13761,
+         "name": "Polar Bear Skin",
+         "qty": 1
+        },
+        {
+         "id": 13756,
+         "name": "Thick Grizzly Bear Skin",
+         "qty": 1
+        },
+        {
+         "id": 13075,
+         "name": "Shark Skin",
+         "qty": 1
+        },
+        {
+         "id": 13749,
+         "name": "Alligator Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13941,
+         "name": "Leatherfoot Skullcap"
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": 8,
+        "silver": 1
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13941,
+         "name": "Leatherfoot Skullcap",
+         "qty": 1
+        },
+        {
+         "id": 13942,
+         "name": "Dragoon Dirk",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12259,
+         "name": "Leatherfoot Raider Skullcap"
+        }
+       ],
+       "factions": [],
+       "exp": 5000,
+       "gives_coin": {
+        "copper": 7,
+        "silver": 3,
+        "gold": 2,
+        "platinum": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check."
+   }
+  },
+  {
+   "id": "wiki:Newbie_Quest:_Halfling_Druid",
+   "bucket": "MATCHED",
+   "title": "Newbie Quest: Halfling Druid",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Newbie_Quest:_Halfling_Druid",
+   "wiki_revision": 199878,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Druid",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hibbs Rootenpaw",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Jumjum Sack Tunic",
+     "db_ids": [
+      13541
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Hibbs_Rootenpaw.lua",
+     "npc": "Hibbs Rootenpaw",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 18734,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13541,
+         "name": "Jumjum Sack Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 100
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 10
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 15
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the starting note gives the tunic, the factions and experience."
+   }
+  },
+  {
+   "id": "wiki:Nillipuss_the_Brownie",
+   "bucket": "MATCHED",
+   "title": "Nillipuss the Brownie",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Nillipuss_the_Brownie",
+   "wiki_revision": 324103,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 17,
+   "min_level_text": "17+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Nillipuss",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Reebo Leafsway",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Jumjum Stalk",
+     "db_ids": [
+      13973,
+      13974,
+      13975
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Anti-Poison Amulet",
+     "db_ids": [
+      10308
+     ]
+    },
+    {
+     "name": "Arrow of Contagion",
+     "db_ids": [
+      8303
+     ]
+    },
+    {
+     "name": "Arrow of Frost",
+     "db_ids": [
+      8304
+     ]
+    },
+    {
+     "name": "Compass",
+     "db_ids": [
+      12000
+     ]
+    },
+    {
+     "name": "Earring of Disease Reflection",
+     "db_ids": [
+      10302
+     ]
+    },
+    {
+     "name": "Earring of Fire Reflection",
+     "db_ids": [
+      10303
+     ]
+    },
+    {
+     "name": "Earring of Frost Reflection",
+     "db_ids": [
+      10304
+     ]
+    },
+    {
+     "name": "Earring of Magic Reflection",
+     "db_ids": [
+      10305
+     ]
+    },
+    {
+     "name": "Earring of Poison Reflection",
+     "db_ids": [
+      10306
+     ]
+    },
+    {
+     "name": "Eye of Disvan",
+     "db_ids": [
+      10309
+     ]
+    },
+    {
+     "name": "Pierce's Pouch of Storing",
+     "db_ids": [
+      17302
+     ]
+    },
+    {
+     "name": "Rod of Identification",
+     "db_ids": [
+      12001
+     ]
+    },
+    {
+     "name": "Runners Ring",
+     "db_ids": [
+      10301
+     ]
+    },
+    {
+     "name": "Travelers Pack",
+     "db_ids": [
+      17301
+     ]
+    },
+    {
+     "name": "Travelers Pouch",
+     "db_ids": [
+      17300
+     ]
+    },
+    {
+     "name": "Wand of Frost Bolts",
+     "db_ids": [
+      12002
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Compass"
+   ],
+   "scripts": [
+    {
+     "path": "rivervale/Nillipuss.lua",
+     "npc": "Nillipuss",
+     "dialogue_overlap": 0.98,
+     "handins": []
+    },
+    {
+     "path": "rivervale/Reebo_Leafsway.lua",
+     "npc": "Reebo Leafsway",
+     "dialogue_overlap": 0.67,
+     "handins": [
+      {
+       "line": 39,
+       "requires": [
+        {
+         "id": 13974,
+         "name": "Jumjum Stalk",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 10308,
+         "name": "Anti-Poison Amulet",
+         "random": true
+        },
+        {
+         "id": 8303,
+         "name": "Arrow of Contagion",
+         "random": true
+        },
+        {
+         "id": 8304,
+         "name": "Arrow of Frost",
+         "random": true
+        },
+        {
+         "id": 10302,
+         "name": "Earring of Disease Reflection",
+         "random": true
+        },
+        {
+         "id": 10303,
+         "name": "Earring of Fire Reflection",
+         "random": true
+        },
+        {
+         "id": 10304,
+         "name": "Earring of Frost Reflection",
+         "random": true
+        },
+        {
+         "id": 10305,
+         "name": "Earring of Magic Reflection",
+         "random": true
+        },
+        {
+         "id": 10306,
+         "name": "Earring of Poison Reflection",
+         "random": true
+        },
+        {
+         "id": 10309,
+         "name": "Eye of Disvan",
+         "random": true
+        },
+        {
+         "id": 17302,
+         "name": "Pierce's Pouch of Storing",
+         "random": true
+        },
+        {
+         "id": 12001,
+         "name": "Rod of Identification",
+         "random": true
+        },
+        {
+         "id": 10301,
+         "name": "Runners Ring",
+         "random": true
+        },
+        {
+         "id": 17301,
+         "name": "Travelers Pack",
+         "random": true
+        },
+        {
+         "id": 17300,
+         "name": "Travelers Pouch",
+         "random": true
+        },
+        {
+         "id": 12002,
+         "name": "Wand of Frost Bolts",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 27440,
+       "gives_coin": {
+        "silver": 4,
+        "gold": 6
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 13974,
+         "name": "Jumjum Stalk",
+         "qty": 3
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 13974,
+         "name": "Jumjum Stalk",
+         "qty": 2
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      },
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 13974,
+         "name": "Jumjum Stalk",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards."
+   }
+  },
+  {
+   "id": "wiki:Reebo's_Carrots",
+   "bucket": "MATCHED",
+   "title": "Reebo's Carrots",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Reebo's_Carrots",
+   "wiki_revision": 119381,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Blinza Toepopal",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Reebo Leafsway",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Crate of Rotten Carrots",
+     "db_ids": [
+      13971,
+      13972
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "DeepPockets",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Blinza_Toepopal.lua",
+     "npc": "Blinza Toepopal",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13958,
+         "name": "Crate of Carrots",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 1
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 1
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": -2
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -2
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -2
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 1
+       },
+       "match": "named_in_text"
+      },
+      {
+       "line": 34,
+       "requires": [
+        {
+         "id": 13957,
+         "name": "Crate of Fine Carrots",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 5
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": -10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -10
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -10
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "copper": 10
+       },
+       "match": "named_in_text"
+      },
+      {
+       "line": 44,
+       "requires": [
+        {
+         "id": 13971,
+         "name": "Crate of Rotten Carrots",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13972,
+         "name": "Crate of Rotten Carrots"
+        }
+       ],
+       "factions": [
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": -4
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": -4
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 2
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": 2
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 2
+        }
+       ],
+       "exp": 0,
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "rivervale/Reebo_Leafsway.lua",
+     "npc": "Reebo Leafsway",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 13971,
+         "name": "Crate of Rotten Carrots",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13957,
+         "name": "Crate of Fine Carrots"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      },
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 13972,
+         "name": "Crate of Rotten Carrots",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13958,
+         "name": "Crate of Carrots"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way."
+   }
+  },
+  {
+   "id": "wiki:Runnyeye_Warbeads_(Rivervale)",
+   "bucket": "MATCHED",
+   "title": "Runnyeye Warbeads (Rivervale)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Runnyeye_Warbeads_(Rivervale)",
+   "wiki_revision": 460906,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "misty"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "A Goblin",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "highkeep",
+      "kithicor"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "kithicor",
+      "runnyeye"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sheriff Roglio",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "RunnyEye Warbeads",
+     "db_ids": [
+      13931
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bixie Berry Buns",
+     "db_ids": [
+      13023
+     ]
+    },
+    {
+     "name": "Tagglefoot Tingle Drink",
+     "db_ids": [
+      13024
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Sheriff_Roglio.lua",
+     "npc": "Sheriff Roglio",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 13931,
+         "name": "RunnyEye Warbeads",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 13023,
+         "name": "Bixie Berry Buns"
+        },
+        {
+         "id": 13024,
+         "name": "Tagglefoot Tingle Drink"
+        }
+       ],
+       "factions": [
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 1
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 1
+        },
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 1
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 1
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": -1
+        }
+       ],
+       "exp": 6400,
+       "gives_coin": {
+        "silver": 8
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked."
+   }
+  },
+  {
+   "id": "wiki:Shakey's_Stuffing",
+   "bucket": "MATCHED",
+   "title": "Shakey's Stuffing",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Shakey's_Stuffing",
+   "wiki_revision": 417096,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "feerrott",
+    "qey2hh1",
+    "qeynos2"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1?",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Brother Estle",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Cleet Miller",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nomsoe Jusagta",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priestess Jahnda",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Roror",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "feerrott"
+     ],
+     "wiki_zones": [
+      "feerrott"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Shakey Scarecrow",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Blessed Oil Flask",
+     "db_ids": [
+      13910
+     ]
+    },
+    {
+     "name": "Sack of Cursed Hay",
+     "db_ids": [
+      14320
+     ]
+    },
+    {
+     "name": "Sack of Hay",
+     "db_ids": [
+      13990
+     ]
+    },
+    {
+     "name": "Sack of Writhing Hay",
+     "db_ids": [
+      14321
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Belt of the River",
+     "db_ids": [
+      14031
+     ]
+    },
+    {
+     "name": "Wee Harvester",
+     "db_ids": [
+      13980
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Beta Neutral",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      344
+     ]
+    },
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "feerrott/#Roror.lua",
+     "npc": "Roror",
+     "dialogue_overlap": 0.0,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13990,
+         "name": "Sack of Hay",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14320,
+         "name": "Sack of Cursed Hay"
+        }
+       ],
+       "factions": [
+        {
+         "id": 344,
+         "name": "Beta Neutral",
+         "value": 10
+        }
+       ],
+       "exp": 300,
+       "requires_coin": {
+        "gold": 66
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "qey2hh1/Brother_Estle.lua",
+     "npc": "Brother Estle",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13910,
+         "name": "Blessed Oil Flask",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13911,
+         "name": "PrayerBeads"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 10
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -10
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "qeynos2/Nomsoe_Jusagta.lua",
+     "npc": "Nomsoe Jusagta",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "qeynos2/Priestess_Jahnda.lua",
+     "npc": "Priestess Jahnda",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "rivervale/Shakey_Scarecrow.lua",
+     "npc": "Shakey Scarecrow",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 14321,
+         "name": "Sack of Writhing Hay",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13980,
+         "name": "Wee Harvester",
+         "random": true
+        },
+        {
+         "id": 13980,
+         "name": "Wee Harvester",
+         "random": true
+        },
+        {
+         "id": 14031,
+         "name": "Belt of the River",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air."
+   }
+  },
+  {
+   "id": "wiki:Shakey_the_Scarecrow's_Head",
+   "bucket": "MATCHED",
+   "title": "Shakey the Scarecrow's Head",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Shakey_the_Scarecrow's_Head",
+   "wiki_revision": 398709,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "erudnext"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Dark Huntress",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "frozenshadow",
+      "mistmoore"
+     ],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Reebo Leafsway",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Shakey Scarecrow",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sornita Eltern",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnext"
+     ],
+     "wiki_zones": [
+      "erudnext"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Torn Parchment",
+     "db_ids": [
+      13718,
+      18010,
+      18014,
+      18030,
+      18942,
+      18943
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnext/Sornita_Eltern.lua",
+     "npc": "Sornita Eltern",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [],
+       "gives": [
+        {
+         "id": 18030,
+         "name": "Torn Parchment"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "requires_coin": {
+        "gold": 20
+       },
+       "match": "reward_only"
+      },
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 12590,
+         "name": "Water-Stained Ancient Tome",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12591,
+         "name": "Translated Ancient Tome"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "rivervale/Reebo_Leafsway.lua",
+     "npc": "Reebo Leafsway",
+     "dialogue_overlap": 0.96,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "WIKI_ONLY_UNVERIFIED",
+    "notes": "The classic part works up to the Torn Parchment, where the wiki says the quest was left unfinished; the ending in the scripts is the later Rogue Epic 1.5 and can't be done."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "rivervale/Shakey_Scarecrow.lua",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Acolyte",
+   "bucket": "MATCHED",
+   "title": "The Acolyte",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Acolyte",
+   "wiki_revision": 322227,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "erudsxing",
+    "feerrott",
+    "freportw"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Velious"
+   ],
+   "era_source": "page",
+   "min_level": 14,
+   "min_level_text": "14",
+   "classes": "Cleric, Druid",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Drowned Citizen",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gapeers Johhanis",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Greenblood zombie",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "feerrott"
+     ],
+     "wiki_zones": [
+      "feerrott"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Zombie Sailor",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "erudsxing"
+     ],
+     "wiki_zones": [
+      "erudsxing"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Acolyte's Anklet",
+     "db_ids": [
+      1731
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Algae Covered Flesh",
+     "db_ids": [
+      1736
+     ]
+    },
+    {
+     "name": "Swollen Flesh",
+     "db_ids": [
+      1737
+     ]
+    },
+    {
+     "name": "Waterlogged Flesh",
+     "db_ids": [
+      1735
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Priests of Mischief",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      300
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Gapeers_Johhanis.lua",
+     "npc": "Gapeers Johhanis",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 1736,
+         "name": "Algae Covered Flesh",
+         "qty": 1
+        },
+        {
+         "id": 1737,
+         "name": "Swollen Flesh",
+         "qty": 1
+        },
+        {
+         "id": 1735,
+         "name": "Waterlogged Flesh",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 1731,
+         "name": "Acolyte's Anklet"
+        }
+       ],
+       "factions": [
+        {
+         "id": 300,
+         "name": "Priests of Mischief",
+         "value": 20
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 20
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 20
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 18,
+        "silver": 13
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives."
+   }
+  },
+  {
+   "id": "wiki:The_Bind",
+   "bucket": "MATCHED",
+   "title": "The Bind",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Bind",
+   "wiki_revision": 437241,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "northkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 3,
+   "min_level_text": "3",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ilscent Tagglefoot",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Xanuusus",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "northkarana"
+     ],
+     "wiki_zones": [
+      "northkarana"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Case of Jumjum Juice",
+     "db_ids": [
+      13411
+     ]
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "northkarana/Xanuusus.lua",
+     "npc": "Xanuusus",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 13411,
+         "name": "Case of Jumjum Juice",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13977,
+         "name": "Carrot",
+         "random": true
+        },
+        {
+         "id": 84004,
+         "name": "Fishing Pole",
+         "random": true
+        },
+        {
+         "id": 13083,
+         "name": "Pine Needles",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "rivervale/Ilscent_Tagglefoot.lua",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Fishslayers",
+   "bucket": "MATCHED",
+   "title": "The Fishslayers",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Fishslayers",
+   "wiki_revision": 323586,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 4,
+   "min_level_text": "4+",
+   "classes": "Druid, Paladin, Rogue, Warrior",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Fiddy Bobick",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A large piranha",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "feerrott",
+      "kithicor",
+      "nektulos",
+      "powater",
+      "qcat",
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "qcat",
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Marshal Lanena",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Piranha Bag",
+     "db_ids": [
+      17968
+     ]
+    },
+    {
+     "name": "Rantho Rapier",
+     "db_ids": [
+      5423
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rantho Rapier",
+     "db_ids": [
+      5423
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Piranha Tooth",
+     "db_ids": [
+      13870,
+      13929,
+      13930,
+      13932,
+      13933
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Merchants of Rivervale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "DeepPockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Guardians of the Vale",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      263
+     ]
+    },
+    {
+     "name": "Mayor Gubbin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      286
+     ]
+    },
+    {
+     "name": "Coalition of Trade Folk Ill",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Storm Reapers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      355
+     ]
+    },
+    {
+     "name": "Dreadguard Outer",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      334
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Fiddy_Bobick.lua",
+     "npc": "Fiddy Bobick",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 13870,
+         "name": "Piranha Tooth",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 5
+        },
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 5
+        },
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 5
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 5
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": -5
+        }
+       ],
+       "exp": 15,
+       "gives_coin": {
+        "silver": 8,
+        "gold": 1
+       },
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "rivervale/Marshal_Lanena.lua",
+     "npc": "Marshal Lanena",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13870,
+         "name": "Piranha Tooth",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17968,
+         "name": "Piranha Bag"
+        }
+       ],
+       "factions": [
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 10
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 10
+        },
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 10
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 10
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": -10
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 12155,
+         "name": "Bag of Piranha Teeth",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 5423,
+         "name": "Rantho Rapier"
+        }
+       ],
+       "factions": [
+        {
+         "id": 263,
+         "name": "Guardians of the Vale",
+         "value": 15
+        },
+        {
+         "id": 286,
+         "name": "Mayor Gubbin",
+         "value": 15
+        },
+        {
+         "id": 355,
+         "name": "Storm Reapers",
+         "value": 15
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": 15
+        },
+        {
+         "id": 334,
+         "name": "Dreadguard Outer",
+         "value": -20
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless."
+   }
+  },
+  {
+   "id": "wiki:The_Torn_Pouch",
+   "bucket": "MATCHED",
+   "title": "The Torn Pouch",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Torn_Pouch",
+   "wiki_revision": 270414,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Chomper",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Toelia Snuckery",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Torn Old Pouch",
+     "db_ids": [
+      13785
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Deeppockets",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      241
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Merchants of Rivervale",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      292
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      329
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "rivervale/Toelia_Snuckery.lua",
+     "npc": "Toelia Snuckery",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 18,
+       "requires": [
+        {
+         "id": 13785,
+         "name": "Torn Old Pouch",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 5
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": 5
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": -5
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 5
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "copper": 2
+       },
+       "match": "required_only"
+      },
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13786,
+         "name": "Large Ruby",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 241,
+         "name": "Deeppockets",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": 10
+        },
+        {
+         "id": 292,
+         "name": "Merchants of Rivervale",
+         "value": -10
+        },
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 10
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows."
+   }
+  },
+  {
+   "id": "wiki:Wall_Squad_Ring",
+   "bucket": "MATCHED",
+   "title": "Wall Squad Ring",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Wall_Squad_Ring",
+   "wiki_revision": 412261,
+   "start_zones": [
+    "rivervale"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Deputy Budo",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "misty"
+     ],
+     "wiki_zones": [
+      "misty"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Hendi Mrubble",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Marshal Ghobber",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "rivervale"
+     ],
+     "wiki_zones": [
+      "rivervale"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Squad Ring",
+     "db_ids": [
+      13935,
+      13936
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Guardians of the Vale",
+     "change": "worse",
+     "amount": 500,
+     "db_ids": [
+      263
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Squad Ring"
+   ],
+   "scripts": [
+    {
+     "path": "rivervale/Hendi_Mrubble.lua",
+     "npc": "Hendi Mrubble",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "rivervale/Marshal_Ghobber.lua",
+     "npc": "Marshal Ghobber",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring."
+   }
+  },
+  {
+   "id": "repo:rivervale/Artisan_Bill_Whistletop",
+   "bucket": "REPO_ONLY",
+   "title": "Artisan Bill Whistletop (rivervale)",
+   "script": "rivervale/Artisan_Bill_Whistletop.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 38447,
+     "name": "Ancestral Halfling Armor"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 75,
+     "requires": [
+      {
+       "id": 12372,
+       "name": "Cat Skull Cap",
+       "qty": 1
+      },
+      {
+       "id": 12373,
+       "name": "Fractured Femur",
+       "qty": 1
+      },
+      {
+       "id": 13077,
+       "name": "Minotaur Horn",
+       "qty": 1
+      },
+      {
+       "id": 14019,
+       "name": "Bunch of Optic Nerves",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 38447,
+       "name": "Ancestral Halfling Armor"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Dragons of Norrath cultural armor book and tasks. The NPC doesn't exist, so nothing in the script can happen. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Bartle_Barnick",
+   "bucket": "REPO_ONLY",
+   "title": "Bartle Barnick (rivervale)",
+   "script": "rivervale/Bartle_Barnick.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Bartle_Barnick",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 17124,
+     "name": "Mail Assembly Kit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19043,
+     "name": "Bartle_Barnick",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 47,
+     "requires": [
+      {
+       "id": 19629,
+       "name": "Letter to Bartle Barnick",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 17124,
+       "name": "Mail Assembly Kit"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Moss Toe newbie armor for halfling druids. All seven pieces can be made, but the wiki marks the NPC \"not classic\". Remove it if later newbie armor isn't wanted."
+   }
+  },
+  {
+   "id": "repo:rivervale/Beek_Guinders",
+   "bucket": "REPO_ONLY",
+   "title": "Beek Guinders (rivervale)",
+   "script": "rivervale/Beek_Guinders.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Cleric_Supplies"
+   ],
+   "wiki_npc_page": "Beek_Guinders",
+   "wiki_npc_page_quests": [
+    "Cleric_Supplies"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 19112,
+     "name": "Beek_Guinders",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 32,
+     "requires": [
+      {
+       "id": 18731,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13538,
+       "name": "Faded Gold Felt Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 300,
+       "name": "Priests of Mischief",
+       "value": 100
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 15
+      },
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The halfling cleric's starting note: it gives the guild tunic, faction and experience. It works, and the wiki has no quest page for it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Bipdo_Hargin",
+   "bucket": "REPO_ONLY",
+   "title": "Bipdo Hargin (rivervale)",
+   "script": "rivervale/Bipdo_Hargin.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Bipdo_Hargin",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 17124,
+     "name": "Mail Assembly Kit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19041,
+     "name": "Bipdo_Hargin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 33,
+     "requires": [
+      {
+       "id": 19627,
+       "name": "Letter to Bipdo Hargin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 17124,
+       "name": "Mail Assembly Kit"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Thorn Mail newbie armor for halfling rangers, whom this client can't create. All seven pieces can be made. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Bodbin_Gimple",
+   "bucket": "REPO_ONLY",
+   "title": "Bodbin Gimple (rivervale)",
+   "script": "rivervale/Bodbin_Gimple.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19685,
+     "name": "Bravefoot Short Sword"
+    },
+    {
+     "id": 19686,
+     "name": "Storm Reaper Initiate Scimitar"
+    },
+    {
+     "id": 19687,
+     "name": "Storm Reaper Thorn Machete"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 3,
+     "requires": [
+      {
+       "id": 19661,
+       "name": "Sharpened Storm Reaper Machete",
+       "qty": 1
+      },
+      {
+       "id": 19612,
+       "name": "Ruined Thorn Drakeling Scales",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19687,
+       "name": "Storm Reaper Thorn Machete"
+      }
+     ],
+     "factions": [
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 5
+      },
+      {
+       "id": 241,
+       "name": "Deeppockets",
+       "value": 5
+      },
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 5
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 5
+      },
+      {
+       "id": 5017,
+       "name": "Coalition of TradeFolk III",
+       "value": -5
+      }
+     ],
+     "exp": 10
+    },
+    {
+     "line": 13,
+     "requires": [
+      {
+       "id": 19663,
+       "name": "Sharpened Storm Reaper Scimitar",
+       "qty": 1
+      },
+      {
+       "id": 19616,
+       "name": "Large Fruit Bat Wing",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19686,
+       "name": "Storm Reaper Initiate Scimitar"
+      }
+     ],
+     "factions": [
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 5
+      },
+      {
+       "id": 241,
+       "name": "Deeppockets",
+       "value": 5
+      },
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 5
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 5
+      },
+      {
+       "id": 5017,
+       "name": "Coalition of TradeFolk III",
+       "value": -5
+      }
+     ],
+     "exp": 10
+    },
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 19662,
+       "name": "Sharpened Bravefoot Short Sword",
+       "qty": 1
+      },
+      {
+       "id": 13060,
+       "name": "Large Snake Skin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19685,
+       "name": "Bravefoot Short Sword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 5
+      },
+      {
+       "id": 241,
+       "name": "Deeppockets",
+       "value": 5
+      },
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 5
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 5
+      },
+      {
+       "id": 5017,
+       "name": "Coalition of TradeFolk III",
+       "value": -5
+      }
+     ],
+     "exp": 10
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: last step of the Storm Reaper newbie weapons. The script never runs, because the smith is called Bodbin_Gimble. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Dalorio_Blistbobble",
+   "bucket": "REPO_ONLY",
+   "title": "Dalorio Blistbobble (rivervale)",
+   "script": "rivervale/Dalorio_Blistbobble.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 22945,
+     "name": "Edge of the Proudfoot"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19018,
+     "name": "Dalorio_Blistbobble",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 43,
+     "requires": [
+      {
+       "id": 22940,
+       "name": "War Documents pg1",
+       "qty": 1
+      },
+      {
+       "id": 22941,
+       "name": "War Documents pg2",
+       "qty": 1
+      },
+      {
+       "id": 22942,
+       "name": "War Documents pg3",
+       "qty": 1
+      },
+      {
+       "id": 22943,
+       "name": "War Documents pg4",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 22945,
+       "name": "Edge of the Proudfoot"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 10
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 15
+      },
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 15
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": -15
+      }
+     ],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Proudfoot Platemail newbie armor and a sword for halfling warriors. All of it works. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Exterminator_Sutten",
+   "bucket": "REPO_ONLY",
+   "title": "Exterminator Sutten (rivervale)",
+   "script": "rivervale/Exterminator_Sutten.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 19019,
+     "name": "Exterminator_Sutten",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 9,
+     "requires": [
+      {
+       "id": 13071,
+       "name": "Rat Whiskers",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 10
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 10
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": -10
+      }
+     ],
+     "exp": 5,
+     "gives_coin": {
+      "copper": 1,
+      "silver": 1,
+      "gold": 1
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Four Rat Whiskers give coin, faction and a little experience. It works; the wiki has no quest for it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Hibbs_Rootenpaw",
+   "bucket": "REPO_ONLY",
+   "title": "Hibbs Rootenpaw (rivervale)",
+   "script": "rivervale/Hibbs_Rootenpaw.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Newbie_Quest:_Halfling_Druid"
+   ],
+   "wiki_npc_page": "Hibbs_Rootenpaw",
+   "wiki_npc_page_quests": [
+    "Newbie_Quest:_Halfling_Druid"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19626,
+     "name": "Dull Storm Reaper Scimitar"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19054,
+     "name": "Hibbs_Rootenpaw",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 19689,
+       "name": "Rusbek's Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19626,
+       "name": "Dull Storm Reaper Scimitar"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 10
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 10
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the druid's newbie armor letter and scimitar errand. Rusbek's head gives the dull scimitar, but the last smith never finishes it. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Ilscent_Tagglefoot",
+   "bucket": "REPO_ONLY",
+   "title": "Ilscent Tagglefoot (rivervale)",
+   "script": "rivervale/Ilscent_Tagglefoot.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Ilscent_Tagglefoot",
+   "wiki_npc_page_quests": [
+    "The_Bind"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 19102,
+     "name": "Ilscent_Tagglefoot",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "First step of the wiki quest The Bind: Ilscent gives the Case of Jumjum Juice for Xanuusus. It works."
+   },
+   "chain_links": [
+    {
+     "item_id": 13411,
+     "to": "northkarana/Xanuusus.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Jimji_Bottletoe",
+   "bucket": "REPO_ONLY",
+   "title": "Jimji Bottletoe (rivervale)",
+   "script": "rivervale/Jimji_Bottletoe.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 17124,
+     "name": "Mail Assembly Kit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19042,
+     "name": "Jimji_Bottletoe",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 31,
+     "requires": [
+      {
+       "id": 19628,
+       "name": "Letter to Jimji Bottletoe",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 17124,
+       "name": "Mail Assembly Kit"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Bravefoot Mail, the newbie armor of halfling paladins. All seven pieces can be made. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Kaya_Cloudfoot",
+   "bucket": "REPO_ONLY",
+   "title": "Kaya Cloudfoot (rivervale)",
+   "script": "rivervale/Kaya_Cloudfoot.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19625,
+     "name": "Dull Bravefoot Short Sword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19044,
+     "name": "Kaya_Cloudfoot",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 39,
+     "requires": [
+      {
+       "id": 18431,
+       "name": "Halfling Paladin Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13541,
+       "name": "Jumjum Sack Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 100
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 15
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    },
+    {
+     "line": 48,
+     "requires": [
+      {
+       "id": 19688,
+       "name": "Severed Teir'Dal Hands",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19625,
+       "name": "Dull Bravefoot Short Sword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 10
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 10
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: guild master of the halfling paladins, a class this client doesn't allow. Note and letter work, the sword can't be finished. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Laryen_Lycanthrope",
+   "bucket": "REPO_ONLY",
+   "title": "Laryen Lycanthrope (rivervale)",
+   "script": "rivervale/Laryen_Lycanthrope.pl",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a Halloween task for curing werewolves in Kithicor. It never runs, because the NPC and the tasks don't exist. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Lendel_Deeppockets",
+   "bucket": "REPO_ONLY",
+   "title": "Lendel Deeppockets (rivervale)",
+   "script": "rivervale/Lendel_Deeppockets.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Lendel_Deeppockets",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 22695,
+     "name": "Dirk of the Slickfinger"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19062,
+     "name": "Lendel_Deeppockets",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "handins": [
+    {
+     "line": 66,
+     "requires": [
+      {
+       "id": 18732,
+       "name": "Tattered Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13539,
+       "name": "Old Brown Vest*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 241,
+       "name": "Deeppockets",
+       "value": 100
+      },
+      {
+       "id": 223,
+       "name": "Circle of Unseen Hands",
+       "value": 5
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": -5
+      },
+      {
+       "id": 336,
+       "name": "Coalition of Tradefolk Underground",
+       "value": 5
+      },
+      {
+       "id": 329,
+       "name": "Carson McCabe",
+       "value": 5
+      }
+     ],
+     "exp": 100
+    },
+    {
+     "line": 76,
+     "requires": [
+      {
+       "id": 22693,
+       "name": "Orc Bone Fragments",
+       "qty": 1
+      },
+      {
+       "id": 22694,
+       "name": "Fractured Orc Jawbone",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 22695,
+       "name": "Dirk of the Slickfinger"
+      }
+     ],
+     "factions": [],
+     "exp": 200
+    },
+    {
+     "line": 80,
+     "requires": [
+      {
+       "id": 13588,
+       "name": "Gubbin's Approval Letter",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 84,
+     "requires": [
+      {
+       "id": 52353,
+       "name": "Pouch of Gems",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The halfling rogue's starting note works and has no wiki page. The rest is later era: newbie armor and a dirk, which work except for the bracer, and a dead Rogue 1.5 step."
+   }
+  },
+  {
+   "id": "repo:rivervale/Mayor_Gubbin",
+   "bucket": "REPO_ONLY",
+   "title": "Mayor Gubbin (rivervale)",
+   "script": "rivervale/Mayor_Gubbin.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Mayor_Gubbin_(NPC)",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 13588,
+     "name": "Gubbin's Approval Letter"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19104,
+     "name": "Mayor_Gubbin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 9475,
+       "name": "Jumjum Twist",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13588,
+       "name": "Gubbin's Approval Letter"
+      }
+     ],
+     "factions": [],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of the Rogue Epic 1.5. It can't be done, since the Jumjum Twist can't be made. Remove the hand-in."
+   }
+  },
+  {
+   "id": "repo:rivervale/Megosh_Thistlethorn",
+   "bucket": "REPO_ONLY",
+   "title": "Megosh Thistlethorn (rivervale)",
+   "script": "rivervale/Megosh_Thistlethorn.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19624,
+     "name": "Dull Storm Reaper Machete"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19045,
+     "name": "Megosh_Thistlethorn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 37,
+     "requires": [
+      {
+       "id": 18432,
+       "name": "Halfling Ranger Note",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13541,
+       "name": "Jumjum Sack Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 100
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 15
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    },
+    {
+     "line": 46,
+     "requires": [
+      {
+       "id": 19622,
+       "name": "Orc Lumberjack Axe",
+       "qty": 2
+      },
+      {
+       "id": 19623,
+       "name": "Orc Lumberjack Machete",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 19624,
+       "name": "Dull Storm Reaper Machete"
+      }
+     ],
+     "factions": [
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 5
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 5
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 5
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -5
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: guild note, Thorn Mail armor errand and machete quest for halfling rangers, whom this client can't create. Both hand-ins work, the last machete step doesn't. Remove it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Rellix",
+   "bucket": "REPO_ONLY",
+   "title": "Rellix (rivervale)",
+   "script": "rivervale/Rellix.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55524,
+     "name": "Case of Dishes"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19117,
+     "name": "Rellix",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 55523,
+       "name": "Note to Rellix",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55524,
+       "name": "Case of Dishes"
+      }
+     ],
+     "factions": [],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: one step of Chef Chowderly's Award-Winning Recipes. It can't run, since the Note to Rellix has no source. Remove the hand-in."
+   }
+  },
+  {
+   "id": "repo:rivervale/Shakey_Scarecrow",
+   "bucket": "REPO_ONLY",
+   "title": "Shakey Scarecrow (rivervale)",
+   "script": "rivervale/Shakey_Scarecrow.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Shakey's_Stuffing"
+   ],
+   "wiki_npc_page": "Shakey_Scarecrow",
+   "wiki_npc_page_quests": [
+    "Shakey's_Stuffing",
+    "Shakey_the_Scarecrow's_Head"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 52355,
+     "name": "Shakey's Dilapidated Noggin"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19046,
+     "name": "Shakey_Scarecrow",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 11139,
+       "name": "Jack-O-Lantern",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 52355,
+       "name": "Shakey's Dilapidated Noggin"
+      }
+     ],
+     "factions": [],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the new head for Shakey, a step of the Rogue Epic 1.5. It can't run, since the Jack-O-Lantern has no source. Remove the hand-in."
+   }
+  },
+  {
+   "id": "repo:rivervale/Sheriff_Roglio",
+   "bucket": "REPO_ONLY",
+   "title": "Sheriff Roglio (rivervale)",
+   "script": "rivervale/Sheriff_Roglio.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Runnyeye_Warbeads_(Rivervale)"
+   ],
+   "wiki_npc_page": "Sheriff_Roglio",
+   "wiki_npc_page_quests": [
+    "Runnyeye_Warbeads_(Rivervale)"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 19058,
+     "name": "Sheriff_Roglio",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 30,
+     "requires": [
+      {
+       "id": 18733,
+       "name": "Recruitment Summons",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13540,
+       "name": "Old Tan Tunic*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 263,
+       "name": "Guardians of the Vale",
+       "value": 100
+      },
+      {
+       "id": 286,
+       "name": "Mayor Gubbin",
+       "value": 15
+      },
+      {
+       "id": 355,
+       "name": "Storm Reapers",
+       "value": 10
+      },
+      {
+       "id": 292,
+       "name": "Merchants of Rivervale",
+       "value": 15
+      },
+      {
+       "id": 334,
+       "name": "Dreadguard Outer",
+       "value": -15
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The guild summons of the Guardians of the Vale: the new warrior's note gives the Old Tan Tunic, faction and experience. It works; the wiki has no page for it."
+   }
+  },
+  {
+   "id": "repo:rivervale/Silna_Songsmith",
+   "bucket": "REPO_ONLY",
+   "title": "Silna Songsmith (rivervale)",
+   "script": "rivervale/Silna_Songsmith.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Silna_Songsmith",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 19113,
+     "name": "Silna_Songsmith",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says."
+   },
+   "chain_links": [
+    {
+     "item_id": 18164,
+     "to": "freportn/Ton_Twostring.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:rivervale/Thekela_Meepup",
+   "bucket": "REPO_ONLY",
+   "title": "Thekela Meepup (rivervale)",
+   "script": "rivervale/Thekela_Meepup.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Thekela_Meepup",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 22697,
+     "name": "Mace of the Stoutdeacon"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 19064,
+     "name": "Thekela_Meepup",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 22668,
+       "name": "Damaged Annals",
+       "qty": 1
+      },
+      {
+       "id": 22696,
+       "name": "Pristine Stinger",
+       "qty": 3
+      }
+     ],
+     "gives": [
+      {
+       "id": 22697,
+       "name": "Mace of the Stoutdeacon"
+      }
+     ],
+     "factions": [],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Stoutdeacon newbie armor and mace for halfling clerics. All of it works. Remove it if later newbie armor isn't wanted."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Cure_for_Lempeck_Hargrin",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "rivervale/Kizzie_Mintopp.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Exotic_Drinks",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "rivervale/Kizzie_Mintopp.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Eye_of_Stormhammer",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Bloody_Shank",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "highkeep"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "rivervale/Ace_Slighthand.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ace Slighthand",
+   "npcs": [
+    {
+     "id": 19090,
+     "name": "Ace_Slighthand",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 31
+    },
+    {
+     "event": "EVENT_TASK_ACCEPTED",
+     "line": 44
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "gold",
+    "kevlin",
+    "task"
+   ],
+   "refs": {
+    "item_ids": [
+     13182
+    ]
+   },
+   "api_calls": {
+    "eq.task_selector": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Kevlin_Diggs'_Debt"
+   ]
+  },
+  {
+   "path": "rivervale/Artisan_Bill_Whistletop.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Artisan Bill Whistletop",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 16
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 70
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Karnor's Castle",
+    "Stillmoon temple",
+    "armor patterns",
+    "beholder's maze",
+    "cultural symbol patterns",
+    "going on",
+    "hail",
+    "history",
+    "significance",
+    "tasks",
+    "the hole"
+   ],
+   "refs": {
+    "item_ids": [
+     12372,
+     12373,
+     13077,
+     14019,
+     38447
+    ]
+   },
+   "api_calls": {
+    "eq.task_selector": 4,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 2
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Bartle_Barnick.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bartle Barnick",
+   "npcs": [
+    {
+     "id": 19043,
+     "name": "Bartle_Barnick",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 43
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "loom",
+    "moss toe boots",
+    "moss toe bracer",
+    "moss toe cap",
+    "moss toe gloves",
+    "moss toe leggings",
+    "moss toe sleeves",
+    "moss toe tunic",
+    "sewing kit",
+    "silk thread"
+   ],
+   "refs": {
+    "item_ids": [
+     17124,
+     19555,
+     19556,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561,
+     19629
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Beek_Guinders.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Beek Guinders",
+   "npcs": [
+    {
+     "id": 19112,
+     "name": "Beek_Guinders",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 29
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "gather some thing",
+    "hail",
+    "help",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     300
+    ],
+    "item_ids": [
+     13045,
+     13538,
+     13758,
+     13782,
+     15014,
+     15201,
+     15207,
+     15208,
+     16303,
+     18731,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Supplies"
+   ]
+  },
+  {
+   "path": "rivervale/Bipdo_Hargin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bipdo Hargin",
+   "npcs": [
+    {
+     "id": 19041,
+     "name": "Bipdo_Hargin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "silk thread",
+    "thorn mail boots",
+    "thorn mail bracer",
+    "thorn mail coif",
+    "thorn mail gloves",
+    "thorn mail leggings",
+    "thorn mail sleeves",
+    "thorn mail tunic"
+   ],
+   "refs": {
+    "item_ids": [
+     17124,
+     19555,
+     19556,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561,
+     19627
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Blinza_Toepopal.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Blinza Toepopal",
+   "npcs": [
+    {
+     "id": 19088,
+     "name": "Blinza_Toepopal",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Hail",
+    "jillin",
+    "stew"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     292,
+     329,
+     336
+    ],
+    "item_ids": [
+     13957,
+     13958,
+     13959,
+     13971,
+     13972
+    ]
+   },
+   "api_calls": {
+    "eq.set_timer": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Jillin's_Stew",
+    "Reebo's_Carrots"
+   ]
+  },
+  {
+   "path": "rivervale/Bodbin_Gimple.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Bodbin Gimple",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     241,
+     263,
+     286,
+     292,
+     5017
+    ],
+    "item_ids": [
+     13060,
+     19612,
+     19616,
+     19661,
+     19662,
+     19663,
+     19685,
+     19686,
+     19687
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Bouncer_Bigboot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Bigboot",
+   "npcs": [
+    {
+     "id": 19091,
+     "name": "Bouncer_Bigboot",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Bouncer_Bogglebin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Bouncer Bogglebin",
+   "npcs": [
+    {
+     "id": 19094,
+     "name": "Bouncer_Bogglebin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Charlotte_Diggs.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Charlotte Diggs",
+   "npcs": [
+    {
+     "id": 19106,
+     "name": "Charlotte_Diggs",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Chomper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Chomper",
+   "npcs": [
+    {
+     "id": 19001,
+     "name": "Chomper",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Daleen_Leafsway.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Daleen Leafsway",
+   "npcs": [
+    {
+     "id": 19079,
+     "name": "Daleen_Leafsway",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "starving",
+    "turnips"
+   ],
+   "refs": {
+    "item_ids": [
+     16165
+    ]
+   },
+   "api_calls": {
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Hungry_Deputy"
+   ]
+  },
+  {
+   "path": "rivervale/Dalorio_Blistbobble.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Dalorio Blistbobble",
+   "npcs": [
+    {
+     "id": 19018,
+     "name": "Dalorio_Blistbobble",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "I want to make a bracer",
+    "I want to make a breastplate",
+    "I want to make a helm",
+    "I want to make armguards",
+    "I want to make boots",
+    "I want to make gauntlets",
+    "I want to make greaves",
+    "collect the necessary items",
+    "hail",
+    "ready to get started",
+    "seek retribution",
+    "small assignments",
+    "special recipes",
+    "trade"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     292,
+     334,
+     355
+    ],
+    "item_ids": [
+     17248,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616,
+     22940,
+     22941,
+     22942,
+     22943,
+     22945
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Alltin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Alltin",
+   "npcs": [
+    {
+     "id": 19119,
+     "name": "Deputy_Alltin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Antana.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Antana",
+   "npcs": [
+    {
+     "id": 19010,
+     "name": "Deputy_Antana",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Banto.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Banto",
+   "npcs": [
+    {
+     "id": 19008,
+     "name": "Deputy_Banto",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Beedo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Beedo",
+   "npcs": [
+    {
+     "id": 19129,
+     "name": "Deputy_Beedo",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Cheel.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Cheel",
+   "npcs": [
+    {
+     "id": 19144,
+     "name": "Deputy_Cheel",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Chopo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Chopo",
+   "npcs": [
+    {
+     "id": 19004,
+     "name": "Deputy_Chopo",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Deego.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Deego",
+   "npcs": [
+    {
+     "id": 19125,
+     "name": "Deputy_Deego",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Dopkin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Dopkin",
+   "npcs": [
+    {
+     "id": 19073,
+     "name": "Deputy_Dopkin",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Finlip.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Finlip",
+   "npcs": [
+    {
+     "id": 19145,
+     "name": "Deputy_Finlip",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Fozon.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Fozon",
+   "npcs": [
+    {
+     "id": 19128,
+     "name": "Deputy_Fozon",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Goltin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Goltin",
+   "npcs": [
+    {
+     "id": 19014,
+     "name": "Deputy_Goltin",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Gozan.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Gozan",
+   "npcs": [
+    {
+     "id": 19126,
+     "name": "Deputy_Gozan",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Heepo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Heepo",
+   "npcs": [
+    {
+     "id": 19127,
+     "name": "Deputy_Heepo",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Higley.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Higley",
+   "npcs": [
+    {
+     "id": 19108,
+     "name": "Deputy_Higley",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Higrin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Higrin",
+   "npcs": [
+    {
+     "id": 19013,
+     "name": "Deputy_Higrin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Hiltop.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Hiltop",
+   "npcs": [
+    {
+     "id": 19136,
+     "name": "Deputy_Hiltop",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Jeggin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Jeggin",
+   "npcs": [
+    {
+     "id": 19123,
+     "name": "Deputy_Jeggin",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Kapop.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Kapop",
+   "npcs": [
+    {
+     "id": 19003,
+     "name": "Deputy_Kapop",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Leeot.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Leeot",
+   "npcs": [
+    {
+     "id": 19006,
+     "name": "Deputy_Leeot",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Lowmot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Deputy Lowmot",
+   "npcs": [
+    {
+     "id": 19111,
+     "name": "Deputy_Lowmot",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     292,
+     334,
+     355
+    ],
+    "item_ids": [
+     13959
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Jillin's_Stew"
+   ]
+  },
+  {
+   "path": "rivervale/Deputy_Millin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Millin",
+   "npcs": [
+    {
+     "id": 19107,
+     "name": "Deputy_Millin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Niepo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Niepo",
+   "npcs": [
+    {
+     "id": 19147,
+     "name": "Deputy_Niepo",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Olo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Olo",
+   "npcs": [
+    {
+     "id": 19121,
+     "name": "Deputy_Olo",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Percin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Percin",
+   "npcs": [
+    {
+     "id": 19012,
+     "name": "Deputy_Percin",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Pigon.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Pigon",
+   "npcs": [
+    {
+     "id": 19120,
+     "name": "Deputy_Pigon",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Pittin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Pittin",
+   "npcs": [
+    {
+     "id": 19124,
+     "name": "Deputy_Pittin",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Quillto.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Quillto",
+   "npcs": [
+    {
+     "id": 19005,
+     "name": "Deputy_Quillto",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Raynin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Raynin",
+   "npcs": [
+    {
+     "id": 19002,
+     "name": "Deputy_Raynin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Regno.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Regno",
+   "npcs": [
+    {
+     "id": 19009,
+     "name": "Deputy_Regno",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Rollin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Rollin",
+   "npcs": [
+    {
+     "id": 19007,
+     "name": "Deputy_Rollin",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Sertlin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Sertlin",
+   "npcs": [
+    {
+     "id": 19011,
+     "name": "Deputy_Sertlin",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Shelmy.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Shelmy",
+   "npcs": [
+    {
+     "id": 19109,
+     "name": "Deputy_Shelmy",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Tilo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Tilo",
+   "npcs": [
+    {
+     "id": 19122,
+     "name": "Deputy_Tilo",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Tizzin.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Tizzin",
+   "npcs": [
+    {
+     "id": 19146,
+     "name": "Deputy_Tizzin",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Tocat.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Tocat",
+   "npcs": [
+    {
+     "id": 19138,
+     "name": "Deputy_Tocat",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Tonlo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Tonlo",
+   "npcs": [
+    {
+     "id": 19110,
+     "name": "Deputy_Tonlo",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Deputy_Zopo.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Deputy Zopo",
+   "npcs": [
+    {
+     "id": 19130,
+     "name": "Deputy_Zopo",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "nice hat"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Exterminator_Sutten.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Exterminator Sutten",
+   "npcs": [
+    {
+     "id": 19019,
+     "name": "Exterminator_Sutten",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     292,
+     334,
+     355
+    ],
+    "item_ids": [
+     13071
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Fiddy_Bobick.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Fiddy Bobick",
+   "npcs": [
+    {
+     "id": 19083,
+     "name": "Fiddy_Bobick",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "marshall lanena sent me"
+   ],
+   "refs": {
+    "faction_ids": [
+     241,
+     263,
+     286,
+     292,
+     336
+    ],
+    "item_ids": [
+     13870
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Fishslayers"
+   ]
+  },
+  {
+   "path": "rivervale/Gaffin_Deeppockets.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Gaffin Deeppockets",
+   "npcs": [
+    {
+     "id": 19070,
+     "name": "Gaffin_Deeppockets",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     19062
+    ]
+   },
+   "api_calls": {
+    "eq.set_timer": 1,
+    "eq.signal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Gapeers_Johhanis.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gapeers Johhanis",
+   "npcs": [
+    {
+     "id": 19065,
+     "name": "Gapeers_Johhanis",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 8
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "I will do this for you",
+    "what do I owe",
+    "what specimens",
+    "what three special samples"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     300
+    ],
+    "item_ids": [
+     1731,
+     1735,
+     1736,
+     1737
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Acolyte"
+   ]
+  },
+  {
+   "path": "rivervale/Hebber_Druneny.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Hebber Druneny",
+   "npcs": [
+    {
+     "id": 19061,
+     "name": "Hebber_Druneny",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 2
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "plugin::try_tome_handins": 1,
+    "quest::say": 1
+   },
+   "flags": [
+    "generic_tome_handins"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Hendi_Mrubble.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hendi Mrubble",
+   "npcs": [
+    {
+     "id": 19063,
+     "name": "Hendi_Mrubble",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Hail",
+    "cure disease",
+    "cure poison",
+    "healing"
+   ],
+   "refs": {
+    "item_ids": [
+     13870,
+     14029
+    ]
+   },
+   "api_calls": {
+    "eq.SelfCast": 3,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Healing_Spells_from_Hendi",
+    "Wall_Squad_Ring"
+   ]
+  },
+  {
+   "path": "rivervale/Hibbs_Rootenpaw.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hibbs Rootenpaw",
+   "npcs": [
+    {
+     "id": 19054,
+     "name": "Hibbs_Rootenpaw",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 32
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "dangers",
+    "further instruction",
+    "hail",
+    "investigation",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     286,
+     292,
+     324,
+     355
+    ],
+    "item_ids": [
+     13541,
+     18734,
+     19626,
+     19629,
+     19689,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Newbie_Quest:_Halfling_Druid"
+   ]
+  },
+  {
+   "path": "rivervale/Hobb_Tagglefoot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Hobb Tagglefoot",
+   "npcs": [
+    {
+     "id": 19103,
+     "name": "Hobb_Tagglefoot",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Ilscent_Tagglefoot.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Ilscent Tagglefoot",
+   "npcs": [
+    {
+     "id": 19102,
+     "name": "Ilscent_Tagglefoot",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "bind",
+    "hail",
+    "jumjum juice"
+   ],
+   "refs": {
+    "item_ids": [
+     13411
+    ]
+   },
+   "api_calls": {
+    "eq.say_link": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Jimbledorp_Heptybak.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jimbledorp Heptybak",
+   "npcs": [
+    {
+     "id": 19114,
+     "name": "Jimbledorp_Heptybak",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Jimji_Bottletoe.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jimji Bottletoe",
+   "npcs": [
+    {
+     "id": 19042,
+     "name": "Jimji_Bottletoe",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bravefoot breastplate",
+    "bravefoot gauntlets",
+    "bravefoot greaves",
+    "bravefoot helm",
+    "bravefoot mail boots",
+    "bravefoot mail bracer",
+    "bravefoot vambraces",
+    "forge"
+   ],
+   "refs": {
+    "item_ids": [
+     17124,
+     19628,
+     19631,
+     19632,
+     19633,
+     19634,
+     19635,
+     19636,
+     19637
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Kaya_Cloudfoot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Kaya Cloudfoot",
+   "npcs": [
+    {
+     "id": 19044,
+     "name": "Kaya_Cloudfoot",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 36
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "Curse of Bloody Kithicor",
+    "commoners",
+    "evil forces",
+    "face the Teir",
+    "hail",
+    "next task",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     286,
+     292,
+     324,
+     355
+    ],
+    "item_ids": [
+     13541,
+     18431,
+     19625,
+     19628,
+     19688,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Kevlin_Diggs.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Kevlin Diggs",
+   "npcs": [
+    {
+     "id": 19049,
+     "name": "Kevlin_Diggs",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "mangler"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.say_link": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Kizzie_Mintopp.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Kizzie Mintopp",
+   "npcs": [
+    {
+     "id": 19066,
+     "name": "Kizzie_Mintopp",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "honey jum",
+    "honeycombs",
+    "make honey jum",
+    "problem",
+    "temple of life"
+   ],
+   "refs": {
+    "faction_ids": [
+     241,
+     263,
+     286,
+     292,
+     336
+    ],
+    "item_ids": [
+     13952,
+     13953
+    ]
+   },
+   "api_calls": {
+    "eq.say_link": 4,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cure_for_Lempeck_Hargrin",
+    "Exotic_Drinks",
+    "Honey_Jum_Quest"
+   ]
+  },
+  {
+   "path": "rivervale/Laryen_Lycanthrope.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Laryen Lycanthrope",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "cure",
+    "forest",
+    "hail",
+    "testing",
+    "up for it"
+   ],
+   "refs": {
+    "item_ids": [
+     87310,
+     87318
+    ],
+    "task_ids": [
+     213,
+     219
+    ]
+   },
+   "api_calls": {
+    "quest::assigntask": 2,
+    "quest::emote": 2,
+    "quest::istaskactive": 2,
+    "quest::istaskactivityactive": 1,
+    "quest::say": 6,
+    "quest::setglobal": 1,
+    "quest::settimer": 1,
+    "quest::shout": 1,
+    "quest::summonitem": 2,
+    "quest::updatetaskactivity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Lendel_Deeppockets.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lendel Deeppockets",
+   "npcs": [
+    {
+     "id": 19062,
+     "name": "Lendel_Deeppockets",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 62
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 93
+    }
+   ],
+   "proximity": true,
+   "handin_count": 4,
+   "triggers": [
+    "boots",
+    "bracers",
+    "coifs",
+    "enchanted armor",
+    "gauntlets",
+    "hail",
+    "job",
+    "legplates",
+    "second book",
+    "sleeves",
+    "small job",
+    "trades",
+    "training",
+    "tunic"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     292,
+     329,
+     336
+    ],
+    "item_ids": [
+     13539,
+     13588,
+     17247,
+     18732,
+     22671,
+     22672,
+     22673,
+     22674,
+     22675,
+     22676,
+     22677,
+     22693,
+     22694,
+     22695,
+     51121,
+     51122,
+     52333,
+     52353
+    ]
+   },
+   "api_calls": {
+    "eq.get_qglobals": 2,
+    "eq.set_global": 3,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Mangler.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Mangler",
+   "npcs": [
+    {
+     "id": 19115,
+     "name": "Mangler",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     19049
+    ]
+   },
+   "api_calls": {
+    "eq.set_timer": 1,
+    "eq.signal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Marshal_Anrey.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Marshal Anrey",
+   "npcs": [
+    {
+     "id": 19055,
+     "name": "Marshal_Anrey",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "from rivervale",
+    "hail",
+    "leatherfoot raiders",
+    "petitioning",
+    "visitor"
+   ],
+   "refs": {
+    "item_ids": [
+     12259,
+     13075,
+     13749,
+     13756,
+     13761,
+     13941,
+     13942
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Leatherfoot_Raiders"
+   ]
+  },
+  {
+   "path": "rivervale/Marshal_Ghobber.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Marshal Ghobber",
+   "npcs": [
+    {
+     "id": 19056,
+     "name": "Marshal_Ghobber",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "new threat",
+    "new to the squad",
+    "one with the wall"
+   ],
+   "refs": {
+    "faction_ids": [
+     263
+    ],
+    "item_ids": [
+     13936
+    ]
+   },
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Wall_Squad_Ring"
+   ]
+  },
+  {
+   "path": "rivervale/Marshal_Lanena.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Marshal Lanena",
+   "npcs": [
+    {
+     "id": 19057,
+     "name": "Marshal_Lanena",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "new deputy",
+    "outsider",
+    "rantho rapier",
+    "small problem"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     292,
+     334,
+     355
+    ],
+    "item_ids": [
+     5423,
+     12155,
+     13870,
+     17968
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Fishslayers"
+   ]
+  },
+  {
+   "path": "rivervale/Mayor_Gubbin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Mayor Gubbin",
+   "npcs": [
+    {
+     "id": 19104,
+     "name": "Mayor_Gubbin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9475,
+     13588
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Megosh_Thistlethorn.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Megosh Thistlethorn",
+   "npcs": [
+    {
+     "id": 19045,
+     "name": "Megosh_Thistlethorn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 34
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "evil forces",
+    "forge",
+    "hail",
+    "next task",
+    "second book",
+    "stop the desecration",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     286,
+     292,
+     324,
+     355
+    ],
+    "item_ids": [
+     13541,
+     18432,
+     19622,
+     19623,
+     19624,
+     19627,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Nillipuss.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Nillipuss",
+   "npcs": [
+    {
+     "id": 19015,
+     "name": "Nillipuss",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ATTACK",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.set_timer": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Nillipuss_the_Brownie"
+   ]
+  },
+  {
+   "path": "rivervale/Reebo_Leafsway.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Reebo Leafsway",
+   "npcs": [
+    {
+     "id": 19052,
+     "name": "Reebo_Leafsway",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 51
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 57
+    }
+   ],
+   "proximity": false,
+   "handin_count": 6,
+   "triggers": [
+    "crops",
+    "hail",
+    "head",
+    "karana",
+    "lesson",
+    "nillipuss",
+    "research",
+    "shakey",
+    "stuffing",
+    "trail to karana's wisdom"
+   ],
+   "refs": {
+    "item_ids": [
+     8303,
+     8304,
+     10301,
+     10302,
+     10303,
+     10304,
+     10305,
+     10306,
+     10308,
+     10309,
+     12001,
+     12002,
+     13957,
+     13958,
+     13971,
+     13972,
+     13974,
+     17300,
+     17301,
+     17302,
+     52355
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.say_link": 10,
+    "item_lib.check_turn_in": 6,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Nillipuss_the_Brownie",
+    "Reebo's_Carrots",
+    "Shakey_the_Scarecrow's_Head"
+   ]
+  },
+  {
+   "path": "rivervale/Rellix.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Rellix",
+   "npcs": [
+    {
+     "id": 19117,
+     "name": "Rellix",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     55523,
+     55524
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Rueppy_Kutpurse.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Rueppy Kutpurse",
+   "npcs": [
+    {
+     "id": 19060,
+     "name": "Rueppy_Kutpurse",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "blackburrow stout",
+    "drink",
+    "hail",
+    "job",
+    "smuggle"
+   ],
+   "refs": {
+    "item_ids": [
+     13032,
+     13131
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Blackburrow_Stout_Quest"
+   ]
+  },
+  {
+   "path": "rivervale/Shakey_Scarecrow.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Shakey Scarecrow",
+   "npcs": [
+    {
+     "id": 19046,
+     "name": "Shakey_Scarecrow",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     11139,
+     13980,
+     14031,
+     14321,
+     52355
+    ],
+    "npc_ids": [
+     19052
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_global": 1,
+    "eq.signal": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shakey's_Stuffing"
+   ]
+  },
+  {
+   "path": "rivervale/Shayde_Higginsbot.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Shayde Higginsbot",
+   "npcs": [
+    {
+     "id": 19048,
+     "name": "Shayde_Higginsbot",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Sheriff_Roglio.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sheriff Roglio",
+   "npcs": [
+    {
+     "id": 19058,
+     "name": "Sheriff_Roglio",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "danger",
+    "hail",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     263,
+     286,
+     292,
+     334,
+     355
+    ],
+    "item_ids": [
+     13023,
+     13024,
+     13540,
+     13931,
+     18733,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Runnyeye_Warbeads_(Rivervale)"
+   ]
+  },
+  {
+   "path": "rivervale/Silna_Songsmith.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Silna Songsmith",
+   "npcs": [
+    {
+     "id": 19113,
+     "name": "Silna_Songsmith",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 27
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "deliver",
+    "freeport",
+    "hail",
+    "interested",
+    "mail"
+   ],
+   "refs": {
+    "item_ids": [
+     18164
+    ]
+   },
+   "api_calls": {
+    "eq.say_link": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Soulbinder_Hoggle_Grubbytoe.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Soulbinder Hoggle Grubbytoe",
+   "npcs": [
+    {
+     "id": 19032,
+     "name": "Soulbinder_Hoggle_Grubbytoe",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "bind my soul"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Teelie_Meegles.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Teelie Meegles",
+   "npcs": [
+    {
+     "id": 19031,
+     "name": "Teelie_Meegles",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Thekela_Meepup.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Thekela Meepup",
+   "npcs": [
+    {
+     "id": 19064,
+     "name": "Thekela_Meepup",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "armguard",
+    "begin my training",
+    "boot",
+    "bracer",
+    "breastplate",
+    "cleric",
+    "gauntlet",
+    "greave",
+    "hail",
+    "helm",
+    "ready to receive my magical mail assembly kit",
+    "research annal",
+    "seek out my annal",
+    "special task"
+   ],
+   "refs": {
+    "item_ids": [
+     17249,
+     22610,
+     22611,
+     22612,
+     22613,
+     22614,
+     22615,
+     22616,
+     22668,
+     22696,
+     22697
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/Toelia_Snuckery.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Toelia Snuckery",
+   "npcs": [
+    {
+     "id": 19059,
+     "name": "Toelia_Snuckery",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "chomper",
+    "hail",
+    "new dishwasher"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     241,
+     292,
+     329,
+     336
+    ],
+    "item_ids": [
+     13785,
+     13786
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Torn_Pouch"
+   ]
+  },
+  {
+   "path": "rivervale/Uner_Gnarltrunk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Uner Gnarltrunk",
+   "npcs": [
+    {
+     "id": 19053,
+     "name": "Uner_Gnarltrunk",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "deputy tagil",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     286,
+     292,
+     324,
+     355
+    ],
+    "item_ids": [
+     13083,
+     13100,
+     13240,
+     13977,
+     14014,
+     18013
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.say_link": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Deputy_Tagil's_Debt"
+   ]
+  },
+  {
+   "path": "rivervale/a_halfling_acolyte.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a halfling acolyte",
+   "npcs": [
+    {
+     "id": 19075,
+     "name": "a_halfling_acolyte",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19139,
+     "name": "a_halfling_acolyte",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_halfling_father.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a halfling father",
+   "npcs": [
+    {
+     "id": 19142,
+     "name": "a_halfling_father",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_halfling_grandma.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a halfling grandma",
+   "npcs": [
+    {
+     "id": 19134,
+     "name": "a_halfling_grandma",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_halfling_grandpa.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a halfling grandpa",
+   "npcs": [
+    {
+     "id": 19096,
+     "name": "a_halfling_grandpa",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19098,
+     "name": "a_halfling_grandpa",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_halfling_mother.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a halfling mother",
+   "npcs": [
+    {
+     "id": 19095,
+     "name": "a_halfling_mother",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19097,
+     "name": "a_halfling_mother",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19141,
+     "name": "a_halfling_mother",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_sage_apprentice.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a sage apprentice",
+   "npcs": [
+    {
+     "id": 19085,
+     "name": "a_sage_apprentice",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19086,
+     "name": "a_sage_apprentice",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19132,
+     "name": "a_sage_apprentice",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19140,
+     "name": "a_sage_apprentice",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_shady_halfling.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a shady halfling",
+   "npcs": [
+    {
+     "id": 19078,
+     "name": "a_shady_halfling",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_tavern_patron.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a tavern patron",
+   "npcs": [
+    {
+     "id": 19092,
+     "name": "a_tavern_patron",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19093,
+     "name": "a_tavern_patron",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19133,
+     "name": "a_tavern_patron",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "rivervale/a_young_halfling.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a young halfling",
+   "npcs": [
+    {
+     "id": 19100,
+     "name": "a_young_halfling",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 19101,
+     "name": "a_young_halfling",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

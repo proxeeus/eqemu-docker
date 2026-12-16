@@ -1,0 +1,187 @@
+{"zone": "freporte", "part": 1,
+ "quests": [
+  {"id": "wiki:Warrior_Epic_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["EPIC", "CROSS_ZONE:feerrott", "CROSS_ZONE:eastkarana", "CROSS_ZONE:frontiermtns", "CROSS_ZONE:oot", "CROSS_ZONE:dreadlands", "CROSS_ZONE:timorous", "CROSS_ZONE:lakerathe", "CROSS_ZONE:permafrost", "CROSS_ZONE:chardok", "CROSS_ZONE:fearplane", "CROSS_ZONE:hateplane", "CROSS_ZONE:airplane", "CROSS_ZONE:soldungb", "CROSS_ZONE:emeraldjungle"],
+   "summary": "Every hand-in, drop and combine works up to the three epic blades, but Wenden never answers when a player names either hilt.",
+   "verified": [
+    "Scabbard chain: 20673 -> 20674 (Oknoggin 47126) -> 18083 (Kargek 10117) -> 20680, 20681, 20683, 20684 (Tenal 15077) -> Red Scabbard 17859, Kargek_Redblade.lua:20",
+    "All six quest NPCs spawn; Heart of Frost, dragon scales, Hand of the Maestro and Spiroc Wingblade drop from NPCs that spawn",
+    "Hilt 1: ground spawn 24 in lakerathe + Diamond, Black Sapphire, Jacinth -> 20671, Wenden_Blackhammer.lua:24",
+    "Hilt 2: ground spawn 25 in timorous + Rejesiam Ore 20666 (Mentrax 92148, for Monocle 20678) + Ball 20677 -> 20672, Wenden_Blackhammer.lua:29",
+    "Blade 1: keg, permafrost and two Rebreathers -> 20667, oot/Denken_Strongpick.pl:23; recipe 6618 and its parts exist. Blade 2: 20670 drops 90% from Queen Velazul (103055)",
+    "Recipe 8670 makes Jagged Blade of War 10908; 8456 splits it into 10909 + 10910; 8455 joins them. All use container 17859, whose size fits the parts",
+    "Stats of 10908, 10909 and 10910 match the wiki; their effects 1933 to 1935 are in the client's spell data"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Wenden asks for the name of the hilt, but the test for 'hilt' comes first and catches every name, so the answers for the Unjeweled and the Severely Damaged hilt are dead code. The player only learns what is needed by handing in the hilt alone.", "cites": ["content/quests/freporte/Wenden_Blackhammer.lua:5", "content/quests/freporte/Wenden_Blackhammer.lua:9", "content/quests/freporte/Wenden_Blackhammer.lua:11"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also splits the sword by combining a Summoned: Sword of Runes in the scabbard. No recipe here uses item 5319.", "cites": ["wiki:Warrior_Epic_Quest", "items:5319"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Spiroc Wingblade has a clickable Serpent Sight; the wiki has the combat effect Invigor.", "cites": ["items:20679", "wiki:Spiroc_Wingblade"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Gartrog, next to Kargek, trades the finished sword and scabbard for Jagged Blade of War 66175, which this client never sees. A warrior who accepts loses the epic. Judged under repo:freporte/Gartrog_Smitehammer.", "cites": ["content/quests/freporte/Gartrog_Smitehammer.lua:12", "content/quests/freporte/Gartrog_Smitehammer.lua:14", "items:66175"]}],
+   "fixes": [
+    {"text": "Test the two full hilt names before the word 'hilt', in place of lines 5 to 12. The second answer uses the text of line 35, which names the golem and the ore.", "file": "content/quests/freporte/Wenden_Blackhammer.lua",
+     "code": "elseif(e.message:findi(\"unjeweled dragon head hilt\")) then\n\te.self:Say(\"That just looks like it's missing some gems. I'm not quite sure what type of gems either but I can tell you two things about them just by the settings. They were all different, and they all were very, very expensive. If I try to put the wrong kind of gems in these slots, it may be ruined forever. I'll do whatever you want, though, just bring me the three gems you want me to try and put in the hilt.\");\nelseif(e.message:findi(\"severely damaged dragon head hilt\")) then\n\te.self:Say(\"Where in the world did you drag that up?! This metal is the same material that some mages use to make powerful golems and this other metal looks like rejesiam ore. If you can find some of those materials, I can fix this hilt up easily.\");\nelseif(e.message:findi(\"hilt\")) then\n\te.self:Say(\"What is it you need to be knowing about hilts?  Do you need one made or [repaired]?\");\nelseif(e.message:findi(\"repaired\")) then\n\te.self:Say(\"Well, tell me the name of the hilt you need repaired and I'll see what I can do.\");"}]},
+
+  {"id": "repo:freporte/10202", "status": "PARTIAL", "confidence": "MED", "tags": ["WIKI_GAP"],
+   "summary": "Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for the Rough Blue Gem, but he attacks the player on sight and keeps wrong items.",
+   "verified": [
+    "Rigg_Nostra (npc 10128) spawns; staves 19931 + pick heads 19929 -> crate 19930 and spawns the orc 10202, Rigg_Nostra.lua:14-18",
+    "19931 drops 100% from Jimble_Woodentoe (22014), 19929 100% from Grendig (10127)",
+    "Crate 19930 -> Rough Blue Gem 19918, 10202.pl:4; Tovan_Tenlah (10154) takes the gem, Tovan_Tenlah.lua:16",
+    "Orc 10202 is on faction 375, base -1000 for every race, with INT 20, so it attacks at any level within 70; it appears about 41 from Rigg",
+    "Opening a trade is refused while the NPC is fighting (client_packet.cpp:15866). A hidden or invisible player has up to 6 seconds (the idle aggro check) to finish it. Read from the source, not tried in game"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The orc is hostile to every race, so he attacks before a visible player can reach him and then can't take the crate. Only hiding, invisibility or feign death gets the hand-in done.", "cites": ["npc_types:10202", "npc_faction:17143", "faction_list:375", "server/zone/client_packet.cpp:15866", "content/quests/freporte/Rigg_Nostra.lua:18"]},
+    {"category": "Script", "severity": "degrades", "text": "Wrong items are kept: EVENT_ITEM has no return_items.", "cites": ["content/quests/freporte/10202.pl:3"]},
+    {"category": "Script", "severity": "cosmetic", "text": "After the trade Rigg should speak, but his event_signal calls string.Format, which doesn't exist, and a signal has no player for e.other. He stays silent; the orc has already said where to go.", "cites": ["content/quests/freporte/Rigg_Nostra.lua:24", "content/quests/freporte/10202.pl:6"]}],
+   "fixes": [
+    {"text": "Take this orc off the Deathfist faction, so that he is indifferent to players. No other NPC uses this npc_types row.", "sql": "UPDATE npc_types SET npc_faction_id = 0 WHERE id = 10202;"},
+    {"text": "Return other items.", "file": "content/quests/freporte/10202.pl", "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 19930 => 1)) {\n    quest::emote(\"snarls, 'Our deal is complete. Run back to Tovan and give him that gem. The Deathfist Orcs shall let you live for now.'\");\n    quest::signal(10128);\n    quest::summonitem(19918);\n    quest::depop();\n    return;\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Make Rigg's line work without a player name.", "file": "content/quests/freporte/Rigg_Nostra.lua", "code": "e.self:Say(\"Most excellent. Take this blue gem back to Tovan Tenlah, he'll give you further instructions.\"); -- line 24"}]},
+
+  {"id": "repo:freporte/6124", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "Not a quest of its own: an unused older copy of Tovan Tenlah's dialogue. The version that runs is Tovan_Tenlah.lua, so this file can be deleted.",
+   "verified": [
+    "Npc 6124 is a_maid, who spawns only in highkeep (spawn2 14574), so freporte/6124.pl never loads",
+    "Tovan_Tenlah (npc 10154) spawns in freporte (spawn2 6989) and uses Tovan_Tenlah.lua",
+    "Tovan_Tenlah.lua:6 and :9 give the same Note to Verona Rankin 19846 and Bent Playing Card 19917"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Dead file: no NPC in East Freeport has id 6124, and its content is in Tovan_Tenlah.lua.", "cites": ["content/quests/freporte/6124.pl:1", "content/quests/freporte/Tovan_Tenlah.lua:1", "npc_types:6124"]}],
+   "fixes": [{"text": "Delete the file.", "file": "content/quests/freporte/6124.pl"}]},
+
+  {"id": "wiki:Ale_for_Beur", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: a Dwarven Ale gives Beur's reply and experience, and Harkin then offers the next quest.",
+   "verified": [
+    "Beur_Tenlah (npc 10106) spawns: spawn2 6961; Harkin_Duskfoot (10107): spawn2 224064",
+    "Dwarven Ale 13036 is sold in the same zone by Henna_Treghost (10063) and Gregor_Nasin (10064)",
+    "13036 -> 100 exp and signal to 10107, Beur_Tenlah.lua:17-21; Harkin answers, Harkin_Duskfoot.lua:13",
+    "Wrong items are returned: Beur_Tenlah.lua:23"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki's reward box lists Used Merchants Gloves, but its walkthrough gives only experience. Here the gloves come from the follow-up, Note for Janam.", "cites": ["wiki:Ale_for_Beur", "content/quests/freporte/Harkin_Duskfoot.lua:21"]}],
+   "fixes": []},
+
+  {"id": "wiki:Note_for_Janam", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:freportw"],
+   "summary": "Works from start to finish: both notes, the gloves, 6 copper, experience and all five factions.",
+   "verified": [
+    "Harkin_Duskfoot (npc 10107) spawns; 'message' gives Note to Janam 18015, Harkin_Duskfoot.lua:7",
+    "Janam_Rekish (npc 9116) spawns in freportw; 18015 -> Note to Harkin 18016, Janam_Rekish.lua:10",
+    "18016 -> Used Merchants Gloves 1054, 6 copper, 100 exp, Harkin_Duskfoot.lua:19-29",
+    "Factions 336, 229, 329, 230 and 330 go up by 1, as on the wiki",
+    "Both notes have their text in books; wrong items are returned by both NPCs"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The wiki says Dubious is enough for the last hand-in; the script has no faction test. Harkin is on faction 336 himself and attacks players who are hated.", "cites": ["wiki:Note_for_Janam", "content/quests/freporte/Harkin_Duskfoot.lua:19", "npc_faction:2232"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Dismal_Rage_Cleric", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: human clerics of Innoruuk start with the note, and Venox gives the tunic, faction and experience.",
+   "verified": [
+    "Note 18744: starting_items 79 (class 2, race 1, deity 206, zone 10); start_zones 120 puts that character in freporte",
+    "Venox_Tarkog (npc 10098) spawns: spawn2 6953; the note's text names him",
+    "18744 -> Faded Crimson Tunic* 13561, 100 exp, Venox_Tarkog.lua:12",
+    "Dismal Rage 271 +100, Knights of Truth 281 -15, Opal Darkbriar 296 +20: directions as on the wiki",
+    "Wrong items are returned: Venox_Tarkog.lua:21"],
+   "issues": [], "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Dismal_Rage_Shadowknight", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: human shadowknights start with the note, and Pietro gives the tunic, faction and experience.",
+   "verified": [
+    "Note 18743: starting_items 78 (class 5, race 1, zone 10); start_zones 124 puts that character in freporte",
+    "Pietro_Zarn (npc 10102) spawns: spawn2 6957; the note's text names him",
+    "18743 -> Faded Crimson Tunic* 13561, 100 exp, Pietro_Zarn.lua:10",
+    "Dismal Rage 271 +100, Knights of Truth 281 -15, Opal Darkbriar 296 +20: directions as on the wiki",
+    "Wrong items are returned: Pietro_Zarn.lua:24"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Pietro's reply is longer than on the wiki and offers [trades], a keyword he doesn't answer.", "cites": ["content/quests/freporte/Pietro_Zarn.lua:11", "content/quests/freporte/Pietro_Zarn.lua:2", "wiki:Guild_Summons_-_Dismal_Rage_Shadowknight"]}],
+   "fixes": []},
+
+  {"id": "wiki:Guild_Summons_-_Dismal_Rage_Warrior", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: human and half elf warriors of Innoruuk start with the note, and Brutol gives the tunic, faction and experience.",
+   "verified": [
+    "Note 18857: starting_items 136 (class 1, races 1 and 7, deity 206, zone 10); start_zones 115 and 157 put them in freporte",
+    "Brutol_Rhaksen (npc 10118) spawns: spawn2 6972; the note's text names him",
+    "18857 -> Faded Crimson Tunic* 13561, 100 exp, Brutol_Rhaksen.lua:16",
+    "Dismal Rage 271 +100, Knights of Truth 281 -15, Opal Darkbriar 296 +20: directions as on the wiki",
+    "Wrong items are returned: Brutol_Rhaksen.lua:35"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Brutol's reply to the note differs from the wiki's.", "cites": ["content/quests/freporte/Brutol_Rhaksen.lua:17", "wiki:Guild_Summons_-_Dismal_Rage_Warrior"]}],
+   "fixes": []},
+
+  {"id": "repo:freporte/Brutol_Rhaksen", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:freportw", "CROSS_ZONE:ecommons"],
+   "summary": "Dismal Rage Battle Axe for warriors: works from Brutol's orders to the finished axe, and the wiki has no page for it.",
+   "verified": [
+    "Hail -> 'serve' -> 'next orders' sends the player to Tarsa Yovar, Brutol_Rhaksen.lua:3-8",
+    "Tarsa_Yovar (npc 9120) spawns in freportw and drops her head 19932 (19%)",
+    "19932 -> Dull Dismal Battleaxe 19921, line 24",
+    "Recipe 10082: 19921 + Sharpening Stone 12056 in a forge -> 19926, can't fail; the stone is sold in freportn (8030), and freporte has forges",
+    "19926 + Giant Rattlesnake Skin 19852 (17.6%, ecommons) -> Dismal Rage Battle Axe 19938, line 29; the id fits the client"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Brutol only says to get the axe sharpened; he names neither the forge nor the sharpening stone, as Gunex Eklar does for his version.", "cites": ["content/quests/freporte/Brutol_Rhaksen.lua:25", "content/quests/freporte/Gunex_Eklar.pl:26"]},
+    {"category": "Script", "severity": "cosmetic", "text": "His note 19843 for Rolfic Gohar is useless: Rolfic takes Sealed Letter 26644, which has no source. The axe doesn't need that armor. Judged under repo:freporte/Rolfic_Gohar.", "cites": ["content/quests/freporte/Brutol_Rhaksen.lua:6", "content/quests/freporte/Rolfic_Gohar.lua:33", "items:26644"]}],
+   "fixes": [
+    {"text": "Say how to sharpen the axe.", "file": "content/quests/freporte/Brutol_Rhaksen.lua", "code": "e.self:Say(\"Take this and get it sharpened in a forge with a sharpening stone. Bring it back to me with a Giant Rattlesnake Skin and you will have proven yourself able to wield a Dismal Rage Battle Axe, to help teach the way of Innoruuk!\"); -- line 25"},
+    {"text": "Let Rolfic take the note that Brutol gives.", "file": "content/quests/freporte/Rolfic_Gohar.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 19843})) then -- line 33, was 26644"}]},
+
+  {"id": "repo:freporte/Cartographer_Piri", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:gunthak", "CROSS_ZONE:dulak"],
+   "summary": "Later era: a map quest for the Gulf of Gunthak (Legacy of Ykesha). It can't be finished; remove it.",
+   "verified": [
+    "Cartographer_Piri (npc 10115) spawns: spawn2 6969",
+    "Era: the fragments are in gunthak and dulak, both expansion 5 in the zone table; the client has no files for them",
+    "Cartography Binder 17710 is given for 'missing', line 8, but no recipe uses it",
+    "Completed Cartography Binder 63005 drops only from griffawns that never spawn"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Later-era quest that can't be finished: the completed binder 63005 has no recipe and no working source, so the reward 63048 can't be earned. Piri still hands out the empty binder.", "cites": ["content/quests/freporte/Cartographer_Piri.lua:8", "content/quests/freporte/Cartographer_Piri.lua:17", "items:63005", "items:63048"]}],
+   "fixes": [{"text": "Remove the NPC's spawn and delete content/quests/freporte/Cartographer_Piri.lua.", "sql": "DELETE FROM spawn2 WHERE id = 6969 AND spawngroupID = 9183;"}]},
+
+  {"id": "wiki:Guild_Summons_-_Coalition_of_Tradefolk_Underground", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works: human and half elf rogues start with the note, and Elisi gives the tunic, faction and experience.",
+   "verified": [
+    "Note 18745: starting_items 80 (class 9, races 1 and 7, zone 10); start_zones 138 to 141 and 177 to 179 put them in freporte",
+    "Elisi_Nasin (npc 10108) spawns: spawn2 6962; the note's text names her",
+    "18745 -> Brown Faded Tunic* 13568, 100 exp, Elisi_Nasin.lua:13",
+    "Factions 336, 229, 329, 230 and 330 all go up, as on the wiki",
+    "Wrong items are returned: Elisi_Nasin.lua:24"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The tunic weighs 1.0; the wiki says 0.7.", "cites": ["items:13568", "wiki:Brown_Faded_Tunic*"]}],
+   "fixes": []},
+
+  {"id": "repo:freporte/Exterminator_Larkey", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "Four Rat Whiskers give coin, faction and experience. It works; the wiki has no quest for it.",
+   "verified": [
+    "Exterminator_Larkey (npc 10133) spawns: spawn2 6987; the hail names the four rat whiskers",
+    "Rat Whiskers 13071 drop 88% from a_rodent (npc 10013) in the same zone",
+    "4x 13071 -> 1gp 1sp 1cp and 50 exp, line 10; wrong or missing items are returned, line 20",
+    "Other cities have the same errand, e.g. freportw/Exterminator_Qalantir.lua:10"],
+   "issues": [
+    {"category": "Faction", "severity": "cosmetic", "text": "The changes are 10 points (militia and underground up, Knights of Truth and Priests of Marr down), while Exterminator Qalantir in West Freeport gives 1 for the same hand-in.", "cites": ["content/quests/freporte/Exterminator_Larkey.lua:13", "content/quests/freportw/Exterminator_Qalantir.lua:14"]}],
+   "fixes": []},
+
+  {"id": "wiki:Fabian's_Strings", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos", "CROSS_ZONE:northkarana"],
+   "summary": "The gold, the dialogue and the strings work, but Sansa only takes the troll guts together with 1 platinum, which nobody mentions.",
+   "verified": [
+    "Fabian (npc 10114) and Sansa_Nusk (npc 1124) spawn",
+    "2 gold -> Fabian asks for strings, with five faction changes in the wiki's directions, Fabian.lua:11",
+    "Sansa answers 'Fabian', 'special things' and 'troll guts', Sansa_Nusk.lua:4-9",
+    "Bag of Troll Guts 13703 drops 6.46% from Zahal_the_Vile (npc 13078), who spawns in northkarana every 4 hours",
+    "13703 + 1pp -> Lute Strings 13709, Sansa_Nusk.lua:15; guts alone come back",
+    "13709 -> 1pp 10gp 20sp, 5000 exp and faction, Fabian.lua:19-34"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Sansa's hand-in needs 1 platinum besides the guts. Neither her text nor the wiki says so: a player who gives only the guts gets them back with 'I have no need for this'.", "cites": ["content/quests/qeynos/Sansa_Nusk.lua:15", "content/quests/qeynos/Sansa_Nusk.lua:9", "wiki:Fabian's_Strings"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The first strings also bring an Etched Silver Coin, the start of a post-classic addition. See repo:freporte/Fabian.", "cites": ["content/quests/freporte/Fabian.lua:24", "wiki:Cloak_of_Hazy_Memories"]}],
+   "fixes": [
+    {"text": "Take the guts alone, as on the wiki.", "file": "content/quests/qeynos/Sansa_Nusk.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13703})) then -- line 15, without platinum = 1"}]},
+
+  {"id": "repo:freporte/Fabian", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:qeynos"],
+   "summary": "Later era: the lucky coin that leads to Dionna's Cloak of Hazy Memories, which this client can't see. Remove the branch.",
+   "verified": [
+    "Era: the wiki page Cloak of Hazy Memories says not classic, post-classic reward added to Fabian's Strings",
+    "Coin 13710 comes once per character with the first strings, Fabian.lua:20-26",
+    "13710 -> Note from Fabian 13708, 5000 exp and faction, Fabian.lua:35",
+    "Dionna (npc 1069) spawns in qeynos; 13708 -> item 85059, Dionna.lua:4-6",
+    "85059 is above 65535, so the client never sees it"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "The final reward 85059 is invisible to the Trilogy client, so the player gets only experience and faction for the note.", "cites": ["content/quests/qeynos/Dionna.lua:6", "items:85059", "wiki:Cloak_of_Hazy_Memories"]}],
+   "fixes": [
+    {"text": "Stop giving the coin: replace lines 20 to 26 with the plain reply. Then delete the coin branch (lines 35 to 44), line 9 and qeynos/Dionna.lua.", "file": "content/quests/freporte/Fabian.lua", "code": "e.self:Say(\"Many thanks, merry gentlefolk! Let me cross your palm in gratitude for your kindness.\");"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "freporte/6129.pl never loads: no NPC in the zone has id 6129. It is an old copy of the hail in Rolfic_Gohar.lua and can be deleted.", "cites": ["content/quests/freporte/6129.pl:1", "content/quests/freporte/Rolfic_Gohar.lua:3"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Soulbinder Grunson offers [bind your soul], but only 'bind my soul' works. His druid_epic branch belongs to the later epic 1.5.", "cites": ["content/quests/freporte/Soulbinder_Grunson.lua:4", "content/quests/freporte/Soulbinder_Grunson.lua:5", "content/quests/freporte/Soulbinder_Grunson.lua:8"]}
+ ]}

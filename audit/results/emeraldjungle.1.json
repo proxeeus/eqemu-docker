@@ -1,0 +1,23 @@
+{"zone": "emeraldjungle", "part": 1,
+ "quests": [
+  {"id": "repo:emeraldjungle/Scout_Vyrak", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:feerrott", "CROSS_ZONE:permafrost", "CROSS_ZONE:stonebrunt"],
+   "summary": "Luclin content: the gorilla totem step of a Shar Vahl quest. It can't run here, because the scout never spawns and his items have no source. Remove it.",
+   "verified": [
+    "Scout_Vyrak (npc 94119, race 130 Vah Shir) has no spawn point and no script spawns him",
+    "Era: the text waits for word from Shar Vahl; zone sharvahl (155) has expansion 3 in the zone table",
+    "Seal 9031 is only given back by scouts who first want it or a totem; Totem of the Gorilla 9038 has no source",
+    "Items 9031, 9038 and 9039 have class mask 0 and race mask 0",
+    "The same quest's other scouts: feerrott/Scout_Ahlikal, permafrost/Scout_Janomin, stonebrunt/Scout_Malom"
+   ],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "The scout never spawns, so nothing in the script can happen.", "cites": ["npc_types:94119", "content/quests/emeraldjungle/Scout_Vyrak.pl:7"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Spirit of Rage he calls has no loot table, so it would not drop the Totem of the Gorilla either.", "cites": ["content/quests/emeraldjungle/Scout_Vyrak.pl:11", "npc_types:94126", "items:9038"]}
+   ],
+   "fixes": [
+    {"text": "Delete the script. No spawn point has to be removed.", "file": "content/quests/emeraldjungle/Scout_Vyrak.pl"}
+   ]}
+ ],
+ "zone_issues": [
+  {"category": "Faction", "severity": "blocks", "text": "Shaman epic (wiki:Shaman_Epic_Quest): both Spirit Sentinels only take items at kindly, warmly or ally, but their faction list 11214 has no primary faction, so $faction is always 5. They hand back the Sparkling Gem, the Black Dire Pelt, the report, the books, the diary and the Iksar Scale, and the Spear of Fate can't be earned. Fix: UPDATE npc_faction SET primaryfaction = 404 WHERE id = 11214; only these two NPCs use it. The thresholds then fit: the scripts' earlier Truespirit gains reach 600 before the first sentinel, 900 before the second and 1100 (ally) after the diary, if the player did every step. The same fault in a_wandering_spirit (list 3986) is reported under qey2hh1.", "cites": ["npc_faction:11214", "content/quests/emeraldjungle/Spirit_Sentinel.pl:39", "content/quests/emeraldjungle/Spirit_Sentinel_.pl:32", "content/quests/emeraldjungle/Spirit_Sentinel_.pl:45", "server/zone/client.cpp:8173"]}
+ ]}

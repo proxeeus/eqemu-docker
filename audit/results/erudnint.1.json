@@ -1,0 +1,615 @@
+{
+ "zone": "erudnint",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Clear_Water_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudnext"
+   ],
+   "summary": "Works: the Peacekeeper Token from Leraena buys the Clear Water from Agryn.",
+   "verified": [
+    "Agryn_Moonfield (npc 23065) spawns: spawn2 6306; Leraena_Shelyrak (npc 24081): spawn2 223330",
+    "\"guild coin\" -> Peacekeeper Token 13989: erudnext/Leraena_Shelyrak.lua:20-22",
+    "Token 13989 -> Clear Water 13939 and 100 exp: erudnint/Agryn_Moonfield.lua:12-16",
+    "Wrong items are returned: line 18"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Agryn has no reply to \"What guild coin?\", which on the wiki sends the player to the guildmaster.",
+     "cites": [
+      "content/quests/erudnint/Agryn_Moonfield.lua:4",
+      "wiki:Clear_Water_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the missing reply in event_say (text from the wiki).",
+     "file": "content/quests/erudnint/Agryn_Moonfield.lua",
+     "code": "elseif(e.message:findi(\"guild coin\")) then\n\te.self:Say(\"If you do not have your guild coin, you must go and ask the guildmaster for one.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Inert_Potion_Quest",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: Toresian spawns one of the two Slansins and gives the potion at amiable, and both Slansins take it.",
+   "verified": [
+    "Toresian_Fhabel (npc 23073) spawns: spawn2 6286",
+    "\"study enchantment\" spawns npc 23001 or 23093 at (575, 683, -12), between the shop merchants: Toresian_Fhabel.lua:6-9",
+    "\"assist Toresian\" gives Inert Potion 13983 at amiable or better: lines 11-14",
+    "Slansin: factions 265 better, 231/266/267 worse, 300 exp, depop: #Slansin.lua:12-20",
+    "Slansin Denvin: factions 336/229/329/230/330 better, 300 exp, depop: #Slansin_Denvin.lua:12-22",
+    "The wiki's spawn point (683, 575) matches"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The spawn test uses 'or', so while one Slansin is up the other can spawn too. The wiki allows one at a time.",
+     "cites": [
+      "content/quests/erudnint/Toresian_Fhabel.lua:8",
+      "wiki:Inert_Potion_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Slansin Denvin leaves on the first potion; on the wiki he stays at least 20 minutes and takes more.",
+     "cites": [
+      "content/quests/erudnint/#Slansin_Denvin.lua:22",
+      "wiki:Inert_Potion_Quest"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Slansin is a merchant without stock (merchant_id 0); the wiki has him sell a cloth cap.",
+     "cites": [
+      "npc_types:23001",
+      "wiki:Inert_Potion_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Spawn only when neither is up.",
+     "file": "content/quests/erudnint/Toresian_Fhabel.lua",
+     "code": "if(eq.get_entity_list():IsMobSpawnedByNpcTypeID(23093) == false and eq.get_entity_list():IsMobSpawnedByNpcTypeID(23001) == false) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Titan_Samples_(good)",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:stonebrunt"
+   ],
+   "summary": "Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be.",
+   "verified": [
+    "Akbaq_Salid (npc 23077) spawns: spawn2 6315",
+    "Robe works: skin 6947 (6.46% from #Slyder_the_Ancient, npc 100076, spawn2 23155) + Platinum Thread 12097 (merchants) -> 2574: Akbaq_Salid.lua:44-52",
+    "Sabertooth Hide 6946 drops at 9.5% from #Snowbeast (npc 100097, spawn2 23213)",
+    "Rewards 2573, 2574 and 2575 match the wiki stats",
+    "Factions 233/266/267 better and 265 worse on each hand-in, as on the wiki",
+    "Refused and wrong items are returned: line 55"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Prowler of the Jungle (100205), Old Ghostback (100209) and Giang Yin (100208) are in no spawn group and no script spawns them.",
+     "cites": [
+      "npc_types:100205",
+      "npc_types:100208",
+      "npc_types:100209"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Those three have loottable_id 0. Their loot tables 651, 2469 and 652 exist but no NPC uses them, and nothing else gives Giant Leopard Hide 6960 (cloak) or Gigantic Gorilla Hide 6958 and Gargantuan Panda Pelt 6964 (leggings).",
+     "cites": [
+      "lootdrop_entries:2604/6960",
+      "lootdrop_entries:9876/6958",
+      "lootdrop_entries:2605/6964",
+      "loottable:651",
+      "loottable:652",
+      "loottable:2469",
+      "content/quests/erudnint/Akbaq_Salid.lua:26",
+      "content/quests/erudnint/Akbaq_Salid.lua:35"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The cloak reply prints \"$name\" as is, since Lua doesn't expand it. The cloak and leggings replies are also swapped.",
+     "cites": [
+      "content/quests/erudnint/Akbaq_Salid.lua:27",
+      "content/quests/erudnint/Akbaq_Salid.lua:36",
+      "wiki:Titan_Samples_(good)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Players report hand-ins accepted at apprehensive; the script wants indifferent and gives the items back.",
+     "cites": [
+      "content/quests/erudnint/Akbaq_Salid.lua:25",
+      "wiki:Titan_Samples_(good)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Prowler of the Jungle its existing loot table (the hide at about 9.5%, like Snowbeast's) and a share of a spawn group of the same animal; the 15% is from the wiki. Its npc_types.spawn_limit of 1 keeps it unique. Faction list 6049 is Slyder's and has the wiki's kill hits (Kejek Village, Peace Keepers). The same fix stands under Titan Samples (evil) in paineel: run only one of the two.",
+     "sql": "UPDATE npc_types SET loottable_id = 651, npc_faction_id = 6049 WHERE id = 100205; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99058, 100205, 15);"
+    },
+    {
+     "text": "The same for Old Ghostback; the 34% is from the wiki. His table gives the hide at about 9.5%. The last two statements raise that to the wiki's 58.5% (fang 31.5%). Its npc_types.spawn_limit of 1 keeps it unique. Faction list 6049 is Slyder's and has the wiki's kill hits (Kejek Village, Peace Keepers). The same fix stands under Titan Samples (evil) in paineel: run only one of the two.",
+     "sql": "UPDATE npc_types SET loottable_id = 2469, npc_faction_id = 6049 WHERE id = 100209; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99391, 100209, 34); UPDATE loottable_entries SET probability = 90 WHERE loottable_id = 2469 AND lootdrop_id = 9876; UPDATE lootdrop_entries SET chance = CASE item_id WHEN 6958 THEN 65 ELSE 35 END WHERE lootdrop_id = 9876;"
+    },
+    {
+     "text": "The same for Giang Yin; the 34% is from the wiki. His table gives the pelt at only about 2.3% and the wiki names no rate: to raise it, change probability in loottable_entries 652/2605. Its npc_types.spawn_limit of 1 keeps it unique. Faction list 6049 is Slyder's and has the wiki's kill hits (Kejek Village, Peace Keepers). The same fix stands under Spirit Aid in stonebrunt: run only one of the two.",
+     "sql": "UPDATE npc_types SET loottable_id = 652, npc_faction_id = 6049 WHERE id = 100208; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (99107, 100208, 34);"
+    },
+    {
+     "text": "Swap the two replies back and use the player's name. Line 27 (cloak) gets the \"Excellent! These pelts ...\" text and line 36 (leggings) this one.",
+     "file": "content/quests/erudnint/Akbaq_Salid.lua",
+     "code": "e.self:Say(\"These are the pelts of the most powerful of the known Titan spirits. You have done well, \" .. e.other:GetName() .. \", and you will be rewarded for your services.\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:erudnint/Barodreth_Firefingers",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Later era: Craft Keepers newbie armor and a dagger, built on a Ykesha item. The hand-in works, but his text doesn't lead to it. Remove it.",
+   "verified": [
+    "Barodreth_Firefingers (npc 23076) spawns: spawn2 6314",
+    "Era: the hand-in needs Twilight Bloom 63125, which the wiki marks not classic, \"Used for Ykesha-era quests\"",
+    "Kit 61094 and patterns 22583-22585, 22631-22634 come from his replies; recipes 5897-5908 (kit) and 8607-8613 (sewing kit) exist for all seven pieces",
+    "19552 + 19659 + 13424 + 63125 -> Dagger of the Craft Keeper 61099 and 1000 exp: line 54; all four items drop from NPCs that spawn",
+    "Wrong items are returned: line 60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His text never offers the keyword \"begin\", so a player can't reach the kit and patterns by following it.",
+     "cites": [
+      "content/quests/erudnint/Barodreth_Firefingers.pl:8",
+      "content/quests/erudnint/Barodreth_Firefingers.pl:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The text says [seek out my items], but the script listens for \"seek out the items\", so the list for the last hand-in doesn't appear.",
+     "cites": [
+      "content/quests/erudnint/Barodreth_Firefingers.pl:46",
+      "content/quests/erudnint/Barodreth_Firefingers.pl:48"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Content from after this client: the wiki marks Twilight Bloom as Ykesha era.",
+     "cites": [
+      "wiki:Twilight_Bloom",
+      "items:63125"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script.",
+     "file": "content/quests/erudnint/Barodreth_Firefingers.pl"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Crimson_Hands",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a new Erudite's note gives the Old Used Robe*, faction and exp.",
+   "verified": [
+    "Ghanlin_Skyphire (npc 23042) spawns: spawn2 6287",
+    "Tattered Note 18727 is a starting item for this class (starting_items 63)",
+    "Note 18727 -> Old Used Robe* 13550, 100 exp: Ghanlin_Skyphire.lua:16-24",
+    "Factions: own guild, 266 and 267 better, 265 worse",
+    "Wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki raises Craftkeepers; the script raises Crimson Hands, the NPC's own guild.",
+     "cites": [
+      "content/quests/erudnint/Ghanlin_Skyphire.lua:20",
+      "wiki:Guild_Summons_-_Crimson_Hands"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Ice_Goblin_Beads",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Works from bag to Servant's Staff, but Josper doesn't check for amiable faction.",
+   "verified": [
+    "Josper_Kenshed (npc 23072) spawns: spawn2 6312",
+    "\"collect components\" gives Empty Bag 17944 (6 slots): Josper_Kenshed.lua:6-8",
+    "Goblin Ice Necklace 13897 drops from ice goblins 30005, 30006, 30060 and others in everfrost",
+    "Recipe 9772: 6x 13897 in bag 17944 -> Bag of Ice Necklaces 13898",
+    "13898 -> Servant's Staff 12208, 1000 exp, factions 233/266/267 better, 265 worse: lines 17-26",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/erudnint/Josper_Kenshed.lua:17",
+      "wiki:Ice_Goblin_Beads"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hand-in pays 7 silver; the wiki says 7 gold.",
+     "cites": [
+      "content/quests/erudnint/Josper_Kenshed.lua:26",
+      "wiki:Ice_Goblin_Beads"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Wrap the hand-in branches (lines 17-37) in a check for amiable. Items of players below it then go back through return_items.",
+     "file": "content/quests/erudnint/Josper_Kenshed.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13898})) then\n\t-- ... existing branches ...\n\tend\nend\nitem_lib.return_items(e.self, e.other, e.trade);"
+    },
+    {
+     "text": "Pay 7 gold, if the wiki amount is wanted (line 26).",
+     "file": "content/quests/erudnint/Josper_Kenshed.lua",
+     "code": "e.other:GiveCash(0,0,7,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Ilanic's_Scroll",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell.",
+   "verified": [
+    "Josper_Kenshed (npc 23072) spawns: spawn2 6312",
+    "Ilanics_skeleton (npcs 38150, 38157) spawns in tox: spawn2 223958; he answers \"scroll\" with \"Kobold! Kobold!\": tox/Ilanics_skeleton.pl:7",
+    "12207 -> Spell: Column of Frost 15380, 7 silver, 1000 exp, factions 233/266/267 better, 265 worse: Josper_Kenshed.lua:27-36",
+    "Half of a Spell 12207 has no source in the database or scripts",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "A kobold caster, the only source of Half of a Spell 12207, is not in npc_types. No other NPC, merchant or script gives the item.",
+     "cites": [
+      "items:12207",
+      "wiki:A_Kobold_Caster",
+      "content/quests/erudnint/Josper_Kenshed.lua:27"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/erudnint/Josper_Kenshed.lua:27",
+      "wiki:Ilanic's_Scroll"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Josper's text leaves out Ilanic's name, so the player isn't told whom to look for.",
+     "cites": [
+      "content/quests/erudnint/Josper_Kenshed.lua:10",
+      "wiki:Ilanic's_Scroll"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the caster as a copy of a_kobold_shaman 38145 (id 38146 is free) and let it share spawn group 37130, whose point (-457, -1006) is the wiki's location. Level 5, wizard, 100% drop and 50% spawn chance are from the wiki; spell list 2 is the one most low-level wizards here use.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('38146_a_kobold_caster'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 12207, 1, 0, 100); INSERT INTO loottable (name) VALUES ('38146_a_kobold_caster'); SET @lt = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO npc_types (id, name, level, race, class, bodytype, hp, gender, texture, size, hp_regen_rate, loottable_id, npc_spells_id, npc_faction_id, mindmg, maxdmg, attack_count, aggroradius, luclin_eyecolor2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, exclude, Accuracy, version, scalerate, show_name, flymode, exp_mod, keeps_sold_items) SELECT 38146, 'a_kobold_caster', level, race, 12, bodytype, hp, gender, texture, size, hp_regen_rate, @lt, 2, npc_faction_id, mindmg, maxdmg, attack_count, aggroradius, luclin_eyecolor2, ammo_idfile, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, exclude, Accuracy, version, scalerate, show_name, flymode, exp_mod, keeps_sold_items FROM npc_types WHERE id = 38145; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (37130, 38146, 100);"
+    },
+    {
+     "text": "Wrap the hand-in branches (lines 17-37) in a check for amiable. Items of players below it then go back through return_items.",
+     "file": "content/quests/erudnint/Josper_Kenshed.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13898})) then\n\t-- ... existing branches ...\n\tend\nend\nitem_lib.return_items(e.self, e.other, e.trade);"
+    },
+    {
+     "text": "Name Ilanic in the \"special matter\" reply (line 10).",
+     "file": "content/quests/erudnint/Josper_Kenshed.lua",
+     "code": "e.self:Say(\"An old friend of mine, Ilanic, can not rest till his research is finished. If I only knew what he was working on. Go to the forest of Toxxulia and seek him out. Bring me back what information you can find about what he was researching before his demise.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Craft_Keepers",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a new Erudite's note gives the Old Patched Robe*, faction and exp.",
+   "verified": [
+    "Lanken_Rjarn (npc 23034) spawns: spawn2 6280",
+    "Tattered Note 18729 is a starting item for this class (starting_items 65)",
+    "Note 18729 -> Old Patched Robe* 13549, 100 exp: Lanken_Rjarn.lua:24-32",
+    "Factions: own guild, 266 and 267 better, 265 worse",
+    "Wrong items are returned"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Gate_Callers",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a new Erudite's note gives the Old Torn Robe*, faction and exp.",
+   "verified": [
+    "Markus_Jaevins (npc 23037) spawns: spawn2 224826",
+    "Tattered Note 18728 is a starting item for this class (starting_items 64)",
+    "Note 18728 -> Old Torn Robe* 13548, 100 exp: Markus_Jaevins.lua:32-40",
+    "Factions: own guild, 266 and 267 better, 265 worse",
+    "Wrong items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki raises Craftkeepers; the script raises Gate Callers, the NPC's own guild.",
+     "cites": [
+      "content/quests/erudnint/Markus_Jaevins.lua:36",
+      "wiki:Guild_Summons_-_Gate_Callers"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Heretic_Battle",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line.",
+   "verified": [
+    "Markus_Jaevins (npc 23037) spawns: spawn2 224826",
+    "Warden_Lius (npc 23022) spawns at 50%, shared with killable Sentinel_Wren: spawn2 6268; \"heretic's remains\" -> he escaped: Warden_Lius.lua:8",
+    "Elial_Brook (npc 38061) spawns in tox: spawn2 7572; Bones 13128 drop at 100%",
+    "His kill factions match the wiki: npc_faction 1721",
+    "13128 -> 2500 exp, factions 254/267/266 better, 265 worse: Markus_Jaevins.lua:41-48",
+    "Wrong items are returned: line 50"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "\"The heretic has escaped\" also contains \"heretic\", which is tested first, so Markus repeats the heretics speech. The reply at line 24 that asks for the kill and the proof can't be reached.",
+     "cites": [
+      "content/quests/erudnint/Markus_Jaevins.lua:18",
+      "content/quests/erudnint/Markus_Jaevins.lua:24"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Lius answers only to \"heretic's remain\"; the wiki's \"heretic remains\" fails. Markus's own text leads to the working form.",
+     "cites": [
+      "content/quests/erudnint/Warden_Lius.lua:8",
+      "wiki:Heretic_Battle"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Markus has no reply to \"Who are you?\" or \"Where is Jail Master Lius?\".",
+     "cites": [
+      "content/quests/erudnint/Markus_Jaevins.lua:13",
+      "wiki:Heretic_Battle"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test \"escaped\" before \"heretic\": put this branch right after the hail branch and drop the one at line 24. Add the missing reply (text from the wiki) with it.",
+     "file": "content/quests/erudnint/Markus_Jaevins.lua",
+     "code": "elseif(e.message:findi(\"escaped\")) then\n\te.self:Say(\"Escaped!! This is not good. The sentinels will not find him in time. You must find him. When you find him, release his soul and rid his body of evil any way you can. Bring me proof and all will be well.\");\nelseif(e.message:findi(\"lius\")) then\n\te.self:Say(\"The prison is on the lower level of the palace inside the City Office.\");"
+    },
+    {
+     "text": "Accept both spellings (line 8).",
+     "file": "content/quests/erudnint/Warden_Lius.lua",
+     "code": "elseif(e.message:findi(\"remains\")) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wizard's_First_Assignment",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Works: two beetle legs and two beetle eyes give a random low-level spell and exp.",
+   "verified": [
+    "Raskena_Djor (npc 23041) spawns: spawn2 223911",
+    "Fire Beetle Eye 10307 and Leg 13250 drop from fire beetles in tox (npcs 38003, 38028, 38040)",
+    "2x 10307 + 2x 13250 -> one of 15373, 15054, 15205, 15288, 15372, 15374 and 150 exp: Raskena_Djor.lua:16-20",
+    "No faction change, as on the wiki",
+    "Wrong items are returned: line 22"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists three possible spells; the script also gives True North, Blast of Cold and Numbing Cold.",
+     "cites": [
+      "content/quests/erudnint/Raskena_Djor.lua:17",
+      "wiki:Wizard's_First_Assignment"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Shondo_and_the_Tonic",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:erudnext"
+   ],
+   "summary": "Works: a Vasty Deep Ale gets the heretic's name, faction and exp.",
+   "verified": [
+    "Shondo_Billin (npc 23021) spawns: spawn2 6267",
+    "Vasty Deep Ale 13126 is sold by Geoard_BlueHawk (npc 24068) in erudnext",
+    "13126 -> 100 exp, factions 255/288/333 better, 238 worse: Shondo_Billin.lua:16-23",
+    "Wrong items are returned: line 25"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He asks for the ale only on the exact words \"where is the heretic\", which no text suggests.",
+     "cites": [
+      "content/quests/erudnint/Shondo_Billin.lua:8"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lowers Clan Grikbar by 1; the script doesn't.",
+     "cites": [
+      "content/quests/erudnint/Shondo_Billin.lua:22",
+      "faction_list:1604",
+      "wiki:Shondo_and_the_Tonic"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Answer to any question about the heretic (line 8).",
+     "file": "content/quests/erudnint/Shondo_Billin.lua",
+     "code": "elseif(e.message:findi(\"heretic\")) then"
+    },
+    {
+     "text": "Add the missing faction hit after line 22.",
+     "file": "content/quests/erudnint/Shondo_Billin.lua",
+     "code": "e.other:Faction(1604,-1,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Rungupp_(Quest)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Works from start to finish, but Vasile doesn't check for amiable faction.",
+   "verified": [
+    "Vasile_Jahnir (npc 23074) spawns: spawn2 224828",
+    "\"slight problem\" is offered by the gloves reply: Vasile_Jahnir.lua:9, 19",
+    "Rungupp (npcs 38023, 38134) spawns in tox: spawn2 7359 at the wiki's point, grid 38 with 37 waypoints",
+    "Troll Head 13895 drops at 33% (wiki 35%)",
+    "His kill factions match the wiki: npc_faction 2901",
+    "13895 -> Spell: Fire Flux 15313, 10 silver, 250 exp, factions 254/266/267 better, 265 worse: lines 27-36",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/erudnint/Vasile_Jahnir.lua:27",
+      "wiki:Rungupp_(Quest)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He promises \"Fire Flux or Burn\"; the script always gives Fire Flux, the only reward the wiki names.",
+     "cites": [
+      "content/quests/erudnint/Vasile_Jahnir.lua:28",
+      "wiki:Rungupp_(Quest)"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Wrap the hand-in branches (lines 17-37) in a check for amiable. Items of players below it then go back through return_items.",
+     "file": "content/quests/erudnint/Vasile_Jahnir.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13078,item2 = 13078,item3 = 7305,item4 = 7305})) then\n\t-- ... existing branches ...\n\tend\nend\nitem_lib.return_items(e.self, e.other, e.trade);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Power_of_the_Gatecallers",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works from start to finish, but Vasile doesn't check for amiable faction.",
+   "verified": [
+    "Vasile_Jahnir (npc 23074) spawns: spawn2 224828",
+    "Summoned: Dagger 7305 comes from Summon Dagger (spell 311, magician 1), Black Bread 13078 from Summon Food (spell 50, magician 1)",
+    "2x 13078 + 2x 7305 -> Gloves of the Gatecaller 12209, 5 gold, 175 exp: Vasile_Jahnir.lua:17-26",
+    "Factions 254/266/267 better, 265 worse, as on the wiki",
+    "Gloves match the wiki stats",
+    "Wrong items are returned: line 38"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/erudnint/Vasile_Jahnir.lua:17",
+      "wiki:The_Power_of_the_Gatecallers"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Wrap the hand-in branches (lines 17-37) in a check for amiable. Items of players below it then go back through return_items.",
+     "file": "content/quests/erudnint/Vasile_Jahnir.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4) then\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13078,item2 = 13078,item3 = 7305,item4 = 7305})) then\n\t-- ... existing branches ...\n\tend\nend\nitem_lib.return_items(e.self, e.other, e.trade);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,462 @@
+{
+ "zone": "gfaydark",
+ "part": 3,
+ "quests": [
+  {
+   "id": "repo:gfaydark/Sarialiyn_Tranquilsong",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:lfaydark"
+   ],
+   "summary": "Later era: the Songweavers' newbie armor and the stolen lute. The sword and six of seven armor pieces work; the breastplate text names one brick too many. Remove it.",
+   "verified": [
+    "Era: the wiki marks her page 'not classic' (NPC removed from its server)",
+    "Sarialiyn_Tranquilsong (npc 54070) spawns: spawn2 13795",
+    "Kit 17368 and molds 22610-22616 are given on keywords her text offers, lines 11-42",
+    "Recipes 9282-9288 (kit) and 9289-9295 (forge) exist, can't fail, and every ingredient has a working source",
+    "All pieces match the dialogue except the breastplate",
+    "Lute 27540 drops 91% from #Orc_Scoutsman (npc 58042, crushbone); Orc Jawbone 22694 from orc_slaver in crushbone and orc_oracle in lfaydark",
+    "2x 22694 + 27540 -> sword 27533 (BRD, ELF/HEF) and 500 exp, lines 52-55"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki calls this NPC not classic. Remove her script, or keep it as a custom extra.",
+     "cites": [
+      "wiki:Sarialiyn_Tranquilsong",
+      "content/quests/gfaydark/Sarialiyn_Tranquilsong.pl:12"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the breastplate she asks for 5 Bricks of Crude Bronze, but recipe 9288 takes 4, so the combine fails with 5.",
+     "cites": [
+      "content/quests/gfaydark/Sarialiyn_Tranquilsong.pl:40",
+      "tradeskill_recipe_entries:121187"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Only if the quest is kept: make the recipe match her text.",
+     "sql": "UPDATE tradeskill_recipe_entries SET componentcount = 5 WHERE id = 121187 AND recipe_id = 9288 AND item_id = 19697;"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Seana_Marsinger",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:hateplane"
+   ],
+   "summary": "Later era: Plane of Hate gems for priests and melee, from the Legacy of Ykesha storyline. Only the first priest gem can be earned. Remove it.",
+   "verified": [
+    "Era: her text is about Gunthak and the Broken Skull Clan; gunthak (zone 224) is expansion 5 in the zone table",
+    "Seana_Marsinger (npc 54102) spawns: spawn2 13827",
+    "Priest 1 works: 54040 + 16537 + 10037 -> Gem of Faith 54027; 54040 drops 9.5% from a_spite_golem (npc 76014, hateplane)",
+    "Priest 2 can't be done: 54041 and 54042 drop only from NPCs of hateplaneb, which the client has no files for",
+    "Melee 1 and 2 can't be done: signet 54048 and crest 54049 have no source at all",
+    "Final gem 54039: 54056 to 54061 have no source",
+    "Other items are returned, line 82"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and seven of the eight hand-ins can't be done. Remove the script and, with it, the signets and tomes that drop in hateplane.",
+     "cites": [
+      "content/quests/gfaydark/Seana_Marsinger.pl:9",
+      "content/quests/gfaydark/Seana_Marsinger.pl:44",
+      "content/quests/gfaydark/Seana_Marsinger.pl:64",
+      "items:54048",
+      "items:54049",
+      "items:54042"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She offers [interest] but listens for 'interested'.",
+     "cites": [
+      "content/quests/gfaydark/Seana_Marsinger.pl:12",
+      "content/quests/gfaydark/Seana_Marsinger.pl:14"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:gfaydark/Stefan_Marsinger",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:hateplane"
+   ],
+   "summary": "Later era: Plane of Hate gems for casters and hybrids, the other half of Seana's quest. Only the first gem of each line can be earned. Remove it.",
+   "verified": [
+    "Era: he is the brother and second contact of Seana, whose text is about Gunthak and the Broken Skull Clan (expansion 5)",
+    "Stefan_Marsinger (npc 54101) spawns: spawn2 13826",
+    "Caster 1 works: 10037 + 54044 + 16537 -> Gem of Sorcery 54036; 54044 drops from a_loathling_lich (npc 76010, hateplane)",
+    "Hybrid 1 works: 10053 + 54052 + 54062 -> Gem of Courage 54030; 54052 and 54062 drop in hateplane",
+    "The second steps can't be done: crests 54045 and 54053 drop only from NPCs of hateplaneb, which the client has no files for",
+    "Final gem 54039: 54056 to 54061 have no source",
+    "Other items are returned, line 73"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era, and six of the eight hand-ins can't be done. Remove the script and, with it, the signets and tomes that drop in hateplane.",
+     "cites": [
+      "content/quests/gfaydark/Stefan_Marsinger.pl:40",
+      "content/quests/gfaydark/Stefan_Marsinger.pl:55",
+      "items:54045",
+      "items:54053",
+      "content/quests/gfaydark/Seana_Marsinger.pl:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Clerics get no answer from him: the script compares the class with 'cleric' in lower case.",
+     "cites": [
+      "content/quests/gfaydark/Stefan_Marsinger.pl:11"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Songweavers",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a new bard's note gives the guild tunic, faction and experience.",
+   "verified": [
+    "Sylia_Windlehands (npc 54092) spawns: spawn2 13817",
+    "Note 18783 is starting item 114 (bard, wood elf and half elf, gfaydark); its text exists (books 387)",
+    "18783 -> Faded Brown Tunic* 13534, Song Weavers (401) +100, 100 exp, Sylia_Windlehands.pl:32-38",
+    "13534: AC 2, BRD, ELF HEF, as on the wiki",
+    "Other items are returned, line 46"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Spiderling_Silks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Four silks give the Hand Drum and 1 gold, but no faction and no experience, and nobody is asked for amiable standing.",
+   "verified": [
+    "Sylia_Windlehands (npc 54092) spawns: spawn2 13817",
+    "hail -> spiderling silk, lines 15-20",
+    "4x Spiderling Silk 13099 -> Hand Drum 13000 and 1 gold, lines 39-43",
+    "13099 drops from 53 spawning NPCs; the quest is open to any class, the drum is bard only",
+    "Song Weavers (401) is a used faction: Sylia's own"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in doesn't raise Song Weavers (401); the wiki says it gets better.",
+     "cites": [
+      "content/quests/gfaydark/Sylia_Windlehands.pl:39",
+      "wiki:Spiderling_Silks",
+      "faction_list:401"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in gives no experience; the wiki says it does.",
+     "cites": [
+      "content/quests/gfaydark/Sylia_Windlehands.pl:39",
+      "wiki:Spiderling_Silks"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/gfaydark/Sylia_Windlehands.pl:39",
+      "wiki:Spiderling_Silks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 39 to 43: check for amiable, and add faction and experience. The wiki gives no amounts: 1 and 60 are those of the same four-silk hand-in at freporte/Xelha_Nevagon.lua:16-19. Silks from players below amiable come back through return_items.",
+     "file": "content/quests/gfaydark/Sylia_Windlehands.pl",
+     "code": "\tif($faction <= 4 && plugin::check_handin(\\%itemcount, 13099 => 4)) {\n\t\tquest::say(\"Splendid job! Now if you can just keep a tune, you'll be a fine bard.\");\n\t\tquest::summonitem(13000); # Hand Drum\n\t\tquest::ding();\n\t\tquest::faction(401,1); # Song Weavers\n\t\tquest::exp(60);\n\t\tquest::givecash(\"0\",\"0\",\"1\",\"0\");\n\t}"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Tilania_Shadowwalker",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:crushbone"
+   ],
+   "summary": "Later era: the Scouts of Tunare newbie armor and training dagger. All of it works. Remove it, or keep it as an extra.",
+   "verified": [
+    "Era: the wiki marks her page 'not classic' (NPC removed from its server)",
+    "Tilania_Shadowwalker (npc 54073) spawns: spawn2 13798",
+    "Kit 17365 and patterns 22671-22677 are given on keywords her text offers, lines 11-42",
+    "Recipes 9296-9302 (kit) and 9303-9309 (forge) match the dialogue, can't fail, and every ingredient has a working source",
+    "27535 + 2x 27536 (orcs in gfaydark and crushbone) -> dagger 27530 (ROG, ELF/HEF), 7000 exp, Tunare's Scouts (316) +30, lines 51-56",
+    "Other items are returned, line 60"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki calls this NPC not classic. Nothing is broken.",
+     "cites": [
+      "wiki:Tilania_Shadowwalker",
+      "content/quests/gfaydark/Tilania_Shadowwalker.pl:12"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Scouts_of_Tunare",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a new rogue's note gives the guild tunic, faction and experience.",
+   "verified": [
+    "Tylfon (npc 54091) spawns: spawn2 13816",
+    "Note 18784 is starting item 115 (rogue, wood elf and half elf, gfaydark); its text exists (books 390)",
+    "18784 -> Old Worn Gray Tunic* 13535, Tunare's Scouts (316) +100, 100 exp, Tylfon.pl:75-81",
+    "13535: AC 2, ROG, ELF HEF, as on the wiki",
+    "Other items are returned, line 102"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Tylfon greets anyone above 'threatening' with the dagger offer; the wiki shows the 'You dare' line first.",
+     "cites": [
+      "content/quests/gfaydark/Tylfon.pl:15",
+      "wiki:Guild_Summons_-_Scouts_of_Tunare"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Tunare_Scouts_Dagger",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player who brings two of them, as Tylfon asks, gets them back and loses the 2 gold.",
+   "verified": [
+    "Tylfon (npc 54091) spawns: spawn2 13816",
+    "He asks for two gold and two rusty daggers, Tylfon.pl:16",
+    "Line 88 wants exactly one 7007; check_handin compares exact counts, content/plugins/check_handin.pl:7",
+    "2 gold and one dagger do work: Tarnished Dagger 7021, 5 silver, Tunare's Scouts (316) +5, 100 exp, lines 88-94. One 7007 with one of the look-alike 13346 works too. Nothing tells the player so",
+    "Rusty Dagger 7007 drops from many NPCs, among them a_decaying_skeleton (npc 54013)",
+    "7021: DMG 3, DLY 22, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Two Rusty Daggers, as he and the wiki ask, never match: the hand-in is set to one. The daggers come back, the coin doesn't.",
+     "cites": [
+      "content/quests/gfaydark/Tylfon.pl:16",
+      "content/quests/gfaydark/Tylfon.pl:88",
+      "content/plugins/check_handin.pl:7",
+      "wiki:Tunare_Scouts_Dagger"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Decaying skeletons drop a second Rusty Dagger (13346) at the same rate. It looks the same, but is refused unless a 7007 comes with it.",
+     "cites": [
+      "lootdrop_entries:29/13346",
+      "lootdrop_entries:29/7007",
+      "content/quests/gfaydark/Tylfon.pl:88"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The [dare] step is missing: the hail gives the task straight away.",
+     "cites": [
+      "content/quests/gfaydark/Tylfon.pl:14",
+      "wiki:Tunare_Scouts_Dagger"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace line 88: take two daggers of either kind.",
+     "file": "content/quests/gfaydark/Tylfon.pl",
+     "code": "   elsif (($gold >= 2) && (plugin::check_handin(\\%itemcount, 7007 => 2) || plugin::check_handin(\\%itemcount, 13346 => 2) || plugin::check_handin(\\%itemcount, 7007 => 1, 13346 => 1))) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:gfaydark/Tylfon",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Later era: the Luggald errand from Broken Skull Rock. The parts can't be collected, yet the scout hands out the note for anything, so the Scout's Mask is free. Remove it.",
+   "verified": [
+    "Era: the wiki calls the Scout's Mask the result of a Legacy of Ykesha quest",
+    "a_Tunarian_scout (npc 68122) spawns in butcher: spawn2 9509",
+    "Luggald Parts 54018 drop only from NPCs of gunthak (zone 224); none spawn",
+    "Encrypted Scout Note 54019 -> Scout's Mask 54022 (ROG) and 100 exp, Tylfon.pl:82-87"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The scout gives the note outside his check: any item handed in yields note 54019 and so the mask (STR 7, DEX 7). Remove his EVENT_ITEM and lines 82 to 87 of Tylfon.",
+     "cites": [
+      "content/quests/butcher/a_Tunarian_scout.pl:22",
+      "content/quests/gfaydark/Tylfon.pl:82",
+      "items:54022",
+      "wiki:Scout's_Mask"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The scout's own check can't match either: it lists 54018 four times, which Perl reads as one.",
+     "cites": [
+      "content/quests/butcher/a_Tunarian_scout.pl:19",
+      "items:54018"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the later-era hand-in: delete the sub EVENT_ITEM (lines 18 to 24) here, and the elsif block on lines 82 to 87 of content/quests/gfaydark/Tylfon.pl.",
+     "file": "content/quests/butcher/a_Tunarian_scout.pl",
+     "code": "# sub EVENT_ITEM removed: Legacy of Ykesha content"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wino",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the wine gets the drunkard to talk and leads into Bandit Sisters, which itself can't be finished.",
+   "verified": [
+    "a_drunkard (npcs 54064, 54236, 54261) share spawn2 13769; one of them is always up",
+    "Elven Wine 13035 is sold by 31 spawning merchants",
+    "13035 -> the 'shocking experience' line, a_drunkard.pl:17-20; 'What shocking experience?' matches line 8",
+    "[hunt the Nybright Sisters] works, line 11",
+    "Other items are returned, line 29"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wine gives 1500 experience; the wiki says there is no reward.",
+     "cites": [
+      "content/quests/gfaydark/a_drunkard.pl:19",
+      "wiki:Wino"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The quest it leads to is stuck: necklace 13349 drops nowhere. That is judged and fixed at wiki:Bandit_Sisters (felwithea, part 2).",
+     "cites": [
+      "items:13349",
+      "content/quests/gfaydark/a_drunkard.pl:21"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(Kelethin)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and the baker Jarlen Meadowgreen isn't in the database.",
+   "verified": [
+    "Innkeep_Wuleran (npc 54146) spawns: spawn2 13870",
+    "Innkeep_Wuleran.pl has a hail answer and no EVENT_ITEM",
+    "No script takes or gives Bag of Bread Loaves 1838",
+    "1838 drops 22% from Sporali in runnyeye (npcs 11021, 11029 and others)",
+    "No NPC named Jarlen in npc_types; his brothers 14073 and 14075 spawn in southkarana",
+    "Factions 276, 246, 326 and 5002 exist and are in Wuleran's own faction entry 16660"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Wuleran never offers the job and doesn't take the bread; the no-drop bag comes back without a reward.",
+     "cites": [
+      "content/quests/gfaydark/Innkeep_Wuleran.pl:1",
+      "items:1838",
+      "wiki:The_Bread_Shipment_(Kelethin)"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.",
+     "cites": [
+      "wiki:Jarlen_Meadowgreen",
+      "npc_types:14075",
+      "lootdrop_entries:1732/1838"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "His other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for his dialogue.",
+     "cites": [
+      "wiki:Muffin_Quests",
+      "content/quests/gfaydark/Innkeep_Wuleran.pl:1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace Wuleran's script. Text, factions and the 1 to 3 platinum are from the wiki. Unknown: the faction amounts (1 used here) and the experience (115000 is the value worked out for the same quest in audit/results/feerrott.1.json). [can bake] has no answer until the muffin quest exists.",
+     "file": "content/quests/gfaydark/Innkeep_Wuleran.pl",
+     "code": "sub EVENT_SAY {\n\tif($text=~/hail/i) {\n\t\tquest::say(\"This food shortage has finally started affecting even us, all the way over here in Faydwer. We are finding ourselves in [short supply] of certain goods. This is really hurting our business.\");\n\t}\n\telsif($text=~/short supply/i) {\n\t\tquest::say(\"It would really be a big help if you could find a way to assist us in restocking our supply of baked goods. If you [can bake] or if you are [willing to travel] to help us out, that would be truly grand.\");\n\t}\n\telsif($text=~/willing to travel/i) {\n\t\tquest::say(\"If you happen to travel to the continent of Antonica, look up a centaur by the name of Jarlen Meadowgreen. He is an excellent baker and his bread loaves are beyond compare. Tell him you are there to get a shipment of bread loaves and return his product to me. I'll make sure you are compensated for your efforts.\");\n\t}\n}\n\nsub EVENT_ITEM {\n\tif(plugin::check_handin(\\%itemcount, 1838 => 1)) { # Bag of Bread Loaves\n\t\tquest::say(\"Excellent, I see you made it back safely. Thank you so much, here is your payment as promised. Now I can get back to business as usual.\");\n\t\tquest::ding();\n\t\tquest::faction(276,1);  # Kelethin Merchants\n\t\tquest::faction(246,1);  # Faydarks Champions\n\t\tquest::faction(326,1);  # Emerald Warriors\n\t\tquest::faction(5002,1); # Anti-Mage\n\t\tquest::exp(115000);\n\t\tquest::givecash(0,0,0,int(rand(3))+1);\n\t}\n\tplugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Add Jarlen to South Karana as a copy of his brother Shakrn, at the wiki's location (86.50, -2248.15). Heading, level (the wiki says below 31) and his walk to the fire pit are unknown. Do this once for all Bread Shipment quests.",
+     "sql": "INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'Jarlen_Meadowgreen', 30, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 14075; SET @npc = LAST_INSERT_ID(); INSERT INTO spawngroup (name) VALUES ('southkarana_Jarlen_Meadowgreen'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, @npc, 100); INSERT INTO spawn2 (spawngroupID, zone, x, y, z, heading, respawntime) VALUES (@sg, 'southkarana', -2248.15, 86.5, 0, 0, 600);"
+    },
+    {
+     "text": "Add Jarlen's script (text from the wiki). Also once for all Bread Shipment quests.",
+     "file": "content/quests/southkarana/Jarlen_Meadowgreen.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello there stranger! What brings you here?\");\n\telseif(e.message:findi(\"bread\")) then\n\t\te.self:Say(\"So, ya want some of my bread is that it? Well, you've come to the right place I'd say. My brothers told me the market was ripe for that sort of thing so I decided to move on over here. Anyway, hand over two gold pieces and I'll give ya a sack of bread made by me own two hands.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {gold = 2})) then\n\t\te.other:SummonItem(1838); -- Bag of Bread Loaves\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

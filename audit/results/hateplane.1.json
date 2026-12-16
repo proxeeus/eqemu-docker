@@ -1,0 +1,12 @@
+{"zone": "hateplane", "part": 1, "quests": [],
+ "zone_issues": [
+  {"category": "NPC/Spawn", "severity": "degrades",
+   "text": "Lord of Ire never spawns. The other mini-bosses of the spring 2001 revamp are in this zone; he exists only as npc 186154, with his loot, and has no spawn point. His drops Bloodmoon and Shield of the Immaculate are left with Innoruuk alone. Fix: add a spawn2 point in hateplane for 186154 with respawn 259200 like the others. The wiki gives /loc (502, -598), so x -598, y 502, on level 2; mobs near it stand at z 105, but the exact height has to be checked in the zone.",
+   "cites": ["npc_types:186154", "loottable:1962", "wiki:Lord_of_Ire", "spawn2:6084", "spawn2:6101"]},
+  {"category": "Script", "severity": "cosmetic",
+   "text": "Six flavour scripts are never loaded because their file names start with # and the NPCs' names don't: High_Priest_M`kari (76042), Innoruuk (76007), Lord_of_Loathing (76016), Master_of_Spite (76044), Mistress_of_Scorn (76045) and Lord_of_Ire (186154). The first five spawn and are silent in combat and death. Fix: rename the files without the #.",
+   "cites": ["content/quests/hateplane/#Innoruuk.lua:1", "content/quests/hateplane/#High_Priest_M-kari.lua:1", "content/quests/hateplane/#Lord_of_Loathing.lua:1", "content/quests/hateplane/#Master_of_Spite.lua:1", "content/quests/hateplane/#Mistress_of_Scorn.lua:1", "content/quests/hateplane/#Lord_of_Ire.lua:1", "npc_types:76007", "npc_types:76042"]},
+  {"category": "Script", "severity": "cosmetic",
+   "text": "The death line of a scorn banshee and of the thought destroyer is an emote sent with Say, so it reads: a scorn banshee says 'blinks in confusion...'. Use e.self:Emote.",
+   "cites": ["content/quests/hateplane/a_scorn_banshee.lua:15", "content/quests/hateplane/thought_destroyer.lua:14"]}
+ ]}

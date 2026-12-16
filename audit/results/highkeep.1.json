@@ -1,0 +1,286 @@
+{
+ "zone": "highkeep",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Illegible_Scrolls",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything.",
+   "verified": [
+    "Lozani (npc 6029) spawns in highkeep: spawn2 14603, group 5109, 25%; the other three entries are nobles that can be killed",
+    "Lozani (npc 10156) spawns in freporte: spawn2 6990, group 9208, 14%",
+    "Keywords orc oracles, oracle scroll and apprentice cantrips each follow from the previous text",
+    "Scroll 13225 + 4 gold, or cantrip 13845 x2, give one of 15200, 15042, 15226, 13360, 15246, 15276: highkeep/Lozani.lua:17-25",
+    "13225 drops from orc oracles in crushbone (33%), ecommons, commons and sro; 13845 from orc apprentices in commons (44%)",
+    "Wrong items and coin come back in High Keep: highkeep/Lozani.lua:35"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Lozani in East Freeport asks for the scroll with four gold or for two cantrips, but his script has no hand-in event. He keeps the items and the gold and gives nothing.",
+     "cites": [
+      "content/quests/freporte/Lozani.lua:7",
+      "content/quests/freporte/Lozani.lua:9",
+      "npc_types:10156",
+      "wiki:Illegible_Scrolls"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires Amiable or better. The script has no faction check, so any player he doesn't attack gets the reward.",
+     "cites": [
+      "content/quests/highkeep/Lozani.lua:13",
+      "wiki:Illegible_Scrolls"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "None of the wiki's example spells (Bone Walk 15351, Cure Blindness 15212, Spirit Sight 15079, Tainted Breath 15277) is in the list. The six rewards are the same as General Jyleel's, and one of them is a Rotted Illegible Scroll, which the wiki only lists for Rathmana Allin.",
+     "cites": [
+      "content/quests/highkeep/Lozani.lua:25",
+      "content/quests/felwithea/General_Jyleel.lua:20",
+      "wiki:Illegible_Scrolls",
+      "wiki:Rotted_Illegible_Scroll"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His lines at the hand-in differ from the wiki, and an incomplete hand-in gets no reminder about the four gold or the second cantrip. The faction changes are not on the wiki page.",
+     "cites": [
+      "content/quests/highkeep/Lozani.lua:18",
+      "content/quests/highkeep/Lozani.lua:27",
+      "wiki:Illegible_Scrolls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the East Freeport Lozani the hand-in too, with the faction check. Add this after event_say.",
+     "file": "content/quests/freporte/Lozani.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(e.other:GetFaction(e.self) < 5 and (item_lib.check_turn_in(e.trade, {item1 = 13225,gold = 4}) or item_lib.check_turn_in(e.trade, {item1 = 13845,item2 = 13845}))) then\n\t\te.self:Say(\"Hmmm... Aha! Well, I think this is it. A fine spell. I hope you need it because you are not getting your gold back.\");\n\t\te.other:SummonItem(eq.ChooseRandom(15351, 15212, 15079, 15277, 15200, 15042, 15226, 15246, 15276));\n\t\te.other:Ding();\n\t\te.other:Faction(255,5,0);\n\t\te.other:Faction(333,5,0);\n\t\te.other:Faction(288,5,0);\n\t\te.other:Faction(238,-5,0);\n\t\te.other:Faction(239,-5,0);\n\t\te.other:AddEXP(100);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Use the same faction check and add the wiki's spells in High Keep: change lines 17, 20 and 25.",
+     "file": "content/quests/highkeep/Lozani.lua",
+     "code": "if(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13225,gold = 4})) then\n-- and\nelseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13845,item2 = 13845})) then\n-- line 25\n\t\te.other:SummonItem(eq.ChooseRandom(15351, 15212, 15079, 15277, 15200, 15042, 15226, 15246, 15276));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Left_Goblin_Ears",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Captain Bosec takes one to four ears at once and pays coin, experience and the five factions for each.",
+   "verified": [
+    "Captain_Bosec (npc 6034) spawns: spawn2 14537, 100%, and walks grid 5 near the bank",
+    "Keywords goblin and pickclaw follow from his texts: highkeep/Captain_Bosec.lua:4-7",
+    "Left Goblin Ear 13790 drops at 40% from 17 goblin NPCs in highkeep, all of which spawn (lootdrop 89412)",
+    "Four, three, two and one ear are tested in that order and paid per ear: highkeep/Captain_Bosec.lua:15-37",
+    "Factions 332, 329, 331, 230 and 330 exist and go up, as on the wiki",
+    "Wrong items come back: highkeep/Captain_Bosec.lua:39"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each ear pays a fixed 4 gold, 3 silver and 3 copper, where the wiki says 1 to 5 gold. The experience matches the wiki's values from before P99 reduced it.",
+     "cites": [
+      "content/quests/highkeep/Captain_Bosec.lua:34",
+      "content/quests/highkeep/Captain_Bosec.lua:35",
+      "wiki:Left_Goblin_Ears"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:The_Bloody_Shank",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:misty"
+   ],
+   "summary": "The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head.",
+   "verified": [
+    "Captain_Boshinko (npc 6042) spawns: spawn2 14547, 100%",
+    "At Amiable or better the dialogue leads to the Bloody Shank 13110: highkeep/Captain_Boshinko.lua:14-18",
+    "The faction can be raised: Captain Bosec's ears add to 332, the captain's own faction (npc_faction 638)",
+    "Bronin_Higginsbot (npc 33079) spawns in misty: spawn2 12125, 100%; he has no loot table",
+    "Halfling Head 13111 (lore Bronin's Head) has no source in scripts or loot",
+    "Head 13111 gives 2314 or 7321 (25%), coin, exp and the wiki's five factions: highkeep/Captain_Boshinko.lua:27-37",
+    "Killing Bronin lowers Deeppockets 241, as on the wiki: npc_faction 1397"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Bronin's script only takes the Froglok Leg. He hands the Bloody Shank back, doesn't attack and gets no head.",
+     "cites": [
+      "content/quests/misty/Bronin_Higginsbot.pl:30",
+      "content/quests/misty/Bronin_Higginsbot.pl:48",
+      "wiki:The_Bloody_Shank"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Bronin's Head (13111) can't be obtained: no NPC drops it and no script gives it, so the captain's reward is out of reach.",
+     "cites": [
+      "items:13111",
+      "npc_types:33079",
+      "content/quests/highkeep/Captain_Boshinko.lua:27"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The captain's text offers [bounty hunter I requested], but only 'bounty hunter you requested' gets an answer. That is the wording on the wiki.",
+     "cites": [
+      "content/quests/highkeep/Captain_Boshinko.lua:5",
+      "content/quests/highkeep/Captain_Boshinko.lua:6"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Shayde Higginsbot in Rivervale has no hand-in event and keeps the shank if a player tries him. The captain gives a new one.",
+     "cites": [
+      "content/quests/rivervale/Shayde_Higginsbot.lua:1",
+      "npc_types:19048",
+      "wiki:The_Bloody_Shank"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The captain pays 4 platinum and always an item (Bearskin Gloves or Scouts Blade) with other words; the wiki has about 20 copper and sometimes the blade. The wiki also mentions a bodyguard who sometimes appears and a second place for Bronin in Rivervale; neither exists here.",
+     "cites": [
+      "content/quests/highkeep/Captain_Boshinko.lua:28",
+      "content/quests/highkeep/Captain_Boshinko.lua:37",
+      "wiki:The_Bloody_Shank",
+      "wiki:Bronin_Higginsbot"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Bronin take the shank, carry his head and attack. Put this in EVENT_ITEM before the Froglok Leg test. The line is from the wiki.",
+     "file": "content/quests/misty/Bronin_Higginsbot.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 13110 => 1)) { # Bloody Shank\n   quest::say(\"So Slaythe finally found a lackey. Let us see an end to this.\");\n   quest::addloot(13111, 1, 0); # Halfling Head (Bronin's Head)\n   quest::attack($name);\n}"
+    },
+    {
+     "text": "Accept both wordings of the captain's first keyword.",
+     "file": "content/quests/highkeep/Captain_Boshinko.lua",
+     "code": "elseif(e.message:findi(\"bounty hunter you requested\") or e.message:findi(\"bounty hunter i requested\")) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:highkeep/Lislia_Goldtune",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos",
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos and from Freeport and pays for it.",
+   "verified": [
+    "Lislia_Goldtune (npc 6036) spawns: spawn2 14539, 100%",
+    "Pouch 18152 comes from Eve_Marsinger (npc 1131, spawn2 15078): qeynos/Eve_Marsinger.lua:12",
+    "Pouch 18156 comes from Ton_Twostring (npc 8101, spawn2 13450): freportn/Ton_Twostring.lua:13",
+    "Either pouch pays 8 to 12 gold, exp and factions 284, 281, 262 up, 304, 285 down: highkeep/Lislia_Goldtune.lua:18-27",
+    "Wrong items come back: highkeep/Lislia_Goldtune.lua:29"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Not part of this hand-in: the mail she gives out can't be delivered. Tralyn refuses letter 18154, and Ton takes pouch 18164 only together with 18166. She also answers only the full sentence 'I am interested in delivering mail'. These defects are counted and fixed in the Going Postal entry.",
+     "cites": [
+      "content/quests/highkeep/Lislia_Goldtune.lua:4",
+      "content/quests/qeynos/Tralyn_Marsinger.lua:24",
+      "content/quests/freportn/Ton_Twostring.lua:23",
+      "wiki:Going_Postal"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Thex_Dagger_Quest",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:felwithea"
+   ],
+   "summary": "Not implemented. The wiki says this quest was removed in October 1999, before this server's 2001 era; the later Princess Lenya quest uses the same NPCs.",
+   "verified": [
+    "wiki:Thex_Dagger_Quest says it was removed with the Temple Era (October 1999)",
+    "Tearon_Bleanix (npc 6078) spawns, but has no answer to 'I will become a hero': highkeep/Tearon_Bleanix.lua:4-17",
+    "Tearon's Bracer 13112 (1 AC) and Thex Dagger 13353 have no source in scripts or loot",
+    "No item in the database matches the wiki's A Sealed Letter for this quest",
+    "#Tolon_Nurbyte (npc 61096) is spawned by the innkeeper, but takes no hand-in: felwithea/#Tolon_Nurbyte.lua"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "No step of the old quest exists: no bracer for 'I will become a hero', no princess in High Keep who takes it, no letter and no dagger. That fits a 2001 server, where Tearon belongs to the Princess Lenya quest for the Silent Watch Shield.",
+     "cites": [
+      "wiki:Thex_Dagger_Quest",
+      "content/quests/highkeep/Tearon_Bleanix.lua:8",
+      "content/quests/highkeep/Tearon_Bleanix.lua:22",
+      "items:13353",
+      "items:13112",
+      "wiki:Princess_Lenya_(Quest)"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Xentil_Herkanon.lua has a syntax error ('self::Say' on lines 14 and 32), so none of it runs. He says nothing, keeps items that are handed to him, never leaves after 30 minutes, and never sends his bodyguards Lartin and Grex away. He is the target of wiki:Scout_Blade. Write e.self:Say and put the combat line inside if(e.joined).",
+   "cites": [
+    "content/quests/highkeep/Xentil_Herkanon.lua:14",
+    "content/quests/highkeep/Xentil_Herkanon.lua:32",
+    "content/quests/highkeep/Lartin.lua:12"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Lady_McCabe.lua has a syntax error (a missing ')' at the end of line 3), so she has no dialogue at all, including her answer about the battle staff.",
+   "cites": [
+    "content/quests/highkeep/Lady_McCabe.lua:3",
+    "npc_types:6067"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The guards and both captains shout a battle line when a fight ends too, sometimes with an empty name, because event_combat doesn't test e.joined.",
+   "cites": [
+    "content/quests/highkeep/Captain_Bosec.lua:42",
+    "content/quests/highkeep/Guard_Anleal.lua:12",
+    "server/zone/mob_ai.cpp:2102"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4594 @@
+{
+ "zone": "oot",
+ "long_name": "Ocean of Tears",
+ "zone_id": 69,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 4,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 6,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 24,
+  "scripts": 47,
+  "scripts_by_kind": {
+   "dialogue": 2,
+   "flavour": 28,
+   "gives_without_handin": 1,
+   "handin": 10,
+   "scripted_event": 6
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Bracers_of_Erollisi_Quest",
+   "bucket": "MATCHED",
+   "title": "Bracers of Erollisi Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Bracers_of_Erollisi_Quest",
+   "wiki_revision": 268128,
+   "start_zones": [
+    "oot"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Capt Surestout",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A pirate",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "firiona",
+      "oot"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Styria Fearnon",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Aviak Feather",
+     "db_ids": [
+      13339
+     ]
+    },
+    {
+     "name": "Conch Shell",
+     "db_ids": [
+      13342
+     ]
+    },
+    {
+     "name": "Fishing Spear",
+     "db_ids": [
+      7017
+     ]
+    },
+    {
+     "name": "Kiola Nut",
+     "db_ids": [
+      13340
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Soldiers of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      310
+     ]
+    },
+    {
+     "name": "Crushbone Orcs",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      234
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "oot/Styria_Fearnon.pl",
+     "npc": "Styria Fearnon",
+     "dialogue_overlap": 0.87,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 13337,
+         "name": "Bracers of Erollisi",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13339,
+         "name": "Aviak Feather",
+         "random": true
+        },
+        {
+         "id": 13342,
+         "name": "Conch Shell",
+         "random": true
+        },
+        {
+         "id": 7017,
+         "name": "Fishing Spear",
+         "random": true
+        },
+        {
+         "id": 13340,
+         "name": "Kiola Nut",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 5
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 5
+        },
+        {
+         "id": 310,
+         "name": "Soldiers of Tunare",
+         "value": 5
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": 5
+        },
+        {
+         "id": 234,
+         "name": "Crushbone Orcs",
+         "value": -10
+        }
+       ],
+       "exp": 250,
+       "gives_coin": {
+        "silver": 5,
+        "gold": 5
+       },
+       "match": "reward_only"
+      },
+      {
+       "line": 43,
+       "requires": [
+        {
+         "id": 13336,
+         "name": "Pirate's Earring",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13339,
+         "name": "Aviak Feather",
+         "random": true
+        },
+        {
+         "id": 13342,
+         "name": "Conch Shell",
+         "random": true
+        },
+        {
+         "id": 7017,
+         "name": "Fishing Spear",
+         "random": true
+        },
+        {
+         "id": 13340,
+         "name": "Kiola Nut",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 5
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 5
+        },
+        {
+         "id": 310,
+         "name": "Soldiers of Tunare",
+         "value": 5
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": 5
+        },
+        {
+         "id": 234,
+         "name": "Crushbone Orcs",
+         "value": -10
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "silver": 1,
+        "gold": 4
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given."
+   }
+  },
+  {
+   "id": "wiki:Pirate_Earrings",
+   "bucket": "MATCHED",
+   "title": "Pirate Earrings",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Pirate_Earrings",
+   "wiki_revision": 368460,
+   "start_zones": [
+    "oot"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A pirate",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "firiona",
+      "oot"
+     ],
+     "wiki_zones": [
+      "firiona",
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Styria Fearnon",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Aviak Feather",
+     "db_ids": [
+      13339
+     ]
+    },
+    {
+     "name": "Conch Shell",
+     "db_ids": [
+      13342
+     ]
+    },
+    {
+     "name": "Fishing Spear",
+     "db_ids": [
+      7017
+     ]
+    },
+    {
+     "name": "Kiola Nut",
+     "db_ids": [
+      13340
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Pirate's Earring",
+     "db_ids": [
+      13336
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Clerics of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      226
+     ]
+    },
+    {
+     "name": "Soldiers of Tunare",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      310
+     ]
+    },
+    {
+     "name": "Crushbone Orcs",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      234
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "oot/Styria_Fearnon.pl",
+     "npc": "Styria Fearnon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 13337,
+         "name": "Bracers of Erollisi",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13339,
+         "name": "Aviak Feather",
+         "random": true
+        },
+        {
+         "id": 13342,
+         "name": "Conch Shell",
+         "random": true
+        },
+        {
+         "id": 7017,
+         "name": "Fishing Spear",
+         "random": true
+        },
+        {
+         "id": 13340,
+         "name": "Kiola Nut",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 5
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 5
+        },
+        {
+         "id": 310,
+         "name": "Soldiers of Tunare",
+         "value": 5
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": 5
+        },
+        {
+         "id": 234,
+         "name": "Crushbone Orcs",
+         "value": -10
+        }
+       ],
+       "exp": 250,
+       "gives_coin": {
+        "silver": 5,
+        "gold": 5
+       },
+       "match": "reward_only"
+      },
+      {
+       "line": 43,
+       "requires": [
+        {
+         "id": 13336,
+         "name": "Pirate's Earring",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13339,
+         "name": "Aviak Feather",
+         "random": true
+        },
+        {
+         "id": 13342,
+         "name": "Conch Shell",
+         "random": true
+        },
+        {
+         "id": 7017,
+         "name": "Fishing Spear",
+         "random": true
+        },
+        {
+         "id": 13340,
+         "name": "Kiola Nut",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 5
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 5
+        },
+        {
+         "id": 310,
+         "name": "Soldiers of Tunare",
+         "value": 5
+        },
+        {
+         "id": 226,
+         "name": "Clerics of Tunare",
+         "value": 5
+        },
+        {
+         "id": 234,
+         "name": "Crushbone Orcs",
+         "value": -10
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "silver": 1,
+        "gold": 4
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "One earring at a time works. Two or more in one hand-in are lost, and so are wrong items."
+   }
+  },
+  {
+   "id": "wiki:Sentry_Xyrin_Quest",
+   "bucket": "MATCHED",
+   "title": "Sentry Xyrin Quest",
+   "match": {
+    "confidence": "dialogue_only",
+    "reason": null
+   },
+   "wiki_page": "Sentry_Xyrin_Quest",
+   "wiki_revision": 466153,
+   "start_zones": [
+    "oot"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte",
+    "freportn",
+    "freportw"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 40,
+   "min_level_text": "40",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Sentry Andlin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Boris",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Gallius",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Janeal",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Meighan",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Theo",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Warren",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Sentry Xyrin",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Serna Tasknon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportn"
+     ],
+     "wiki_zones": [
+      "freportn"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Styria Fearnon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Deepwater Harpoon",
+     "db_ids": [
+      5414
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      362
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      281
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Deepwater Harpoon"
+   ],
+   "scripts": [
+    {
+     "path": "freportn/Sentry_Andlin.lua",
+     "npc": "Sentry Andlin",
+     "dialogue_overlap": 0.83,
+     "handins": []
+    },
+    {
+     "path": "freportn/Sentry_Gallius.lua",
+     "npc": "Sentry Gallius",
+     "dialogue_overlap": 0.85,
+     "handins": []
+    },
+    {
+     "path": "freportn/Sentry_Janeal.lua",
+     "npc": "Sentry Janeal",
+     "dialogue_overlap": 0.86,
+     "handins": []
+    },
+    {
+     "path": "freportn/Sentry_Meighan.lua",
+     "npc": "Sentry Meighan",
+     "dialogue_overlap": 0.87,
+     "handins": []
+    },
+    {
+     "path": "freportn/Sentry_Theo.lua",
+     "npc": "Sentry Theo",
+     "dialogue_overlap": 0.77,
+     "handins": []
+    },
+    {
+     "path": "freportn/Sentry_Warren.lua",
+     "npc": "Sentry Warren",
+     "dialogue_overlap": 0.83,
+     "handins": []
+    },
+    {
+     "path": "freportn/Serna_Tasknon.lua",
+     "npc": "Serna Tasknon",
+     "dialogue_overlap": 0.97,
+     "handins": []
+    },
+    {
+     "path": "oot/Sentry_Xyrin.lua",
+     "npc": "Sentry Xyrin",
+     "dialogue_overlap": 0.88,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freportn/Sentry_Boris.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "oot/Styria_Fearnon.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tome_of_Ages",
+   "bucket": "MATCHED",
+   "title": "Tome of Ages",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Tome_of_Ages",
+   "wiki_revision": 191087,
+   "start_zones": [
+    "oot"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 45,
+   "min_level_text": "45",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Oracle of K`Arnon",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "oot"
+     ],
+     "wiki_zones": [
+      "oot"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "See The Fiery Avenger",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Miragul's Phylactery",
+     "db_ids": [
+      19072
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Oracle Of Karnon",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      402
+     ]
+    },
+    {
+     "name": "Oracle Of Marud",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      403
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "oot/Oracle_of_K-Arnon.pl",
+     "npc": "Oracle of K-Arnon",
+     "dialogue_overlap": 0.91,
+     "handins": [
+      {
+       "line": 74,
+       "requires": [
+        {
+         "id": 18302,
+         "name": "Book of Scale",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19072,
+         "name": "Miragul's Phylactery"
+        }
+       ],
+       "factions": [
+        {
+         "id": 402,
+         "name": "Oracle of K`Arnon",
+         "value": 5
+        },
+        {
+         "id": 403,
+         "name": "Oracle of Marud",
+         "value": -10
+        }
+       ],
+       "exp": 7290000,
+       "match": "reward_only"
+      },
+      {
+       "line": 83,
+       "requires": [
+        {
+         "id": 18202,
+         "name": "Book of Turmoil",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 10071,
+         "name": "Glowing Torch"
+        }
+       ],
+       "factions": [
+        {
+         "id": 402,
+         "name": "Oracle of K`Arnon",
+         "value": 5
+        },
+        {
+         "id": 403,
+         "name": "Oracle of Marud",
+         "value": -10
+        }
+       ],
+       "exp": 72900,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "All the Oracle's answers are there, and the Book of Scale gives Miragul's Phylactery."
+   },
+   "npcs_not_in_database": [
+    "See The Fiery Avenger"
+   ],
+   "unmapped_zone_text": [
+    "See The Fiery Avenger"
+   ]
+  },
+  {
+   "id": "repo:oot/#Marrey_McGrannel",
+   "bucket": "REPO_ONLY",
+   "title": "Marrey McGrannel (oot)",
+   "script": "oot/#Marrey_McGrannel.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 69137,
+     "name": "#Marrey_McGrannel",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 57,
+     "requires": [
+      {
+       "id": 57008,
+       "name": "Letter from Muada",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 61,
+     "requires": [
+      {
+       "id": 13039,
+       "name": "Ale",
+       "qty": 3
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: one step of a Beastlord quest about Discord and the sphinxes. Its NPC never spawns, so nothing runs. Remove it."
+   }
+  },
+  {
+   "id": "repo:oot/Assistant_Jeyular",
+   "bucket": "REPO_ONLY",
+   "title": "Assistant Jeyular (oot)",
+   "script": "oot/Assistant_Jeyular.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55275,
+     "name": "Sea-Foam Sugar"
+    },
+    {
+     "id": 55278,
+     "name": "Insert Pattern"
+    },
+    {
+     "id": 55280,
+     "name": "Incorporeal Bond"
+    },
+    {
+     "id": 55285,
+     "name": "Crucible Sketch"
+    },
+    {
+     "id": 55286,
+     "name": "Clasp Mold"
+    },
+    {
+     "id": 55290,
+     "name": "Decorated Box"
+    },
+    {
+     "id": 55291,
+     "name": "Token of Service"
+    },
+    {
+     "id": 55298,
+     "name": "Phylactery"
+    },
+    {
+     "id": 55299,
+     "name": "Dark Phylactery"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 69087,
+     "name": "Assistant_Jeyular",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 14759,
+       "name": "Tome of Miragul",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55275,
+       "name": "Sea-Foam Sugar"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 5741,
+       "name": "History of the Di`zok",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55278,
+       "name": "Insert Pattern"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 26,
+     "requires": [
+      {
+       "id": 55295,
+       "name": "Journal of Aataltaal",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55280,
+       "name": "Incorporeal Bond"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 32,
+     "requires": [
+      {
+       "id": 26744,
+       "name": "Firebone Notebook",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55285,
+       "name": "Crucible Sketch"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 27930,
+       "name": "Sanguine Tome",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55286,
+       "name": "Clasp Mold"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 1117,
+       "name": "Velketor's Spell Book",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55291,
+       "name": "Token of Service"
+      },
+      {
+       "id": 55290,
+       "name": "Decorated Box"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 51,
+     "requires": [
+      {
+       "id": 55298,
+       "name": "Phylactery",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55299,
+       "name": "Dark Phylactery"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 56,
+     "requires": [
+      {
+       "id": 55299,
+       "name": "Dark Phylactery",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55298,
+       "name": "Phylactery"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the book hand-ins of the quest 'Phylactery Will Get You Nowhere', which needs the Planes of Power. No step after the Oracle works. Remove it."
+   }
+  },
+  {
+   "id": "repo:oot/Kaiaren",
+   "bucket": "REPO_ONLY",
+   "title": "Kaiaren (oot)",
+   "script": "oot/Kaiaren.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Kaiaren",
+   "wiki_npc_page_quests": [
+    "Monk_Epic_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 46,
+     "requires": [],
+     "gives": [],
+     "factions": [],
+     "exp": 1000,
+     "unresolved": [
+      "requirement"
+     ]
+    },
+    {
+     "line": 52,
+     "requires": [
+      {
+       "id": 48127,
+       "name": "Initiate's Sash of the Celestial Order",
+       "qty": 1
+      },
+      {
+       "id": 48129,
+       "name": "Polished Symbol of Focus",
+       "qty": 1
+      },
+      {
+       "id": 48130,
+       "name": "Polished Symbol of Tranquility",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: an unfinished Monk Epic 2.0 script. No NPC in this zone uses it. Remove it."
+   }
+  },
+  {
+   "id": "repo:oot/Oracle_of_K-Arnon",
+   "bucket": "REPO_ONLY",
+   "title": "Oracle of K-Arnon (oot)",
+   "script": "oot/Oracle_of_K-Arnon.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Book_of_Turmoil_Quest",
+    "The_Fiery_Avenger",
+    "Tome_of_Ages"
+   ],
+   "wiki_npc_page": "Oracle_of_K`Arnon",
+   "wiki_npc_page_quests": [
+    "Rogue_Epic_Quest",
+    "The_Fiery_Avenger",
+    "Tome_of_Ages"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 69044,
+     "name": "Oracle_of_K`Arnon",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69310,
+     "name": "Oracle_of_K`Arnon",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 92,
+     "requires": [
+      {
+       "id": 55274,
+       "name": "Letter for the Oracle",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Letter for the Oracle starts the phylactery quest of the Planes of Power era. The hand-in works but leads nowhere. Remove lines 92 to 95."
+   },
+   "chain_links": [
+    {
+     "item_id": 18202,
+     "from": "neriakb/Rysva_To-Biath.pl"
+    },
+    {
+     "item_id": 18302,
+     "from": "neriakb/Rysva_To-Biath.pl"
+    },
+    {
+     "item_id": 18302,
+     "from": "qeynos2/Rineval_Talyas.lua"
+    },
+    {
+     "item_id": 19072,
+     "to": "everfrost/Lich_of_Miragul.lua"
+    },
+    {
+     "item_id": 55274,
+     "from": "neriakc/Qrixat_Du-voy.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Raotin_teawel",
+   "bucket": "REPO_ONLY",
+   "title": "Raotin teawel (oot)",
+   "script": "oot/Raotin_teawel.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Raotin_Teawel",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 55296,
+     "name": "Grand Robe of the Oracle"
+    },
+    {
+     "id": 55297,
+     "name": "Grand Tunic of the Oracle"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 69086,
+     "name": "Raotin_Teawel",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 9,
+     "requires": [
+      {
+       "id": 31071,
+       "name": "Arch Mage's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 31057,
+       "name": "Sage's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 25420,
+       "name": "Summoner's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 24,
+     "requires": [
+      {
+       "id": 31064,
+       "name": "Warlock's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 29,
+     "requires": [
+      {
+       "id": 25406,
+       "name": "Robe of the Invoker",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 34,
+     "requires": [
+      {
+       "id": 31162,
+       "name": "Rotting Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 39,
+     "requires": [
+      {
+       "id": 31155,
+       "name": "Robe of Icicles",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 44,
+     "requires": [
+      {
+       "id": 25496,
+       "name": "Bracer of Stability",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 49,
+     "requires": [
+      {
+       "id": 31078,
+       "name": "Beguiler's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 54,
+     "requires": [
+      {
+       "id": 25427,
+       "name": "Dazzling Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 59,
+     "requires": [
+      {
+       "id": 31176,
+       "name": "Illusionist's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 64,
+     "requires": [
+      {
+       "id": 25413,
+       "name": "Plague Bearer's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 69,
+     "requires": [
+      {
+       "id": 31169,
+       "name": "Prestidigitator's Robe",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 75,
+     "requires": [
+      {
+       "id": 31141,
+       "name": "Akkirus' Chestplate of the Risen",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 80,
+     "requires": [
+      {
+       "id": 25392,
+       "name": "Templar's Chestplate",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 85,
+     "requires": [
+      {
+       "id": 31008,
+       "name": "Rune Crafter's Breastplate",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 90,
+     "requires": [
+      {
+       "id": 25357,
+       "name": "Spirit Caller's Breastplate",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 95,
+     "requires": [
+      {
+       "id": 31050,
+       "name": "Rowyl's Chestguard of Nature",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 100,
+     "requires": [
+      {
+       "id": 25399,
+       "name": "Nature Walker's Chestguard",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 105,
+     "requires": [
+      {
+       "id": 31148,
+       "name": "Woven Grass Chestguard",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 110,
+     "requires": [
+      {
+       "id": 31106,
+       "name": "Wolf Caller's Breastplate",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 115,
+     "requires": [
+      {
+       "id": 31043,
+       "name": "Breastplate of Forbidden Rites",
+       "qty": 1
+      },
+      {
+       "id": 55291,
+       "name": "Token of Service",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 121,
+     "requires": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 126,
+     "requires": [
+      {
+       "id": 55296,
+       "name": "Grand Robe of the Oracle",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 55297,
+       "name": "Grand Tunic of the Oracle"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the last step of the phylactery quest, a Velious armor piece and a token for an Oracle robe or tunic. The token can't be earned. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 25357,
+     "from": "kael/Yeeldan_Spiritcaller.pl"
+    },
+    {
+     "item_id": 25392,
+     "from": "kael/Vylleam_Vyaeltor.pl"
+    },
+    {
+     "item_id": 25399,
+     "from": "kael/Jaglorm_Ygorr.pl"
+    },
+    {
+     "item_id": 25406,
+     "from": "kael/Ulkar_Jollkarek.pl"
+    },
+    {
+     "item_id": 25413,
+     "from": "kael/Bjarorm_Mjlorn.pl"
+    },
+    {
+     "item_id": 25420,
+     "from": "kael/Mjeldor_Felstorm.pl"
+    },
+    {
+     "item_id": 25427,
+     "from": "kael/Stoem_Lekbar.pl"
+    },
+    {
+     "item_id": 31008,
+     "from": "thurgadina/Terman_Underbelly.pl"
+    },
+    {
+     "item_id": 31043,
+     "from": "thurgadina/Loremaster_Dorinan.pl"
+    },
+    {
+     "item_id": 31050,
+     "from": "thurgadina/Cobi_Frostbeard.pl"
+    },
+    {
+     "item_id": 31057,
+     "from": "thurgadina/Mauren_Frostbeard.pl"
+    },
+    {
+     "item_id": 31064,
+     "from": "thurgadina/Lorekeeper_Zorik.pl"
+    },
+    {
+     "item_id": 31071,
+     "from": "thurgadina/Kyla_Frostbeard.pl"
+    },
+    {
+     "item_id": 31078,
+     "from": "thurgadina/Lorekeeper_Brita.pl"
+    },
+    {
+     "item_id": 31106,
+     "from": "skyshrine/Asteinnon_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31141,
+     "from": "skyshrine/Fardonad_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31148,
+     "from": "skyshrine/Qynydd_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31155,
+     "from": "skyshrine/Elaend_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31162,
+     "from": "skyshrine/Abudan_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31169,
+     "from": "skyshrine/Ocoenydd_Fe-Dhar.pl"
+    },
+    {
+     "item_id": 31176,
+     "from": "skyshrine/Lothieder_Fe-Dhar.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:oot/Sentry_Xyrin",
+   "bucket": "REPO_ONLY",
+   "title": "Sentry Xyrin (oot)",
+   "script": "oot/Sentry_Xyrin.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "wiki_npc_page": "Sentry_Xyrin",
+   "wiki_npc_page_quests": [
+    "Sentry_Xyrin_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 69132,
+     "name": "Sentry_Xyrin",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 21,
+     "requires": [
+      {
+       "id": 12134,
+       "name": "Last of Potion of Marr",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12135,
+       "name": "Empty Potion of Marr"
+      }
+     ],
+     "factions": [
+      {
+       "id": 362,
+       "name": "Priests of Marr",
+       "value": 5
+      },
+      {
+       "id": 330,
+       "name": "The Freeport Militia",
+       "value": -10
+      },
+      {
+       "id": 281,
+       "name": "Knights of Truth",
+       "value": 5
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here."
+   },
+   "chain_links": [
+    {
+     "item_id": 12134,
+     "from": "freportn/Sentry_Warren.lua"
+    },
+    {
+     "item_id": 12135,
+     "to": "freportn/Serna_Tasknon.lua"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Acumen_Mask_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Book_of_Turmoil_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriakc"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "oot/Oracle_of_K-Arnon.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Clay_Bracelet_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Exotic_Drinks",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:HEHE_Meat_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "grobb"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "oot/Nerbilik.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Harvester_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Journal_Strongbox",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportw"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Journeyman's_Boots_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Knight_Card_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "oot/Doran_Vargnus.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Leatherfoot_Raiders",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Miners_Pick",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladimb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Miranda's_Chocolate",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "stonebrunt"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Saucy_Salted_Seadragon_Steak",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cobaltscar"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "oot/Capt_Surestout.pl",
+    "oot/a_lesser_spirit.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shark_Hunting",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shark_Meat_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Falchion",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Fiery_Avenger",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "airplane"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "oot/Oracle_of_K-Arnon.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Mudtoes",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladima"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Toko's_Head",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Tonics_for_Groflah",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Tumpy_Tonics",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaladimb"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Warrior_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freporte"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "oot/Denken_Strongpick.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "oot/#Marrey_McGrannel.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Marrey McGrannel",
+   "npcs": [
+    {
+     "id": 69137,
+     "name": "#Marrey_McGrannel",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 56
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "been on norrath",
+    "begin",
+    "hail",
+    "no idea",
+    "ready",
+    "speak",
+    "sphinxes",
+    "threatened",
+    "way",
+    "work"
+   ],
+   "refs": {
+    "item_ids": [
+     13039,
+     52901,
+     57008
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::say": 12,
+    "quest::setglobal": 2,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/#Tester.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Tester",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 159
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "spawn_conditions": [
+     "$secondword $thirdword+=0 $fourthword+=0"
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::delglobal": 1,
+    "quest::depop": 1,
+    "quest::faction": 1,
+    "quest::follow": 1,
+    "quest::forcedoorclose": 1,
+    "quest::forcedooropen": 1,
+    "quest::get_spawn_condition": 1,
+    "quest::say": 36,
+    "quest::setglobal": 1,
+    "quest::sfollow": 1,
+    "quest::spawn_condition": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/#Translocator_Narrik.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Translocator Narrik",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "travel to butcherblock",
+    "travel to freeport"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1,
+    "quest::selfcast": 2
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/69088.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Zoner To Butcher",
+   "npcs": [
+    {
+     "id": 69088,
+     "name": "#Zoner_To_Butcher",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     68
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/69150.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Boat Watcher",
+   "npcs": [
+    {
+     "id": 69150,
+     "name": "#Boat_Watcher",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     62,
+     63
+    ],
+    "npc_ids": [
+     69153
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 1,
+    "quest::shout": 2,
+    "quest::spawn2": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/69152.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToFp",
+   "npcs": [
+    {
+     "id": 69152,
+     "name": "#_ZonerToFp",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 11
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     10
+    ]
+   },
+   "api_calls": {
+    "quest::debugshout": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/69153.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Villa del Ojo3",
+   "npcs": [
+    {
+     "id": 69153,
+     "name": "#Villa_del_Ojo3",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     10155,
+     68315
+    ],
+    "npc_ids": [
+     10155,
+     68315,
+     69153
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::debugshout": 2,
+    "quest::depop": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Antinime.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Antinime",
+   "npcs": [
+    {
+     "id": 69026,
+     "name": "Antinime",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Assistant_Jeyular.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Assistant Jeyular",
+   "npcs": [
+    {
+     "id": 69087,
+     "name": "Assistant_Jeyular",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 8,
+   "triggers": [
+    "way"
+   ],
+   "refs": {
+    "item_ids": [
+     1117,
+     5741,
+     14759,
+     26744,
+     27930,
+     55275,
+     55278,
+     55280,
+     55285,
+     55286,
+     55290,
+     55291,
+     55295,
+     55298,
+     55299
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 8,
+    "quest::say": 9,
+    "quest::setglobal": 6,
+    "quest::summonitem": 9
+   },
+   "flags": [
+    "malformed_handin"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Boog_Mudtoe.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Boog Mudtoe",
+   "npcs": [
+    {
+     "id": 69090,
+     "name": "Boog_Mudtoe",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Capt_Surestout.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Capt Surestout",
+   "npcs": [
+    {
+     "id": 69023,
+     "name": "Capt_Surestout",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69100,
+     "name": "Capt_Surestout",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69130,
+     "name": "Capt_Surestout",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     69149
+    ]
+   },
+   "api_calls": {
+    "quest::say": 3,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "oot/Dayle_Jornin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dayle Jornin",
+   "npcs": [
+    {
+     "id": 69124,
+     "name": "Dayle_Jornin",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Denken_Strongpick.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Denken Strongpick",
+   "npcs": [
+    {
+     "id": 69061,
+     "name": "Denken_Strongpick",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "buy",
+    "goblin relics",
+    "hail",
+    "one thing",
+    "use"
+   ],
+   "refs": {
+    "item_ids": [
+     16889,
+     20664,
+     20665,
+     20667
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Warrior_Epic_Quest"
+   ]
+  },
+  {
+   "path": "oot/Dixl_Drool.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Dixl Drool",
+   "npcs": [
+    {
+     "id": 69024,
+     "name": "Dixl_Drool",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Doran_Vargnus.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Doran Vargnus",
+   "npcs": [
+    {
+     "id": 69074,
+     "name": "Doran_Vargnus",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     232,
+     274,
+     290,
+     293,
+     312
+    ],
+    "item_ids": [
+     3040,
+     3042,
+     3043,
+     3044,
+     3046,
+     3047,
+     3048,
+     3049,
+     3050,
+     3051,
+     3301,
+     5358,
+     7012,
+     7015,
+     13995
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Knight_Card_Quest"
+   ]
+  },
+  {
+   "path": "oot/Elona_Tunbrin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Elona Tunbrin",
+   "npcs": [
+    {
+     "id": 69025,
+     "name": "Elona_Tunbrin",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Euboea_Delewyn.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Euboea Delewyn",
+   "npcs": [
+    {
+     "id": 69022,
+     "name": "Euboea_Delewyn",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Fendlemend_Figlefop.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Fendlemend Figlefop",
+   "npcs": [
+    {
+     "id": 69062,
+     "name": "Fendlemend_Figlefop",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "found",
+    "hail",
+    "silly sword blade"
+   ],
+   "refs": {},
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Glendl_Vargnus.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Glendl Vargnus",
+   "npcs": [
+    {
+     "id": 69019,
+     "name": "Glendl_Vargnus",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Goob_Mudtoe.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Goob Mudtoe",
+   "npcs": [
+    {
+     "id": 69125,
+     "name": "Goob_Mudtoe",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Gornit.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Gornit",
+   "npcs": [
+    {
+     "id": 69094,
+     "name": "Gornit",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69127,
+     "name": "Gornit",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69129,
+     "name": "Gornit",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Hugan_Tunbrin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Hugan Tunbrin",
+   "npcs": [
+    {
+     "id": 69020,
+     "name": "Hugan_Tunbrin",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Kaiaren.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Kaiaren",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 44
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 58
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "ancient creature",
+    "choose",
+    "delicacies",
+    "expecting",
+    "final task",
+    "hail",
+    "menace",
+    "ready to begin",
+    "simple task",
+    "sunless nectar"
+   ],
+   "refs": {
+    "item_ids": [
+     48127,
+     48129,
+     48130
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "quest::attack": 1,
+    "quest::exp": 1,
+    "quest::say": 13
+   },
+   "flags": [
+    "npc_not_in_this_zone",
+    "placeholder_item_id_0",
+    "repeated_item_in_handin"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Larisa_Gelrith.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Larisa Gelrith",
+   "npcs": [
+    {
+     "id": 69014,
+     "name": "Larisa_Gelrith",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Nerbilik.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Nerbilik",
+   "npcs": [
+    {
+     "id": 69064,
+     "name": "Nerbilik",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "grub locker",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     222,
+     235
+    ],
+    "item_ids": [
+     12203
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 2,
+    "quest::givecash": 1,
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": [
+    "HEHE_Meat_Quest"
+   ]
+  },
+  {
+   "path": "oot/Oracle_of_K-Arnon.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Oracle of K-Arnon",
+   "npcs": [
+    {
+     "id": 69044,
+     "name": "Oracle_of_K`Arnon",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69310,
+     "name": "Oracle_of_K`Arnon",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 72
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "blood",
+    "books",
+    "dal",
+    "elders",
+    "enlightenment",
+    "hail",
+    "knowledge",
+    "lost",
+    "monuments",
+    "scale",
+    "seek",
+    "tome of ages",
+    "turmoil"
+   ],
+   "refs": {
+    "faction_ids": [
+     402,
+     403
+    ],
+    "item_ids": [
+     10071,
+     18202,
+     18302,
+     19072,
+     55274
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 4,
+    "quest::say": 18,
+    "quest::setglobal": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Book_of_Turmoil_Quest",
+    "The_Fiery_Avenger",
+    "Tome_of_Ages"
+   ]
+  },
+  {
+   "path": "oot/Raotin_teawel.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Raotin teawel",
+   "npcs": [
+    {
+     "id": 69086,
+     "name": "Raotin_Teawel",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 24,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     25357,
+     25392,
+     25399,
+     25406,
+     25413,
+     25420,
+     25427,
+     25496,
+     31008,
+     31043,
+     31050,
+     31057,
+     31064,
+     31071,
+     31078,
+     31106,
+     31141,
+     31148,
+     31155,
+     31162,
+     31169,
+     31176,
+     55291,
+     55296,
+     55297
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 24,
+    "plugin::return_items": 1,
+    "quest::say": 24,
+    "quest::summonitem": 24
+   },
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Sentry_Xyrin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Sentry Xyrin",
+   "npcs": [
+    {
+     "id": 69132,
+     "name": "Sentry_Xyrin",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 33
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 43
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "boat disaster",
+    "hail",
+    "potion of marr"
+   ],
+   "refs": {
+    "faction_ids": [
+     281,
+     330,
+     362
+    ],
+    "grid_ids": [
+     62
+    ],
+    "item_ids": [
+     5414,
+     12134,
+     12135
+    ]
+   },
+   "api_calls": {
+    "eq.create_ground_object": 1,
+    "eq.depop": 3,
+    "eq.set_timer": 1,
+    "eq.start": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sentry_Xyrin_Quest"
+   ]
+  },
+  {
+   "path": "oot/Sister_of_Erollisi.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Sister of Erollisi",
+   "npcs": [
+    {
+     "id": 69043,
+     "name": "Sister_of_Erollisi",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69049,
+     "name": "Sister_of_Erollisi",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69050,
+     "name": "Sister_of_Erollisi",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69051,
+     "name": "Sister_of_Erollisi",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Styria_Fearnon.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Styria Fearnon",
+   "npcs": [
+    {
+     "id": 69008,
+     "name": "Styria_Fearnon",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail",
+    "adventurer",
+    "pirates of gunthak"
+   ],
+   "refs": {
+    "faction_ids": [
+     226,
+     234,
+     246,
+     279,
+     310
+    ],
+    "item_ids": [
+     7017,
+     13336,
+     13337,
+     13339,
+     13340,
+     13342
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "quest::ChooseRandom": 2,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::givecash": 2,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bracers_of_Erollisi_Quest",
+    "Pirate_Earrings"
+   ]
+  },
+  {
+   "path": "oot/Tegea_Prendyn.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Tegea Prendyn",
+   "npcs": [
+    {
+     "id": 69017,
+     "name": "Tegea_Prendyn",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Toko_Binlittle.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Toko Binlittle",
+   "npcs": [
+    {
+     "id": 69042,
+     "name": "Toko_Binlittle",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69101,
+     "name": "Toko_Binlittle",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69121,
+     "name": "Toko_Binlittle",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Wiltin_Windwalker.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Wiltin Windwalker",
+   "npcs": [
+    {
+     "id": 69143,
+     "name": "Wiltin_Windwalker",
+     "level": 32,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/Zyle_Bensmill.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Zyle Bensmill",
+   "npcs": [
+    {
+     "id": 69002,
+     "name": "Zyle_Bensmill",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69092,
+     "name": "Zyle_Bensmill",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/a_buccaneer.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a buccaneer",
+   "npcs": [
+    {
+     "id": 69007,
+     "name": "a_buccaneer",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69097,
+     "name": "a_buccaneer",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/a_goblin_headmaster.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin headmaster",
+   "npcs": [
+    {
+     "id": 69102,
+     "name": "a_goblin_headmaster",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69107,
+     "name": "a_goblin_headmaster",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/a_lesser_spirit.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "a lesser spirit",
+   "npcs": [
+    {
+     "id": 69149,
+     "name": "a_lesser_spirit",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "know more",
+    "threatened my life",
+    "what are you",
+    "yes"
+   ],
+   "refs": {
+    "item_ids": [
+     1665
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "oot/a_spectre.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a spectre",
+   "npcs": [
+    {
+     "id": 69039,
+     "name": "a_spectre",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69040,
+     "name": "a_spectre",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69041,
+     "name": "a_spectre",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69099,
+     "name": "a_spectre",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69115,
+     "name": "a_spectre",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_ancient_cyclops.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an ancient cyclops",
+   "npcs": [
+    {
+     "id": 35139,
+     "name": "an_ancient_cyclops",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_isle_goblin.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an isle goblin",
+   "npcs": [
+    {
+     "id": 69029,
+     "name": "an_isle_goblin",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69036,
+     "name": "an_isle_goblin",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69046,
+     "name": "an_isle_goblin",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69052,
+     "name": "an_isle_goblin",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69058,
+     "name": "an_isle_goblin",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69108,
+     "name": "an_isle_goblin",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_isle_goblin_headhunter.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an isle goblin headhunter",
+   "npcs": [
+    {
+     "id": 69045,
+     "name": "an_isle_goblin_headhunter",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_isle_goblin_shaman.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an isle goblin shaman",
+   "npcs": [
+    {
+     "id": 69028,
+     "name": "an_isle_goblin_shaman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69038,
+     "name": "an_isle_goblin_shaman",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69059,
+     "name": "an_isle_goblin_shaman",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_isle_goblin_warrior.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an isle goblin warrior",
+   "npcs": [
+    {
+     "id": 69103,
+     "name": "an_isle_goblin_warrior",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69104,
+     "name": "an_isle_goblin_warrior",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69114,
+     "name": "an_isle_goblin_warrior",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/an_isle_goblin_wizard.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an isle goblin wizard",
+   "npcs": [
+    {
+     "id": 69047,
+     "name": "an_isle_goblin_wizard",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 69117,
+     "name": "an_isle_goblin_wizard",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/isle_goblin_chieftan.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "isle goblin chieftan",
+   "npcs": [
+    {
+     "id": 69148,
+     "name": "isle_goblin_chieftan",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/player.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_ENTER_ZONE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     13860
+    ]
+   },
+   "api_calls": {
+    "quest::creategroundobject": 1,
+    "quest::delglobal": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "oot/tainted_seafury_cyclops.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "tainted seafury cyclops",
+   "npcs": [
+    {
+     "id": 69096,
+     "name": "tainted_seafury_cyclops",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     69142
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{"zone": "qey2hh1", "part": 1,
+ "quests": [
+  {"id": "wiki:The_Sword_of_Nobility", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:butcher", "CROSS_ZONE:cauldron", "CROSS_ZONE:lavastorm", "CROSS_ZONE:highkeep", "CROSS_ZONE:unrest", "CROSS_ZONE:najena"],
+   "summary": "Ghoulbane can be made, but Ryshon ignores his own keyword [sword], and three of the NPCs keep any wrong item.",
+   "verified": [
+    "All four talkers spawn: Ryshon 12081 (spawn2 7970), Kanthuk 68066/68239 (9437), #Llara 70043 (9929), #Ruathey 27020 (9969)",
+    "Ryshon gives note 2416; Kanthuk takes it and gives Pendant 2414 on 'strange image'; Llara takes it and gives note 2417; Ruathey takes that",
+    "Each keyword after Ryshon's is in the previous text and matches its branch",
+    "'bag' at Ruathey gives Nobleman's Bag 17878 (4 slots), also without the notes, as on the wiki",
+    "Ghoul's Heart 2410 drops in unrest (lootdrop 2413), Amstaf's Scroll 2411 in highkeep (2420)",
+    "Blade of Nobility 2412 drops in butcher (lootdrop 43316), Hilt 2413 from five najena skeletons (lootdrop 88315)",
+    "Recipe 8363: the four parts in bag 17878 give Ghoulbane 5403; quest tradeskill 75, nofail 1"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Ryshon offers a '[sword] crafted by a noble man', but only the words 'looking for a sword' work. 'What sword?', the wiki's line, gets no answer and the talk stops there.",
+     "cites": ["content/quests/qey2hh1/Ryshon_Hunsti.lua:7", "content/quests/qey2hh1/Ryshon_Hunsti.lua:8", "wiki:The_Sword_of_Nobility"]},
+    {"category": "Script", "severity": "degrades", "text": "Kanthuk, Llara and Ruathey keep wrong items: their EVENT_ITEM has no return_items.",
+     "cites": ["content/quests/butcher/Kanthuk_Ogrebane.pl:40-45", "content/quests/cauldron/#Llara.pl:49-53", "content/quests/lavastorm/#Ruathey.pl:13-17"]},
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "Ghoulbane's proc is spell 6846, above the client's last spell id 2010, so it shows no effect. Spell 117 has the same name.",
+     "cites": ["items:5403", "spells_new:6846", "spells_new:117"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Ruathey doesn't answer a hail.",
+     "cites": ["content/quests/lavastorm/#Ruathey.pl:3", "wiki:The_Sword_of_Nobility"]}],
+   "fixes": [
+    {"text": "Replace lines 8-15: test 'sword of nobility' first, then accept 'sword' alone.", "file": "content/quests/qey2hh1/Ryshon_Hunsti.lua",
+     "code": "\telseif(e.message:findi(\"sword of nobility\")) then\n\t\te.self:Say(\"I see.  Then take this note to Kanthuk Ogrebane. I've been told he can be found fishing not far from the dwarven city.\");\n\t\te.other:SummonItem(2416);\n\telseif(e.message:findi(\"sword\")) then\n\t\te.self:Say(\"It is not just a sword friend. It is much more than that. This sword carries with it special [power], something unlike anything else within this realm.\");\n\telseif(e.message:findi(\"power\")) then\n\t\te.self:Say(\"It is an instrument fashioned together by a noble man. It is said to be blessed by the gods themselves. Only a man who comes from nobility may wield it. Do you seek the [sword of nobility]?\");\n\tend"},
+    {"text": "Kanthuk: check the note with check_handin and return the rest.", "file": "content/quests/butcher/Kanthuk_Ogrebane.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 2416 => 1)) {\n    quest::ding(); quest::exp(1000);\n    quest::say(\"Ahh, I see you have spoken to Ryshon. You seem tired from your long journey. Sit with me as I tell you a tale. A tale about a true friend of mine, a great man known as [Amstaf Trunolis].\");\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Llara: the same.", "file": "content/quests/cauldron/#Llara.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 2414 => 1)) {\n    quest::say(\"Oh my, this belongs to Amstaf! Where did you get it?\");\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Ruathey: the same.", "file": "content/quests/lavastorm/#Ruathey.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 2417 => 1)) {\n    quest::say(\"I see that you've spoken to Llara. She too came to me looking for Amstaf. Though she wasn't able to find her friend, she was able to recover his [sword].\");\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "wiki:Hollow_Skull_Quest", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:freportw", "CROSS_ZONE:innothule", "CROSS_ZONE:paw"],
+   "summary": "The Hollow Skull can't be obtained, because Yiz Pon calls the bandit Paglan instead of the Splitpaw assassin, and the combine only works for shamans.",
+   "verified": [
+    "Yiz_Pon (npc 12167) spawns: spawn2 26163; hurry -> assassin -> message gives Torn Parchment 18010, whose text is in books",
+    "Hyrill_Pon (npc 9060) spawns: spawn2 13574; 18010 -> four factions up as on the wiki and 1000 exp, for the four caster classes",
+    "Lynuga (npc 46028) spawns: spawn2 5971; drops Large Ruby 13986 (lootdrop 22649)",
+    "Kurrpok_Splitpaw (npc 18072) spawns in paw: spawn2 13013; drops Ruby Pendant 13985 (lootdrop 22893)",
+    "Hollow Skull 17013 has no drop, merchant, ground spawn, recipe or script that gives it",
+    "Recipe 6785: 13986 + 13985 in 17013 gives Jeweled Skull 13987 (caster classes, INT 5, mana 20)"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Yiz Pon spawns npc 12182, which is the barbarian bandit Paglan of the Frostbite quest. No Splitpaw assassin exists in the database, so nothing drops the Hollow Skull 17013.",
+     "cites": ["content/quests/qey2hh1/Yiz_Pon.lua:13", "npc_types:12182", "items:17013", "wiki:A_Splitpaw_assassin"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The Jeweled Skull recipe has tradeskill 59, alchemy. The server refuses it to every class but Shaman, and the quest and its reward are for Enchanter, Magician, Necromancer and Wizard.",
+     "cites": ["tradeskill_recipe:6785", "server/zone/tradeskills.cpp:451-458", "items:13987"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Anyone can call Paglan through Yiz Pon and take his Barbarian Head 12225, which Renth McLanis in Halas wants for another quest.",
+     "cites": ["content/quests/qey2hh1/Yiz_Pon.lua:13", "lootdrop_entries:88922/12225", "content/quests/halas/Renth_McLanis.lua:59"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Yiz Pon's lines are made up: [hurry], [assassin] and [message] instead of [skull], [beasts] and [Hyrill]. They lead to the same letter.",
+     "cites": ["content/quests/qey2hh1/Yiz_Pon.lua:4-14", "wiki:Hollow_Skull_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Lynuga drops the Large Ruby 3.5% of the time. The wiki says always.",
+     "cites": ["loottable_entries:5663/22649", "lootdrop_entries:22649/13986", "wiki:Lynuga"]}],
+   "fixes": [
+    {"text": "Create the assassin as a copy of Splitpaw_Commander (17035) with other name, HP, AC, damage, loot and faction. Level 15, HP 375, AC 116 and damage 1-46 are from the wiki; faction set 1170 has the wiki's four faction hits.",
+     "sql": "INSERT INTO loottable (name) VALUES ('a_Splitpaw_assassin'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('a_Splitpaw_assassin'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 17013, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO npc_types (name, level, race, class, bodytype, hp, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, loottable_id, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name) SELECT 'a_Splitpaw_assassin', 15, race, class, bodytype, 375, gender, texture, helmtexture, size, hp_regen_rate, mana_regen_rate, @lt, 1170, 1, 46, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, 116, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA, trackable, show_name FROM npc_types WHERE id = 17035;"},
+    {"text": "Spawn him in line 13. ASSASSIN_ID is the id that the insert above made: SELECT id FROM npc_types WHERE name = 'a_Splitpaw_assassin'.", "file": "content/quests/qey2hh1/Yiz_Pon.lua",
+     "code": "eq.spawn2(ASSASSIN_ID,0,0,-15188.57,1270.43,68.72,218); -- a Splitpaw assassin"},
+    {"text": "Make the recipe a quest combine, like the Ghoulbane one (8363).", "sql": "UPDATE tradeskill_recipe SET tradeskill = 75 WHERE id = 6785;"}]},
+
+  {"id": "repo:qey2hh1/#Yuanda", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "EPIC"],
+   "summary": "Later era: a step of the Necromancer Epic 1.5. It can't run, since neither Yuanda nor her note can be found in the game. Remove it.",
+   "verified": [
+    "The file header names the Necromancer Epic 1.5",
+    "No npc_types row is called Yuanda; the file names id 12188, which doesn't exist",
+    "Note to Yuanda 15809 has no source"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Yuanda is not in the database, and neither is werewolf 12184. Id 12183, meant as the other werewolf, is the bandit Basil here.",
+     "cites": ["content/quests/qey2hh1/#Yuanda.lua:2", "content/quests/qey2hh1/#Yuanda.lua:19-23", "npc_types:12188 absent", "npc_types:12184 absent", "npc_types:12183"]}],
+   "fixes": [{"text": "Delete content/quests/qey2hh1/#Yuanda.lua, and #Shady_Bandit.lua with it, which belongs to the same epic."}]},
+
+  {"id": "wiki:Blessed_Oil", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:paw"],
+   "summary": "The oil delivery works, but Priestess Jahnda doesn't take the prayer beads, so the rescue of Brother Hayle and the spell reward can't be reached.",
+   "verified": [
+    "Brother_Estle (npc 12043) spawns: spawn2 7796; Nomsoe (2088), Jahnda (2078) and Hayle (18071, in paw) spawn too",
+    "Nomsoe: disciple of life -> deliver a flask gives Blessed Oil Flask 13910, Nomsoe_Jusagta.lua:8",
+    "13910 -> PrayerBeads 13911, 1 silver, 500 exp and the wiki's five faction changes, Brother_Estle.lua:41-52",
+    "No script takes 13911 and no script gives Temple Summons 18927",
+    "Hayle in paw runs paw/Brother_Hayle.pl, which only knows 18936 and 18937",
+    "T.O.L. 2020 13306 -> Inspire Fear 15126 or Ward Summoned 15248, Tyokan_Mekase.lua:12-14"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Jahnda hands the PrayerBeads 13911 back. She should take them and give the Temple Summons 18927, which has no other source.",
+     "cites": ["content/quests/qeynos2/Priestess_Jahnda.lua:25-39", "items:13911", "items:18927", "wiki:Blessed_Oil"]},
+    {"category": "Script", "severity": "blocks", "text": "Hayle doesn't take the summons. The hand-in is only in southkarana/#Brother_Hayle.lua, which no NPC uses; he stands in paw, where another script runs. So the strongbox key 13306 can't be earned.",
+     "cites": ["content/quests/southkarana/#Brother_Hayle.lua:15", "content/quests/paw/Brother_Hayle.pl:17-78", "spawn2:13012", "items:13306"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Tyokan and Whysia share one spot by a 50% roll, and the winner stays until killed. Both say that he works by day and she by night. Only he takes the key, so he can be missing for days.",
+     "cites": ["spawnentry:1015/2004", "spawnentry:1015/2111", "spawn2:15103", "content/quests/qeynos2/Whysia_Flock.lua:7"]},
+    {"category": "Grid", "severity": "cosmetic", "text": "Estle says his waiting line at waypoint 1, which he walks past, and not at his stop by the road, which is waypoint 0.",
+     "cites": ["content/quests/qey2hh1/Brother_Estle.lua:7", "grid_entries:12/35/1", "grid_entries:12/35/2"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "This wiki page also lists Greater Healing as a possible reward; Tyokan never gives it.",
+     "cites": ["content/quests/qeynos2/Tyokan_Mekase.lua:14", "items:15015", "wiki:Blessed_Oil"]}],
+   "fixes": [
+    {"text": "Add the beads to event_trade, after line 36. Text from the wiki, which lists no faction or exp here.", "file": "content/quests/qeynos2/Priestess_Jahnda.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 13911})) then -- PrayerBeads\n\t\te.self:Say(\"Oh my word!! This is terrible news. This belongs to Hayle Mool. He has been captured by the Splitpaw Clan while in Karana. You must go to his aid. We cannot do so at this time. Here. Be sure to hand him this summons. I will need to speak with him.\");\n\t\te.other:SummonItem(18927); -- Temple Summons\n\t\te.other:Ding();"},
+    {"text": "Add the summons at the start of EVENT_ITEM, with the values of the unused southkarana file. Then delete southkarana/#Brother_Hayle.lua.", "file": "content/quests/paw/Brother_Hayle.pl",
+     "code": "  if(plugin::check_handin(\\%itemcount, 18927 => 1)) # Temple Summons\n  {\n    quest::say(\"I am needed!! What am I doing here? I must return to the Temple of Life to commune with the Prime Healer. Rodcet Nife will give me more strength to finish this job. Thank you, young one! Take this key as a reward. Turn it into Tyokan in the temple shop. Safe journey to you!\");\n    quest::faction(341, 5);\n    quest::faction(280, 5);\n    quest::faction(262, 5);\n    quest::faction(221, -5);\n    quest::faction(219, 5);\n    quest::ding();\n    quest::exp(200);\n    quest::summonitem(13306); # T.O.L. 2020\n  }"},
+    {"text": "Split the two merchants: Tyokan by day, Whysia by night. In qeynos2 condition 1 has value 1 from 7 to 21 o'clock and condition 2 from 21 to 7, whatever their names say (spawn_events 223-226).",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('qeynos2_whysia_night'); SET @sg = LAST_INSERT_ID(); UPDATE spawnentry SET spawngroupID = @sg, chance = 100 WHERE spawngroupID = 1015 AND npcID = 2111; UPDATE spawnentry SET chance = 100 WHERE spawngroupID = 1015 AND npcID = 2004; INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid, path_when_zone_idle, _condition, cond_value) SELECT @sg, zone, version, x, y, z, heading, respawntime, variance, pathgrid, path_when_zone_idle, 2, 1 FROM spawn2 WHERE id = 15103; UPDATE spawn2 SET _condition = 1, cond_value = 1 WHERE id = 15103;"},
+    {"text": "Add Greater Healing to the random reward (line 14).", "file": "content/quests/qeynos2/Tyokan_Mekase.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(15126,15248,15015)); -- Inspire Fear, Ward Summoned, Greater Healing"}]},
+
+  {"id": "wiki:Blessed_Oil_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:paw"],
+   "summary": "Second wiki page of the Blessed Oil quest, with the same breaks: Jahnda refuses the prayer beads and Hayle doesn't know the summons.",
+   "verified": [
+    "Same scripts and NPCs as wiki:Blessed_Oil, where every step is listed",
+    "Works up to PrayerBeads 13911: Brother_Estle.lua:41-52",
+    "No script takes 13911, and Temple Summons 18927 has no source",
+    "Tyokan gives this page's two spells for key 13306, 15126 and 15248: Tyokan_Mekase.lua:14",
+    "No hand-in or keyword in the six scripts checks this quest's faction"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Jahnda hands the PrayerBeads 13911 back, so the Temple Summons 18927 never reaches the player.",
+     "cites": ["content/quests/qeynos2/Priestess_Jahnda.lua:25-39", "items:13911", "items:18927"]},
+    {"category": "Script", "severity": "blocks", "text": "Hayle in paw has no hand-in for the summons. It is only in a southkarana file that no NPC uses.",
+     "cites": ["content/quests/southkarana/#Brother_Hayle.lua:15", "content/quests/paw/Brother_Hayle.pl:17-78", "spawn2:13012"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Tyokan, the only one who takes the key, shares his spot with Whysia by a 50% roll instead of by day and night.",
+     "cites": ["spawnentry:1015/2004", "spawnentry:1015/2111", "spawn2:15103"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki asks for amiable faction or better. Nomsoe and Estle have no check.",
+     "cites": ["wiki:Blessed_Oil_Quest", "content/quests/qeynos2/Nomsoe_Jusagta.lua:6", "content/quests/qey2hh1/Brother_Estle.lua:41"]}],
+   "fixes": [
+    {"text": "Jahnda, after line 36 (same change as for Blessed Oil).", "file": "content/quests/qeynos2/Priestess_Jahnda.lua",
+     "code": "\telseif(item_lib.check_turn_in(e.trade, {item1 = 13911})) then -- PrayerBeads\n\t\te.self:Say(\"Oh my word!! This is terrible news. This belongs to Hayle Mool. He has been captured by the Splitpaw Clan while in Karana. You must go to his aid. We cannot do so at this time. Here. Be sure to hand him this summons. I will need to speak with him.\");\n\t\te.other:SummonItem(18927); -- Temple Summons\n\t\te.other:Ding();"},
+    {"text": "Move the hand-in of lines 15-24 of southkarana/#Brother_Hayle.lua to paw/Brother_Hayle.pl; the Perl code is in the fix of Blessed Oil.", "file": "content/quests/paw/Brother_Hayle.pl"},
+    {"text": "Tyokan by day, Whysia by night: the SQL is in the fix of Blessed Oil."},
+    {"text": "Refuse the flask below amiable (line 6). The refusal text is not in our sources, so this one just stays silent.", "file": "content/quests/qeynos2/Nomsoe_Jusagta.lua",
+     "code": "elseif(e.message:findi(\"deliver a flask\") and e.other:GetFaction(e.self) <= 4) then"},
+    {"text": "The same at Estle (line 41); return_items gives the flask back.", "file": "content/quests/qey2hh1/Brother_Estle.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13910})) then"}]},
+
+  {"id": "repo:qey2hh1/Coron_Finisc", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["CROSS_ZONE:qrg"],
+   "summary": "Not a quest of its own: an older sketch of wiki:Gnoll_Paws with a misspelled name, in the wrong zone. The version that runs is qrg/Corun_Finisc.lua, so delete this file.",
+   "verified": [
+    "No npc_types row is called Coron_Finisc, so the file never loads",
+    "Its own header says 'gnoll paws in surefall'",
+    "Corun_Finisc (npc 3022) spawns in qrg: spawn2 6763",
+    "Corun takes Gnoll Paw 13700 for coin, exp and faction: qrg/Corun_Finisc.lua:29-36"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "The script's NPC doesn't exist, and it asks for paw 12169, 'Stump's Hand', which drops in Butcherblock and not from the gnoll in the bear caves.",
+     "cites": ["content/quests/qey2hh1/Coron_Finisc.pl:2", "content/quests/qey2hh1/Coron_Finisc.pl:20", "items:12169", "npc_types:3022", "content/quests/qrg/Corun_Finisc.lua:29"]}],
+   "fixes": [{"text": "Delete content/quests/qey2hh1/Coron_Finisc.pl."}]},
+
+  {"id": "wiki:Gindlin's_Poison", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos2", "CROSS_ZONE:qeynos"],
+   "summary": "Spider Venom can be had, but for the wrong ingredients: a snake sac and a quest-only brew, not two spider sacs and the brew that Crow sells. Gindlin also gives no lead to the quest.",
+   "verified": [
+    "Gindlin_Toxfodder (npc 12011) spawns: spawn2 7769, 50%",
+    "Snake Venom Sac 14017 + Crow's Special Brew 13901 + 20 gold -> Spider Venom 14015: line 14",
+    "13901 comes from Raz the Rat's pouch 17600 (5 gold), handed to Crow: qeynos2/Crow.lua:17",
+    "Crow (npc 2063) sells Crows Special Brew 13799: merchantlist 500071 slot 3",
+    "Spider Venom Sac 14018 drops from 136 spawning NPCs",
+    "Wrong items and coin come back: line 19"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Gindlin takes one Snake Venom Sac 14017. The wiki wants two Spider Venom Sacs 14018, which is also what the same poison takes in the mortar. He hands spider sacs back.",
+     "cites": ["content/quests/qey2hh1/Gindlin_Toxfodder.lua:7", "content/quests/qey2hh1/Gindlin_Toxfodder.lua:14", "items:14018", "tradeskill_recipe:2892", "wiki:Gindlin's_Poison"]},
+    {"category": "Script", "severity": "degrades", "text": "He asks for the brew made by Crow, but refuses the one that Crow sells (13799). He only takes the near-namesake 13901, the reward of the Tattered Pouch quest, and says nothing about it.",
+     "cites": ["content/quests/qey2hh1/Gindlin_Toxfodder.lua:14", "merchantlist:500071/3", "items:13799", "items:13901", "wiki:Crow"]},
+    {"category": "Script", "severity": "degrades", "text": "The hail only gets 'What do you want?', so nothing leads to the keyword 'poison'. The wiki's [death juice] is not understood.",
+     "cites": ["content/quests/qey2hh1/Gindlin_Toxfodder.lua:5-7", "wiki:Gindlin's_Poison"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Half the time the level 50 Renux Herkanor stands in his place until somebody kills her. The wiki knows her only in North Qeynos and Steamfont.",
+     "cites": ["spawnentry:11019/12011", "spawnentry:11019/12032", "wiki:Renux_Herkanor"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki shows experience for the hand-in; the script gives none.",
+     "cites": ["content/quests/qey2hh1/Gindlin_Toxfodder.lua:15-17", "wiki:Gindlin's_Poison"]}],
+   "fixes": [
+    {"text": "Use the wiki's dialogue (lines 3-9).", "file": "content/quests/qey2hh1/Gindlin_Toxfodder.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Enough with the formalities. I don't make it to these parts often and I only plan on being here a couple days. My time is precious. You must be a rogue in search of the [death juice].\");\n\telseif(e.message:findi(\"death juice\") or e.message:findi(\"poison\")) then\n\t\te.self:Say(\"Spider venom. You can't mix it yourself. If you want, I can do it. I'll need two spider venom sacs from the giant spiders. There should be some around these plains. I also demand a fee of 20 gold pieces, oh yeah!!.. I have been banished from Qeynos.. I also want a bottle of my favorite brew, Crow's special brew, purchased from Crow himself in North Qeynos.\");\n\tend\nend"},
+    {"text": "Take the right ingredients (line 14).", "file": "content/quests/qey2hh1/Gindlin_Toxfodder.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 14018,item2 = 14018,item3 = 13799,gold = 20})) then -- 2 Spider Venom Sacs, Crows Special Brew"}]},
+
+  {"id": "repo:qey2hh1/Guard_Gregor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: Gregor only offers a task. It does nothing, since the task isn't in the database and this client can't show tasks.",
+   "verified": [
+    "Guard_Gregor (npc 12116) spawns: spawn2 8011",
+    "He has no hand-in and gives no item",
+    "The wiki marks him as not classic, added in June 2002",
+    "Task 143 has no row in tasks or task_activities"],
+   "issues": [
+    {"category": "Server C++ / Client", "severity": "cosmetic", "text": "From level 20 to 30 he offers a [task] and says 'Excellent!', but task 143 doesn't exist and the Trilogy client has no task window.",
+     "cites": ["content/quests/qey2hh1/Guard_Gregor.lua:13-18", "tasks:143 absent", "wiki:Guard_Gregor"]}],
+   "fixes": [{"text": "Remove event_say (lines 12-23). The wiki dates the guard himself to June 2002, so he could go too."}]},
+
+  {"id": "wiki:Gathering_Grain", "status": "PARTIAL", "confidence": "MED", "tags": [],
+   "summary": "Henina's hand-in works, but the Sacks of Hay on the ground hang in the air, and the only other source is a level 37 farmhand.",
+   "verified": [
+    "Henina_Miller (npc 12026) spawns: spawn2 7778",
+    "Sack of Hay 13990 -> 100 exp, 4 copper, factions 345, 262, 341 and 280 better, as on the wiki: lines 16-24",
+    "Wrong items come back: line 26",
+    "Ground spawn 56: up to 2 sacks, every 300 s, over the Miller fields, which fits the wiki's spots",
+    "Tiny_Miller (npc 12109, L37) spawns: spawn2 8004; drops 13990 at 50% (lootdrop 10176)",
+    "Ground height from content/maps/base/qey2hh1.map at 300 random points of the sacks' area: -10 to 42, median 19",
+    "MED: whether a player can still pick up a sack from below was not established"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "degrades", "text": "All sacks spawn at a height of 46, and fix_z = 1 skips the server's height correction. The ground there lies between -10 and 42, so a sack hangs 4 to 56 units in the air, half of them more than 27.",
+     "cites": ["ground_spawns:56", "server/zone/object.cpp:133", "server/zone/object.cpp:1293-1303"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Cleet Miller has no script, so he never gathers and drops hay, and the animated scarecrows don't carry any.",
+     "cites": ["npc_types:12108", "loottable_entries:4694/18775", "loottable_entries:4694/18776", "wiki:Gathering_Grain"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Henina pays 4 copper; the wiki shows 1 gold, 5 silver and 4 copper.",
+     "cites": ["content/quests/qey2hh1/Henina_Miller.lua:24", "wiki:Gathering_Grain"]}],
+   "fixes": [
+    {"text": "Let the server put the sacks on the ground.", "sql": "UPDATE ground_spawns SET fix_z = 0 WHERE id = 56;"},
+    {"text": "Pay the wiki's amount (line 24).", "file": "content/quests/qey2hh1/Henina_Miller.lua", "code": "e.other:GiveCash(4,5,1,0);"}]},
+
+  {"id": "repo:qey2hh1/Hetina_Miller", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": [],
+   "summary": "Not a quest of its own: an unused older version of wiki:Gathering_Grain under a misspelled name. Henina_Miller.lua does the work, so delete this file.",
+   "verified": [
+    "No npc_types row is called Hetina_Miller, so the file never loads",
+    "It takes the same Sack of Hay 13990 as Henina_Miller.lua:16",
+    "Henina_Miller (npc 12026) spawns: spawn2 7778"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "The file's NPC doesn't exist. It would not pay either: quest::getcash is no function, and the faction lines are commented out.",
+     "cites": ["content/quests/qey2hh1/Hetina_Miller.pl:28", "content/quests/qey2hh1/Hetina_Miller.pl:32", "npc_types:12026"]}],
+   "fixes": [{"text": "Delete content/quests/qey2hh1/Hetina_Miller.pl."}]},
+
+  {"id": "repo:qey2hh1/Minda", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "Minda's step of wiki:Karana's_Blessing: she refuses the Full Chalice that Gehna sends her. She only gives the Empty Chalice for Pixie Dust, which nobody mentions.",
+   "verified": [
+    "Minda (npc 12084 and 12151) spawns: spawn2 7973",
+    "Gehna gives Full Chalice 12103: qeynos/Gehna_Solbenya.lua:8",
+    "Only Minda.lua takes 12105, Pixie Dust; no script takes 12103",
+    "Pixie Dust can be had: a_pixie_trickster drops it in gfaydark (npc 54022, spawn2 13712) and Innkeeper_Freegraze sells it in felwithea (npc 61050, merchantlist 61025)",
+    "Her reward, Empty Chalice 12104, is what Gehna wants back: Gehna_Solbenya.lua:16",
+    "Factions 345, 280, 262 and 341 better, as on the wiki",
+    "The whole quest is judged under wiki:Karana's_Blessing"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The hand-in checks for 12105 (Pixie Dust) instead of the Full Chalice 12103, so the chalice is handed back. Pixie Dust gets the Empty Chalice, but no text points to it.",
+     "cites": ["content/quests/qey2hh1/Minda.lua:22", "items:12105", "items:12103", "content/quests/qeynos/Gehna_Solbenya.lua:8"]},
+    {"category": "Script", "severity": "degrades", "text": "She has no answer to 'require Karana's blessings', the question that Gehna tells the player to ask.",
+     "cites": ["content/quests/qey2hh1/Minda.lua:4", "content/quests/qeynos/Gehna_Solbenya.lua:7", "wiki:Karana's_Blessing"]}],
+   "fixes": [
+    {"text": "Take the chalice (line 22).", "file": "content/quests/qey2hh1/Minda.lua", "code": "if(item_lib.check_turn_in(e.trade, {item1 = 12103})) then -- Full Chalice"},
+    {"text": "Add the answer after line 5. Text from the wiki.", "file": "content/quests/qey2hh1/Minda.lua",
+     "code": "elseif(e.message:findi(\"blessing\")) then\n\te.self:Say(\"Of the things I desire, I can think of nothing I wish for more than the blessings of Karana. By drinking from the temple chalice of a Karana cleric I can attain this.\");"}]},
+
+  {"id": "repo:qey2hh1/Misla_McMannus", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:halas", "CROSS_ZONE:everfrost"],
+   "summary": "Misla's step of wiki:Lion_Meat_Shipment_Quest: she gives away the quest's reward, Lion Delight, instead of the shipment. Einhorst hands out the shipment, so the quest itself can be done.",
+   "verified": [
+    "Misla_McMannus (npc 12094) spawns: spawn2 7988",
+    "'lion roast' gives Lion Delight 12221: line 4",
+    "Teria in Halas takes Lion Meat Shipment 13961, not 12221: halas/Teria_O-Danos.lua:18",
+    "Einhorst_McMannus (npc 12091, spawn2 7985) gives 13961: line 19",
+    "She has no trade event, so she keeps tradable items, and no-drop ones come back"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "She hands Lion Delight 12221 to anyone who says 'lion roast' and calls it the delivery for Halas. Teria doesn't take it, and it is Teria's reward and a hand-in of the Langseax Quest at Iceberg.",
+     "cites": ["content/quests/qey2hh1/Misla_McMannus.lua:2-4", "items:12221", "content/quests/halas/Teria_O-Danos.lua:18", "content/quests/everfrost/Iceberg.lua:28"]},
+    {"category": "Script", "severity": "degrades", "text": "Her real step is missing: no answer to a hail or to 'lion meat shipment'. Einhorst gives the shipment himself and doesn't send the player to her.",
+     "cites": ["content/quests/qey2hh1/Misla_McMannus.lua:1", "content/quests/qey2hh1/Einhorst_McMannus.lua:17-19", "wiki:Lion_Meat_Shipment_Quest"]}],
+   "fixes": [
+    {"text": "Give the shipment instead. Text from the wiki.", "file": "content/quests/qey2hh1/Misla_McMannus.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello. You look a mite scrawny. You should purchase some fishcakes. They will add muscle to your frame.\");\n\telseif(e.message:findi(\"lion meat\")) then\n\t\te.self:Say(\"Very well, then. Here you go. Be sure to deliver this to Teria O'Danos. She will be one of the first people you meet in Halas.\");\n\t\te.other:SummonItem(13961); -- Lion Meat Shipment\n\tend\nend"},
+    {"text": "Einhorst: send the player to Misla instead of giving the item (lines 18-19). Text from the wiki.", "file": "content/quests/qey2hh1/Einhorst_McMannus.lua",
+     "code": "e.self:Say(\"That would be splendid! Go to Misla and tell her you will deliver the [lion meat] to Halas. She will instruct you. Thank you, my friend.\");"}]},
+
+  {"id": "repo:qey2hh1/Mistrana_Two_Notes", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:qeynos"],
+   "summary": "The West Karana to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them.",
+   "verified": [
+    "Mistrana_Two_Notes (npc 12118) spawns: spawn2 8013",
+    "'deliver to qeynos' gives Bardic Letter (Qeynos) 18150: line 10",
+    "Tralyn_Marsinger (npc 1132) spawns: spawn2 15079",
+    "18150 -> up to 6 gold, 100 exp and five factions: Tralyn_Marsinger.lua:13-23; his '(18150 or 18151)' is just 18150 in Lua, the letter she gives",
+    "The whole quest is judged under wiki:Going_Postal"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "She asks 'Will you [deliver] mail to [Qeynos] for me?', but the natural answer, 'I will deliver mail to Qeynos', hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Qeynos' alone get no reply.",
+     "cites": ["content/quests/qey2hh1/Mistrana_Two_Notes.lua:4", "content/quests/qey2hh1/Mistrana_Two_Notes.lua:7", "content/quests/qey2hh1/Mistrana_Two_Notes.lua:8", "wiki:Going_Postal"]}],
+   "fixes": [
+    {"text": "Test for the delivery before 'mail': put this branch right after the hail branch and remove the old one on lines 8 to 10.", "file": "content/quests/qey2hh1/Mistrana_Two_Notes.lua",
+     "code": "elseif(e.message:findi(\"deliver\") or e.message:findi(\"qeynos\")) then\n\te.self:Say(\"Take this letter to Tralyn Marsinger in Qeynos.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18150);\nelseif(e.message:findi(\"mail\")) then"}]},
+
+  {"id": "repo:qey2hh1/Renux_Herkanor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Later era: the Grandmaster Assassin's Seal quest needs Make Poison 278, and a level 60 rogue stops at 250. It can't be started or finished here.",
+   "verified": [
+    "Renux_Herkanor (npc 12032) spawns: spawn2 7769, 50%",
+    "Both events need Make Poison 278; the cap for a rogue at level 60 is 250 in the server's skill table",
+    "Unfilled Box 17148 is in no recipe, and Grandmaster's Box 24072 has no source, so the hand-in can't be made",
+    "The wiki has no page for the seal, and none of her wiki quests use this script"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Nobody can reach the skill of 278, so everybody who talks to her hears 'Go away!'.",
+     "cites": ["content/quests/qey2hh1/Renux_Herkanor.pl:11", "content/quests/qey2hh1/Renux_Herkanor.pl:27", "backups/skill_caps-before-51-60-fix-2026-12-14_205548.sql:23185"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The combine of the box 17148 into 24072 has no recipe.",
+     "cites": ["items:17148", "items:24072"]},
+    {"category": "Script", "severity": "cosmetic", "text": "She keeps whatever anyone hands her, as only the skilled branch returns items.",
+     "cites": ["content/quests/qey2hh1/Renux_Herkanor.pl:43-45"]}],
+   "fixes": [
+    {"text": "Remove EVENT_SAY and EVENT_ITEM (lines 9-46) and keep the combat lines. Without EVENT_ITEM she still keeps tradable items, so return them.", "file": "content/quests/qey2hh1/Renux_Herkanor.pl",
+     "code": "sub EVENT_ITEM {\n  plugin::return_items(\\%itemcount);\n}"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "cosmetic", "text": "Chief_Dooga.pl is an unfinished quest (its header says so) for an NPC that isn't in the database. Its death line would fail too, as quest::echo lacks the colour. The file can go.",
+   "cites": ["content/quests/qey2hh1/Chief_Dooga.pl:1", "content/quests/qey2hh1/Chief_Dooga.pl:17"]}
+ ]}

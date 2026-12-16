@@ -1,0 +1,697 @@
+{
+ "zone": "qrg",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:The_Nitrates_and_the_Assassin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qey2hh1",
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "The flask, both druids and the black wood chip work, but Gerael keeps the note for Captain Tillin, so that step and the lead to Gash are lost.",
+   "verified": [
+    "Gerael_Woodone (npc 3034, spawn2 6785) gives Flask 13945, line 6",
+    "Linaya_Sowlin (npc 12088, spawn2 7977) takes it and spawns Draze_Slashyn 12181 near her house, line 35",
+    "Draze drops Tattered Cloth Note 18911 at 100%; Gerael takes it, line 21",
+    "Returned note 18912 has no source; Captain_Tillin.lua:73 waits for it",
+    "Gash_Flockwalker (npc 1138, spawn2 15085) spawns Raffel_Minnmorn 1179 on 'assassin', line 6",
+    "Raffel also stands there for good (spawn2 223978) and drops Black Wood Chip 12141 at 100%",
+    "Chip 12141 -> coin, exp, five factions: Gerael_Woodone.lua:31"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gerael tells the player to take the note to Captain Tillin but doesn't give it back. Note 18912 has no other source, so Tillin's hand-in with its coin, exp and factions can't be done.",
+     "cites": [
+      "content/quests/qrg/Gerael_Woodone.lua:21",
+      "content/quests/qeynos/Captain_Tillin.lua:73",
+      "items:18912"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Gash only reacts to 'assassin'. Gerael's own words are 'they are trying to kill him', and only Tillin's unreachable text says assassin, so Gash stays silent.",
+     "cites": [
+      "content/quests/qeynos/Gash_Flockwalker.lua:4",
+      "content/quests/qrg/Gerael_Woodone.lua:22"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Raffel has no EVENT_SAY: the talk about Gash and the 'special delivery' that makes him attack is missing. He can only be attacked outright.",
+     "cites": [
+      "content/quests/qeynos/Raffel_Minnmorn.lua:1",
+      "wiki:The_Nitrates_and_the_Assassin"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable or better; Gerael checks nothing.",
+     "cites": [
+      "content/quests/qrg/Gerael_Woodone.lua:4",
+      "wiki:The_Nitrates_and_the_Assassin"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Draze and Raffel also have permanent spawn points, though the quest spawns them. Draze's has x and y swapped against the script (-3400, -8000), far from all other spawns of the zone.",
+     "cites": [
+      "spawn2:45707",
+      "spawn2:223978",
+      "content/quests/qey2hh1/Linaya_Sowlin.lua:35"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The lines of Draze (his shout and his last words) and Gash's 'he dropped something' are missing.",
+     "cites": [
+      "content/quests/qey2hh1/Draze_Slashyn.lua:13",
+      "wiki:The_Nitrates_and_the_Assassin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the returned note in the 18911 branch, after line 22.",
+     "file": "content/quests/qrg/Gerael_Woodone.lua",
+     "code": "e.other:SummonItem(18912); -- Returned Contract On Gash"
+    },
+    {
+     "text": "Line 4: also react to Gerael's wording.",
+     "file": "content/quests/qeynos/Gash_Flockwalker.lua",
+     "code": "elseif(e.message:findi(\"assassin\") or e.message:findi(\"trying to kill\")) then"
+    },
+    {
+     "text": "Add the dialogue and the attack. Text from the wiki.",
+     "file": "content/quests/qeynos/Raffel_Minnmorn.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Hello, friend. I am visiting from the plains. I hope to make a FORTUNE here in Qeynos.\");\n\telseif(e.message:findi(\"gash\")) then\n\t\te.self:Say(\"Gash Flockwalker is a druid from Surefall Glade. I have a [special delivery] for him.\");\n\telseif(e.message:findi(\"special delivery\")) then\n\t\te.self:Say(\"I shall chop you down as your people chopped down the beauty of the forests!!\");\n\t\teq.attack(e.other:GetName());\n\tend\nend"
+    },
+    {
+     "text": "Line 4: hand out the flask only at amiable (4) or better. What he says below that is not on the wiki.",
+     "file": "content/quests/qrg/Gerael_Woodone.lua",
+     "code": "elseif(e.message:findi(\"deliver a flask\") and e.other:GetFaction(e.self) <= 4) then"
+    },
+    {
+     "text": "Once Gash's trigger is fixed, remove the two permanent spawn points.",
+     "sql": "DELETE FROM spawn2 WHERE id IN (45707, 223978);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gnasher's_Head",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "The head earns the Raw-hide Tunic, but Larsk returns the wrong note, so Captain Tillin never gives the Medal of Merit, and the Executioner doesn't exist.",
+   "verified": [
+    "Larsk_Juton (npc 3024, spawn2 6765): each keyword is in the text before it",
+    "Gnasher_Furgutt (npc 4181) spawns: spawn2 26158, 34%, shared with a killable gnoll and scout",
+    "He drops Gnoll Head 13309 and Tattered Note 18811, both 100%",
+    "Head 13309 -> Raw-hide Tunic 2140, coin, 1000 exp, four factions: Larsk_Juton.lua:22",
+    "Note 18811 -> 18811 again: Larsk_Juton.lua:42-44",
+    "Captain_Tillin.lua:61 gives Medal of Merit 13305 only for note 18815, which has no source",
+    "npc 1202 and grid 62 of zone 1 are not in the database"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Larsk gives the player the same note 18811 back instead of the new note 18815. Tillin only takes 18815, so the Medal of Merit and the rest of the story can't be reached.",
+     "cites": [
+      "content/quests/qrg/Larsk_Juton.lua:44",
+      "content/quests/qeynos/Captain_Tillin.lua:61",
+      "items:18815",
+      "items:13305"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "The Executioner (npc 1202) and her route, grid 62, don't exist, so Tillin's spawn does nothing and McNeal is never visited. Her script is there and waits for waypoints 14, 40 and 41.",
+     "cites": [
+      "content/quests/qeynos/Captain_Tillin.lua:72",
+      "content/quests/qeynos/Executioner.lua:8",
+      "npc_types:1202 absent"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The note hand-in to Larsk gives no faction and no coin; the wiki lists both. Since the note comes back, it can also be repeated for exp without end.",
+     "cites": [
+      "content/quests/qrg/Larsk_Juton.lua:42",
+      "wiki:Gnasher's_Head"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For note 18815 Tillin speaks the gnoll fang bounty text, and his lines about the executioner and Field Marshall Ralem are missing.",
+     "cites": [
+      "content/quests/qeynos/Captain_Tillin.lua:62",
+      "wiki:Gnasher's_Head"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lines 44-46: give note 18815, and the factions and coin of the head hand-in.",
+     "file": "content/quests/qrg/Larsk_Juton.lua",
+     "code": "e.other:SummonItem(18815);\ne.other:Ding();\ne.other:Faction(302,10,0);\ne.other:Faction(272,10,0);\ne.other:Faction(306,-30,0);\ne.other:Faction(262,10,0);\ne.other:AddEXP(200);\ne.other:GiveCash(math.random(10),math.random(10),math.random(10),0);"
+    },
+    {
+     "text": "Line 62: use the text from the wiki.",
+     "file": "content/quests/qeynos/Captain_Tillin.lua",
+     "code": "e.self:Say(\"I heard you were on your way. I have called for the state [executioner]. She should be on her way now. She will deal with our friend, McNeal Jocub. Thank you for your help, citizen.\");"
+    },
+    {
+     "text": "Create the Executioner: copy npc_types 1099 (McNeal_Jocub) to id 1202 with name Executioner, level 30, race 2 (Barbarian), gender 1, class 1, merchant_id 0, and Bronze Axe 5032 as her weapon. Race, level and axe are from the wiki; her hit points and damage are unknown."
+    },
+    {
+     "text": "Create her route. Only the start (Captain_Tillin.lua:72) and the two ends are known: Tillin at (-512, 37, 32) and McNeal at (-261, -244, 4). Record the points between in game, so that the 15th point is at Tillin and the 41st and 42nd at McNeal, or change the numbers in Executioner.lua.",
+     "sql": "INSERT INTO grid (id, zoneid, type, type2) VALUES (62, 1, 3, 0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Nesiff's_Statue",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos"
+   ],
+   "summary": "Works from the claim check to Vesteri's reward; Nesiff only says the wrong text.",
+   "verified": [
+    "Vesteri_Nomanoi (npc 3038, spawn2 6789) gives Claim Check 18012, line 6",
+    "Nesiff_Tallaherd (npc 1098, spawn2 15046) takes it for Wooden Statue 13864, lines 31-40",
+    "Statue 13864 -> 2 silver 10 copper, 250 exp, five factions: Vesteri_Nomanoi.lua:13",
+    "All ten faction hits have the wiki's direction; 343 is Surefall Protected Animals",
+    "The claim check's text exists: books 640",
+    "Both scripts return wrong items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the claim check Nesiff speaks the text of the defective arrows quest (a fouled shipment and an invoice for Weleth) instead of the statue line.",
+     "cites": [
+      "content/quests/qeynos/Nesiff_Tallaherd.lua:32",
+      "wiki:Nesiff's_Statue"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 32: use the text from the wiki.",
+     "file": "content/quests/qeynos/Nesiff_Tallaherd.lua",
+     "code": "e.self:Say(\"Oh. Vesteri sent you? Here you go. I hope Te'Anara likes it.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Merona's_Brother",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:qcat"
+   ],
+   "summary": "The trail from Merona to Ronn and back works, but she pays only coin: the Band of Tunare, the Ring of Pine and the other items are never given.",
+   "verified": [
+    "Merona_Castekin (npc 3023, spawn2 6764) and Sneed_Galliway (npc 2067, spawn2 15195) spawn; Sneed answers 'Ronn Castekin', line 9",
+    "Ronn_Castekin (npc 45137) spawns in qcat: spawn2 224062, 100%, grid 73",
+    "He drops Torn Parchment 18014 at 100%; its text is books 639",
+    "18014 -> coin, 1000 exp, four factions: Merona_Castekin.lua:12",
+    "Ronn's kill factions match the wiki (npc_faction 20128)",
+    "Band of Tunare 13184 and Ring of Pine 13185 exist but have no source"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Merona gives no item. The wiki lists a Band of Tunare, a Ring of Pine or a minor item (water, bandage, mead, ration, bread), and the band and ring have no other source.",
+     "cites": [
+      "content/quests/qrg/Merona_Castekin.lua:20",
+      "items:13184",
+      "items:13185",
+      "wiki:Merona's_Brother"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a random item before line 20. The list is from the wiki; the odds are not known.",
+     "file": "content/quests/qrg/Merona_Castekin.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(13184,13185,13006,13009,13008,13007,13015)); -- Band of Tunare, Ring of Pine, Water Flask, Bandages, Mead, Ration, Loaf of Bread"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gnoll_Paws",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Corun takes the paw and pays, but the gnoll in the bear caves he sends you after doesn't carry one; it only drops from a shaman in Blackburrow.",
+   "verified": [
+    "Corun_Finisc (npc 3022) spawns: spawn2 6763; gnolls -> reward leads to the paw",
+    "Gnoll Paw 13700 -> coin, 1500 exp, factions: Corun_Finisc.lua:28",
+    "The skulking gnoll is Gnoll_Poacher (npc 3046): spawn2 6795, 50%, path in the caves",
+    "His loottable 11673 has no paw",
+    "Paw 13700 drops only from the_gnoll_high_shaman (npc 17042), 22%, three spawn points in blackburrow",
+    "Lootdrop 87454 holds only item 13700"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Gnoll_Poacher in Surefall's caves doesn't drop the paw. The only source is the_gnoll_high_shaman in Blackburrow, while the wiki says only the Surefall gnoll's paw counts.",
+     "cites": [
+      "loottable_entries:11673/46692",
+      "npc_types:3046",
+      "lootdrop_entries:87454/13700",
+      "wiki:Gnoll_Paws"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in lowers Sabertooths of Blackburrow. The wiki has Surefall Protected Animals better and Unkempt Druids worse instead.",
+     "cites": [
+      "content/quests/qrg/Corun_Finisc.lua:33",
+      "faction_list:343",
+      "faction_list:324",
+      "wiki:Gnoll_Paws"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let the cave gnoll always drop the paw, with the existing lootdrop.",
+     "sql": "INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (11673, 87454, 1, 1, 1, 100);"
+    },
+    {
+     "text": "Optional: take the paw from the Blackburrow shaman, as the wiki says those don't count.",
+     "sql": "DELETE FROM loottable_entries WHERE loottable_id = 4305 AND lootdrop_id = 87454;"
+    },
+    {
+     "text": "Line 33: use the wiki's factions.",
+     "file": "content/quests/qrg/Corun_Finisc.lua",
+     "code": "e.other:Faction(343,10,0);\ne.other:Faction(324,-30,0);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Jagged_Pine_Crook_Staff",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg"
+   ],
+   "summary": "Both staff halves can be found and traded for the Jaggedpine Crook; the faction changes and the missing faction check differ from the wiki.",
+   "verified": [
+    "Corun_Finisc (npc 3022, spawn2 6763): destroy -> crook leads to the broken staff",
+    "a_gnoll_hunter (npc 4001) spawns in qeytoqrg: spawn2 227364, 100%, grid 103",
+    "Each kill drops one half, 13231 or 13232, 50% each (lootdrop 89415)",
+    "13231 + 13232 -> Jaggedpine Crook 13230, coin, 1500 exp: Corun_Finisc.lua:37-46",
+    "The crook's stats and classes match the wiki",
+    "Wrong items are returned: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in lowers Sabertooths of Blackburrow. The wiki has Surefall Protected Animals better and Unkempt Druids worse instead.",
+     "cites": [
+      "content/quests/qrg/Corun_Finisc.lua:43",
+      "faction_list:343",
+      "faction_list:324",
+      "wiki:Jagged_Pine_Crook_Staff"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable or better; the hand-in has no check.",
+     "cites": [
+      "content/quests/qrg/Corun_Finisc.lua:37",
+      "wiki:Jagged_Pine_Crook_Staff"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki calls the hunter an extremely rare spawn at two places; here one is always up.",
+     "cites": [
+      "spawn2:227364",
+      "wiki:A_Gnoll_Hunter"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 43: use the wiki's factions.",
+     "file": "content/quests/qrg/Corun_Finisc.lua",
+     "code": "e.other:Faction(343,10,0);\ne.other:Faction(324,-30,0);"
+    },
+    {
+     "text": "Line 37: ask for amiable (4) or better. Below that the halves come back on line 48.",
+     "file": "content/quests/qrg/Corun_Finisc.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13231,item2 = 13232})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Errin_Pinewhisper",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Later era: Pine Scout newbie armor and longsword for rangers. All of it works, but the wiki marks the NPC \"not classic\". Remove it.",
+   "verified": [
+    "Errin_Pinewhisper (npc 3041) spawns: spawn2 6792",
+    "Curing Kit 17125 and patterns 19555-19561 are given; recipes 8446-8452 match the text and give 20243-20249",
+    "Furs, pelts and whiskers drop in qeytoqrg, the ruined chain in blackburrow",
+    "Yollis_Jenkins (npc 4046, spawn2 8327, qeytoqrg) drops his head 19949 at 100%",
+    "19949 -> rusty sword 19950 -> recipe 8453 (forge) -> 20104",
+    "20104 + Gnoll Fang 13915 + snake skin 19945 -> Pine Scout Longsword 20263: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks Errin Pinewhisper \"not classic\" and notes that she was removed there. It has no page for the armor or the sword.",
+     "cites": [
+      "wiki:Errin_Pinewhisper",
+      "npc_types:3041"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Errin says Yollis fled to the Western Plains of Karana, but he stands in Qeynos Hills.",
+     "cites": [
+      "content/quests/qrg/Errin_Pinewhisper.lua:31",
+      "spawn2:8327"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script, and the NPC's spawn point with it.",
+     "file": "content/quests/qrg/Errin_Pinewhisper.lua",
+     "sql": "DELETE FROM spawn2 WHERE id = 6792;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Vengeance_for_Frenway",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Frenway rewards the hide only if the Bayle List is in the same hand-in; the hide alone, which is what he asks for, is handed back.",
+   "verified": [
+    "Frenway_Marthank (npc 3021, spawn2 6762): bad news, bayle list and mammoth all answer",
+    "Mammoth (npc 3050) spawns: spawn2 6796, 20%, shared with a killable level 6 Poacher",
+    "Mammoth drops Mammoth's Hide 13912 (88%) and Bayle List II 18809 (100%)",
+    "18809 + 13912 -> list back, 6 silver, 500 exp, four factions: Frenway_Marthank.lua:16",
+    "The four factions match the wiki",
+    "Wrong items are returned: line 27"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Frenway asks for the hide, and the wiki shows it handed in alone. The script wants hide and list together and returns the hide without a word about the list.",
+     "cites": [
+      "content/quests/qrg/Frenway_Marthank.lua:16",
+      "content/quests/qrg/Frenway_Marthank.lua:7",
+      "wiki:Vengeance_for_Frenway"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also has him take the list on its own, with an unknown answer and reward, and talk about Antonius Bayle. The script has neither.",
+     "cites": [
+      "content/quests/qrg/Frenway_Marthank.lua:4",
+      "wiki:Vengeance_for_Frenway"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He pays 6 silver; the wiki says 6 gold 6 silver.",
+     "cites": [
+      "content/quests/qrg/Frenway_Marthank.lua:25",
+      "wiki:Vengeance_for_Frenway"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lines 16-18: take the hide alone and drop the SummonItem. A list handed in with it comes back through return_items.",
+     "file": "content/quests/qrg/Frenway_Marthank.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13912})) then\n\te.self:Say(string.format(\"It is not right to feel satisfied at the sight of Mammoth's hide, but I do. Thank you, %s.\",e.other:GetName()));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Poacher's_Head_Quest_(Surefall_Glade)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:tox"
+   ],
+   "summary": "Both heads work: the gnoll's for the Rough Elm Recurve Bow, the poacher's for coin and the lead to Talym Shoontar.",
+   "verified": [
+    "Gillarian_Naelev (npc 3025) spawns: spawn2 6766; every keyword is in the text before it",
+    "Gnoll_Poacher (npc 3046, spawn2 6795, 50%) drops Gnoll Head 13813 at 100%",
+    "13813 -> bow 8803, exp, coin, four factions: line 16",
+    "a_poacher (npc 3044, same spawn) drops Poacher's Head 13825 at 100%, as do five poachers in tox (spawn2 7490)",
+    "13825 -> coin, exp, four factions: line 26",
+    "Factions match the wiki; wrong items are returned: line 36"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Both heads pay 2 silver; the wiki gives 7 gold for the gnoll and 4 gold for the poacher.",
+     "cites": [
+      "content/quests/qrg/Gillarian_Naelev.lua:25",
+      "content/quests/qrg/Gillarian_Naelev.lua:34",
+      "wiki:Poacher's_Head_Quest_(Surefall_Glade)"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:qrg/Gurrin_Nitestorm",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:jaggedpine",
+    "CROSS_ZONE:hateplane"
+   ],
+   "summary": "Later era: one step of the Silver Blade of Thunder quest, which starts and ends in Jaggedpine Forest. It can't be done here. Remove it.",
+   "verified": [
+    "Gurrin_Nitestorm (npc 3014) spawns: spawn2 6755",
+    "Line 16 wants Writ of Thunder 8908 and Silver Blade of Rot 8911 for Purified Silver Blade 8915",
+    "8908 comes only from jaggedpine/#Kaithys_Galestrider.pl:89",
+    "8911 drops only from #The_Deathrot_Knight (npc 76057), which never spawns"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: the writ comes from an NPC in Jaggedpine Forest, which the wiki marks \"not classic\" and for which this client has no files, and the blade has no working source.",
+     "cites": [
+      "content/quests/qrg/Gurrin_Nitestorm.lua:16",
+      "items:8908",
+      "items:8911",
+      "wiki:Jaggedpine_Forest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script; it only serves this quest. The NPC's talk about the Jaggedpine goes with it.",
+     "file": "content/quests/qrg/Gurrin_Nitestorm.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Protectors_of_the_Pine",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Rangers who start in Surefall Glade get the note, and Hager trades it for the guild tunic.",
+   "verified": [
+    "Tattered Note 18709 is a starting item of human and half-elf rangers in qrg: starting_items 46",
+    "Its text exists: books 660",
+    "Hager_Sureshot (npc 3032) spawns: spawn2 6783",
+    "His proximity message points to the note: Hager_Sureshot.lua:8",
+    "18709 -> Mud Stained Tunic* 13509, 100 exp, four factions: line 33",
+    "Factions match the wiki; wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The quest page names the Dried Grass Tunic* as reward, but the wiki's item pages give that to druids and the Mud Stained Tunic* to rangers, as the script does.",
+     "cites": [
+      "content/quests/qrg/Hager_Sureshot.lua:35",
+      "items:13509",
+      "wiki:Guild_Summons_-_Protectors_of_the_Pine"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Talym_Shoontar's_Head",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:qeytoqrg",
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "The bounty works and pays the Tailored Quiver, but killing Talym in the Surefall tunnels changes the wrong factions.",
+   "verified": [
+    "Hager_Sureshot (npc 3032, spawn2 6783): all five keywords lead to each other",
+    "Talym_Shoontar spawns in qrg (npc 3047, spawn2 26156), qeytoqrg (4157, spawn2 8359), freporte (10182, spawn2 6850) and as npc 1166 in qeynos and kaladimb",
+    "Barbarian Head 13913: 100% from 4157, 44% from the others",
+    "13913 -> Tailored Quiver 17804, coin, 1000 exp, four factions: line 42",
+    "The quiver has 22% weight reduction, as on the wiki",
+    "Wrong items are returned: line 53"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The Talym in the tunnels (npc 3047) has the faction set of the Qeynos guards: his death lowers Antonius Bayle and Merchants of Qeynos. The wiki has Karana Residents, Knights of Thunder and Priests of Life worse, as the Talyms in Qeynos Hills and Freeport have.",
+     "cites": [
+      "npc_types:3047",
+      "npc_faction:19480",
+      "npc_faction:17695",
+      "wiki:Talym_Shoontar's_Head"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give him the same faction set as the Talym in Qeynos Hills.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 17695 WHERE id = 3047;"
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Jhaya_Wyndrunner",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:jaggedpine",
+    "CROSS_ZONE:permafrost",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Later era: two steps of the druid Armor of the Pine, whose quest givers and materials are in Jaggedpine Forest. Neither can be done here. Remove it.",
+   "verified": [
+    "Jhaya_Wyndrunner (npc 3015) spawns: spawn2 6756",
+    "8763 + 8762 -> Jade Studded Rawhide Tunic 8761: line 36",
+    "8763 needs Potameid hair 8768 and panther hide 8764, which can't be had",
+    "8884 + 8885 -> Shadowjade Circlet 8883: line 45",
+    "8884 needs Shadowjade Moss 8792 and Fern Leaves 8878, which have no source",
+    "The results go to Nolan and Cheyloh Greenwood, who stand only in jaggedpine"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: the materials and the NPCs that take the results belong to Jaggedpine Forest, which the wiki marks \"not classic\" and for which this client has no files.",
+     "cites": [
+      "content/quests/qrg/Jhaya_Wyndrunner.lua:36",
+      "content/quests/qrg/Jhaya_Wyndrunner.lua:45",
+      "items:8763",
+      "items:8884",
+      "wiki:Jaggedpine_Forest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She asks for Shadowjade Vines, but the recipe uses Shadowjade Fern Leaves.",
+     "cites": [
+      "content/quests/qrg/Jhaya_Wyndrunner.lua:27",
+      "tradeskill_recipe:9784"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script; it only serves this armor.",
+     "file": "content/quests/qrg/Jhaya_Wyndrunner.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Blackburrow_Brewers",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:blackburrow"
+   ],
+   "summary": "Works: Larsk names the task after Gnasher's head, and three casks in one hand-in earn the Cloak of Jaggedpine.",
+   "verified": [
+    "Larsk_Juton (npc 3024) spawns: spawn2 6765",
+    "The trigger text comes with the head hand-in (line 23) and is answered on line 12",
+    "a_gnoll_brewer (npc 17036) and Master_Brewer (npc 17049): spawn2 12592 in blackburrow, 33% each, shared with a killable shaman",
+    "Blackburrow Cask 17970 is not lore: 88% from the brewer, 22% from the Master Brewer",
+    "3x 17970 -> Cloak of Jaggedpine 2915, coin, 1000 exp, four factions: line 32",
+    "The cloak's stats and classes match the wiki",
+    "Fewer casks come back: line 48"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has the Master Brewer carry two casks and a spawn every 22 minutes; here he has one at 22% and the spot refills in 10 minutes.",
+     "cites": [
+      "loottable_entries:6447/25788",
+      "spawn2:12592",
+      "wiki:Blackburrow_Brewers"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Grid",
+   "severity": "cosmetic",
+   "text": "Bren Treeclimber's script waits for waypoints 216, 258 and 259, but his grid 16 ends at 130 (131 points). He starts running at the last one and never walks again, and his scene with the bear never plays.",
+   "cites": [
+    "content/quests/qrg/Bren_Treeclimber.lua:14",
+    "grid:16/3"
+   ]
+  }
+ ]
+}

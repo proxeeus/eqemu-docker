@@ -1,0 +1,102 @@
+{"zone": "lakerathe", "part": 1,
+ "quests": [
+  {"id": "wiki:Magician_Epic_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["EPIC", "CROSS_ZONE:commons", "CROSS_ZONE:butcher", "CROSS_ZONE:najena", "CROSS_ZONE:skyfire", "CROSS_ZONE:firiona", "CROSS_ZONE:cauldron", "CROSS_ZONE:airplane", "CROSS_ZONE:soltemple", "CROSS_ZONE:kithicor", "CROSS_ZONE:unrest", "CROSS_ZONE:gukbottom", "CROSS_ZONE:mistmoore", "CROSS_ZONE:soldunga", "CROSS_ZONE:kaesora", "CROSS_ZONE:lfaydark", "CROSS_ZONE:citymist", "CROSS_ZONE:burningwood", "CROSS_ZONE:kedge", "CROSS_ZONE:hateplane", "CROSS_ZONE:overthere", "CROSS_ZONE:eastkarana", "CROSS_ZONE:hole", "CROSS_ZONE:southkarana"],
+   "summary": "The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, who makes the Broom and the Shovel, keeps any wrong hand-in.",
+   "verified": [
+    "Pages 28000/28001/28002 -> Words of Magi`kot 28003 (commons/Jahsohn_Aksot.pl:31); powers 28036-28039 -> 28031 (butcher/Walnan.lua:18); pages 28027-28030 -> 28004 (najena/Akksstaff.lua:14)",
+    "28003 + 28004 + 28031 -> Power of the Orb 18958 (lakerathe/Rykas.pl:24); its text PowerElement is in books",
+    "Fire: 18958 + 28007 + 10376 + 28008 -> 28009 (skyfire/Jennus_Lyklobar.pl:19). Neh`Ashiir (90184) comes from 10% of black reaver kills (citymist/a_black_reaver.lua:17)",
+    "Earth: 11567 + 28042 + 6360 + 6361 -> 28032 (firiona/Tiblner_Milnik.pl:20); Broom and Shovel from soltemple/Vira.pl:41 and 51, all eight components drop or are sold",
+    "Water: 11569 + 28040 + 28041 -> 28006 (cauldron/Jinalis_Andir.pl:17)",
+    "Wind: 20764 + 28043 + 2463 -> 28033 (airplane/Kihun_Solstin.lua:14); Quillmane (14139) comes from 11% of kills of npc 14153 and 14154, which spawn at spawn2 42732 and 42733",
+    "Master of Elements (71040) spawns on the Wind hand-in or on 'see the master'; four elements -> scroll 19436, spell 1944 (MAG 46) summons 28034",
+    "The enraged dread wolf is up from 21:00 to 7:00: kithicor condition 2, spawn_events 33 and 34"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Vira has EVENT_ITEM but never calls return_items, so a wrong or incomplete hand-in for the Broom or the Shovel is lost, gems included.", "cites": ["content/quests/soltemple/Vira.pl:38", "content/quests/soltemple/Vira.pl:84"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The epic page asks for good Temple of Solusek Ro faction at Vira. Her script has no check and she has no primary faction. The Broom and Shovel pages name no requirement either.", "cites": ["content/quests/soltemple/Vira.pl:41", "npc_faction:12084", "wiki:Magician_Epic_Quest", "wiki:Shovel_Of_Ponz_Quest"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Walnan says 'are you not forgetting something' three times and Jahsohn 'Have you forgotten something' twice on a correct hand-in. The wiki has no such lines and nothing is missing.", "cites": ["content/quests/butcher/Walnan.lua:19", "content/quests/commons/Jahsohn_Aksot.pl:32"]},
+    {"category": "Script", "severity": "cosmetic", "text": "'See the master' uses spawn2, so each repeat adds another Master of Elements for three minutes.", "cites": ["content/quests/airplane/Kihun_Solstin.lua:8", "content/quests/airplane/Kihun_Solstin.lua:19"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Akksstaff respawns after 10 minutes; the wiki has a rumour of 4 to 5 days.", "cites": ["spawn2:12849", "wiki:Magician_Epic_Quest"]}],
+   "fixes": [
+    {"text": "Return unused items at the end of Vira's EVENT_ITEM, after line 83.", "file": "content/quests/soltemple/Vira.pl", "code": "  plugin::return_items(\\%itemcount);"},
+    {"text": "Optional: spawn only one Master of Elements, on lines 8 and 19.", "file": "content/quests/airplane/Kihun_Solstin.lua", "code": "eq.unique_spawn(71040,0,0,604.5,1346.3,-766,0);"}]},
+
+  {"id": "wiki:Cleric_Epic_Quest", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["EPIC", "CROSS_ZONE:timorous", "CROSS_ZONE:soltemple", "CROSS_ZONE:soldunga", "CROSS_ZONE:burningwood", "CROSS_ZONE:chardok", "CROSS_ZONE:soldungb"],
+   "summary": "Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is switched off by the first pearl, so the next cleric waits for a zone restart.",
+   "verified": [
+    "Crown 28044 -> Shmendrik (51012) spawns Natasha (51138); the signal chain 99 to 499 makes her attack him, and his death signals 599, which spawns a spirit of flame (51145, drops 28046 at 100%)",
+    "28046 -> shell 28047 (lakerathe/51138.pl:15) -> Omat (96033) gives statue 28051 -> a seeker (80002) becomes a plasmatic priest (80042), who always drops robe 1299",
+    "A seeker also uses quest::depop, but soltemple condition 1 has onchange 2 (repop) and toggles at 7:00 and 21:00, so he returns the next game morning (server/zone/spawn2.cpp:622)",
+    "Robe -> Orb of Frozen Water 28049 and Natasha (96080) for 300 s; ring 28018 -> shell 28056 -> Naxot (87002) gives message 28052 and spawns Ixiblat Fer (87151, always drops 28017)",
+    "28017 + scroll 18170 (Overking Bathezid 103056, 100%) -> Orb of Clear Water 28048 and Natasha again; 28052 -> pearl 28054 (timorous/96080.pl:14)",
+    "28054 -> Zordak 32084 -> on death Zordakalicus 32085 (soldungb/#Zordak_Ragefire.lua:2), heart 28019 at 100% -> Orb of Vapor 28050 and Jhassad (96074)",
+    "Three orbs -> 28023 and the Avatar of Water (96086, timorous grid 21) -> Water Sprinkler 5532, click spell 1524"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "After taking the pearl Zordak leaves with quest::depop(), which turns off the timer of spawn2 223888. He comes back only after the zone has shut down, not after his 24 hours.", "cites": ["content/quests/soldungb/Zordak_Ragefire.pl:16", "spawn2:223888", "server/zone/spawn2.cpp:357"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Natasha in Lake Rathetear has no despawn timer. She stays until she gets the Damaged Goblin Crown; the wiki has her leave after 5 minutes.", "cites": ["content/quests/lakerathe/51138.pl:3", "wiki:Natasha_Whitewater"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Shmendrik spawns the spirit only through Natasha, so the wiki's other order (kill him before giving the crown) yields no spirit here.", "cites": ["content/quests/lakerathe/Shmendrik_Lavawalker.pl:6", "content/quests/lakerathe/51138.pl:33", "wiki:Cleric_Epic_Quest"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Naxot Deepwater is up all day; the wiki has her only from 6 PM to 6 AM. Shmendrik respawns in 10 minutes instead of 3 hours.", "cites": ["spawn2:15854", "spawn2:11616", "wiki:Cleric_Epic_Quest"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Two Natasha_Whitewater.pl files never run, because the scripts named by npc id come first.", "cites": ["content/quests/lakerathe/Natasha_Whitewater.pl:1", "content/quests/timorous/Natasha_Whitewater.pl:1"]}],
+   "fixes": [
+    {"text": "Keep the respawn timer of Zordak's spawn point: replace line 16.", "file": "content/quests/soldungb/Zordak_Ragefire.pl", "code": "\tquest::depop_withtimer();"},
+    {"text": "Optional: let Natasha leave after 5 minutes (time from the wiki). Add the timer to EVENT_SPAWN and this handler.", "file": "content/quests/lakerathe/51138.pl", "code": "# in EVENT_SPAWN:\n  quest::settimer(\"leave\",300);\n\nsub EVENT_TIMER {\n  if ($timer eq \"leave\" && !$npc->IsEngaged()) {\n    quest::stoptimer(\"leave\");\n    quest::depop();\n  }\n}"}]},
+
+  {"id": "repo:lakerathe/#Egonis", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Pre-quest of the Necromancer Epic 1.5, after this client; it can't start because Egonis isn't in the database.",
+   "verified": ["The file header says Necromancer Epic 1.5 (pre); the chain goes on to the Plane of Knowledge (lakerathe/Kazen_Fecae.pl:83)",
+    "No npc_types row is called Egonis, and Contract of Sale 15523 has no source"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Egonis, Ronaiar Skullmoore and Worboli don't exist in the database, and nothing gives the Contract of Sale. Safe to remove with the scripts of those two.", "cites": ["content/quests/lakerathe/#Egonis.pl:2", "items:15523", "content/quests/lakerathe/#Worboli.pl:2"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The script means Ronaiar Skullmoore by npc 51155, but that id is a bone golem of the 1.0 epic here. If Egonis were added, the wrong NPC would appear.", "cites": ["content/quests/lakerathe/#Egonis.pl:20", "npc_types:51155"]}],
+   "fixes": []},
+
+  {"id": "repo:lakerathe/#Guja_Master_Therik", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Froglok warrior quest of a later era that can't be finished; Therik himself stands in the lake with a race this client doesn't know.",
+   "verified": ["Guja Token 63091 and Notched Gukta Token 63098 are for Froglok warriors only; the Froglok race id 330 is above the client's last race name, 213",
+    "Therik (51094) spawns at spawn2 11728; the quest giver Sugal the Fist (46052) never spawns"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Gnoll Tongue 63100 has no source, the Eye of the Lurker 63102 and the beast 51171 don't exist, and the Guja Token can't be had.", "cites": ["content/quests/lakerathe/#Guja_Master_Therik.pl:22", "content/quests/lakerathe/#Guja_Master_Therik.pl:32", "items:63102 absent", "npc_types:51171 absent"]},
+    {"category": "Script", "severity": "cosmetic", "text": "EVENT_ITEM has no return_items, so he keeps whatever he is given.", "cites": ["content/quests/lakerathe/#Guja_Master_Therik.pl:18"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "He still spawns, as a level 61 NPC of race 330. Remove his spawn point and the script.", "cites": ["spawn2:11728", "npc_types:51094"]}],
+   "fixes": [{"text": "Remove the later-era NPC from the lake.", "sql": "DELETE FROM spawn2 WHERE id = 11728 AND zone = 'lakerathe';"}]},
+
+  {"id": "wiki:Totemic_Armor_Quests", "status": "COMPLETE", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:southkarana", "CROSS_ZONE:kedge", "CROSS_ZONE:oot", "CROSS_ZONE:rathemtn", "CROSS_ZONE:everfrost", "CROSS_ZONE:cazicthule", "CROSS_ZONE:permafrost", "CROSS_ZONE:unrest", "CROSS_ZONE:lfaydark", "CROSS_ZONE:najena", "CROSS_ZONE:northkarana", "CROSS_ZONE:cauldron"],
+   "summary": "All eight pieces can be made; every component has a working source and wrong items come back.",
+   "verified": [
+    "Vrynn (51059, spawn2 11689): boots 4941, gauntlets 4942, vambraces 4943, greaves 4944 (lakerathe/Vrynn.pl:23-42)",
+    "Kyralynn (51058, spawn2 11688): bracers 4945, breastplate 4946, helm 4947, cloak 4948 (lakerathe/Kyralynn.pl:26-45)",
+    "Dufrenite 10073 is sold by 20 merchants that spawn; Grud, Punga and Trug make 19050, 19051 and 19052",
+    "The medium banded pieces 3053 to 3064 have smithing recipes; the molds and sheet metal are sold (npc 4065, 10087)",
+    "All 16 monster parts drop from NPCs that spawn, in the zones the wiki names",
+    "Stats of the eight rewards match the wiki item pages"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says the wrong NPC or dufrenite state costs you the items. Here both NPCs return them.", "cites": ["content/quests/lakerathe/Kyralynn.pl:46", "content/quests/lakerathe/Vrynn.pl:43", "wiki:Totemic_Armor_Quests"]}],
+   "fixes": []},
+
+  {"id": "repo:lakerathe/Kazen_Fecae", "status": "COMPLETE", "confidence": "HIGH", "tags": ["EPIC", "CROSS_ZONE:timorous", "CROSS_ZONE:freporte"],
+   "summary": "Steps of wiki:Necromancer_Epic_Quest: the head and the reagent box hand-ins work; two further hand-ins belong to the Epic 1.5 and can't be reached.",
+   "verified": [
+    "Kazen (51048) spawns at spawn2 11669; unused items are returned (line 86)",
+    "Head of Sir Edwin Motte 20641 (100% from npc 10205 in freporte and 4077 in qeytoqrg) -> Symbol of the Apprentice 20642, line 45",
+    "Prepared Reagent Box 20653 (timorous/Drendico_Metalbones.pl:17, all four components have a source) -> Tome of Instruction 18087, line 55; its text LRAbook1 is in books"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Lines 67 to 85 are Epic 1.5 steps that send players to the Plane of Knowledge. Piece of the Staff 20612 and Biddliss's Research Tools 21799 have no source, and npc_types.qglobal is 0. Can be removed.", "cites": ["content/quests/lakerathe/Kazen_Fecae.pl:67", "content/quests/lakerathe/Kazen_Fecae.pl:79", "items:20612", "items:21799", "npc_types:51048"]}],
+   "fixes": []},
+
+  {"id": "repo:lakerathe/Kimm_McShannel", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Step of the Shaman Epic 1.5, after this client; it can't run because Kimm McShannel isn't in the database.",
+   "verified": ["The script runs on the global shaman_epic and sends players to Kuua, a zone of a later expansion (line 21)",
+    "No npc_types row is called Kimm_McShannel; the Elder Spirit (8115) who starts the chain never spawns",
+    "Bangle 57088 and Diffusing Agent 57560 can't be obtained"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Kimm McShannel and npc 51160 don't exist, and the items of the second half have no working source. Remove the script.", "cites": ["content/quests/lakerathe/Kimm_McShannel.pl:10", "npc_types:51160 absent", "items:57088", "items:57560"]}],
+   "fixes": []}
+ ],
+ "zone_issues": [
+  {"category": "NPC/Spawn", "severity": "degrades", "text": "An Ancient Megalodon (level 70, 487415 HP, hits up to 2180, kill on sight) is always up in the lake and returns after 20 minutes. Its only quest drop is the Lustrous Seaweed of the Shaman Epic 1.5, so it belongs to a later era and kills players of this one. Remove spawn2 223345.", "cites": ["spawn2:223345", "npc_types:51152", "items:52926", "content/quests/lakerathe/Kimm_McShannel.pl:41"]},
+  {"category": "Script", "severity": "blocks", "text": "A royal fish turns into npc 51176, which doesn't exist, and no NPC is called Princess Lenya Thex. That step of wiki:Princess_Lenya_(Quest) can't be done.", "cites": ["content/quests/lakerathe/a_royal_fish.pl:10", "npc_types:51176 absent", "content/quests/lakerathe/Princess_Lenya_Thex.pl:1"]},
+  {"category": "Script", "severity": "degrades", "text": "Deep (monk epic) calls quest::return_items, which doesn't exist, so wrong items given to her are lost. It must be plugin::return_items.", "cites": ["content/quests/lakerathe/Deep.pl:18"]}
+ ]}

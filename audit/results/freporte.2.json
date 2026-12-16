@@ -1,0 +1,531 @@
+{
+ "zone": "freporte",
+ "part": 2,
+ "quests": [
+  {
+   "id": "repo:freporte/Gartrog_Smitehammer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: trades the warrior epic for an augmentable copy that this client never sees. A warrior who accepts loses the epic. Remove it.",
+   "verified": [
+    "Gartrog_Smitehammer (npc 10041) spawns: spawn2 6896",
+    "17859 + 10908 -> 66175 + 17869, Gartrog_Smitehammer.lua:12-15",
+    "Era: the text is about weapon augmentations, and reward 66175 is above 65535",
+    "New scabbard 17869 has no recipe; the old one, 17859, has recipes 8455, 8456 and 8670"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "A trap for warriors: he takes the Jagged Blade of War and the Red Scabbard and gives a sword the client can't show. The new scabbard has no recipes, so the weapon forms can't be swapped either.",
+     "cites": [
+      "content/quests/freporte/Gartrog_Smitehammer.lua:12",
+      "content/quests/freporte/Gartrog_Smitehammer.lua:14",
+      "items:66175",
+      "items:17869"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script, so he no longer asks for or takes the epic. No-drop items then come back to the player.",
+     "file": "content/quests/freporte/Gartrog_Smitehammer.lua"
+    },
+    {
+     "text": "Or take the NPC out of the world.",
+     "sql": "DELETE FROM spawn2 WHERE id = 6896;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Frikniller_Family",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "Works: letter to Falia, necklace back to Gren, then coin, experience and the five faction gains.",
+   "verified": [
+    "Gren_Frikniller (npc 10122) spawns: spawn2 6976; Falia_Frikniller (npc 8103): spawn2 13452 in freportn",
+    "'sister' -> Letter to Falia 18925, Gren_Frikniller.lua:4-6",
+    "18925 -> Broken Heirloom Necklace 13159 + 500 exp, Falia_Frikniller.lua:10-14",
+    "13159 -> factions 336, 229, 329, 230, 330 up, 200 exp, 1 silver 6 copper, Gren_Frikniller.lua:17-26",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The five factions rise by 1 each; the wiki says 10.",
+     "cites": [
+      "content/quests/freporte/Gren_Frikniller.lua:20",
+      "wiki:The_Frikniller_Family"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki says dubious works and lower may not. The script has no check, but Falia attacks players who are threatening or scowls (level 23, primary faction 292).",
+     "cites": [
+      "content/quests/freportn/Falia_Frikniller.lua:10",
+      "server/zone/aggro.cpp:331",
+      "npc_types:8103"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Groflah_Steadirt's_Death",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportn",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Netuk takes the flier and pays, but Groflah has no loot at all, so killing him never gives it; the flier can only be had from Guard Alayle, through the Knights of Truth.",
+   "verified": [
+    "Netuk_Phenzon (npc 10101) spawns: spawn2 6956; 'mission' gives the task, Netuk_Phenzon.lua:4",
+    "Groflah spawns in freporte at night, 21 to 7 (npc 10204, spawn2 225049, spawn event 42) and in freportn by day (npc 8001, spawn2 13349)",
+    "Both have loottable 0, and no lootdrop holds flier 18818",
+    "18818 -> Siphon Strength 15343, 6 gold 12 silver, 500 exp, factions 271 and 296 up, 281 down, Netuk_Phenzon.lua:12-20",
+    "18818 can be had from Guard_Alayle.lua:12 (npc 9026, 9135, 9141, spawn2 13525) for the letter 18817 from Kalatrina_Plossen.lua:9-11 (npc 8076, spawn2 13425; Knights of Truth, amiable or better). A human paladin of Mithaniel Marr starts at 150 there, which is amiable; others can raise it with Tumpy Tonics, freporte/Groflah_Steadirt.lua:31-40. Netuk's hand-in has no gate"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The Tattered Flier isn't on Groflah. Neither version has a loot table. The no-drop flier only comes from Guard Alayle in the Knights of Truth's Soulfire errand, which needs amiable faction with the side this quest works against, and nothing in this quest points there. So the quest can be finished, but not in the way Netuk asks.",
+     "cites": [
+      "npc_types:10204",
+      "npc_types:8001",
+      "items:18818",
+      "content/quests/freportw/Guard_Alayle.lua:12",
+      "content/quests/freportn/Kalatrina_Plossen.lua:10"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Netuk says Groflah visits a bar in the early evening; the wiki text names his shop. The reward also has 12 silver more than the wiki.",
+     "cites": [
+      "content/quests/freporte/Netuk_Phenzon.lua:5",
+      "content/quests/freporte/Netuk_Phenzon.lua:20",
+      "wiki:Groflah_Steadirt's_Death"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the bar version of Groflah the flier as certain loot. The wiki names that version for this quest. It also lists Dwarven Blood (22516) as his loot, without a rate.",
+     "sql": "INSERT INTO loottable (name, mincash, maxcash, avgcoin, done) VALUES ('Groflah_Steadirt_freporte', 0, 0, 0, 0);\nSET @lt = LAST_INSERT_ID();\nINSERT INTO lootdrop (name) VALUES ('Groflah_Steadirt_flier');\nSET @ld = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100);\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 18818, 1, 0, 100);\nUPDATE npc_types SET loottable_id = @lt WHERE id = 10204;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tonics_for_Groflah",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:kaladima"
+   ],
+   "summary": "Groflah takes one to four tonics and gives faction and experience, but never the coin.",
+   "verified": [
+    "Groflah_Steadirt (npc 10204) spawns at night, 21 to 7: spawn2 225049, spawn event 42",
+    "Tumpy Tonic 12114: recipe 1312 in a brew barrel, or Tumpy_Irontoe.pl:11 in kaladima (npc 60011 spawns)",
+    "Kiola Nut 13340 is sold by Cleonae_Kalen (npcs 69075 and 69110) in oot",
+    "12114 x1 to x4 -> factions 229, 336, 281, 291 up, 15 exp each, Groflah_Steadirt.lua:21-41",
+    "Wrong items are returned, line 44"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No money is given. The wiki reward is 1 to 3 gold per hand-in.",
+     "cites": [
+      "content/quests/freporte/Groflah_Steadirt.lua:33",
+      "wiki:Tonics_for_Groflah"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He greets with [celebration] but has no answer to it. His tonic replies also differ from the wiki, and he doesn't walk off to the docks after drinking.",
+     "cites": [
+      "content/quests/freporte/Groflah_Steadirt.lua:3",
+      "content/quests/freporte/Groflah_Steadirt.lua:8",
+      "wiki:Tonics_for_Groflah"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Pay 1 to 3 gold per tonic (amount from the wiki), after the AddEXP call in the loop.",
+     "file": "content/quests/freporte/Groflah_Steadirt.lua",
+     "code": "e.other:GiveCash(0, 0, math.random(1, 3), 0);"
+    },
+    {
+     "text": "Answer [celebration] (text from the wiki).",
+     "file": "content/quests/freporte/Groflah_Steadirt.lua",
+     "code": "elseif(e.message:findi(\"celebration\")) then\n\te.self:Say(\"The Freeport Militia now has a bar to themselves. Lucky it is not this one. Ah.. I tell you, I just don't feel up to much right now. I have had so much grog my great grandma could best me!\");"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Guard_Bribbely",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: the middle step of Jasmine Yiur's lost mail, about Broken Skull Rock and the Crypt of Nadox. It only gives text. Remove it.",
+   "verified": [
+    "Guard_Bribbely (npc 10039) spawns: spawn2 6894",
+    "Note 55003 from Jasmine_Yiur.lua:8 -> directions to the Crypt of Nadox, Guard_Bribbely.lua:10-11",
+    "Era: nadox (zone 227) has expansion 5 in the zone table and isn't in this client's world",
+    "Wrong items are returned, line 13"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He sends players to a zone this client doesn't have.",
+     "cites": [
+      "content/quests/freporte/Guard_Bribbely.lua:11",
+      "zone:227"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete event_say and event_trade (lines 1 to 14). Keep the combat, death and slay lines.",
+     "file": "content/quests/freporte/Guard_Bribbely.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Gunex_Eklar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Dismal Knight armor errand and the Dismal Rage Long Sword for human shadowknights: works to the finished sword, and the wiki has no page for it.",
+   "verified": [
+    "MED: the era isn't proven. The wiki doesn't mention this set, and calls a similar Ak'Anon newbie set (Tilkzog Mournunder) not classic",
+    "Gunex_Eklar (npc 10099) spawns: spawn2 6954; his text leads to 'path of rage' and 'important task'",
+    "Note 19845 -> Mail Assembly Kit 17124, Quan_Nektogo.lua:38 (npc 10125, spawn2 6979); recipes 10067-10073 match Quan's instructions",
+    "Raenna_Griff (npc 9118, spawn2 13632 in freportw) drops head 19934 at 100%",
+    "19934 -> Dull Dismal Long Sword 19923, 1000 exp, factions 271 and 296 up, 281 down, Gunex_Eklar.pl:24-33",
+    "Forge recipe 10074: 19923 + Sharpening Stone 12056 -> 19928, no fail",
+    "19928 + Giant Rattlesnake Skin 19852 -> sword 19940 (SHD, human), Quan_Nektogo.lua:33"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page of Gunex lists no quest.",
+     "cites": [
+      "wiki:Gunex_Eklar"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dismal_Rage_Enchanter",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives a robe, the three faction changes and experience.",
+   "verified": [
+    "Note 18856 is a starting item of human Innoruuk enchanters in freporte: starting_items 135; its text names Konious (books 289)",
+    "Konious_Eranon (npc 10120) spawns: spawn2 6974",
+    "18856 -> robe 13566, factions 271 +100, 281 -15, 296 +20, 100 exp, Konious_Eranon.lua:11-18",
+    "Wrong items are returned, line 20"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The robe is the Blood Spotted Robe* (13566); the wiki says Old Stained Robe*. Both have AC 2 and the same classes.",
+     "cites": [
+      "content/quests/freporte/Konious_Eranon.lua:13",
+      "items:13566",
+      "items:13565",
+      "wiki:Guild_Summons_-_Dismal_Rage_Enchanter"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dismal_Rage_Magician",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the Old Stained Robe*, the three faction changes and experience.",
+   "verified": [
+    "Note 18855 is a starting item of human Innoruuk magicians in freporte: starting_items 134; its text names Heneva (books 290)",
+    "Heneva_Jexsped (npc 10121) spawns: spawn2 6975",
+    "18855 -> robe 13565, factions 271 +100, 281 -15, 296 +20, 100 exp, Heneva_Jexsped.lua:10-17",
+    "Robe stats match the wiki item page",
+    "Wrong items are returned, line 19"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:freporte/Jasmine_Yiur",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: lost mail from the Crypt of Nadox. It can't be finished, since the Bundle of Mail only drops in zones this client doesn't have. Remove it.",
+   "verified": [
+    "Jasmine_Yiur (npc 10014) spawns: spawn2 6851",
+    "'help' -> note 55003 for Guard Bribbely, Jasmine_Yiur.lua:6-8",
+    "55002 -> Seawind Necklace 55027 + 500 exp, lines 15-19",
+    "55002 drops only from a_treasure_sorter in nadox (npc 227017) and hatesfury (npc 228007)",
+    "Era: both zones have expansion 5 in the zone table and aren't in this client's world"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Bundle of Mail has no source here.",
+     "cites": [
+      "items:55002",
+      "npc_types:227017",
+      "npc_types:228007"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Jasmine carries the reward herself: she drops the Seawind Necklace (AC 5, DEX 15, MR 10, FR 10) at 70%, and she is level 25.",
+     "cites": [
+      "loottable:9765",
+      "lootdrop:39057",
+      "items:55027"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the script. Then remove the necklace from her loot.",
+     "file": "content/quests/freporte/Jasmine_Yiur.lua",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id = 39057 AND item_id = 55027;"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Jerra_Renlock",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pieces work as described, but the helm instructions fail and only a shaman can make the flail head.",
+   "verified": [
+    "MED: the era isn't proven. The wiki doesn't mention this set, and calls a similar Ak'Anon newbie set (Tilkzog Mournunder) not classic",
+    "Jerra_Renlock (npc 10126) spawns: spawn2 6980; note 19844 comes from Zhem_Xecia.lua:10-12 (npc 10095, spawn2 6950)",
+    "19844 -> Mail Assembly Kit 17124; her text names all seven pieces and gives molds 19631-19637",
+    "Forge recipes 8614-8620 make the crude iron parts; recipes 10040-10045 match her text and their components drop",
+    "Ulia_Yovar (npc 9119, spawn2 13633 in freportw) -> Rough Dismal Flail 19922, Zhem_Xecia.lua:21",
+    "19927 + Giant Rattlesnake Skin 19852 -> Dismal Rage Flail 19939 (CLR, human), Jerra_Renlock.lua:35-37",
+    "Wrong items are returned, line 40"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Refined Dismal Flail (recipe 10038) is set to skill 59, Alchemy, though it is a forge combine. The server refuses it for everyone but shamans of the alchemy level, so a cleric needs a shaman's help. The sword version (recipe 10074) uses 63, Blacksmithing.",
+     "cites": [
+      "tradeskill_recipe:10038",
+      "tradeskill_recipe:10074",
+      "server/zone/tradeskills.cpp:451"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "She asks for two Sand Scarab Hatchling Eyes for the helm, but recipe 10039 takes one. Counts must match, so the combine she describes is refused.",
+     "cites": [
+      "content/quests/freporte/Jerra_Renlock.lua:20",
+      "tradeskill_recipe:10039"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make the flail a blacksmithing combine, like the sword.",
+     "sql": "UPDATE tradeskill_recipe SET tradeskill = 63 WHERE id = 10038;"
+    },
+    {
+     "text": "Make the helm take two eyes, as she says.",
+     "sql": "UPDATE tradeskill_recipe_entries SET componentcount = 2 WHERE recipe_id = 10039 AND item_id = 19860;"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Kargek_Redblade",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: one step of the warrior epic 1.5 line. It can't run, since the Redblade Family Sword has no source. Remove the hand-in.",
+   "verified": [
+    "Kargek_Redblade (npc 10117) spawns: spawn2 6971",
+    "60287 -> Emblazoned Champion's Hilt 60288 + 1000 exp, Kargek_Redblade.lua:30-33; 60287 has no source",
+    "60288 goes to Dardek_Bladewright.pl:16 with 60286, which drops only in hatesfury (zone 228, expansion 5)",
+    "Era: the items sit in the block that ends in Champion's Sword of Eternal Power 60321",
+    "His other hand-ins belong to the Warrior Epic Quest"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Redblade Family Sword has no source, so the hand-in never fires.",
+     "cites": [
+      "items:60287",
+      "content/quests/freporte/Kargek_Redblade.lua:30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete lines 30 to 33. Keep the rest, which the classic epic needs.",
+     "file": "content/quests/freporte/Kargek_Redblade.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:freporte/Marv_Orilis",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:freportw",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:nro"
+   ],
+   "summary": "Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff and four of seven pieces work, but his instructions for sleeves, pantaloons and robe fail.",
+   "verified": [
+    "MED: the era isn't proven. The wiki doesn't mention this set, and calls a similar Ak'Anon newbie set (Tilkzog Mournunder) not classic",
+    "Marv_Orilis (npc 10124) spawns: spawn2 6978; he gives Curing Kit 17125 and patterns 19555-19561",
+    "Recipes 10060, 10061, 10062 and 10065 match his text; components drop in nro and sro, Silk Thread 16486 is recipe 5926",
+    "Yovik_Splegle (npc 9117, spawn2 13631 in freportw) drops head 19935 at 100%",
+    "19935 -> Rough Hewn Dismal Staff 19924, Marv_Orilis.lua:38-41",
+    "19924 + 19852 + Giant Leaf Scarab Eye 19936 (npc 22235 in ecommons, 8.8%) -> staff 19941 + 250 exp, lines 42-49",
+    "Wrong items are returned, line 51"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "For sleeves and pantaloons he asks for young gila monster bile (19876), and for the robe gila monster bile (19877). Recipes 10063, 10064 and 10066 all want Gila Monster Hatchling Bile (19875), so the combines he describes are refused. 19876 and 19877 exist and drop in nro.",
+     "cites": [
+      "content/quests/freporte/Marv_Orilis.lua:22",
+      "content/quests/freporte/Marv_Orilis.lua:25",
+      "content/quests/freporte/Marv_Orilis.lua:28",
+      "tradeskill_recipe:10063",
+      "tradeskill_recipe:10064",
+      "tradeskill_recipe:10066",
+      "items:19876",
+      "items:19877"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He has no answer to [silk thread], which he offers as a keyword in every recipe.",
+     "cites": [
+      "content/quests/freporte/Marv_Orilis.lua:10"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make the three recipes take the bile he names.",
+     "sql": "UPDATE tradeskill_recipe_entries SET item_id = 19876 WHERE recipe_id IN (10063, 10064) AND item_id = 19875;\nUPDATE tradeskill_recipe_entries SET item_id = 19877 WHERE recipe_id = 10066 AND item_id = 19875;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Note_for_Rebby",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "Works: note to Rebby, whiskers back to Nestral, with the wiki's factions, coin and experience.",
+   "verified": [
+    "Nestral_TGaza (npc 10105) spawns: spawn2 6960; Rebby_Willend (npc 9115): spawn2 13629 in freportw",
+    "'help' and 'Janam and Rebby' -> Message to Rebby 18923, Nestral_TGaza.lua:4-8",
+    "18923 -> Rebby's Rat Whiskers 13158 + 50 exp, Rebby_Willend.lua:10-13",
+    "13158 -> 336 +7, 229 +7, 329, 230 and 330 +1, 500 exp, 7 copper, Nestral_TGaza.lua:15-24",
+    "Wrong items are returned by both"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki reports that Rebby needs dubious or better. The script has no check, but he attacks players who are threatening or scowls (level 27, primary faction 336).",
+     "cites": [
+      "content/quests/freportw/Rebby_Willend.lua:10",
+      "server/zone/aggro.cpp:331",
+      "npc_types:9115"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Rebby says nothing when he takes the note.",
+     "cites": [
+      "content/quests/freportw/Rebby_Willend.lua:10"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dismal_Rage_Wizard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives a robe, the three faction changes and experience.",
+   "verified": [
+    "Note 18854 is a starting item of human Innoruuk wizards in freporte: starting_items 133; its text names Nexvok (books 292)",
+    "Nexvok_Thirod (npc 10119) spawns: spawn2 6973",
+    "18854 -> robe 13564, factions 271 +100, 281 -15, 296 +20, 100 exp, Nexvok_Thirod.lua:10-17",
+    "Wrong items are returned, line 19"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The robe is the Dirty Torn Robe* (13564); the wiki says Dark Stained Robe* (13562), which Opal Darkbriar gives to necromancers here. Both have AC 2 and the same classes.",
+     "cites": [
+      "content/quests/freporte/Nexvok_Thirod.lua:12",
+      "content/quests/freporte/Opal_Darkbriar.lua:12",
+      "items:13564",
+      "wiki:Guild_Summons_-_Dismal_Rage_Wizard"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": []
+}

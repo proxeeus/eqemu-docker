@@ -1,0 +1,433 @@
+{
+ "zone": "emeraldjungle",
+ "long_name": "The Emerald Jungle",
+ "zone_id": 94,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 5,
+  "scripts": 5,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "handin": 3,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:emeraldjungle/Scout_Vyrak",
+   "bucket": "REPO_ONLY",
+   "title": "Scout Vyrak (emeraldjungle)",
+   "script": "emeraldjungle/Scout_Vyrak.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9031,
+     "name": "Official Seal of the Khati Sha"
+    },
+    {
+     "id": 9039,
+     "name": "Wrapped Gorilla Totem"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 94119,
+     "name": "Scout_Vyrak",
+     "level": 15,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 7,
+     "requires": [
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn",
+       "npc_id": 94126
+      }
+     ]
+    },
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 9038,
+       "name": "Totem of the Gorilla",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9031,
+       "name": "Official Seal of the Khati Sha"
+      },
+      {
+       "id": 9039,
+       "name": "Wrapped Gorilla Totem"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Luclin content: the gorilla totem step of a Shar Vahl quest. It can't run here, because the scout never spawns and his items have no source. Remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Handy_Shillelagh",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Health_Potion",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "kerraridge"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "emeraldjungle/Spirit_Sentinel.pl",
+    "emeraldjungle/Spirit_Sentinel_.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Tome_Raider",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kaesora"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "emeraldjungle/Scout_Vyrak.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Scout Vyrak",
+   "npcs": [
+    {
+     "id": 94119,
+     "name": "Scout_Vyrak",
+     "level": 15,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9031,
+     9038,
+     9039
+    ],
+    "npc_ids": [
+     94126
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 3,
+    "quest::spawn": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "emeraldjungle/Severilous.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Severilous",
+   "npcs": [
+    {
+     "id": 94009,
+     "name": "Severilous",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "emeraldjungle/Spirit_Sentinel.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Spirit Sentinel",
+   "npcs": [
+    {
+     "id": 94052,
+     "name": "Spirit_Sentinel",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 38
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Heyokah",
+    "I am prepared to walk the path of might",
+    "I will continue what I have started",
+    "city's demise",
+    "dark point ear",
+    "find him",
+    "hail",
+    "how it all began",
+    "like the wasichu",
+    "rub it out"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1668,
+     1672,
+     1678,
+     3599,
+     17805
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::ding": 3,
+    "quest::emote": 2,
+    "quest::exp": 3,
+    "quest::faction": 3,
+    "quest::say": 11,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "emeraldjungle/Spirit_Sentinel_.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Spirit Sentinel",
+   "npcs": [
+    {
+     "id": 94141,
+     "name": "Spirit_Sentinel_",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 31
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Spear of Fate",
+    "black holes",
+    "breach",
+    "cosmos",
+    "hail",
+    "is lost",
+    "powerful shaman"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1674,
+     10651,
+     18456,
+     18457,
+     18458,
+     18459
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::delglobal": 1,
+    "quest::ding": 4,
+    "quest::emote": 3,
+    "quest::exp": 4,
+    "quest::faction": 3,
+    "quest::say": 7,
+    "quest::setglobal": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "path": "emeraldjungle/tainted_gorilla.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "tainted gorilla",
+   "npcs": [
+    {
+     "id": 94123,
+     "name": "tainted_gorilla",
+     "level": 42,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 94125,
+     "name": "tainted_gorilla",
+     "level": 41,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 94136,
+     "name": "tainted_gorilla",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     94140
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

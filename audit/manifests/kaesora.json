@@ -1,0 +1,382 @@
+{
+ "zone": "kaesora",
+ "long_name": "Kaesora",
+ "zone_id": 88,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 1,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 0,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 9,
+  "scripts": 3,
+  "scripts_by_kind": {
+   "flavour": 1,
+   "handin": 1,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:The_Tome_Raider",
+   "bucket": "MATCHED",
+   "title": "The Tome Raider",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "The_Tome_Raider",
+   "wiki_revision": 443370,
+   "start_zones": [
+    "kaesora"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "emeraldjungle",
+    "overthere"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 35,
+   "min_level_text": "35+",
+   "classes": "Necromancer",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Dom K`Perl",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "overthere"
+     ],
+     "wiki_zones": [
+      "overthere"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An iksar tomb raider",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "emeraldjungle"
+     ],
+     "wiki_zones": [
+      "emeraldjungle"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tortured librarian",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "kaesora"
+     ],
+     "wiki_zones": [
+      "kaesora"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Before Green",
+     "db_ids": [
+      18037,
+      18068
+     ]
+    },
+    {
+     "name": "Emerald",
+     "db_ids": [
+      10029,
+      12899
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Large Tassel Bookmark",
+     "db_ids": [
+      12889
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Venril the Chief",
+     "db_ids": [
+      18039,
+      18069
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "Large Tassel Bookmark"
+   ],
+   "scripts": [
+    {
+     "path": "overthere/Dom_K-Perl.pl",
+     "npc": "Dom K-Perl",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 10029,
+         "name": "Emerald",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18068,
+         "name": "Before Green"
+        }
+       ],
+       "factions": [],
+       "exp": 500,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Dom K`Perl trades the emerald for Before Green, but the other book never drops and the tortured librarian has no script, so the Large Tassel Bookmark can't be had."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Beguile_Plants_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "timorous"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cannibalize_II_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "kaesora/spectral_librarian.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Handy_Shillelagh",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Key_to_Charasis_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "swampofnohope"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Medallion_of_the_Kylong_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "kaesora/A_Freed_Soul.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "A Freed Soul",
+   "npcs": [
+    {
+     "id": 88093,
+     "name": "A_Freed_Soul",
+     "level": 1,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::selfcast": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaesora/enraged_spectral_librarian.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "enraged spectral librarian",
+   "npcs": [
+    {
+     "id": 88087,
+     "name": "enraged_spectral_librarian",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     88093
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "kaesora/spectral_librarian.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "spectral librarian",
+   "npcs": [
+    {
+     "id": 88061,
+     "name": "spectral_librarian",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 11
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     10618,
+     10631
+    ],
+    "npc_ids": [
+     88087
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 1,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  }
+ ]
+}

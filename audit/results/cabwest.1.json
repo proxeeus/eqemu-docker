@@ -1,0 +1,271 @@
+{"zone": "cabwest", "part": 1,
+ "quests": [
+  {"id": "repo:cabwest/Harbinger_Glosk", "status": "COMPLETE", "confidence": "HIGH", "tags": ["WIKI_GAP", "CROSS_ZONE:trakanon"],
+   "summary": "The necromancer newbie note, the seventh skullcap (Necromancer Skullcap Quests) and the marauder head all give their reward; the Gem of Reflection that the last one leads to belongs to a later-era quest and can't be made.",
+   "verified": [
+    "Harbinger_Glosk (npc 82044) spawns: spawn2 16308",
+    "Guild Summons 18207 (starting item 25) -> Drape of the Brood 12407, factions 443 and 441 better, Harbinger_Glosk.pl:38",
+    "Sceptre of Emperor Vekin 12874 + Revenant Skullcap 4265 -> Sorcerer Skullcap 4266, Harbinger_Glosk.pl:46",
+    "'gem of reflection' -> [menace] -> Rogue Marauder's Head 48037, 100% from npc 95131 in trakanon (spawn2 24310) -> Glosk's Sack 48039, Harbinger_Glosk.pl:57",
+    "Unused items are returned, Harbinger_Glosk.pl:80"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Later-era branch: Glosk's Sack (recipe 9533) needs Pure Essence (48038), which only drops from Marinda_Flockwings (84305), and she never spawns. The gem serves Ixpacan's Demi Lich Skullcap (48043), whose click spell 5222 is beyond this client.",
+     "cites": ["tradeskill_recipe:9533", "items:48038", "npc_types:84305", "items:48043", "content/quests/overthere/Ixpacan.pl:23"]},
+    {"category": "Script", "severity": "cosmetic", "text": "His text points to [Keepers Grotto], but only Master Kyvix answers that keyword; the wiki has Glosk answer it.",
+     "cites": ["content/quests/cabwest/Harbinger_Glosk.pl:39", "content/quests/cabwest/Master_Kyvix.pl:19", "wiki:Harbinger_Glosk"]}
+   ],
+   "fixes": [
+    {"text": "Let Glosk answer the keyword (add inside EVENT_SAY; text from the wiki).", "file": "content/quests/cabwest/Harbinger_Glosk.pl",
+     "code": "if ($text=~/keepers grotto/i) {\n  quest::say(\"Keepers Grotto is where you shall find the Keepers. They study and scribe the spells of our dark circle. The grotto is not far from here, near the arena called the Gauntlet.\");\n}"}
+   ]},
+  {"id": "wiki:Necromancer_Spells_(Cabilis)", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Any of the four scrolls gives one of the four reward scrolls at random.",
+   "verified": [
+    "Izarod_Fristan (npc 82005) spawns: spawn2 16269; hail leads to [scrolls], which names the four spells",
+    "Hand-ins: Convergence 19423, Defoliation 19296, Splurt 19294, Thrall of Bones 19299, Izarod_Fristan.pl:10-13; all drop in Kunark zones",
+    "Rewards: Minion of Shadows 19297, Sacrifice 19421, Scent of Terris 19408, Shadowbond 19409, Izarod_Fristan.pl:15; spell ids 1621-1768 fit the client",
+    "Other items are returned, Izarod_Fristan.pl:18"
+   ], "issues": [], "fixes": []},
+  {"id": "repo:cabwest/Izarod_Fristan", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The same hand-in as the wiki quest Necromancer Spells (Cabilis); it works for each of the four scrolls.",
+   "verified": [
+    "Each scroll is tested on its own with check_handin, which changes nothing when it fails, so any one of them works: Izarod_Fristan.pl:10-13, content/plugins/check_handin.pl",
+    "Izarod_Fristan (npc 82005) spawns: spawn2 16269"
+   ], "issues": [], "fixes": []},
+  {"id": "wiki:Bone_Granite_Powder_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:cabeast", "CROSS_ZONE:swampofnohope"],
+   "summary": "The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed.",
+   "verified": [
+    "Jondin (npc 82017) spawns: spawn2 16281; 'simple mission' -> 'gather bone chips' explains the task",
+    "Pile of Granite Pebbles 12689 from The_Toilmaster (106066) for 2 shackles 12660, The_Toilmaster.pl:21; the shackles drop at 100% from 83345, 83346 and 106007",
+    "Recipe 7874 (blacksmithing, trivial 21): 2 Bone Chips 13073, Forging Hammer 6027, Pile of Granite Pebbles 12689 -> Bone Granite Powder 12442",
+    "12442 -> Kromdul Toothpick 12443, exp, factions 441 and 443 better, Jondin.pl:20; stats match the wiki"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "EVENT_ITEM has no return_items: any wrong item or extra handed to Jondin is lost.",
+     "cites": ["content/quests/cabwest/Jondin.pl:19-28"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Jondin asks for three piles of bone chips and alchemy; the recipe is blacksmithing with two piles and a forging hammer. The wiki has the same text and the same recipe.",
+     "cites": ["content/quests/cabwest/Jondin.pl:16", "tradeskill_recipe:7874", "wiki:Bone_Granite_Powder_Quest"]}
+   ],
+   "fixes": [
+    {"text": "Return unused items: add as the last line of EVENT_ITEM.", "file": "content/quests/cabwest/Jondin.pl", "code": "plugin::return_items(\\%itemcount);"}
+   ]},
+  {"id": "wiki:Fern_Flower_Collection", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:swampofnohope"],
+   "summary": "Jondin hands out the pouch, but the Fern Flower, the full pouch, the recipe and the hand-in don't exist.",
+   "verified": [
+    "Jondin (npc 82017) spawns: spawn2 16281; asking about fern flowers gives Fern Flower Pouch 17025 (4 slots), Jondin.pl:13",
+    "No item named Fern Flower or Full Fern Flower Pouch exists, and no recipe uses container 17025",
+    "Jondin's only hand-in is item 12442, Jondin.pl:20",
+    "Frogskin Shield 9026 exists with the wiki's stats, but nothing gives it",
+    "Man eating ferns, creepers, shrubs and vines spawn in swampofnohope (loottables 5035, 5054, 3681)"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The Fern Flower and the Full Fern Flower Pouch are not in the items table, no plant drops a flower, and no recipe combines anything in the Fern Flower Pouch. The wiki says the drop may never have been fixed on live.",
+     "cites": ["items:17025", "lootdrop_entries:20139/12786", "wiki:Fern_Flower", "wiki:Full_Fern_Flower_Pouch"]},
+    {"category": "Script", "severity": "blocks", "text": "Jondin has no hand-in for the full pouch, so the Frogskin Shield, coin and faction can't be earned.",
+     "cites": ["content/quests/cabwest/Jondin.pl:19-28", "items:9026"]},
+    {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Both man_eating_plant NPCs have no loot table at all, though the wiki lists the Maneater Bud as their drop.",
+     "cites": ["npc_types:83024", "npc_types:83110", "wiki:Maneater_Bud"]}
+   ],
+   "fixes": [
+    {"text": "Create the two items. Ids 12417 and 12419 are free; weight, size and lore flag are from the wiki, the icons are borrowed from the Maneater Bud and the Fern Flower Pouch.",
+     "sql": "INSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemtype, stackable, stacksize, loregroup, nodrop, norent, sellrate, color, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 12417, 'Fern Flower', 'Fern Flower', idfile, icon, 2, 0, classes, races, itemtype, 1, 20, 0, 1, 1, sellrate, color, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 12786;\nINSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemtype, stackable, stacksize, loregroup, nodrop, norent, sellrate, color, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 12419, 'Full Fern Flower Pouch', 'Full Fern Flower Pouch', 'IT63', icon, 10, 0, 65535, 65535, 11, 0, 1, -1, 1, 1, 1, 4278190080, -1, -1, -1, -1, -1, -1, -1 FROM items WHERE id = 17025;"},
+    {"text": "Add the combine: four Fern Flowers in the pouch.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('Full Fern Flower Pouch', 75, 0, 0, 1, 1, 'Jondin, cabwest', 1);\nSET @r := LAST_INSERT_ID();\nINSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17025, 0, 0, 0, 0, 1), (@r, 12417, 0, 0, 4, 0, 0), (@r, 12419, 1, 0, 0, 0, 0);"},
+    {"text": "Drop the flower from the man eating plants. The wiki only says 'common'; 22% is the rate of the Maneater Bud here and is a choice, not a sourced value.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Fern_Flower');\nSET @d := LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 12417, 1, 0, 100);\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3681, @d, 1, 1, 1, 22), (5035, @d, 1, 1, 1, 22), (5054, @d, 1, 1, 1, 22);"},
+    {"text": "Add the hand-in before the end of EVENT_ITEM. Text, shield, 1-9 gold and factions are from the wiki; the exp amount is not on the wiki and must be chosen.", "file": "content/quests/cabwest/Jondin.pl",
+     "code": "if (plugin::check_handin(\\%itemcount, 12419 => 1)) {\n  quest::say(\"Thank you for your service my good friend. Here is a small reward and please accept this item which I procured in one of my many visits to the Outlands.\");\n  quest::summonitem(9026); # Frogskin Shield\n  quest::givecash(0, 0, 1 + int(rand(9)), 0);\n  quest::faction(443, 2);\n  quest::faction(441, 1);\n  quest::ding();\n  quest::exp(1000);\n}\nplugin::return_items(\\%itemcount);"}
+   ]},
+  {"id": "wiki:Necro_Spells", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:fieldofbone", "CROSS_ZONE:lakeofillomen"],
+   "summary": "Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up.",
+   "verified": [
+    "Keeper_Bile (npc 82038) spawns: spawn2 16302; hail -> [interested] lists the three items",
+    "Brittle Iksar Skull 12739 drops from a_decaying_skeleton 78012 (20.9%), Large Scorpion Pincer 12659 from 78006/78008/78052 (19%), Sabertooth Cub Canine 12426 from 85079/85107/85115 (9.5%)",
+    "Hand-in 12739 + 12659 + 12426 -> one of 16 scrolls, Keeper_Bile.pl:11-14; all 16 are what he sells (merchantlist 501014)",
+    "Wrong items are returned, Keeper_Bile.pl:18"
+   ],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The hand-in changes no faction; the wiki has Brood of Kotiz (443) and Legion of Cabilis (441) get better.",
+     "cites": ["content/quests/cabwest/Keeper_Bile.pl:12-16", "faction_list:443", "faction_list:441", "wiki:Necro_Spells"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script's own comment says the dialogue is made up. The wiki has the real text, two brittle skulls instead of one, the keyword [collect components] and a coin reward. Two skulls are refused here, but Bile's text asks for one.",
+     "cites": ["content/quests/cabwest/Keeper_Bile.pl:22", "content/quests/cabwest/Keeper_Bile.pl:6", "wiki:Necro_Spells"]}
+   ],
+   "fixes": [
+    {"text": "Use the wiki's dialogue, two skulls and factions (faction size 2 as in Keeper_Pain.pl). Replace the whole script. The coin amount is not on the wiki and is left out.", "file": "content/quests/cabwest/Keeper_Bile.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::emote(\"bows before you as a gesture of kindness and respect. 'Greetings. I am Bile, Keeper of the Apprentice Ranks. My knowledge is that of the first circle of necromancy. I was once a great necromancer, but now I have a greater calling to protect the words of Kotiz. I also conduct many tests to ensure the spells are deciphered correctly. I am in need of an apprentice to [collect components].'\");\n  }\n  elsif ($text=~/collect components/i) {\n    quest::emote(\"takes out a tattered scroll and looks upon its words. 'Hmm. Yes. I will need the following; One large scorpion pincer, one sabertooth cub canine and two brittle skulls. Bring these to me and I shall pay you and if I have an overscribed spell, I shall give you that also.'\");\n  }\n}\n\nsub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 12739 => 2, 12659 => 1, 12426 => 1)) {\n    quest::emote(\"tosses the items into a nearby box and reaches into a sack at his feet. He hands you your reward. 'This spell is going to need some major testing. I can always use more of the same components.'\");\n    quest::summonitem(quest::ChooseRandom(15338,15344,15339,15340,15225,15229,15346,15491,15502,15341,15342,15347,15348,15331,15221,15343));\n    quest::faction(443,2); # Brood of Kotiz\n    quest::faction(441,2); # Legion of Cabilis\n    quest::ding();\n    quest::exp(10);\n  }\n  plugin::return_items(\\%itemcount);\n}"}
+   ]},
+  {"id": "wiki:Renew_Bones_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:dalnir", "CROSS_ZONE:burningwood", "CROSS_ZONE:dreadlands", "CROSS_ZONE:northkarana", "CROSS_ZONE:overthere"],
+   "summary": "Keeper Pain's script is right, but a coerced revenant (Wand of Pain) is missing from Dalnir and the Giant Hornet Egg can't be foraged, so neither hand-in can be done.",
+   "verified": [
+    "Keeper_Pain (npc 82034) spawns: spawn2 16298",
+    "Wand of Pain 12869 -> Component Chest 17041, 4 gold, factions 443 and 441 better, Keeper_Pain.pl:11; Full Component Chest 12885 -> Spell: Renew Bones 15444, Keeper_Pain.pl:19",
+    "Loot table 2419 'A_Coerced_Revenant' with the wand (lootdrop 9673) and the memo of Revenant Vytrix exists, but no NPC has it",
+    "Recipe 9140 makes 12885 from 12634, 12832, 12787 and 12765 in 17041",
+    "Frost Crystal 12634 and Plains Pebble 12832 are foraged; Cockatrice Egg 12787 drops from stonegazer cockatrices in overthere and dreadlands",
+    "Giant Hornet Egg 12765: no drop, no forage row, and the merchant lists with it belong to no NPC"
+   ],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "No NPC 'a coerced revenant' exists, so loot table 2419 is unused and the Wand of Pain has no source. Without the wand there is no Component Chest.",
+     "cites": ["loottable:2419", "lootdrop_entries:9673/12869", "items:12869", "wiki:A_coerced_revenant"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Giant Hornet Egg (12765) has no source. The wiki has it as forage in the Burning Woods, but the two forage rows of zone 87 are other items.",
+     "cites": ["items:12765", "forage:39", "forage:483", "wiki:Giant_Hornet_Egg"]}
+   ],
+   "fixes": [
+    {"text": "Create the revenant from the coerced channeler (Iksar necromancer, same faction) and put it in the Dalnir group whose point (-339, 150) is the wiki's location. Id 104069 is free; level 30, 1200 hp and 11-60 damage are from the wiki.",
+     "sql": "INSERT INTO npc_types (id, name, level, race, class, bodytype, hp, gender, texture, size, hp_regen_rate, mana_regen_rate, loottable_id, npc_spells_id, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, face, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA) SELECT 104069, 'a_coerced_revenant', 30, race, class, bodytype, 1200, gender, texture, size, hp_regen_rate, mana_regen_rate, 2419, npc_spells_id, npc_faction_id, 11, 60, attack_count, special_abilities, aggroradius, face, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, see_invis_undead, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA FROM npc_types WHERE id = 104001;\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (103015, 104069, 34);"},
+    {"text": "Let the Giant Hornet Egg be foraged in the Burning Woods (zone 87), like the other forage rows there.",
+     "sql": "INSERT INTO forage (zoneid, Itemid, level, chance) VALUES (87, 12765, 0, 100);"}
+   ]},
+  {"id": "repo:cabwest/Keeper_Pain", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:dalnir", "CROSS_ZONE:burningwood"],
+   "summary": "This is the last step of the wiki's Renew Bones Quest; the hand-in works, but the Full Component Chest can't be made.",
+   "verified": [
+    "Full Component Chest 12885 -> Spell: Renew Bones 15444 (spell 444), factions 443 and 441 better, Keeper_Pain.pl:19-23",
+    "12885 comes only from recipe 9140, in Component Chest 17041",
+    "17041 comes only from the Wand of Pain hand-in, Keeper_Pain.pl:11-15"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The chest needs the Giant Hornet Egg (12765), which has no source, and the container needs the Wand of Pain (12869). The wand is in loot table 2419 'A_Coerced_Revenant', but that NPC is missing and no other uses the table.",
+     "cites": ["tradeskill_recipe:9140", "items:12765", "items:12869", "wiki:Renew_Bones_Quest", "loottable:2419", "lootdrop_entries:9673/12869"]}
+   ],
+   "fixes": [
+    {"text": "Add the egg to the Burning Woods forage, and the revenant with his existing loot table 2419 as given under Renew Bones Quest.",
+     "sql": "INSERT INTO forage (zoneid, Itemid, level, chance) SELECT 87, 12765, 0, 100 FROM items WHERE id = 12765 AND NOT EXISTS (SELECT 1 FROM forage WHERE zoneid = 87 AND Itemid = 12765);"}
+   ]},
+  {"id": "wiki:Keeper_Rott's_Pages", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:warslikswood"],
+   "summary": "The dialogue and the hand-in are there, but page 1 of the four notes drops nowhere.",
+   "verified": [
+    "Keeper_Rott (npc 82035) spawns: spawn2 16299; 'chosen occultist' -> [additional mission] -> [second two pages]",
+    "Notes 12855, 12856 and 12857 (pages 2-4) drop in warslikswood (lootdrops 14264, 17980) and lakeofillomen (14268, 17976)",
+    "Note 12854, 'Notepage 1 Of Rott', is in no lootdrop, merchant list or script",
+    "12854 + 12855 + 12856 + 12857 -> Spell: Intensify Death 16426 (spell 449), factions 443 and 441 better, Keeper_Rott.pl:25-30"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Illegible Note 12854 (page 1) has no source, so the set of four can't be completed. The goblin lootdrops hold only pages 2, 3 and 4.",
+     "cites": ["items:12854", "lootdrop_entries:14264/12855", "lootdrop_entries:17980/12855", "lootdrop_entries:14268/12855", "lootdrop_entries:17976/12855", "wiki:Illegible_Note"]},
+    {"category": "Faction", "severity": "degrades", "text": "There is no faction check; the wiki needs high amiable with Brood of Kotiz for the dialogue and more for the hand-in. $faction can't be used here: Rott's primary faction is Cabilis Residents (440).",
+     "cites": ["content/quests/cabwest/Keeper_Rott.pl:25", "npc_faction:19354", "wiki:Keeper_Rott's_Pages"]}
+   ],
+   "fixes": [
+    {"text": "Add page 1 to the four goblin lootdrops, with the chance of the other pages.",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) SELECT lootdrop_id, 12854, item_charges, equip_item, chance FROM lootdrop_entries WHERE item_id = 12855 AND lootdrop_id IN (14264, 14268, 17976, 17980);"},
+    {"text": "Check Brood of Kotiz first in EVENT_ITEM, and give the pages back on refusal. The text is from the wiki. 500 fits its note that the hand-in worked after 350 improvements: an Iksar necromancer of Cazic-Thule starts at 150 here. Use 100 for plain amiable.", "file": "content/quests/cabwest/Keeper_Rott.pl",
+     "code": "if ($itemcount{12854} && $client->GetModCharacterFactionLevel(443) < 500) {\n  quest::say(\"When you have shown more devotion to the Brood of Kotiz, we can discuss such things.\");\n  plugin::return_items(\\%itemcount);\n  return;\n}"}
+   ]},
+  {"id": "repo:cabwest/Marthor", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:cabeast", "CROSS_ZONE:dreadlands"],
+   "summary": "A step of the Tynnonium shackle and Whistling Fists quest for monks, which the wiki marks as post-Velious; neither hand-in can be done, as both items have no source.",
+   "verified": [
+    "Marthor (npc 82048) spawns: spawn2 16330",
+    "Era: Shackle of Tynnonium 4199 is 'post-Velious (non-Classic)' on its wiki page; the Whistling Fists steps (Gandan_Tailfist, a_fallen_monk) ask for that shackle",
+    "4 Trog Brew 8348 unlock the dialogue for 5 minutes, Marthor.pl:20-24; 4199 is shown and given back, Marthor.pl:26-28"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Trog Brew (8348) is sold by no NPC: merchant list 106027 belongs to nobody. The wiki has Klok Poklon in East Cabilis sell it, so the drink itself is in era.",
+     "cites": ["items:8348", "merchantlist:106027/1", "npc_types:106055", "wiki:Trog_Brew"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Shackle of Tynnonium (4199) comes only from Veltar, who needs the Mark of Agility (7879), which has no source. Leave it out, or remove the quest, unless the later monk quest is wanted.",
+     "cites": ["items:4199", "content/quests/dreadlands/Veltar.pl:25", "items:7879", "wiki:Shackle_of_Tynnonium"]}
+   ],
+   "fixes": [
+    {"text": "Put Trog Brew on Klok Poklon's list.", "sql": "INSERT INTO merchantlist (merchantid, slot, item) VALUES (501096, 3, 8348);"}
+   ]},
+  {"id": "wiki:Necromancer_Skullcap_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:cabeast", "CROSS_ZONE:lakeofillomen", "CROSS_ZONE:swampofnohope", "CROSS_ZONE:fieldofbone", "CROSS_ZONE:warslikswood", "CROSS_ZONE:overthere", "CROSS_ZONE:firiona", "CROSS_ZONE:nurga", "CROSS_ZONE:emeraldjungle", "CROSS_ZONE:dalnir"],
+   "summary": "Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era.",
+   "verified": [
+    "Rank 1: 4 brains 12408 (25%, npc 85176) -> 4260. Rank 2: recipe 8979 (tapestries 12412 + 12413) -> 18208, with 4260 -> 4261, Master_Xydoz.pl:25,33",
+    "Rank 3: canopic 17023, raider brain 12409 (npc 85029), embalming fluid (recipe 1343) -> recipe 6788 -> 12411, with 4261 -> 4262, Master_Rixiz.pl:20",
+    "Rank 4: sack 17024; 12845, 12846, 12810 and 12844 all drop from spawning NPCs; recipe 6786 -> 12420, with 4262 -> 4263, Master_Kyvix.pl:24",
+    "Rank 5: Spectacle 12848, mask 12850, ringband 12851, rum 12610 -> a_skeleton_worker 93303 -> key 12849 -> Tin_Banker_Assistant 93151 -> tome 55978, with 4263 -> 4264, Master_Kyvix.pl:33",
+    "Rank 6: stem 12853 (npc 85098, 10%); stein 12862 (npc 84275, 10%) -> Grype 106004 -> foot 12852; with 4264 -> 4265, Master_Kyvix.pl:41. Grype spawns at night (cabeast condition 2 is 1 from 21:00 to 7:00)",
+    "Rank 7: Unfinished Sceptre 12873; 12881, 12875, 12877, 12876 and hammer 6038 all drop from spawning NPCs; recipe 9381 in the type 30 forge, object 535 in dalnir -> 12874, with 4265 -> 4266, Harbinger_Glosk.pl:46",
+    "Skullcap stats of ranks 1 to 7 match the wiki item pages"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Rank 5: the skeleton worker takes the four items before it looks at the level. At level 20 or lower the player gets nothing and loses the no-drop mask, ringband and spectacle without a word. The wiki asks for level 20.",
+     "cites": ["content/quests/overthere/93303.pl:10-17", "wiki:Necromancer_Skullcap_Quests"]},
+    {"category": "Script", "severity": "degrades", "text": "Rank 5: the Tin Banker Assistant has no return_items, so everything but the Metal Key that is handed to it is lost.",
+     "cites": ["content/quests/overthere/Tin_Banker_Assistant.pl:11-19"]},
+    {"category": "Faction", "severity": "degrades", "text": "No faction checks: the wiki needs high amiable with Brood of Kotiz for rank 6 and kindly to get the Unfinished Sceptre for rank 7. Both NPCs' primary faction is 443, so $faction works.",
+     "cites": ["content/quests/cabwest/Master_Kyvix.pl:41", "content/quests/cabwest/Harbinger_Glosk.pl:18", "npc_faction:5812", "wiki:Necromancer_Skullcap_Quests"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Kyvix's hint for the occultist checks for item 4246 (Rhino Hide Skullcap) instead of 4264 (Occultist Skullcap), so it never shows. He already sends the player to Rott at the end of rank 5.",
+     "cites": ["content/quests/cabwest/Master_Kyvix.pl:5", "items:4246", "items:4264"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Dusty Tome opens blank: there is no books row MST2DustyTome. It only has to be handed in.",
+     "cites": ["items:55978"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Rank 2 and the banker pay no coin; the wiki has coin for the banker (6 gold 6 silver 6 copper) and Xydoz promises it for the tapestry.",
+     "cites": ["content/quests/cabwest/Master_Xydoz.pl:33-41", "content/quests/cabwest/Master_Xydoz.pl:18", "content/quests/overthere/Tin_Banker_Assistant.pl:13-18"]},
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Rank 8 can't be done: the Yellow Whip (12890) and the Large Tassel Bookmark (12889) have no source. The wiki marks this rank as not classic; see an iksar hermit.",
+     "cites": ["items:12890", "items:12889", "wiki:Necromancer_Skullcap_Quests", "wiki:Flaxen_Lock_of_Hair"]}
+   ],
+   "fixes": [
+    {"text": "Refuse low levels before anything is taken: put this first in EVENT_ITEM, and drop the 'if ($ulevel > 20)' test around the reward.", "file": "content/quests/overthere/93303.pl",
+     "code": "if ($ulevel < 20) {\n  plugin::return_items(\\%itemcount);\n  return;\n}"},
+    {"text": "Use check_handin, return the rest, and pay the wiki's coin.", "file": "content/quests/overthere/Tin_Banker_Assistant.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 12849 => 1)) {\n    quest::say(\"*Whirrrr*\");\n    quest::summonitem(55978);\n    quest::givecash(6,6,6,0);\n    quest::exp(500);\n    quest::ding();\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Rank 6: accept the candle parts only at amiable or better (100 points here; the wiki gives no number for 'high amiable'). Otherwise return_items at the end hands them back.", "file": "content/quests/cabwest/Master_Kyvix.pl",
+     "code": "if ($faction <= 4 && plugin::check_handin(\\%itemcount, 12853 => 1, 12852 => 1, 4264 => 1)) {"},
+    {"text": "Rank 7: give the Unfinished Sceptre only at kindly or better (line 18).", "file": "content/quests/cabwest/Harbinger_Glosk.pl",
+     "code": "if ($text=~/new revenant/i && $faction <= 3) {"},
+    {"text": "Check for the right skullcap in the hail hint (line 5).", "file": "content/quests/cabwest/Master_Kyvix.pl",
+     "code": "if($text=~/hail/i && plugin::check_hasitem($client, 4264)) {"}
+   ]},
+  {"id": "repo:cabwest/Trooper_Gegren", "status": "PARTIAL", "confidence": "HIGH", "tags": ["WIKI_GAP"],
+   "summary": "One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales.",
+   "verified": [
+    "Trooper_Gegren (npc 82025) spawns: spawn2 16289; hail -> [bat wings] explains the trade",
+    "Loose Scale 12466 drops from a_young_scaled_wolf 82045 in this zone (22%)",
+    "12466 -> Bat Wing 13068, Trooper_Gegren.pl:10-12",
+    "His wiki page has the first hail line only and no quest"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "EVENT_ITEM has no return_items and tests for exactly one scale: wrong items, and two or more scales handed in together, are lost for nothing.",
+     "cites": ["content/quests/cabwest/Trooper_Gegren.pl:9-14"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki page of this NPC has no bat wing trade, so its origin can't be shown.",
+     "cites": ["wiki:Trooper_Gegren", "content/quests/cabwest/Trooper_Gegren.pl:6"]}
+   ],
+   "fixes": [
+    {"text": "Replace EVENT_ITEM.", "file": "content/quests/cabwest/Trooper_Gegren.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 12466 => 1)) {\n    quest::say(\"Thank you and here is your batwing.\");\n    quest::summonitem(13068); # Bat Wing\n  }\n  plugin::return_items(\\%itemcount);\n}"}
+   ]},
+  {"id": "repo:cabwest/a_mortician", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:cabeast"],
+   "summary": "A step of the wiki quest The Penance: he hands out the Grotesque Mortar and Pestle on request. Only this step is judged here.",
+   "verified": [
+    "a_mortician (npc 82012) spawns: spawn2 16276",
+    "'mortar and pestle' -> Grotesque Mortar and Pestle 17092 (8 slots), a_mortician.pl:7-9; the dialogue matches the wiki",
+    "Recipe 9710 grinds 8 Bone Fragments 24768 in container 17092 into Powdered Bone 24769",
+    "Handed items are returned, a_mortician.pl:14"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The clue for this step is in the Rites of Exoneration (18272), which opens blank: its filename is 'riteexo' but the books row is named 'riteexon'. He doesn't offer the keyword himself. This is a defect of The Penance, not of this step.",
+     "cites": ["items:18272", "books:681", "wiki:The_Penance"]}
+   ],
+   "fixes": [
+    {"text": "Point the book at its text.", "sql": "UPDATE items SET filename = 'riteexon' WHERE id = 18272;"}
+   ]},
+  {"id": "repo:cabwest/an_iksar_hermit", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH", "CROSS_ZONE:dreadlands", "CROSS_ZONE:droga", "CROSS_ZONE:kaesora"],
+   "summary": "Rank 8 of the Necromancer Skullcap Quests, which the wiki marks as not classic; it can't be finished, because two of the three parts of the whip have no source.",
+   "verified": [
+    "an_iksar_hermit (npc 82040) spawns: spawn2 16304",
+    "Era: the wiki's 'NOT CLASSIC' notes on Necromancer_Skullcap_Quests and Flaxen_Lock_of_Hair",
+    "'great sorcerer' with Sorcerer Skullcap 4266 gives Flaxen Hilt 17195; recipe 9444 makes Barbed Scaled Whip 12886 from 12890, 12889 and 12888",
+    "12886 + 4266 -> Necromancer Skullcap 4267, an_iksar_hermit.pl:24-27",
+    "Flaxen Lock of Hair 12888 drops from #Chief_RokGus 81328 in droga (30%)"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Yellow Whip (12890) and Large Tassel Bookmark (12889) have no source. The wiki has the whip from a wulfware lonewolf in the Dreadlands and the bookmark from The Tome Raider in Kaesora, which no script gives.",
+     "cites": ["items:12890", "items:12889", "wiki:Yellow_Whip", "wiki:The_Tome_Raider"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Three slips: '$ulevel => 35' is a list, not a comparison, so there is no level check; the 'else' belongs only to 'lock', so he adds 'many more deeds' to every other line; 'All is not complete' is said even after success.",
+     "cites": ["content/quests/cabwest/an_iksar_hermit.pl:5", "content/quests/cabwest/an_iksar_hermit.pl:18", "content/quests/cabwest/an_iksar_hermit.pl:33"]},
+    {"category": "Script", "severity": "cosmetic", "text": "quest::depop turns his spawn timer off, so after a success he stays away until the zone shuts down.",
+     "cites": ["content/quests/cabwest/an_iksar_hermit.pl:26", "server/zone/npc.h:273", "server/zone/spawn2.cpp:358"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "On P99 saying 'I am a great sorcerer' at kindly raises Brood of Kotiz. Here the line gives no faction.",
+     "cites": ["wiki:An_iksar_hermit", "content/quests/cabwest/an_iksar_hermit.pl:5-8"]}
+   ],
+   "fixes": [
+    {"text": "If rank 8 is wanted: fix the level test on line 5, use quest::depop_withtimer() on line 26, and give the whip and the bookmark a source.", "file": "content/quests/cabwest/an_iksar_hermit.pl",
+     "code": "if ($text=~/great sorcerer/i && plugin::check_hasitem($client, 4266) && $ulevel >= 35) {"}
+   ]}
+ ],
+ "zone_issues": [
+  {"category": "Faction", "severity": "cosmetic", "text": "Keeper Rott, Keeper Pain, Keeper Bile and Jondin share npc_faction 19354, whose primary faction is Cabilis Residents (440). The wiki lists Brood of Kotiz for Rott and Jondin, so they con by the wrong faction.",
+   "cites": ["npc_faction:19354", "npc_types:82035", "npc_types:82017", "wiki:Keeper_Rott", "wiki:Jondin"]}
+ ]}

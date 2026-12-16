@@ -1,0 +1,3567 @@
+{
+ "zone": "erudnint",
+ "long_name": "The Erudin Palace",
+ "zone_id": 23,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 13,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 3,
+  "quests_from_other_zones": 6,
+  "scripts": 19,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 3,
+   "gives_without_handin": 1,
+   "handin": 14
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Clear_Water_Quest",
+   "bucket": "MATCHED",
+   "title": "Clear Water Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Clear_Water_Quest",
+   "wiki_revision": 310096,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "erudnext"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Agryn Moonfield",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Leraena Shelyrak",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnext"
+     ],
+     "wiki_zones": [
+      "erudnext"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnext/Leraena_Shelyrak.lua",
+     "npc": "Leraena Shelyrak",
+     "dialogue_overlap": 0.98,
+     "handins": []
+    },
+    {
+     "path": "erudnint/Agryn_Moonfield.lua",
+     "npc": "Agryn Moonfield",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13989,
+         "name": "Peacekeeper Token",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13939,
+         "name": "Clear Water"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: the Peacekeeper Token from Leraena buys the Clear Water from Agryn."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Craft_Keepers",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Craft Keepers",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Craft_Keepers",
+   "wiki_revision": 450730,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Enchanter",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Lanken Rjarn",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Old Patched Robe*",
+     "db_ids": [
+      13549
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Craftkeepers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      231
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Lanken_Rjarn.lua",
+     "npc": "Lanken Rjarn",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 24,
+       "requires": [
+        {
+         "id": 18729,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13549,
+         "name": "Old Patched Robe*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 231,
+         "name": "Craftkeepers",
+         "value": 100
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -15
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a new Erudite's note gives the Old Patched Robe*, faction and exp."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Crimson_Hands",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Crimson Hands",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Crimson_Hands",
+   "wiki_revision": 450732,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Ghanlin Skyphire",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Old Used Robe*",
+     "db_ids": [
+      13550
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Craftkeepers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      231
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Ghanlin_Skyphire.lua",
+     "npc": "Ghanlin Skyphire",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 18727,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13550,
+         "name": "Old Used Robe*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 100
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -15
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a new Erudite's note gives the Old Used Robe*, faction and exp."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Gate_Callers",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Gate Callers",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Gate_Callers",
+   "wiki_revision": 450742,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Magician",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Markus Jaevins",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Old Torn Robe*",
+     "db_ids": [
+      13548
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Craftkeepers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      231
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Markus_Jaevins.lua",
+     "npc": "Markus Jaevins",
+     "dialogue_overlap": 0.66,
+     "handins": [
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 18728,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13548,
+         "name": "Old Torn Robe*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 254,
+         "name": "Gate Callers",
+         "value": 100
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 15
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a new Erudite's note gives the Old Torn Robe*, faction and exp."
+   }
+  },
+  {
+   "id": "wiki:Heretic_Battle",
+   "bucket": "MATCHED",
+   "title": "Heretic Battle",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Heretic_Battle",
+   "wiki_revision": 420514,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "tox"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 6,
+   "min_level_text": "6",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Elial Brook",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Markus Jaevins",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Warden Lius",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Bones",
+     "db_ids": [
+      13127,
+      13128
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "Deepwater Knights",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      242
+     ]
+    },
+    {
+     "name": "Gate Callers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      254
+     ]
+    },
+    {
+     "name": "Craftkeepers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      231
+     ]
+    },
+    {
+     "name": "Crimson Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      233
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Markus_Jaevins.lua",
+     "npc": "Markus Jaevins",
+     "dialogue_overlap": 0.88,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13128,
+         "name": "Bones",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 254,
+         "name": "Gate Callers",
+         "value": 10
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        }
+       ],
+       "exp": 2500,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "erudnint/Warden_Lius.lua",
+     "npc": "Warden Lius",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line."
+   }
+  },
+  {
+   "id": "wiki:Ice_Goblin_Beads",
+   "bucket": "MATCHED",
+   "title": "Ice Goblin Beads",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Ice_Goblin_Beads",
+   "wiki_revision": 400102,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "everfrost"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "Enchanter, Magician, Necromancer, Wizard",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Ice goblin diver",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "everfrost"
+     ],
+     "wiki_zones": [
+      "everfrost"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An ice goblin scout",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "everfrost"
+     ],
+     "wiki_zones": [
+      "everfrost"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "An Ice Goblin Whelp",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "everfrost"
+     ],
+     "wiki_zones": [
+      "everfrost"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Josper Kenshed",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bag of Ice Necklaces",
+     "db_ids": [
+      13898
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Servant's Staff",
+     "db_ids": [
+      12208
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Crimson Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      233
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Josper_Kenshed.lua",
+     "npc": "Josper Kenshed",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13898,
+         "name": "Bag of Ice Necklaces",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12208,
+         "name": "Servant's Staff"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "silver": 7
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from bag to Servant's Staff, but Josper doesn't check for amiable faction."
+   }
+  },
+  {
+   "id": "wiki:Ilanic's_Scroll",
+   "bucket": "MATCHED",
+   "title": "Ilanic's Scroll",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Ilanic's_Scroll",
+   "wiki_revision": 385825,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "tox"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "Wizard",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Ilanics Skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Josper Kenshed",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Kobold Caster",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Half of a Spell",
+     "db_ids": [
+      12207
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Crimson Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      233
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Josper_Kenshed.lua",
+     "npc": "Josper Kenshed",
+     "dialogue_overlap": 0.94,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 12207,
+         "name": "Half of a Spell",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15380,
+         "name": "Spell: Column of Frost"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "silver": 7
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "tox/Ilanics_skeleton.pl",
+     "kind": "dialogue",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "A Kobold Caster"
+   ]
+  },
+  {
+   "id": "wiki:Inert_Potion_Quest",
+   "bucket": "MATCHED",
+   "title": "Inert Potion Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Inert_Potion_Quest",
+   "wiki_revision": 469703,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All (Faction Dependent)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Slansin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Slansin Denvin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Toresian Fhabel",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Inert Potion",
+     "db_ids": [
+      13983
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Heretics",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "Craftkeepers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      231
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk Underground",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      336
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Carson McCabe",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      329
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Freeport Militia",
+     "change": "better",
+     "amount": 1,
+     "db_ids": [
+      330
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/#Slansin.lua",
+     "npc": "Slansin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13983,
+         "name": "Inert Potion",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 231,
+         "name": "Craftkeepers",
+         "value": -5
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": -5
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": 1
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": -5
+        }
+       ],
+       "exp": 300,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "erudnint/#Slansin_Denvin.lua",
+     "npc": "Slansin Denvin",
+     "dialogue_overlap": 0.9,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13983,
+         "name": "Inert Potion",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 336,
+         "name": "Coalition of Tradefolk Underground",
+         "value": 5
+        },
+        {
+         "id": 229,
+         "name": "Coalition of Tradefolk",
+         "value": 5
+        },
+        {
+         "id": 329,
+         "name": "Carson McCabe",
+         "value": 5
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": 5
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 5
+        }
+       ],
+       "exp": 300,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "erudnint/Toresian_Fhabel.lua",
+     "npc": "Toresian Fhabel",
+     "dialogue_overlap": 0.91,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: Toresian spawns one of the two Slansins and gives the potion at amiable, and both Slansins take it."
+   }
+  },
+  {
+   "id": "wiki:Rungupp_(Quest)",
+   "bucket": "MATCHED",
+   "title": "Rungupp (Quest)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Rungupp_(Quest)",
+   "wiki_revision": 391718,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "tox"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 4,
+   "min_level_text": "4",
+   "classes": "Magician",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Rungupp",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Vasile Jahnir",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Troll Head",
+     "db_ids": [
+      12200,
+      12201,
+      13895,
+      14122
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Dark Ones",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      237
+     ]
+    },
+    {
+     "name": "Shadowknights of Night Keep",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      308
+     ]
+    },
+    {
+     "name": "Frogloks of Guk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      251
+     ]
+    },
+    {
+     "name": "Gate Callers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      254
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Vasile_Jahnir.lua",
+     "npc": "Vasile Jahnir",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 27,
+       "requires": [
+        {
+         "id": 13895,
+         "name": "Troll Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15313,
+         "name": "Spell: Fire Flux"
+        }
+       ],
+       "factions": [
+        {
+         "id": 254,
+         "name": "Gate Callers",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        }
+       ],
+       "exp": 250,
+       "gives_coin": {
+        "silver": 10
+       },
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "tox/Rungupp.pl",
+     "npc": "Rungupp",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from start to finish, but Vasile doesn't check for amiable faction."
+   }
+  },
+  {
+   "id": "wiki:Shondo_and_the_Tonic",
+   "bucket": "MATCHED",
+   "title": "Shondo and the Tonic",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Shondo_and_the_Tonic",
+   "wiki_revision": 455910,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Shondo Billin",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Vasty Deep Ale",
+     "db_ids": [
+      13126
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Gem Choppers",
+     "change": "better",
+     "amount": 10,
+     "db_ids": [
+      255
+     ]
+    },
+    {
+     "name": "Merchants of AkAnon",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      288
+     ]
+    },
+    {
+     "name": "King AkAnon",
+     "change": "better",
+     "amount": 2,
+     "db_ids": [
+      333
+     ]
+    },
+    {
+     "name": "Dark Reflection",
+     "change": "worse",
+     "amount": 2,
+     "db_ids": [
+      238
+     ]
+    },
+    {
+     "name": "Clan Grikbar",
+     "change": "worse",
+     "amount": 1,
+     "db_ids": [
+      1604
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Shondo_Billin.lua",
+     "npc": "Shondo Billin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13126,
+         "name": "Vasty Deep Ale",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 255,
+         "name": "Gem Choppers",
+         "value": 10
+        },
+        {
+         "id": 288,
+         "name": "Merchants of Ak`Anon",
+         "value": 10
+        },
+        {
+         "id": 333,
+         "name": "King Ak`Anon",
+         "value": 10
+        },
+        {
+         "id": 238,
+         "name": "Dark Reflection",
+         "value": -30
+        }
+       ],
+       "exp": 100,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: a Vasty Deep Ale gets the heretic's name, faction and exp."
+   }
+  },
+  {
+   "id": "wiki:The_Power_of_the_Gatecallers",
+   "bucket": "MATCHED",
+   "title": "The Power of the Gatecallers",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Power_of_the_Gatecallers",
+   "wiki_revision": 319259,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "Magician",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Vasile Jahnir",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Gloves of the Gatecaller",
+     "db_ids": [
+      12209
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Gate Callers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      254
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Vasile_Jahnir.lua",
+     "npc": "Vasile Jahnir",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 17,
+       "requires": [
+        {
+         "id": 13078,
+         "name": "Summoned: Black Bread",
+         "qty": 2
+        },
+        {
+         "id": 7305,
+         "name": "Summoned: Dagger",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12209,
+         "name": "Gloves of the Gatecaller"
+        }
+       ],
+       "factions": [
+        {
+         "id": 254,
+         "name": "Gate Callers",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        }
+       ],
+       "exp": 175,
+       "gives_coin": {
+        "gold": 5
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Works from start to finish, but Vasile doesn't check for amiable faction."
+   }
+  },
+  {
+   "id": "wiki:Titan_Samples_(good)",
+   "bucket": "MATCHED",
+   "title": "Titan Samples (good)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Titan_Samples_(good)",
+   "wiki_revision": 477202,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "stonebrunt"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Stonebrunt"
+   ],
+   "era_source": "page",
+   "min_level": 45,
+   "min_level_text": "45",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Akbaq Salid",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Giang Yin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "stonebrunt"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Old Ghostback",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "stonebrunt"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Prowler of the Jungle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "stonebrunt"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Slyder the Ancient",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "stonebrunt"
+     ],
+     "wiki_zones": [
+      "stonebrunt"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Snowbeast",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "stonebrunt"
+     ],
+     "wiki_zones": [
+      "stonebrunt"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Astral Cloak of the Titans",
+     "db_ids": [
+      2573
+     ]
+    },
+    {
+     "name": "Astral Leggings of the Titans",
+     "db_ids": [
+      2575
+     ]
+    },
+    {
+     "name": "Scaled Robe of the Elder Serpent",
+     "db_ids": [
+      2574
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Ancient Snake Skin",
+     "db_ids": [
+      6947,
+      97109
+     ]
+    },
+    {
+     "name": "Gargantuan Panda Pelt",
+     "db_ids": [
+      6964
+     ]
+    },
+    {
+     "name": "Giant Leopard Hide",
+     "db_ids": [
+      6960
+     ]
+    },
+    {
+     "name": "Giant White Sabertooth Hide",
+     "db_ids": [
+      6946
+     ]
+    },
+    {
+     "name": "Gigantic Gorilla Hide",
+     "db_ids": [
+      6958
+     ]
+    },
+    {
+     "name": "Platinum Thread",
+     "db_ids": [
+      12097
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Crimson Hands",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      233
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Akbaq_Salid.lua",
+     "npc": "Akbaq Salid",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 6960,
+         "name": "Giant Leopard Hide",
+         "qty": 1
+        },
+        {
+         "id": 6946,
+         "name": "Giant White Sabertooth Hide",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2573,
+         "name": "Astral Cloak of the Titans"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 35,
+       "requires": [
+        {
+         "id": 6958,
+         "name": "Gigantic Gorilla Hide",
+         "qty": 1
+        },
+        {
+         "id": 6964,
+         "name": "Gargantuan Panda Pelt",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2575,
+         "name": "Astral Leggings of the Titans"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      },
+      {
+       "line": 44,
+       "requires": [
+        {
+         "id": 6947,
+         "name": "Ancient Snake Skin",
+         "qty": 1
+        },
+        {
+         "id": 12097,
+         "name": "Platinum Thread",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2574,
+         "name": "Scaled Robe of the Elder Serpent"
+        }
+       ],
+       "factions": [
+        {
+         "id": 233,
+         "name": "Crimson Hands",
+         "value": 10
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 10
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -30
+        },
+        {
+         "id": 267,
+         "name": "High Guard of Erudin",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "faction_gate": [
+        "<= 5"
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "stonebrunt/#Giang_Yin.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "stonebrunt/#Old_Ghostback.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "stonebrunt/#Prowler_of_the_Jungle.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "stonebrunt/#Slyder_the_Ancient.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "stonebrunt/#Snowbeast.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Wizard's_First_Assignment",
+   "bucket": "MATCHED",
+   "title": "Wizard's First Assignment",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Wizard's_First_Assignment",
+   "wiki_revision": 310102,
+   "start_zones": [
+    "erudnint"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "tox"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Raskena Djor",
+     "roles": [
+      "giver",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnint"
+     ],
+     "wiki_zones": [
+      "erudnint"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Fire Beetle Eye",
+     "db_ids": [
+      10307
+     ],
+     "qty": 2
+    },
+    {
+     "name": "Fire Beetle Leg",
+     "db_ids": [
+      13250
+     ],
+     "qty": 2
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnint/Raskena_Djor.lua",
+     "npc": "Raskena Djor",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 10307,
+         "name": "Fire Beetle Eye",
+         "qty": 2
+        },
+        {
+         "id": 13250,
+         "name": "Fire Beetle Leg",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 15373,
+         "name": "Spell: Sphere of Light",
+         "random": true
+        },
+        {
+         "id": 15054,
+         "name": "Spell: Frost Bolt",
+         "random": true
+        },
+        {
+         "id": 15205,
+         "name": "Spell: True North",
+         "random": true
+        },
+        {
+         "id": 15288,
+         "name": "Spell: Minor Shielding",
+         "random": true
+        },
+        {
+         "id": 15372,
+         "name": "Spell: Blast of Cold",
+         "random": true
+        },
+        {
+         "id": 15374,
+         "name": "Spell: Numbing Cold",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 150,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: two beetle legs and two beetle eyes give a random low-level spell and exp."
+   }
+  },
+  {
+   "id": "repo:erudnint/Barodreth_Firefingers",
+   "bucket": "REPO_ONLY",
+   "title": "Barodreth Firefingers (erudnint)",
+   "script": "erudnint/Barodreth_Firefingers.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 61099,
+     "name": "Dagger of the Craft Keeper"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 23076,
+     "name": "Barodreth_Firefingers",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 54,
+     "requires": [
+      {
+       "id": 19552,
+       "name": "Calcified Ribcage",
+       "qty": 1
+      },
+      {
+       "id": 19659,
+       "name": "Giant Wood Spider Femur",
+       "qty": 1
+      },
+      {
+       "id": 13424,
+       "name": "Kobold Hide",
+       "qty": 1
+      },
+      {
+       "id": 63125,
+       "name": "Twilight Bloom",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 61099,
+       "name": "Dagger of the Craft Keeper"
+      }
+     ],
+     "factions": [],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Craft Keepers newbie armor and a dagger, built on a Ykesha item. The hand-in works, but his text doesn't lead to it. Remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Coin_of_Tash_(Tashania)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Library_Book",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "erudnint/Mairee_Silentone.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Mystic_Cloak",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "erudnint/Trilani_Parlone.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tunare_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "felwithea"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "erudnint/Trilani_Parlone.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Vasty_Deep_Water",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "erudnint/#Slansin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Slansin",
+   "npcs": [
+    {
+     "id": 23001,
+     "name": "#Slansin",
+     "level": 10,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     231,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     13983
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": [
+    "Inert_Potion_Quest"
+   ]
+  },
+  {
+   "path": "erudnint/#Slansin_Denvin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Slansin Denvin",
+   "npcs": [
+    {
+     "id": 23093,
+     "name": "#Slansin_Denvin",
+     "level": 10,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     229,
+     230,
+     329,
+     330,
+     336
+    ],
+    "item_ids": [
+     13983
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": [
+    "Inert_Potion_Quest"
+   ]
+  },
+  {
+   "path": "erudnint/Agryn_Moonfield.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Agryn Moonfield",
+   "npcs": [
+    {
+     "id": 23065,
+     "name": "Agryn_Moonfield",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "vasty deep water"
+   ],
+   "refs": {
+    "item_ids": [
+     13939,
+     13989
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Clear_Water_Quest"
+   ]
+  },
+  {
+   "path": "erudnint/Akbaq_Salid.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Akbaq Salid",
+   "npcs": [
+    {
+     "id": 23077,
+     "name": "Akbaq_Salid",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "ancient snake",
+    "hail",
+    "other",
+    "sample"
+   ],
+   "refs": {
+    "faction_ids": [
+     233,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     2573,
+     2574,
+     2575,
+     6946,
+     6947,
+     6958,
+     6960,
+     6964,
+     12097
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Titan_Samples_(good)"
+   ]
+  },
+  {
+   "path": "erudnint/Barodreth_Firefingers.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Barodreth Firefingers",
+   "npcs": [
+    {
+     "id": 23076,
+     "name": "Barodreth_Firefingers",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "begin",
+    "bracer",
+    "cap",
+    "final task",
+    "gloves",
+    "hail",
+    "important components",
+    "robe",
+    "sandals",
+    "seek out the items",
+    "sleeves",
+    "trousers",
+    "young initiate"
+   ],
+   "refs": {
+    "item_ids": [
+     13424,
+     19552,
+     19659,
+     22583,
+     22584,
+     22585,
+     22631,
+     22632,
+     22633,
+     22634,
+     61094,
+     61099,
+     63125
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 14,
+    "quest::summonitem": 9
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "erudnint/Chief_Adair.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Chief Adair",
+   "npcs": [
+    {
+     "id": 23053,
+     "name": "Chief_Adair",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "erudnint/Ghanlin_Skyphire.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Ghanlin Skyphire",
+   "npcs": [
+    {
+     "id": 23042,
+     "name": "Ghanlin_Skyphire",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     233,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     13550,
+     18727
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Crimson_Hands"
+   ]
+  },
+  {
+   "path": "erudnint/Ienala_Eceiaiu.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ienala Eceiaiu",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "erudnint/Josper_Kenshed.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Josper Kenshed",
+   "npcs": [
+    {
+     "id": 23072,
+     "name": "Josper_Kenshed",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "collect component",
+    "hail",
+    "servant of wizardry",
+    "special matter"
+   ],
+   "refs": {
+    "faction_ids": [
+     233,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     12207,
+     12208,
+     13898,
+     15380,
+     17944
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ice_Goblin_Beads",
+    "Ilanic's_Scroll"
+   ]
+  },
+  {
+   "path": "erudnint/Lanken_Rjarn.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lanken Rjarn",
+   "npcs": [
+    {
+     "id": 23034,
+     "name": "Lanken_Rjarn",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "problem"
+   ],
+   "refs": {
+    "faction_ids": [
+     231,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     13549,
+     18729
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Craft_Keepers"
+   ]
+  },
+  {
+   "path": "erudnint/Mairee_Silentone.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Mairee Silentone",
+   "npcs": [
+    {
+     "id": 23019,
+     "name": "Mairee_Silentone",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "ancient hammer"
+   ],
+   "refs": {
+    "item_ids": [
+     20478,
+     20479,
+     20485,
+     20494
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "erudnint/Markus_Jaevins.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Markus Jaevins",
+   "npcs": [
+    {
+     "id": 23037,
+     "name": "Markus_Jaevins",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 29
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "crime",
+    "hail",
+    "heretic",
+    "heretic has escaped",
+    "prisoner",
+    "purged"
+   ],
+   "refs": {
+    "faction_ids": [
+     254,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     13128,
+     13548,
+     18728
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Gate_Callers",
+    "Heretic_Battle"
+   ]
+  },
+  {
+   "path": "erudnint/Raskena_Djor.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Raskena Djor",
+   "npcs": [
+    {
+     "id": 23041,
+     "name": "Raskena_Djor",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "gather",
+    "ghanlin",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     10307,
+     13250,
+     15054,
+     15205,
+     15288,
+     15372,
+     15373,
+     15374
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Wizard's_First_Assignment"
+   ]
+  },
+  {
+   "path": "erudnint/Shondo_Billin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Shondo Billin",
+   "npcs": [
+    {
+     "id": 23021,
+     "name": "Shondo_Billin",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "tonic",
+    "where is the heretic"
+   ],
+   "refs": {
+    "faction_ids": [
+     238,
+     255,
+     288,
+     333
+    ],
+    "item_ids": [
+     13126
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shondo_and_the_Tonic"
+   ]
+  },
+  {
+   "path": "erudnint/Sparlus_Penfold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Sparlus Penfold",
+   "npcs": [
+    {
+     "id": 23017,
+     "name": "Sparlus_Penfold",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "erudnint/Toresian_Fhabel.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Toresian Fhabel",
+   "npcs": [
+    {
+     "id": 23073,
+     "name": "Toresian_Fhabel",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "assist Toresian",
+    "hail",
+    "study enchantment"
+   ],
+   "refs": {
+    "item_ids": [
+     13983
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.get_entity_list": 2,
+    "eq.unique_spawn": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Inert_Potion_Quest"
+   ]
+  },
+  {
+   "path": "erudnint/Trilani_Parlone.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Trilani Parlone",
+   "npcs": [
+    {
+     "id": 23020,
+     "name": "Trilani_Parlone",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "hail",
+    "husband"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     1056,
+     1057,
+     1596,
+     1597,
+     1598,
+     1599
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Mystic_Cloak",
+    "Tunare_Symbol_Quests"
+   ]
+  },
+  {
+   "path": "erudnint/Vasile_Jahnir.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Vasile Jahnir",
+   "npcs": [
+    {
+     "id": 23074,
+     "name": "Vasile_Jahnir",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "gatecaller",
+    "hail",
+    "slight problem"
+   ],
+   "refs": {
+    "faction_ids": [
+     254,
+     265,
+     266,
+     267
+    ],
+    "item_ids": [
+     7305,
+     12209,
+     13078,
+     13895,
+     15313
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rungupp_(Quest)",
+    "The_Power_of_the_Gatecallers"
+   ]
+  },
+  {
+   "path": "erudnint/Warden_Lius.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Warden Lius",
+   "npcs": [
+    {
+     "id": 23022,
+     "name": "Warden_Lius",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "heretic's remain",
+    "hollow men"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "Heretic_Battle"
+   ]
+  }
+ ]
+}

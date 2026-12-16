@@ -1,0 +1,216 @@
+{"zone": "skyshrine", "part": 3,
+ "quests": [
+  {"id": "wiki:Mask_of_Draconic_Enhancement_(Quest)", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:wakening", "CROSS_ZONE:velketor", "CROSS_ZONE:necropolis", "CROSS_ZONE:eastwastes", "CROSS_ZONE:sirens"],
+   "summary": "Iago never spawns, his faction gate can't be met, the Platinum Dragon Scale has no source, and the sealed container is a different item from the one he takes.",
+   "verified": [
+    "__Iago_Sabuela (npc 114276) is in no spawn group and no script spawns him",
+    "Crystalline Silk Mesh 11636 (recipe 6127) and Oily Goo Secretion 11637 (tar goos in wakening) are obtainable",
+    "Crystal Dragon Eye 11638, Golden Dragon Claw 11639 and Dragon Scripture Tablet 11651 drop where the wiki says",
+    "Recipe 8980 combines the four artifacts in container 17167 and makes 12993",
+    "Mask 12559 matches the wiki; its worn effect 1788 is within the client's spell data"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Iago Sabuela never spawns.", "cites": ["npc_types:114276"]},
+    {"category": "Script", "severity": "blocks", "text": "His script wouldn't run if he did: the file name has a space where the server looks for an underscore, and the NPC's name starts with two underscores.", "cites": ["content/quests/skyshrine/Iago Sabuela.pl:1", "npc_types:114276", "server/zone/quest_parser_collection.cpp:796"]},
+    {"category": "Faction", "severity": "blocks", "text": "The hand-ins need kindly or better, but Iago has no faction, so $faction is always 5.", "cites": ["content/quests/skyshrine/Iago Sabuela.pl:43", "npc_types:114276", "server/zone/client.cpp:8173"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Platinum Dragon Scale 11640 has no source. The wiki has it on a siren sorceress in Siren's Grotto; she spawns here without a loot table.", "cites": ["items:11640", "npc_types:125049", "wiki:Platinum_Dragon_Scale"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "The combine makes Small Sealed Bag 12993, an item of a Paineel quest, and Iago takes Sealed Box 28057, which comes from a quest in Highpass. The Sealed Artifact Container 12551 is used by neither.", "cites": ["tradeskill_recipe_entries:113089", "content/quests/skyshrine/Iago Sabuela.pl:52", "items:12551", "items:28057"]},
+    {"category": "Script", "severity": "degrades", "text": "Below kindly the hand-in is kept without a word: return_items only runs inside the faction check.", "cites": ["content/quests/skyshrine/Iago Sabuela.pl:43", "content/quests/skyshrine/Iago Sabuela.pl:62"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki isn't sure of the era: its note says most posts about the quest are from 2002 and later and that P99 doesn't have the NPC. The item pages call it Velious.", "cites": ["wiki:Mask_of_Draconic_Enhancement_(Quest)", "wiki:Platinum_Dragon_Scale"]}],
+   "fixes": [
+    {"text": "Rename the script file 'Iago Sabuela.pl' to this name. Replace EVENT_ITEM: take the Sealed Artifact Container and return items in every other case. The comments stand for the existing lines.", "file": "content/quests/skyshrine/Iago_Sabuela.pl", "new": true, "code": "sub EVENT_ITEM {\n  if ($faction <= 3 && plugin::check_handin(\\%itemcount, 11637 => 2, 11636 => 1)) {\n    # lines 45-50 unchanged\n  }\n  elsif ($faction <= 3 && plugin::check_handin(\\%itemcount, 12551 => 1)) { # Sealed Artifact Container\n    # lines 53-58 unchanged\n  }\n  else {\n    quest::say(\"I have no need of this, $name.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"},
+    {"text": "Give him his real name, the faction set of his fellow Mercutius (17982, primary Yelinak) and a spawn point. His position is in none of the sources: choose a spot in game and set @x, @y, @z and @h from it first. 600 s is the respawn of the other shrine NPCs.", "sql": "UPDATE npc_types SET name = 'Iago_Sabuela', npc_faction_id = 17982 WHERE id = 114276;\nINSERT INTO spawngroup (name) VALUES ('skyshrine_Iago_Sabuela');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 114276, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'skyshrine', 0, @x, @y, @z, @h, 600, 0, 0);"},
+    {"text": "Make the combine give the Sealed Artifact Container.", "sql": "UPDATE tradeskill_recipe_entries SET item_id = 12551 WHERE id = 113089 AND recipe_id = 8980;\nUPDATE tradeskill_recipe SET name = 'Sealed Artifact Container' WHERE id = 8980;"},
+    {"text": "Let the siren sorceress drop the Platinum Dragon Scale (NPC from the wiki). 19% is what the other three artifacts have here.", "sql": "INSERT INTO lootdrop (name) VALUES ('a_siren_sorceress_Misc');\nSET @ld = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 11640, 1, 0, 100);\nINSERT INTO loottable (name) VALUES ('a_siren_sorceress');\nSET @lt = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 19);\nUPDATE npc_types SET loottable_id = @lt WHERE id = 125049;"}]},
+
+  {"id": "wiki:Warrior_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Jendavudd_Fe`Dhar (npc 114262) spawns: spawn2 226491, primary faction 430",
+    "Seven hand-ins, one plate piece (24956-24962) and 3 gems each, give 31182-31188 as on the wiki, Jendavudd_Fe-Dhar.pl:48-68",
+    "Plate pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Reward stats match the wiki item pages",
+    "Wrong items are returned at ally, line 71"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Jendavudd_Fe-Dhar.pl:81", "content/quests/skyshrine/Jendavudd_Fe-Dhar.pl:82"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Jendavudd_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "repo:skyshrine/Jortreva_the_Crusader", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH"],
+   "summary": "Two later-era hand-ins of the Crusader quest line for the awakened Sleeper's Tomb; neither can be started or finished here and the script can stay off.",
+   "verified": [
+    "__Jortreva_the_Crusader (npc 114246) has no spawn point and no script spawns it",
+    "None of the six items (9343-9346, 9327, 9328) has a source",
+    "None of the Ancients the Crusaders speak of (Kildrukaun, Vyskudra, Tjudawos) is in npc_types"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Post-2001 content: the text has Kerafyrm freed and the Ancients holding his tomb, all six items are for Ranger, Rogue and Berserker, and the same quest line gives Monk/Beastlord pieces (30391). Leave it unused or remove the script.", "cites": ["content/quests/skyshrine/Jortreva_the_Crusader.pl:27", "content/quests/skyshrine/Jortreva_the_Crusader.pl:35", "npc_types:114246", "items:9343", "items:9327", "items:30391"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Were it used: wrong items are never returned, 'fate' gets two answers at once, and the bracketed 'recognize their mistake' and 'we must extinguish' get none.", "cites": ["content/quests/skyshrine/Jortreva_the_Crusader.pl:34", "content/quests/skyshrine/Jortreva_the_Crusader.pl:11", "content/quests/skyshrine/Jortreva_the_Crusader.pl:23", "content/quests/skyshrine/Jortreva_the_Crusader.pl:18"]}],
+   "fixes": []},
+
+  {"id": "wiki:Monk_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Komawin_Fe`Dhar (npc 114269) spawns: spawn2 226485, primary faction 430",
+    "Seven hand-ins, one leather piece (24970-24976) and 3 gems each, give 31189-31195 as on the wiki, Komawin_Fe-Dhar.pl:45-65",
+    "Leather pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Wrong items are returned at ally, line 68"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Komawin_Fe-Dhar.pl:78", "content/quests/skyshrine/Komawin_Fe-Dhar.pl:79"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The clicks of White Lotus Pants and Slippers need level 50; the wiki says 1 and 51.", "cites": ["items:31194", "items:31195", "wiki:White_Lotus_Pants", "wiki:White_Lotus_Slippers"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Komawin_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "repo:skyshrine/Larquin_Fe-Dhar", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor"],
+   "summary": "The Beastlord version of the Skyshrine armor quests. It works at ally with Claws of Veeshan, but the class came after this client. Remove it.",
+   "verified": [
+    "Larquin_Fe`Dhar (npc 114274) spawns: spawn2 29358",
+    "Seven hand-ins give 5446-5452, Larquin_Fe-Dhar.pl:45-65",
+    "All seven rewards are for class Beastlord only",
+    "He greets players by looking for a Beastlord, line 11"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Beastlord-only content. A 2001 character can't wear the rewards and would waste the no-drop leather pieces that the monk and druid quests need.", "cites": ["content/quests/skyshrine/Larquin_Fe-Dhar.pl:11", "content/quests/skyshrine/Larquin_Fe-Dhar.pl:45", "items:5446", "items:5452"]},
+    {"category": "Script", "severity": "cosmetic", "text": "If he stays: items are kept below ally.", "cites": ["content/quests/skyshrine/Larquin_Fe-Dhar.pl:78"]}],
+   "fixes": [
+    {"text": "Take him out of the zone. The script file can then be deleted.", "sql": "DELETE FROM spawnentry WHERE spawngroupID = 113465 AND npcID = 114274;\nDELETE FROM spawn2 WHERE id = 29358;"}]},
+
+  {"id": "repo:skyshrine/Lieutenant_Milven", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["WIKI_GAP", "CROSS_ZONE:kael"],
+   "summary": "Milven takes giant helmets and toes for shrine faction but never spawns, so nobody explains the missions; Sentry Kcor takes the same three items for the same factions, so the quest can still be done.",
+   "verified": [
+    "Both __Lieutenant_Milven rows (npc 114232, 114414) are in no spawn group and no script spawns them",
+    "Giant Warrior Helmet 29062, Storm Giant Toes 29124 and Frost Giant Toes 29125 drop in kael",
+    "Sentry_Kcor (npc 114581, spawn2 30914) takes all three for the same three factions, Sentry_Kcor.lua:14-32 and :55-61; he hints at none of them",
+    "The three hand-ins and the item return in Lieutenant_Milven.pl are sound, lines 25-64"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Lieutenant Milven never spawns, and his name in the database (__Lieutenant_Milven) doesn't match the script, so his missions are never told. The hand-ins themselves work at Kcor. The wiki's Helms of Giant Warriors names Milven in its box too, but says he isn't in the game there and uses Kcor.", "cites": ["npc_types:114232", "npc_types:114414", "content/quests/skyshrine/Lieutenant_Milven.pl:1", "wiki:Helms_of_Giant_Warriors", "content/quests/skyshrine/Sentry_Kcor.lua:20"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "He would pay 50 Claws of Veeshan and 50 Yelinak per helmet. Kcor pays 15 and 3, which is what the wiki lists.", "cites": ["content/quests/skyshrine/Lieutenant_Milven.pl:27", "content/quests/skyshrine/Sentry_Kcor.lua:27", "wiki:Helms_of_Giant_Warriors"]}],
+   "fixes": [
+    {"text": "Simplest: delete content/quests/skyshrine/Lieutenant_Milven.pl, since Kcor covers all three hand-ins. To have him in the zone instead, rename and place him. His position is in none of the sources: choose a spot in game and set @x, @y, @z and @h from it first.", "sql": "UPDATE npc_types SET name = 'Lieutenant_Milven' WHERE id = 114232;\nINSERT INTO spawngroup (name) VALUES ('skyshrine_Lieutenant_Milven');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 114232, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'skyshrine', 0, @x, @y, @z, @h, 600, 0, 0);"}]},
+
+  {"id": "wiki:Tormax's_Head_-_Dragons", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:kael"],
+   "summary": "The head and the exchange of all three rewards work, but Yelinak asks for a higher faction than the wiki and King Tormax's faction never drops.",
+   "verified": [
+    "Lord_Yelinak (npc 114106) spawns: spawn2 29110, primary faction 436",
+    "King_Tormax (npc 113215) spawns: spawn2 28005, and always drops head 30516",
+    "Head -> sword 29647 -> boots 29645 -> helm 29648 -> sword, Lord_Yelinak.pl:39-64",
+    "Wrong items, and all items below kindly, are returned, lines 68 and 74",
+    "Reward stats and the sword's proc (508, level 50) match the wiki; the boots' Flowing Thought II is 2 mana regeneration on the item"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "Dialogue and hand-in need kindly with Yelinak. The wiki says he takes the head at amiable or better.", "cites": ["content/quests/skyshrine/Lord_Yelinak.pl:3", "content/quests/skyshrine/Lord_Yelinak.pl:37", "wiki:Tormax's_Head_-_Dragons"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki has King Tormax (429) worse. The script lowers Kromzek (448) instead.", "cites": ["content/quests/skyshrine/Lord_Yelinak.pl:47", "faction_list:429", "wiki:Tormax's_Head_-_Dragons"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Only the full sentence 'I wish to prove my worth' gets the task. His greeting says 'you must prove your worth beyond doubt' and offers 'a small challenge', which he doesn't answer. The hand-in works without it.", "cites": ["content/quests/skyshrine/Lord_Yelinak.pl:7", "content/quests/skyshrine/Lord_Yelinak.pl:11"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "White Dragon Helm has no worn effect; the wiki lists Endure Magic.", "cites": ["items:29648", "wiki:White_Dragon_Helm"]}],
+   "fixes": [
+    {"text": "Open both handlers at amiable (lines 3 and 37).", "file": "content/quests/skyshrine/Lord_Yelinak.pl", "code": "if ($faction <= 4) { # amiable or better"},
+    {"text": "Lower King Tormax on the head hand-in (replaces line 47). The amount isn't on the wiki; 100 is what the script uses for Kromzek.", "file": "content/quests/skyshrine/Lord_Yelinak.pl", "code": "      quest::faction(429,-100); # King Tormax"}]},
+
+  {"id": "wiki:Enchanter_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor", "CROSS_ZONE:sirens"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Lothieder_Fe`Dhar (npc 114271) spawns: spawn2 226481, primary faction 430",
+    "Seven hand-ins, one silk piece (24977-24983) and 3 gems each, give 31175-31181 as on the wiki, Lothieder_Fe-Dhar.pl:45-65",
+    "Silk pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth, Siren's Grotto and other Velious zones",
+    "Faction changes go the way the wiki says, lines 74-76",
+    "Reward stats and clicks match the wiki item pages; wrong items are returned at ally, line 68"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Lothieder_Fe-Dhar.pl:78", "content/quests/skyshrine/Lothieder_Fe-Dhar.pl:79"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Lothieder_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "repo:skyshrine/Mercutius_Del_Torre", "status": "BROKEN", "confidence": "MED",
+   "tags": ["WIKI_GAP", "CROSS_ZONE:kael", "CROSS_ZONE:westwastes", "CROSS_ZONE:wakening", "CROSS_ZONE:thurgadina", "CROSS_ZONE:sirens", "CROSS_ZONE:necropolis"],
+   "summary": "Three bard instruments for materials that can all be gathered and crafted, but Mercutius never spawns.",
+   "verified": [
+    "__Mercutius_Del_Torre (npc 114278) is in no spawn group and no script spawns him",
+    "Drum: Kromrif Bones 11655 (kael) and Cured Brontotherium Hide 11654 (recipe 6362)",
+    "Lute: Siren Hair 1834 (sirens) and Shellacked Brontotherium Femur 11657 (recipe 3392)",
+    "Horn: Black Sapphire 10036 and Shellacked Dragon Horn 11658 (recipe 3393)",
+    "Tannin 11659 and shellac 11660 can be brewed (recipes 1355, 1356) from goo 11637, a water flask and Thurgadin liquor",
+    "Rewards 12552-12554 exist with bard modifiers 23-24; wrong items are returned, line 56"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Mercutius never spawns, and his name in the database (__Mercutius_Del_Torre) doesn't match the script.", "cites": ["npc_types:114278", "content/quests/skyshrine/Mercutius_Del_Torre.pl:42"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki has neither the NPC nor the instruments. He belongs to the same Draconic Loyalist Fellowship as Iago Sabuela and Evreth Menesez, whom the wiki has, so the era is inferred from them.", "cites": ["content/quests/skyshrine/Mercutius_Del_Torre.pl:6", "wiki:Mask_of_Draconic_Enhancement_(Quest)", "wiki:Evreth_Menesez"]}],
+   "fixes": [
+    {"text": "Give him the name the script uses and a spawn point. His position is in none of the sources: choose a spot in game and set @x, @y, @z and @h from it first. 600 s is the respawn of the other shrine NPCs.", "sql": "UPDATE npc_types SET name = 'Mercutius_Del_Torre' WHERE id = 114278;\nINSERT INTO spawngroup (name) VALUES ('skyshrine_Mercutius_Del_Torre');\nSET @sg = LAST_INSERT_ID();\nINSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 114278, 100);\nINSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'skyshrine', 0, @x, @y, @z, @h, 600, 0, 0);"}]},
+
+  {"id": "wiki:Ranger_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Nalelin_Fe`Dhar (npc 114266) spawns: spawn2 226487, primary faction 430",
+    "Seven hand-ins, one chain piece (24963-24969) and 3 gems each, give 31112-31118 as on the wiki, Nalelin_Fe-Dhar.pl:45-65",
+    "Chain pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Reward stats match the wiki item pages",
+    "Wrong items are returned at ally, line 68"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Nalelin_Fe-Dhar.pl:78", "content/quests/skyshrine/Nalelin_Fe-Dhar.pl:79"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Nalelin_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Magician_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor", "CROSS_ZONE:sirens"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Ocoenydd_Fe`Dhar (npc 114270) spawns: spawn2 226480 (x 1372, y 1401), where the wiki puts him",
+    "Seven hand-ins, one silk piece (24977-24983) and 3 gems each, give 31168-31174 as on the wiki, Ocoenydd_Fe-Dhar.pl:45-65",
+    "Silk pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth, Siren's Grotto and other Velious zones",
+    "Reward stats and clicks match the wiki item pages",
+    "Wrong items are returned at ally, line 68"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Ocoenydd_Fe-Dhar.pl:78", "content/quests/skyshrine/Ocoenydd_Fe-Dhar.pl:79"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Ocoenydd_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Shadowknight_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Onerind_Fe`Dhar (npc 114264) spawns: spawn2 226489, primary faction 430",
+    "Seven hand-ins, one plate piece (24956-24962) and 3 gems each, give 31098-31104 as on the wiki, Onerind_Fe-Dhar.pl:47-67",
+    "Plate pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in Velketor's Labyrinth and other Velious zones",
+    "Reward stats match the wiki item pages",
+    "Wrong items are returned at ally, line 70"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Onerind_Fe-Dhar.pl:80", "content/quests/skyshrine/Onerind_Fe-Dhar.pl:81"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Onerind_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "wiki:Druid_Skyshrine_Armor_Quests", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:templeveeshan", "CROSS_ZONE:velketor", "CROSS_ZONE:sirens", "CROSS_ZONE:cobaltscar"],
+   "summary": "All seven pieces can be earned at ally, but players below ally lose the items they hand in.",
+   "verified": [
+    "Qynydd_Fe`Dhar (npc 114272) spawns: spawn2 226484, primary faction 430",
+    "Seven hand-ins, one leather piece (24970-24976) and 3 gems each, give 31147-31153 as on the wiki, Qynydd_Fe-Dhar.pl:45-65",
+    "Leather pieces drop in the Temple of Veeshan (lootdrops 27573, 80047-80049)",
+    "All seven gems drop in velketor, sirens or cobaltscar",
+    "Faction changes go the way the wiki says, lines 74-76",
+    "Reward stats and clicks match the wiki item pages; wrong items are returned at ally, line 68"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "A player below ally who hands in gets \"I do not know you well enough...\" and loses everything, including the no-drop Temple of Veeshan piece: that branch has no return_items.", "cites": ["content/quests/skyshrine/Qynydd_Fe-Dhar.pl:78", "content/quests/skyshrine/Qynydd_Fe-Dhar.pl:79"]}],
+   "fixes": [
+    {"text": "Return the items in the last else branch of EVENT_ITEM.", "file": "content/quests/skyshrine/Qynydd_Fe-Dhar.pl", "code": "  else {\n    quest::say(\"I do not know you well enough to entrust such an item to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"}]},
+
+  {"id": "repo:skyshrine/Roagar_Far-Huin", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH"],
+   "summary": "The Berserker version of the Skyshrine armor quests, a class from after this client. The NPC never spawns, so nothing runs. Remove the script.",
+   "verified": [
+    "__Roagar_Far`Huin (npc 114281) is in no spawn group and no script spawns him",
+    "All seven rewards 55324-55330 are for class Berserker only",
+    "The script's author says that all its text is made up, line 8"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Berserker-only content that can't run: the NPC never spawns and his name doesn't match the script. Remove it.", "cites": ["content/quests/skyshrine/Roagar_Far-Huin.pl:13", "content/quests/skyshrine/Roagar_Far-Huin.pl:47", "npc_types:114281", "items:55324"]}],
+   "fixes": []}
+ ],
+ "zone_issues": []}

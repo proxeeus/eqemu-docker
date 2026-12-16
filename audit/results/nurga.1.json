@@ -1,0 +1,14 @@
+{"zone": "nurga", "part": 1, "quests": [], "zone_issues": [
+  {"category": "Script", "severity": "degrades",
+   "text": "The sleeping ogre (107263), the only one that spawns, leaves with quest::depop(), which disables its spawn timer. After one monk has summoned Trunt, the next can't hand in Breath of Gwan until the zone has shut down; its respawn is meant to be 600 s. Fix: quest::depop_withtimer() on line 11. Also listed under the Monk Epic.",
+   "cites": ["content/quests/nurga/a_sleeping_ogre.pl:11", "spawn2:218306", "server/zone/spawn2.cpp:357", "wiki:Monk_Epic_Quest"]},
+  {"category": "Script", "severity": "degrades",
+   "text": "The sleeping ogre keeps wrong items: EVENT_ITEM has no return_items. Fix: plugin::return_items(\\%itemcount); after the if block. Also listed under the Monk Epic.",
+   "cites": ["content/quests/nurga/a_sleeping_ogre.pl:7", "content/quests/nurga/a_sleeping_ogre.pl:18"]},
+  {"category": "Script", "severity": "cosmetic",
+   "text": "Trunt says 'I am unable to attack .' when he appears: his EVENT_SPAWN calls quest::attack($name), but a spawn event has no player, so $name is empty. He is on the General KOS faction, so he doesn't need the call to be hostile. Fix: delete Trunt.pl. To make him go for the monk at once, use the id that quest::spawn2 returns in a_sleeping_ogre.pl and add $client to his hate list.",
+   "cites": ["content/quests/nurga/Trunt.pl:2", "server/zone/entity.cpp:707", "server/zone/questmgr.cpp:1796", "npc_types:107161"]},
+  {"category": "Wiki Discrepancy", "severity": "cosmetic",
+   "text": "The wiki has a level 30 sleeping ogre at loc (-1498, -68) and a second spot at (-1380, 245). Here the first spot holds a level 18 one, the second holds goblins, and the level 30 version (107101) has no spawn point. The hand-in works with the one that spawns.",
+   "cites": ["npc_types:107263", "npc_types:107101", "spawn2:218306", "spawn2:218207", "wiki:Mines_of_Nurga"]}
+]}

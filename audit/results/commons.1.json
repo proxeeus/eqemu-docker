@@ -1,0 +1,330 @@
+{
+ "zone": "commons",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Cutthroat_Rings",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freportw"
+   ],
+   "summary": "The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction.",
+   "verified": [
+    "Guard_Valon (npcs 21086, 21109) shares spawn2 9637, 50% each, grid 52; both use the same script",
+    "[hunt dervish cutthroats] -> Bag for Cutthroat Rings 17975 (8 slots), Guard_Valon.pl:15",
+    "Ring 1903 drops 75% from dervish cutthroats (loottable 23) and thugs (loottable 43) in commons and fits the bag",
+    "Recipe 8606: 8x 1903 in container 17975 -> 12272, no fail, enabled",
+    "12272 -> Militia Armory Token 12273, exp and faction, Guard_Valon.pl:28; other items come back (line 36)",
+    "Armorer_Dellin (npc 9007) spawns in freportw and takes 12273 for tunic 3097"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:40",
+      "faction_list:229",
+      "faction_list:336",
+      "npc_faction_entries:20014/336",
+      "content/quests/freportw/Armorer_Dellin.lua:15",
+      "wiki:Cutthroat_Rings"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires at least indifferent with the Freeport Militia. The script gives the bag and takes the rings at any faction.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:15",
+      "content/quests/commons/Guard_Valon.pl:28",
+      "wiki:Cutthroat_Rings"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki makes Orc Picks the prerequisite. Here anyone who says the phrase gets the bag, though only the reply to the picks reveals it.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:15",
+      "content/quests/commons/Guard_Valon.pl:23",
+      "wiki:Cutthroat_Rings"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 40: use the Underground faction.",
+     "file": "content/quests/commons/Guard_Valon.pl",
+     "code": "quest::faction(336,10); #coalition of tradefolk underground"
+    },
+    {
+     "text": "Line 15: require indifferent or better for the bag.",
+     "file": "content/quests/commons/Guard_Valon.pl",
+     "code": "  if ($faction <= 5 && $text=~/hunt dervish cutthroats/i) {"
+    },
+    {
+     "text": "Line 28: the same for the hand-in; below that the rings fall through to return_items.",
+     "file": "content/quests/commons/Guard_Valon.pl",
+     "code": "  elsif ($faction <= 5 && plugin::check_handin(\\%itemcount, 12272 => 1)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Picks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one.",
+   "verified": [
+    "Guard_Valon (npcs 21086, 21109) spawns: spawn2 9637",
+    "Each reply contains the keyword for the next: dangers, assist, hunt dervish cutthroats (Guard_Valon.pl:6-23)",
+    "Orc Pawn Pick 13885 drops 2.64% from orc_pawn in commons (21005) and ecommons (22005), 10.6% from a_deathfist_pawn 10002 in freporte",
+    "4x 13885 -> 1 gold, 68590 exp, factions 330 and 229 up, 281 and 362 down; other items come back (line 36)"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:40",
+      "faction_list:229",
+      "faction_list:336",
+      "npc_faction_entries:20014/336",
+      "content/quests/freportw/Armorer_Dellin.lua:15",
+      "wiki:Orc_Picks"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The wiki says dubious is sufficient; the script has no check. Valon attacks at scowls and sometimes at threatening, so little changes.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:22",
+      "server/zone/aggro.cpp:526",
+      "wiki:Orc_Picks"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "68590 exp is a flat amount: 1% of level 19 by the script's comment, but enough to take a level 1 character to level 5 in one hand-in. The wiki measured about 11% of a level at levels 1 to 7.",
+     "cites": [
+      "content/quests/commons/Guard_Valon.pl:25",
+      "server/zone/exp.cpp:1086",
+      "wiki:Orc_Picks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Line 40: use the Underground faction.",
+     "file": "content/quests/commons/Guard_Valon.pl",
+     "code": "quest::faction(336,10); #coalition of tradefolk underground"
+    }
+   ]
+  },
+  {
+   "id": "repo:commons/Ranvigoz_Tonsmith",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.",
+   "verified": [
+    "Ranvigoz_Tonsmith (npc 21041) spawns: spawn2 9659",
+    "Bracers 4177 -> 4185, Greaves 4179 -> 4187, Pauldron 4175 -> 4183, Breastplate 4174 -> 4182 (lines 23-33)",
+    "Weights 3.0, 5.6, 3.3 and 7.5 and the small-race list match the wiki; stats are unchanged",
+    "The full-size pieces come from Ulan (npc 14073) and Shakrn Meadowgreen (npc 14075) in southkarana; both spawn and every item they ask for drops",
+    "At indifferent or better, wrong items come back (line 36)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.",
+     "cites": [
+      "content/quests/commons/Ranvigoz_Tonsmith.pl:22",
+      "faction_list:291",
+      "npc_faction:219",
+      "server/zone/trading.cpp:784"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent.",
+     "cites": [
+      "content/quests/commons/Ranvigoz_Tonsmith.pl:22",
+      "wiki:Armor_Size"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ranvigoz: resize only at amiable or better (from the wiki: indifferent is refused) and hand the armor back otherwise. Replace line 22 and lines 44-45.",
+     "file": "content/quests/commons/Ranvigoz_Tonsmith.pl",
+     "code": "  if ($faction <= 4) {\n  # ... lines 23-43 stay as they are ...\n  }\n  else {\n    quest::emote(\"will not speak to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:commons/Timtok_Tonsmith",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.",
+   "verified": [
+    "Timtok_Tonsmith (npc 21040) spawns: spawn2 9658",
+    "Gauntlets 4178 -> 4186, Vambraces 4176 -> 4184, Helm 4173 -> 4181, Boots 4180 -> 4188 (lines 23-34)",
+    "Weights 3.7, 4.8, 4.5 and 4.8 and the small-race list match the wiki; stats are unchanged",
+    "The full-size pieces come from Ulan (npc 14073) and Shakrn Meadowgreen (npc 14075) in southkarana; both spawn and every item they ask for drops",
+    "At indifferent or better, wrong items come back (line 36)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.",
+     "cites": [
+      "content/quests/commons/Timtok_Tonsmith.pl:22",
+      "faction_list:291",
+      "npc_faction:218",
+      "server/zone/trading.cpp:784"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent.",
+     "cites": [
+      "content/quests/commons/Timtok_Tonsmith.pl:22",
+      "wiki:Armor_Size"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Timtok: resize only at amiable or better (from the wiki: indifferent is refused) and hand the armor back otherwise. Replace line 22 and lines 44-45.",
+     "file": "content/quests/commons/Timtok_Tonsmith.pl",
+     "code": "  if ($faction <= 4) {\n  # ... lines 23-43 stay as they are ...\n  }\n  else {\n    quest::emote(\"will not speak to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Letter_to_Master_Whoopal",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply and no reward.",
+   "verified": [
+    "Wallin_Slyfoot (npc 21049) spawns: spawn2 9676, grid 77; a halfling who says [assist] gets 18957 (Wallin_Slyfoot.pl:13-16)",
+    "Master_Whoopal (npc 25167) spawns in nektulos: spawn2 223952, 25%; the other three entries are Quester Dunden, who can be killed",
+    "Whoopal's script has only event_combat and event_death_complete; 18957 is taken only by Draxiz N`Ryt (neriakb) for the Innoruuk quest",
+    "The letter is no-drop, so Whoopal hands it back; its text row books:171 exists"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Master Whoopal has no event_trade: he returns the letter and gives no text, coin, exp or faction.",
+     "cites": [
+      "content/quests/nektulos/Master_Whoopal.lua:1",
+      "items:18957",
+      "server/zone/trading.cpp:785",
+      "wiki:Letter_to_Master_Whoopal"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page lists no race limit; the script turns away everyone who isn't a halfling or disguised as one. The wiki's Innoruuk quest needs the halfling mask at this step, so the check looks intended. The refusal text is made up.",
+     "cites": [
+      "content/quests/commons/Wallin_Slyfoot.pl:6",
+      "content/quests/commons/Wallin_Slyfoot.pl:14",
+      "wiki:Letter_to_Master_Whoopal",
+      "wiki:Innoruuk_Symbol_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the hand-in. Text, 1 silver and the faction directions are from the wiki. The wiki gives no faction or exp amounts: +10/-10 and 500 exp are placeholders to set by hand.",
+     "file": "content/quests/nektulos/Master_Whoopal.lua",
+     "code": "function event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 18957})) then -- Leatherfoot Raider Orders\n\t\te.self:Say(\"You have my gratitude for getting this note to me safely. Here are some coins as payment. I'm sorry it's all I can spare at the time. We are in need of constant supplies to hold off the assaults of the dark elves who inhabit this tainted dark forest.\");\n\t\te.other:Faction(286,10,0); -- Mayor Gubbin\n\t\te.other:Faction(355,10,0); -- Storm Reapers\n\t\te.other:Faction(292,10,0); -- Merchants of Rivervale\n\t\te.other:Faction(324,-10,0); -- Unkempt Druids\n\t\te.other:AddEXP(500);\n\t\te.other:GiveCash(0,1,0,0);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Armor_Size",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:southkarana"
+   ],
+   "summary": "Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent.",
+   "verified": [
+    "Implemented in commons/Ranvigoz_Tonsmith.pl and commons/Timtok_Tonsmith.pl; the dossier found no script for this page",
+    "Timtok (npc 21040, spawn2 9658) and Ranvigoz (npc 21041, spawn2 9659) always spawn",
+    "Items 4173-4180 -> 4181-4188, one for one, split between the brothers as on the wiki",
+    "All eight small items have the wiki's weights",
+    "The full-size pieces come from Ulan (npc 14073) and Shakrn Meadowgreen (npc 14075) in southkarana; both spawn and every item they ask for drops"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "With faction worse than indifferent both smiths keep the armor and give nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.",
+     "cites": [
+      "content/quests/commons/Ranvigoz_Tonsmith.pl:22",
+      "content/quests/commons/Timtok_Tonsmith.pl:22",
+      "faction_list:291",
+      "server/zone/trading.cpp:784"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki reports that the smiths talk to indifferent players but don't resize for them. The scripts resize at indifferent.",
+     "cites": [
+      "content/quests/commons/Ranvigoz_Tonsmith.pl:22",
+      "content/quests/commons/Timtok_Tonsmith.pl:22",
+      "wiki:Armor_Size"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each resize raises factions 229, 281, 291 and 5017 by 10. The wiki mentions no faction change.",
+     "cites": [
+      "content/quests/commons/Ranvigoz_Tonsmith.pl:40",
+      "content/quests/commons/Timtok_Tonsmith.pl:40",
+      "wiki:Armor_Size"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ranvigoz: resize only at amiable or better (from the wiki: indifferent is refused) and hand the armor back otherwise. Replace line 22 and lines 44-45.",
+     "file": "content/quests/commons/Ranvigoz_Tonsmith.pl",
+     "code": "  if ($faction <= 4) {\n  # ... lines 23-43 stay as they are ...\n  }\n  else {\n    quest::emote(\"will not speak to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    },
+    {
+     "text": "Timtok: resize only at amiable or better (from the wiki: indifferent is refused) and hand the armor back otherwise. Replace line 22 and lines 44-45.",
+     "file": "content/quests/commons/Timtok_Tonsmith.pl",
+     "code": "  if ($faction <= 4) {\n  # ... lines 23-43 stay as they are ...\n  }\n  else {\n    quest::emote(\"will not speak to you, yet.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

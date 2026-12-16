@@ -1,0 +1,904 @@
+{
+ "zone": "neriakc",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Thex_Mallet_Quest",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:befallen"
+   ],
+   "summary": "Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing.",
+   "verified": [
+    "Loveal (npc 42042) and Kizdean (npc 21006) spawn at 100%: spawn2 14769, 9589",
+    "Password -> note 18891: commons/Kizdean_Gix.pl:8-11; the note's text NoteToHubard is in books",
+    "Note -> #Cmdr_Windstream (npc 36096) at (-88, -637, -66), who always drops Mallet Stem 17933 (lootdrop 88899)",
+    "Head 13392 and hilt 13391 drop ~22% each from an_elf_skeleton (npcs 36013, 36062, spawn2 11486)",
+    "Recipe 9152 makes Thex Mallet 13390 in the stem (2 slots, sizes fit)",
+    "Mallet -> Reaper of the Dead 5374, exp and faction: Loveal_S-Nez.pl:40-51",
+    "MED: Lrodd takes the note only while he isn't fighting. That a player can finish the trade after approaching with Invisibility versus Undead was read in the source, not tried"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Skeleton Lrodd is KOS to every race (Befallen Inhabitants, -1000) and undead, so he attacks on sight and an engaged NPC refuses trades. The wiki says he is indifferent to all players. Only invisibility versus undead gets near him, and opening the trade breaks it.",
+     "cites": [
+      "npc_faction:3050",
+      "faction_list_mod:4554",
+      "npc_types:36040",
+      "npc_types:36064",
+      "server/zone/client_packet.cpp:15859",
+      "server/zone/client_packet.cpp:15866",
+      "wiki:Thex_Mallet_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable with The Dead for the last hand-in. The script has no faction check.",
+     "cites": [
+      "content/quests/neriakc/Loveal_S-Nez.pl:40",
+      "wiki:Thex_Mallet_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Each note spawns another Windstream, even if one is already up.",
+     "cites": [
+      "content/quests/befallen/skeleton_Lrodd.lua:6"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Loveal also pays 14 silver, and the Ring of the Dead (13393, 13394) has no source. The wiki says the ring was removed in December 1999.",
+     "cites": [
+      "content/quests/neriakc/Loveal_S-Nez.pl:43",
+      "items:13393",
+      "items:13394",
+      "wiki:Thex_Mallet_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make Lrodd indifferent to everyone. Only his two versions use faction set 3050.",
+     "sql": "UPDATE npc_faction SET primaryfaction = 0 WHERE id = 3050;"
+    },
+    {
+     "text": "Check the faction before the mallet is taken (line 40). A player below amiable gets his item back and no reward.",
+     "file": "content/quests/neriakc/Loveal_S-Nez.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 13390 => 1)){#Thex Mallet"
+    },
+    {
+     "text": "Spawn Windstream only once (line 6).",
+     "file": "content/quests/befallen/skeleton_Lrodd.lua",
+     "code": "eq.unique_spawn(36096,0,0,-88,-637,-66,254);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Innoruuk_Symbol_Quests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:neriaka",
+    "CROSS_ZONE:neriakb",
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach.",
+   "verified": [
+    "Initiate: 4x Woven Grass Amulet 14550 (11 Nektulos NPCs) -> 1369: Perrir_Zexus.pl:31-40",
+    "Master_Whoopal (npc 25167, spawn2 223952, 25%) always drops head 12807; Draxiz gives mask 2284: Draxiz_N-Ryt.pl:5-9",
+    "Wallin_Slyfoot (npc 21049, spawn2 9676) gives 18957 to a Halfling; $race follows the illusion (server/zone/embparser.cpp:1512)",
+    "Handing 18957 to Draxiz spawns npc 41104, which is a vengeful_spirit without loot",
+    "Head of a Halfling Spy 12497 has no source in database or scripts",
+    "The rest of the Regent part is sound: Dran -> 19030 -> Szorn -> 19029; Ennixy spawns Swiftmoon (npc 56150), who always drops 19028 and 12498; Szorn -> 12499; Ithvol takes the four items",
+    "Steel Boning 12073 can be made: recipe 3560, file from recipe 3663, File Mold 12012 sold by 14 spawning merchants"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Draxiz spawns npc 41104, a level 30 invisible vengeful_spirit. No leatherfoot spy exists in the database, although its script #a_leatherfoot_spy.pl does.",
+     "cites": [
+      "content/quests/neriakb/Draxiz_N-Ryt.pl:14",
+      "npc_types:41104",
+      "content/quests/neriakb/#a_leatherfoot_spy.pl:1",
+      "wiki:A_Leatherfoot_Spy"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Head of a Halfling Spy 12497 drops from nothing, so Ithvol can't be given what he needs for the Disciple Symbol 1370, and the Regent Symbol 1371 needs that one.",
+     "cites": [
+      "items:12497",
+      "npc_types:41104",
+      "content/quests/neriakc/Ithvol_K-Jasn.pl:27",
+      "content/quests/neriakc/Ithvol_K-Jasn.pl:38"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "The spawn point has x and y swapped: x -158, y -506. All spawns of neriakb lie between x -1239 and -476 and y -271 and 178. The wiki's /loc (-180, -560) gives y first.",
+     "cites": [
+      "content/quests/neriakb/Draxiz_N-Ryt.pl:14",
+      "spawn2:6727",
+      "wiki:A_Leatherfoot_Spy"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "On the wiki Perrir turns away players who are dubious or apprehensive. The script talks to and rewards anyone.",
+     "cites": [
+      "content/quests/neriakc/Perrir_Zexus.pl:14",
+      "content/quests/neriakc/Perrir_Zexus.pl:31",
+      "wiki:Innoruuk_Symbol_Quests"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The spy's line runs in EVENT_SPAWN, where $name is empty.",
+     "cites": [
+      "content/quests/neriakb/#a_leatherfoot_spy.pl:5"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Ithvol's and Perrir's reward texts use quest::emote, so they read as an action instead of speech.",
+     "cites": [
+      "content/quests/neriakc/Ithvol_K-Jasn.pl:28",
+      "content/quests/neriakc/Perrir_Zexus.pl:32"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Initiate hand-in leaves out Primordial Malice, a faction no NPC has, and its reward text is made up.",
+     "cites": [
+      "content/quests/neriakc/Perrir_Zexus.pl:32",
+      "content/quests/neriakc/Perrir_Zexus.pl:39",
+      "wiki:Innoruuk_Symbol_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Turn the unused npc 41104 into the spy (nothing else refers to it). Level, class, hp, damage, AC and place are from the wiki; faction set 17600 is Master Whoopal's, with the same hits as the wiki lists.",
+     "sql": "UPDATE npc_types SET name = '#a_leatherfoot_spy', level = 20, race = 11, class = 9, bodytype = 1, gender = 0, size = 3.5, hp = 504, mindmg = 8, maxdmg = 42, AC = 186, see_hide = 1, npc_faction_id = 17600 WHERE id = 41104;"
+    },
+    {
+     "text": "Give the spy the head. The wiki's Rusty Rapier and Bronze Dagger drops can be added later.",
+     "sql": "INSERT INTO loottable (name) VALUES ('a_leatherfoot_spy'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('a_leatherfoot_spy_head'); SET @ld = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 12497, 1, 0, 100, 1); UPDATE npc_types SET loottable_id = @lt WHERE id = 41104;"
+    },
+    {
+     "text": "Swap x and y on line 14. Check in game that the spot lies in the passage behind the waterfall; the wiki has x -560, y -180 and no z.",
+     "file": "content/quests/neriakb/Draxiz_N-Ryt.pl",
+     "code": "quest::unique_spawn(41104,0,0,-506.42,-158.12,-3.6);"
+    },
+    {
+     "text": "Let the spy speak when the fight starts: move line 5 from EVENT_SPAWN to a new sub.",
+     "file": "content/quests/neriakb/#a_leatherfoot_spy.pl",
+     "code": "sub EVENT_AGGRO {\n  quest::say(\"I have been discovered!!! You will never stop us from reclaiming the Nektulos for Karana, $name!!\");\n}"
+    },
+    {
+     "text": "Refuse players below indifferent, in the greeting and at the amulets (line 31).",
+     "file": "content/quests/neriakc/Perrir_Zexus.pl",
+     "code": "if($faction <= 5 && plugin::check_handin(\\%itemcount, 14550 => 4)) {#Woven Grass Amulets\n# and in EVENT_SAY, as the hail answer when $faction > 5:\nquest::say(\"You are worthless and pathetic! You could never be of service to our temple! Begone before your innards decorate our walls!\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Death_of_Lyda_Nasin",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked.",
+   "verified": [
+    "Tani_N`Mar (npc 42000) spawns: spawn2 14714, 100%; her texts lead to [sent by TanI]",
+    "Giz_Dinree (npcs 10010, 10177) spawns at night: spawn2 6848, condition 2 is set to 1 at 21h and 0 at 7h (spawn_events 41, 42)",
+    "Giz answers 'sent by Tani': freporte/Giz_Dinree.lua:4",
+    "Lyda_Nasin (npc 10193) spawns: spawn2 6849, 50%, and always drops Human Head 13892 (lootdrop 89077)",
+    "Head -> Cinctured Whip 5066, 8 silver, 5000 exp: Tani_N-Mar.pl:41-51; whip stats match the wiki",
+    "No NPC has primary faction 244; Tani herself has 5008"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008 (Hall of the Ebon Mask).",
+     "cites": [
+      "content/quests/neriakc/Tani_N-Mar.pl:45",
+      "faction_list:244",
+      "faction_list:5008",
+      "npc_faction:20010"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better. The script has no check.",
+     "cites": [
+      "content/quests/neriakc/Tani_N-Mar.pl:41",
+      "wiki:Death_of_Lyda_Nasin"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Lyda can be there at any hour, sharing her spot with the merchant Lunce Nasin. On the wiki she comes at 9pm.",
+     "cites": [
+      "spawnentry:9060/10193",
+      "spawnentry:9060/10011",
+      "wiki:Death_of_Lyda_Nasin"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use 5008 on line 45.",
+     "file": "content/quests/neriakc/Tani_N-Mar.pl",
+     "code": "quest::faction(5008,5);"
+    },
+    {
+     "text": "Check the faction before the head is taken (line 41). A player below amiable gets his item back and no reward.",
+     "file": "content/quests/neriakc/Tani_N-Mar.pl",
+     "code": "if ($faction <= 4 && plugin::check_handin(\\%itemcount, 13892 =>1 )) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Sir_Lindeal's_Testimony",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lavastorm"
+   ],
+   "summary": "Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing.",
+   "verified": [
+    "Loveal (npc 42042) spawns: spawn2 14769; the texts link [delegated duties] -> [perform a test]: Loveal_S-Nez.pl:5-13",
+    "Sir_Lindeal (npc 27050) spawns: spawn2 43223, 100%; Testimony 18828 drops ~19% (lootdrop 25928)",
+    "Sir Lindeal's kill hits match the wiki's factions: npc_faction 6156",
+    "Testimony -> Cloak 2317, 14 silver, 33750 exp, factions 239 and 303 up, 278, 275, 245 and 1522 down: lines 28-39",
+    "Cloak 2317 matches the wiki (AC 4, 2 charges, spell 235, CLR SHD NEC)"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki says the quest can't be done at indifferent and that Loveal turns players away at apprehensive. The script has no check.",
+     "cites": [
+      "content/quests/neriakc/Loveal_S-Nez.pl:11",
+      "content/quests/neriakc/Loveal_S-Nez.pl:28",
+      "wiki:Sir_Lindeal's_Testimony"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Pays 14 silver; the wiki says about 14 gold. The comment in the script shows that silver was meant.",
+     "cites": [
+      "content/quests/neriakc/Loveal_S-Nez.pl:31",
+      "wiki:Sir_Lindeal's_Testimony"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Check the faction before the Testimony is taken (line 28). The wiki's server took it and gave nothing; returning it is kinder.",
+     "file": "content/quests/neriakc/Loveal_S-Nez.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 18828 => 1)){#Testimony"
+    },
+    {
+     "text": "Refuse the task on line 11 at apprehensive or worse. The text is from the wiki.",
+     "file": "content/quests/neriakc/Loveal_S-Nez.pl",
+     "code": "if($text=~/perform a test/i && $faction > 5){\n  quest::say(\"How dare you enter my presence?! In the name of the Dead I should strike you down!\");\n}\nelsif($text=~/perform a test/i){"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Book_of_Turmoil_Quest",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:neriakb",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned.",
+   "verified": [
+    "Both Lokars (npcs 42036, 42098) spawn: spawn2 14764, 50/50",
+    "7pp worth of one coin type -> note 18200: Lokar_To-Biath.pl:23-29",
+    "Rysva_To`Biath (npc 41042) spawns: spawn2 6680; 18200 -> 18201: Rysva_To-Biath.pl:10-16; both note texts are in books",
+    "Both Lokars have loottable 0; Dark Elf Decapitated Head 13846 has no source",
+    "Rysva would give book 18202 for the head (line 17)",
+    "Oracle_of_K`Arnon (npc 69044) spawns: spawn2 12211; book -> Glowing Torch 10071, exp and faction: Oracle_of_K-Arnon.pl:83-90"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Dark Elf Decapitated Head 13846 drops from nothing. The wiki has Lokar drop it always.",
+     "cites": [
+      "items:13846",
+      "npc_types:42036",
+      "npc_types:42098",
+      "wiki:Lokar_To`Biath"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Rysva's Book of Scale repair tests the two torn books before the money. With less than 1000 platinum both no-drop dragon books (19070, 19071) are lost without a reward.",
+     "cites": [
+      "content/quests/neriakb/Rysva_To-Biath.pl:27",
+      "content/quests/neriakb/Rysva_To-Biath.pl:35",
+      "content/plugins/check_handin.pl:12"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Both Lokars are on Dreadguard Outer. The wiki puts him on Dark Bargainers, as does the unused Lokar_ToBiath (npc 42106, faction set 2518).",
+     "cites": [
+      "npc_faction:20025",
+      "npc_faction:2518",
+      "npc_types:42106",
+      "wiki:Lokar_To`Biath"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Rysva asks for the head and her note but needs only the head. The two note steps give no experience.",
+     "cites": [
+      "content/quests/neriakb/Rysva_To-Biath.pl:10",
+      "content/quests/neriakb/Rysva_To-Biath.pl:17",
+      "content/quests/neriakc/Lokar_To-Biath.pl:23",
+      "wiki:Book_of_Turmoil_Quest"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The Oracle's hand-in lowers 403 (Oracle of Marud), which no NPC has.",
+     "cites": [
+      "content/quests/oot/Oracle_of_K-Arnon.pl:87",
+      "faction_list:403"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give both Lokars the head at 100%, and the Dark Bargainers faction set 2518. The wiki also lists a Dark Stained Training Robe.",
+     "sql": "INSERT INTO loottable (name) VALUES ('Lokar_To`Biath'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('Lokar_To`Biath_head'); SET @ld = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 13846, 1, 0, 100, 1); UPDATE npc_types SET loottable_id = @lt, npc_faction_id = 2518 WHERE id IN (42036, 42098);"
+    },
+    {
+     "text": "Test the money first on line 27, so that the books go back when it is missing.",
+     "file": "content/quests/neriakb/Rysva_To-Biath.pl",
+     "code": "elsif($platinum >= 1000 && plugin::check_handin(\\%itemcount, 19071 => 1, 19070 => 1)) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/#a_spectral_shimmer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: last step of the Guktan illusion quest for enchanters. It never appears and its item is invisible to this client. Remove it.",
+   "verified": [
+    "#Gribnor_the_Small (npc 42018, L52) spawns: spawn2 14746; his death calls spawn2(42115)",
+    "npc 42115 doesn't exist and no NPC is named #a_spectral_shimmer",
+    "Reward 67014 Tarnished Cross-Guard has an id above 65535 and no other source",
+    "The script's header links the quest to the Guktan illusion"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Gribnor's death should spawn npc 42115, which doesn't exist, so the shimmer never appears.",
+     "cites": [
+      "content/quests/neriakc/#Gribnor_the_Small.pl:13",
+      "npc_types:42115 absent"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Later era: item 67014 is above 65535, and the client never sees such items.",
+     "cites": [
+      "items:67014",
+      "content/quests/neriakc/#a_spectral_shimmer.pl:16",
+      "server/zone/trilogy_client.cpp:8055"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove both scripts (this one and #Gribnor_the_Small.pl) and take Gribnor, who has no other use, out of the zone.",
+     "file": "content/quests/neriakc/#a_spectral_shimmer.pl",
+     "sql": "DELETE FROM spawnentry WHERE spawngroupID = 41044 AND npcID = 42018; DELETE FROM spawn2 WHERE id = 14746;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting note gives the tunic and experience, but the guild's own faction isn't raised.",
+   "verified": [
+    "Note 18752 is starting item 85 (class 9, race 6, zones 41 and 42); its text NERRogGM01 is in books",
+    "Eolorn_J`Axx (npc 42072) spawns: spawn2 14800, 100%",
+    "18752 -> Old Black Tunic* 13581 and 100 exp: Eolorn_J-Axx.pl:35-45",
+    "Tunic 13581 matches the wiki (AC 2, ROG, DEF)",
+    "No NPC has primary faction 244; Eolorn has 5008 (npc_faction 1736)"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The +100 goes to faction 244 (Ebon Mask), which no NPC has. The wiki names Hall of the Ebon Mask (5008).",
+     "cites": [
+      "content/quests/neriakc/Eolorn_J-Axx.pl:39",
+      "faction_list:244",
+      "faction_list:5008",
+      "npc_faction:1736",
+      "wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's reward line says Old Gray Tunic*, its text Old Black Tunic*. The script gives the black one, the rogue item for dark elves.",
+     "cites": [
+      "items:13581",
+      "items:13505",
+      "wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use 5008 on line 39.",
+     "file": "content/quests/neriakc/Eolorn_J-Axx.pl",
+     "code": "quest::faction(5008,100); #Hall of the Ebon Mask"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Rogue_Take",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest.",
+   "verified": [
+    "Eolorn_J`Axx (npc 42072) spawns: spawn2 14800; dialogue gives Sealed Letter 18844 (Letter To Giz): Eolorn_J-Axx.pl:14-23",
+    "The letter's text NoteToGiz is in books",
+    "Giz_Dinree (npcs 10010, 10177) spawns at night: spawn2 6848, condition 2",
+    "Her script has no hand-in and no word about a chest: Giz_Dinree.lua:1-7",
+    "Locked Chest 13891 exists, but no ground spawn, drop or script gives it or takes it",
+    "freporte has one ground spawn, 28 (item 12350)"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Locked Chest 13891 has no source. On the wiki it lies in the harbor at /loc -406, -1150.",
+     "cites": [
+      "items:13891",
+      "ground_spawns:28",
+      "wiki:The_Rogue_Take"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Eolorn has no hand-in for the chest, so there is no reward.",
+     "cites": [
+      "content/quests/neriakc/Eolorn_J-Axx.pl:34",
+      "wiki:The_Rogue_Take"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Giz doesn't answer to the letter or the errand, so the player never learns where the chest is.",
+     "cites": [
+      "content/quests/freporte/Giz_Dinree.lua:1",
+      "wiki:The_Rogue_Take"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; Eolorn gives the letter to anyone.",
+     "cites": [
+      "content/quests/neriakc/Eolorn_J-Axx.pl:20",
+      "wiki:The_Rogue_Take"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Any sentence with 'chest' or 'take' triggers Eolorn's answers, and each 'chest' gives the letter again.",
+     "cites": [
+      "content/quests/neriakc/Eolorn_J-Axx.pl:17",
+      "content/quests/neriakc/Eolorn_J-Axx.pl:20"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the chest in the harbor. Place from the wiki (x -1150, y -406); z -106 is the depth of the shark's spawn point beside it (spawn2 6865), so check the sea floor in game.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES (10, 0, -1150, -406, -106, -1150, -406, 0, 'IT63', 13891, 1, 'The Rogue Take', 300, 1);"
+    },
+    {
+     "text": "Add the chest hand-in to Eolorn's EVENT_ITEM, before the tome hand-ins. Coin and exp amounts aren't on the wiki: pick them. Faction amounts follow Tani's hand-in.",
+     "file": "content/quests/neriakc/Eolorn_J-Axx.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 13891 => 1)) { #Locked Chest\n  quest::say(\"Good work.\"); # the original text is not on the wiki\n  quest::summonitem(1051); #Rat Pelt Cape\n  quest::faction(5008,5); #Hall of the Ebon Mask\n  quest::faction(262,-5); quest::faction(320,-5); quest::faction(263,-5); quest::faction(329,-5);\n  # quest::exp(...); quest::givecash(...);\n}"
+    },
+    {
+     "text": "Let Giz take the letter. The wiki only gives the sense of her answer.",
+     "file": "content/quests/freporte/Giz_Dinree.lua",
+     "code": "function event_trade(e)\n  local item_lib = require(\"items\");\n  if(item_lib.check_turn_in(e.trade, {item1 = 18844})) then\n    e.self:Say(\"The take is in a strongbox. The last courier was killed by sharks before he could deliver it. Swim out from the shore and look for it on the bottom.\");\n  end\n  item_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Give the letter only at amiable or better, and only when asked to fetch the chest (line 20).",
+     "file": "content/quests/neriakc/Eolorn_J-Axx.pl",
+     "code": "if($text=~/retrieve the chest/i && $faction <= 4) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/Exterminator_Gilea",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items.",
+   "verified": [
+    "Exterminator_Gilea (npc 42021) spawns: spawn2 14749, 100%",
+    "Rat Whiskers 13071 drop ~88% from a_rodent (npc 42001) in neriakc and many other rats",
+    "4x 13071 -> 1 gold, 1 silver, 1 copper, 5 exp, factions 370, 236, 270 up, 1522 down: Exterminator_Gilea.pl:9-17"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/neriakc/Exterminator_Gilea.pl:7"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for Gilea and no quest for her. Nothing found shows its era.",
+     "cites": [
+      "wiki:Rat_Whiskers"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of EVENT_ITEM, after line 17.",
+     "file": "content/quests/neriakc/Exterminator_Gilea.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Moss_Snakes",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer.",
+   "verified": [
+    "Hekzin_G`Zule (npc 42045) spawns: spawn2 14772, 100%",
+    "'I am a new rogue' -> Empty Bag 17943 (6 slots): Hekzin_G-Zule.pl:5-8",
+    "Fang 13067 and scales 13070 drop from a_moss_snake (npc 25015, 14 spawn points in nektulos)",
+    "Recipe 9918: 3 fangs + 3 scales in the bag -> Bag of Snake Parts 13889",
+    "13889 -> Dark Shield of Ebon 12258 and 4 silver: lines 18-28; the shield matches the wiki",
+    "Other items are returned: line 31"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No experience is given. The wiki has experience as a main reason to repeat this quest.",
+     "cites": [
+      "content/quests/neriakc/Hekzin_G-Zule.pl:18",
+      "wiki:Moss_Snakes"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008.",
+     "cites": [
+      "content/quests/neriakc/Hekzin_G-Zule.pl:24",
+      "faction_list:244",
+      "faction_list:5008",
+      "npc_faction:2239"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The greeting offers [joining this house of rogues], but only 'i am joining this house of rogues' is heard. The wiki's 'I am interested in joining this house of rogues' gets no answer, and neither does the bare keyword [new rogue] or [Dark Shield of Ebon].",
+     "cites": [
+      "content/quests/neriakc/Hekzin_G-Zule.pl:5",
+      "content/quests/neriakc/Hekzin_G-Zule.pl:9",
+      "content/quests/neriakc/Hekzin_G-Zule.pl:12",
+      "wiki:Moss_Snakes"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add experience after the coin (line 21). 1000 is a guess: the wiki says about 11% of a level at level 6 to 7.",
+     "file": "content/quests/neriakc/Hekzin_G-Zule.pl",
+     "code": "quest::exp(1000);"
+    },
+    {
+     "text": "Use 5008 on line 24.",
+     "file": "content/quests/neriakc/Hekzin_G-Zule.pl",
+     "code": "quest::faction(5008, 2);"
+    },
+    {
+     "text": "Listen for the keywords themselves on lines 5, 9 and 12.",
+     "file": "content/quests/neriakc/Hekzin_G-Zule.pl",
+     "code": "if($text=~/new rogue/i){          # line 5\nif($text=~/dark shield of ebon/i){  # line 9\nif($text=~/joining this house/i){   # line 12"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/High_Priestess_Alexandria",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: Initiate Darkpriest newbie armor and mace for dark elf clerics. All of it works. Remove it if later newbie armor isn't wanted.",
+   "verified": [
+    "High_Priestess_Alexandria (npc 42019) spawns: spawn2 14747, 100%",
+    "Dark Blessed Box 17245 and seven molds 22610-22616 are given: lines 13-47",
+    "All seven box recipes (9759-9771, odd) and forge recipes (9758-9770, even) exist and match her lists; the parts checked have sources",
+    "Pages 22617, 22618, 22619 drop ~22% each from An_Undead_Annalkeeper (npcs 25032, 25120), both of which spawn",
+    "Three pages -> Mace of the Darkpriest 22698: lines 65-68; other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the Cracked Helm of the Lifebringer (\"Newbie Armor Quest Item\") and the Annalkeeper \"not classic\".",
+     "cites": [
+      "wiki:Cracked_Helm_of_the_Lifebringer",
+      "wiki:An_Undead_Annalkeeper"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She says the pages come from 'the Ultricle'. They drop from An Undead Annalkeeper.",
+     "cites": [
+      "content/quests/neriakc/High_Priestess_Alexandria.pl:50",
+      "npc_types:25032"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the armor and mace quest, or keep it as an extra and name the Annalkeeper on line 50.",
+     "file": "content/quests/neriakc/High_Priestess_Alexandria.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:neriakc/Kanthu_M-Rekkor",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nektulos"
+   ],
+   "summary": "Later era: Ashen Bone Mail, the newbie armor of dark elf rogues. Six of seven pieces can be made; the tunic can't, and Kanthu keeps wrong items. Remove it.",
+   "verified": [
+    "Kanthu_M`Rekkor (npc 42075) spawns: spawn2 14803, 100%",
+    "Note 2416 from Selzar_L`Crit (Selzar_L-Crit.pl:12) -> Mail Assembly Kit 17124 and 5000 exp: Kanthu_M-Rekkor.pl:42-46",
+    "He gives all seven patterns 19555-19561, and recipes 8388-8394 match his lists",
+    "The ruined and normal drakeling scales (16167, 19575) and the halfling bones drop in nektulos",
+    "Pristine Ash Drakeling Scales 19576 have no source"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later era: the wiki marks the halfling bones \"not classic\" and lists no quest for Kanthu.",
+     "cites": [
+      "wiki:Halfling_Ulna",
+      "wiki:Halfling_Skull",
+      "wiki:Kanthu_M`Rekkor"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The tunic needs Pristine Ash Drakeling Scales 19576, which nothing drops.",
+     "cites": [
+      "items:19576",
+      "tradeskill_recipe:8388"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items are kept: line 49 calls check_handin where return_items was meant.",
+     "cites": [
+      "content/quests/neriakc/Kanthu_M-Rekkor.pl:49"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the script with the rest of the Ebon Mask newbie armor line (Selzar_L-Crit.pl). To keep it, correct line 49 and give the pristine scales a source.",
+     "file": "content/quests/neriakc/Kanthu_M-Rekkor.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Bottle_of_Red_Wine",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: a Red Wine gives faction, experience and the hint about the barkeep.",
+   "verified": [
+    "Both Lokars (npcs 42036, 42098) spawn: spawn2 14764, 50/50, same script",
+    "'Are you a Scribe of Dal?' -> [dead] -> red wine: Lokar_To-Biath.pl:5-10",
+    "Red Wine 13030 is sold by 110 spawning merchants",
+    "One 13030 -> factions 370, 334, 236 up, 2000 exp: lines 16-22",
+    "Other items are returned: line 30"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lokar doesn't answer a hail, so the hint that he is the Scribe of Innoruuk is missing.",
+     "cites": [
+      "content/quests/neriakc/Lokar_To-Biath.pl:4",
+      "wiki:Bottle_of_Red_Wine"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lets players give up to four wines at once; here more than one per hand-in is returned. Each wine gives +10 with the Dreadguard factions instead of +1.",
+     "cites": [
+      "content/quests/neriakc/Lokar_To-Biath.pl:16",
+      "content/quests/neriakc/Lokar_To-Biath.pl:18",
+      "wiki:Bottle_of_Red_Wine"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "No faction check. The quest page says apprehensive, Lokar's page dubious; below dubious he attacks anyway.",
+     "cites": [
+      "content/quests/neriakc/Lokar_To-Biath.pl:16",
+      "wiki:Bottle_of_Red_Wine",
+      "wiki:Lokar_To`Biath"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the greeting from the wiki.",
+     "file": "content/quests/neriakc/Lokar_To-Biath.pl",
+     "code": "if($text=~/hail/i){\n  quest::say(\"I am the Scribe of Innoruuk. If you do not have business with me, begone!\");\n}"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Messages_For_Neriak",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:commons",
+    "CROSS_ZONE:highpass"
+   ],
+   "summary": "Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist.",
+   "verified": [
+    "Noxhil_V`Sek (npc 42041), Kizdean_Gix (npc 21006), Cytodl_Krish (npc 5005) and Loveal (npc 42042) all spawn",
+    "Noxhil's script offers only the beetle eyes: Noxhil_V-Sek.pl:18-20",
+    "Kizdean answers only to a hail and the mallet password: Kizdean_Gix.pl:5-11",
+    "Sealed Letter 18889 (Letter To Loveal Of The Dead) and Sealed List 18890 exist, with texts NoteToLoveal and DeadContacts in books; no script gives or takes them",
+    "Cytodl_Krish.lua has combat lines only"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Noxhil never mentions [courier duties] and doesn't give the Sealed List 18890.",
+     "cites": [
+      "content/quests/neriakc/Noxhil_V-Sek.pl:19",
+      "items:18890",
+      "wiki:Messages_For_Neriak"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Kizdean doesn't answer to 'messages for Neriak', so the Sealed Letter 18889 has no source.",
+     "cites": [
+      "content/quests/commons/Kizdean_Gix.pl:4",
+      "items:18889",
+      "wiki:Messages_For_Neriak"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Loveal has no hand-in for the letter and gives it back.",
+     "cites": [
+      "content/quests/neriakc/Loveal_S-Nez.pl:27",
+      "wiki:Messages_For_Neriak"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page is incomplete: it has no words for Cytodl Krish, no coin amount and no third contact.",
+     "cites": [
+      "wiki:Messages_For_Neriak"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add [courier duties] to the text on line 19 and this answer. Text from the wiki.",
+     "file": "content/quests/neriakc/Noxhil_V-Sek.pl",
+     "code": "if($text=~/courier duties/i && $faction <= 4){\n  quest::say(\"We require you to retrieve messages from our nearby agents. Periodically, you are required to contact the agent and ask if he has any [messages for Neriak]. If he does, you will return all correspondence to the designated party. Presently, we have enough runners. Here. You may see the list.\");\n  quest::summonitem(18890); #Sealed List\n}"
+    },
+    {
+     "text": "Let Kizdean hand out the letter, some of the time. Texts from the wiki; the share of one half is a guess.",
+     "file": "content/quests/commons/Kizdean_Gix.pl",
+     "code": "if($text=~/messages for neriak/i) {\n  if(int(rand(2)) == 0) {\n    quest::say(\"It's about time a courier reached these wastelands of humanity. I have urgent news for the Dead. Take this message at once. Let no one stop you. Be on the lookout for the Feir'Dal [Silent Watch]! They have learned of our quest.\");\n    quest::summonitem(18889); #Sealed Letter\n  }\n  else {\n    quest::say(\"Inform the Dead that I have no further information at this time. I shall continue with my work as directed. Please return regularly, for I am expecting to break new ground.\");\n  }\n}\nif($text=~/silent watch/i) {\n  quest::say(\"The Koada'Dal have created an elite band of paladins, greater even than our own Teir'Dal Dragoons. They exist on the edge of righteousness. They will perform despicable acts in the name of their deity, barely skimming the edge of evil.\");\n}"
+    },
+    {
+     "text": "Let Loveal take the letter, before the tome hand-ins. Items and faction directions from the wiki, amounts as in his other hand-ins. The wiki gives no coin or exp amounts: pick them.",
+     "file": "content/quests/neriakc/Loveal_S-Nez.pl",
+     "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 18889 => 1)){ #Letter To Loveal\n  quest::say(\"I see my expeditionary unit has encountered problems. I must send a dragoon unit to [Befallen] at once. I must not allow the [Thex Mallet] to fall into the hands of some simple adventurer. Here is payment for your quick service.\");\n  quest::summonitem(13009, 2); #Bandages\n  quest::summonitem(13005, 2); #Iron Ration\n  quest::summonitem(13002);    #Torch\n  quest::faction(239, 5); quest::faction(303, 5);\n  quest::faction(278,-10); quest::faction(275,-10); quest::faction(245,-10); quest::faction(1522,-10);\n  # quest::exp(...); quest::givecash(...);\n}"
+    },
+    {
+     "text": "Let Loveal explain Befallen. Text from the wiki.",
+     "file": "content/quests/neriakc/Loveal_S-Nez.pl",
+     "code": "if($text=~/befallen/i){\n  quest::say(\"Long ago, Befallen was a military outpost of the Koada'Dal. When they fled this continent for Faydwer, they hastily abandoned the place. All save Commander Windstream. He and a few stayed on to seek the lost [Thex Mallet]. All that is known is that he never found it. In the centuries since, Befallen has become a haven for the undead.\");\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,3703 @@
+{
+ "zone": "lakeofillomen",
+ "long_name": "Lake of Ill Omen",
+ "zone_id": 85,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 4,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 12,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 17,
+  "scripts": 41,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 15,
+   "handin": 19,
+   "scripted_event": 6
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Catfish_Croak_Sandwich_Quest",
+   "bucket": "MATCHED",
+   "title": "Catfish Croak Sandwich Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Catfish_Croak_Sandwich_Quest",
+   "wiki_revision": 199116,
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "cabeast",
+    "cabwest",
+    "firiona",
+    "swampofnohope"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "Warrior, Cleric, SK,",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Klok Bygle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Klok Ephmir",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "cabeast"
+     ],
+     "wiki_zones": [
+      "cabeast"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Klok Foob",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Man Eating Shrub",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "swampofnohope"
+     ],
+     "wiki_zones": [
+      "swampofnohope"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Sharp Cutting Disk",
+     "db_ids": [
+      12450
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dull Cutting Disk",
+     "db_ids": [
+      12449
+     ]
+    },
+    {
+     "name": "Foobscale Coif",
+     "db_ids": [
+      12448
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Honey Mush Bread",
+     "db_ids": [
+      12447
+     ]
+    },
+    {
+     "name": "Sewer Catfish",
+     "db_ids": [
+      12444
+     ]
+    },
+    {
+     "name": "Shrub Lettuce",
+     "db_ids": [
+      12446
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Cabilis Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      440
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Dull Cutting Disk"
+   ],
+   "scripts": [
+    {
+     "path": "cabeast/Klok_Ephmir.pl",
+     "npc": "Klok Ephmir",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 12450,
+         "name": "Sharp Cutting Disk",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12445,
+         "name": "Thin Sliced Froglok Meat"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "lakeofillomen/Klok_Foob.pl",
+     "npc": "Klok Foob",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 12451,
+         "name": "Catfish Croak Sandwich",
+         "qty": 2
+        }
+       ],
+       "gives": [
+        {
+         "id": 12448,
+         "name": "Foobscale Coif"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Both sandwiches can be made, but a typo in Foob's script stops the hand-in: he takes them and gives nothing."
+   },
+   "flags": [
+    "non_p99_content"
+   ]
+  },
+  {
+   "id": "wiki:Explorer_Survival_Knives",
+   "bucket": "MATCHED",
+   "title": "Explorer Survival Knives",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Explorer_Survival_Knives",
+   "wiki_revision": 460006,
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 30,
+   "min_level_text": "30",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An Explorer",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "firiona",
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A lead explorer",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Trooper Vaurk",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Explorer Survival Knife",
+     "db_ids": [
+      8004
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Firiona Vie",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      1022
+     ]
+    },
+    {
+     "name": "Emerald Warriors",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      326
+     ]
+    },
+    {
+     "name": "Storm Guard",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      312
+     ]
+    },
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    },
+    {
+     "name": "Pirates Of Gunthak",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      313
+     ]
+    },
+    {
+     "name": "Cabilis Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      440
+     ]
+    },
+    {
+     "name": "Scaled Mystics",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      445
+     ]
+    },
+    {
+     "name": "Crusaders Of Greenmist",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      442
+     ]
+    },
+    {
+     "name": "Swift Tails",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      444
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "lakeofillomen/Trooper_Vaurk.pl",
+     "npc": "Trooper Vaurk",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 8004,
+         "name": "Explorer Survival Knife",
+         "qty": 4
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 10
+        },
+        {
+         "id": 440,
+         "name": "Cabilis Residents",
+         "value": 10
+        },
+        {
+         "id": 445,
+         "name": "Scaled Mystics",
+         "value": 10
+        },
+        {
+         "id": 442,
+         "name": "Crusaders of Greenmist",
+         "value": 10
+        },
+        {
+         "id": 444,
+         "name": "Swift Tails",
+         "value": 10
+        }
+       ],
+       "exp": 25,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish; the wiki says it was added in early Luclin."
+   },
+   "npcs_not_in_database": [
+    "A lead explorer"
+   ],
+   "flags": [
+    "non_p99_content"
+   ]
+  },
+  {
+   "id": "wiki:Medallion_of_the_Kylong_Quest",
+   "bucket": "MATCHED",
+   "title": "Medallion of the Kylong Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Medallion_of_the_Kylong_Quest",
+   "wiki_revision": 462601,
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "chardok",
+    "kaesora",
+    "karnor"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Hole"
+   ],
+   "era_source": "page",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Niblek",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "chardok"
+     ],
+     "wiki_zones": [
+      "chardok"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Professor Akabao",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Verix Kyloxs Remains",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "karnor"
+     ],
+     "wiki_zones": [
+      "karnor"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Medallion of the Kylong",
+     "db_ids": [
+      19955
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "lakeofillomen/Professor_Akabao.pl",
+     "npc": "Professor Akabao",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 19962,
+         "name": "Piece of a medallion",
+         "qty": 1
+        },
+        {
+         "id": 19963,
+         "name": "Piece of a medallion",
+         "qty": 1
+        },
+        {
+         "id": 19964,
+         "name": "Piece of a medallion",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19955,
+         "name": "Medallion of the Kylong"
+        }
+       ],
+       "factions": [],
+       "exp": 1000,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "All three pieces and the medallion can be earned, but Niblek in Chardok keeps wrong items and gems handed in alone."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "chardok/Niblek.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Sarnak_Hatchling_Brains",
+   "bucket": "MATCHED",
+   "title": "Sarnak Hatchling Brains",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Sarnak_Hatchling_Brains",
+   "wiki_revision": 438536,
+   "start_zones": [
+    "lakeofillomen"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 2,
+   "min_level_text": "2",
+   "classes": "All (Iksar)",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Sarnak Hatchling",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Warlord Geot",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Sarnak Hatchling Brain",
+     "db_ids": [
+      12408
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dried Froglok Leg",
+     "db_ids": [
+      12614
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Legion of Cabilis",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      441
+     ]
+    },
+    {
+     "name": "Cabilis Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      440
+     ]
+    },
+    {
+     "name": "Scaled Mystics",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      445
+     ]
+    },
+    {
+     "name": "Crusaders Of Greenmist",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      442
+     ]
+    },
+    {
+     "name": "Swift Tails",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      444
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "lakeofillomen/Warlord_Geot.pl",
+     "npc": "Warlord Geot",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 23,
+       "requires": [
+        {
+         "id": 12408,
+         "name": "Sarnak Hatchling Brain",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 12614,
+         "name": "Dried Froglok Leg"
+        }
+       ],
+       "factions": [
+        {
+         "id": 441,
+         "name": "Legion of Cabilis",
+         "value": 1
+        },
+        {
+         "id": 440,
+         "name": "Cabilis Residents",
+         "value": 1
+        },
+        {
+         "id": 445,
+         "name": "Scaled Mystics",
+         "value": 1
+        },
+        {
+         "id": 442,
+         "name": "Crusaders of Greenmist",
+         "value": 1
+        },
+        {
+         "id": 444,
+         "name": "Swift Tails",
+         "value": 1
+        }
+       ],
+       "exp": 3000,
+       "gives_coin": {
+        "gold": 1
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from start to finish."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/#A_Tempest_Spirit",
+   "bucket": "REPO_ONLY",
+   "title": "A Tempest Spirit (lakeofillomen)",
+   "script": "lakeofillomen/#A_Tempest_Spirit.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 59008,
+     "name": "Spell: Icewind"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 59041,
+       "name": "Cracked Zraxthril Amulet",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 59008,
+       "name": "Spell: Icewind"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later-era Ranger spell step; it can't run because the NPC doesn't exist and the amulet has no source. Remove the script."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/#Spirit_Sentinel",
+   "bucket": "REPO_ONLY",
+   "title": "Spirit Sentinel (lakeofillomen)",
+   "script": "lakeofillomen/#Spirit_Sentinel.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Spirit_Sentinel",
+   "wiki_npc_page_quests": [
+    "Shaman_Epic_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85228,
+     "name": "#Spirit_Sentinel",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 1678,
+       "name": "Black Fur Boots",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 23,
+     "requires": [
+      {
+       "id": 57988,
+       "name": "Crystallized Blood",
+       "qty": 1
+      },
+      {
+       "id": 57991,
+       "name": "Clouded Glass Vial",
+       "qty": 1
+      },
+      {
+       "id": 57990,
+       "name": "Stonemite Antennae",
+       "qty": 1
+      },
+      {
+       "id": 57989,
+       "name": "Mellian Leaf",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Pre-quest of the shaman epic 1.5, from after this client; it can't run because the NPC never spawns. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 1678,
+     "from": "emeraldjungle/Spirit_Sentinel.pl"
+    },
+    {
+     "item_id": 57991,
+     "from": "sro/#Bratoq_Jiplup.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:lakeofillomen/4005",
+   "bucket": "REPO_ONLY",
+   "title": "a brown bear (lakeofillomen)",
+   "script": "lakeofillomen/4005.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "A_Brown_Bear",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 2,
+     "requires": [
+      {
+       "id": 19964,
+       "name": "Piece of a medallion",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19955,
+       "name": "Medallion of the Kylong"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Not a quest of its own: an unused older copy of Professor Akabao's hand-in (wiki: Medallion_of_the_Kylong_Quest). Delete it."
+   },
+   "chain_links": [
+    {
+     "item_id": 19955,
+     "to": "trakanon/Emperor_Ganak.pl"
+    },
+    {
+     "item_id": 19964,
+     "from": "chardok/Niblek.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:lakeofillomen/Crix_Tzo-mok",
+   "bucket": "REPO_ONLY",
+   "title": "Crix Tzo-mok (lakeofillomen)",
+   "script": "lakeofillomen/Crix_Tzo-mok.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 62196,
+     "name": "Hideous Coif of Woe"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 85133,
+     "name": "Crix_Tzo`mok",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 14,
+     "requires": [
+      {
+       "id": 62080,
+       "name": "Death Mark of Nurga",
+       "qty": 3
+      },
+      {
+       "id": 62081,
+       "name": "Silver Bracelet of Crizz",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 62196,
+       "name": "Hideous Coif of Woe"
+      }
+     ],
+     "factions": [],
+     "exp": 5000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later Nurga revamp; it can't be done because its goblins never spawn. Remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Doovix_Mruzzik",
+   "bucket": "REPO_ONLY",
+   "title": "Doovix Mruzzik (lakeofillomen)",
+   "script": "lakeofillomen/Doovix_Mruzzik.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85132,
+     "name": "Doovix_Mruzzik",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 62087,
+       "name": "Malam's Lucky Charm",
+       "qty": 1
+      },
+      {
+       "id": 62086,
+       "name": "Blackguard Cap",
+       "qty": 3
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later Nurga revamp: its goblins never spawn, and the script gives the Silver Bracelet of the Heavens for any item at all. Remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Keras_McArik",
+   "bucket": "REPO_ONLY",
+   "title": "Keras McArik (lakeofillomen)",
+   "script": "lakeofillomen/Keras_McArik.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 60193,
+     "name": "McArik-Crafted Bandage"
+    },
+    {
+     "id": 60194,
+     "name": "Medal of Mirages"
+    },
+    {
+     "id": 60198,
+     "name": "Medal of Strategy"
+    },
+    {
+     "id": 60202,
+     "name": "Medal of Fervid Rage"
+    },
+    {
+     "id": 60204,
+     "name": "Medal of Hunting"
+    },
+    {
+     "id": 60210,
+     "name": "Medal of Mastery"
+    },
+    {
+     "id": 68299,
+     "name": "Kerasian Axe of Ire"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 85154,
+     "name": "Keras_McArik",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 60,
+     "requires": [
+      {
+       "id": 60192,
+       "name": "Bloodbeast Tooth",
+       "qty": 1
+      },
+      {
+       "id": 60190,
+       "name": "Medal of Blood",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60193,
+       "name": "McArik-Crafted Bandage"
+      },
+      {
+       "id": 60194,
+       "name": "Medal of Mirages"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 65,
+     "requires": [
+      {
+       "id": 60196,
+       "name": "Image Essence",
+       "qty": 1
+      },
+      {
+       "id": 60194,
+       "name": "Medal of Mirages",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60198,
+       "name": "Medal of Strategy"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 70,
+     "requires": [
+      {
+       "id": 60201,
+       "name": "Bone Trinket",
+       "qty": 1
+      },
+      {
+       "id": 60198,
+       "name": "Medal of Strategy",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60202,
+       "name": "Medal of Fervid Rage"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 76,
+     "requires": [
+      {
+       "id": 60202,
+       "name": "Medal of Fervid Rage",
+       "qty": 1
+      },
+      {
+       "id": 60203,
+       "name": "Burning Essence of Rage",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60204,
+       "name": "Medal of Hunting"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 81,
+     "requires": [
+      {
+       "id": 60209,
+       "name": "Bag of Image Essence Dust",
+       "qty": 1
+      },
+      {
+       "id": 60204,
+       "name": "Medal of Hunting",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60210,
+       "name": "Medal of Mastery"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 86,
+     "requires": [
+      {
+       "id": 60210,
+       "name": "Medal of Mastery",
+       "qty": 1
+      },
+      {
+       "id": 60211,
+       "name": "Maniac's Garbled Tome",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 68299,
+       "name": "Kerasian Axe of Ire"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The Berserker epic. The class is from after this client and the quest stops at its first trial. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 60210,
+     "from": "warslikswood/79127.pl"
+    },
+    {
+     "item_id": 60210,
+     "to": "warslikswood/Lurking_Hopeful.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:lakeofillomen/Klok_Sargin",
+   "bucket": "REPO_ONLY",
+   "title": "Klok Sargin (lakeofillomen)",
+   "script": "lakeofillomen/Klok_Sargin.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Klok_Sargin",
+   "wiki_npc_page_quests": [
+    "Shaman_Skull_Quests"
+   ],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85140,
+     "name": "Klok_Sargin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "handins": [
+    {
+     "line": 19,
+     "requires": [
+      {
+       "id": 12761,
+       "name": "Sarnak Dragoon Helm",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 85244
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of Shaman Skull Quest No. 6, which the wiki dates to Luclin. The step runs, but it gives a skull that another NPC also drops, while the third skull has no source."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Lingering_Axefall",
+   "bucket": "REPO_ONLY",
+   "title": "Lingering Axefall (lakeofillomen)",
+   "script": "lakeofillomen/Lingering_Axefall.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 60191,
+     "name": "Bore Axes of the Spirit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 85091,
+     "name": "Lingering_Axefall",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "handins": [
+    {
+     "line": 11,
+     "requires": [
+      {
+       "id": 60189,
+       "name": "Throwing Axe of the Spirit",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 60191,
+       "name": "Bore Axes of the Spirit"
+      },
+      {
+       "id": 60191,
+       "name": "Bore Axes of the Spirit"
+      },
+      {
+       "id": 60191,
+       "name": "Bore Axes of the Spirit"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "First trial of the Berserker epic from Keras McArik; the class is from after this client and the beast of the trial doesn't exist. Remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Pagik_Tsissun",
+   "bucket": "REPO_ONLY",
+   "title": "Pagik Tsissun (lakeofillomen)",
+   "script": "lakeofillomen/Pagik_Tsissun.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 62204,
+     "name": "Aged Earring of Aptitude"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 85123,
+     "name": "Pagik_Tsissun",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 62097,
+       "name": "Mark of Imprisonment",
+       "qty": 1
+      },
+      {
+       "id": 62096,
+       "name": "Blade of the Depredator",
+       "qty": 3
+      }
+     ],
+     "gives": [
+      {
+       "id": 62204,
+       "name": "Aged Earring of Aptitude"
+      }
+     ],
+     "factions": [],
+     "exp": 1000,
+     "gives_coin": {
+      "copper": 2,
+      "silver": 1,
+      "gold": 5,
+      "platinum": 2
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Quest for the later level 60 version of the Temple of Droga, whose goblins don't spawn here; it can't be done. Remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Syrik_Iceblood",
+   "bucket": "REPO_ONLY",
+   "title": "Syrik Iceblood (lakeofillomen)",
+   "script": "lakeofillomen/Syrik_Iceblood.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85155,
+     "name": "Syrik_Iceblood",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 47,
+     "requires": [
+      {
+       "id": 65506,
+       "name": "Steel Ch'Ror",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 50,
+     "requires": [
+      {
+       "id": 65507,
+       "name": "Steel Mak'Stor",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 53,
+     "requires": [
+      {
+       "id": 65508,
+       "name": "Steel So'Shar",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 56,
+     "requires": [
+      {
+       "id": 65509,
+       "name": "Steel Ta'Nak",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 59,
+     "requires": [
+      {
+       "id": 65510,
+       "name": "Steel Ga'Nak",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 62,
+     "requires": [
+      {
+       "id": 65511,
+       "name": "Steel Re'Stek",
+       "qty": 4
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Bloodgill weapon hand-ins for Veksar, a zone this client doesn't have; the weapons can't be obtained. Remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Xiokai_Rissthrum",
+   "bucket": "REPO_ONLY",
+   "title": "Xiokai Rissthrum (lakeofillomen)",
+   "script": "lakeofillomen/Xiokai_Rissthrum.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85134,
+     "name": "Xiokai_Rissthrum",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 62077,
+       "name": "Scrolls of Joepla",
+       "qty": 1
+      },
+      {
+       "id": 62076,
+       "name": "Bracer of Blood",
+       "qty": 3
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used here, and the script gives Crafty Mask of Awareness for any item at all; remove it."
+   }
+  },
+  {
+   "id": "repo:lakeofillomen/Yimic_Pxo-hab",
+   "bucket": "REPO_ONLY",
+   "title": "Yimic Pxo-hab (lakeofillomen)",
+   "script": "lakeofillomen/Yimic_Pxo-hab.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 85131,
+     "name": "Yimic_Pxo`hab",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 62091,
+       "name": "Donkot's Deathblade",
+       "qty": 1
+      },
+      {
+       "id": 62090,
+       "name": "Totem of Death Casting",
+       "qty": 3
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used here, and the script gives Grim Necklace of Destruction for any item at all; remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Beguile_Plants_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cures",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "swampofnohope"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Curscale_Shield",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cursed_Wafers_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Goblin_Battlemasters",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Goblin_Raiders",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Illusion:_Iksar_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Illweed_Parchment_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kwinn's_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Medallion_of_the_Jarsath_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "timorous"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Monk_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "lakeofillomen/Astral_Projection.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Necro_Spells",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabwest"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rare_Coins",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "firiona"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lakeofillomen/Professor_Akabao.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Restraining_Order",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lakeofillomen/Trooper_Frogzin.pl",
+    "lakeofillomen/Trooper_Selbat.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Warrior_Pike_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "lakeofillomen/Warlord_Geot.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Watcher_Torches",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "warslikswood"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "lakeofillomen/#A_Tempest_Spirit.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "A Tempest Spirit",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     59008,
+     59041
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 2,
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/#Spirit_Sentinel.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Spirit Sentinel",
+   "npcs": [
+    {
+     "id": 85228,
+     "name": "#Spirit_Sentinel",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "ingredients",
+    "interested"
+   ],
+   "refs": {
+    "item_ids": [
+     1678,
+     57988,
+     57989,
+     57990,
+     57991
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::say": 5,
+    "quest::setglobal": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/3020.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Frannie",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "I will fetch the catfish croak sandwich"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 2
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/4005.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a brown bear",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     19955,
+     19964
+    ]
+   },
+   "api_calls": {
+    "quest::say": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/5096.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a Highpass citizen",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/5098.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a smuggler",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/5103.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a Highpass citizen",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/5113.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a gnoll flamepaw",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/5121.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a Highpass citizen",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/An_Impervious_Bloodbeast.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "An Impervious Bloodbeast",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     85091
+    ]
+   },
+   "api_calls": {
+    "quest::signal": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Astral_Projection.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Astral Projection",
+   "npcs": [
+    {
+     "id": 85153,
+     "name": "Astral_Projection",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     1687
+    ],
+    "npc_ids": [
+     85211,
+     85223
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::return_items": 1,
+    "quest::say": 1,
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "unknown_api:quest::return_items"
+   ],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Bruiser_Noz.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Bruiser Noz",
+   "npcs": [
+    {
+     "id": 85244,
+     "name": "Bruiser_Noz",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     85140
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::signalwith": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Crix_Tzo-mok.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Crix Tzo-mok",
+   "npcs": [
+    {
+     "id": 85133,
+     "name": "Crix_Tzo`mok",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "vengeance"
+   ],
+   "refs": {
+    "item_ids": [
+     62080,
+     62081,
+     62196
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::exp": 1,
+    "quest::plugin_returnitems": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "unknown_api:quest::plugin_returnitems"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Crusader_Deezin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crusader Deezin",
+   "npcs": [
+    {
+     "id": 85145,
+     "name": "Crusader_Deezin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Crusader_Swype.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Crusader Swype",
+   "npcs": [
+    {
+     "id": 85144,
+     "name": "Crusader_Swype",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Deep.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Deep",
+   "npcs": [
+    {
+     "id": 85223,
+     "name": "Deep",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 7
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 14
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::attack": 1,
+    "quest::emote": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Doovix_Mruzzik.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Doovix Mruzzik",
+   "npcs": [
+    {
+     "id": 85132,
+     "name": "Doovix_Mruzzik",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "justice"
+   ],
+   "refs": {
+    "item_ids": [
+     62086,
+     62087,
+     62199
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Keras_McArik.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Keras McArik",
+   "npcs": [
+    {
+     "id": 85154,
+     "name": "Keras_McArik",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 59
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 93
+    }
+   ],
+   "proximity": false,
+   "handin_count": 6,
+   "triggers": [
+    "challenge",
+    "do",
+    "enraged essence",
+    "face one",
+    "great stride",
+    "hail",
+    "master the fires",
+    "never control the rage",
+    "next challenge",
+    "next test",
+    "ready",
+    "strategize in battle"
+   ],
+   "refs": {
+    "item_ids": [
+     60189,
+     60190,
+     60192,
+     60193,
+     60194,
+     60195,
+     60196,
+     60198,
+     60199,
+     60201,
+     60202,
+     60203,
+     60204,
+     60205,
+     60209,
+     60210,
+     60211,
+     68299
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 6,
+    "plugin::check_hasitem": 5,
+    "plugin::return_items": 1,
+    "quest::say": 21,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 12
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Klok_Foob.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Klok Foob",
+   "npcs": [
+    {
+     "id": 85141,
+     "name": "Klok_Foob",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "fetch.*sandwich",
+    "hail",
+    "how.*sandwich",
+    "munch break favorite"
+   ],
+   "refs": {
+    "item_ids": [
+     12448,
+     12451
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Catfish_Croak_Sandwich_Quest"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Klok_Sargin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Klok Sargin",
+   "npcs": [
+    {
+     "id": 85140,
+     "name": "Klok_Sargin",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "skull",
+    "slight favor"
+   ],
+   "refs": {
+    "item_ids": [
+     12761
+    ],
+    "npc_ids": [
+     85244
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 2,
+    "quest::signalwith": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Lingering_Axefall.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Lingering Axefall",
+   "npcs": [
+    {
+     "id": 85091,
+     "name": "Lingering_Axefall",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 22
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 36
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "defeat",
+    "need more axes"
+   ],
+   "refs": {
+    "item_ids": [
+     60189,
+     60191
+    ],
+    "npc_ids": [
+     85225
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 3,
+    "quest::spawn2": 1,
+    "quest::summonitem": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Pagik_Tsissun.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Pagik Tsissun",
+   "npcs": [
+    {
+     "id": 85123,
+     "name": "Pagik_Tsissun",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "fear",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     62096,
+     62097,
+     62204
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::givecash": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Professor_Akabao.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Professor Akabao",
+   "npcs": [
+    {
+     "id": 85138,
+     "name": "Professor_Akabao",
+     "level": 59,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "kylong",
+    "medallion",
+    "tribes"
+   ],
+   "refs": {
+    "item_ids": [
+     19955,
+     19962,
+     19963,
+     19964
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Medallion_of_the_Kylong_Quest",
+    "Sebilis_and_Veeshan's_Peak_Key_Quest"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Syrik_Iceblood.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Syrik Iceblood",
+   "npcs": [
+    {
+     "id": 85155,
+     "name": "Syrik_Iceblood",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 46
+    }
+   ],
+   "proximity": false,
+   "handin_count": 6,
+   "triggers": [
+    "bones",
+    "book of necromancy",
+    "dakon sythrax",
+    "dragons",
+    "fight",
+    "garudon",
+    "hail",
+    "help",
+    "legendary iksar",
+    "sirk vemat",
+    "veksar",
+    "verix kylox",
+    "waters"
+   ],
+   "refs": {
+    "faction_ids": [
+     440,
+     441,
+     442,
+     444,
+     445,
+     1725
+    ],
+    "item_ids": [
+     65506,
+     65507,
+     65508,
+     65509,
+     65510,
+     65511
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 6,
+    "plugin::return_items": 1,
+    "quest::doanim": 6,
+    "quest::exp": 1,
+    "quest::faction": 6,
+    "quest::givecash": 1,
+    "quest::say": 14
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Curlish.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Curlish",
+   "npcs": [
+    {
+     "id": 85146,
+     "name": "Trooper_Curlish",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Digdul.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Digdul",
+   "npcs": [
+    {
+     "id": 85150,
+     "name": "Trooper_Digdul",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Eshzik.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Trooper Eshzik",
+   "npcs": [
+    {
+     "id": 85147,
+     "name": "Trooper_Eshzik",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Frogzin.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Trooper Frogzin",
+   "npcs": [
+    {
+     "id": 85149,
+     "name": "Trooper_Frogzin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 19
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 25
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "sign the restraining order"
+   ],
+   "refs": {
+    "item_ids": [
+     18240,
+     18241
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Restraining_Order"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Trooper_Hegwez.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Hegwez",
+   "npcs": [
+    {
+     "id": 85151,
+     "name": "Trooper_Hegwez",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Kylpog.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Trooper Kylpog",
+   "npcs": [
+    {
+     "id": 85148,
+     "name": "Trooper_Kylpog",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 6
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 12
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 4
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Larrin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Trooper Larrin",
+   "npcs": [
+    {
+     "id": 85007,
+     "name": "Trooper_Larrin",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Trooper_Selbat.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Trooper Selbat",
+   "npcs": [
+    {
+     "id": 85170,
+     "name": "Trooper_Selbat",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 19
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 25
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 29
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "sign the restraining order"
+   ],
+   "refs": {
+    "item_ids": [
+     18248,
+     18249
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Restraining_Order"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Trooper_Vaurk.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Trooper Vaurk",
+   "npcs": [
+    {
+     "id": 85158,
+     "name": "Trooper_Vaurk",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 34
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "assist",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     440,
+     441,
+     442,
+     444,
+     445
+    ],
+    "item_ids": [
+     8004
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::say": 6
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Explorer_Survival_Knives"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Vorash.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Vorash",
+   "npcs": [
+    {
+     "id": 85211,
+     "name": "Vorash",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 7
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "npc_ids": [
+     85208
+    ]
+   },
+   "api_calls": {
+    "quest::attack": 1,
+    "quest::emote": 1,
+    "quest::say": 1,
+    "quest::set_proximity": 1,
+    "quest::spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Warlord_Geot.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Warlord Geot",
+   "npcs": [
+    {
+     "id": 85152,
+     "name": "Warlord_Geot",
+     "level": 51,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "trooper reporting for duty"
+   ],
+   "refs": {
+    "faction_ids": [
+     440,
+     441,
+     442,
+     444,
+     445
+    ],
+    "item_ids": [
+     12408,
+     12614,
+     12914,
+     17044,
+     18074
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::givecash": 1,
+    "quest::say": 4,
+    "quest::summonitem": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Sarnak_Hatchling_Brains",
+    "Warrior_Pike_Quests"
+   ]
+  },
+  {
+   "path": "lakeofillomen/Xenevorash.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Xenevorash",
+   "npcs": [
+    {
+     "id": 85208,
+     "name": "Xenevorash",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 8
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::attack": 1,
+    "quest::set_proximity": 1,
+    "quest::shout": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Xiokai_Rissthrum.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Xiokai Rissthrum",
+   "npcs": [
+    {
+     "id": 85134,
+     "name": "Xiokai_Rissthrum",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "justice"
+   ],
+   "refs": {
+    "item_ids": [
+     62076,
+     62077,
+     62194
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/Yimic_Pxo-hab.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Yimic Pxo-hab",
+   "npcs": [
+    {
+     "id": 85131,
+     "name": "Yimic_Pxo`hab",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "justice"
+   ],
+   "refs": {
+    "item_ids": [
+     62090,
+     62091,
+     62201
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "quest::say": 3,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/a_lead_explorer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lead explorer",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/an_explorer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an explorer",
+   "npcs": [
+    {
+     "id": 85092,
+     "name": "an_explorer",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85159,
+     "name": "an_explorer",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85160,
+     "name": "an_explorer",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85161,
+     "name": "an_explorer",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85162,
+     "name": "an_explorer",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85196,
+     "name": "an_explorer",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85199,
+     "name": "an_explorer",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "lakeofillomen/tainted_barracuda.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "tainted barracuda",
+   "npcs": [
+    {
+     "id": 85212,
+     "name": "tainted_barracuda",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 85217,
+     "name": "tainted_barracuda",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 6
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     85234
+    ]
+   },
+   "api_calls": {
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

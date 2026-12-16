@@ -1,0 +1,102 @@
+{"zone": "innothule", "part": 1,
+ "quests": [
+  {"id": "repo:innothule/Dark_Deathsinger", "status": "PARTIAL", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:freportn", "CROSS_ZONE:qeynos"],
+   "summary": "Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist.",
+   "verified": [
+    "Dark_Deathsinger (npc 46007) spawns: spawn2 5811, chance 100",
+    "'deliver to freeport' gives letter 18155 (Dark_Deathsinger.lua:21-23); Felisity_Starbright (npc 8102, spawn2 13451) takes it for 11-15 gold, 150 exp and faction (freportn/Felisity_Starbright.lua:30)",
+    "'deliver to qeynos' gives letter 18154 (Dark_Deathsinger.lua:18-20); Tralyn_Marsinger (npc 1132, spawn2 15079) is the only NPC whose script names it, and hands it back",
+    "Factions 284, 281, 262 get better and 304, 285 worse at Felisity; all five exist",
+    "The wiki lists Innothule to Freeport and Innothule to Qeynos, no Highpass route"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The Qeynos letter 18154 is never paid: Tralyn tests (18153 or 18154), which in Lua is just 18153, so return_items gives the letter back.",
+     "cites": ["content/quests/qeynos/Tralyn_Marsinger.lua:24", "content/quests/innothule/Dark_Deathsinger.lua:20"]},
+    {"category": "Script", "severity": "degrades", "text": "He offers [Highpass] or [Freeport], but no branch answers Highpass. The route he does have, Qeynos, is never mentioned.",
+     "cites": ["content/quests/innothule/Dark_Deathsinger.lua:15", "content/quests/innothule/Dark_Deathsinger.lua:18", "wiki:Going_Postal"]},
+    {"category": "Script", "severity": "degrades", "text": "'I will deliver mail to Freeport', the answer his text and the wiki lead to, hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Freeport' alone gets no answer. Only the exact words 'deliver to freeport' work.",
+     "cites": ["content/quests/innothule/Dark_Deathsinger.lua:16", "content/quests/innothule/Dark_Deathsinger.lua:21", "wiki:Going_Postal"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki sends the Qeynos letter to Eve Marsinger; the script sends it to her husband Tralyn, who stands next to her and has the hand-in.",
+     "cites": ["wiki:Going_Postal", "content/quests/innothule/Dark_Deathsinger.lua:19"]}
+   ],
+   "fixes": [
+    {"text": "Test both letter ids on line 24. Line 13 has the same mistake with 18150 and 18151.", "file": "content/quests/qeynos/Tralyn_Marsinger.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18153}) or item_lib.check_turn_in(e.trade, {item1 = 18154})) then"},
+    {"text": "Replace lines 14-24: test the deliveries first, let words stand between 'deliver' and the city, and offer Qeynos instead of Highpass.", "file": "content/quests/innothule/Dark_Deathsinger.lua",
+     "code": "\telseif(e.message:findi(\"deliver.*qeynos\")) then\n\t\te.self:Say(\"Take this letter to Tralyn Marsinger. You can find him at the bard guild hall. I'm sure he will compensate you for your trouble.\");\n\t\te.other:SummonItem(18154);\n\telseif(e.message:findi(\"deliver.*freeport\")) then\n\t\te.self:Say(\"Take this letter to Felisity Starbright in Freeport.  You can find her at the bard guild hall.  I am sure she will compensate you for your troubles.\");\n\t\te.other:SummonItem(18155);\n\telseif(e.message:findi(\"interested\")) then\n\t\te.self:Say(\"I have messages that need to go to Qeynos and to Freeport.  Will you [deliver] mail to [Qeynos] or [Freeport] for me?\");\n\telseif(e.message:findi(\"mail\")) then\n\t\te.self:Say(\"The League of Antonican Bards has a courier system made up of travelers and adventurers.  We pay good gold to anyone who will take messages from bards such as myself to one of our more distant offices.  Are you [interested]?\");\n\tend"}
+   ]},
+
+  {"id": "repo:innothule/Forager_Grik", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:grobb", "CROSS_ZONE:oggok"],
+   "summary": "The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here.",
+   "verified": [
+    "Forager_Grikk (npc 46011) spawns: spawn2 5820, chance 100; no npc_types row is called Forager_Grik",
+    "No Forager_Grikk or 46011 script exists in content/quests",
+    "Empty Vial 13375 comes from a_prisoner (npc 52047, spawn2 5977) for Intestine Necklace 13311, which Bashers drop: grobb/a_prisoner.lua:13-15",
+    "Ochre Liquid 13376 has no other source; a_prisoner takes it for Tattered Note 18884 (a_prisoner.lua:18-20), which Marda takes (oggok/Marda.pl:29)",
+    "The script itself is right: 13375 -> 13376, 500 exp, wrong items returned",
+    "Grikk's primary faction is 1722 with base 0 and -1000 for every player race; his INT is 20, so he attacks players of any level"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "The file name lacks a 'k', so the NPC has no script: he says nothing and keeps the vial. Ochre Liquid 13376 can't be obtained, and with it neither the note 18884 nor Marda's rewards.",
+     "cites": ["content/quests/innothule/Forager_Grik.lua:10", "npc_types:46011", "wiki:Forager_Grikk", "wiki:Marda's_Secret_Mission"]},
+    {"category": "Faction", "severity": "degrades", "text": "Grikk is in the faction Exiled Frogloks (1722), which scowls at every player race. He attacks anyone within 70 units at any level, and an NPC in combat takes no hand-in, so the step only works while invisible or feigned. The wiki gives him Frogloks of Guk (251).",
+     "cites": ["npc_types:46011", "npc_faction:19974", "faction_list_mod:8349", "server/zone/aggro.cpp:546", "wiki:Forager_Grikk"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script gives +20 Frogloks of Guk; the wiki says this step has no faction hit on P99.",
+     "cites": ["content/quests/innothule/Forager_Grik.lua:14", "wiki:Marda's_Secret_Mission"]}
+   ],
+   "fixes": [
+    {"text": "Rename Forager_Grik.lua to Forager_Grikk.lua (git mv), content unchanged.", "file": "content/quests/innothule/Forager_Grikk.lua", "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Grikk.. Please leave me be. I but a humble forager. My people are starving.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13375})) then\n\t\te.self:Say(\"Grrrikk.. This is Groak's vial!! He must be in danger. Here. Return this liquid to him. Be quick!\");\n\t\te.other:SummonItem(13376);\n\t\te.other:Ding();\n\t\te.other:Faction(251,20,0);\n\t\te.other:AddEXP(500);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"},
+    {"text": "Put Grikk in the faction of the other froglok foragers (451, primary Frogloks of Guk), as on the wiki. Ogres then start at -750, which is threatening instead of scowling, so some will still need invisibility.",
+     "sql": "UPDATE npc_types SET npc_faction_id = 451 WHERE id = 46011;"}
+   ]},
+
+  {"id": "repo:innothule/Kor_Trainer_Galdok", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH"],
+   "summary": "Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) that this client doesn't have. Remove it with its NPC.",
+   "verified": [
+    "Kor_Trainer_Galdok (npc 46047) spawns: spawn2 25715, chance 100",
+    "Era: he is race 330, above the client's last race name 213; both girdles are for race bit 16384 only, the playable Froglok (server/common/races.h:114); wiki:Froglok dates that race to Legacy of Ykesha, 2003",
+    "Hand-ins work: 27427 + 16542 + 5017 -> Leathery Girdle 51116; 1594 + 2283 + 51119 + 51116 -> Reinforced Leathery Girdle 51117",
+    "All components drop; wrong items are returned on line 34"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Nobody can wear the rewards: 51116 and 51117 are no-drop and for Froglok clerics only.",
+     "cites": ["items:51116", "items:51117", "content/quests/innothule/Kor_Trainer_Galdok.pl:25"]},
+    {"category": "Faction", "severity": "cosmetic", "text": "His faction 1722 scowls at every race this client can play, so he attacks players instead of talking to them.",
+     "cites": ["npc_types:46047", "npc_faction:19974", "faction_list_mod:8340"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He asks for a pair of gnoll furs but takes one, and with the girdle in the bags a hail prints both greetings.",
+     "cites": ["content/quests/innothule/Kor_Trainer_Galdok.pl:15", "content/quests/innothule/Kor_Trainer_Galdok.pl:23", "content/quests/innothule/Kor_Trainer_Galdok.pl:10"]}
+   ],
+   "fixes": [
+    {"text": "Remove the script and his spawn point; the zone issue below removes the rest of his camp.", "file": "content/quests/innothule/Kor_Trainer_Galdok.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 25715 AND zone = 'innothule';"}
+   ]},
+
+  {"id": "wiki:Lynuga's_Gem_Collection", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A Ruby gives one of the three rewards, with faction and exp; only the odds differ from the wiki.",
+   "verified": [
+    "Lynuga (npc 46028) spawns: spawn2 5971, chance 100; grid 56 exists",
+    "Her text leads from the hail to [collecting] to the ruby (Lynuga.lua:13-15)",
+    "Ruby 10035 is sold by spawned merchants, e.g. Svena_Ironforge (npc 2068) in qeynos2",
+    "Ruby -> 10080, 10081 or 10082 at random, 500 exp (Lynuga.lua:22-30)",
+    "Faction 222 better, 308 and 235 worse, as on the wiki; NPCs use all three",
+    "Rewards match the wiki in stats and charges; their effects 505 and 524 are within the client's spells",
+    "Extra rubies and wrong items are returned on line 31"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Each reward has a chance of 1 in 3. The wiki calls the Brutechopper common, the Midnight Mallet rare and Ivandyr's Hoop ultra-rare. It says P99 made the Hoop rarer than in classic and gives no numbers.",
+     "cites": ["content/quests/innothule/Lynuga.lua:24", "wiki:Lynuga's_Gem_Collection", "wiki:Ivandyr's_Hoop"]}
+   ],
+   "fixes": []}
+ ],
+ "zone_issues": [
+  {"category": "NPC/Spawn", "severity": "degrades", "text": "A camp of later-era Guktan frogloks (race 330; levels 12, 13, 50, 50, 50, 55 and 61) stands in this newbie zone. Their faction 1722 scowls at every race this client can play, and NPCs of level 18 and up attack even players far below them. Kor_Trainer_Galdok (level 61, spawn2 25715) stands 59 units from a level 1 rat spawn (5953), inside his aggro radius of 70. Remove them: DELETE FROM spawn2 WHERE zone = 'innothule' AND id IN (25715, 25718, 25730, 25735, 42946, 42947, 42948);",
+   "cites": ["spawn2:25715", "spawn2:25718", "spawn2:25730", "spawn2:25735", "spawn2:42946", "spawn2:42947", "spawn2:42948", "npc_faction:19974", "faction_list_mod:8348", "server/zone/aggro.cpp:516", "wiki:Froglok"]},
+  {"category": "NPC/Spawn", "severity": "cosmetic", "text": "Basher Oggrik, a level 50 guard outside Grobb on the wiki, isn't in npc_types, so his script never runs.",
+   "cites": ["content/quests/innothule/Basher_Oggrik.pl:1", "wiki:Basher_Oggrik"]},
+  {"category": "Script", "severity": "cosmetic", "text": "Basher_Nkekta.pl isn't loaded because the NPC is called #Basher_Nkekta (46046). Rename the file to #Basher_Nkekta.pl to get his combat lines back.",
+   "cites": ["content/quests/innothule/Basher_Nkekta.pl:1", "npc_types:46046"]}
+ ]}

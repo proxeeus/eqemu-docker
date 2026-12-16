@@ -1,0 +1,267 @@
+{
+ "zone": "felwithea",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Bandit_Sisters",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:lfaydark"
+   ],
+   "summary": "The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so the four necklaces can't be collected.",
+   "verified": [
+    "Tynkale (npc 61024) spawns: spawn2 13260; his text leads to Tandan Nybright, Tynkale.lua:23-26",
+    "a_drunkard (npcs 54064, 54236, 54261) spawns: spawn2 13769; 'tandan nybright', 'shocking', 'hunt' chain, a_drunkard.pl:5-13",
+    "All four sisters spawn at their camp in lfaydark: spawn2 10256 to 10259",
+    "Hand-in needs 13347 (Kayla), 13348 (Shayla), 13349 (Tayla) and 13350 (Jayla), a_drunkard.pl:21",
+    "13349 has no drop, merchant, recipe, forage, ground spawn or script source",
+    "The reward hand-in raises 5002, 226 and 279, as on the wiki; wrong items are returned, line 29"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Dull Pearl Necklace 13349 (Tayla's Necklace) has no source. Tayla's own loot table holds the other three instead.",
+     "cites": [
+      "items:13349",
+      "lootdrop_entries:10245/13347",
+      "lootdrop_entries:10245/13349 absent",
+      "content/quests/gfaydark/a_drunkard.pl:21"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Each sister drops any of 13347, 13348 and 13350. On the wiki each one drops only her own necklace.",
+     "cites": [
+      "lootdrop_entries:10249/13347",
+      "lootdrop_entries:21869/13347",
+      "lootdrop_entries:21873/13348",
+      "wiki:Bandit_Sisters"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Tynkale refuses indifferent players (he wants amiable or better), but the wiki asks for indifferent. A new high elf paladin of Tunare stands at 80 with Anti-Mage, and amiable starts at 100. Greeting the drunkard by name still works without him.",
+     "cites": [
+      "content/quests/felwithea/Tynkale.lua:22",
+      "content/quests/felwithea/Tynkale.lua:30",
+      "faction_list:5002",
+      "server/common/ruletypes.h:1024",
+      "wiki:Bandit_Sisters"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Four of the wiki's eight rewards can't be given: Leather Leggings, Small Leather Mask, Small Leather Gorget and Small Leather Shoulderpads.",
+     "cites": [
+      "content/quests/gfaydark/a_drunkard.pl:23",
+      "items:2011",
+      "items:2014",
+      "items:2015",
+      "items:2017",
+      "wiki:Bandit_Sisters"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Targ Shield given is 23359 (AC 8). The wiki's has AC 7, which is item 9003.",
+     "cites": [
+      "content/quests/gfaydark/a_drunkard.pl:23",
+      "items:23359",
+      "items:9003",
+      "wiki:Targ_Shield"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let each sister drop only her own necklace, 13349 for Tayla. The chance that a loot table gives a necklace at all stays as it is now. The four loot drops are used by no other loot table.",
+     "sql": "DELETE FROM lootdrop_entries WHERE lootdrop_id=10245 AND item_id IN (13348,13350);\nUPDATE lootdrop_entries SET item_id=13349, chance=75 WHERE lootdrop_id=10245 AND item_id=13347;\nDELETE FROM lootdrop_entries WHERE lootdrop_id=10249 AND item_id IN (13347,13348);\nUPDATE lootdrop_entries SET chance=36 WHERE lootdrop_id=10249 AND item_id=13350;\nDELETE FROM lootdrop_entries WHERE lootdrop_id=21869 AND item_id IN (13347,13350);\nUPDATE lootdrop_entries SET chance=100 WHERE lootdrop_id=21869 AND item_id=13348;\nDELETE FROM lootdrop_entries WHERE lootdrop_id=21873 AND item_id IN (13348,13350);\nUPDATE lootdrop_entries SET chance=100 WHERE lootdrop_id=21873 AND item_id=13347;"
+    },
+    {
+     "text": "Let indifferent players through on line 22, and change line 30 to '> 5'.",
+     "file": "content/quests/felwithea/Tynkale.lua",
+     "code": "elseif(e.other:GetFaction(e.self) <= 5) then"
+    },
+    {
+     "text": "Add the missing rewards on line 23. 9003 is the wiki's Targ Shield.",
+     "file": "content/quests/gfaydark/a_drunkard.pl",
+     "code": "quest::summonitem(quest::ChooseRandom(2314, 2007, 2011, 2005, 9003, 2015, 2014, 2017));"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Cathedral_of_Fortitude",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting note gives the tunic, all three faction changes and experience.",
+   "verified": [
+    "Note 18781 is starting item 112 (class 3, races 5 and 7, zone 61); its text FELPalGM01 is in books and matches the wiki",
+    "Tynkale (npc 61024) spawns: spawn2 13260, chance 100",
+    "18781 -> Used Gold Training Tunic* 13591, 100 exp, factions 226, 279, 5002 better: Tynkale.lua:40-47",
+    "The note hand-in has no faction check, so a new paladin can always do it",
+    "Item 13591 has the wiki's stats (AC 3, PAL, HIE HEF)",
+    "Other items are returned: Tynkale.lua:58"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The reply differs from the wiki's: it sends the player to Seria Woodwind and to [trades], and leaves out 'Wear it with pride'.",
+     "cites": [
+      "content/quests/felwithea/Tynkale.lua:41",
+      "wiki:Guild_Summons_-_Cathedral_of_Fortitude"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Bone_Chips_Felwithe",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [
+    "CROSS_ZONE:gfaydark"
+   ],
+   "summary": "Four bone chips give the spell, faction and experience, but the wiki's minimum faction isn't checked.",
+   "verified": [
+    "Yeolarn_Bronzeleaf (npc 61025) spawns: spawn2 13261, chance 100",
+    "'protect' explains the task, Yeolarn_Bronzeleaf.lua:16",
+    "Bone Chips 13073 drop from a_decaying_skeleton (npcs 54013, 54026) in gfaydark",
+    "4x 13073 -> Spell: Strike 15014, 2500 exp, factions 226, 279, 5002 better: lines 37-44",
+    "Other items are returned: line 78",
+    "MED: the wiki contradicts itself on the minimum faction. Its notes count hand-ins that raise a player from scowling, so a check may belong on the spell only"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires apprehensive or better; the script has no check. NPCs attack only at scowls and sometimes at threatening, so dubious players get the spell.",
+     "cites": [
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:37",
+      "server/zone/aggro.cpp:526",
+      "wiki:Bone_Chips_Felwithe"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also lists a Fine Steel Short Sword as a reward. Its walkthrough only gives the spell, and clerics can't use the sword.",
+     "cites": [
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:39",
+      "items:5352",
+      "wiki:Bone_Chips_Felwithe"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give the spell only at apprehensive or better (line 39). Faction and experience stay for everybody, because the wiki's notes report faction gains from scowling. What he says to players below that is not on the wiki.",
+     "file": "content/quests/felwithea/Yeolarn_Bronzeleaf.lua",
+     "code": "if(e.other:GetFaction(e.self) <= 6) then\n\te.other:SummonItem(15014); --Spell: Strike\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwithea/Yeolarn_Bronzeleaf",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The high elf cleric's guild summons: the starting note gives the tunic, faction and experience. It works; the wiki lists it without a page.",
+   "verified": [
+    "Note 18780 is starting item 111 (class 2, race 5, zone 61); its text FELCleGM01 is in books and names Yeolarn",
+    "Yeolarn_Bronzeleaf (npc 61025) spawns: spawn2 13261; high elf clerics start beside him (start_zones 272)",
+    "18780 -> Faded Gold Training Tunic* 13590, 100 exp, factions 226, 279, 5002 better: lines 69-76",
+    "Item 13590 has the wiki's stats (AC 2, CLR, HIE); its wiki page says it is given for the note",
+    "Other items are returned: line 78"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons list has 'Cleric' under Felwithe, but no page for it.",
+     "cites": [
+      "wiki:Guild_Summons",
+      "wiki:Faded_Gold_Training_Tunic*",
+      "content/quests/felwithea/Yeolarn_Bronzeleaf.lua:69"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Bard_Mail",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:nektulos",
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "Both routes work with the wiki's phrases, but the bards don't understand the obvious answer to their own question.",
+   "verified": [
+    "Tacar_Tissleplay (npc 61069) spawns at the wiki's spot: spawn2 13305",
+    "'deliver to kelethin' gives letter 18161, Tacar_Tissleplay.lua:20-22",
+    "Jakum_Webdancer (npc 54181) spawns: spawn2 13905; takes 18161 for 3-6 gp and 50 exp, Jakum_Webdancer.pl:14-23",
+    "Nektulos: Travis_Two_Tone (npc 25042, spawn2 11316) gives 18158, Travis_Two_Tone.pl:21-24",
+    "Felisity_Starbright (npc 8102, spawn2 13451) takes 18158 for 6-9 gp and 80 exp, Felisity_Starbright.lua:10-19",
+    "Factions 284, 281, 262 better and 304, 285 worse, as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'I will deliver mail to Kelethin' hits the 'mail' branch and repeats the introduction. Only the exact words 'deliver to kelethin' work, and no text shows them.",
+     "cites": [
+      "content/quests/felwithea/Tacar_Tissleplay.lua:16",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:19",
+      "content/quests/felwithea/Tacar_Tissleplay.lua:20",
+      "wiki:Going_Postal_(Felwithe_to_Kelethin)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Travis has the same fault: 'I will deliver mail to Freeport' gets no answer, only 'deliver to Freeport' does. [interested] and [mail] also need the full 'i am interested' and 'what mail'.",
+     "cites": [
+      "content/quests/nektulos/Travis_Two_Tone.pl:13",
+      "content/quests/nektulos/Travis_Two_Tone.pl:17",
+      "content/quests/nektulos/Travis_Two_Tone.pl:18",
+      "content/quests/nektulos/Travis_Two_Tone.pl:21"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki page calls him Tascar Tissleplay. His name is Tacar, as on the wiki's own page for him.",
+     "cites": [
+      "npc_types:61069",
+      "wiki:Tacar_Tissleplay"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Tacar: put the delivery branch first, right after 'hail' (before line 16), let words stand between, and remove the old branch on lines 20-22.",
+     "file": "content/quests/felwithea/Tacar_Tissleplay.lua",
+     "code": "elseif(e.message:findi(\"deliver.*kelethin\")) then\n\te.self:Say(\"Take this letter to Jakum Webdancer in Kelethin.  You can find him at the bard guild hall.  I am sure he will compensate you for your troubles.\");\n\te.other:SummonItem(18161);"
+    },
+    {
+     "text": "Travis: replace the conditions of lines 13-24, so that one branch answers.",
+     "file": "content/quests/nektulos/Travis_Two_Tone.pl",
+     "code": "if($text=~/deliver.*freeport/i){\nquest::say(\"Take this letter to Felisity Starbright in Freeport.  You can find her at the bard guild hall.  I am sure she will compensate you for your troubles.\");\nquest::summonitem(\"18158\");\n}\nelsif($text=~/interested/i){\nquest::say(\"I have messages that need to go to - well, right now I have one that needs to go to Freeport.  Will you [deliver] mail to [Freeport] for me?\");\n}\nelsif($text=~/mail/i){\nquest::say(\"The League of Antonican Bards has a courier system made up of travelers and adventurers.  We pay good gold to anyone who will take messages from bards such as myself to one of our more central offices.  Are you [interested]?\");\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

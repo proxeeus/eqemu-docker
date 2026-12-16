@@ -1,0 +1,71 @@
+{
+ "zone": "citymist",
+ "part": 1,
+ "quests": [],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "a_human_skeleton (Brain Bite) leaves with quest::depop, so spawn2 16935, which he shares with other NPCs, stays off until the zone shuts down. Use quest::depop_withtimer. Also reported with the Brain Bite quests.",
+   "cites": [
+    "content/quests/citymist/a_human_skeleton.pl:22",
+    "spawn2:16935",
+    "server/zone/spawn2.cpp:357"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Marl Kastane (shadowknight epic) keeps every item that isn't Lhranc's Token: EVENT_ITEM has no return_items. His depop is right, as a script spawns him here. Also reported with wiki:Shadow_Knight_Epic_Quest in overthere.1.",
+   "cites": [
+    "content/quests/citymist/Marl_Kastane.pl:7",
+    "content/quests/citymist/#Lhranc.pl:8"
+   ]
+  },
+  {
+   "category": "Faction",
+   "severity": "degrades",
+   "text": "Shaman epic (wiki:Shaman_Epic_Quest, in no audit part): Lord Rak`Ashiir must only take the Child's Tear at ally, and Neh`Ashiir must only take the ring from someone with True Spirit faction. Neither script checks it. Fix for Rak: add 'e.other:GetFaction(e.self) == 1 and' before check_turn_in. Neh's list 20214 has no primary faction, so first UPDATE npc_faction SET primaryfaction = 404 WHERE id = 20214, then add the same kind of check. The wiki doesn't name her level; the comment in 90181.pl says warmly (<= 2).",
+   "cites": [
+    "content/quests/citymist/#Lord_Rak-Ashiir.lua:4",
+    "content/quests/citymist/#Neh-Ashiir.lua:4",
+    "npc_faction:20214",
+    "npc_faction:3763",
+    "content/quests/citymist/90181.pl:4",
+    "wiki:Shaman_Epic_Quest"
+   ]
+  },
+  {
+   "category": "Faction",
+   "severity": "degrades",
+   "text": "Killing Neh`Ashiir changes no faction. The version that spawns (90184) uses list 20214, which is empty; the wiki's hits (Trakanon worse, Legion of Cabilis better) are on list 20205 of 90181, which never spawns. Fix: INSERT INTO npc_faction_entries (npc_faction_id, faction_id, value, npc_value, temp) VALUES (20214, 315, -30, 0, 0), (20214, 441, 10, 0, 0).",
+   "cites": [
+    "content/quests/citymist/a_black_reaver.lua:18",
+    "npc_types:90184",
+    "npc_faction_entries:20205/315",
+    "npc_faction_entries:20205/441",
+    "wiki:Neh`Ashiir"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "90181.pl never runs, because npc 90181 never spawns. It is an older copy of Neh`Ashiir; 90184 does her part of the epic. The True Spirit gain on her death is not on the wiki, which has it at the hand-in. Delete the file.",
+   "cites": [
+    "content/quests/citymist/90181.pl:8",
+    "npc_types:90181",
+    "content/quests/citymist/#Neh-Ashiir.lua:8"
+   ]
+  },
+  {
+   "category": "Wiki Discrepancy",
+   "severity": "cosmetic",
+   "text": "Any black reaver can leave Neh`Ashiir (10%), Lord Rak`Ashiir (10%) or Lord Ghiosk (10%) behind. On the wiki Neh`Ashiir comes only from the reaver in the tower.",
+   "cites": [
+    "content/quests/citymist/a_black_reaver.lua:6",
+    "content/quests/citymist/a_black_reaver.lua:17",
+    "wiki:A_black_reaver"
+   ]
+  }
+ ]
+}

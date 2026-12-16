@@ -1,0 +1,85 @@
+{"zone": "freportw", "part": 3,
+ "quests": [
+  {"id": "wiki:The_Traitor", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from start to finish: kill Guard Alayle, hand his tunic to Sir Lucan, get coin, experience and the four faction changes.",
+   "verified": [
+    "Sir_Lucan_D`Lere (npc 9018) spawns: spawn2 13517, 100%",
+    "Guard_Alayle (npc 9026, 9135, 9141) fills spawn2 13525; each drops Slashed Militia Tunic 13926 at 100%",
+    "13926 -> coin and 7500 experience, freportw/Sir_Lucan_D-Lere.lua:50",
+    "Factions 330 and 336 up, 281 and 362 down, as on the wiki",
+    "The hand-in has no faction gate; other items and coin are returned at line 60"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The script pays 7 platinum, the wiki says 7 gold. GiveCash takes copper, silver, gold, platinum, so the 7 looks one place off.", "cites": ["content/quests/freportw/Sir_Lucan_D-Lere.lua:57", "content/lua_modules/client_ext.lua:6", "wiki:The_Traitor"]}],
+   "fixes": [
+    {"text": "Pay 7 gold, the amount on the wiki.", "file": "content/quests/freportw/Sir_Lucan_D-Lere.lua", "code": "e.other:GiveCash(0, 0, 7, 0);"}]},
+
+  {"id": "repo:freportw/Sir_Lucan_D-Lere", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:commons"],
+   "summary": "This is the Sir Lucan ending of the wiki quest Message Intercept. The hand-in works and leads to The Traitor.",
+   "verified": [
+    "Sir_Lucan_D`Lere (npc 9018) spawns: spawn2 13517",
+    "'shrine of innoruuk' gives the job, freportw/Sir_Lucan_D-Lere.lua:4; the wiki's phrase contains it",
+    "Note 18822 drops 100% from Duggin_Scumber (npc 21136), spawned by commons/Mojax_Hikspin.pl:27 for a milk 13087",
+    "Mojax_Hikspin (npc 21050, 21120) spawns: spawn2 9677, 67% together",
+    "18822 -> text of the wiki, factions 330 and 336 up, 281 and 362 down, 5000 experience, line 42",
+    "Only this step is judged here; Message Intercept as a whole is in part freporte.3"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki also gives 10 silver for the note; the script gives no coin.", "cites": ["content/quests/freportw/Sir_Lucan_D-Lere.lua:49", "wiki:Message_Intercept"]}],
+   "fixes": [
+    {"text": "Add the 10 silver from the wiki after line 49.", "file": "content/quests/freportw/Sir_Lucan_D-Lere.lua", "code": "e.other:GiveCash(0, 10, 0, 0);"}]},
+
+  {"id": "wiki:Illegible_Cantrip_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:ecommons"],
+   "summary": "The cantrip hand-in works, but its minor item is missing, and the oracle scroll part with the pet spell reward isn't implemented.",
+   "verified": [
+    "Tara_Neklene (npc 9077) spawns: spawn2 13591, 100%; her keywords lead to each other",
+    "Illegible Cantrip 13845 drops 44% from orc_apprentice (npc 22142, 22149, 22165) in ecommons",
+    "13845 -> 12 silver 3 copper, 25 experience, factions 220 and 281 up, 296 and 330 down, freportw/Tara_Neklene.lua:16",
+    "Oracle Scroll 13225 drops 5% from orc_oracle (npc 22052, 22143, 22179) in ecommons; Tara has no hand-in for it",
+    "The four pet spells exist: 15058 earth, 15315 water, 15316 fire, 15317 air (spells 58 and 315-317)"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Tara sends the player to [test the might of the orc oracles], but always answers that they have yet to prove their worth, at any faction. She gives the oracle scroll 13225 back, so the Elementalkin spell can't be earned.", "cites": ["content/quests/freportw/Tara_Neklene.lua:8", "content/quests/freportw/Tara_Neklene.lua:26", "items:13225", "wiki:Illegible_Cantrip_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "The cantrip hand-in gives no minor item. The wiki lists a ration, iron ration, torch or cracked staff.", "cites": ["content/quests/freportw/Tara_Neklene.lua:24", "wiki:Illegible_Cantrip_Quest"]}],
+   "fixes": [
+    {"text": "Make the oracle answer depend on faction. The wiki first names kindly, then notes that amiable is enough; 4 is amiable, use 3 for kindly. Text from the wiki.", "file": "content/quests/freportw/Tara_Neklene.lua", "code": "elseif(e.message:findi(\"might of the orc oracles\")) then\n\tlocal fac = e.other:GetFaction(e.self);\n\tif(fac <= 4) then\n\t\te.self:Say(\"You have heightened your knowledge to the appropriate rank. You are ready to challenge the Deathfist oracles. Do so and return one oracle scroll which any of them may have. If I am in a good mood when you return, you shall soon be summoning elementals.\");\n\telseif(fac <= 7) then\n\t\te.self:Say(\"The word of mouth in the Academy of Arcane Science is that you are no foe, but you have yet to prove your worth to us. Perform more tasks for the great Tara Neklene.\");\n\telse\n\t\te.self:Say(\"You had best leave my sight. I am a faithful member of the Academy of Arcane Science and you are no ally of ours.\");\n\tend"},
+    {"text": "Take the oracle scroll, after the cantrip branch. The wiki gives the text, spells and faction directions but no amounts: the faction and experience values here copy the cantrip hand-in.", "file": "content/quests/freportw/Tara_Neklene.lua", "code": "elseif(e.other:GetFaction(e.self) <= 4 and item_lib.check_turn_in(e.trade, {item1 = 13225})) then -- Oracle Scroll\n\te.self:Say(\"Wonderful!! You have survived the might of an oracle. With this we can now continue with our experiments. Now you may continue your teaching and study the power to summon those of earth, air, water and fire.\");\n\te.other:SummonItem(eq.ChooseRandom(15058,15315,15316,15317)); -- Elementalkin: Earth, Water, Fire, Air\n\te.other:Ding();\n\te.other:Faction(220,1,0); -- Arcane Scientists\n\te.other:Faction(281,1,0); -- Knights of Truth\n\te.other:Faction(296,-1,0); -- Opal Dark Briar\n\te.other:Faction(330,-1,0); -- Freeport Militia\n\te.other:AddEXP(25);"},
+    {"text": "Give the minor item with the cantrip reward, after line 24. The wiki gives no chances, so they are equal here.", "file": "content/quests/freportw/Tara_Neklene.lua", "code": "e.other:SummonItem(eq.ChooseRandom(13007,13005,13002,6018)); -- Ration, Iron Ration, Torch, Cracked Staff"}]},
+
+  {"id": "repo:freportw/Taxonomist_Darwin_Grisk", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has no files for. The NPC never spawns, so players don't meet it.",
+   "verified": [
+    "The quest sends players to the Crypt of Nadox, zone 227, expansion 5; the Trilogy client folder has no nadox files",
+    "Taxonomist_Darwin_Grisk (npc 9055) has race 330, above the client's last race name 213, and no spawn",
+    "The reward check names the beastlord class; Bonebite 63050 procs spell 3801, above the client's last spell 2010",
+    "Items 63009, 63010 and 63015 have no source, and the bags 17590 and 17591 have no recipe"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Later-era script that can't run: its NPC never spawns, its hand-in items don't exist in play, and its class check uses lower-case names that Class() never returns. Leave the NPC unspawned; the script can be removed.", "cites": ["npc_types:9055", "content/quests/freportw/Taxonomist_Darwin_Grisk.lua:12", "content/quests/freportw/Taxonomist_Darwin_Grisk.lua:29", "content/lua_modules/client_ext.lua:73"]}],
+   "fixes": []},
+
+  {"id": "wiki:Hopeless_Love,_Part_2", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "A story told in dialogue, without hand-in or reward on the wiki. Every line of it works.",
+   "verified": [
+    "Plagus_Ladeson (npc 9112) spawns: spawn2 13626; Toala_Nehron (npc 9091) spawns: spawn2 13605",
+    "Plagus answers 'milea' and 'toala' and names Cain Darkmoore, freportw/Plagus_Ladeson.lua:6 and :8",
+    "Toala answers 'cain darkmoore' with the wiki's text, freportw/Toala_Nehron.lua:8",
+    "Toala answers 'opal' and says Cain loves Opal Darkbriar, freportw/Toala_Nehron.lua:6",
+    "These answers have no faction gate",
+    "Toala's hand-ins belong to Hogcaller's Inn (part freportw.2) and Lenka's Pouch (freportw.1), and are judged there"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The player has to ask Toala about Opal separately: her answer about Cain doesn't name Opal. The wiki describes both as one step.", "cites": ["content/quests/freportw/Toala_Nehron.lua:9", "wiki:Hopeless_Love,_Part_2"]}],
+   "fixes": []},
+
+  {"id": "wiki:Toxdil's_Poison", "status": "COMPLETE", "confidence": "HIGH", "tags": ["CROSS_ZONE:ecommons"],
+   "summary": "Works: two snake venom sacs and 20 gold give Snake Venom and experience.",
+   "verified": [
+    "Toxdil (npc 9123) spawns at any hour: spawn2 13637 has no spawn condition, 50% shared with Guard_Dungwatch",
+    "Snake Venom Sac 14017 drops from a_giant_rattlesnake (npc 22036, 22041, 22042, 22058) in ecommons",
+    "2x 14017 + 20 gold -> Snake Venom 14016 and 100 experience, freportw/Toxdil.lua:21",
+    "Snake Venom 14016 matches the wiki: Injected Poison I (spell 765)",
+    "Wrong items and coin are returned, line 26; no class or faction gate on the hand-in"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "Toxdil says he offers 'spider venom'. The wiki text and the reward are snake venom.", "cites": ["content/quests/freportw/Toxdil.lua:6", "items:14016", "wiki:Toxdil's_Poison"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Only rogues get an answer to [deadly liquid], though the hail offers the keyword to everyone and anyone can do the hand-in. The wiki doesn't name a class.", "cites": ["content/quests/freportw/Toxdil.lua:4", "wiki:Toxdil's_Poison"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "On the wiki Toxdil is only there from 8pm to 5am. Here he can be there at any hour, and Guard Dungwatch takes the spot half of the time.", "cites": ["spawn2:13637", "spawnentry:8179/9123", "spawnentry:8179/9152", "wiki:Toxdil"]}],
+   "fixes": [
+    {"text": "Correct the poison's name in line 6.", "file": "content/quests/freportw/Toxdil.lua", "code": "e.self:Say(\"The deadly liquid I offer to rogues is called snake venom. I will be glad to make it for you, but first you must supply me with two snake venom sacs and my fee of 20 gold pieces. You may find the sacs upon the giant snakes of the Commonlands.\");"}]}
+ ],
+ "zone_issues": []}

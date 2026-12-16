@@ -1,0 +1,340 @@
+{
+ "zone": "greatdivide",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:greatdivide/Bekerak_Coldbones",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kael"
+   ],
+   "summary": "A step of the wiki quest Spear Delivery: Bekerak takes the new spear and calls the angry shardwurm, whose tooth he carves into the talisman. It works.",
+   "verified": [
+    "Bekerak_Coldbones (npc 118011) spawns: spawn2 26991",
+    "Bekerak's New Spear 25106 comes from Kellek for voucher 25280, which Wenglawks gives on 'undertake': kael/Kellek_Felhammer.lua:18, kael/Wenglawks_Kkeak.lua:16",
+    "25106 -> #an_angry_shardwurm 118327 spawns at Bekerak's own spot: Bekerak_Coldbones.pl:8-10",
+    "118327 drops Giant Shard Wurm Tooth 25191 at 100% (loottable 88448, lootdrop 89462)",
+    "25191 -> Giant Icewurm Talisman 25130, taken by Wenglawks: Bekerak_Coldbones.pl:12, kael/Wenglawks_Kkeak.lua:43",
+    "Other items come back: Bekerak_Coldbones.pl:36"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The shardwurm's spawn script calls quest::attack($name), but no player name exists in EVENT_SPAWN, so the line does nothing. The wurm is on the General KOS faction and can be fought normally.",
+     "cites": [
+      "content/quests/greatdivide/an_angry_shardwurm.pl:3",
+      "npc_types:118327"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:greatdivide/Kardakor",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "A step of the wiki quest Ralgyn's Promise: Kardakor takes the talisman and the Taskmaster's head and returns the talisman, but the quest flag he sets is never seen by Rolandal, so the chain stops there.",
+   "verified": [
+    "Kardakor (npc 118087) spawns: spawn2 27241",
+    "1861 and 1862 both drop from Taskmaster_Abyott (npc 118088, spawn2 27242) at 22% each, loottable 441",
+    "1861 + 1862 at ally -> 1861 back, global CircletFalinkan = 1 for Rolandal 119104, factions 436/430 better, 448 worse, 50000 exp: Kardakor.pl:20-31",
+    "Rolandal answers and takes items only if $CircletFalinkan is 1: wakening/Rolandal.pl:6 and :23",
+    "npc_types.qglobal is 0 for 119104 and for Ralgyn 114002; globals are exported only to NPCs with that flag: embparser.cpp:1337",
+    "Other items come back: Kardakor.pl:33"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in sets the global CircletFalinkan for Rolandal (119104), but he has qglobal 0, so the server never passes it to his script. He ignores the player and returns the four items. Ralgyn (114002) has the same fault one step later.",
+     "cites": [
+      "content/quests/greatdivide/Kardakor.pl:26",
+      "content/quests/wakening/Rolandal.pl:23",
+      "npc_types:119104",
+      "npc_types:114002",
+      "server/zone/embparser.cpp:1337"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The script makes this step required and asks for ally. The wiki says the Kardakor and Taskmaster part is not needed and that warmly is enough.",
+     "cites": [
+      "content/quests/greatdivide/Kardakor.pl:20",
+      "wiki:Ralgyn's_Promise"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The comment on the global names Muuss, but npc 119104 is Rolandal, which is the right target.",
+     "cites": [
+      "content/quests/greatdivide/Kardakor.pl:26",
+      "npc_types:119104"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Rolandal and Ralgyn read quest globals.",
+     "sql": "UPDATE npc_types SET qglobal = 1 WHERE id IN (119104, 114002);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Mining_Picks",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Four Shardwurm Claws to Relik give the Coldain Velium-Pick, as on the wiki.",
+   "verified": [
+    "Relik (npc 118065) spawns: spawn2 27161",
+    "'here to help' is in his hail text: Relik.pl:2-7",
+    "Shardwurm Claw 30262 drops from 21 spawned shardwurms, for example 118037 at 19% (loottable 420, lootdrop 1680)",
+    "4x 30262 -> Coldain Velium-Pick 30263 and 1000 exp; other items come back: Relik.pl:11-16",
+    "30263: DMG 12, DLY 29, STA 7, proc 1784, same classes as the wiki"
+   ],
+   "issues": [],
+   "fixes": []
+  },
+  {
+   "id": "repo:greatdivide/bloody_gnome_captive",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:iceclad"
+   ],
+   "summary": "A step of the wiki quest The Lost Map: after four Yakman Parts go to Bloodmaw, the gnome appears and gives the third map part on 'map'. It works.",
+   "verified": [
+    "Bloodmaw (npc 118027) spawns: spawn2 27027",
+    "Yakman Parts 30264 drop from 17 spawned tizmak NPCs at about 19%",
+    "4x 30264 -> gnome 118026 spawns at 3172,-5931 and Bloodmaw leaves with his timer: Bloodmaw.pl:11-14",
+    "The gnome's hail mentions the map; 'map' -> Third part of an Iceclad Map 30045, then he leaves: bloody_gnome_captive.pl:15-23",
+    "He leaves after 60 s if nobody asks: bloody_gnome_captive.pl:11 and :26"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Bloodmaw is on the KOS animal faction, so most players need sneak or charm to hand in. The wiki says the same.",
+     "cites": [
+      "npc_faction:19941",
+      "wiki:The_Lost_Map"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:10th_Coldain_Ring_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:thurgadinb",
+    "CROSS_ZONE:thurgadina"
+   ],
+   "summary": "The war runs from the Declaration of War to the tenth ring and all five general rewards. The Dain's blessing for the ring, one battle order, the time limit for the briefing and the recovery of Thurgadin after a loss are missing or wrong.",
+   "verified": [
+    "Dirk 1465 to Dain 129003 at ally, then 'count' -> Declaration of War 1567: #Dain_Frostreaver_IV.pl:73 and :42",
+    "1567 + ring 30369 to Sentry_Badain 118067 (spawn2 27168) -> ring back, zone cleared, council and Zrelik 118177 spawn: ring_war.lua:521-531 and :503-517",
+    "Council signals trace in order; Badain's MoveTo arrival fires EVENT_WAYPOINT_ARRIVE (mob_ai.cpp:1809)",
+    "Ring to Aldikar 118166 -> ring back + Orders 18511 (book GDVWar exists); Orders to Zrelik start the war: ring_war.lua:369 and :480",
+    "Conditions 3 to 15 each hold one wave master (118130, 118120 or 118158) on grids 59, 60 or 61, whose death brings the next wave; condition 16 is #Narandi 118145 (spawn2 226703)",
+    "Last waypoints (8, 5 and 4) and Aldikar's death both call the loss: ring_war.lua:657-674 and :315",
+    "118145 always drops 1739 (lootdrop 1548, mindrop 1); 1739 + 30369 -> 1741 and 30385, factions 405/406 better, 448/419 worse: ring_war.lua:359-368",
+    "1741 -> 1746, 1745, 1744, 1743, 1742 from the five generals, head returned each time: ring_war.lua:396-476"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Dain has no hand-in for the Ring of Dain Frostreaver IV (30385), so he gives the ring back and nobody can get Protection of the Dain (1747). Aldikar tells the player to show him the ring.",
+     "cites": [
+      "content/quests/thurgadinb/#Dain_Frostreaver_IV.pl:48",
+      "content/quests/greatdivide/encounters/ring_war.lua:360",
+      "items:1747",
+      "wiki:10th_Coldain_Ring_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Sentry Badain keeps wrong hand-ins. Giving him only the ninth ring, or only the Declaration, destroys it: his trade handler never returns items.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:521",
+      "content/quests/greatdivide/encounters/ring_war.lua:523",
+      "items:30369"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The Orders of engagement tell the player to say 'Garadain to my side!', but Zrelik has no branch for it. Garadain and his clerics come only on 'For the Dain, attack!'.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:231",
+      "content/quests/greatdivide/encounters/ring_war.lua:246",
+      "content/quests/greatdivide/encounters/ring_war.lua:576",
+      "books:308"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "No time limit runs between Badain and Zrelik (the wiki gives 30 minutes). If the player walks away from the briefing, the normal Great Divide NPCs stay gone until the zone restarts.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:528",
+      "content/quests/greatdivide/encounters/ring_war.lua:252",
+      "spawn_conditions:greatdivide/1",
+      "wiki:10th_Coldain_Ring_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "After a loss Thurgadin is emptied for 2 hours by a timer in memory. The spawn conditions are saved in the database, so if thurgadina shuts down or restarts first, the timer is gone and the city stays dead. Nothing resets the conditions when the zone starts.",
+     "cites": [
+      "content/quests/thurgadina/Utilman.lua:12",
+      "content/quests/thurgadina/Utilman.lua:43",
+      "server/zone/spawn2.cpp:1130",
+      "content/quests/greatdivide/warlost.pl:3"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "A loss doesn't stop the wave timer. If a wave master was already dead, one more wave marches, reaches the end and restarts the 30 minute and 2 hour waits.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:74",
+      "content/quests/greatdivide/encounters/ring_war.lua:274"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The waves come in rounds of 6, 4 and 3, not 7 each, and start 1 minute (5 between rounds) after the wave master dies.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:258",
+      "content/quests/greatdivide/encounters/ring_war.lua:61",
+      "wiki:10th_Coldain_Ring_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Called troops stay where they were called. On the wiki they walk back to their posts after about 5 seconds.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:651",
+      "wiki:10th_Coldain_Ring_Quest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Crown of Narandi also allows Ranger and Beastlord; the wiki has Paladin and Shadow Knight only.",
+     "cites": [
+      "items:1746",
+      "wiki:Crown_of_Narandi"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the blessing to the Dain's EVENT_ITEM. The text is from the wiki. The ring comes back with it, because the wiki says the blessing can be had again with the same ring.",
+     "file": "content/quests/thurgadinb/#Dain_Frostreaver_IV.pl",
+     "code": "  #Ring of Dain Frostreaver IV\n  elsif($faction == 1 && plugin::check_handin(\\%itemcount, 30385 => 1)) {\n    quest::say(\"$name, your deeds have changed the fate of my people forever. Not since the sacrifice of Colin Dain himself has anyone so selflessly risked so much for our well being. Accept this blessing as a token of my gratitude.\");\n    quest::summonitem(30385); # ring back\n    quest::summonitem(1747); # Protection of the Dain\n  }"
+    },
+    {
+     "text": "Return unused items at the end of Badain_Trade.",
+     "file": "content/quests/greatdivide/encounters/ring_war.lua",
+     "code": "\titem_lib.return_items(e.self, e.other, e.trade);"
+    },
+    {
+     "text": "Add the missing order to Zrelik_Say. The shout is modelled on the one for Churn; the wiki doesn't give the original text.",
+     "file": "content/quests/greatdivide/encounters/ring_war.lua",
+     "code": "\telseif(e.message:findi(\"garadain to my side!\") and pre_event == false) then\n\t\te.self:Shout(\"Garadain, get yer men and c'mere on the double! \"..e.other:GetName()..\" needs ye!\");\n\t\teq.signal(118175, 10);"
+    },
+    {
+     "text": "Fail the event if the Orders don't reach Zrelik in 30 minutes: start a timer on the ringtenmaster from Badain_Trade.",
+     "file": "content/quests/greatdivide/encounters/ring_war.lua",
+     "code": "-- Badain_Trade, after the hand-in\neq.signal(118170, 5);\n\n-- Master_Signal\nelseif(e.signal == 5) then\n\teq.set_timer(\"briefing\", 30 * 60 * 1000);\n\n-- Master_Timer\nelseif(e.timer == \"briefing\") then\n\teq.stop_timer(e.timer);\n\tif(pre_event == true) then\n\t\teq.depop_all(118214);\t-- #Sentry_Badain\n\t\teq.depop_all(118177);\t-- Zrelik\n\t\teq.signal(118170, 3);\n\tend"
+    },
+    {
+     "text": "Bring Thurgadin back to life when its zone starts.",
+     "file": "content/quests/thurgadina/Utilman.lua",
+     "code": "function event_spawn(e)\n\tRespawn(e);\nend"
+    },
+    {
+     "text": "Stop the wave timer on a loss, in Master_Signal at signal 3.",
+     "file": "content/quests/greatdivide/encounters/ring_war.lua",
+     "code": "\t\teq.stop_timer('wave_cooldown');"
+    }
+   ]
+  },
+  {
+   "id": "repo:greatdivide/encounters/ring_war",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The step of the 10th Coldain Ring Quest where the Orders of engagement go to Zrelik. It starts the war as it should.",
+   "verified": [
+    "script_init.lua loads the encounter, so its handlers run for these NPCs: greatdivide/script_init.lua:1",
+    "Zrelik (npc 118177) is spawned with the council: ring_war.lua:513",
+    "Orders 18511 come from Aldikar for showing ring 30369, and again if lost: ring_war.lua:369-372",
+    "18511 to Zrelik -> he follows the player, the council leaves, Start_Event opens condition 2, the first wave (signal 1 -> condition 3) and the generals' posts: ring_war.lua:478-495 and :184-205",
+    "Other items come back: ring_war.lua:494"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The Orders are not LORE and the hand-in doesn't check whether the war already runs. A second copy given to Zrelik during the war moves Aldikar and the generals back to their posts and revives dead ones.",
+     "cites": [
+      "content/quests/greatdivide/encounters/ring_war.lua:480",
+      "content/quests/greatdivide/encounters/ring_war.lua:484",
+      "items:18511"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the Orders only before the war.",
+     "file": "content/quests/greatdivide/encounters/ring_war.lua",
+     "code": "\tif (pre_event == true and item_lib.check_turn_in(e.trade, {item1 = 18511})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Four_Fragments",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A P99 game master event (The Cracking of the Icestar), not a 2001 quest. Nothing of it exists here and nothing needs adding.",
+   "verified": [
+    "The wiki page names it a 'GM Event: The Cracking of the Icestar'",
+    "No npc_types row for Windscribe Thaloria and no item named 'Chapter III, When Stars Forget Their Light' or 'Holiday Gift'"
+   ],
+   "issues": [],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "The gnomish captive (118154), who calls for help and hides when a player nears Bloodmaw, has a script but no spawn point. The Lost Map works without him.",
+   "cites": [
+    "npc_types:118154",
+    "content/quests/greatdivide/gnomish_captive.pl:9",
+    "wiki:Gnomish_captive"
+   ]
+  }
+ ]
+}

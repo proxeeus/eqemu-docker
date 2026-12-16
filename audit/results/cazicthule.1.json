@@ -1,0 +1,157 @@
+{
+ "zone": "cazicthule",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:cazicthule/#Ikpug_Giblod",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "One step of a Beastlord quest about Muada, from a later era. The NPC never spawns, so nothing runs. Remove it.",
+   "verified": [
+    "#Ikpug_Giblod (48427) has no spawn point and no script spawns it",
+    "Line 9 says 'Bye beastlord!', a class this client doesn't have",
+    "The talk needs the global muadalet at 3; Letter from Muada 57008 has no working source",
+    "No wiki page names Ikpug or Muada"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Later era: the NPC never spawns, and the letter it wants comes only from NPCs that never spawn.",
+     "cites": [
+      "npc_types:48427",
+      "items:57008",
+      "content/quests/cazicthule/#Ikpug_Giblod.pl:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "npc_types.qglobal is 0, so the script would never see the global muadalet even if the NPC spawned.",
+     "cites": [
+      "content/quests/cazicthule/#Ikpug_Giblod.pl:2",
+      "npc_types:48427"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete content/quests/cazicthule/#Ikpug_Giblod.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:cazicthule/Gimlik_Cogboggle",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "An unfinished escort from the revamped Cazic-Thule. Gimlik stands in the zone, never walks, and keeps what he is given. Remove him.",
+   "verified": [
+    "Gimlik_Cogboggle (48040) spawns: spawn2 16499",
+    "quest::start and every ambush spawn are commented out",
+    "Tiny Metal Quill 8723 has no source",
+    "Era: no wiki page names him; his script spawns 'a Thul Tae Ew Tracker' (line 102), and the wiki puts the Thul Tae Ew in the later revamp. That he belongs to the revamp is inferred from this"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Later era and unfinished: 'ready' gets 'Follow me' but he doesn't move, EVENT_WAYPOINT is never called, so the stage never reaches 2 and no hand-in works.",
+     "cites": [
+      "content/quests/cazicthule/Gimlik_Cogboggle.pl:19",
+      "content/quests/cazicthule/Gimlik_Cogboggle.pl:24",
+      "content/quests/cazicthule/Gimlik_Cogboggle.pl:36"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He keeps everything he is given: quest::return_items doesn't exist.",
+     "cites": [
+      "content/quests/cazicthule/Gimlik_Cogboggle.pl:32"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Tiny Metal Quill can't be obtained.",
+     "cites": [
+      "items:8723"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take him out of the zone and delete content/quests/cazicthule/Gimlik_Cogboggle.pl.",
+     "sql": "DELETE FROM spawn2 WHERE id = 16499;"
+    }
+   ]
+  },
+  {
+   "id": "repo:cazicthule/a_living_void",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "A hand-in of the revamped Cazic-Thule's Phobonomicon, which can't be made here. Remove the voids and their script.",
+   "verified": [
+    "a_living_void spawns twice on the same spot: spawn2 16506 (48043, 48095) and 222524 (48252, 48304)",
+    "Phobonomicon of Thul Tae Ew 8720 comes only from recipe 9006; its four parts and the altar 17520 have no working source",
+    "The book's other taker, Aqaar_Aluram in feerrott, gives 8732, which the wiki calls a post-revamp drop",
+    "Line 11 spawns npc 48214, a level 23 a_lizard_warrior that is common in the zone"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Later era: the Phobonomicon can't be made, so the hand-in never happens.",
+     "cites": [
+      "items:8720",
+      "tradeskill_recipe:9006",
+      "wiki:Medallion_of_the_Arcane_Scientists"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "If it could, the no-drop book would buy an ordinary level 23 lizard warrior. Other items are kept, because there is no return_items.",
+     "cites": [
+      "content/quests/cazicthule/a_living_void.pl:4",
+      "content/quests/cazicthule/a_living_void.pl:11",
+      "npc_types:48214"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove both spawn points and delete content/quests/cazicthule/a_living_void.pl.",
+     "sql": "DELETE FROM spawn2 WHERE id IN (16506, 222524);"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Leftovers of the later revamp stand in the classic zone (levels 19-45 on the wiki): two level 57 a_Tae_Ew_protector and two level 54 a_tiger_raptor that attack everyone, Tahia Felwah, and helper NPCs such as Mazeman, RaidStopper and the Dlg set. Delete spawn2 16462, 16523, 16552, 16553, 16613, 25752-25756 and 25758.",
+   "cites": [
+    "spawn2:16523",
+    "spawn2:16552",
+    "spawn2:16553",
+    "spawn2:16613",
+    "spawn2:16462",
+    "spawn2:25752",
+    "spawn2:25758",
+    "wiki:Cazic_Thule_(Zone)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+# Decisions for you
+
+Collected from the auditors. Tick a box or write the answer behind it. The fixes in the reports use a marked placeholder where a value is open.
+
+## 1. One decision that settles most of them
+
+**Later-era content: keep it, or remove it?** It is all rated `REPO_ONLY_EXTRA` with the tag `ERA_MISMATCH` (filter the dashboard by searching `ERA_MISMATCH`).
+The newbie armor quests are the bulk of it. Most of them work, so keeping them costs nothing; removing them is stricter for 2001.
+
+- [ ] Keep what works, remove what is dead
+- [ ] Remove all of it
+- [ ] Keep all of it
+
+The entries behind it:
+
+- [ ] [akanon](reports/akanon.md): Remove or keep the Ak'Anon newbie armor quests (Tilkzog, Windlebeck, Xalirilan, Welno), which are judged later-era but mostly work?
+- [ ] [befallen](reports/befallen.md): Remove Sir Ariam Arcanum's quest (its main reward is a Luclin horse), or keep it without the bridle?
+- [ ] [burningwood](reports/burningwood.md): Asmodin Jru-dac: remove or keep the script, whose items drop only from later-era Droga goblins that never spawn here.
+- [ ] [cabeast](reports/cabeast.md): Keep or remove the Beastlord guildmaster #Prime_Patriarch_Vuzx: his hand-ins work, but the class is later than the 2001 client.
+- [ ] [cabeast](reports/cabeast.md): The Shackle of Tynnonium tome hand-ins (Master Bain, Niska, Raska, Prime Hierophant Vek) are tagged ERA_MISMATCH because the wiki calls the shackle post-Velious; decide whether to remove them or to build the missing steps.
+- [ ] [cabwest](reports/cabwest.md): Keep or remove the later-era monk shackle step (Marthor) and necromancer skullcap rank 8 (an iksar hermit); neither can be finished now.
+- [ ] [charasis](reports/charasis.md): Remove or keep the later-era scripts An_Iksar_Apparition, Venril_Sathir and Gandan_Tailfist.
+- [ ] [chardok](reports/chardok.md): Keep or remove the late-2001 Chardok revamp: its NPCs spawn in the live zone and its three ring and cord quests can't be finished; fixes are written down in case it stays.
+- [ ] [erudnext](reports/erudnext.md): Decide whether to remove the later-era scripts #Jordin_Sretin.pl and #Senina_Jolik.pl (a Legacy of Ykesha quest that can't be finished here).
+- [ ] [erudnext](reports/erudnext.md): Decide whether to keep the Erudite cleric newbie armor of Alimaja Shanthun: it works, but its later era is inferred, not proven.
+- [ ] [everfrost](reports/everfrost.md): Remove the later-era Satchel of Abu-Kar chain (Kizpi in everfrost and the related NPCs in ecommons, nro, butcher and sro), or keep it and give Kayci_Strahtin a spawn point?
+- [ ] [felwithea](reports/felwithea.md): Keep or remove the later-era newbie armor quests of Seria Woodwind and Terren Starwatcher? They work, but both sword hand-ins give 5002 Anti-Mage faction.
+- [ ] [felwitheb](reports/felwitheb.md): Remove Yuin Starchaser and his Art Keeper newbie armor? It works in full, but the wiki marks him 'not classic'.
+- [ ] [freporte](reports/freporte.md): Remove or keep Zhem Xecia's Dismal Rage cleric note and flail quest: the wiki only guesses it is post-Luclin, and if it stays, recipe 10038 must change from alchemy to blacksmithing.
+- [ ] [freporte](reports/freporte.md): Are the Dismal Rage newbie armor and weapon quests (Gunex, Jerra, Marv) wanted? Their era isn't proven: the wiki doesn't mention them and calls a similar Ak'Anon set not classic.
+- [ ] [freportn](reports/freportn.md): Sten Harnak's Songweavers newbie armor works, but nothing found dates it to this era: keep it or remove it along with the newbie armor sets in other cities?
+- [ ] [freportn](reports/freportn.md): Keep or remove Edwardian Holyblade's later-era Truthbringer armor quest: the Longsword of Marr can still be earned, but the client can't see the armor kit (119465).
+- [ ] [freportn](reports/freportn.md): Decide once for all zones whether the later newbie armor sets stay: Salinsa Delfdosan's set works, but the wiki marks its parts 'not classic'.
+- [ ] [freportw](reports/freportw.md): Remove the later-era scripts of Arinna Trueblade and Klom Jysun (newbie armor), Guard Jup (Broken Skull seals) and Joffin Sinclay (task), or keep them?
+- [ ] [frontiermtns](reports/frontiermtns.md): Remove the three later-era freed-slave NPCs and scripts (Pakclaw, Duggert, Dritam), or keep them as flavour?
+- [ ] [grobb](reports/grobb.md): Keep or remove Wolf Meat for Wista: it works, but the wiki marks it 'not classic' without giving a reason or date, so its era is not established.
+- [ ] [grobb](reports/grobb.md): Keep or remove the later-era newbie armor quests of Kugaran and Prashnak.
+- [ ] [grobb](reports/grobb.md): Should the later-era content in Grobb be removed (Beastlord Gardunk and Gargh, Berserker Grigdor, Goldush's newbie armor, Cagrek's poniard hand-in)?
+- [ ] [halas](reports/halas.md): Keep or remove Rollian Galothar's working later-era newbie armor quest for barbarian warriors.
+- [ ] [halas](reports/halas.md): Remove the five later-era scripts (Haladorf, Hoyce, Field Priest Keven, Elyn Connoy, Kevan McPherson's mold step)?
+- [ ] [innothule](reports/innothule.md): Remove the later-era Guktan froglok camp (levels 12-61, attacks every playable race) from Innothule Swamp?
+- [ ] [jaggedpine](reports/jaggedpine.md): Whether to remove the jaggedpine scripts together with the steps in other zones that only serve them: qrg Lerian and Jhaya Wyndrunner and Gurrin Nitestorm, felwitheb Elishia Leafrunner, the Lord Mrallon step in qeynos, and the Beastlord scripts in cazicthule, oot, overthere and westwastes.
+- [ ] [kael](reports/kael.md): Decide whether to remove the Beastlord armor NPC Nerik_Wolfsoul (113146): he works, but Beastlords came after this client.
+- [ ] [kaesora](reports/kaesora.md): The Tome Raider's reward is only used for necromancer skullcap rank 8, which the wiki calls not classic: decide whether to build it.
+- [ ] [lakeofillomen](reports/lakeofillomen.md): Remove or keep the later-era NPCs that can't finish their quests (Crix, Doovix, Pagik, Keras, Axefall, Syrik); Doovix gives a strong bracelet for any junk item right now.
+- [ ] [lakerathe](reports/lakerathe.md): Remove the later-era Ancient Megalodon (level 70, kill on sight, spawn2 223345) that is always up in Lake Rathetear?
+- [ ] [lakerathe](reports/lakerathe.md): Remove the later-era Froglok NPC Guja Master Therik (spawn2 11728) and the epic 1.5 scripts of Egonis and Kimm McShannel?
+- [ ] [nektulos](reports/nektulos.md): Glob (trolls, Bat Blood for Neriak faction) works, but his story is from the later era when the Frogloks had taken Grobb: keep or remove him?
+- [ ] [neriakb](reports/neriakb.md): Remove the later-era newbie armor quests of Issva, Jarrex, Krivn and Morgalanth, and Firon's charm quest, or keep them as extras?
+- [ ] [neriakc](reports/neriakc.md): Keep or remove the later-era content: Darkpriest cleric armor, Ashen Bone Mail rogue armor, and the Guktan illusion step with Gribnor.
+- [ ] [oggok](reports/oggok.md): Remove Ogomok (npc 49075, spawn2 14910) and his script? His whole quest is for Berserkers, a class this client doesn't have.
+- [ ] [oggok](reports/oggok.md): Keep or remove the other later-era newbie armor NPCs Gronk, Mooglan and Murak, whose quests work?
+- [ ] [oot](reports/oot.md): Remove the later-era scripts in Ocean of Tears (phylactery quest, Beastlord step, Monk Epic 2.0)?
+- [ ] [paineel](reports/paineel.md): Keep or remove Faratain's later-era Fell Blade newbie armor and cutlass quest.
+- [ ] [paineel](reports/paineel.md): Remove or keep Shwara Volerno's later-era Abattoir Initiate newbie armor script (the guild master NPC herself stays).
+- [ ] [qcat](reports/qcat.md): Keep or remove the Luclin-era Scourge Warrior, Scourge Knight and Pestilence Priest newbie armor and weapon quests (Rocthar, Unmuz, Wellis, Torin); they work.
+- [ ] [qcat](reports/qcat.md): Keep or remove the later-era Scourge newbie armor and weapon quests (Bruax Grengar, Illie Roln).
+- [ ] [qeynos](reports/qeynos.md): Ebon Strongbear's Battlemaster newbie armor and sword errand is later-era content that works: keep or remove it?
+- [ ] [qeynos](reports/qeynos.md): Keep or remove the later-era newbie armor sets of Miltiades Tal`Azroth and Sollari Bekines, which both work.
+- [ ] [qeynos](reports/qeynos.md): Remove or keep the later-era scripts of Vansted Rohenga (newbie armor, currently dead from a syntax error) and Yakem Oreslinger (ore crates, works).
+- [ ] [qeynos2](reports/qeynos2.md): Remove or keep the later-era newbie armor quests of Davloran Girionlis and Filian Weagleross, and Gibson Galliway's Ykesha ring quest.
+- [ ] [qeynos2](reports/qeynos2.md): Reldin Harkolis' rogue newbie armor and dagger quest works but dates from June 2002: keep or remove it?
+- [ ] [qeynos2](reports/qeynos2.md): Seta Bakindo's Silent Fist newbie armor and hand wraps belong to a later era but work: keep or remove them.
+- [ ] [qrg](reports/qrg.md): Keep or remove the newbie armor sets, here Salmekia Treherth's Pine Druid armor, which works in full but is later-era by inference.
+- [ ] [rivervale](reports/rivervale.md): Remove or keep the later-era halfling newbie armor and weapon errands (Dalorio, Jimji, Kaya, Hibbs, Lendel, Bodbin); if they stay, Bodbin_Gimple.lua must be renamed to Bodbin_Gimble.lua so the three Storm Reaper weapons can be finished.
+- [ ] [skyfire](reports/skyfire.md): Remove the later-era Skyfire content (revamped cleric epic at Warder Cecilia, Cipher of Veeshan scripts), or keep it unused?
+- [ ] [skyshrine](reports/skyshrine.md): Ralgyn's Promise: keep the Kardakor and Taskmaster step as required, or drop it because the wiki calls it post-Velious?
+- [ ] [skyshrine](reports/skyshrine.md): Should Ancient Dragon Tome be repaired or left out, since the wiki marks it "not classic" without a date?
+- [ ] [soldungc](reports/soldungc.md): Delete the whole content/quests/soldungc folder? It is for a later-era zone with no spawns here that the 2001 client has no files for.
+- [ ] [sro](reports/sro.md): Decide whether to remove the later-era adventure camp NPCs in South Ro (Saeko, Dahdd, Dible, Farwein, Magus Jerira); Jerira sends any player to Nedaria, a zone this client has no files for.
+- [ ] [thurgadina](reports/thurgadina.md): Remove Pearce Icefang's Beastlord-only armor script or leave it: the class does not exist in this client, yet other classes can still hand in their leather there.
+- [ ] [thurgadinb](reports/thurgadinb.md): Decide whether to remove the Luclin-era eighth shawl steps (the Dain, Krystorf, Solstrin); Krystorf's step also lets anyone with the seventh shawl respawn the Dain at will, with full loot.
+
+## 2. Values and content that no source gives
+
+Drop rates, experience, coin, coordinates and lost dialogue. If you have no preference, the placeholders in the fixes are reasonable.
+
+- [ ] [airplane](reports/airplane.md): Fine Wool Cloak's drop chance on Bazzt Zzzt is unknown (the wiki only says Rare); the fix proposes 8, the same as her Bixie Stinger.
+- [ ] [airplane](reports/airplane.md): Choose which of the two Keeper of Souls triggers to keep: the Key_Master timer or #Nottap_Ekim.
+- [ ] [akanon](reports/akanon.md): Tergon's spellbook reward: the wiki only says 'usually a scroll', so someone must choose which spells he gives.
+- [ ] [akanon](reports/akanon.md): Scrap Metal Quest: decide whether to add the two wiki rewards the script never gives (Earring of Fire Reflection, Small Scarab Helm), and at what rates.
+- [ ] [akanon](reports/akanon.md): Choose the drop rate of the Bozinite Pestle on Cleaner VII: the wiki only says he doesn't always drop it.
+- [ ] [akanon](reports/akanon.md): Should Tinmizer's Stupendous Contraption (17033) stand in for the missing Tinmizer's Fabulous Compactor that Kozyn wants?
+- [ ] [befallen](reports/befallen.md): The text of the Note to the Troll (18651, NNARiddleone) is in neither the wiki nor the database.
+- [ ] [burningwood](reports/burningwood.md): Entalon's Quest: choose the drop chance for the Scribblings, because the wiki gives none and the 10% in the fix is a placeholder.
+- [ ] [cabeast](reports/cabeast.md): Scaled Mystic Vambraces: choose the spot in the Kaesora library where the missing frenzied gnawer should spawn; the wiki gives no coordinates.
+- [ ] [cabeast](reports/cabeast.md): Illweed Parchment: decide whether to implement it; the wiki calls it unsolved or broken, and the parchment has no known use.
+- [ ] [cabwest](reports/cabwest.md): Legion Lager Quest: leave it out (recommended, since the wiki says Trooper Neozite was possibly removed in 2000) or rebuild it with an invented spawn point, dialogue, exp and coin.
+- [ ] [cabwest](reports/cabwest.md): Keeper Rott's faction gate: the wiki only says 'high amiable'; the fix proposes 500 points (kindly), with 100 (amiable) as the alternative.
+- [ ] [cauldron](reports/cauldron.md): Poison Sales: choose the experience amount; no source gives it.
+- [ ] [commons](reports/commons.md): The wiki gives no exp or faction amounts for Master Whoopal's letter reward; someone must choose them (the fix holds placeholders).
+- [ ] [crushbone](reports/crushbone.md): The dwarven smith's original reply to 'I am interested' (Screaming Mace Quest) is unknown; someone must find the line or accept the stand-in text in the fix.
+- [ ] [dreadlands](reports/dreadlands.md): The Index Flute (12429) hand-in to Brother Balatin has made-up text and no wiki source: confirm he should fight and drop the Flute of Zan-Fi (7971), or drop the branch.
+- [ ] [droga](reports/droga.md): Jeren Manri's book errand has no known start, end or era: research it on an old quest site, or remove the script.
+- [ ] [eastwastes](reports/eastwastes.md): Keep or remove Nelef and Melalafen: their Essence item quest works, but the wiki dates it to late 2001, after this client.
+- [ ] [erudnext](reports/erudnext.md): High Guard Battlestaff: the wiki calls this quest unsolved or broken, so decide whether to leave it out or build an invented ending (both Staff Segments to Lumi for Battle Staff 13815).
+- [ ] [feerrott](reports/feerrott.md): How much exp Innkeep Morpa should give for the bread: the wiki's older figures come to about 57,000, its later notes to about 16,500.
+- [ ] [felwithea](reports/felwithea.md): Bone Chips Felwithe: decide whether to add a faction check, because the wiki requires apprehensive or better but its own notes count hand-ins made from scowling.
+- [ ] [felwithea](reports/felwithea.md): Illusionist Isabela, a custom NPC who enchants metal bars for a fee, never spawns: remove her or give her a spawn point?
+- [ ] [felwitheb](reports/felwitheb.md): Enforce the indifferent minimum for Bat Wings? The wiki states it, but its own note describes hand-ins made while scowling.
+- [ ] [firiona](reports/firiona.md): Choose the exp and faction amounts for the missing Guard of Ik hand-in (Gearin Gaxx), because the wiki gives none.
+- [ ] [firiona](reports/firiona.md): Remove Gillia Brissok and Rinnala Sweetsong, or keep them as flavour: their quests need the goblins of the later Droga and Nurga versions, which don't spawn here.
+- [ ] [firiona](reports/firiona.md): Set the exp for Captain Keatar's two hand-ins and the Red Headband drop rate; the wiki gives neither, so the fixes use placeholders.
+- [ ] [firiona](reports/firiona.md): Rare Coins: choose the forage and drop rates for the three coins that lack their own sources; the wiki gives none, so the fix borrows 15% from Captain of the Guard.
+- [ ] [firiona](reports/firiona.md): Drolvarg Teeth: decide whether to cut the exp from 2847312 to about 202500, the 4% of a level 38 that the script's comment intends.
+- [ ] [freporte](reports/freporte.md): Should Gartrog Smitehammer be removed? He takes a warrior's finished epic and gives back a sword this client can't show.
+- [ ] [freportn](reports/freportn.md): Choose which cleric scrolls Jemoz Lerkarson gives for a Damaged Militia Helm: the wiki says only 'random cleric spell scroll'.
+- [ ] [freportw](reports/freportw.md): Weapons Delivery: choose the exact ground spots and respawn time for Raw Short Swords 1 to 3 at Orc 1; our sources give only one common location.
+- [ ] [grobb](reports/grobb.md): Keep Ranjor's undocumented trade of two Rusty Axes and 2 gold for a bronze weapon, or replace it with the wiki's Ranjor's Test.
+- [ ] [grobb](reports/grobb.md): Trolls start at -1000 with Clurg's faction (faction_list_mod 3061), so Clurg and Chef Dooga refuse to trade with new trolls who need them for two Grobb quests: keep or soften this value?
+- [ ] [growthplane](reports/growthplane.md): Helm of the Tracker: the Frostgiant Overseer's original death line naming Kallis is unknown, so someone must accept the made-up wording in the fix or supply the real text.
+- [ ] [halas](reports/halas.md): The custom Frenegan/Dentarg murder story at Cappi McTarnigal has no ending after [own]: its author must say who made the mask, or drop the quest.
+- [ ] [halas](reports/halas.md): The refusal lines for the missing faction gates of The Seax, Ice Goblin Necklaces and Karana Clovers are unknown; the fixes refuse without a line.
+- [ ] [hateplane](reports/hateplane.md): Lord of Ire has no spawn point: confirm he should be added, and check the spot's height in the zone.
+- [ ] [iceclad](reports/iceclad.md): Should Translocator Kurione be spawned so Joshel's bandana can be handed in, or should his script and the bandana be removed because the boats run?
+- [ ] [kael](reports/kael.md): Coldain Military Wristguard: choose the point south of the mine entrance that Korf flees to; no source gives coordinates.
+- [ ] [kael](reports/kael.md): Reinforcements for The Tunarean Regiment: decide whether to build the optional village attack; its NPCs don't exist and their stats and path aren't in any source.
+- [ ] [kael](reports/kael.md): Vkjor's Minor Task: choose the faction and exp amounts for Graktar's hand-ins, since the wiki gives none.
+- [ ] [kael](reports/kael.md): Vkjor's Major Task: confirm that Jerigozia and Veredenia should be added (the wiki says they don't exist on P99), and choose their claw drop chance and Veredenia's spell list.
+- [ ] [kael](reports/kael.md): Choose the drop chance for Wings of a Sifaye Knight (25112): the wiki says only 'rarely', and the fix needs a number.
+- [ ] [kaladima](reports/kaladima.md): Rat Pelts: the wiki lists four item rewards but not whether one is random or several are given, so choose how Beno pays them out.
+- [ ] [kaladima](reports/kaladima.md): Gretta's Baking Supplies: the wiki says this spring 2001 quest was later removed from the game, so confirm you want it implemented.
+- [ ] [kaladimb](reports/kaladimb.md): Mater's spawn: kaladimb.1 and kaladimb.2 propose different fixes. Apply only one.
+- [ ] [kerraridge](reports/kerraridge.md): Razortooth's spawn chance is unknown (the wiki says only 'very rare'); the fix uses 10% as a placeholder.
+- [ ] [kithicor](reports/kithicor.md): The Orc Impaler: the wiki says Morin's and Bryn's last hand-ins give experience but names no amount, so someone must choose it.
+- [ ] [kithicor](reports/kithicor.md): Ratskin Gloves: choose the faction and experience amounts, as the wiki gives none.
+- [ ] [kithicor](reports/kithicor.md): Grim's Tiger Revenge: choose roaming routes for the three tigers, as grids 137 to 139 don't exist and the wiki only gives starting points.
+- [ ] [lakeofillomen](reports/lakeofillomen.md): If Shaman Skull Quest 6 is kept, choose whether Bruiser Noz or Clerk Doval drops the missing skull 12750, since both now drop 12749.
+- [ ] [lavastorm](reports/lavastorm.md): Two invisible teleporter NPCs (27033, 27114) move anyone who walks over their spots: confirm that spawn2 223223 and 223218 can be deleted.
+- [ ] [lfaydark](reports/lfaydark.md): All three quests belong to the temporary live Faydark corruption event of May and June 2001: should it be permanent here or left out?
+- [ ] [mischiefplane](reports/mischiefplane.md): Vinny's Denizens of Mischief faction gain is missing and its amount is not recorded in any source, so someone must pick a value.
+- [ ] [misty](reports/misty.md): Should Gunrich keep his kindly-with-Deeppockets check for the Blackburrow Stout case? The wiki has none.
+- [ ] [misty](reports/misty.md): Should the giant yellowjackets drop the Giant Wasp Wing in place of the wiki's 'a giant wasp', which doesn't exist here?
+- [ ] [najena](reports/najena.md): The neriak audit wants to turn npc 41104 (vengeful_spirit) into the Leatherfoot spy, but The Visiting Priestess needs that NPC: make the spy a new NPC, or copy 41104 first.
+- [ ] [nektulos](reports/nektulos.md): Lovar N`Mare sends anyone to Hate or Sky for a soulstone, but his script is in nektulos while he stands in neriakb: delete it (the wiki says only the wizard spells lead there) or move it to neriakb?
+- [ ] [neriaka](reports/neriaka.md): Keep the Grobb trolls Bregna and Filrog in Neriak, or delete their spawns? The wiki lists them only in Grobb, and no era evidence was found.
+- [ ] [neriakb](reports/neriakb.md): Choose the coin Ambassador K`Ryn gives for the letter; the wiki only says 'some change'.
+- [ ] [neriakc](reports/neriakc.md): Honeybugger Assassin: the start dialogue, reward items and faction changes are not recorded in the wiki, scripts or database, so someone must find an old source or choose them.
+- [ ] [neriakc](reports/neriakc.md): Divine Duty: the wiki doesn't name the heal or the minimum faction; the fix uses Healing (spell 12) and indifferent or better.
+- [ ] [neriakc](reports/neriakc.md): Pick the coin and experience amounts for The Rogue Take and Messages For Neriak, and the experience for Moss Snakes: the wiki has no exact numbers.
+- [ ] [neriakc](reports/neriakc.md): Mammoth Tusks: the original filled Kerra Isle chest is not in the database, so decide whether to reuse Box of Beetle Eyes 13389 or create a new item.
+- [ ] [neriakc](reports/neriakc.md): Beta Neutral: the wiki gives no faction amount; the fix uses 10, the amount feerrott/#Roror.lua gives.
+- [ ] [northkarana](reports/northkarana.md): Delete the two custom leftover scripts whose NPCs don't exist (#Triathalon_Token, Gorri_Fallstine), or keep them and build their NPCs?
+- [ ] [northkarana](reports/northkarana.md): Mrysila needs a faction that no source names: is Guards of Qeynos, inferred from the faction modifiers, acceptable?
+- [ ] [nro](reports/nro.md): The Broodling: the wiki only has one player's account without NPC names, but an unused tome with matching text (item 18042) exists; decide whether to build the event.
+- [ ] [overthere](reports/overthere.md): Trooper Scale breastplate: Commander Streaven does not exist in the database, so someone must choose his stats and a spawn spot on the Firiona Vie bridge (the wiki gives no coordinates).
+- [ ] [paineel](reports/paineel.md): The wiki gives no drop rate for the Eye of Urd (10523) or spawn chance for Kirran Mirrah: choose values for both (the fixes propose 10% and 50/150).
+- [ ] [paineel](reports/paineel.md): The height of the Green river sludge ground spawn in the Feerrott river (x 705, y 135) must be read in game before that fix is used.
+- [ ] [qeynos](reports/qeynos.md): Bandit Spectacles: the wiki gives no drop rate for the Spectacle, so the 20% in the fix is a choice to confirm.
+- [ ] [qeynos](reports/qeynos.md): Blurred Map: the wiki lists both the Cast-Iron Long Sword and the Cast-Iron Mace without saying whether the player gets both or one; the proposed fix gives both.
+- [ ] [qeynos](reports/qeynos.md): Indaria's Doll: the wiki says coin is given but not how much, so the amount has to be chosen.
+- [ ] [qeynos](reports/qeynos.md): Guard Lasen and McNeal Jocub give no experience; the fixes use 200, which is a choice because the wiki gives no number.
+- [ ] [qeynos](reports/qeynos.md): Kasine Paegra's faction amounts in the new hand-in are a choice, copied from Wolten Grafe's bone box.
+- [ ] [qeynos](reports/qeynos.md): Leave out The Blessed Ring, or design its missing NPCs and dialogue.
+- [ ] [qeynos](reports/qeynos.md): Errand for Wolten: should Raltur Caliskon and Sir Lucan D'Lere also take note 18816, which the fix uses to tell this quest from Paladin Message?
+- [ ] [qeynos](reports/qeynos.md): Custom Naliedin Lute: the wiki calls it non-P99 content; keep it?
+- [ ] [qeynos](reports/qeynos.md): Steel Warrior: check in game that Aspen's spawn point lies inside the arena pen before turning her into the young lion.
+- [ ] [qeynos2](reports/qeynos2.md): The Clothspinner Sisters (good): choose the reward item for Astaed's last hand-in, because the script's list is Velious loot such as Cowl of Mortality and the wiki gives the reward as unknown.
+- [ ] [qeytoqrg](reports/qeytoqrg.md): Should Rilca Leafrunner (npc 4054), whose whole text is about Jaggedpine, be removed from the world?
+- [ ] [rathemtn](reports/rathemtn.md): Shaman Epic: the wiki gives no faction level for High Scale Kirn and Neh`Ashiir; the fixes use warmly for both.
+- [ ] [skyshrine](reports/skyshrine.md): Should Iago Sabuela and Mercutius Del Torre (Draconic Loyalist Fellowship) be spawned at all? The wiki doubts the era of Iago's quest, and neither has a known position, so you would have to pick one in game.
+- [ ] [skyshrine](reports/skyshrine.md): Should Lieutenant Milven be deleted or spawned? Sentry Kcor already takes the same three items.
+- [ ] [sleeper](reports/sleeper.md): Should waking the Sleeper be a one-time event per server, with the warders and their loot gone afterwards as the wiki describes, or stay repeatable after the 7-day respawn as now?
+- [ ] [sleeper](reports/sleeper.md): How long after the Skyshrine warning should Kerafyrm appear? The script gives 0.6 seconds, 600 seconds was probably meant, and no source here gives the 2001 value.
+- [ ] [soltemple](reports/soltemple.md): Set the drop rates for the Shadowed Scythe and Shadowed Book on the shadowed men: the real rates are unknown, and the fixes suggest about 6.6% and 0.8%.
+- [ ] [soltemple](reports/soltemple.md): Choose the blacksmithing trivial for the seven Armor of Ro recipes: it is not in the wiki, the database or the scripts.
+- [ ] [southkarana](reports/southkarana.md): Jale Phlintoes (Unkempt Druids quest) has no NPC, and no source says what he does or gives: write custom content for him, or leave the branch off.
+- [ ] [stonebrunt](reports/stonebrunt.md): Fix the powder loop in Saemey_Wirewhisker.pl before adding the spiritling stone drops, because one hand-in in three would then hang the zone.
+- [ ] [stonebrunt](reports/stonebrunt.md): Walk the path from the spirit up to Kejek in game to get waypoints 2 to 6 of grid 323 for Ridossan's Spirit.
+- [ ] [stonebrunt](reports/stonebrunt.md): Choose spawn rates for Rognarog and Giang Yin, and experience and faction amounts where the wiki gives none.
+- [ ] [swampofnohope](reports/swampofnohope.md): Keep or remove the custom Dingo sword quest (NPC 83330), which the wiki doesn't have; the written fix makes him neutral so it can be done.
+- [ ] [thurgadina](reports/thurgadina.md): Choose where the missing Drakkel Blood Wolf (118122) spawns in Great Divide and how often: the wiki only says 'Various', and the fix proposes a 10% share in two dire wolf groups.
+- [ ] [thurgadina](reports/thurgadina.md): The Velium Focus: how much Geonid Collective faction Phenocryst should give is unknown; the proposed fix uses +170, the smallest amount that reaches amiable.
+- [ ] [thurgadina](reports/thurgadina.md): The Velium Focus: the heights (z) of the three proposed crystal ground spawns must be checked in game.
+- [ ] [tox](reports/tox.md): Choose which low-level necromancer scroll Talrigar Eklorin gives for two caps in Mining Caps, since the wiki only guesses.
+- [ ] [tox](reports/tox.md): Decide whether to keep the Ferik quest, which may be custom, and how Erfer Longclaw should give the journal pages.
+- [ ] [veeshan](reports/veeshan.md): Should Phara Dar's doors be sealed until the five other dragons are dead? The script intends it, but it doesn't work and the wiki mentions no seal.
+- [ ] [wakening](reports/wakening.md): Faerie Dragon Wings: the wiki contradicts itself on the reward, so choose Holgresh Mojo Stick 24885 (Frost Shock, used in the fix) or 24887 (Air).
+- [ ] [wakening](reports/wakening.md): Lord Prismwing's spawn chance is unknown, because the wiki only calls him rare; the fix uses 10%.
+- [ ] [westwastes](reports/westwastes.md): Keep or remove Melalafen's Essence Lens quest (with Nelef the Trader in eastwastes): it works, but the wiki dates it to late 2001, after this client.
+- [ ] [iceclad](reports/iceclad.md): Should Translocator Kurione (npc 110073) be spawned, or should his script and Joshel's bandana go, because the Iceclad boats run?
+- [ ] [felwithea](reports/felwithea.md): Is Illusionist Isabela's custom bar-enchanting service (npc 61095) wanted? If so, she needs a spawn position.
+- [ ] [kael](reports/kael.md): Wenglawks himself also drops the delivery rewards 25061 and 25062 at about 7%. Spear Delivery is still rated BROKEN, since killing him doesn't finish the quest.
+- [ ] [cabeast](reports/cabeast.md): Iksar Prisoner Quest is BROKEN because only its 'bad ending' is on that page; the good ending works and belongs to Trooper Scale Armor.
+- [ ] [mischiefplane](reports/mischiefplane.md): Plane of Mischief Faction Quest is BROKEN because nothing raises Denizens of Mischief faction, though its other steps can be done.
+- [ ] [paineel](reports/paineel.md): Translocator_Suroc.pl and Translocator_Zil.pl have no NPC in the database: delete them, or create the NPCs?

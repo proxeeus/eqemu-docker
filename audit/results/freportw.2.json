@@ -1,0 +1,754 @@
+{
+ "zone": "freportw",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Hogcaller's_Inn",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Everything works up to Toala's Box for heads; the box can't be combined and Hollish drops the wrong head, so the last hand-in can't be done.",
+   "verified": [
+    "Plagus_Ladeson (9112), Lady_Shae (9058), Swin_Blackeye (9103), Shintl_Lowbrew (9056), Toala_Nehron (9091) and Hollish_Tnoops (9144) all spawn at 100%",
+    "White Wine 13031 -> Lady Shae's clue, Lady_Shae.lua:24; Swin himself sells it (merchantlist 500197/14)",
+    "Hog Key # 2 12147 appears in Shintl's room for 90 seconds each time she walks out, Shintl_Lowbrew.lua:13; grid 64 has the waypoint",
+    "Key -> Sealed Letter 18814, Swin_Blackeye.lua:12; the letter's text is in books (NERtoShintl)",
+    "18814 -> box 17971 at amiable or better, Toala_Nehron.lua:32",
+    "Shintl drops her head 12148 at 100%; no NPC drops Hollish's head 12245",
+    "No tradeskill_recipe_entries row has 17971 or 12246"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "There is no recipe for two heads in Toala's Box 17971, so the Box with Two Heads 12246 that Toala wants can't be made.",
+     "cites": [
+      "items:17971",
+      "items:12246",
+      "content/quests/freportw/Toala_Nehron.lua:37"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Hollish drops 14114, a generic Dark Elf Head that no script uses, and only 22% of the time. Hollish's Head is 12245, which nothing drops.",
+     "cites": [
+      "lootdrop_entries:80004/14114",
+      "items:12245",
+      "npc_types:9144"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Toala and Plagus keep Shintl's letter at indifferent or worse and give nothing for it. It has to be fetched again with a new key.",
+     "cites": [
+      "content/quests/freportw/Toala_Nehron.lua:60",
+      "content/quests/freportw/Toala_Nehron.lua:64",
+      "content/quests/freportw/Plagus_Ladeson.lua:44",
+      "content/quests/freportw/Plagus_Ladeson.lua:48"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "White wine raises Fel Guard (156), Lady Shae's own faction. The wiki shows Faydarks Champions, King Tearis Thex, Clerics and Soldiers of Tunare better and Crushbone Orcs worse.",
+     "cites": [
+      "content/quests/freportw/Lady_Shae.lua:27",
+      "wiki:Hogcaller's_Inn"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "On the wiki Shintl drops the key and maybe the letter. Here the key only lies on the floor of her room.",
+     "cites": [
+      "content/quests/freportw/Shintl_Lowbrew.lua:13",
+      "wiki:Hogcaller's_Inn"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Waypoint numbers in events start at 0, so Shintl asks for her mail on the stairs (entry 8), not at the desk (entry 43, event number 42).",
+     "cites": [
+      "content/quests/freportw/Shintl_Lowbrew.lua:14",
+      "grid:64/9"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the box recipe, like the working recipe 9917.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, enabled) VALUES ('Box with Two Heads', 75, 0, 0, 1, 1, 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17971, 0, 0, 0, 0, 1), (@r, 12148, 0, 0, 1, 0, 0), (@r, 12245, 0, 0, 1, 0, 0), (@r, 12246, 1, 0, 0, 0, 0);"
+    },
+    {
+     "text": "Let Hollish drop his own head. 95% is from the wiki; only he uses this loot table.",
+     "sql": "UPDATE lootdrop_entries SET item_id = 12245 WHERE lootdrop_id = 80004 AND item_id = 14114; UPDATE loottable_entries SET probability = 95 WHERE loottable_id = 20002 AND lootdrop_id = 80004;"
+    },
+    {
+     "text": "Give the letter back after both refusals (after lines 61 and 65).",
+     "file": "content/quests/freportw/Toala_Nehron.lua",
+     "code": "e.other:SummonItem(18814);"
+    },
+    {
+     "text": "Same for Plagus (after lines 45 and 49).",
+     "file": "content/quests/freportw/Plagus_Ladeson.lua",
+     "code": "e.other:SummonItem(18814);"
+    },
+    {
+     "text": "Say the line at the desk.",
+     "file": "content/quests/freportw/Shintl_Lowbrew.lua",
+     "code": "elseif(e.wp == 42) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Red_Wine_to_Lady_Shae",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Four red wines give the Dyllin story, Fel Guard faction and experience, as on the wiki.",
+   "verified": [
+    "Lady_Shae (npc 9058) spawns: spawn2 13572, chance 100",
+    "Red Wine 13030 is sold downstairs by Swin Blackeye (merchantlist 500197/10)",
+    "4x 13030 -> faction 156 better and 150 experience, Lady_Shae.lua:29 and :47",
+    "'house', 'no house' and 'dyllin' are all answered",
+    "Other items are returned, Lady_Shae.lua:54"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "One to three wines are taken for a thank-you only. The text hints that more are needed.",
+     "cites": [
+      "content/quests/freportw/Lady_Shae.lua:32",
+      "content/quests/freportw/Lady_Shae.lua:42"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Weapons_Delivery",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:freportn"
+   ],
+   "summary": "None of the four raw swords exists in the world, and Groflah's two steps are missing, so Groflah's Stoutbite can't be earned.",
+   "verified": [
+    "Larn_Brugal (npc 9113) spawns: spawn2 13627; Groflah_Steadirt (npc 8001) spawns by day: spawn2 13349",
+    "Swords 12241, 12242, 12243 and 12244 have no drop, ground spawn, merchant or script",
+    "orc_weaponsmith (npc 22155) spawns 16% at Orc 1, spawn2 11020; loottable 1619 has no sword",
+    "Larn gives 1717, whose lore is 'Sealed Letter to Wenglawks'; his real voucher is 18820 (text FRELarn) and nothing gives it",
+    "Groflah's script takes only 18818",
+    "Stoutbite 5418 matches the wiki; the Reward Raw Short Sword 13919 exists but nothing gives it"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Raw Short Swords 1, 2 and 3 should lie in the tents of Orc 1 and don't. There is no ground spawn in East Commonlands at all.",
+     "cites": [
+      "items:12241",
+      "items:12242",
+      "items:12243",
+      "wiki:Raw_Short_Sword_1"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "The orc weaponsmith doesn't drop Raw Short Sword 4.",
+     "cites": [
+      "items:12244",
+      "loottable:1619",
+      "wiki:Orc_Weaponsmith"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Larn hands out the wrong Sealed Letter (1717), which belongs to other quests in Crushbone and Oggok, instead of his voucher 18820.",
+     "cites": [
+      "content/quests/freportw/Larn_Brugal.lua:11",
+      "items:1717",
+      "items:18820",
+      "content/quests/oggok/Lork.pl:19"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Groflah doesn't take the voucher, so nobody tells the player that the orcs have the blades.",
+     "cites": [
+      "content/quests/freportn/Groflah_Steadirt.lua:12",
+      "wiki:Weapons_Delivery"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Larn gives the finished Stoutbite himself with Groflah's line, and no faction or coin. He should give 13919, which Groflah then sharpens.",
+     "cites": [
+      "content/quests/freportw/Larn_Brugal.lua:20",
+      "content/quests/freportw/Larn_Brugal.lua:21",
+      "wiki:Weapons_Delivery"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Only warriors get the voucher; the wiki says all classes. The sword hand-in has no class or faction check, while the wiki asks for amiable.",
+     "cites": [
+      "content/quests/freportw/Larn_Brugal.lua:8",
+      "wiki:Weapons_Delivery"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put three swords on the ground at Orc 1. The centre is from the wiki (2680, 1019). The spot of each sword and the respawn time are not in our sources: 300 seconds and nearby spawn points are used here, so check that they land inside the tents.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES (22, 0, 2680, 1019, -50, 2680, 1019, 0, 'IT10649_ACTORDEF', 12241, 1, 'Raw Short Sword 1, Orc 1 tent', 300, 1), (22, 0, 2687, 1031, -50, 2687, 1031, 0, 'IT10649_ACTORDEF', 12242, 1, 'Raw Short Sword 2, Orc 1 tent', 300, 1), (22, 0, 2616, 1026, -50, 2616, 1026, 0, 'IT10649_ACTORDEF', 12243, 1, 'Raw Short Sword 3, Orc 1 tent', 300, 1);"
+    },
+    {
+     "text": "Let the weaponsmith drop sword 4. 40% x 33% is from the wiki; only he uses this loot table.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('orc_weaponsmith_raw_short_sword_4'); SET @d = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@d, 12244, 1, 0, 33, 1); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (1619, @d, 1, 1, 0, 40);"
+    },
+    {
+     "text": "Give the right voucher (line 11).",
+     "file": "content/quests/freportw/Larn_Brugal.lua",
+     "code": "e.other:SummonItem(18820); -- Sealed Letter (voucher, FRELarn)"
+    },
+    {
+     "text": "Replace lines 20 to 23. The wiki gives the faction directions and 4 gold; the amounts are those of Toala Nehron in the same guild.",
+     "file": "content/quests/freportw/Larn_Brugal.lua",
+     "code": "e.self:Say(\"Good work, \" .. e.other:GetName() .. \". The bunker shall be well stocked. Here you are, my friend. Take this raw blade. You can take it to Groflah - he will sharpen and polish it for you. It should be a formidable weapon.\");\ne.other:SummonItem(13919); -- Reward Raw Short Sword\ne.other:Ding();\ne.other:Faction(311,5,0);\ne.other:Faction(262,5,0);\ne.other:Faction(281,5,0);\ne.other:Faction(230,-10,0);\ne.other:Faction(330,-10,0);\ne.other:AddEXP(500);\ne.other:GiveCash(0,0,4,0);"
+    },
+    {
+     "text": "Add both hand-ins to Groflah, as elseif branches after line 14. Faction amounts are those he gives in his freporte script; the experience is not on the wiki, so 500 copies Larn's.",
+     "file": "content/quests/freportn/Groflah_Steadirt.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 18820})) then -- Larn's voucher\n\te.self:Say(\"I am afraid I have some bad news, Steel Warrior. I had one of my workers take the raw blades out to be engraved by the Rivervale craftsmen. On his return, he was killed by the orcs in the Commonlands. The orcs now have the blades in their possession. I believe they have a camp nearby in the Commonlands. You may still be able to find all four blades within their camp and return them to Larn Brugal. Good luck.\");\n\te.other:Ding();\n\te.other:AddEXP(500);\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13919})) then -- Reward Raw Short Sword\n\te.self:Say(\"I heard you were on your way back. Here, then. Let us sharpen that blade for you. There you are. That should be much better in a fray now.\");\n\te.other:SummonItem(5418); -- Groflah's Stoutbite\n\te.other:Ding();\n\te.other:Faction(229,1,0);\n\te.other:Faction(336,1,0);\n\te.other:Faction(281,1,0);\n\te.other:Faction(291,1,0);\n\te.other:AddEXP(500);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Orc_Vest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:ecommons"
+   ],
+   "summary": "The vest can be earned from both Linadians, but only with two belts, while her own text asks for one.",
+   "verified": [
+    "Linadian spawns in freportw (npc 9011, spawn2 13492) and gfaydark (npc 54050, spawn2 13732); both scripts are the same",
+    "Deathfist Shoulderpads 13917 and Slashed Belt 13916 drop from orcs in ecommons and commons",
+    "Crushbone Shoulderpads 13319 and Belt 13318 drop in crushbone",
+    "Pads, belts and 10 gold -> Banded Orc Vest 12187, lines 18 and 27; stats as on the wiki",
+    "The text needs indifferent or better (line 7), as on the wiki",
+    "A refused hand-in returns the items and the coin, lua_modules/items.lua"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She asks for two shoulderpads, one belt and ten gold, and the wiki agrees. The script wants two belts, so a player who does what she says gets everything back.",
+     "cites": [
+      "content/quests/freportw/Linadian.lua:8",
+      "content/quests/freportw/Linadian.lua:18",
+      "content/quests/freportw/Linadian.lua:27",
+      "content/quests/gfaydark/Linadian.lua:18",
+      "content/quests/gfaydark/Linadian.lua:27",
+      "wiki:Orc_Vest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Kelethin Merchants rises by 1; the wiki has 5.",
+     "cites": [
+      "content/quests/freportw/Linadian.lua:22",
+      "wiki:Orc_Vest"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hand-in has no faction check. The wiki wants indifferent, which only her text enforces.",
+     "cites": [
+      "content/quests/freportw/Linadian.lua:15",
+      "wiki:Orc_Vest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for one belt: line 18 gets the first condition, line 27 the second. A second belt is then returned.",
+     "file": "content/quests/freportw/Linadian.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13917,item2 = 13917,item3 = 13916,gold = 10})) then\n-- line 27\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13319,item2 = 13319,item3 = 13318,gold = 10})) then"
+    },
+    {
+     "text": "Same two lines in Kelethin.",
+     "file": "content/quests/gfaydark/Linadian.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 13917,item2 = 13917,item3 = 13916,gold = 10})) then\n-- line 27\nelseif(item_lib.check_turn_in(e.trade, {item1 = 13319,item2 = 13319,item3 = 13318,gold = 10})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Lorme_Tredore",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Arcane Scientists for magicians: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster.",
+   "verified": [
+    "Lorme_Tredore (npc 9078) spawns: spawn2 13592, chance 100",
+    "Tattered Note 18740 is a starting item (starting_items 75); its text sends the player to this NPC",
+    "18740 -> Used Violet Robe 13559, Lorme_Tredore.lua:4; the robe is for human casters",
+    "Factions 220 and 281 better, 296 and 330 worse; NPCs use all four",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons list has this guildmaster, but no page with the reward.",
+     "cites": [
+      "wiki:Guild_Summons",
+      "content/quests/freportw/Lorme_Tredore.lua:4"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportw/Lythe_Songbird",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:overthere"
+   ],
+   "summary": "Later era: a step of the rogue's epic 1.5. The NPC never spawns, so nothing happens. Remove it.",
+   "verified": [
+    "Lythe_Songbird (npc 9146) has no spawn and no script makes her",
+    "She takes the Notice to Cease and Desist 9590, which Inem R`Ker in overthere gives",
+    "Era: Inem's text for this step names the Wayfarer's Brotherhood and an expedition into Kuua, both from after this client",
+    "Her signed agreement 10246 has no source: she has no loot table"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "She never spawns and gives no agreement, so the step can't be done. Delete her script with the rest of Inem R`Ker's letter errand.",
+     "cites": [
+      "npc_types:9146",
+      "content/quests/freportw/Lythe_Songbird.lua:10",
+      "content/quests/overthere/Inem_R-Ker.pl:31"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script.",
+     "file": "content/quests/freportw/Lythe_Songbird.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Journal_Strongbox",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:freporte",
+    "CROSS_ZONE:oot"
+   ],
+   "summary": "Nusk, Lenka and the strongbox on the sea floor all work, and Nusk pays a little coin and experience.",
+   "verified": [
+    "Nusk_Treton (npc 9063) spawns: spawn2 13577; his keywords chain to [seek out Lenka] at amiable or better",
+    "Lenka_Stoutheart (npc 10136) shares spawn2 6847 in freporte with Scar (10009) at 50%; Scar can be killed",
+    "'journal strongbox' -> her story and global 'strongbox' for one hour, Lenka_Stoutheart.lua:25",
+    "Entering oot within that hour puts Strongbox 13860 at (-9200, -430, -293) for 50 minutes, oot/player.pl:3; the map's sea floor there is at -295.8",
+    "The Trilogy login fires EVENT_ENTER_ZONE (trilogy_zone.cpp:5395)",
+    "13860 -> 100 experience and 10 silver 2 copper, factions 220 and 281 better, 296 and 330 worse, Nusk_Treton.lua:30",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The global is for the whole server: the first player who enters the Ocean of Tears uses it up and the box lies there for anyone. A player who is later than an hour has to ask Lenka again.",
+     "cites": [
+      "content/quests/freporte/Lenka_Stoutheart.lua:25",
+      "content/quests/oot/player.pl:4"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Arcane Scientists is raised twice, by 3 and by 1.",
+     "cites": [
+      "content/quests/freportw/Nusk_Treton.lua:33",
+      "content/quests/freportw/Nusk_Treton.lua:34"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportw/Opal_Darkbriar",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Arcane Scientists for wizards: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster.",
+   "verified": [
+    "Opal_Darkbriar (npc 9073) spawns: spawn2 13587, chance 100",
+    "Tattered Note 18739 is a starting item (starting_items 74); its text sends the player to this NPC",
+    "18739 -> Patched Violet Robe 13558, Opal_Darkbriar.lua:4; the robe is for human casters",
+    "Factions 220 and 281 better, 296 and 330 worse; NPCs use all four",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons list has this guildmaster, but no page with the reward.",
+     "cites": [
+      "wiki:Guild_Summons",
+      "content/quests/freportw/Opal_Darkbriar.lua:4"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Muffin_for_Pandos",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Muffins give faction and experience, but the bakery trip is broken: Pandos walks out to the west gate and never comes back.",
+   "verified": [
+    "Pandos_Flintside (npc 9057) spawns: spawn2 13648, chance 100",
+    "Muffin 13014 is sold by Pincia Brownloe in freportw (merchantlist 500193/9)",
+    "One to four muffins each give 226, 246, 279 and 310 better, 234 worse and 25 experience, Pandos_Flintside.lua:20",
+    "'brownloe bakery' starts grid 85, whose points are (180,321), (347,391), (548,414) and (580,-252)",
+    "Grid 85 belongs to a decaying skeleton (npc 9003, spawn2 13652); the bakery is at (-698,-276)",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Grid",
+     "severity": "degrades",
+     "text": "Grid 85 is the route of a skeleton near the west gate. Pandos never reaches the bakery (-693,-279) or his room (-497,-204), which the script waits for. He circles outside and ignores hails until he dies or the zone restarts, and the talk with Pincia never runs.",
+     "cites": [
+      "content/quests/freportw/Pandos_Flintside.lua:9",
+      "content/quests/freportw/Pandos_Flintside.lua:50",
+      "content/quests/freportw/Pandos_Flintside.lua:55",
+      "grid:85/9",
+      "spawn2:13652"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each muffin gives 5 faction (10 for Crushbone Orcs); the wiki has 1.",
+     "cites": [
+      "content/quests/freportw/Pandos_Flintside.lua:34",
+      "wiki:Muffin_for_Pandos"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Make a route of his own: bakery and back. 104 is the next free grid id in zone 9. The pauses give the 5 second timer time to see him arrive. The server's pathing fills in the way between the points, so watch him walk it once.",
+     "sql": "INSERT INTO grid (id, zoneid, type, type2) VALUES (104, 9, 0, 0); INSERT INTO grid_entries (gridid, zoneid, number, x, y, z, heading, pause, centerpoint) VALUES (104, 9, 1, -693, -279, -24, -1, 60, 0), (104, 9, 2, -497, -204, -11.4, -1, 60, 0);"
+    },
+    {
+     "text": "Use it (line 9).",
+     "file": "content/quests/freportw/Pandos_Flintside.lua",
+     "code": "eq.start(104); -- Brownloe Bakery and back"
+    },
+    {
+     "text": "Don't compare floats exactly (lines 50 and 55).",
+     "file": "content/quests/freportw/Pandos_Flintside.lua",
+     "code": "if(math.abs(xloc + 693) < 5 and math.abs(yloc + 279) < 5 and Bakery == 1) then\n-- line 55\nelseif(math.abs(xloc + 497) < 5 and math.abs(yloc + 204) < 5 and Bakery == 2) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Treant_Fists",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:kerraridge",
+    "CROSS_ZONE:misty",
+    "CROSS_ZONE:beholder",
+    "CROSS_ZONE:runnyeye"
+   ],
+   "summary": "Every hand-in and the box work, but Puab never mentions the treant fists and the wiki's phrase gets no answer.",
+   "verified": [
+    "Puab_Closk (npc 9086) and a_banished_kerran (npc 74040) spawn at 100%",
+    "'skilled monk of the Ashen House' -> Puab's Token 12369 -> Box With Pawprints 17985, a_banished_Kerran.pl:41",
+    "12374 and 12375 drop at 100% from the goblin alchemists in misty (33156) and beholder (16040)",
+    "12372 drops from Pickclaw mindrippers (44%) and 12373 from bonemenders (100%) in runnyeye",
+    "Recipe 9917 turns the four in box 17985 into Box of Cat Bones 12371",
+    "12371 -> Tattered Parchment 28055 -> Treant Fists 12344, Puab_Closk.lua:31; stats as on the wiki",
+    "Both scripts return other items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Puab's greeting leaves out the wiki's 'Cough- [treant fist] -Cough!', so nothing in the game leads to the quest. He only hears 'treant fists', so the wiki's 'what treant fist' is ignored too.",
+     "cites": [
+      "content/quests/freportw/Puab_Closk.lua:5",
+      "content/quests/freportw/Puab_Closk.lua:7",
+      "wiki:The_Treant_Fists"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The trigger 'who is clawfist ' ends in a space, so 'who is clawfist' and 'who is clawfist?' get no answer.",
+     "cites": [
+      "content/quests/freportw/Puab_Closk.lua:9"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The kerran doesn't answer 'Puab sent me'. He takes the token without it.",
+     "cites": [
+      "content/quests/kerraridge/a_banished_Kerran.pl:32",
+      "wiki:The_Treant_Fists"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Puab only talks about it at kindly or better; the wiki names no faction.",
+     "cites": [
+      "content/quests/freportw/Puab_Closk.lua:6",
+      "wiki:The_Treant_Fists"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the keyword back in the greeting (line 5).",
+     "file": "content/quests/freportw/Puab_Closk.lua",
+     "code": "e.self:Say(\"Greetings. I am Puab Closk, Master of the Ashen Order.  Our home is your home, friend. Feel free to stay as long as you like.  Learn our ways as many have done in the past.  To fight like the tiger and strike like the cobra are your goals. Cough- [treant fist] -Cough!\");"
+    },
+    {
+     "text": "Hear singular and plural (line 7).",
+     "file": "content/quests/freportw/Puab_Closk.lua",
+     "code": "if(e.message:findi(\"treant fist\")) then"
+    },
+    {
+     "text": "Drop the space (line 9).",
+     "file": "content/quests/freportw/Puab_Closk.lua",
+     "code": "elseif(e.message:findi(\"who is clawfist\")) then"
+    },
+    {
+     "text": "Answer Puab's name in EVENT_SAY. The text is from the wiki.",
+     "file": "content/quests/kerraridge/a_banished_Kerran.pl",
+     "code": "if($text=~/Puab sent me/i) {\n    quest::say(\"Prrr.. Master Puab? Show me prrroof.\");\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Puab_Closk",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Ashen Order: the new monk's note gives the Torn Cloth Tunic, faction and experience. It works; the wiki has only the Qeynos version.",
+   "verified": [
+    "Puab_Closk (npc 9086) spawns: spawn2 13600, chance 100",
+    "Tattered Note 18746 is a starting item for human monks (starting_items 81); its text names Master Closk",
+    "18746 -> Torn Cloth Tunic 13507, Puab_Closk.lua:23",
+    "Ashen Order +100, Knights of Truth +15, Silent Fist Clan +5; NPCs use all three",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for this summons.",
+     "cites": [
+      "wiki:Guild_Summons",
+      "content/quests/freportw/Puab_Closk.lua:23"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Monk_Sash_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:najena",
+    "CROSS_ZONE:befallen"
+   ],
+   "summary": "All four sashes can be earned, but Velan never says what he wants for the white and yellow ones, and the faction checks are wrong.",
+   "verified": [
+    "Velan_Torresk (npc 9065) and Reyia_Beslin (npc 9084) spawn at 100%",
+    "White: 2x 13794, 13067, 13073 -> 10130, Velan_Torresk.lua:29; all drop near Freeport",
+    "Yellow: 10130, 13058, 13916, 20901 -> 10131, line 41; all have working drops",
+    "Orange: 10400, 1903, 2299, 10131 -> 10132, Reyia_Beslin.lua:29; all have working drops",
+    "Red: 13237 (Priest Amiaz, befallen), 13238 (Ekeros, najena), 10132 -> 10133, line 41; the najena keys 20441 to 20443 drop too",
+    "Factions 361, 281 and 309 rise, and the sash stats match the wiki",
+    "Both scripts return other items"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Velan tests for 'sash' first, so [white training sash] and [yellow Sash of Order] only repeat the overview. Neither list of items nor the faction refusal can ever be seen.",
+     "cites": [
+      "content/quests/freportw/Velan_Torresk.lua:6",
+      "content/quests/freportw/Velan_Torresk.lua:11",
+      "content/quests/freportw/Velan_Torresk.lua:13",
+      "content/quests/freportw/Velan_Torresk.lua:17"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Velan wants kindly (500). The wiki says high amiable, which a new human monk gets from the guild note alone. Here that monk has 200 (class +100, note +100), so the sash for new members is out of reach at the start.",
+     "cites": [
+      "content/quests/freportw/Velan_Torresk.lua:28",
+      "faction_list:361",
+      "content/quests/freportw/Puab_Closk.lua:27",
+      "server/common/faction.cpp:69",
+      "wiki:Monk_Sash_Quests"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Reyia has no faction check. The wiki wants high amiable for the sashes and kindly for the red one. The sashes can be traded, so Velan's check doesn't cover it.",
+     "cites": [
+      "content/quests/freportw/Reyia_Beslin.lua:29",
+      "content/quests/freportw/Reyia_Beslin.lua:41",
+      "wiki:Monk_Sash_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Move the general 'sash' branch (lines 6 and 7) below the faction blocks, so the two sash names are tested first, and use amiable for the gates. This replaces lines 6 to 20; <text> stands for the existing Say lines.",
+     "file": "content/quests/freportw/Velan_Torresk.lua",
+     "code": "elseif(e.message:findi(\"white training sash\") or e.message:findi(\"yellow sash of order\")) then\n\tif(fac > 4) then\n\t\t<text of line 18>\n\telseif(e.message:findi(\"white training sash\")) then\n\t\t<text of line 12>\n\telse\n\t\t<text of line 14>\n\tend\nelseif(e.message:findi(\"sash\")) then\n\t<text of line 7>\nelseif(e.message:findi(\"orcs\")) then\n\t<text of line 9>\nend"
+    },
+    {
+     "text": "Take the items at amiable (line 28).",
+     "file": "content/quests/freportw/Velan_Torresk.lua",
+     "code": "if(fac < 5) then"
+    },
+    {
+     "text": "Check faction at Reyia. Refused items come back through return_items. Replaces lines 29 and 41.",
+     "file": "content/quests/freportw/Reyia_Beslin.lua",
+     "code": "local fac = e.other:GetFaction(e.self);\nif(fac < 5 and item_lib.check_turn_in(e.trade, {item1 = 10400,item2 = 1903,item3 = 2299,item4 = 10131})) then\n-- line 41\nelseif(fac < 4 and item_lib.check_turn_in(e.trade, {item1 = 13237,item2 = 13238,item3 = 10132})) then"
+    }
+   ]
+  },
+  {
+   "id": "repo:freportw/Romiak_Jusathorn",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "The guild summons of the Arcane Scientists for enchanters: the starting note gives the robe, faction and experience. It works; the wiki only names the guildmaster.",
+   "verified": [
+    "Romiak_Jusathorn (npc 9069) spawns: spawn2 13583, chance 100",
+    "Tattered Note 18741 is a starting item (starting_items 76); its text sends the player to this NPC",
+    "18741 -> Old Violet Robe 13560, Romiak_Jusathorn.lua:4; the robe is for human casters",
+    "Factions 220 and 281 better, 296 and 330 worse; NPCs use all four",
+    "Other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's Guild Summons list has this guildmaster, but no page with the reward.",
+     "cites": [
+      "wiki:Guild_Summons",
+      "content/quests/freportw/Romiak_Jusathorn.lua:4"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:freportw/Shana_Liskia",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:ecommons",
+    "CROSS_ZONE:nro",
+    "CROSS_ZONE:sro",
+    "CROSS_ZONE:qey2hh1"
+   ],
+   "summary": "Later era: Arcane Scientists newbie armor and the Dagger of the Academy. Both can be done, though the bracer's instructions miss an ingredient. Remove it.",
+   "verified": [
+    "Shana_Liskia (npc 9068) spawns: spawn2 13582, chance 100",
+    "Kit 17260 and patterns 22583 to 22589 come from her replies, lines 10 to 31",
+    "Recipes 10046 to 10052 (kit) and 10053 to 10059 (loom) make all seven pieces; the special ingredients have drops",
+    "Shanas Necklace 9933 drops at 100% from Guard Teridsan (22071, 22168, 22178; spawn2 11086 in ecommons)",
+    "2x 9917 and 9933 -> Dagger of the Academy 9938 and 1000 experience, line 40; the rest is returned",
+    "Era: all seven recipes need Woven Spider Silk 9914, which the wiki marks 'not classic' as a newbie armor item"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The armor's main component is marked as not from this timeline, and the wiki has no page for this NPC or her rewards.",
+     "cites": [
+      "wiki:Woven_Spider_Silk",
+      "tradeskill_recipe:10046",
+      "content/quests/freportw/Shana_Liskia.lua:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The bracer recipe also needs a Chunk of Meat (13085), which she doesn't mention, so her list fails to combine.",
+     "cites": [
+      "content/quests/freportw/Shana_Liskia.lua:15",
+      "tradeskill_recipe:10047"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "She asks for 'Lion Teeth', but the item is called Greater Cat Tooth.",
+     "cites": [
+      "content/quests/freportw/Shana_Liskia.lua:33",
+      "items:9917"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. If it stays, add '1 Chunk of Meat' to the bracer text on line 15.",
+     "file": "content/quests/freportw/Shana_Liskia.lua"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

@@ -1,0 +1,448 @@
+{
+ "zone": "airplane",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:Necromancer_Plane_of_Sky_Tests",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has no source, and Finger refuses the three items it asks for.",
+   "verified": [
+    "Quest room: door 20 on island 1 (doors:1250) leads to it without a key",
+    "Drakis_Bloodcaster (npc 71053) spawns: spawn2 6613; tome 18537 -> Jzil_GSix 71074, tome 18536 -> Dugaas_Helpyre 71084",
+    "Flight: 20932 + 20780 + 20781 -> 27712, Jzil_GSix.lua:22; all three drop",
+    "Power: 20938 + 20782 + 20783 -> 1278, Jzil_GSix.lua:29; all three drop",
+    "Heart: 20953 + 20786 + 20787 -> 14560, Dugaas_Helpyre.lua:20; all three drop",
+    "Hands: 20790 + 20967 + 20791 + 20792 -> 11689, Dugaas_Helpyre.lua:26; all four drop",
+    "Rewards 27712, 1278, 1279, 14560, 11689 and 27713 match the wiki stats; their spell ids are within the client's range",
+    "Jzil and Dugaas return wrong items: Jzil_GSix.lua:44, Dugaas_Helpyre.lua:41"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Test of Mind: Fine Cloth Raiment (20785) has no drop, merchant, recipe or script. The wiki has it on The Spiroc Lord, whose loot table 768 lacks it, so Bloodsoaked Raiment can't be earned.",
+     "cites": ["content/quests/airplane/Jzil_GSix.lua:36", "items:20785", "lootdrop_entries:88063/20785 absent", "wiki:Fine_Cloth_Raiment"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Finger: the script also wants an Efreeti Great Staff (20792), which neither Dugaas nor the wiki mentions. The three items he asks for come back without a reward. The staff belongs to the Test of Hands and drops only from the Eye of Veeshan (11%, weekly spawn).",
+     "cites": ["content/quests/airplane/Dugaas_Helpyre.lua:32", "content/quests/airplane/Dugaas_Helpyre.lua:14", "lootdrop_entries:88040/20792"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Drakis keeps wrong items: his event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Drakis_Bloodcaster.lua:16"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Jzil answers only to 'test of power', not to 'power' alone, while 'flight' and 'mind' work alone.",
+     "cites": ["content/quests/airplane/Jzil_GSix.lua:13"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Both testers offer to trade old rewards, but have no reply and no hand-in for it. The old rewards (2709, 14561) have no source here, so nothing is lost.",
+     "cites": ["content/quests/airplane/Jzil_GSix.lua:10", "content/quests/airplane/Dugaas_Helpyre.lua:8", "items:2709", "items:14561"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Dugaas asks for a 'Nebulous Ring'. The wiki has the same text and says the item is the Nebulous Ruby, which the script takes.",
+     "cites": ["content/quests/airplane/Dugaas_Helpyre.lua:14", "wiki:Nebulous_Ruby"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Drakis respawns after 8 hours; the wiki says 3. He also answers every class, not only necromancers.",
+     "cites": ["spawn2:6613", "wiki:Necromancer_Plane_of_Sky_Tests"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put Fine Cloth Raiment on The Spiroc Lord. Lootdrop 88063 is used only by him and its six class items have 10% each (60% in all), so a seventh fits.",
+     "sql": "INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (88063, 20785, 1, 0, 10);"
+    },
+    {
+     "text": "Test of Finger: take only the three items he asks for (line 32).",
+     "file": "content/quests/airplane/Dugaas_Helpyre.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20960, item2 = 20788, item3 = 20789})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 26).",
+     "file": "content/quests/airplane/Drakis_Bloodcaster.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Drakis_Bloodcaster",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items.",
+   "verified": [
+    "'jzil' gives tome 18537 and 'dugaas' tome 18536: Drakis_Bloodcaster.lua:7-12; both texts are in books (AIRNecBk2, AIRNecBk1)",
+    "18536 -> Dugaas_Helpyre 71084 and 18537 -> Jzil_GSix 71074 in the quest room: lines 18-25",
+    "Drakis leaves with his respawn timer running (28800 s, spawn2 6613); the testers leave after 5 minutes"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Drakis_Bloodcaster.lua:16"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 26).",
+     "file": "content/quests/airplane/Drakis_Bloodcaster.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Enchanter_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All six tests can be finished, but Disillusion takes the monk's sapphire instead of the enchanter's, and Jolas keeps wrong items.",
+   "verified": [
+    "Enchanter_Jolas (npc 71049) spawns: spawn2 6609; tome 18534 -> Lelulean 71104, tome 18535 -> Enderbite 71085",
+    "Illusion 20931 + 20767 + 20768 -> 1277; Metamorphism 20769 + 20770 + 20938 -> 1276; Deception 20945 + 20772 + 20771 -> 1275: Lelulean.lua:22-35",
+    "Memorization 20959 + 20775 + 20776 -> 14558; Incapacitation 20777 + 20779 + 20778 + 20966 -> 27711: Enderbite.lua:28-35",
+    "Disillusion 20774 + 20952 + 20802 -> 14559: Enderbite.lua:22",
+    "Every item the script takes drops from an NPC that spawns",
+    "All six rewards match the wiki stats and their clicky spells (73, 183, 483) are in the client's range",
+    "Lelulean and Enderbite return wrong items: line 41 of both"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Disillusion takes Nebulous Sapphire (20802, Sister of the Spire, 9%), which the wiki gives to the Monk Test of Fists. The enchanter's item is Black Nebulous Sapphire (20773, island 5 spirocs). It drops here, but no script takes it, so a player who brings it is refused.",
+     "cites": ["content/quests/airplane/Enderbite.lua:22", "items:20773", "wiki:Black_Nebulous_Sapphire", "wiki:Nebulous_Sapphire", "content/quests/airplane/Wu_the_Enlightened.lua:28"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Jolas keeps wrong items: his event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Enchanter_Jolas.lua:16"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Lelulean asks for a 'Finely Woven Gold Cord'. No such item exists; she takes the Finely Woven Cloth Cord (20768), as on the wiki.",
+     "cites": ["content/quests/airplane/Lelulean.lua:12", "items:20768"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "'Test' is checked before the test names, so 'test of illusion' only repeats the list. The single words work.",
+     "cites": ["content/quests/airplane/Lelulean.lua:9", "content/quests/airplane/Enderbite.lua:9"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Enderbite offers to trade back an old item, but has no reply or hand-in for the Rod of Warding Winds (11688). That rod has no source here. She also still names it as the Incapacitation reward.",
+     "cites": ["content/quests/airplane/Enderbite.lua:8", "content/quests/airplane/Enderbite.lua:16", "items:11688"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Jolas respawns after 8 hours; the wiki says 3.",
+     "cites": ["spawn2:6609", "wiki:Enchanter_Plane_of_Sky_Tests"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test of Disillusion: take Black Nebulous Sapphire (line 22), and say 'Black Nebulous Sapphire' in line 12.",
+     "file": "content/quests/airplane/Enderbite.lua",
+     "code": "if(item_lib.check_turn_in(e.trade, {item1 = 20774, item2 = 20952, item3 = 20773})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 28).",
+     "file": "content/quests/airplane/Enchanter_Jolas.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Enchanter_Jolas",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items.",
+   "verified": [
+    "'lelulean' gives book 18534 and 'enderbite' book 18535: Enchanter_Jolas.lua:6-11; both texts are in books (AIREnchBk1, AIREnchBk2)",
+    "18534 -> Lelulean 71104 and 18535 -> Enderbite 71085 in the quest room: lines 18-27",
+    "Jolas leaves with his respawn timer running (28800 s, spawn2 6609); the testers leave after 5 minutes"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Enchanter_Jolas.lua:16"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 28).",
+     "file": "content/quests/airplane/Enchanter_Jolas.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "repo:airplane/Eternal_Spirit",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": ["ERA_MISMATCH", "EPIC"],
+   "summary": "Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC nor the one who gives the potion spawns. Remove the hand-in.",
+   "verified": [
+    "57081 -> 57083: Eternal_Spirit.lua:15-17",
+    "Eternal_Spirit (npc 71078) has no spawn point and no script spawns it",
+    "57081 comes only from freportn/#Elder_Spirit_of_Enlightenment.pl:77, whose NPC 8115 never spawns",
+    "Era: that script runs on the shaman_epic variable, talks about Taelosia and gives item 57400, which requires level 65"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The hand-in can't happen: Eternal Spirit (71078) and the giver of the Potion of Sustenance (8115) never spawn. Remove event_trade.",
+     "cites": ["npc_types:71078", "npc_types:8115", "content/quests/airplane/Eternal_Spirit.lua:12", "items:57400"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The death event should spawn two soul harvesters, but id 71110 is a Bazzzazzt bee in this database. The soul harvester is 71106.",
+     "cites": ["content/quests/airplane/Eternal_Spirit.lua:8", "npc_types:71110", "npc_types:71106"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove event_trade (lines 12-21). If the NPC is ever spawned, also use 71106 in lines 8 and 9.",
+     "file": "content/quests/airplane/Eternal_Spirit.lua",
+     "code": "eq.spawn2(71106,0,0,e.self:GetX()+10,e.self:GetY(),e.self:GetZ(),e.self:GetHeading()):AddToHateList(e.other,1);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Warrior_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items.",
+   "verified": [
+    "Torgon_Blademaster (npc 71045) spawns: spawn2 6605; book 18520 -> Falorn 71067, book 18521 -> Ogog 71064",
+    "Strength 20935 + 20972 + 20973 -> 14569; Force 20942 + 20974 + 20975 -> 4321; Skill 20928 + 20795 + 20971 -> 14551: Falorn.lua:24-37",
+    "Aerated Pauldrons 4321 -> Pauldrons of the Blue Sky 27701: Falorn.lua:42",
+    "Bash 20983 + 20963 + 20981 + 20982 -> 11675; Smash 20980 + 20979 + 20956 -> 11674; Think 20976 + 20977 + 20978 -> 11673: Ogog.lua:22-35",
+    "Every item the script takes drops from an NPC that spawns",
+    "Rewards match the wiki stats, except the click on 4321",
+    "Falorn and Ogog return wrong items: Falorn.lua:47, Ogog.lua:41"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Skill asks for and takes a Tiny Ruby (20795), which the wiki gives to the Monk Test of Sight. The warrior's item is Small Ruby (20970, Protector of Sky). It drops here, but no script takes it.",
+     "cites": ["content/quests/airplane/Falorn.lua:36", "content/quests/airplane/Falorn.lua:18", "items:20970", "wiki:Small_Ruby", "wiki:Tiny_Ruby", "content/quests/airplane/Ton_Po.lua:28"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Think: Ogog asks for a pegasus statue, but the script doesn't check it. The belt is given without it, and a statuette that is handed in comes back.",
+     "cites": ["content/quests/airplane/Ogog.lua:34", "content/quests/airplane/Ogog.lua:12", "items:20949"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Torgon keeps wrong items: his event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Torgon_Blademaster.lua:15"]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The click on Aerated Pauldrons (4321) does nothing: its spell 7256 doesn't exist. The wiki says Spirit of Cheetah, spell 220. The upgraded Pauldrons of the Blue Sky have the right spell.",
+     "cites": ["items:4321", "spells_new:7256 absent", "spells_new:220", "wiki:Aerated_Pauldrons"]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Falorn calls every player 'Gendal' in the Test of Force text.",
+     "cites": ["content/quests/airplane/Falorn.lua:16"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Torgon respawns after 8 hours; the wiki says 3.",
+     "cites": ["spawn2:6605", "wiki:Enchanter_Plane_of_Sky_Tests"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test of Skill: take Small Ruby (line 36), and say 'a small ruby' in line 18.",
+     "file": "content/quests/airplane/Falorn.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20928, item2 = 20970, item3 = 20971})) then"
+    },
+    {
+     "text": "Test of Think: also require the Pegasus Statuette (line 34).",
+     "file": "content/quests/airplane/Ogog.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20976, item2 = 20949, item3 = 20977, item4 = 20978})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 27).",
+     "file": "content/quests/airplane/Torgon_Blademaster.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    },
+    {
+     "text": "Give Aerated Pauldrons the real Spirit of Cheetah.",
+     "sql": "UPDATE items SET clickeffect = 220 WHERE id = 4321 AND clickeffect = 7256;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Druid_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Five of six tests work as described. The Test of the Bee refuses the three items it asks for, because the script wants a fourth, and Strandar keeps wrong items.",
+   "verified": [
+    "Strandar_Pinemist (npc 71043) spawns: spawn2 6603; tome 18528 -> Will_Treewalker 71099, tome 18529 -> Fenalla_Moonshadow 71086",
+    "Wolf 20930 + 20728 + 20729 -> 2706; Bear 20936 + 20731 + 20730 -> 2705; Tree 20943 + 20732 + 20733 -> 6411: Will_Treewalker.lua:22-35",
+    "Nature 20739 + 20738 + 20965 + 20740 -> 11683; Eagle 20736 + 20737 + 20867 + 20958 -> 14555: Fenalla_Moonshadow.lua:20-33",
+    "Nature takes the right Fire Sky Ruby: 20738 weighs 3.0, as on the wiki",
+    "Every item the script takes drops from an NPC that spawns",
+    "All six rewards match the wiki stats",
+    "Will and Fenalla return wrong items: Will_Treewalker.lua:41, Fenalla_Moonshadow.lua:39"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of the Bee: the script also wants a Storm Sky Opal (20740), which neither Fenalla nor the wiki mentions. The three items she asks for come back without a reward. The opal is no-drop, belongs to the Test of Nature and drops only from the Eye of Veeshan (12%, weekly spawn).",
+     "cites": ["content/quests/airplane/Fenalla_Moonshadow.lua:26", "content/quests/airplane/Fenalla_Moonshadow.lua:12", "wiki:Storm_Sky_Opal", "lootdrop_entries:26692/20740"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Strandar keeps wrong items: his event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Strandar_Pinemist.lua:15"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Strandar respawns after 8 hours; the wiki says 3.",
+     "cites": ["spawn2:6603", "wiki:Enchanter_Plane_of_Sky_Tests"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test of the Bee: take only the three items she asks for (line 26).",
+     "file": "content/quests/airplane/Fenalla_Moonshadow.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20735, item2 = 20951, item3 = 20734})) then"
+    },
+    {
+     "text": "Return unused items at the end of event_trade, after the if block (line 27).",
+     "file": "content/quests/airplane/Strandar_Pinemist.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Magician_Plane_of_Sky_Tests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "All seven tests can be finished, but Shielding wants an item it doesn't ask for, Frederic offers a test only Roanis gives, and the Duennan Shielding Ring's click is dead.",
+   "verified": [
+    "Magus_Frinon (npc 71050, 'Magi Frinon' on the wiki) spawns: spawn2 6610; book 18532 -> Frederic_Calermin 71088, book 18533 -> Roanis_Elindar 71094: Magus_Frinon.lua:17-26",
+    "Clarification 20931 + 20754 + 20755 -> 1274; Empowerment 20937 + 20756 + 20757 -> 2707: Frederic_Calermin.lua:22-29",
+    "Summoning 20952 + 20760 + 20761 -> 2708; Interpretation 20959 + 20762 + 20763 -> 11687: Roanis_Elindar.lua:24-31",
+    "Displacement 20966 + 20764 + 20766 + 20765 -> 11568; Gesticulation 20966 + 20870 + 20871 + 20872 -> 11650: Roanis_Elindar.lua:36-43",
+    "Every item the script takes drops from an NPC that spawns",
+    "Frederic and Roanis return wrong items: Frederic_Calermin.lua:41, Roanis_Elindar.lua:49"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Test of Shielding: the script also wants a Hazy Opal (20872), which neither Frederic nor the wiki mentions. The three items he asks for come back without a reward. The opal is no-drop, belongs to the Test of Gesticulation and drops only from the Eye of Veeshan (12%, weekly spawn).",
+     "cites": ["content/quests/airplane/Frederic_Calermin.lua:34", "content/quests/airplane/Frederic_Calermin.lua:16", "wiki:Hazy_Opal", "lootdrop_entries:88040/20872"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Frederic offers Gesticulation, where the wiki has it, but he neither answers the word nor takes the items. Only Roanis does, and Frinon is gone for 8 hours after summoning Frederic.",
+     "cites": ["content/quests/airplane/Frederic_Calermin.lua:10", "content/quests/airplane/Roanis_Elindar.lua:42", "wiki:Magician_Plane_of_Sky_Tests", "spawn2:6610"]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The click on the Duennan Shielding Ring (11687) does nothing: its spell 7254 doesn't exist. The wiki says Harmshield, spell 199.",
+     "cites": ["items:11687", "spells_new:7254 absent", "spells_new:199", "wiki:Duennan_Shielding_Ring"]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Frinon keeps wrong items: his event_trade has no return_items.",
+     "cites": ["content/quests/airplane/Magus_Frinon.lua:17"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki lists the focus effect Servant of Air on the Staff of Elemental Mastery: Air. It has none here, like every other item in this database, so this looks like a server-wide choice.",
+     "cites": ["items:11568", "wiki:Staff_of_Elemental_Mastery:_Air"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Efreeti Magi Staff (20870) drops only from Overseer of Air (about 4%). The wiki also has it on Noble Dojorn.",
+     "cites": ["lootdrop_entries:88020/20870", "wiki:Efreeti_Magi_Staff"]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Frinon respawns after 8 hours; the wiki says 3.",
+     "cites": ["spawn2:6610", "wiki:Enchanter_Plane_of_Sky_Tests"]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Test of Shielding: take only the three items he asks for (line 34).",
+     "file": "content/quests/airplane/Frederic_Calermin.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 20944, item2 = 20758, item3 = 20759})) then"
+    },
+    {
+     "text": "Let Frederic give the Test of Gesticulation as well: add the first block to event_say after line 16, and the second to event_trade after line 39.",
+     "file": "content/quests/airplane/Frederic_Calermin.lua",
+     "code": "elseif(e.message:findi(\"gesticulation\")) then\n\te.self:Say(\"Gesticulation it is. Proceed upward through the sky and return to me an efreeti magi staff, some sweet nectar, a sphinx crown, and a hazy opal. In return, the Staff of the Magister is yours.\");\n\nelseif(item_lib.check_turn_in(e.trade, {item1 = 20966, item2 = 20870, item3 = 20871, item4 = 20872})) then\n\te.other:SummonItem(11650);\n\te.other:AddEXP(100000);\n\te.self:Say(\"Take this as your reward.\");\n\te.other:Ding();\n\teq.depop();"
+    },
+    {
+     "text": "Give the Duennan Shielding Ring the real Harmshield.",
+     "sql": "UPDATE items SET clickeffect = 199 WHERE id = 11687 AND clickeffect = 7254;"
+    },
+    {
+     "text": "Return unused items at the end of event_trade, after the if block.",
+     "file": "content/quests/airplane/Magus_Frinon.lua",
+     "code": "item_lib.return_items(e.self, e.other, e.trade)"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Eternal Spirit (71078), a Sky Era NPC on the wiki at (390, -1195), never spawns. Its statuettes and the Bird Whistle come from the essence harvesters instead, so no quest is blocked.",
+   "cites": ["npc_types:71078", "wiki:Eternal_Spirit", "loottable_entries:6682/88064"]
+  }
+ ]
+}

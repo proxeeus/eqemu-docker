@@ -1,0 +1,2020 @@
+{
+ "zone": "paw",
+ "long_name": "The Lair of the Splitpaw",
+ "zone_id": 18,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 5,
+  "scripts": 41,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 25,
+   "handin": 2,
+   "scripted_event": 13
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:paw/#Gillamina_Garstobidokis",
+   "bucket": "REPO_ONLY",
+   "title": "Gillamina Garstobidokis (paw)",
+   "script": "paw/#Gillamina_Garstobidokis.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 71271,
+     "name": "Elemental Stone"
+    }
+   ],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 55995,
+       "name": "Air Elemental Orb",
+       "qty": 1
+      },
+      {
+       "id": 55993,
+       "name": "Earthen Elemental Orb",
+       "qty": 1
+      },
+      {
+       "id": 55992,
+       "name": "Fiery Elemental Orb",
+       "qty": 1
+      },
+      {
+       "id": 55994,
+       "name": "Watery Elemental Orb",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 71271,
+       "name": "Elemental Stone"
+      }
+     ],
+     "factions": [],
+     "exp": 500000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Orb hand-in from a later elemental version of Splitpaw. Nothing of it works here and the reward can't be used by this client."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Blessed_Oil",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Blessed_Oil_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Gem_Inlaid_Gauntlets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Summoning_of_Dread",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Zimel's_Blades_(SoulFire)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "freportn"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "paw/Brother_Hayle.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "paw/#Blazemaster_Arnab.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Blazemaster Arnab",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#Earthmaster_Grundag.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Earthmaster Grundag",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#Gillamina_Garstobidokis.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gillamina Garstobidokis",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "doing here",
+    "hail",
+    "slaughtered"
+   ],
+   "refs": {
+    "item_ids": [
+     55992,
+     55993,
+     55994,
+     55995,
+     71271
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#Retharg.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Retharg",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Farsoth",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#Tidemaster_Aquinius.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Tidemaster Aquinius",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#Windlord_Brizoris.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Windlord Brizoris",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/#a_gnoll_prisoner.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a gnoll prisoner",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.set_timer": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Brother_Hayle.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Brother Hayle",
+   "npcs": [
+    {
+     "id": 18071,
+     "name": "Brother_Hayle",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 17
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 69
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 77
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 82
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "proof of nobility",
+    "xicotl"
+   ],
+   "refs": {
+    "faction_ids": [
+     219,
+     221,
+     262,
+     280,
+     341
+    ],
+    "item_ids": [
+     5504,
+     12197,
+     13947,
+     18828,
+     18936,
+     18937
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::exp": 2,
+    "quest::faction": 10,
+    "quest::say": 9,
+    "quest::shout": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Zimel's_Blades_(SoulFire)"
+   ]
+  },
+  {
+   "path": "paw/Nisch_Val_Torash_Mashk.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nisch Val Torash Mashk",
+   "npcs": [
+    {
+     "id": 18106,
+     "name": "Nisch_Val_Torash_Mashk",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Rosch_Val_L-Vlor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Rosch Val L-Vlor",
+   "npcs": [
+    {
+     "id": 18102,
+     "name": "Rosch_Val_L`Vlor",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Tesch_Val_Deval-Nmak.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tesch Val Deval-Nmak",
+   "npcs": [
+    {
+     "id": 18103,
+     "name": "Tesch_Val_Deval`Nmak",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Tesch_Val_Kadvem.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tesch Val Kadvem",
+   "npcs": [
+    {
+     "id": 18023,
+     "name": "Tesch_Val_Kadvem",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/The_Ishva_Mal.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "The Ishva Mal",
+   "npcs": [
+    {
+     "id": 18098,
+     "name": "The_Ishva_Mal",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Verishe_Mal_Executioner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Verishe Mal Executioner",
+   "npcs": [
+    {
+     "id": 18010,
+     "name": "Verishe_Mal_Executioner",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/Verishe_Mal_Judge.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Verishe Mal Judge",
+   "npcs": [
+    {
+     "id": 18052,
+     "name": "Verishe_Mal_Judge",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18053,
+     "name": "Verishe_Mal_Judge",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18055,
+     "name": "Verishe_Mal_Judge",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18087,
+     "name": "Verishe_Mal_Judge",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Ishva_Lteth_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ishva Lteth gnoll",
+   "npcs": [
+    {
+     "id": 18061,
+     "name": "a_Ishva_Lteth_gnoll",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18083,
+     "name": "a_Ishva_Lteth_gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Lteth_Mal_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Lteth Mal gnoll",
+   "npcs": [
+    {
+     "id": 18002,
+     "name": "a_Lteth_Mal_gnoll",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18008,
+     "name": "a_Lteth_Mal_Gnoll",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18045,
+     "name": "a_Lteth_Mal_gnoll",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18046,
+     "name": "a_Lteth_Mal_Gnoll",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18051,
+     "name": "a_Lteth_Mal_Gnoll",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18088,
+     "name": "a_Lteth_Mal_gnoll",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Lteth_Mas_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Lteth Mas gnoll",
+   "npcs": [
+    {
+     "id": 18015,
+     "name": "a_Lteth_Mas_Gnoll",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 18031,
+     "name": "a_Lteth_Mas_Gnoll",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18073,
+     "name": "a_Lteth_Mas_Gnoll",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18086,
+     "name": "a_Lteth_Mas_Gnoll",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Lteth_Val_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Lteth Val Gnoll",
+   "npcs": [
+    {
+     "id": 18003,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18028,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18034,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18035,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18044,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18047,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18048,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18077,
+     "name": "a_Lteth_Val_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Lteth_Val_Scribe.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Lteth Val Scribe",
+   "npcs": [
+    {
+     "id": 18076,
+     "name": "a_Lteth_Val_Scribe",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Nisch_Mal_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Nisch Mal Gnoll",
+   "npcs": [
+    {
+     "id": 18021,
+     "name": "a_Nisch_Mal_Gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18036,
+     "name": "a_Nisch_Mal_Gnoll",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18040,
+     "name": "a_Nisch_Mal_Gnoll",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Nisch_Mas_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Nisch Mas Gnoll",
+   "npcs": [
+    {
+     "id": 18005,
+     "name": "a_Nisch_Mas_Gnoll",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18013,
+     "name": "a_Nisch_Mas_Gnoll",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 18016,
+     "name": "a_Nisch_Mas_Gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18079,
+     "name": "a_Nisch_Mas_Gnoll",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Nisch_Val_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Nisch Val Gnoll",
+   "npcs": [
+    {
+     "id": 18025,
+     "name": "a_Nisch_Val_Gnoll",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18029,
+     "name": "a_Nisch_Val_Gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18037,
+     "name": "a_Nisch_Val_Gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Nisch_Val_Guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Nisch Val Guard",
+   "npcs": [
+    {
+     "id": 18060,
+     "name": "a_Nisch_Val_Guard",
+     "level": 39,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18062,
+     "name": "a_Nisch_Val_Guard",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18097,
+     "name": "a_Nisch_Val_Guard",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Rosch_Mal_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Rosch Mal Gnoll",
+   "npcs": [
+    {
+     "id": 18024,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18027,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18032,
+     "name": "a_Rosch_Mal_gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18050,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18056,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18091,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18093,
+     "name": "a_Rosch_Mal_Gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18094,
+     "name": "a_Rosch_Mal_gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18095,
+     "name": "a_Rosch_Mal_gnoll",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Rosch_Mas_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Rosch Mas gnoll",
+   "npcs": [
+    {
+     "id": 18006,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18011,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18014,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18026,
+     "name": "a_Rosch_Mas_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18038,
+     "name": "a_Rosch_Mas_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18043,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18054,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18078,
+     "name": "a_Rosch_Mas_Gnoll",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18080,
+     "name": "a_Rosch_Mas_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18081,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18100,
+     "name": "a_Rosch_Mas_gnoll",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Rosch_Val_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Rosch Val gnoll",
+   "npcs": [
+    {
+     "id": 18017,
+     "name": "a_Rosch_Val_gnoll",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18041,
+     "name": "a_Rosch_Val_gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18042,
+     "name": "a_Rosch_Val_Gnoll",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18057,
+     "name": "a_Rosch_Val_Gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18075,
+     "name": "a_Rosch_Val_Gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18084,
+     "name": "a_Rosch_Val_Gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18092,
+     "name": "a_Rosch_Val_Gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Tesch_Mal_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tesch Mal Gnoll",
+   "npcs": [
+    {
+     "id": 18001,
+     "name": "a_Tesch_Mal_Gnoll",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18004,
+     "name": "a_Tesch_Mal_Gnoll",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18012,
+     "name": "a_Tesch_Mal_Gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18020,
+     "name": "a_Tesch_Mal_Gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18030,
+     "name": "a_Tesch_Mal_Gnoll",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Tesch_Mas_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tesch Mas Gnoll",
+   "npcs": [
+    {
+     "id": 18000,
+     "name": "a_Tesch_Mas_Gnoll",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18007,
+     "name": "a_Tesch_Mas_Gnoll",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 18009,
+     "name": "a_Tesch_Mas_Gnoll",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18022,
+     "name": "a_Tesch_Mas_Gnoll",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18039,
+     "name": "a_Tesch_Mas_Gnoll",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_Tesch_Val_Gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Tesch Val Gnoll",
+   "npcs": [
+    {
+     "id": 18018,
+     "name": "a_Tesch_Val_Gnoll",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18019,
+     "name": "a_Tesch_Val_Gnoll",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18033,
+     "name": "a_Tesch_Val_Gnoll",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18074,
+     "name": "a_Tesch_Val_Gnoll",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_fire_elemental_blazemaster.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a fire elemental blazemaster",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18010
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_fire_elemental_raider.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a fire elemental raider",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18010
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_hiding_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a hiding gnoll",
+   "npcs": [
+    {
+     "id": 18064,
+     "name": "a_hiding_gnoll",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 18065,
+     "name": "a_hiding_gnoll",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_one_eyed_gnoll.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a one eyed gnoll",
+   "npcs": [
+    {
+     "id": 18101,
+     "name": "a_one_eyed_gnoll",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_water_elemental_invader.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a water elemental invader",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18013
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/a_water_elemental_wavecrasher.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "a water elemental wavecrasher",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18013
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/an_air_elemental_breeze_lord.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "an air elemental breeze lord",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18007
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/an_air_elemental_infiltrator.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "an air elemental infiltrator",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18007
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/an_earth_elemental_intruder.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "an earth elemental intruder",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18015
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/an_earth_elemental_rockshaper.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "an earth elemental rockshaper",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     18015
+    ]
+   },
+   "api_calls": {
+    "eq.unique_spawn": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "paw/player.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "player",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_CLICK_DOOR",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.get_entity_list": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

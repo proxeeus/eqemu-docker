@@ -1,0 +1,601 @@
+{
+ "zone": "kael",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Mechanical_Net_Delivery",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cobaltscar"
+   ],
+   "summary": "Wenglawks can't hand out the voucher for the net, and without the net there is no idol, which the siren requires with the scales. The purse can't be earned.",
+   "verified": [
+    "Wenglawks_Kkeak (113551, spawn2 30809), Kellek_Felhammer (113150, spawn2 27958) and an_outcast_siren (117038, spawn2 26253) spawn",
+    "Dialogue 'third client' -> 'want to go' -> 'trust' is led by his own text: Wenglawks_Kkeak.lua:20-28",
+    "Voucher 25281 -> net 25107: Kellek_Felhammer.lua:21; net -> idol 25108: an_outcast_siren.pl:9",
+    "3x 25109 + 25108 -> cloak 25110: an_outcast_siren.pl:18; cloak -> purse 17049: Wenglawks_Kkeak.lua:46",
+    "Scales 25109 drop from spawned sirens: 4.75% from enticers in cobaltscar (loottable 427), 18 to 22.5% in sirens",
+    "Purse 17049 matches the wiki: 8 slots, 70% weight reduction"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Wenglawks never gives the Voucher for Mechanical Net (25281): he calls SummonCursorItem, which neither the server nor the Lua modules define. He speaks his line and the script stops. The item has no other source.",
+     "cites": [
+      "content/quests/kael/Wenglawks_Kkeak.lua:29",
+      "items:25281",
+      "server/zone/lua_client.cpp:3961"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The siren keeps everything that isn't an exact hand-in, no-drop scales included: there is no return_items. Two scales, or three scales without the idol, are lost.",
+     "cites": [
+      "content/quests/cobaltscar/an_outcast_siren.pl:7",
+      "content/quests/cobaltscar/an_outcast_siren.pl:26"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says three scales alone are enough and the idol has no known use. The script needs the idol too, and the siren says so.",
+     "cites": [
+      "content/quests/cobaltscar/an_outcast_siren.pl:12",
+      "content/quests/cobaltscar/an_outcast_siren.pl:18",
+      "wiki:Mechanical_Net_Delivery"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use SummonItem, which exists, for 25281.",
+     "file": "content/quests/kael/Wenglawks_Kkeak.lua",
+     "code": "e.other:SummonItem(25281); -- line 29, was SummonCursorItem"
+    },
+    {
+     "text": "Return unused items at the end of EVENT_ITEM.",
+     "file": "content/quests/cobaltscar/an_outcast_siren.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Supply_Run_-_Eastern_Wastes",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes"
+   ],
+   "summary": "The delivery works from the 500 gold to Svekk's payment, but the last step lowers Yelinak instead of Claws of Veeshan.",
+   "verified": [
+    "Svekk_Fangbinder (113167, spawn2 27975) and Fjloaren_Icebane (116069, spawn2 26568) spawn",
+    "500 gold or 50 platinum -> sack 25266: the coin check adds all coin up, Svekk_Fangbinder.lua:39, lua_modules/items.lua:35-62",
+    "Sack 25266 -> Velium Torque 25278, factions 448 and 419 up, 406 and 430 down: Fjloaren_Icebane.pl:12-20",
+    "Torque 25278 -> 15 platinum and 250 exp: Svekk_Fangbinder.lua:42-44",
+    "Both NPCs return other items"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Svekk lowers Yelinak (436) by 30 where the comment and the wiki have Claws of Veeshan (430). Players lose standing with the wrong dragons.",
+     "cites": [
+      "content/quests/kael/Svekk_Fangbinder.lua:48",
+      "faction_list:436",
+      "faction_list:430"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Svekk's greeting is sent as an emote, so it reads 'Svekk Fangbinder Greetings, ...'.",
+     "cites": [
+      "content/quests/kael/Svekk_Fangbinder.lua:19"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Svekk says one hundred gold but pays 15 platinum. The wiki has about 100 gold.",
+     "cites": [
+      "content/quests/kael/Svekk_Fangbinder.lua:43",
+      "content/quests/kael/Svekk_Fangbinder.lua:44",
+      "wiki:The_Supply_Run_-_Eastern_Wastes"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Change 436 to 430 in all three Svekk hand-ins.",
+     "file": "content/quests/kael/Svekk_Fangbinder.lua",
+     "code": "e.other:Faction(430, -30); -- Claws of Veeshan (lines 48, 56 and 63)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Reinforcements_for_The_Tunarean_Regiment",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:wakening",
+    "CROSS_ZONE:iceclad",
+    "CROSS_ZONE:thurgadina",
+    "CROSS_ZONE:frozenshadow"
+   ],
+   "summary": "Lieutenant Krofer and Corudoth have no quest script, so the chain stops after Drioc's first order. The voucher for the choice of three rewards is never given either.",
+   "verified": [
+    "Drioc 113067, Helssen 113108, Krofer 119050 (spawn2 30434), Corudoth 110037 (spawn2 27718) and Petcas 115141 spawn",
+    "'work' -> Mercenary Assignment 1702: Staff_Sergeant_Drioc.lua:25-27; no script takes 1702",
+    "1706 -> 1707 and 1709 -> 1709 (Drioc), 1709 -> 1710 (Helssen) are scripted, but 1706, 1708, 1709 and 1711 have no source",
+    "Killing incoherent_spirit 111059 (spawn2 26885) spawns the lucid spirit 111147, who trades 1711 for Arcanum 1712",
+    "Voucher 1722 hand-ins are right: Kellek 1721, Wenglawks 1719, Helssen 1720, each with seal 1723; stats match the wiki",
+    "Petcas always drops the Ancient Rusted Key 1714, as on the wiki: loottable 88403, lootdrop 89348, mindrop 1, only entry",
+    "No NPC named Hlash, Voldak or Sylvan Guardian exists in npc_types"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Krofer has only a combat line. He doesn't answer, returns the Mercenary Assignment, and never gives Krofer's Requisition (1706), the Mission Report (1708) or the Report of Failure (1709).",
+     "cites": [
+      "content/quests/wakening/Lieutenant_Krofer.lua:1",
+      "items:1706",
+      "items:1708",
+      "items:1709"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Corudoth has no script, so the Inscribed Velium Tablet (1710) can't be traded for the Lock of Dwarven Hair (1711), which has no other source.",
+     "cites": [
+      "npc_types:110037",
+      "items:1711",
+      "wiki:Corudoth"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "For the Arcanum and the key, Helssen gives his own trinket (1720) instead of Helssen's Voucher (1722). Nothing else gives 1722, so the collar and the girdle can't be had.",
+     "cites": [
+      "content/quests/kael/Noble_Helssen.lua:35",
+      "items:1722",
+      "content/quests/kael/Noble_Helssen.lua:34"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The sifaye messenger has no loot table, so the report (1704) for the Velium Studded Cloak (1705) never drops. This is an optional step.",
+     "cites": [
+      "npc_types:119106",
+      "items:1704",
+      "items:1705"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "The squad for the attack on the Sifaye village (Corporal Hlash, Berzerker Voldak and two more) and the defenders don't exist in the database. This scene is optional on the wiki.",
+     "cites": [
+      "wiki:Reinforcements_for_The_Tunarean_Regiment",
+      "npc_types:119050"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Drioc's hail always gives an insult, at any faction: the test reads 'hail, or seeking work with bad faction'. His real greeting with [do] is never shown, and bad faction doesn't stop the order.",
+     "cites": [
+      "content/quests/kael/Staff_Sergeant_Drioc.lua:12",
+      "content/quests/kael/Staff_Sergeant_Drioc.lua:21",
+      "content/quests/kael/Staff_Sergeant_Drioc.lua:25"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Helssen's text offers [help me], but only the exact words 'how will I help you' are answered. The wiki's 'How can I help you?' isn't. That line explains Corudoth.",
+     "cites": [
+      "content/quests/kael/Noble_Helssen.lua:10",
+      "content/quests/kael/Noble_Helssen.lua:11"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Enchanted Velium Mask (1713) is given to anyone who says 'how will I help you'. The wiki has it as a reward with the tablet.",
+     "cites": [
+      "content/quests/kael/Noble_Helssen.lua:13",
+      "wiki:Reinforcements_for_The_Tunarean_Regiment"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The mask casts spell 2881, past the client's last spell id 2010, so the click has no name and no cast is shown. Enduring Breath (86) has the same effect and duration.",
+     "cites": [
+      "items:1713",
+      "spells_new:2881",
+      "spells_new:86"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Helssen lowers Yelinak (436) instead of Claws of Veeshan (430) on both hand-ins.",
+     "cites": [
+      "content/quests/kael/Noble_Helssen.lua:28",
+      "content/quests/kael/Noble_Helssen.lua:39"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The lucid spirit never leaves, and the placeholder 111059 spawns him too. The wiki has only the capital 'I' spirit spawn him, for about 7 minutes.",
+     "cites": [
+      "content/quests/frozenshadow/incoherent_spirit.lua:9",
+      "wiki:Incoherent_Spirit"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Give Krofer the quest. Dialogue is shortened from the wiki; take the full lines there. Faction amounts are the ones Helssen uses. The exp amounts are not on the wiki and are left at 1000, like Helssen's.",
+     "file": "content/quests/wakening/Lieutenant_Krofer.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Unless you are the new mercenary reinforcements I suggest you remove yourself from my presence.\");\n\telseif(e.message:findi(\"next assignment\")) then\n\t\te.self:Say(\"There must be some sort of messenger out there in the forest. Bring me any information you find.\");\n\telseif(e.message:findi(\"prepared\")) then\n\t\te.self:Say(\"Very well. We attack the small Sifaye village northeast of here. Take this request to Drioc in the city.\");\n\t\te.other:SummonItem(1706); -- Krofer's Requisition\n\tend\nend\n\nlocal function giant_faction(e)\n\te.other:Faction(448, 10); e.other:Faction(419, 10); e.other:Faction(429, 10); e.other:Faction(430, -30);\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1702})) then\n\t\te.self:Say(\"Drioc sent you? Bring me the meat of a raptor, the meat of two panthers and the remains of one of those living puddles of black sludge.\");\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 22851, item2 = 22851, item3 = 22852, item4 = 1703})) then\n\t\te.self:Say(\"Here is your payment. Speak to me again when you are ready for your [next assignment].\");\n\t\tgiant_faction(e);\n\t\te.other:QuestReward(e.self, 1, 0, 2, 10, 0, 1000); -- 10pp 2gp 1cp, from the wiki\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1704})) then\n\t\te.self:Say(\"Excellent. You have earned this cloak. Rest now, and tell me when you are [prepared].\");\n\t\tgiant_faction(e);\n\t\te.other:QuestReward(e.self, 0, 0, 0, 0, 1705, 1000); -- Velium Studded Cloak\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1707})) then\n\t\te.self:Say(\"This will have to be enough. After the village is destroyed return this report to me.\");\n\t\te.other:QuestReward(e.self, 0, 0, 0, 0, 1708, 1000); -- Mission Report\n\telseif(item_lib.check_turn_in(e.trade, {item1 = 1708})) then\n\t\te.self:Say(\"Failure! Incompetence! Take this report back to Drioc. Now get out of my sight, mercenary.\");\n\t\te.other:SummonItem(1709); -- Report of Failure\n\t\teq.depop_with_timer();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Add a script for Corudoth. Dialogue is shortened from the wiki; take the full lines there.",
+     "file": "content/quests/iceclad/Corudoth.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Emote(\"seems to completely ignore you.\");\n\telseif(e.message:findi(\"helssen\")) then\n\t\te.self:Say(\"What?! I owe him nothing! What proof do you have? Bah, leave me, \" .. e.other:Race() .. \".\");\n\telseif(e.message:findi(\"foes\")) then\n\t\te.self:Say(\"One was the evil sorcerer Rosh. We defeated him, but poor [Abrams] was left cursed to wander the Tower of Frozen Shadow.\");\n\telseif(e.message:findi(\"abrams\")) then\n\t\te.self:Say(\"The book you seek is in his possession. Destroy his tormented form, tell him you seek the Arcanum of Rosh, then give him the lock of hair. You will also need the [key].\");\n\telseif(e.message:findi(\"key\")) then\n\t\te.self:Say(\"We decided [Petcas] should keep the key.\");\n\telseif(e.message:findi(\"petcas\")) then\n\t\te.self:Say(\"Petcas owns a small bar in Thurgadin. To get the key you must kill him. Now leave me to my sleep.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 1710})) then\n\t\te.self:Say(\"Fine. I know where you can find it. Years back I traveled with the Icy Mugs, and we ran across a great many [foes].\");\n\t\te.other:QuestReward(e.self, 0, 0, 0, 0, 1711, 1000); -- Lock of Dwarven Hair; exp amount not on the wiki\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade);\nend"
+    },
+    {
+     "text": "Helssen: give the voucher, hand the mask out with the tablet, answer [help me], and use faction 430.",
+     "file": "content/quests/kael/Noble_Helssen.lua",
+     "code": "-- line 11\nelseif (e.message:findi(\"help me\") or e.message:findi(\"help you\")) then -- and delete line 13\n-- line 24\ne.other:QuestReward(e.self, {items = {1710, 1713}, exp = 1000}); -- tablet and mask\n-- lines 28 and 39\ne.other:Faction(430, -30); -- Claws of Veeshan\n-- line 35\ne.other:QuestReward(e.self, 0,0,0,0, 1722, 2000); -- Helssen's Voucher\n-- delete line 40: every voucher hand-in already gives the lore seal 1723"
+    },
+    {
+     "text": "Drioc: test faction for both phrases.",
+     "file": "content/quests/kael/Staff_Sergeant_Drioc.lua",
+     "code": "if (e.message:findi(\"hail\") or e.message:findi(\"work\")) and (e.other:GetFaction(e.self) > 5) then -- line 12"
+    },
+    {
+     "text": "Give the messengers a loot table with the report. The wiki only says 'uncommon'; 25 is a placeholder to choose. mindrop must be 0, or the report always drops.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('sifaye_messenger_report'); SET @ld = LAST_INSERT_ID(); INSERT INTO loottable (name) VALUES ('a_sifaye_messenger'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 1704, 1, 0, 25, 1); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 0, 100); UPDATE npc_types SET loottable_id = @lt WHERE id IN (119106, 119107, 119137);"
+    },
+    {
+     "text": "The village attack needs new NPCs: four level 50+ giants in the Kael tunnel, spawned when Krofer takes 1707, who walk to the village near 1762, -285 (wiki order), and 'troop attack' to spawn four Sylvan Guardians and phase pumas. Their stats, spawn points and path are not on the wiki or in the database. The quest can be finished without this."
+    },
+    {
+     "text": "Use a spell id the client knows on the mask.",
+     "sql": "UPDATE items SET clickeffect = 86 WHERE id = 1713;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Spear_Delivery",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide"
+   ],
+   "summary": "Wenglawks can't hand out the voucher for the spear, so the quest can't be started. Every later step works.",
+   "verified": [
+    "Wenglawks 113551, Kellek 113150 and Bekerak_Coldbones 118011 (spawn2 26991) spawn",
+    "Voucher 25280 -> spear 25106: Kellek_Felhammer.lua:18",
+    "Spear -> an_angry_shardwurm 118327 at Bekerak's spot; it drops tooth 25191 at 100% (lootdrop 89462): Bekerak_Coldbones.pl:8-10",
+    "Tooth -> talisman 25130: Bekerak_Coldbones.pl:12-14; talisman -> Bracer of Midnight 25061: Wenglawks_Kkeak.lua:43",
+    "25061 matches the wiki: AC 9, STR 5, AGI 5, HP 10, rogue, no drop",
+    "25280 has no other source in scripts or the database"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Wenglawks never gives the Voucher for Spear (25280): he calls SummonCursorItem, which neither the server nor the Lua modules define. He speaks his line and the script stops. The item has no other source.",
+     "cites": [
+      "content/quests/kael/Wenglawks_Kkeak.lua:19",
+      "items:25280",
+      "server/zone/lua_client.cpp:3961"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The angry shardwurm is level 40. The wiki has 55.",
+     "cites": [
+      "npc_types:118327",
+      "wiki:Spear_Delivery"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use SummonItem, which exists, for 25280.",
+     "file": "content/quests/kael/Wenglawks_Kkeak.lua",
+     "code": "e.other:SummonItem(25280); -- line 19, was SummonCursorItem"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Supply_Run_-_Great_Divide",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:crystal"
+   ],
+   "summary": "The quest works from the sack to the Kromrif Battle Totem, but Svekk lowers Yelinak instead of Claws of Veeshan.",
+   "verified": [
+    "Svekk 113167 and Bekerak 118011 spawn",
+    "500 gold -> sack 25266 -> letter 25267: Svekk_Fangbinder.lua:39, Bekerak_Coldbones.pl:16-24",
+    "Letter -> Supply Voucher 25270; 25270 + Klezendian Crystal 25271 -> large sack 25269: Svekk_Fangbinder.lua:50-59",
+    "25271 drops in crystal from 13 spawned NPCs: Ry`Gorr oracles 5.5%, watchmen 3.5%, miners 3.1%",
+    "25269 -> Kromrif Battle Totem 25268, stats as on the wiki: Bekerak_Coldbones.pl:26-34",
+    "Both NPCs return other items"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Svekk lowers Yelinak (436) by 30 where the comment and the wiki have Claws of Veeshan (430). Players lose standing with the wrong dragons.",
+     "cites": [
+      "content/quests/kael/Svekk_Fangbinder.lua:56",
+      "content/quests/kael/Svekk_Fangbinder.lua:63",
+      "faction_list:436",
+      "faction_list:430"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Svekk's greeting is sent as an emote, so it reads 'Svekk Fangbinder Greetings, ...'.",
+     "cites": [
+      "content/quests/kael/Svekk_Fangbinder.lua:19"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Change 436 to 430 in all three Svekk hand-ins.",
+     "file": "content/quests/kael/Svekk_Fangbinder.lua",
+     "code": "e.other:Faction(430, -30); -- Claws of Veeshan (lines 48, 56 and 63)"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Coldain_Military_Wristguard_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:greatdivide",
+    "CROSS_ZONE:thurgadina",
+    "CROSS_ZONE:crystal"
+   ],
+   "summary": "The harness can be made and the broodmother marches to the mine, but Korf doesn't react, so the fight at the entrance never happens. The wristguard can still be had by killing Korf in the mine, at 7%.",
+   "verified": [
+    "a_frost_giant_wolf_tamer 113147/113385 (spawn2 27955), Erdarf 115120 and shardwurm_broodmother 118040 (spawn2 27092) spawn",
+    "Karsin Acid 30271 drops from 12 spawned NPCs in crystal -> gem 30270: Erdarf_Restil.lua:24",
+    "30270 -> 30273 -> Giants Harness 30274: a_frost_giant_wolf_tamer.lua:35-40",
+    "30274 -> broodmother walks grid 69 (14 waypoints, all present) and attacks Relik 118065 at the last one: shardwurm_broodmother.lua:24-30, :55-60",
+    "No script exists for Korf 118066, and Relik.pl has no EVENT_SIGNAL, so signals 1 and 2 do nothing",
+    "Wristguard 30168 drops from Korf 118066, level 55: loottable 11924, probability 7; stats match the wiki. He spawns at 100% every 600 s (spawn2 27162) and can be killed"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The broodmother signals Korf (118066) and Relik (118065) to come out and then Korf to run, but neither handles a signal. Korf stays in the mine and no fleeing version with the wristguard appears, so the harness earns nothing but experience; the player has to kill the ordinary Korf until it drops. The giants' twin of this event has both scripts and a 100% drop.",
+     "cites": [
+      "content/quests/greatdivide/shardwurm_broodmother.lua:53",
+      "content/quests/greatdivide/shardwurm_broodmother.lua:60",
+      "content/quests/greatdivide/Relik.pl:10",
+      "content/quests/greatdivide/Fergul_Frostsky.lua:4",
+      "lootdrop_entries:89463/30167"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The ordinary Korf drops the wristguard at 7% without any quest. The wiki has 25% for him.",
+     "cites": [
+      "loottable_entries:11924/47693",
+      "wiki:Korf_Brokenhammer"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "#Coldain_War_Wolf (118103) never spawns and has no loot, so the choker and the Blood Wolf Harness can't be had. The wiki says this quest no longer needs them, and the script agrees.",
+     "cites": [
+      "npc_types:118103",
+      "items:30245",
+      "items:30249"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add a script for Korf: on signal 2 he appears at the mine entrance (the end of grid 69), at level 50 with the wristguard, and runs south. The point he runs to is unknown: the wiki only says south, so pick one on the map.",
+     "file": "content/quests/greatdivide/Korf_Brokenhammer.lua",
+     "new": true,
+     "code": "local fleeing = false;\n\nfunction event_spawn(e)\n\tfleeing = false;\nend\n\nfunction event_signal(e)\n\tif(e.signal == 2 and not fleeing) then\n\t\tfleeing = true;\n\t\te.self:SetLevel(50);\n\t\tif(e.self:CountItem(30168) == 0) then\n\t\t\te.self:AddItem(30168, 1); -- Coldain Military Wristguard\n\t\tend\n\t\te.self:GMMove(-3083, -6169, -332, 0);\n\t\te.self:SetRunning(true);\n\t\te.self:MoveTo(FLEE_X, FLEE_Y, FLEE_Z, 0, true); -- choose a point south of the entrance\n\t\teq.set_timer(\"escape\", 180000);\n\tend\nend\n\nfunction event_timer(e)\n\teq.stop_timer(\"escape\");\n\tif(not e.self:IsEngaged()) then\n\t\teq.signal(118040, 2);\n\t\teq.depop_with_timer();\n\tend\nend\n\nfunction event_death_complete(e)\n\tif(fleeing) then\n\t\teq.signal(118040, 2); -- broodmother leaves\n\tend\nend"
+    },
+    {
+     "text": "Let Relik come out to meet the broodmother.",
+     "file": "content/quests/greatdivide/Relik.pl",
+     "code": "sub EVENT_SIGNAL {\n  if ($signal == 1) {\n    $npc->GMMove(-3083, -6169, -332, 0); # mine entrance, end of grid 69\n  }\n}"
+    },
+    {
+     "text": "Signal Korf even when Relik is dead: move the line out of the spawn check.",
+     "file": "content/quests/greatdivide/shardwurm_broodmother.lua",
+     "code": "if(eq.get_entity_list():IsMobSpawnedByNpcTypeID(118065)) then\n\teq.attack_npc_type(118065);\nend\neq.signal(118066,2);"
+    },
+    {
+     "text": "Optional: raise the ordinary drop to the wiki's 25%.",
+     "sql": "UPDATE loottable_entries SET probability = 25 WHERE loottable_id = 11924 AND lootdrop_id = 47693;"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Toolset_Delivery",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:iceclad",
+    "CROSS_ZONE:timorous",
+    "CROSS_ZONE:felwitheb",
+    "CROSS_ZONE:felwithea"
+   ],
+   "summary": "Wenglawks can't hand out the voucher for the toolset, so the delivery can't be started. He still pays for the same receipt from Farios in Felwithe's ranger errand, so a player can still earn the pauldrons.",
+   "verified": [
+    "Wenglawks 113551, Kellek 113150 and Sojan_the_Sleepless 110066 (spawn2 27754) spawn",
+    "Voucher 25279 -> Coldain Toolset 25104: Kellek_Felhammer.lua:14",
+    "25104 -> Receipt 20474: Sojan_the_Sleepless.lua:4-7",
+    "20474 -> Engraved Bone Pauldrons 25062 and 1000 exp: Wenglawks_Kkeak.lua:40-42; stats match the wiki",
+    "25279 and 25104 have no other source in scripts or the database",
+    "Other source of 20474, at amiable: Alrik_Farsight (96032) pot 20457 -> Farios_Elianos (62018) 20458 -> Merchant_Nora (61034) 20459 -> Farios 20474; all three spawn"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wenglawks never gives the Voucher for Toolset (25279): he calls SummonCursorItem, which neither the server nor the Lua modules define. He speaks his line and the script stops. The voucher has no other source, so the steps at Kellek and Sojan can't be done.",
+     "cites": [
+      "content/quests/kael/Wenglawks_Kkeak.lua:15",
+      "items:25279",
+      "server/zone/lua_client.cpp:3961"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "His last line asks about the [package], but that word gets no answer. The script only listens for 'deliver good', so the wiki's 'I will deliver package for you' fails too.",
+     "cites": [
+      "content/quests/kael/Wenglawks_Kkeak.lua:11",
+      "content/quests/kael/Wenglawks_Kkeak.lua:12",
+      "wiki:Toolset_Delivery"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The receipt is the same item (20474) that Farios in Felwithe gives for groceries, so that one buys the pauldrons too. Nothing in this quest hints at it.",
+     "cites": [
+      "content/quests/felwitheb/Farios_Elianos.lua:14",
+      "content/quests/felwithea/Merchant_Nora.lua:6",
+      "content/quests/timorous/Alrik_Farsight.pl:17",
+      "content/quests/kael/Wenglawks_Kkeak.lua:40"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use SummonItem, which exists, for 25279.",
+     "file": "content/quests/kael/Wenglawks_Kkeak.lua",
+     "code": "e.other:SummonItem(25279); -- line 15, was SummonCursorItem"
+    },
+    {
+     "text": "Answer the offered keyword.",
+     "file": "content/quests/kael/Wenglawks_Kkeak.lua",
+     "code": "elseif(e.message:findi(\"deliver good\") or e.message:findi(\"package\")) then -- line 12"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Paladin_Kael_Armor_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:templeveeshan"
+   ],
+   "summary": "All seven armor pieces can be earned at ally, but Barlek keeps the items of anyone below ally and never raises Kromrif.",
+   "verified": [
+    "Barlek_Stonefist (113189) spawns: spawn2 28000; his primary faction is Kromzek 448, so the ally gate matches the wiki",
+    "Seven hand-ins of one armor piece (24900-24906) and three gems fit in four slots and match the wiki: Barlek_Stonefist.pl:48-108",
+    "Each armor piece drops at about 0.7% from 34 spawned NPCs in templeveeshan, for example loottable 6889: 20%, then 1 of 28 equal entries",
+    "Gems 25814, 25821, 25825, 25831, 25832, 25833 and 25838 all drop from spawned NPCs, for example in velketor",
+    "Rewards 25370-25376 match the wiki in AC, stats, resists and class",
+    "At ally, wrong items come back: Barlek_Stonefist.pl:118-121"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below ally he says he can't be trusted with such an item, but keeps what he was given. The no-drop armor piece and the gems are lost.",
+     "cites": [
+      "content/quests/kael/Barlek_Stonefist.pl:123",
+      "content/quests/kael/Barlek_Stonefist.pl:124"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "None of the seven hand-ins raises Kromrif (419), which the wiki lists.",
+     "cites": [
+      "content/quests/kael/Barlek_Stonefist.pl:51",
+      "content/quests/kael/Barlek_Stonefist.pl:61",
+      "wiki:Paladin_Kael_Armor_Quests"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Each hand-in also lowers Coldain (406) by 60, which the wiki doesn't list.",
+     "cites": [
+      "content/quests/kael/Barlek_Stonefist.pl:54",
+      "wiki:Paladin_Kael_Armor_Quests"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return the items in the last else branch.",
+     "file": "content/quests/kael/Barlek_Stonefist.pl",
+     "code": "else {\n    quest::say(\"I do not know you well enough to entrust you with such an item, yet.\");\n    plugin::return_items(\\%itemcount);\n  }"
+    },
+    {
+     "text": "Raise Kromrif in all seven hand-ins. The wiki gives no amount; 20 is what the script uses for Kromzek and King Tormax.",
+     "file": "content/quests/kael/Barlek_Stonefist.pl",
+     "code": "quest::faction(419,20); # Kromrif"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "Idol_Cycle (113442) should bring the Idol of Rallos Zek back after a zone restart, but it compares the global, which is text, with the number 1. That is never true in Lua. If the zone goes down between the Statue's and the Idol's death, there is no Idol and no Avatar of War until the Statue respawns (4 days). Fix: compare with \"1\".",
+   "cites": [
+    "content/quests/kael/Idol_Cycle.lua:8",
+    "content/quests/kael/The_Statue_of_Rallos_Zek.lua:8",
+    "server/zone/lua_general.cpp:1166"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "The Doldigun event's controller (113553) only resets when the final Doldigun escapes. If he is killed, no signal is sent, and the phrase can start the event again at once. The phrase also spawns another Doldigun each time it is said.",
+   "cites": [
+    "content/quests/kael/113553.pl:39",
+    "content/quests/kael/##Doldigun_Steinwielder.lua:11"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Doldigun_Steinwielder.pl is never loaded: the NPC is #Doldigun_Steinwielder, whose own script does the same job. It can be deleted.",
+   "cites": [
+    "content/quests/kael/Doldigun_Steinwielder.pl:1",
+    "content/quests/kael/#Doldigun_Steinwielder.lua:11"
+   ]
+  }
+ ]
+}

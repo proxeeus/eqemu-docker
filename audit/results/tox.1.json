@@ -1,0 +1,401 @@
+{
+ "zone": "tox",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:tox/#Ferik_the_Exiled",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:kerraridge"
+   ],
+   "summary": "The exile asks for his journal pages, but the pages have no source and Erfer Longclaw says nothing about them, so the fight never starts.",
+   "verified": [
+    "#Ferik_the_Exiled (npc 38203) spawns: spawn2 217709, and his keywords lead from [spy] to [journal]",
+    "He takes Pages of Ferik's Journal 600 and after 5 s spawns #Ferik_Soulstealer 38205, lines 23-43",
+    "Item 600: no loot, merchant, ground spawn, recipe, forage or script gives it",
+    "Erfer_Longclaw (npc 74024) spawns in kerraridge (spawn2 12640); his script only has a combat line and his loottable is 0",
+    "#Ferik_Soulstealer summons minions 38204 at 75, 55, 35 and 15% HP and drops Ferik's Journal 105 (loottable 87547)"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Pages of Ferik's Journal (600) can't be obtained. Ferik sends the player to Erfer Longclaw in Kerra Isle, who has no loot and no answer to [journal].",
+     "cites": [
+      "content/quests/tox/#Ferik_the_Exiled.pl:18",
+      "items:600",
+      "npc_types:74024",
+      "content/quests/kerraridge/Erfer_Longclaw.lua:1"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "quest::depop() after the hand-in switches Ferik's spawn point off until the zone shuts down, so he could be used once per zone start.",
+     "cites": [
+      "content/quests/tox/#Ferik_the_Exiled.pl:44",
+      "spawn2:217709"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki has no page for Ferik, and Erfer's page names no quest. The script is signed by an author, so it may be custom.",
+     "cites": [
+      "wiki:Erfer_Longclaw",
+      "content/quests/tox/#Ferik_the_Exiled.pl:2"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The end reward, Ferik's Journal (105), has no stats and no NPC takes it.",
+     "cites": [
+      "items:105",
+      "lootdrop_entries:87475/105"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Put the pages on Erfer Longclaw as loot. How he was meant to hand them over isn't recorded anywhere; a drop fits Ferik's text that Erfer took them from him. The 100% chance is a choice. Erfer has no loottable yet.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('74024_Erfer_Longclaw_pages'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 600, 1, 0, 100); INSERT INTO loottable (name) VALUES ('74024_Erfer_Longclaw'); SET @lt = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); UPDATE npc_types SET loottable_id = @lt WHERE id = 74024;"
+    },
+    {
+     "text": "Let Erfer answer the keyword Ferik gives. The wording is new, not from a source.",
+     "file": "content/quests/kerraridge/Erfer_Longclaw.lua",
+     "code": "function event_say(e)\n\tif e.message:findi(\"journal\") then\n\t\te.self:Say(\"Ferrrik's pages? They arrre mine now. You will not take them while I brrreathe!\");\n\tend\nend"
+    },
+    {
+     "text": "Replace lines 44-45, so that Ferik comes back after his normal respawn time.",
+     "file": "content/quests/tox/#Ferik_the_Exiled.pl",
+     "code": "quest::stoptimer(1);\nquest::depop_withtimer();"
+    }
+   ]
+  },
+  {
+   "id": "repo:tox/Fuzz_Selppa",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A Halloween trick-or-treat NPC from a later era; he isn't in the database, so nothing happens. Remove the script.",
+   "verified": [
+    "No npc_types row is called Fuzz_Selppa",
+    "Era: holiday event with task 220, and its items 84086 and 84091-84093 are above 65535"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The script can't run because its NPC doesn't exist, and this client would not see its task or items.",
+     "cites": [
+      "content/quests/tox/Fuzz_Selppa.pl:8",
+      "items:84086"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete content/quests/tox/Fuzz_Selppa.pl."
+    }
+   ]
+  },
+  {
+   "id": "repo:tox/Ilisiv_Gantrau",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "EPIC"
+   ],
+   "summary": "Later era: trades the magician's Orb of Mastery for a copy with an augment slot. The hand-in works, but the copy lacks the orb's click effect. Remove it.",
+   "verified": [
+    "Ilisiv_Gantrau (npc 38079) spawns: spawn2 7595",
+    "Orb of Mastery 28034 -> Ornate Orb of Mastery 55273, Ilisiv_Gantrau.pl:12-15",
+    "28034 comes from spell 1944 Summon Orb (MAG 46) and clicks Manifest Elements 1936",
+    "55273 has the same stats, augslot1type 4 and no clickeffect",
+    "Era: her text is only about augmentation stones"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "A magician who accepts swaps the orb that summons the epic pet (click 1936) for one without any click effect. The orb can be summoned again with spell 1944.",
+     "cites": [
+      "content/quests/tox/Ilisiv_Gantrau.pl:15",
+      "items:55273",
+      "items:28034",
+      "spells_new:1944"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove her spawn point (group 37261 holds only her) and delete content/quests/tox/Ilisiv_Gantrau.pl.",
+     "sql": "DELETE FROM spawn2 WHERE id = 7595; DELETE FROM spawnentry WHERE spawngroupID = 37261 AND npcID = 38079;"
+    }
+   ]
+  },
+  {
+   "id": "repo:tox/Lanivon_Baxer",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "WIKI_GAP",
+    "CROSS_ZONE:firiona",
+    "CROSS_ZONE:dalnir",
+    "CROSS_ZONE:kaesora",
+    "CROSS_ZONE:citymist",
+    "CROSS_ZONE:dreadlands"
+   ],
+   "summary": "Last step of Al'Kabor's Research (Ring of the Messenger). The whole chain works; the wiki has no quest page for it and calls it non-classic.",
+   "verified": [
+    "Lanivon_Baxer (npc 38064) spawns: spawn2 7575, at the wiki's location",
+    "Packaged Research Notes 6069 -> Ring of the Messenger 1573 and 85000 exp, Lanivon_Baxer.pl:11-14; other items come back",
+    "6069 comes from Noilgin_Mindtune (npc 84162, spawn2 19054) for 6067, firiona/Noilgin_Mindtune.pl:11-13; his text names Lanivon Baxer",
+    "6067 is made by recipe 8675 in container 17088 from 6061-6066",
+    "Notes 6061-6066 drop from NPCs that spawn in dalnir, kaesora, citymist and dreadlands"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki's item page calls Al'Kabor's Research a non-classic quest of Firiona Vie, without a date, which is why the confidence is MED. All its zones and items fit the client.",
+     "cites": [
+      "wiki:Research_Notes_-_Part_1",
+      "wiki:Lanivon_Baxer",
+      "items:6069"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:tox/Marta_Stalwart",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't in the database. Remove the script.",
+   "verified": [
+    "No npc_types row is called Marta_Stalwart",
+    "Era: holiday event with tasks 218 and 219, and its items 80038 and 80044 are above 65535",
+    "The script itself asks for a client newer than Titanium, Marta_Stalwart.pl:64"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The script can't run because its NPC doesn't exist, and this client would not see its tasks or items. The pie throwers of the same event are missing too.",
+     "cites": [
+      "content/quests/tox/Marta_Stalwart.pl:49",
+      "items:80038",
+      "content/quests/tox/a_pie_flinger.pl:1"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete Marta_Stalwart.pl, a_pie_flinger.pl, a_pie_hurler.pl and a_pie_thrower.pl in content/quests/tox."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Mining_Caps",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "A cap can be handed to the pet or the skeletons for a reward, but no experience is given, and Talrigar Eklorin, who explains the quest and takes two caps, doesn't exist.",
+   "verified": [
+    "Useless Cloth Cap 13894 drops from a_kobold_scout (npc 38035) in tox, about 14%",
+    "a_skeleton (npc 38212) spawns twice by the Paineel entrance: spawn2 224166 and 224167",
+    "abandoned_heretic_pet (npc 38018, 38139) spawns there and walks grid 36: spawn2 7356",
+    "Skeleton: 13894 -> one of 9304, 12195, 13073, 13074, a_skeleton.pl:2-4",
+    "Pet: 13894 -> one of 10015, 10016, 10017, 10018, abandoned_heretic_pet.pl:2-4",
+    "The pet's faction (17121) doesn't attack players, so any character can use it",
+    "Wrong items come back from both"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Talrigar Eklorin is missing: no NPC row, no spawn, no script. His branch (2 caps for an item, experience and Heretics faction) can't be done, and he is the only one who tells the player about the caps.",
+     "cites": [
+      "npc_types:38215 absent",
+      "wiki:Mining_Caps",
+      "wiki:Talrigar_Eklorin"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Neither hand-in gives experience. The wiki says each does, about 10% of a level at level 3.",
+     "cites": [
+      "content/quests/tox/a_skeleton.pl:4",
+      "content/quests/tox/abandoned_heretic_pet.pl:4",
+      "wiki:Mining_Caps"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The hails and the overheard talk between the pet and the skeletons about the mining caps are missing.",
+     "cites": [
+      "content/quests/tox/a_skeleton.pl:1",
+      "content/quests/tox/abandoned_heretic_pet.pl:1",
+      "wiki:Mining_Caps"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Both skeletons give bone items; on the wiki the left one gives a gem. The pet's gems also differ: Malachite, Lapis Lazuli, Turquoise and Hematite here; the wiki also lists Carnelian, Amber, Jade, Jasper, Onyx and Emerald.",
+     "cites": [
+      "content/quests/tox/a_skeleton.pl:4",
+      "content/quests/tox/abandoned_heretic_pet.pl:4",
+      "wiki:Mining_Caps"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Fractured Femur given is 12195 (DMG 5, no flags). The wiki's page for the reward describes 12373 (magic, lore, no drop, DMG 4).",
+     "cites": [
+      "content/quests/tox/a_skeleton.pl:4",
+      "items:12195",
+      "items:12373",
+      "wiki:Fractured_Femur"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create Talrigar: copy npc_types row 75011 (Azzar_Habbib, Erudite Necromancer) to id 38215 with name 'Talrigar_Eklorin', level 34, hp 1600, maxdmg 80 (from the wiki), loottable_id 0 and npc_faction_id 1721, whose hits are the ones on the wiki. Then spawn him. The wiki only says that he wanders near the Paineel entrance and the wizard spire; the point below is on the pet's path (grid 36), and a path of his own has to be chosen in game.",
+     "sql": "INSERT INTO spawngroup (name) VALUES ('tox_Talrigar_Eklorin'); SET @sg = LAST_INSERT_ID(); INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (@sg, 38215, 100); INSERT INTO spawn2 (spawngroupID, zone, version, x, y, z, heading, respawntime, variance, pathgrid) VALUES (@sg, 'tox', 0, -289, -2334, -46, 0, 600, 0, 0);"
+    },
+    {
+     "text": "Add his script; the dialogue is from the wiki. The item he gives is unknown: the wiki only guesses at a low-level necromancer spell, so choose a level 1-4 necromancer scroll from the items table. The wiki gives no faction amounts; 10 is what paineel/Noclin_Saah.pl uses for the same factions.",
+     "file": "content/quests/tox/Talrigar_Eklorin.pl",
+     "new": true,
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::say(\"This is no place for adventures of any sort. You had best leave before your bones join in on my private task. Heed my words, unless of course you are a [practitioner of the black arts].\");\n  }\n  elsif ($text=~/practitioner of the black arts/i) {\n    quest::say(\"So you are a fellow necromancer? You have chosen the most powerful circle of magic. You are wise. I seek to employ a young necromancer to [seek out two mining caps].\");\n  }\n  elsif ($text=~/seek out/i) {\n    quest::say(\"Somewhere within this forest are two Mining Caps. They are nothing more than cloth caps which I used to fake my summoned pet's working within the cave nearby. They were stolen by a couple of kobold scouts. Return these caps to me and I shall reward thee. Maybe even with knowledge of Necromancy.\");\n  }\n}\n\nsub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 13894 => 2)) {\n    quest::say(\"Good work. I can now silence the continual whining of my skeletons. Here young apprentice, your reward. Ask for nothing more.\");\n    # quest::summonitem(...) : reward unknown, see the text of this fix\n    quest::faction(265,10);   # Heretics\n    quest::faction(266,-10);  # High Council of Erudin\n    quest::faction(231,-10);  # Craftkeepers\n    quest::faction(233,-10);  # Crimson Hands\n    quest::faction(254,-10);  # Gate Callers\n    quest::exp(3800);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    },
+    {
+     "text": "Give experience after line 4. 10% of level 3 is 1900 points, and Character:ExpMultiplier is 0.5, so 3800.",
+     "file": "content/quests/tox/a_skeleton.pl",
+     "code": "    quest::exp(3800);"
+    },
+    {
+     "text": "The same after line 4 of the pet's script.",
+     "file": "content/quests/tox/abandoned_heretic_pet.pl",
+     "code": "          quest::exp(3800);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Whispers_from_the_Crypt",
+   "status": "WIKI_ONLY_UNVERIFIED",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "A P99 game master event of Halloween 2025; nothing of it exists here, and it doesn't belong on a 2001 server.",
+   "verified": [
+    "The wiki dates it to 29 October - 12 November 2025 and marks it as no longer available",
+    "The wiki pages of the chronicler and the Corrupted Body Part call it a GM event",
+    "No NPC called aged chronicler or cryptkeeper, and no item called Corrupted Body Part or 'of the Mourner', is in the database"
+   ],
+   "issues": [],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "An invisible NPC at the wall far north of the Kerra Isle entrance teleports any player within 15 units of (2510, 2054) to tutorialb, a zone this client has no files for. It has two spawn points, and a guard's dialogue sends players there. Remove spawn2 217740 and 223834.",
+   "cites": [
+    "content/quests/tox/38210.pl:14",
+    "spawn2:217740",
+    "spawn2:223834",
+    "content/quests/tox/#Taruun_Guardian_Thurad.pl:12"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "A second invisible NPC teleports any player within 15 units of (2540, -933) to Hollowshade Moor, a Luclin zone. The Trilogy client folder has no hollowshade files. Remove spawn2 217914.",
+   "cites": [
+    "content/quests/tox/38207.pl:14",
+    "spawn2:217914",
+    "zone:166",
+    "content/quests/tox/#Taruun_Guardian_Jaamil.pl:13"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "The Taruun guardians Jaamil and Thurad talk about Shar Vahl, Hollowshade and Gloomingdeep, which are content after this client. Remove them together with the two teleporters.",
+   "cites": [
+    "npc_types:38200",
+    "npc_types:38201",
+    "spawn2:45784",
+    "spawn2:45785"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "A Mystic Voice announces the portal to Luclin, which is content after this client. It sets the global nexus_tox, which no script reads, and signals NPC 38051, which doesn't exist. Remove it and Odus_Spires.pl, whose NPC doesn't exist either.",
+   "cites": [
+    "content/quests/tox/A_Mystic_Voice.pl:29",
+    "content/quests/tox/A_Mystic_Voice.pl:31",
+    "npc_types:38051 absent",
+    "content/quests/tox/Odus_Spires.pl:1"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "Spawn group 37176 picks the missing NPC 38051 half of the time, so the point stays empty for a cycle.",
+   "cites": [
+    "spawnentry:37176/38051",
+    "npc_types:38051 absent"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Dovon Traical offers a trip to Shadowrest, which this client has no files for. He is mute, because his script first calls a function that doesn't exist; that also keeps players from being sent there. Remove him.",
+   "cites": [
+    "content/quests/tox/Dovon_Traical.pl:10",
+    "content/quests/tox/Dovon_Traical.pl:13",
+    "spawn2:7594"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Assistant T`os announces an event on every hail and tries to spawn NPC 38173, which doesn't exist. No script sets the global tsoma he checks.",
+   "cites": [
+    "content/quests/tox/Assistant_T-os.pl:4",
+    "content/quests/tox/Assistant_T-os.pl:6",
+    "npc_types:38173 absent"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Fittorin Bladespur has no combat and death lines: the script is named after Fittorn_Bladespur (npc 38151, never spawns), while npc 38059, who spawns, is called Fittorin_Bladespur. Rename the file.",
+   "cites": [
+    "content/quests/tox/Fittorn_Bladespur.pl:1",
+    "npc_types:38059",
+    "spawn2:7566"
+   ]
+  }
+ ]
+}

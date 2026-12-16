@@ -1,0 +1,240 @@
+{"zone": "paineel", "part": 1,
+ "quests": [
+  {"id": "wiki:Tunic_of_Ridossan_Quest", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:qcat", "CROSS_ZONE:freportw", "CROSS_ZONE:najena", "CROSS_ZONE:runnyeye", "CROSS_ZONE:feerrott", "CROSS_ZONE:warrens"],
+   "summary": "Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin, Lyris, the jar recipe, the river sludge and the kobold water supply do nothing, so the tunic can't be had.",
+   "verified": [
+    "Royal_Guard_Sheltuin (npc 75073) and Lyris_Moonbane (npc 45090) spawn: spawn2 22466 and 1152",
+    "Driana_Poxsbourne (npc 9013) spawns: spawn2 13509; 3x 1797 -> 1793, freportw/Driana_Poxsbourne.lua:15",
+    "Reagent pouch 1797 drops from najena magicians (18.7%); Vile Substance 1794 drops from goblin_janitor (npc 11044, 22%) in runnyeye",
+    "Items 1792, 17060, 1796, 1795, 1799, 1892 and 1765 exist, but only 1892 is in any script (oggok/Marda.pl:29, from an unobtainable note)",
+    "river_source (npc 101136) stands in warrens at x -532, y 357, the wiki's spot (355, -535), spawn2 26148"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Sheltuin offers an [important task] after the leggings, but has no reply to it, never gives the Heavy Locked Chest 1792 and doesn't take the Empty Jar 1892 for the tunic 1765.", "cites": ["content/quests/paineel/Royal_Guard_Sheltuin.pl:37", "content/quests/paineel/Royal_Guard_Sheltuin.pl:41", "items:1765"]},
+    {"category": "Script", "severity": "blocks", "text": "Lyris Moonbane only handles the newbie note 18721. No dialogue, and no hand-in for the chest 1792 or the Sealed Jar 1795.", "cites": ["content/quests/qcat/Lyris_Moonbane.pl:2", "content/quests/qcat/Lyris_Moonbane.pl:14"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "No recipe uses the Thick Glass Jar 17060, so the Sealed Jar 1795 can't be made.", "cites": ["items:17060", "items:1795", "wiki:Tunic_of_Ridossan_Quest"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Green river sludge 1796 has no source. The wiki has it as a ground spawn in the feerrott river; the zone has no ground spawns at all.", "cites": ["items:1796", "wiki:Green_river_sludge"]},
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "river_source, the water supply that takes the Harbinger 1799, is set untargetable and has no script.", "cites": ["npc_types:101136", "spawn2:26148"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The wiki calls it a follow-up to Cold Iron, and its leggings can't be had either: the Sealed Letter 18174 has no source.", "cites": ["content/quests/paineel/Royal_Guard_Sheltuin.pl:35", "items:18174"]}],
+   "fixes": [
+    {"text": "Sheltuin: add the replies to EVENT_SAY and the jar hand-in before return_items. Dialogue is on the wiki page. Faction and exp sizes are not on the wiki; the values below follow Davorre Bloodthorn's script.", "file": "content/quests/paineel/Royal_Guard_Sheltuin.pl",
+     "code": "# EVENT_SAY\nif($text=~/important task/i) { quest::say(\"According to the evidence we've uncovered, it appears the kobolds are nothing but pawns to harass us. We'll take their pawn with one of our knights. Will you [be the knight], $name?\"); }\nif($text=~/be the knight/i) { quest::say(\"Then you will deliver this chest for us. Take it to Lyris Moonbane below the human city of Qeynos, and follow her instructions.\"); quest::summonitem(1792); }\n# EVENT_ITEM\nif(plugin::check_handin(\\%itemcount, 1892 => 1)) { #Empty Jar\n  quest::say(\"Well done, $name! The Tunic of the crusader Ridossan is now yours.\");\n  quest::summonitem(1765);\n  quest::faction(265,5); quest::faction(242,-5); quest::faction(254,-5); quest::faction(231,-5); quest::faction(233,-5);\n  quest::exp(6000);\n}"},
+    {"text": "Lyris: add dialogue and the two hand-ins. Full text is on the wiki page.", "file": "content/quests/qcat/Lyris_Moonbane.pl",
+     "code": "sub EVENT_SAY {\n  if($text=~/assignment/i) { quest::say(\"In that jar you must combine 4 substances. You'll need two portions of a [goblin source], one portion of [Green river sludge], and one [portion of an experimental nature]. Bring the mixture back to me.\"); }\n  if($text=~/goblin source/i) { quest::say(\"The goblins of Antonica are known for their filthy habits. Find the workers who maintain the sewers of their citadel in the Serpent Spine, and find the substance.\"); }\n  if($text=~/sludge/i) { quest::say(\"It rests at the very bottom of the river Greenblood, near the ogre city of Oggok.\"); }\n  if($text=~/experimental nature/i) { quest::say(\"Our agent Driana Poxsbourne is under Freeport, in the sewers. Tell her that Lyris Moonbane sent you. Obey her.\"); }\n  if($text=~/deliver/i) { quest::say(\"Find the source of the kobold water supply and pour the substance into it. Then take the empty jar to your master for your reward.\"); }\n}\n# in EVENT_ITEM, before return_items\nif(plugin::check_handin(\\%itemcount, 1792 => 1)) { quest::say(\"Are you ready for your first [assignment], Erudite?\"); quest::summonitem(17060); quest::exp(1000); }\nif(plugin::check_handin(\\%itemcount, 1795 => 1)) { quest::say(\"This is the Harbinger of Bertoxxulous. You must then [deliver] the substance.\"); quest::summonitem(1799); }"},
+    {"text": "Add the jar recipe: 2 Vile Substance, 1 sludge and 1 putrid substance in the jar 17060.",
+     "sql": "INSERT INTO tradeskill_recipe (name, tradeskill, skillneeded, trivial, nofail, replace_container, notes, enabled) VALUES ('Sealed Jar', 75, 0, 0, 1, 1, 'Lyris_Moonbane (qcat)', 1); SET @r = LAST_INSERT_ID(); INSERT INTO tradeskill_recipe_entries (recipe_id, item_id, successcount, failcount, componentcount, salvagecount, iscontainer) VALUES (@r, 17060, 0, 0, 0, 0, 1), (@r, 1794, 0, 0, 2, 0, 0), (@r, 1796, 0, 0, 1, 0, 0), (@r, 1793, 0, 0, 1, 0, 0), (@r, 1795, 1, 0, 0, 0, 0);"},
+    {"text": "Add the sludge as a ground spawn at the wiki's loc (+135, +705), so x 705, y 135. The height is unknown: -40 is a guess from spawns next to the river (z -30 to -38). Read the river bed with /loc before using it.",
+     "sql": "INSERT INTO ground_spawns (zoneid, version, max_x, max_y, max_z, min_x, min_y, heading, name, item, max_allowed, comment, respawn_timer, fix_z) VALUES (47, 0, 705, 135, -40, 705, 135, 0, 'IT63_ACTORDEF', 1796, 1, 'Green river sludge', 300, 1);"},
+    {"text": "Make the water supply targetable.", "sql": "UPDATE npc_types SET untargetable = 0 WHERE id = 101136;"},
+    {"text": "Let the water supply take the Harbinger. The amount of exp is not on the wiki.", "file": "content/quests/warrens/river_source.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 1799 => 1)) { #Harbinger of Bertoxxulous\n    quest::summonitem(1892); #Empty Jar\n    quest::exp(1000);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "wiki:Become_PvP_(Paineel)", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The Priest of Discord gives the tome on request and turns the player PvP when it is returned.",
+   "verified": [
+    "Priest_of_Discord (npc 75160) spawns at the wiki's spot: spawn2 45640; he uses global/Priest_of_Discord.lua",
+    "'tome' -> 'read' gives 18700, global/Priest_of_Discord.lua:50 and 54",
+    "18700 -> SetPVP(true), line 66; Lua method registered at server/zone/lua_client.cpp:3926",
+    "SetPVP sends the PvP appearance, which the Trilogy client code translates (trilogy_client.cpp:1039)",
+    "Wrong items come back, line 84"],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from a later expansion. 'wish' only refuses.", "cites": ["content/quests/global/Priest_of_Discord.lua:41", "content/quests/global/Priest_of_Discord.lua:56"]},
+    {"category": "Script", "severity": "cosmetic", "text": "The Bloodfields hand-in is later-era too: its items have ids above 65535 and nothing that spawns drops them.", "cites": ["content/quests/global/Priest_of_Discord.lua:70", "items:77765"]}],
+   "fixes": []},
+
+  {"id": "wiki:The_Summoning_of_Terror", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:gukbottom", "CROSS_ZONE:rathemtn", "CROSS_ZONE:beholder", "CROSS_ZONE:najena"],
+   "summary": "The Eye of Urd has no source, Miadera takes the four items and gives nothing, and the Avatar of Terror never appears.",
+   "verified": [
+    "Miadera_Shadowfyre (npc 75070) spawns: spawn2 22463; dialogue matches the wiki",
+    "Basalt Drake Scales 19032 drop in rathemtn (npc 50192), Lens 14110 from #Lord_Soptyvr (npc 16031, 22%), Hair 14109 from The_Widowmistress (npc 44103, 44%)",
+    "Eye of Urd 10523 is in no lootdrop; the urd ghoul wizards (npc 66010, 66015, 66087) use loottable 3580",
+    "Mundane Mask 14106 and Terror Forged Mask 14108 exist and match the wiki",
+    "Avatar_of_Terror (npc 48421) has no spawn point and no script spawns it"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Eye of Urd 10523 has no source. On the wiki an urd ghoul wizard in Lower Guk drops it.", "cites": ["items:10523", "loottable_entries:3580/14319", "wiki:Eye_of_Urd"]},
+    {"category": "Script", "severity": "blocks", "text": "Miadera takes the four items, but the lines for the Mundane Mask and the avatar are commented out. There is no faction or exp either.", "cites": ["content/quests/paineel/Miadera_Shadowfyre.pl:22", "content/quests/paineel/Miadera_Shadowfyre.pl:23"]},
+    {"category": "Script", "severity": "blocks", "text": "The avatar's script can't work: its file name starts with # while the NPC is Avatar_of_Terror, it asks for item 0, and '$timer=' assigns instead of compares, so it would leave after 5 seconds.", "cites": ["content/quests/paineel/#Avatar_of_Terror.pl:16", "content/quests/paineel/#Avatar_of_Terror.pl:32", "npc_types:48421"]},
+    {"category": "Script", "severity": "degrades", "text": "Wrong items are lost: plugin::returnitems doesn't exist.", "cites": ["content/quests/paineel/Miadera_Shadowfyre.pl:27", "content/quests/paineel/#Avatar_of_Terror.pl:27"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires amiable or better; the script has no check.", "cites": ["content/quests/paineel/Miadera_Shadowfyre.pl:19", "wiki:The_Summoning_of_Terror"]}],
+   "fixes": [
+    {"text": "Let the urd ghoul wizards drop the eye. The wiki only says 'not a common drop'; 10% is a choice, not a known value. Loottable 3580 is also used by npcs 66089 and 66112.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('urd_ghoul_wizard_eye_of_urd'); SET @d = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 10523, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (3580, @d, 1, 1, 1, 10);"},
+    {"text": "Replace Miadera's EVENT_ITEM. Faction and exp sizes are those of the Dread quest's avatar_of_dread.lua. The avatar's place is the one Nivold_Predd.lua uses for Dread; the wiki only says 'the next room, east', so check it in game.", "file": "content/quests/paineel/Miadera_Shadowfyre.pl",
+     "code": "sub EVENT_ITEM {\n  if($faction <= 4 && plugin::check_handin(\\%itemcount, 10523 => 1, 19032 => 1, 14110 => 1, 14109 => 1)) {\n    quest::say(\"Yes! Can you feel the terror in the air, prickling your flesh, and standing your hair on end? The chanters have summoned the avatar of Terror! Quickly take this mundane mask to him and he shall forge it into a valuable symbol to be worn by loyal apostles of Terror!\");\n    quest::summonitem(14106); #Mundane Mask\n    quest::faction(265,50); quest::faction(242,-50); quest::faction(254,-50); quest::faction(231,-50); quest::faction(233,-50);\n    quest::exp(1000);\n    quest::unique_spawn(48421,0,0,474,1230,-37,256); #Avatar of Terror\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "New script for npc 48421 under its real name; delete #Avatar_of_Terror.pl.", "file": "content/quests/paineel/Avatar_of_Terror.pl", "new": true,
+     "code": "sub EVENT_SPAWN {\n  quest::shout(\"Grrrraaaarrrrg! The stench of fear permeates the walls of this city! I will forge one item for the faithful of our Lord Cazic-Thule! Make haste! My time here is short!\");\n  quest::settimer(\"TerrorDepop\", 170);\n}\nsub EVENT_SAY {\n  if($text=~/hail/i) { quest::say(\"I haven't much time mortal. Do you bring Terror?\"); }\n}\nsub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 14106 => 1)) { #Mundane Mask\n    quest::say(\"I grant you a mask crafted with my own essence! Wear it in honor of your devotion to our Lord Cazic Thule!\");\n    quest::summonitem(14108); #Terror Forged Mask\n    quest::faction(265,50); quest::faction(242,-50); quest::faction(254,-50); quest::faction(231,-50); quest::faction(233,-50);\n    quest::exp(10000);\n    quest::depop();\n    return;\n  }\n  plugin::return_items(\\%itemcount);\n}\nsub EVENT_TIMER {\n  if($timer eq \"TerrorDepop\") { quest::stoptimer(\"TerrorDepop\"); quest::depop(); }\n}"}]},
+
+  {"id": "wiki:Cat_Courier", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:kerraridge"],
+   "summary": "Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist, so Karran's Head can't be had.",
+   "verified": [
+    "Antus_Shelbra (npc 75089) spawns: spawn2 22482",
+    "'experienced heretic' gives the bag 9968, paineel/Antus_Shelbra.pl:8",
+    "Karran's Head 9967 -> 1pp 6gp 4sp 5cp, exp and the wiki's five factions, lines 24-32",
+    "No npc_types row or script for Kirran Mirrah; 9967 is in no lootdrop",
+    "The wiki's spot (389, -652) and placeholder (a kerran awrat) match spawn2 12616, spawngroup 73026, in kerraridge"],
+   "issues": [
+    {"category": "NPC/Spawn", "severity": "blocks", "text": "Kirran Mirrah is not in the database: nobody takes the bag 9968 and nothing gives Karran's Head 9967.", "cites": ["items:9967", "spawn2:12616", "wiki:Kirran_Mirrah"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Coin differs: the wiki pays 2pp 8sp 2cp.", "cites": ["content/quests/paineel/Antus_Shelbra.pl:31", "wiki:Cat_Courier"]}],
+   "fixes": [
+    {"text": "Create Kirran (level, class, hp and max hit from the wiki, the rest copied from a_kerran_awrat 74008) and let him share the awrat's spot. The awrats are a choice of equal chance; the wiki gives no rate. Id 74557 is free.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Kirran_Mirrah_head'); SET @d = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@d, 9967, 1, 0, 100); INSERT INTO loottable (name) VALUES ('Kirran_Mirrah'); SET @t = LAST_INSERT_ID(); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@t, @d, 1, 1, 1, 100); INSERT INTO npc_types (id, name, level, race, class, bodytype, hp, gender, texture, size, hp_regen_rate, mana_regen_rate, loottable_id, npc_spells_id, npc_faction_id, mindmg, maxdmg, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, AC, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA) SELECT 74557, 'Kirran_Mirrah', 15, race, 12, bodytype, 759, 0, texture, size, hp_regen_rate, mana_regen_rate, @t, npc_spells_id, npc_faction_id, 1, 50, attack_count, special_abilities, aggroradius, prim_melee_type, sec_melee_type, ranged_type, runspeed, MR, CR, DR, FR, PR, 46, attack_delay, STR, STA, DEX, AGI, _INT, WIS, CHA FROM npc_types WHERE id = 74008; INSERT INTO spawnentry (spawngroupID, npcID, chance) VALUES (73026, 74557, 50);"},
+    {"text": "He takes the bag and attacks; the head is his loot. The wiki log reads as if he hands it over, its item page says he drops it.", "file": "content/quests/kerraridge/Kirran_Mirrah.pl", "new": true,
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 9968 => 1)) { #Smelly Sealed Bag\n    quest::say(\"Ahhhhhhhh! I can't believe that you ---- ahhhhhhhh! Die you, you, you evil evil heretic!\");\n    quest::attack($name);\n  }\n  plugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "wiki:The_Fisherman", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:tox"],
+   "summary": "Works up to the staff, but the hand-in gives no exp or coin, and the kill costs more Heretics faction than the hand-in gives back.",
+   "verified": [
+    "Antus_Shelbra (npc 75089) spawns: spawn2 22482; 'much to learn' gives the task, paineel/Antus_Shelbra.pl:5",
+    "#Aglthin_Dasmore (npc 38038) spawns in tox: spawn2 7461; the pole 9969 drops 100%",
+    "9969 -> staff 13697 and the wiki's five factions, lines 15-22",
+    "Staff 13697 matches the wiki; wrong items come back, line 34"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives no experience and no coin. The wiki has both (4 gold, 9 copper).", "cites": ["content/quests/paineel/Antus_Shelbra.pl:15", "wiki:The_Fisherman"]},
+    {"category": "Faction", "severity": "degrades", "text": "Killing Aglthin costs 30 Heretics and the hand-in gives 10, so a heretic ends 20 lower. The wiki says the kill changes no faction.", "cites": ["npc_faction_entries:17662/265", "content/quests/paineel/Antus_Shelbra.pl:18", "wiki:The_Fisherman"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Aglthin stands at loc 473, -461; the wiki has 370, -1670.", "cites": ["spawn2:7461", "wiki:The_Fisherman"]}],
+   "fixes": [
+    {"text": "Add exp and the wiki's coin to the pole hand-in. The amount of exp is not on the wiki; 1000 is what Antus gives for the other task.", "file": "content/quests/paineel/Antus_Shelbra.pl", "code": "    quest::givecash(9,0,4,0);\n    quest::exp(1000);"},
+    {"text": "Remove the faction hits of the kill. Only npc 38038 uses npc_faction 17662.", "sql": "DELETE FROM npc_faction_entries WHERE npc_faction_id = 17662;"}]},
+
+  {"id": "wiki:Cazic_Thule_Symbol_Quests", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["CROSS_ZONE:tox", "CROSS_ZONE:kerraridge", "CROSS_ZONE:everfrost"],
+   "summary": "The four livers give no symbol. The Initiate symbol is tied to the Summoning of Fright items, one of which has no source, so the Disciple symbol can't be had either.",
+   "verified": [
+    "Sern_Adolia (npc 75072) and Atdehim_Sqonci (npc 75019) spawn: spawn2 22465 and 22411",
+    "Infected Rat Livers 13270 drop from an_undead_rat (npc 75119) and from infected rats in tox",
+    "4x 13270 -> exp and faction only, paineel/Sern_Adolia.pl:54",
+    "1437 only comes from line 63, for 13074, 16990, 14102 and 14103; nothing gives 14103",
+    "13716, 16989, 1437, 7005 -> Disciple Symbol 1438, paineel/Atdehim_Sqonci.pl:17; the doll, ichor and fang drop",
+    "Symbols 1437 and 1438 match the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Initiate: the livers give no symbol and no coin. The symbol 1437 is the reward for the Fright items instead, and the Vial of Tunare's Breath 14103 among them has no source.", "cites": ["content/quests/paineel/Sern_Adolia.pl:54", "content/quests/paineel/Sern_Adolia.pl:65", "items:14103"]},
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Disciple: Atdehim needs the Initiate Symbol 1437, which can't be obtained.", "cites": ["content/quests/paineel/Atdehim_Sqonci.pl:17", "items:1437"]},
+    {"category": "Script", "severity": "degrades", "text": "Sern offers [seek the knowledge] but only reacts to 'I seek knowledge', so the natural 'I seek the knowledge' gets no answer.", "cites": ["content/quests/paineel/Sern_Adolia.pl:15", "content/quests/paineel/Sern_Adolia.pl:17"]},
+    {"category": "Faction", "severity": "degrades", "text": "Atdehim's hand-in changes no faction. The wiki has Heretics better and the four Erudin guilds worse.", "cites": ["content/quests/paineel/Atdehim_Sqonci.pl:17", "wiki:Cazic_Thule_Symbol_Quests"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires indifferent or better; neither script checks.", "cites": ["content/quests/paineel/Sern_Adolia.pl:54", "content/quests/paineel/Atdehim_Sqonci.pl:17"]}],
+   "fixes": [
+    {"text": "Give the symbol and the wiki's coin for the livers, with the faction check, and accept the offered words. Remove summonitem(1437) from line 65; what the Fright items should give belongs to wiki:The_Summoning_of_Fright (a Mundane Helm).", "file": "content/quests/paineel/Sern_Adolia.pl",
+     "code": "if($text=~/seek (the )?knowledge/i) {\n...\nelsif ($faction <= 5 && plugin::check_handin(\\%itemcount, 13270 => 4)) {\n  quest::say(\"Well done, go now and continue your contemplations of fear. Keep up with your [duties] and you will soon be reaping the rewards granted by our Lord Cazic-Thule!!\");\n  quest::summonitem(1437); #Initiate Symbol of Cazic Thule\n  quest::givecash(8,5,0,0);\n  quest::exp(200);\n  quest::faction(265,10); quest::faction(231,-30); quest::faction(233,-30); quest::faction(242,-30); quest::faction(254,-30);\n}"},
+    {"text": "Atdehim: add the check and the faction changes. The sizes are not on the wiki; these are Sern's.", "file": "content/quests/paineel/Atdehim_Sqonci.pl",
+     "code": "if($faction <= 5 && plugin::check_handin(\\%itemcount, 13716 => 1, 16989 => 1, 1437 => 1, 7005 => 1)) {\n  quest::say(\"Excellent work, $name. You are well on your way to proving yourself worthy to serve Cazic Thule.\");\n  quest::summonitem(1438);\n  quest::faction(265,10); quest::faction(231,-30); quest::faction(233,-30); quest::faction(242,-30); quest::faction(254,-30);\n  quest::exp(2000);\n}"}]},
+
+  {"id": "wiki:Neonate_Cowardice", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "Works from the note to the sealed bag and its reward; only Auhrik's last line is wrong.",
+   "verified": [
+    "Davorre_Bloodthorn (npc 75110) and Auhrik_Siet`ka (npc 75090) spawn: spawn2 22503 and 22483",
+    "'neonate' -> 'make use of my pathetic cowardice' gives the note 14041, paineel/Davorre_Bloodthorn.pl:7-12",
+    "14041 -> [understand common] -> bag 17802, paineel/Auhrik_Siet-ka.pl:10 and 4",
+    "Recipe 9878 makes 12993 in 17802 from 13068, 13088, 13072 and 10307, and all four drop",
+    "12993 -> exp and coin, line 13; wrong items come back, line 23"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "For the sealed bag Auhrik says Davorre's 'My revenge has been satisfied' line. The wiki has 'Well, that wasn't so hard, was it?'.", "cites": ["content/quests/paineel/Auhrik_Siet-ka.pl:14", "wiki:Neonate_Cowardice"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Pays 3 silver 5 copper and changes five factions; the wiki has 8 copper and no faction.", "cites": ["content/quests/paineel/Auhrik_Siet-ka.pl:16", "wiki:Neonate_Cowardice"]}],
+   "fixes": [
+    {"text": "Use Auhrik's own line.", "file": "content/quests/paineel/Auhrik_Siet-ka.pl", "code": "quest::say(\"Well, that wasn't so hard, was it? I suppose I must now thank you for your services. Now, leave me to my studies. I would tell you what I needed the items for, but that would just cloud your fragile little mind. Off with thee!\");"}]},
+
+  {"id": "wiki:Azzar's_Dreadful_Hat,_Part_2", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:warrens"],
+   "summary": "The pelt, gold thread and imbued amber give the Dreadful Cap, but without faction or exp, and wrong or incomplete hand-ins are lost.",
+   "verified": [
+    "Azzar_Habbib (npc 75011) spawns: spawn2 22404",
+    "Bear Paw's Pelt 19076 drops from The_Mighty_Bear_Paw (npc 101111, 44%) in warrens, spawn2 24870",
+    "Gold Thread 12096 is sold by Pardas_Nalue in paineel (merchantlist 500988 slot 13); Imbued Amber 22502 comes from spell 1885 (cleric and shaman 29)",
+    "19076, 12096, 22502 -> 1529, paineel/Azzar_Habbib.pl:37",
+    "Dreadful Cap 1529 matches the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "There is no return_items. If one of the three items is missing or wrong, he keeps the rest, including the no-drop pelt.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:37", "content/quests/paineel/Azzar_Habbib.pl:44"]},
+    {"category": "Faction", "severity": "degrades", "text": "The cap hand-in gives no faction and no experience. The wiki has Heretics better, the four Erudin guilds worse, and experience.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:39", "wiki:Azzar's_Dreadful_Hat,_Part_2"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires indifferent or better; the script has no check.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:37"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The hand-in text is made up. The wiki has 'Here is your dreadful cap as I have promised.'", "cites": ["content/quests/paineel/Azzar_Habbib.pl:38"]},
+    {"category": "Script", "severity": "cosmetic", "text": "He offers [other tasks], but only 'what other tasks' gets the answer.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:14", "content/quests/paineel/Azzar_Habbib.pl:27"]}],
+   "fixes": [
+    {"text": "Replace lines 37-44. Faction sizes are those of his first quest; the amount of exp is not on the wiki. Match /other tasks/i in EVENT_SAY.", "file": "content/quests/paineel/Azzar_Habbib.pl",
+     "code": "elsif($faction <= 5 && plugin::check_handin(\\%itemcount, 19076 => 1, 12096 => 1, 22502 => 1)) {\n  quest::say(\"Here is your dreadful cap as I have promised.\");\n  quest::summonitem(1529); #Dreadful Cap\n  quest::faction(265,1); quest::faction(231,-3); quest::faction(233,-3); quest::faction(242,-3); quest::faction(254,-3);\n  quest::exp(1000);\n}\nplugin::return_items(\\%itemcount);\n}"}]},
+
+  {"id": "wiki:Azzar's_Dreadful_Hat_Quest", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:warrens"],
+   "summary": "The hat gives the Black Lace Sash and faction, but no exp, and anything else handed in is lost.",
+   "verified": [
+    "Azzar_Habbib (npc 75011) spawns: spawn2 22404; hail and 'what hat' work",
+    "cave_bat_lord (npc 101110) spawns in warrens: spawn2 24869; hat 1528 drops 100%",
+    "1528 -> sash 1530 and the wiki's five factions, paineel/Azzar_Habbib.pl:25-33",
+    "Black Lace Sash 1530 matches the wiki"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "Wrong items are kept: there is no return_items in EVENT_ITEM.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:24", "content/quests/paineel/Azzar_Habbib.pl:44"]},
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives no experience; the wiki says it does.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:28", "wiki:Azzar's_Dreadful_Hat_Quest"]},
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires indifferent or better; the script has no check.", "cites": ["content/quests/paineel/Azzar_Habbib.pl:25"]}],
+   "fixes": [
+    {"text": "Use check_handin with the faction check, add exp (amount not on the wiki) and end EVENT_ITEM with return_items.", "file": "content/quests/paineel/Azzar_Habbib.pl",
+     "code": "if($faction <= 5 && plugin::check_handin(\\%itemcount, 1528 => 1)) {\n  quest::emote(\"gasps in astonishment\");\n  quest::say(\"You...you..found my hat!! This is the most I can repay you but perhaps I can reward you further for some [other tasks]?\");\n  quest::summonitem(1530); #Black Lace Sash\n  quest::faction(265,1); quest::faction(231,-3); quest::faction(233,-3); quest::faction(242,-3); quest::faction(254,-3);\n  quest::exp(1000);\n}\n# last line of EVENT_ITEM\nplugin::return_items(\\%itemcount);"}]},
+
+  {"id": "wiki:Bat_Wings_and_Snake_Fangs", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:tox"],
+   "summary": "Two bat wings and two snake fangs give Cavorting Bones and faction, but never Locate Corpse, and no exp.",
+   "verified": [
+    "Coriante_Verisue (npc 75091) spawns: spawn2 22484; dialogue matches the wiki",
+    "Bat Wing 13068 and Snake Fang 13067 drop widely, the fang in tox from npc 38039",
+    "2x 13068, 2x 13067 -> spell 15338 and the wiki's five factions, paineel/Coriante_Verisue.pl:42-49",
+    "Spell: Locate Corpse exists as item 15342",
+    "Wrong items come back, line 51"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The hand-in gives no experience; the wiki says it does.", "cites": ["content/quests/paineel/Coriante_Verisue.pl:42", "wiki:Bat_Wings_and_Snake_Fangs"]},
+    {"category": "Script", "severity": "degrades", "text": "The reward is always Cavorting Bones. The wiki gives one of two spells, the other being Locate Corpse 15342.", "cites": ["content/quests/paineel/Coriante_Verisue.pl:44", "items:15342"]}],
+   "fixes": [
+    {"text": "Pick one of the two spells and add exp. The amount of exp is not on the wiki; 100 is what her guild note gives.", "file": "content/quests/paineel/Coriante_Verisue.pl", "code": "quest::summonitem(quest::ChooseRandom(15338,15342)); #Cavorting Bones or Locate Corpse\nquest::exp(100);"}]},
+
+  {"id": "wiki:Guild_Summons_-_The_Abbatoir", "status": "COMPLETE", "confidence": "HIGH", "tags": [],
+   "summary": "The starting note gives the robe, faction and exp.",
+   "verified": [
+    "Dark Truth Guild Note 18018 is a starting item for Erudite necromancers of Cazic-Thule in paineel (starting_items 19); its text is in books as PNFellNt2",
+    "Coriante_Verisue (npc 75091) spawns: spawn2 22484",
+    "18018 -> Dirt Soiled Robe 13551, exp and the wiki's five factions, paineel/Coriante_Verisue.pl:31-40",
+    "Robe 13551 matches the wiki; wrong items come back, line 51"],
+   "issues": [
+    {"category": "Script", "severity": "cosmetic", "text": "She sends the player to 'Shwara Volemo'; the NPC is Shwara Volerno.", "cites": ["content/quests/paineel/Coriante_Verisue.pl:32", "content/quests/paineel/Shwara_Volerno.pl:1"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The added text about training and [trades] and the two tradeskill books are not on the wiki.", "cites": ["content/quests/paineel/Coriante_Verisue.pl:20", "wiki:Guild_Summons_-_The_Abbatoir"]}],
+   "fixes": [
+    {"text": "Correct the name in the welcome text.", "file": "content/quests/paineel/Coriante_Verisue.pl", "code": "Shwara Volerno"}]},
+
+  {"id": "wiki:Experienced_Courier", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:tox"],
+   "summary": "Every step works up to the Battle Worn Halberd, but Davorre doesn't check faction.",
+   "verified": [
+    "Davorre_Bloodthorn (npc 75110) spawns: spawn2 22503; 'experienced' -> 'willing to assist' gives the note 12998",
+    "#Veisha_Fathomwalker (npc 38021, spawn2 7358) and #Phaeril_Nightshire (npc 38081, spawn2 7664) alternate in tox through spawn conditions 2 and 1 (spawn_events 15-18)",
+    "12998 -> ring 12997, tox/#Veisha_Fathomwalker.pl:16; chest 12995 makes her attack, line 21",
+    "12997 -> text and faction; 12996 -> chest 12995; 12994 -> halberd 5526, paineel/Davorre_Bloodthorn.pl:24, 32, 41",
+    "Both heads drop 100% (lootdrops 88850 and 88852)",
+    "Halberd 5526 matches the wiki; wrong items come back in both scripts"],
+   "issues": [
+    {"category": "Faction", "severity": "degrades", "text": "The wiki requires amiable or better; the script has no check.", "cites": ["content/quests/paineel/Davorre_Bloodthorn.pl:24", "content/quests/paineel/Davorre_Bloodthorn.pl:41", "wiki:Experienced_Courier"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The hours are the other way round: Phaeril is up from 7:00 to 21:00 and Veisha from 21:00 to 7:00. On the wiki she has the day. Davorre's text asks to travel at night, which fits this server.", "cites": ["spawn_events:16", "spawn_events:18", "spawn2:7358", "spawn2:7664"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Davorre gives no experience for the ring and for Phaeril's head; the wiki log shows some.", "cites": ["content/quests/paineel/Davorre_Bloodthorn.pl:26", "content/quests/paineel/Davorre_Bloodthorn.pl:34"]}],
+   "fixes": [
+    {"text": "Add the faction check to the three hand-ins and to 'willing to assist'.", "file": "content/quests/paineel/Davorre_Bloodthorn.pl", "code": "if($faction <= 4 && plugin::check_handin(\\%itemcount, 12997 => 1)) {\n...\nelsif($faction <= 4 && plugin::check_handin(\\%itemcount, 12996 => 1)) {\n...\nelsif($faction <= 4 && plugin::check_handin(\\%itemcount, 12994 => 1)) {"}]},
+
+  {"id": "wiki:Bat_Fur_and_Beetle_Legs", "status": "PARTIAL", "confidence": "HIGH", "tags": ["CROSS_ZONE:tox"],
+   "summary": "The hand-in works and gives exp and faction, but never the cleric spell: that line is commented out and empty.",
+   "verified": [
+    "Dzan_Amo (npc 75018) spawns: spawn2 22410; hail -> [service] works",
+    "Bat Fur 13069 drops from a_bat (npc 38213, 50%) and Fire Beetle Leg 13250 from fire beetles",
+    "2x 13069, 2x 13250 -> text, the wiki's five factions and 1000 exp, paineel/Dzan_Amo.pl:17-25",
+    "All eight spells of the wiki exist: 15203, 15207, 15201, 15208, 15209, 15014, 15205, 15210",
+    "Wrong items come back, line 27"],
+   "issues": [
+    {"category": "Script", "severity": "degrades", "text": "The reward is missing. Dzan says 'Here is something to assist in your studies', but the summonitem line is commented out without an id. The wiki gives one of eight cleric spells.", "cites": ["content/quests/paineel/Dzan_Amo.pl:19", "wiki:Bat_Fur_and_Beetle_Legs"]}],
+   "fixes": [
+    {"text": "Give one of the wiki's eight spells: Cure Poison, Divine Aura, Flash of Light, Lull, Spook the Dead, Strike, True North, Yaulp.", "file": "content/quests/paineel/Dzan_Amo.pl", "code": "quest::summonitem(quest::ChooseRandom(15203,15207,15201,15208,15209,15014,15205,15210));"}]},
+
+  {"id": "repo:paineel/Erandi_Natasu", "status": "REPO_ONLY_EXTRA", "confidence": "HIGH", "tags": ["ERA_MISMATCH"],
+   "summary": "Pirate Trouble, from a later expansion: it needs ships of Broken Skull Rock, a place this client doesn't have. It can't be finished; remove it.",
+   "verified": [
+    "Erandi_Natasu (npc 75005) spawns: spawn2 22400; the dialogue leads to the crate 17181",
+    "Era: his text places the pirates at Broken Skull Rock. Its zones dulak and gunthak are expansion 5 in the zone table, and another script puts the ship Stormwave in Dulak (#Jerith.pl:6)",
+    "The ship insignias 54011-54015 have no source, no recipe uses the crate 17181, and the Sealed Crate 54016 can't be obtained"],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "The Sealed Crate 54016 has no source, so the Symbol of Loyalty 54017 can't be had. Only the 10-slot Merchant's Crate 17181 comes out of this script, free for the asking.", "cites": ["content/quests/paineel/Erandi_Natasu.pl:24", "content/quests/paineel/Erandi_Natasu.pl:19", "items:54016"]}],
+   "fixes": [
+    {"text": "Remove the NPC's spawn point, and delete paineel/Erandi_Natasu.pl.", "sql": "DELETE FROM spawn2 WHERE id = 22400;"}]}
+ ],
+ "zone_issues": [
+  {"category": "Script", "severity": "degrades", "text": "Librarian Kesler says he hands over books, but gives none. The books exist and have text, and nothing else gives them: History of the Hole 18091, Old Paineel 18092, History of Paineel 18093, Underfoot Musings 18094. Add quest::summonitem with those ids to the matching replies.", "cites": ["content/quests/paineel/Librarian_Kesler.pl:9", "items:18091", "items:18092", "items:18093", "items:18094", "wiki:Librarian_Kesler"]},
+  {"category": "Grid", "severity": "cosmetic", "text": "Derena Leflor's script waits for waypoint 52, but her grid 15 ends at 45, so that pose never happens.", "cites": ["content/quests/paineel/Derena_Leflor.pl:9", "grid:15/75"]},
+  {"category": "Script", "severity": "cosmetic", "text": "#Jerith speaks of Dulak and Broken Skull Rock, which are from a later expansion.", "cites": ["content/quests/paineel/#Jerith.pl:6"]}
+ ]}

@@ -1,0 +1,594 @@
+{
+ "zone": "akanon",
+ "part": 4,
+ "quests": [
+  {
+   "id": "repo:akanon/Tesil_Gludien",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: pattern for the gnome Oxidized robes. Tesil gives and sells the pattern, but no robe can be made, since every ribbon comes from gunthak. Remove it.",
+   "verified": [
+    "Tesil_Gludien (npc 55154) spawns: spawn2 15581, chance 100; sells 18691, 18692 and 65192 (merchant 55062)",
+    "'robe pattern' gives 65192 to gnomes: Tesil_Gludien.lua:4-7",
+    "Recipes 8313-8318 use the pattern; each needs a dyed ribbon 65183-65188",
+    "The ribbons are cut from 65124-65126, sold only by Kwyllon_Geerlok (npc 224205, merchant 43), whose spawn 1547 is in gunthak, a zone the Trilogy world doesn't have",
+    "Both study books (GNORobe1, GNORobe2) have text in books",
+    "MED: the later era is inferred from the gunthak materials; the wiki has no page for Tesil or the robes"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The pattern leads nowhere: the Silver, Gold and Platinum Ribbons for all six robes are sold only in gunthak, which is after this client.",
+     "cites": [
+      "tradeskill_recipe:8313",
+      "items:65124",
+      "merchantlist:43/11",
+      "spawn2:1547"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "All three replies are placeholders that were never replaced ('Still need real text').",
+     "cites": [
+      "content/quests/akanon/Tesil_Gludien.lua:3",
+      "content/quests/akanon/Tesil_Gludien.lua:6",
+      "content/quests/akanon/Tesil_Gludien.lua:9"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and empty his shop, or remove his spawn.",
+     "file": "content/quests/akanon/Tesil_Gludien.lua",
+     "sql": "DELETE FROM merchantlist WHERE merchantid = 55062;"
+    }
+   ]
+  },
+  {
+   "id": "repo:akanon/Tilkzog_Mournunder",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "Later era: Plague Sorcerer newbie armor and the Staff of Dark Reflections. Both work in full, but the wiki marks the NPC and the quest \"not classic\". Remove it.",
+   "verified": [
+    "Tilkzog_Mournunder (npc 55026) spawns: spawn2 15450, chance 100",
+    "Curing Kit 17125 and patterns 19555-19561 come from his replies (lines 14-35); recipes 9741-9747 match his component lists",
+    "Biles, scalps, silks and rat pelts drop in steamfont; Silk Thread 16486 is recipe 5926",
+    "Winex_Kloktik (npc 56095, spawn2 7259) drops 10994 at 100%; 10994 -> 10999 + 1000 exp: lines 41-45",
+    "10999 + 10975 + 11039 -> staff 11081: Clockwork_SmithXIII.lua:5-8 (npc 55021 spawns)",
+    "Wrong items are returned: line 47",
+    "Era: wiki:Tilkzog_Mournunder and wiki:Staff_of_Dark_Reflections_Quest carry the 'not classic' notice"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "cosmetic",
+     "text": "The last step raises Ak'Anon's factions and lowers Dark Reflection, the side the quest is done for. The other Dark Reflection weapons in that script do the reverse.",
+     "cites": [
+      "content/quests/akanon/Clockwork_SmithXIII.lua:9-13",
+      "content/quests/akanon/Clockwork_SmithXIII.lua:20-23"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki says this NPC and his quests were added later than its timeline.",
+     "cites": [
+      "wiki:Tilkzog_Mournunder",
+      "wiki:Staff_of_Dark_Reflections_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the 10999 hand-in in Clockwork_SmithXIII.lua:5-15. Vaenor_Husga.lua:26 and Velena_Corgtec.lua:26 send new players to Tilkzog, so cut that sentence too.",
+     "file": "content/quests/akanon/Tilkzog_Mournunder.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Libary_Mechanimagica_Wizard",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [],
+   "summary": "The starting letter gives the robe, experience and five faction changes, but the Merchants of Ak'Anon change is missing.",
+   "verified": [
+    "Letter 18774 is starting item 105 (class 12, race 12, zone 55); its text AKAWizGM01 is in books",
+    "Tobon_Starpyre (npc 55130) spawns: spawn2 15445, chance 100",
+    "18774 -> Soot Stained Gold Robe* 13523, 100 exp, factions 245/238/239/255/333 in the wiki's directions: lines 37-46",
+    "13523 has the stats of the wiki's robe (AC 2, WIZ MAG ENC, GNM)",
+    "Other items are returned: line 54",
+    "MED: the missing faction is known only from the wiki; its Magician and Enchanter pages don't list it"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Merchants of Ak'Anon (288) doesn't get better, as the wiki lists for this hand-in.",
+     "cites": [
+      "content/quests/akanon/Tobon_Starpyre.lua:40-44",
+      "faction_list:288",
+      "wiki:Guild_Summons_-_Libary_Mechanimagica_Wizard"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Gives Soot Stained Gold Robe* (13523); the wiki names Dirty Gold Felt Robe* (13522). Same stats.",
+     "cites": [
+      "content/quests/akanon/Tobon_Starpyre.lua:39",
+      "items:13522",
+      "items:13523"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the faction after line 44. The amount is not on the wiki; 15 matches the neighbouring lines.",
+     "file": "content/quests/akanon/Tobon_Starpyre.lua",
+     "code": "e.other:Faction(288,15,0); \t-- Merchants of Ak'Anon"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Telescope_Lenses",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:lfaydark",
+    "CROSS_ZONE:gfaydark",
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two.",
+   "verified": [
+    "Tobon_Starpyre (npc 55130) spawns and gives List 18868; its text ObserverList is in books",
+    "Trudo_Frugrin (npc 57059, spawn2 10352) gives 13275: Trudo_Frugrin.pl:12-15",
+    "Bidl_Frugrin (npc 54302, spawn2 227635) is up at night only: condition 2 is set to 1 at 21:00 and 0 at 7:00 (spawn_events 193, 194); gives 13276",
+    "Zenita_D`Rin (npc 10113 or 10153, spawn2 6967) is always up; 13121 -> random card, King Card 22298 -> 13279; 13121 is sold by Nesin_Tapper (npc 10051)",
+    "Fodin_Frugrin (npc 56117, spawn2 7283) spawns, but no script, drop or merchant gives 13277",
+    "Tobon takes 13275 + 13276 + 13277 + 13279 -> 15380, 15477 or 15656, 500 exp, 1 platinum: Tobon_Starpyre.lua:47-52"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Fodin has no reply to 'spare lens' and doesn't give Telescope Lens 13277. Nothing else gives it, and Tobon needs it.",
+     "cites": [
+      "content/quests/steamfont/Fodin_Frugrin.pl:1-10",
+      "items:13277",
+      "content/quests/akanon/Tobon_Starpyre.lua:47"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Tindo and Phiz answer only a hail. The clues to Bidl in Kelethin and to the dark elf in Freeport are missing, and so is Phiz's Filthy Towel (18867), which names the tavern.",
+     "cites": [
+      "content/quests/steamfont/Tindo_Frugrin.pl:2-4",
+      "content/quests/steamfont/Phiz_Frugrin.pl:2-4",
+      "items:18867"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "degrades",
+     "text": "Zenita offers a fight for the lens, but neither version of her has a loot table, so killing her gives nothing.",
+     "cites": [
+      "content/quests/freporte/Zenita_D-Rin.lua:12-14",
+      "npc_types:10113",
+      "npc_types:10153"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The lens hand-in changes no faction. The wiki lists Eldritch Collective, Gem Choppers and King Ak'Anon better, Dark Reflection and The Dead worse.",
+     "cites": [
+      "content/quests/akanon/Tobon_Starpyre.lua:47-52",
+      "wiki:Telescope_Lenses"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki requires amiable or better; the script has no check.",
+     "cites": [
+      "content/quests/akanon/Tobon_Starpyre.lua:47",
+      "wiki:Telescope_Lenses"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Of the losing cards, only 22299 and 22295 get a reply: the 'or' list checks just its first entry. The others are handed back as unwanted. There are also seven cards, not the five she speaks of.",
+     "cites": [
+      "content/quests/freporte/Zenita_D-Rin.lua:28-30"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Fodin give his lens. His line is on the wiki page Telescope Lenses.",
+     "file": "content/quests/steamfont/Fodin_Frugrin.pl",
+     "code": "if($text=~/lens/i){\n  quest::say(\"...\"); # Fodin's lens line, from the wiki\n  quest::summonitem(13277); # Telescope Lens (Fodin's)\n}"
+    },
+    {
+     "text": "Add Tindo's clue about his brother Bidl; the line is on the wiki page Telescope Lenses.",
+     "file": "content/quests/steamfont/Tindo_Frugrin.pl",
+     "code": "if($text=~/lens/i){\n  quest::say(\"...\"); # Tindo's lens line, from the wiki\n}"
+    },
+    {
+     "text": "Add Phiz's clue and his towel; the line is on the wiki page Telescope Lenses.",
+     "file": "content/quests/steamfont/Phiz_Frugrin.pl",
+     "code": "if($text=~/lens/i){\n  quest::say(\"...\"); # Phiz's lens line, from the wiki\n  quest::summonitem(18867); # Filthy Towel\n}"
+    },
+    {
+     "text": "Put lens 13279 on Zenita.",
+     "sql": "INSERT INTO loottable (name) VALUES ('Zenita_DRin_Lens'); SET @lt = LAST_INSERT_ID(); INSERT INTO lootdrop (name) VALUES ('Zenita_DRin_Lens'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 13279, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 1, 1, 100); UPDATE npc_types SET loottable_id = @lt WHERE id IN (10113, 10153);"
+    },
+    {
+     "text": "Require amiable on line 47 and add the factions after line 49. The amounts are not on the wiki; these are the ones his letter hand-in uses, with a smaller main value.",
+     "file": "content/quests/akanon/Tobon_Starpyre.lua",
+     "code": "elseif(e.other:GetFaction(e.self) < 5 and item_lib.check_turn_in(e.trade, {item1 = 13275, item2 = 13276, item3 = 13277, item4 = 13279})) then\n\t...\n\te.other:Faction(245,15,0); \t-- eldritch collective\n\te.other:Faction(238,-15,0); \t-- dark reflection\n\te.other:Faction(239,-5,0); \t-- the dead\n\te.other:Faction(255,15,0); \t-- gem choppers\n\te.other:Faction(333,15,0); \t-- king ak'anon"
+    },
+    {
+     "text": "Give every losing card a reply (line 29).",
+     "file": "content/quests/freporte/Zenita_D-Rin.lua",
+     "code": "elseif(item_lib.check_turn_in(e.trade, {item1 = 22299}) or item_lib.check_turn_in(e.trade, {item1 = 22297}) or item_lib.check_turn_in(e.trade, {item1 = 22296}) or item_lib.check_turn_in(e.trade, {item1 = 22294}) or item_lib.check_turn_in(e.trade, {item1 = 22293})) then"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dark_Reflection_Magician",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting letter gives the robe, all four faction changes and experience.",
+   "verified": [
+    "Letter 18702 is starting item 39 (class 13, race 12, deity 201, zone 55); its text AKAEMagGM1 is in books",
+    "Vaenor_Husga (npc 55123) spawns: spawn2 42906, chance 100",
+    "18702 -> Dark Gold Felt Robe* 13524, factions 238 better, 245/255/240 worse, 100 exp: Vaenor_Husga.lua:25-33",
+    "Item 13524 has the wiki's stats (AC 2, NEC WIZ MAG ENC, GNM)",
+    "Other items are returned: Vaenor_Husga.lua:35"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The reply sends the player to Tilkzog Mournunder for later-era newbie armor, which is not in the wiki's text.",
+     "cites": [
+      "content/quests/akanon/Vaenor_Husga.lua:26",
+      "wiki:Tilkzog_Mournunder"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Dark_Reflection_Wizard",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting letter gives the robe, all four faction changes and experience.",
+   "verified": [
+    "Letter 18704 is starting item 41 (class 12, race 12, deity 201, zone 55); its text AKAEWizGM1 is in books",
+    "Velena_Corgtec (npc 55119) spawns: spawn2 15561, chance 100",
+    "18704 -> Dark Gold Felt Robe* 13524, factions 238 better, 245/255/240 worse, 100 exp: Velena_Corgtec.lua:25-33",
+    "Item 13524 has the wiki's stats (AC 2, NEC WIZ MAG ENC, GNM)",
+    "Other items are returned: Velena_Corgtec.lua:35"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The reply sends the player to Tilkzog Mournunder for later-era newbie armor, which is not in the wiki's text.",
+     "cites": [
+      "content/quests/akanon/Velena_Corgtec.lua:26",
+      "wiki:Tilkzog_Mournunder"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The starting note gives the tunic, experience and four faction changes, but Dark Reflection goes the wrong way.",
+   "verified": [
+    "Note 18776 is starting item 107 (class 9, race 12, zone 55); its text AKARogGM01 is in books",
+    "Welno_Tanboots (npc 55128) spawns: spawn2 15566, chance 100",
+    "18776 -> Scuffed Tunic* 13519, factions 240/288/255 better, 1000 exp: lines 75-83",
+    "Item 13519 has the wiki's stats (AC 2, ROG, GNM)",
+    "Wrong items are returned: lines 85-89"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Dark Reflection (238) gets better by 10. The wiki says worse, and it is the enemy of the Deep Muses: Vaenor lowers 240 for his own recruits.",
+     "cites": [
+      "content/quests/akanon/Welno_Tanboots.pl:81",
+      "content/quests/akanon/Vaenor_Husga.lua:31",
+      "wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The note has a different text from the wiki's. Both send the player to Welno.",
+     "cites": [
+      "items:18776",
+      "wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lower Dark Reflection on line 81.",
+     "file": "content/quests/akanon/Welno_Tanboots.pl",
+     "code": "quest::faction(238,-10); # Dark Reflection"
+    }
+   ]
+  },
+  {
+   "id": "repo:akanon/Welno_Tanboots",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "Later era: Shadowwalker newbie armor and a dagger. The armor can be made, but the dagger can't, since the Mountain Lion Jawbone has no source. Remove it.",
+   "verified": [
+    "Welno_Tanboots (npc 55128) spawns: spawn2 15566",
+    "Kit 17254 and molds 19631-19637 come from his replies (lines 20-50); recipes 9819-9832 match his lists",
+    "Faerrons Torn Cloak 9123 and Dirolensabs Bracer 9135 drop at 100% in steamfont (npc 56091, 56090)",
+    "2x 9108 + 2x 9109 -> Gemmed Shadowwalkers Dagger 9110: lines 70-72",
+    "9109 has no drop, merchant, recipe or script",
+    "Era: the wiki marks Minotaur Scalp (9108), Runaway Clockwork Motor (9133) and Grikbar Kobold Scalp, the last 'used for non-classic newbie armor quests'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Mountain Lion Jawbone (9109) can't be obtained, so the dagger hand-in can never happen.",
+     "cites": [
+      "content/quests/akanon/Welno_Tanboots.pl:70",
+      "items:9109"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks the components of this set as added after its timeline.",
+     "cites": [
+      "wiki:Minotaur_Scalp",
+      "wiki:Runaway_Clockwork_Motor",
+      "wiki:Grikbar_Kobold_Scalp"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the armor and dagger replies (lines 14-57, so line 58 becomes the first 'if') and the 9108/9109 hand-in (lines 69-73, so line 75 becomes the first 'if'). Keep the guild note.",
+     "file": "content/quests/akanon/Welno_Tanboots.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:akanon/Windlebeck_Tobokog",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "MED",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:steamfont"
+   ],
+   "summary": "Later era: Plague Warrior newbie armor. All seven pieces can be made, but two of his recipes name the wrong pelt. Remove it.",
+   "verified": [
+    "Windlebeck_Tobokog (npc 55025) spawns: spawn2 224836, chance 100",
+    "Naygog_Mitope (npc 55120) gives Parchment 10986: Naygog_Mitope.lua:16-18",
+    "10986 -> Mail Assembly Kit 17124: lines 37-40; molds 19631-19637 from his replies",
+    "Recipes 8922-8934 (crude bronze) and 9841-9847 (plague warrior) exist; rebel clockwork parts and coyote pelts drop in steamfont",
+    "Wrong items are returned: line 42",
+    "MED: the era is inferred. It is the warrior set of the same Dark Reflection newbie armor as Tilkzog's, which the wiki marks 'not classic'; the wiki has no page for Windlebeck"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "For the vambraces and greaves he asks for a Low Quality Coyote Pelt (10957), but recipes 9845 and 9846 take two Ruined Coyote Pelts (10956).",
+     "cites": [
+      "content/quests/akanon/Windlebeck_Tobokog.lua:21",
+      "content/quests/akanon/Windlebeck_Tobokog.lua:25",
+      "tradeskill_recipe:9845",
+      "tradeskill_recipe:9846"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "He doesn't answer a hail; only Naygog's parchment starts the talk.",
+     "cites": [
+      "content/quests/akanon/Windlebeck_Tobokog.lua:3-5"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script, and the parchment and Yulcabis parts of Naygog_Mitope.lua (lines 16-22 and 34-44). Keep Naygog's guild letter.",
+     "file": "content/quests/akanon/Windlebeck_Tobokog.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Libary_Mechanimagica_Magician",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the starting letter gives the robe, all five faction changes and experience.",
+   "verified": [
+    "Letter 18772 is starting item 103 (class 13, race 12, zone 55); its text AKAMagGM01 is in books",
+    "Wuggan_Azusphere (npc 55134) spawns: spawn2 15444, chance 100",
+    "18772 -> Dusty Gold Robe* 13521, factions 245/255/333 better, 238/239 worse, 100 exp: lines 25-34",
+    "13521 has the stats of the wiki's robe (AC 2, WIZ MAG ENC, GNM)",
+    "Other items are returned: line 36"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Gives Dusty Gold Robe* (13521); the wiki names Dirty Gold Felt Robe* (13522). Same stats.",
+     "cites": [
+      "content/quests/akanon/Wuggan_Azusphere.lua:27",
+      "items:13521",
+      "items:13522"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "repo:akanon/Xalirilan_Zarinokosalio",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:steamfont",
+    "CROSS_ZONE:lfaydark"
+   ],
+   "summary": "Later era: Collective Initiate newbie armor and the stolen tome pages. Both work in full, but the armor is made from parts the wiki marks \"not classic\". Remove it.",
+   "verified": [
+    "Xalirilan_Zarinokosalio (npc 55015) spawns: spawn2 42900, chance 100",
+    "Kit 17256 and patterns 22583-22589 come from his replies (lines 10-45); recipes 9692-9705 match his lists",
+    "Each ingredient of those recipes has a working drop or merchant",
+    "Pages 9116-9119 drop at 100% from npc 56092, 56091, 56089 and 56087 in steamfont; the last two share spawn 7252 at 50% each",
+    "Four pages -> Spellbook 9120, factions 245/255/333 better, 238/239 worse, 2500 exp: lines 51-60",
+    "Wrong items are returned: line 62",
+    "Era: every armor recipe needs Grikbar Kobold Scalp 10981, which the wiki calls an item for non-classic newbie armor quests"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki marks the armor's main component as added after its timeline and lists no quest for this NPC.",
+     "cites": [
+      "wiki:Grikbar_Kobold_Scalp",
+      "wiki:Xalirilan_Zarinokosalio",
+      "tradeskill_recipe:9696"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script. Tobon_Starpyre.lua:38 and Wuggan_Azusphere.lua:26 send new players to him, so cut that sentence too.",
+     "file": "content/quests/akanon/Xalirilan_Zarinokosalio.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Become_PvP_(Ak'Anon)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion.",
+   "verified": [
+    "Priest_of_Discord (npc 55158) spawns in akanon: spawn2 15585, chance 100; he uses global/Priest_of_Discord.lua",
+    "'tome' -> 'read' gives 18700: lines 50-54; the tome's text discord01 is in books",
+    "18700 -> SetPVP(true): lines 66-69; the server then sends message 552 (client.cpp:3476-3489)",
+    "The client gets the PvP flag: trilogy_zone.cpp:14570-14576",
+    "Other items are returned: line 84"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "The greeting and the 'know more', 'information', 'shards' and 'parchment' replies are about Kuua, from after this client. 'wish' only refuses.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:41-49",
+      "content/quests/global/Priest_of_Discord.lua:55-56",
+      "wiki:Become_PvP_(Ak'Anon)"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The Bloodfields hand-in (77765, 77766) is later-era too: its items are above id 65535 and don't drop anywhere.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:70-82",
+      "items:77765",
+      "items:77766"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Use the 2001 replies: replace event_say with the greeting and the tome and read replies of grobb/Priest_of_Discord.pl:2-8, keep lines 52-54, and delete the Bloodfields branch, lines 70-82.",
+     "file": "content/quests/global/Priest_of_Discord.lua"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Tinmizer's_Fabulous_Compactor_(Quest)",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabulous Compactor.",
+   "verified": [
+    "Kozyn_Gigglephizz (npc 55223) spawns: spawn2 15401, chance 34, respawn 600 s",
+    "No script in content/quests mentions Kozyn, Tinmizer or the compactor",
+    "The only Tinmizer item is Tinmizer's Stupendous Contraption 17033, a 10-slot no-drop container. It is a different item with its own wiki page (Tinmizer's_Stupendous_Contraption), which it matches",
+    "The wiki says the compactor is a random reward for 4 Scrap Metal; the 21 entries in Sanfyrd_Featherhead.lua:23 include 17033 but no compactor",
+    "Lapis Lazuli 10016 exists"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "Kozyn has no script: he doesn't speak and takes nothing for a gem.",
+     "cites": [
+      "npc_types:55223",
+      "wiki:Tinmizer's_Fabulous_Compactor_(Quest)"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Tinmizer's Fabulous Compactor, the item to hand in, is not in the items table, and the scrap metal reward list has no entry for it. The wiki describes it as a container with no slots.",
+     "cites": [
+      "content/quests/akanon/Sanfyrd_Featherhead.lua:23",
+      "wiki:Scrap_Metal_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "New script that takes the compactor, 17980 from the next fix. Kozyn's six lines are on the wiki quest page; the reward Lapis Lazuli is from the wiki. Faction, experience and a thank-you line are unknown.",
+     "file": "content/quests/akanon/Kozyn_Gigglephizz.lua",
+     "new": true,
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"...\"); -- each line from the wiki\n\telseif(e.message:findi(\"dragon\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"compactor\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"t.b.i\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"where\") and e.message:findi(\"tinmizer\")) then\n\t\te.self:Say(\"...\");\n\telseif(e.message:findi(\"tinmizer\")) then\n\t\te.self:Say(\"...\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\tif(item_lib.check_turn_in(e.trade, {item1 = 17980})) then -- Tinmizer's Fabulous Compactor (new item)\n\t\te.other:SummonItem(10016); -- Lapis Lazuli\n\t\te.other:Ding();\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend"
+    },
+    {
+     "text": "Add the compactor as a copy of 17033 with its own name and no slots (the wiki: a container with 0 slots and a combine button). The original id, icon, weight and flags are unknown: 17980 is free in the snapshot, the rest is 17033's. The server sends a container with 0 slots to this client as one with 1 slot (server/zone/trilogy_client.cpp:8091). Leave 17033 as it is.",
+     "sql": "INSERT INTO items (id, Name, lore, idfile, icon, weight, size, classes, races, itemclass, loregroup, nodrop, norent, sellrate, color, bagtype, bagsize, bagslots, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype) SELECT 17980, 'Tinmizer\\'s Fabulous Compactor', 'Tinmizer\\'s Fabulous Compactor', idfile, icon, weight, size, classes, races, itemclass, loregroup, nodrop, norent, sellrate, color, bagtype, bagsize, 0, clickeffect, proceffect, worneffect, scrolleffect, focuseffect, bardeffect, skillmodtype FROM items WHERE id = 17033;"
+    },
+    {
+     "text": "Add the compactor to the random list on line 23, after the INSERT above. This is the same final line as in wiki:Scrap_Metal_Quest (akanon.3), which adds the Earring of Fire Reflection 10303 and the Small Scarab Helm 2175: change it once. The rates are unknown; here each is as rare as the Contraption.",
+     "file": "content/quests/akanon/Sanfyrd_Featherhead.lua",
+     "code": "e.other:SummonItem(eq.ChooseRandom(5013,5013,5013,5014,5014,5014,5015,5015,5015,5016,5016,5016,5019,5019,5019,5020,5020,5020,12340,12340,17033,10303,2175,17980));"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}

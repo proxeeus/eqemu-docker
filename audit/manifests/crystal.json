@@ -1,0 +1,1282 @@
+{
+ "zone": "crystal",
+ "long_name": "The Crystal Caverns",
+ "zone_id": 121,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 4,
+  "scripts": 31,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 28,
+   "handin": 2
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:crystal/a_geonid",
+   "bucket": "REPO_ONLY",
+   "title": "a geonid (crystal)",
+   "script": "crystal/a_geonid.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "A_geonid_(CC)",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 121055,
+     "name": "a_geonid",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121058,
+     "name": "a_geonid",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121059,
+     "name": "a_geonid",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121060,
+     "name": "a_geonid",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121061,
+     "name": "a_geonid",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121067,
+     "name": "a_geonid",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [
+      {
+       "id": 1693,
+       "name": "Velium Focus",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 1701,
+       "name": "Velium Focus"
+      }
+     ],
+     "factions": [
+      {
+       "id": 458,
+       "name": "Geonid Collective",
+       "value": 10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "This is the Crystal Caverns step of the wiki quest The Velium Focus. The hand-in itself works, but the focus it takes can't be obtained, because Phenocryst has no script."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Coldain_Military_Wristguard_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Crystal_Caverns'_Ancient_Artifacts",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "thurgadina"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "crystal/Historian_Baenek.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Supply_Run_-_Great_Divide",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kael"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "crystal/#Foreman_Smason.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Foreman Smason",
+   "npcs": [
+    {
+     "id": 121070,
+     "name": "#Foreman_Smason",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/#a_Ry-Gorr_herbalist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ry-Gorr herbalist",
+   "npcs": [
+    {
+     "id": 121006,
+     "name": "#a_Ry`Gorr_herbalist",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/#a_Ry-Gorr_inspector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ry-Gorr inspector",
+   "npcs": [
+    {
+     "id": 121069,
+     "name": "#a_Ry`Gorr_inspector",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/#a_focus_gem.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a focus gem",
+   "npcs": [
+    {
+     "id": 121085,
+     "name": "#a_focus_gem",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/#a_gem_collector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a gem collector",
+   "npcs": [
+    {
+     "id": 121083,
+     "name": "#a_gem_collector",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Captain_Dunstan_Coldheart.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Captain Dunstan Coldheart",
+   "npcs": [
+    {
+     "id": 121038,
+     "name": "Captain_Dunstan_Coldheart",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Cassia_Gemshard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Cassia Gemshard",
+   "npcs": [
+    {
+     "id": 121045,
+     "name": "Cassia_Gemshard",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Derron_Coldmist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Derron Coldmist",
+   "npcs": [
+    {
+     "id": 121024,
+     "name": "Derron_Coldmist",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121077,
+     "name": "Derron_Coldmist",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Flint_Velweaver.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Flint Velweaver",
+   "npcs": [
+    {
+     "id": 121040,
+     "name": "Flint_Velweaver",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Foreman_Rixact.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Foreman Rixact",
+   "npcs": [
+    {
+     "id": 121062,
+     "name": "Foreman_Rixact",
+     "level": 34,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121068,
+     "name": "Foreman_Rixact",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Fuller_Velweaver.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Fuller Velweaver",
+   "npcs": [
+    {
+     "id": 121025,
+     "name": "Fuller_Velweaver",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121078,
+     "name": "Fuller_Velweaver",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Ghost_of_Burdael.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Ghost of Burdael",
+   "npcs": [
+    {
+     "id": 121088,
+     "name": "Ghost_of_Burdael",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Yiond",
+    "gurintop",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.is_paused_timer": 1,
+    "eq.pause_timer": 1,
+    "eq.resume_timer": 1,
+    "eq.set_timer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Evercold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Evercold",
+   "npcs": [
+    {
+     "id": 121026,
+     "name": "Guard_Evercold",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Grabadin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Grabadin",
+   "npcs": [
+    {
+     "id": 121019,
+     "name": "Guard_Grabadin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Hollander.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Hollander",
+   "npcs": [
+    {
+     "id": 121018,
+     "name": "Guard_Hollander",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Justik.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Justik",
+   "npcs": [
+    {
+     "id": 121041,
+     "name": "Guard_Justik",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Kevin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kevin",
+   "npcs": [
+    {
+     "id": 121039,
+     "name": "Guard_Kevin",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Kithon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kithon",
+   "npcs": [
+    {
+     "id": 121030,
+     "name": "Guard_Kithon",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Kristen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kristen",
+   "npcs": [
+    {
+     "id": 121028,
+     "name": "Guard_Kristen",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Slacey.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Slacey",
+   "npcs": [
+    {
+     "id": 121027,
+     "name": "Guard_Slacey",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Guard_Solistak.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Solistak",
+   "npcs": [
+    {
+     "id": 121042,
+     "name": "Guard_Solistak",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Historian_Baenek.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Historian Baenek",
+   "npcs": [
+    {
+     "id": 121035,
+     "name": "Historian_Baenek",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 31
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "beginning",
+    "chieftain",
+    "colin",
+    "creature",
+    "days",
+    "eastern waste",
+    "frost giant",
+    "ghost",
+    "glight",
+    "hail",
+    "history",
+    "last",
+    "place"
+   ],
+   "refs": {
+    "faction_ids": [
+     460
+    ],
+    "item_ids": [
+     18237
+    ],
+    "npc_ids": [
+     121088
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Spirit_of_Garzicor"
+   ]
+  },
+  {
+   "path": "crystal/Nadalia_Coldmist.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Nadalia Coldmist",
+   "npcs": [
+    {
+     "id": 121046,
+     "name": "Nadalia_Coldmist",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121080,
+     "name": "Nadalia_Coldmist",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Scout_Grandan.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Scout Grandan",
+   "npcs": [
+    {
+     "id": 121017,
+     "name": "Scout_Grandan",
+     "level": 30,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Soren_Coldheart.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Soren Coldheart",
+   "npcs": [
+    {
+     "id": 121047,
+     "name": "Soren_Coldheart",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/Tacy_MistHeart.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tacy MistHeart",
+   "npcs": [
+    {
+     "id": 121049,
+     "name": "Tacy_MistHeart",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121079,
+     "name": "Tacy_MistHeart",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/a_Ry-Gorr_miner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ry-Gorr miner",
+   "npcs": [
+    {
+     "id": 121001,
+     "name": "a_Ry`Gorr_miner",
+     "level": 26,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121002,
+     "name": "a_Ry`Gorr_miner",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121003,
+     "name": "a_Ry`Gorr_miner",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121004,
+     "name": "a_Ry`Gorr_miner",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121054,
+     "name": "a_Ry`Gorr_miner",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/a_Ry-Gorr_oracle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ry-Gorr oracle",
+   "npcs": [
+    {
+     "id": 121008,
+     "name": "a_Ry`Gorr_oracle",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121014,
+     "name": "a_Ry`Gorr_oracle",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121057,
+     "name": "a_Ry`Gorr_oracle",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/a_Ry-Gorr_watchman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a Ry-Gorr watchman",
+   "npcs": [
+    {
+     "id": 121000,
+     "name": "a_Ry`Gorr_watchman",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121007,
+     "name": "a_Ry`Gorr_watchman",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121009,
+     "name": "a_Ry`Gorr_watchman",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121015,
+     "name": "a_Ry`Gorr_watchman",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121023,
+     "name": "a_Ry`Gorr_watchman",
+     "level": 28,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/a_coldain_miner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a coldain miner",
+   "npcs": [
+    {
+     "id": 121033,
+     "name": "a_Coldain_miner",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121034,
+     "name": "a_Coldain_miner",
+     "level": 27,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121048,
+     "name": "a_Coldain_miner",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121076,
+     "name": "a_Coldain_miner",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "crystal/a_geonid.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a geonid",
+   "npcs": [
+    {
+     "id": 121055,
+     "name": "a_geonid",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121058,
+     "name": "a_geonid",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121059,
+     "name": "a_geonid",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121060,
+     "name": "a_geonid",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121061,
+     "name": "a_geonid",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 121067,
+     "name": "a_geonid",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 12
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     458
+    ],
+    "item_ids": [
+     1693,
+     1701
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

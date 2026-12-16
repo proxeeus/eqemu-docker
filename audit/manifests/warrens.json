@@ -1,0 +1,2539 @@
+{
+ "zone": "warrens",
+ "long_name": "The Warrens",
+ "zone_id": 101,
+ "era": "Velious",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 2,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 11,
+  "scripts": 48,
+  "scripts_by_kind": {
+   "flavour": 42,
+   "gives_without_handin": 1,
+   "handin": 5
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Catman_Alliance",
+   "bucket": "MATCHED",
+   "title": "Catman Alliance",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Catman_Alliance",
+   "wiki_revision": 324443,
+   "start_zones": [
+    "warrens"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "erudnext"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Warrens"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Aderius Rhenar",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "warrens"
+     ],
+     "wiki_zones": [
+      "warrens"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Leraena Shelyrak",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "erudnext"
+     ],
+     "wiki_zones": [
+      "erudnext"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Rolled Up Strip of Cloth",
+     "db_ids": [
+      2049
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rolled Up Strip of Cloth",
+     "db_ids": [
+      2049
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Peace Keepers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      298
+     ]
+    },
+    {
+     "name": "High Council of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      266
+     ]
+    },
+    {
+     "name": "Heretics",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "erudnext/Leraena_Shelyrak.lua",
+     "npc": "Leraena Shelyrak",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 45,
+       "requires": [
+        {
+         "id": 2049,
+         "name": "Rolled Up Strip of Cloth",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 298,
+         "name": "Peace Keepers",
+         "value": 5
+        },
+        {
+         "id": 266,
+         "name": "High Council of Erudin",
+         "value": 5
+        },
+        {
+         "id": 265,
+         "name": "Heretics",
+         "value": -5
+        }
+       ],
+       "exp": 1000,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "warrens/Aderius_Rhenar.pl",
+     "npc": "Aderius Rhenar",
+     "dialogue_overlap": 0.9,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Aderius gives the cloth, Leraena in Erudin takes it for factions and experience; only the 9 copper are missing."
+   }
+  },
+  {
+   "id": "wiki:Erudite_Prisoners",
+   "bucket": "MATCHED",
+   "title": "Erudite Prisoners",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Erudite_Prisoners",
+   "wiki_revision": 441865,
+   "start_zones": [
+    "warrens"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Warrens"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "a captured erudite",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "warrens"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "An Erudite Prisoner",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "warrens"
+     ],
+     "wiki_zones": [
+      "warrens"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jailer Mkrarrg",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "warrens"
+     ],
+     "wiki_zones": [
+      "warrens"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Bronze Shackle Key",
+     "db_ids": [
+      6923
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Heretics",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      265
+     ]
+    },
+    {
+     "name": "Clan Kolbok",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      471
+     ]
+    },
+    {
+     "name": "High Guard of Erudin",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      267
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "warrens/a_captured_erudite.pl",
+     "npc": "a captured erudite",
+     "dialogue_overlap": 0.21,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 6923,
+         "name": "Bronze Shackle Key",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 300,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "warrens/an_erudite_prisoner.pl",
+     "npc": "an erudite prisoner",
+     "dialogue_overlap": 0.0,
+     "handins": [
+      {
+       "line": 20,
+       "requires": [
+        {
+         "id": 6923,
+         "name": "Bronze Shackle Key",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 300,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The key frees both Erudites for experience, but neither hand-in changes the three factions the wiki lists."
+   }
+  },
+  {
+   "id": "repo:warrens/#Wilslik_Gissu",
+   "bucket": "REPO_ONLY",
+   "title": "Wilslik Gissu (warrens)",
+   "script": "warrens/#Wilslik_Gissu.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 52921,
+     "name": "Distilled Potion of Endurance"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 101133,
+     "name": "#Wilslik_Gissu",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 57550,
+       "name": "Shadowed Pulp",
+       "qty": 1
+      },
+      {
+       "id": 57369,
+       "name": "Brittle Twigs",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 52921,
+       "name": "Distilled Potion of Endurance"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of the later shaman epic 1.5 chain; it can't run here, because the NPC never spawns and its items have no source."
+   },
+   "chain_links": [
+    {
+     "item_id": 52921,
+     "to": "freportn/#Elder_Spirit_of_Enlightenment.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:warrens/a_captured_kerran",
+   "bucket": "REPO_ONLY",
+   "title": "a captured kerran (warrens)",
+   "script": "warrens/a_captured_kerran.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Velious",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 101069,
+     "name": "a_captured_kerran",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 6923,
+       "name": "Bronze Shackle Key",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 300
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The third prisoner of the wiki quest Erudite Prisoners: he takes the same key for 300 experience, and it works."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Azzar's_Dreadful_Hat,_Part_2",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Azzar's_Dreadful_Hat_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cold_Iron",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kobold_Molars_(Evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kobold_Molars_(Good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Kobold_Shaman_Artifacts",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Miranda's_Dice",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "stonebrunt"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Quellious_Symbol_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Lorekeeper's_Scrolls",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:The_Spirit_of_Garzicor",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "skyshrine"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "warrens/Koajin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Tunic_of_Ridossan_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "paineel"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "warrens/#Wilslik_Gissu.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Wilslik Gissu",
+   "npcs": [
+    {
+     "id": 101133,
+     "name": "#Wilslik_Gissu",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "elder spirit sent me",
+    "first step",
+    "not much time"
+   ],
+   "refs": {
+    "item_ids": [
+     52921,
+     57369,
+     57550
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::say": 4,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Aderius_Rhenar.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Aderius Rhenar",
+   "npcs": [
+    {
+     "id": 101108,
+     "name": "Aderius_Rhenar",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "erudin",
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     2049
+    ]
+   },
+   "api_calls": {
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Catman_Alliance"
+   ]
+  },
+  {
+   "path": "warrens/Foodmaster_Rargnar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Foodmaster Rargnar",
+   "npcs": [
+    {
+     "id": 101017,
+     "name": "Foodmaster_Rargnar",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Grodl_Ripclaw.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Grodl Ripclaw",
+   "npcs": [
+    {
+     "id": 101134,
+     "name": "Grodl_Ripclaw",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/High_Shaman_Drogik.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "High Shaman Drogik",
+   "npcs": [
+    {
+     "id": 101016,
+     "name": "High_Shaman_Drogik",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Huntmaster_Furgrl.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Huntmaster Furgrl",
+   "npcs": [
+    {
+     "id": 101003,
+     "name": "Huntmaster_Furgrl",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Jailer_Mkrarrg.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Jailer Mkrarrg",
+   "npcs": [
+    {
+     "id": 101031,
+     "name": "Jailer_Mkrarrg",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/King_Gragnar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "King Gragnar",
+   "npcs": [
+    {
+     "id": 101109,
+     "name": "King_Gragnar",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Koajin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Koajin",
+   "npcs": [
+    {
+     "id": 101062,
+     "name": "Koajin",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "help"
+   ],
+   "refs": {
+    "item_ids": [
+     2055,
+     2057,
+     2059,
+     17062
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Spirit_of_Garzicor"
+   ]
+  },
+  {
+   "path": "warrens/Krode_the_Diviner.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Krode the Diviner",
+   "npcs": [
+    {
+     "id": 101063,
+     "name": "Krode_the_Diviner",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Lorekeeper_Roggik.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Lorekeeper Roggik",
+   "npcs": [
+    {
+     "id": 101005,
+     "name": "Lorekeeper_Roggik",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Packmaster_Dledsh.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Packmaster Dledsh",
+   "npcs": [
+    {
+     "id": 101132,
+     "name": "Packmaster_Dledsh",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Prince_Bragnar.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Prince Bragnar",
+   "npcs": [
+    {
+     "id": 101070,
+     "name": "Prince_Bragnar",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Rikfeer_the_Arcane.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Rikfeer the Arcane",
+   "npcs": [
+    {
+     "id": 101020,
+     "name": "Rikfeer_the_Arcane",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Smithy_Rrarrgin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Smithy Rrarrgin",
+   "npcs": [
+    {
+     "id": 101018,
+     "name": "Smithy_Rrarrgin",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/The_Muglwump.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "The Muglwump",
+   "npcs": [
+    {
+     "id": 101060,
+     "name": "The_Muglwump",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Trainer_Daxgrr.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Trainer Daxgrr",
+   "npcs": [
+    {
+     "id": 101019,
+     "name": "Trainer_Daxgrr",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/Warlord_Drrig.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Warlord Drrig",
+   "npcs": [
+    {
+     "id": 101138,
+     "name": "Warlord_Drrig",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_captured_erudite.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a captured erudite",
+   "npcs": [
+    {
+     "id": 101064,
+     "name": "a_captured_erudite",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     6923
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Erudite_Prisoners"
+   ]
+  },
+  {
+   "path": "warrens/a_captured_kerran.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "a captured kerran",
+   "npcs": [
+    {
+     "id": 101069,
+     "name": "a_captured_kerran",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 8
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     6923
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::exp": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_diseased_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a diseased kobold",
+   "npcs": [
+    {
+     "id": 101093,
+     "name": "a_diseased_kobold",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101107,
+     "name": "a_diseased_kobold",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_fierce_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a fierce kobold",
+   "npcs": [
+    {
+     "id": 101047,
+     "name": "a_fierce_kobold",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101103,
+     "name": "a_fierce_kobold",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101116,
+     "name": "a_fierce_kobold",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_greater_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a greater shaman",
+   "npcs": [
+    {
+     "id": 101006,
+     "name": "a_greater_shaman",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101014,
+     "name": "a_greater_shaman",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101090,
+     "name": "a_greater_shaman",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101115,
+     "name": "a_greater_shaman",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101118,
+     "name": "a_greater_shaman",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_howler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a howler",
+   "npcs": [
+    {
+     "id": 101011,
+     "name": "a_howler",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101042,
+     "name": "a_howler",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101049,
+     "name": "a_howler",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_huge_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a huge kobold",
+   "npcs": [
+    {
+     "id": 101036,
+     "name": "a_huge_kobold",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101037,
+     "name": "a_huge_kobold",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101131,
+     "name": "a_huge_kobold",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold",
+   "npcs": [
+    {
+     "id": 101027,
+     "name": "a_kobold",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101043,
+     "name": "a_kobold",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101044,
+     "name": "a_kobold",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_archer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold archer",
+   "npcs": [
+    {
+     "id": 101046,
+     "name": "a_kobold_archer",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101052,
+     "name": "a_kobold_archer",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101071,
+     "name": "a_kobold_archer",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_brawler.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold brawler",
+   "npcs": [
+    {
+     "id": 101079,
+     "name": "a_kobold_brawler",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101117,
+     "name": "a_kobold_brawler",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101129,
+     "name": "a_kobold_brawler",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_enforcer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold enforcer",
+   "npcs": [
+    {
+     "id": 101122,
+     "name": "a_kobold_enforcer",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101123,
+     "name": "a_kobold_enforcer",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_fisherman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold fisherman",
+   "npcs": [
+    {
+     "id": 101085,
+     "name": "a_kobold_fisherman",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101086,
+     "name": "a_kobold_fisherman",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101120,
+     "name": "a_kobold_fisherman",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_guard.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold guard",
+   "npcs": [
+    {
+     "id": 101000,
+     "name": "a_kobold_guard",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101001,
+     "name": "a_kobold_guard",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101004,
+     "name": "a_kobold_guard",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_master_blacksmith.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold master blacksmith",
+   "npcs": [
+    {
+     "id": 101061,
+     "name": "a_kobold_master_blacksmith",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_outcast.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold outcast",
+   "npcs": [
+    {
+     "id": 101092,
+     "name": "a_kobold_outcast",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101094,
+     "name": "a_kobold_outcast",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101112,
+     "name": "a_kobold_outcast",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_pit_fighter.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold pit fighter",
+   "npcs": [
+    {
+     "id": 101033,
+     "name": "a_kobold_pit_fighter",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101034,
+     "name": "a_kobold_pit_fighter",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101040,
+     "name": "a_kobold_pit_fighter",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_protector.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold protector",
+   "npcs": [
+    {
+     "id": 101035,
+     "name": "a_kobold_protector",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101045,
+     "name": "a_kobold_protector",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101054,
+     "name": "a_kobold_protector",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_runt.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold runt",
+   "npcs": [
+    {
+     "id": 101002,
+     "name": "a_kobold_runt",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101048,
+     "name": "a_kobold_runt",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101104,
+     "name": "a_kobold_runt",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold scout",
+   "npcs": [
+    {
+     "id": 101056,
+     "name": "a_kobold_scout",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101088,
+     "name": "a_kobold_scout",
+     "level": 3,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101089,
+     "name": "a_kobold_scout",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_sentinel.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold sentinel",
+   "npcs": [
+    {
+     "id": 101015,
+     "name": "a_kobold_sentinel",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101025,
+     "name": "a_kobold_sentinel",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101039,
+     "name": "a_kobold_sentinel",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_sentry.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold sentry",
+   "npcs": [
+    {
+     "id": 101030,
+     "name": "a_kobold_sentry",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101032,
+     "name": "a_kobold_sentry",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101051,
+     "name": "a_kobold_sentry",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_kobold_watcher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a kobold watcher",
+   "npcs": [
+    {
+     "id": 101009,
+     "name": "a_kobold_watcher",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101101,
+     "name": "a_kobold_watcher",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101102,
+     "name": "a_kobold_watcher",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_large_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a large kobold",
+   "npcs": [
+    {
+     "id": 101013,
+     "name": "a_large_kobold",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101041,
+     "name": "a_large_kobold",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101050,
+     "name": "a_large_kobold",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101121,
+     "name": "a_large_kobold",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_lesser_shaman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a lesser shaman",
+   "npcs": [
+    {
+     "id": 101023,
+     "name": "a_lesser_shaman",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101028,
+     "name": "a_lesser_shaman",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101059,
+     "name": "a_lesser_shaman",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101100,
+     "name": "a_lesser_shaman",
+     "level": 8,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_pack_elder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pack elder",
+   "npcs": [
+    {
+     "id": 101008,
+     "name": "a_pack_elder",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101010,
+     "name": "a_pack_elder",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101022,
+     "name": "a_pack_elder",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_pack_leader.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a pack leader",
+   "npcs": [
+    {
+     "id": 101007,
+     "name": "a_pack_leader",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101012,
+     "name": "a_pack_leader",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101058,
+     "name": "a_pack_leader",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_rabid_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a rabid kobold",
+   "npcs": [
+    {
+     "id": 101029,
+     "name": "a_rabid_kobold",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101053,
+     "name": "a_rabid_kobold",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101055,
+     "name": "a_rabid_kobold",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/a_training_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a training kobold",
+   "npcs": [
+    {
+     "id": 101024,
+     "name": "a_training_kobold",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101026,
+     "name": "a_training_kobold",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/an_elite_kobold.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elite kobold",
+   "npcs": [
+    {
+     "id": 101038,
+     "name": "an_elite_kobold",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 101130,
+     "name": "an_elite_kobold",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 5
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "warrens/an_erudite_prisoner.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an erudite prisoner",
+   "npcs": [
+    {
+     "id": 101068,
+     "name": "an_erudite_prisoner",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     6923
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::say": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Erudite_Prisoners"
+   ]
+  }
+ ]
+}

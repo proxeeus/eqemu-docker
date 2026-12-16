@@ -1,0 +1,360 @@
+{
+ "zone": "cabeast",
+ "part": 2,
+ "quests": [
+  {
+   "id": "wiki:The_Penance",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:cabwest"
+   ],
+   "summary": "All five classes can get their item back, but the instruction book opens blank, the monk step ignores the natural answer, and two hand-ins give no faction.",
+   "verified": [
+    "Ragged Book 18271 from Zixo, Zand, Niska, Gristle (cabeast) and Zeegarn (cabwest); all five spawn",
+    "The_Toilmaster (npc 106066): 18271 -> Rites 18272, gives Hammer 24767 and Penance Bag 17091",
+    "Bone Fragment 24768 is obtainable, against the dossier: the hammer procs spell 1333, whose effect 32 (summon item) has base 24768; beneficial procs land on the wielder (server/zone/mob.cpp:5480)",
+    "a_mortician (npc 82012) gives 17092; recipe 9710 (8x 24768, keeps the mortar), recipe 9711 (7x 24769 + 12616 in 17091)",
+    "Final hand-in 18272 + 24770 gives 5130 / 5140 / 4190 / 5120 / 12407; wrong items come back"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "Rites of Exoneration opens blank: the item asks for book 'riteexo', the books row is named 'riteexon'. That text is the only in-game source telling the player to ask for the hammer, the bag and the mortician's mortar.",
+     "cites": [
+      "items:18272",
+      "books:681",
+      "server/common/shareddb.cpp:1408"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Master Niska asks 'You do have your bracer, correct?' but only answers to \"i don't\". 'No' and the wiki phrase 'I do not have my ...' get no reply, so a monk can look stuck at the first step.",
+     "cites": [
+      "content/quests/cabeast/Master_Niska.pl:6",
+      "wiki:The_Penance"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki shows faction gains for the shadow knight (Cabilis Residents, Legion of Cabilis) and the monk (Legion of Cabilis, Swift Tails) hand-ins. The scripts give none.",
+     "cites": [
+      "content/quests/cabeast/Squire_Gristle.pl:17",
+      "content/quests/cabeast/Master_Niska.pl:80",
+      "wiki:The_Penance"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Point the item at the existing book text (items are in shared memory: rebuild it and restart the zones).",
+     "sql": "UPDATE items SET filename = 'riteexon' WHERE id = 18272;"
+    },
+    {
+     "text": "Accept the other ways to say no (replaces line 6; the hail check stays first).",
+     "file": "content/quests/cabeast/Master_Niska.pl",
+     "code": "  elsif($text=~/i don't|do not|^no\\b/i){"
+    },
+    {
+     "text": "Add the shadow knight faction gains after the reward at line 20. The wiki gives no amounts; 2 is what the Toilmaster's other hand-in uses.",
+     "file": "content/quests/cabeast/Squire_Gristle.pl",
+     "code": "  quest::faction(440,2); #Cabilis Residents\n  quest::faction(441,2); #Legion of Cabilis"
+    },
+    {
+     "text": "Add the monk faction gains after the reward at line 83. Same remark about the amounts.",
+     "file": "content/quests/cabeast/Master_Niska.pl",
+     "code": "    quest::faction(441,2); #Legion of Cabilis\n    quest::faction(444,2); #Swift Tails"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Curscale_Shield",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "Works from start to finish.",
+   "verified": [
+    "Drill_Master_Dal (npc 106079) spawns: spawn2 16218",
+    "'ready for my task' gives Partisan Pack 17997 (6 slots), cabeast/Drill_Master_Dal.pl:14",
+    "Recipe 10084: 12672 + 12671 + 12670 + 3x Bone Chips 13073 -> 12673; all components drop and fit the pack",
+    "12673 -> Curscale Buckler 12674, 9 silver, exp, factions 441 440 445 442 444 better; wrong items come back",
+    "Gate: Legion of Cabilis (441) amiable, 100 points. An Iksar warrior has 100 from race and class alone, more after the guild note"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Dal offers [ready for your task] and later [ready for the task], but only 'ready for my task' works. Typing the bracketed words gets no reply.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Dal.pl:14",
+      "content/quests/cabeast/Drill_Master_Dal.pl:36"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki names no faction. Dal refuses anyone below amiable with the Legion, so a new shadow knight or shaman (75 points after the guild note) must first raise it a little.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Dal.pl:5",
+      "faction_list:441"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept all three wordings (lines 5 and 14).",
+     "file": "content/quests/cabeast/Drill_Master_Dal.pl",
+     "code": "$text=~/ready for (my|your|the) task/i"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Marauder_Armor",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "Works: four snout rings give a random Leech Husk piece, coin, exp and faction.",
+   "verified": [
+    "Drill_Master_Dal (npc 106079) spawns: spawn2 16218",
+    "Ring 12915 drops from an_Iksar_marauder in warslikswood (loottable 1743), 13 NPCs in all, all spawn",
+    "4x 12915 -> one of 12917, 12918, 12919, 12920, 12921; all five items exist with the wiki's stats",
+    "Factions 441 440 445 442 444 better, 14 silver, exp; fewer than four rings come back"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "With fewer than four rings the wiki has Dal say he asked for no fewer than four. Here he returns the rings with the generic line.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Dal.pl:23",
+      "wiki:Marauder_Armor"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Warrior_Pike_Quests",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:lakeofillomen",
+    "CROSS_ZONE:warslikswood",
+    "CROSS_ZONE:kurn",
+    "CROSS_ZONE:frontiermtns",
+    "CROSS_ZONE:burningwood"
+   ],
+   "summary": "All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the start of the Trooper's Pike (#4), and several NPCs keep items they shouldn't.",
+   "verified": [
+    "#0: 18203 -> 5130, Drill_Master_Vygan (npc 106078), line 46",
+    "#1: Froglok_Escort (npc 83204) drops 12675 and 12676; pie to Klok_Unlar spawns Bugrin (106137), who always drops 12677 because the loot entry has mindrop 1 (server/zone/loot.cpp:198); -> 5131",
+    "#2: pack 17027, recipe 10088, 12430 + 5131 -> 12475; recipes 10090 and 10089 -> 5132",
+    "#3: 12898, 12899, 12900 drop in kurn, recipe 10091 -> 12896; three gems + 5132 -> 12476; recipes 10092, 10093 -> 5133",
+    "#4 after the note: Moglok 18234 -> 12435; outlanders 83051 and 83170 drop 12436 and 12437; three heads + 5133 -> 12477; recipes 10094, 10095",
+    "#5: Geot 12914 -> 18074, Vyzer 12912 -> 18072, Hikyg 12913 -> 18073; with 5134 -> 12478; recipes 10099, 10100 -> 5135",
+    "Grugl (merchant 501086) sells 6027, 12470, 12471, 12473, 12474; forge in cabeast (object 12)"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "#4: Kyg offers [assist Warlord Hikyg] but the script waits for 'assist warlord kikyg'. The Sealed Note 18234 has no other source, so #4 and #5 can only be done by a player who types the misspelled name; no text leads to it.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Kyg.pl:18",
+      "content/quests/swampofnohope/Footman_Moglok.lua:10",
+      "content/quests/swampofnohope/Warlord_Hikyg.pl:38"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "#4 and #5: Warlord Hikyg keeps whatever doesn't match. Handing in the Soldier's Pike with only two heads loses all of them.",
+     "cites": [
+      "content/quests/swampofnohope/Warlord_Hikyg.pl:19"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "#1: Klok Unlar keeps every item that isn't the pie, the Partisan's Pike included.",
+     "cites": [
+      "content/quests/cabeast/Klok_Unlar.pl:10"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "#5: Vygan takes a handed-in Legionnaire's Mancatcher 5135, says one line and doesn't give it back. The final reward of this quest is lost.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Vygan.pl:81",
+      "items:5135"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "On a correct hand-in War Baron Eator first says three times that the gems or letters are missing.",
+     "cites": [
+      "content/quests/cabeast/War_Baron_Eator.pl:34",
+      "content/quests/cabeast/War_Baron_Eator.pl:48"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Grugl answers 'footman pike' but not \"footman's pike\", the wording used by Kyg and the wiki. Klok Poklon needs 'What steelhead gang', not only the bracketed words.",
+     "cites": [
+      "content/quests/cabeast/Weaponsmith_Grugl.pl:5",
+      "content/quests/cabeast/Klok_Poklon.pl:14"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Pikes #6 to #8 were only finished in Gates of Discord according to the wiki. They are unfinished here and rightly so; they don't count in this verdict.",
+     "cites": [
+      "wiki:Warrior_Pike_Quests",
+      "items:48013"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Fix the keyword on line 18.",
+     "file": "content/quests/cabeast/Drill_Master_Kyg.pl",
+     "code": " if ($text=~/assist warlord hikyg/i) {"
+    },
+    {
+     "text": "Return unused items at the end of EVENT_ITEM, after the elsif chain.",
+     "file": "content/quests/swampofnohope/Warlord_Hikyg.pl",
+     "code": "\tplugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Return unused items at the end of EVENT_ITEM.",
+     "file": "content/quests/cabeast/Klok_Unlar.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    },
+    {
+     "text": "Give the mancatcher back in the branch at line 81.",
+     "file": "content/quests/cabeast/Drill_Master_Vygan.pl",
+     "code": "\t\tquest::summonitem(5135); #Legionnaire's Mancatcher"
+    },
+    {
+     "text": "Remove the repeated 'not complete' lines 34-36 and 'I await three letters' lines 48-50.",
+     "file": "content/quests/cabeast/War_Baron_Eator.pl"
+    },
+    {
+     "text": "Accept the possessive form (line 5).",
+     "file": "content/quests/cabeast/Weaponsmith_Grugl.pl",
+     "code": " if ($text=~/footman('s)? pike/i) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Geozite_Tool_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:fieldofbone",
+    "CROSS_ZONE:swampofnohope",
+    "CROSS_ZONE:warslikswood"
+   ],
+   "summary": "All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong items.",
+   "verified": [
+    "Vygan gives satchel 17993; recipe 9879: 2x 12659 (a_large_scorpion, fieldofbone) -> 12658",
+    "12658 -> random note 18213, 18211 or 18210, Drill_Master_Vygan.pl:78; the hand-in can be repeated",
+    "Hikyg (npc 83067): 18211, bag 17994, recipe 10085 (8x 12660 from an_escaped_froglok) -> 12661 -> 12657",
+    "Zyzz (npc 78077): 18213 -> 17996, recipe 10086 (4x 12669 from a_militia_skeleton) -> 12668 -> 12657",
+    "Vyzer (npc 79078): 18210 -> 17995, recipe 10087 (18214-18217) -> 12667 -> 12657",
+    "a_goblin_thief (npc 79114) always drops one of the four pages (loottable 6799, mindrop 1)",
+    "All hand-ins raise factions 441 440 445 442 444 as on the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Warlord Hikyg has no item return. The notes all have the same name, so a player who brings him the Vyzer or Zyzz note loses it and must redo the scorpion satchel.",
+     "cites": [
+      "content/quests/swampofnohope/Warlord_Hikyg.pl:19"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Vygan needs 'what geozite tool'; the bracketed words [geozite tool] alone get no reply.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Vygan.pl:23"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki also has a goblin scout dropping the poem pages. Here only a goblin thief does, at 40-odd spawn points.",
+     "cites": [
+      "lootdrop_entries:89186/18214",
+      "wiki:Page_of_a_Poem"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items at the end of EVENT_ITEM, after the elsif chain.",
+     "file": "content/quests/swampofnohope/Warlord_Hikyg.pl",
+     "code": "\tplugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:cabeast/Drill_Master_Vygan",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:fieldofbone"
+   ],
+   "summary": "Start of pike #6 (Champion's Mancatcher), which the wiki dates to Gates of Discord; it is unfinished and can't be completed.",
+   "verified": [
+    "Line 84: Illegible Message 48006 is only shown and given back",
+    "Line 88: Sealed Message 48008 -> Champion Crown Plans 48009; 48008 comes only from Trooper_Drix (npc 78103) for Drix's Satchel 48012",
+    "48012 has no source and no recipe; 48009 is used in no recipe; Champion's Mancatcher 48013 has no source",
+    "Wiki: pike #6 'NOT Classic - Quest finished in Gates of Discord'"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "The chain stops at Drix's Satchel 48012, which can't be made, so line 88 never runs. No crown recipe exists either. Suggested: remove the branches at lines 33-42 and 81-91, with Trooper Drix's matching ones.",
+     "cites": [
+      "content/quests/cabeast/Drill_Master_Vygan.pl:88",
+      "content/quests/fieldofbone/Trooper_Drix.pl:33",
+      "items:48012",
+      "wiki:Champion's_Mancatcher"
+     ]
+    }
+   ],
+   "fixes": []
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Hierophant Zand's answer to 'skulls of di nozok' is never reached: the earlier /no/i check matches the 'no' in 'nozok'. Move line 19 above line 12, or use /\\bno\\b/i.",
+   "cites": [
+    "content/quests/cabeast/Hierophant_Zand.pl:12",
+    "content/quests/cabeast/Hierophant_Zand.pl:19"
+   ]
+  }
+ ]
+}

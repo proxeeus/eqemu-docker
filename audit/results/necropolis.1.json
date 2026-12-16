@@ -1,0 +1,379 @@
+{
+ "zone": "necropolis",
+ "part": 1,
+ "quests": [
+  {
+   "id": "repo:necropolis/#Spirit_of_Garzicor",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "This is the Blackened Diamond step of wiki quest The Spirit of Garzicor. The hand-in is right, but nothing ever spawns the spirit, so the diamond and the Ethereal Bladed Naginata can't be made.",
+   "verified": [
+    "Flawless Diamond 25814 -> Blackened Diamond 2090, 5000 exp, #Spirit_of_Garzicor.lua:8-10; 25814 drops from spawning NPCs such as Crystal_Eyes 112083",
+    "123253 has no spawn point, and no script names its id",
+    "#_ 123229 -> presence 123256 -> Corpse 123255 -> Wraith 123247 are all spawned by scripts; the chain ends there",
+    "Recipe 10114 (forge) takes Assembled Naginata 2426, 2090 and 2091",
+    "The spirits can't be hurt by melee or magic and leave after 15 minutes, as on the wiki; other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "#Spirit_of_Garzicor (123253) never spawns. The wiki has both spirits appear when Garzicor's Wraith dies, but the Wraith (123247) has no script.",
+     "cites": [
+      "npc_types:123253",
+      "npc_types:123247",
+      "content/quests/necropolis/#Garzicor-s_Corpse.lua:2",
+      "wiki:The_Spirit_of_Garzicor"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create the Wraith's script so that its death calls both spirits. Positions are from the wiki (given there as y, x); z is taken from nearby spawn points (28557, 31078, 28558) and needs a look in game. This one file fixes both spirits.",
+     "file": "content/quests/necropolis/#Garzicor-s_Wraith.lua",
+     "new": true,
+     "code": "function event_death_complete(e)\n\teq.unique_spawn(123253,0,0,1000,1523,-138,0); -- Spirit of Garzicor: Blackened Diamond\n\teq.unique_spawn(123254,0,0,800,1500,-154,0); -- Spirit of Garzicor: Gold Tinted Diamond\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:necropolis/#Spirit_of_Garzicor_",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "This is the Gold Tinted Diamond step of wiki quest The Spirit of Garzicor. The hand-in is right, but nothing ever spawns the spirit, so the diamond and the Ethereal Bladed Naginata can't be made.",
+   "verified": [
+    "Flawless Diamond 25814 -> Gold Tinted Diamond 2091, 5000 exp, #Spirit_of_Garzicor_.lua:8-10; 25814 drops from spawning NPCs such as Crystal_Eyes 112083",
+    "123254 has no spawn point, and no script names its id",
+    "#_ 123229 -> presence 123256 -> Corpse 123255 -> Wraith 123247 are all spawned by scripts; the chain ends there",
+    "Recipe 10114 (forge) takes Assembled Naginata 2426, 2090 and 2091",
+    "The spirits can't be hurt by melee or magic and leave after 15 minutes, as on the wiki; other items are returned"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "#Spirit_of_Garzicor_ (123254) never spawns. The wiki has both spirits appear when Garzicor's Wraith dies, but the Wraith (123247) has no script.",
+     "cites": [
+      "npc_types:123254",
+      "npc_types:123247",
+      "content/quests/necropolis/#Garzicor-s_Corpse.lua:2",
+      "wiki:The_Spirit_of_Garzicor"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Create the Wraith's script so that its death calls both spirits. Positions are from the wiki (given there as y, x); z is taken from nearby spawn points (28557, 31078, 28558) and needs a look in game. This one file fixes both spirits.",
+     "file": "content/quests/necropolis/#Garzicor-s_Wraith.lua",
+     "new": true,
+     "code": "function event_death_complete(e)\n\teq.unique_spawn(123253,0,0,1000,1523,-138,0); -- Spirit of Garzicor: Blackened Diamond\n\teq.unique_spawn(123254,0,0,800,1500,-154,0); -- Spirit of Garzicor: Gold Tinted Diamond\nend"
+    }
+   ]
+  },
+  {
+   "id": "repo:necropolis/#an_Odd_Looking_Spider",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:hole"
+   ],
+   "summary": "Later era: the Dragon Necropolis step of Pellillo Cogswin's torn page quest. It can't work, since the NPC it should spawn doesn't exist and the client can't see its note. Remove it.",
+   "verified": [
+    "Both spiders (123022, 123114) share spawn2 28520 at 50% each",
+    "Note to Stiggle 67053 comes from #Pellillo_Cogswin (39038) in hole, #Pellillo_Cogswin.pl:28",
+    "Note 67053 -> spawn2(123150), line 12; 123150 is not in npc_types",
+    "#Stiggles_Cogswin.pl spawns 123151 at half health, which is not in npc_types either"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The note's id is above 65535, so the Trilogy client never sees it. This also marks the quest as later content.",
+     "cites": [
+      "items:67053"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "Stiggles Cogswin (123150, 123151) doesn't exist: the spider takes the note, vanishes and nothing appears.",
+     "cites": [
+      "npc_types:123150 absent",
+      "npc_types:123151 absent",
+      "content/quests/necropolis/#an_Odd_Looking_Spider.pl:12"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "No return_items in EVENT_ITEM: the spider keeps any other item that isn't no-drop.",
+     "cites": [
+      "content/quests/necropolis/#an_Odd_Looking_Spider.pl:6"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove #an_Odd_Looking_Spider.pl and #Stiggles_Cogswin.pl together with the other steps of the quest (hole/#Pellillo_Cogswin.pl, chardok/#Tani_Cogswin.pl)."
+    }
+   ]
+  },
+  {
+   "id": "wiki:Key_to_Sleeper's_Tomb",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:eastwastes",
+    "CROSS_ZONE:sleeper",
+    "CROSS_ZONE:westwastes",
+    "CROSS_ZONE:templeveeshan",
+    "CROSS_ZONE:skyshrine"
+   ],
+   "summary": "All five talismans give the Sleeper's Key, but the tomb's entrance is not locked, so the key does nothing.",
+   "verified": [
+    "Jaled_Dar`s_shade (123011) spawns: spawn2 28498; his faction 433 has base 0 and no modifiers, so he is indifferent",
+    "Dialogue keywords aid you, sleeper, task, talisman follow from his texts, Jaled_Dar-s_shade.lua:32-41",
+    "27255, 27256, 27258, 27259 or 27266 -> key 27265 and 50000 exp, lines 56-63; other items are returned",
+    "Talismans drop from Klandicar 120084, Sontalak 120005, Zlandicar 123115, Lendiniara 124020 and Yelinak 114106; all spawn",
+    "Doors 3989 and 3990 to the lair open with key 28060 or lockpicking 200",
+    "Entrance: door 3607 in eastwastes leads to sleeper with keyitem 0"
+   ],
+   "issues": [
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "No door asks for key 27265: the entrance in Eastern Wastes (door 3607) has keyitem 0. The zone's flag_needed is the text 'Sleeper's Key', and the server only checks numeric flags. Anyone of level 46 can walk in, while the wiki requires the key.",
+     "cites": [
+      "doors:3607",
+      "zone:348",
+      "server/zone/zoning.cpp:1720",
+      "server/zone/doors.cpp:288",
+      "wiki:Sleeper's_Tomb"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He also takes Shard of Hsagra's Talisman (9296), which the wiki says was added after Luclin.",
+     "cites": [
+      "content/quests/necropolis/Jaled_Dar-s_shade.lua:56",
+      "wiki:Shard_of_Hsagra's_Talisman"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Zlandicar's Talisman always drops on the wiki. Here it is one of 8 items in three rolls at 12% each.",
+     "cites": [
+      "lootdrop_entries:26049/27258",
+      "wiki:Zlandicar"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Lock the entrance with the Sleeper's Key, the way Veeshan's Peak, Sebilis and Howling Stones are done (doors 3080, 3411, 2817).",
+     "sql": "UPDATE doors SET keyitem = 27265 WHERE id = 3607 AND zone = 'eastwastes' AND dest_zone = 'sleeper';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Key_to_Jaled_Dar's_Lair_(Neb)",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "The hearts give the key and the warbone, but Neb answers only to 'Chetari', so nothing in the game tells a player what to bring.",
+   "verified": [
+    "Neb (123045) spawns: spawn2 28505, 20% of a shared group",
+    "26033 + 26009 -> 28060 and 26040, 250000 exp, Neb.pl:34-39; other items are returned",
+    "Vaniki's Heart 26033 drops at 100% from Vaniki 123149 (8 spawn points); Zlandicar's Heart 26009 from Zlandicar 123115",
+    "Factions 463 better, 462 and 464 worse, as on the wiki",
+    "Paebala is dubious for every race (base 0, modifier -200), so Neb doesn't attack, as on the wiki",
+    "Key 28060 opens doors 3989 and 3990; Neb's Warbone matches the wiki"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Neb has no answer for Paebala, goo, Vaniki, Zlandicar and 'I will help you'. The last is where he asks for the deaths of Vaniki and Zlandicar and for proof.",
+     "cites": [
+      "content/quests/necropolis/Neb.pl:14",
+      "content/quests/necropolis/Neb.pl:18",
+      "wiki:Key_to_Jaled_Dar's_Lair_(Neb)"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Neb's greeting depends on another NPC: the hail only signals a_Paebala_Spirit_Talker (123105), which signals back. With none up, which is possible since each of its spots holds one at 33 to 50%, Neb stays silent; with several up he repeats himself.",
+     "cites": [
+      "content/quests/necropolis/Neb.pl:16",
+      "content/quests/necropolis/123105.pl:8",
+      "spawnentry:122119/123105",
+      "spawnentry:122123/123105",
+      "server/zone/entity.cpp:3760"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Zlandicar's Heart always drops on the wiki. Here it is one of 8 items in three rolls at 13% each.",
+     "cites": [
+      "lootdrop_entries:26049/26009",
+      "wiki:Zlandicar"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace EVENT_SAY (lines 14-22): Neb greets the player himself and answers every keyword. Take the five missing texts from the wiki page Key_to_Jaled_Dar's_Lair_(Neb), where each stands under its keyword. Keep the spirit talker's line as decoration, and delete its signalwith(123045,101,1000) and Neb's EVENT_SIGNAL.",
+     "file": "content/quests/necropolis/Neb.pl",
+     "code": "sub EVENT_SAY {\n  if ($text=~/hail/i) {\n    quest::signalwith(123105,99,1000);\n    quest::say(\"...\"); # the greeting now in EVENT_SIGNAL, lines 26-29\n  }\n  elsif ($text=~/i will help/i) {\n    quest::say(\"...\"); # from the wiki, under 'I will help you'\n  }\n  elsif ($text=~/goo/i) {\n    quest::say(\"...\"); # from the wiki, under 'Goo'\n  }\n  elsif ($text=~/vaniki/i) {\n    quest::say(\"...\"); # from the wiki, under 'Vaniki'\n  }\n  elsif ($text=~/zlandicar/i) {\n    quest::say(\"...\"); # from the wiki, under 'Zlandicar'\n  }\n  elsif ($text=~/chetari/i) {\n    quest::say(\"...\"); # the text now in lines 19-20\n  }\n  elsif ($text=~/paebala/i) {\n    quest::say(\"...\"); # from the wiki, under 'Paebala'\n  }\n}"
+    },
+    {
+     "text": "Stop the spirit talker from triggering a second greeting: delete this line.",
+     "file": "content/quests/necropolis/123105.pl",
+     "code": "quest::signalwith(123045,101,1000); # delete, line 8"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Key_to_Jaled_Dar's_Lair_(Zlandicar)",
+   "status": "PARTIAL",
+   "confidence": "MED",
+   "tags": [],
+   "summary": "Dialogue, head and key all work, but Zlandicar accepts the head only from allies, where the wiki asks for apprehensive.",
+   "verified": [
+    "Zlandicar (123115) spawns: spawn2 28701; he talks at any faction that doesn't make him attack",
+    "Keywords jaled dar, key and 'I am willing' follow from his texts, Zlandicar.pl:14-25",
+    "Neb's head 26010 drops at 19% from Neb 123045 (spawn2 28505)",
+    "26010 -> key 28060, 250000 exp, Zlandicar.pl:29-36; below the gate the head is returned, line 39",
+    "Factions: 464 and 462 better, 430 and 304 worse, as on the wiki",
+    "The faction cap was read from the server's default (2000); the table faction_base_data is not in the snapshot"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The hand-in needs $faction==1 (ally, 1100). Everybody starts at -500 and each Paebala killed gives +1, so it takes 1600 kills. The wiki asks for apprehensive or better: 400 points.",
+     "cites": [
+      "content/quests/necropolis/Zlandicar.pl:29",
+      "faction_list:464",
+      "npc_faction_entries:9407/464",
+      "npc_faction_entries:5086/464",
+      "wiki:Key_to_Jaled_Dar's_Lair_(Zlandicar)"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki gives +10 Zlandicar faction per Paebala and +50 for Neb; here each gives +1.",
+     "cites": [
+      "npc_faction_entries:4644/464",
+      "wiki:A_Paebala_Warrior",
+      "wiki:Neb"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Accept the head at apprehensive (6) or better, the value from the wiki.",
+     "file": "content/quests/necropolis/Zlandicar.pl",
+     "code": "if($faction <= 6 && plugin::check_handin(\\%itemcount,26010=>1)) {"
+    }
+   ]
+  },
+  {
+   "id": "repo:necropolis/Neb",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH"
+   ],
+   "summary": "Later era: Neb's step of an 'Assist Nexona' quest that takes Nexona's Poison Vial. The client can't see its items and the vial can't be made. Remove lines 44-48.",
+   "verified": [
+    "Vial 69341 -> Neb's Note 69344 and 10000 exp, Neb.pl:44-47",
+    "Container 69340 has no source; no script gives or takes 69340, and no script takes 69344",
+    "The vial needs 69342 (dropped only by NPCs of zone 210 that never spawn), 69343 (same, zone 176) and Zombie Bane 10276 (needs a Shissar venom sack)",
+    "Nexona (108513) spawns in veeshan but no script has this quest"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The quest items have ids above 65535, so the Trilogy client never sees them. This also marks the step as later content.",
+     "cites": [
+      "items:69340",
+      "items:69341",
+      "items:69344"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "cosmetic",
+     "text": "Nexona's Poison Vial can't be made: its container and three ingredients have no source.",
+     "cites": [
+      "items:69340",
+      "items:69342",
+      "items:69343",
+      "items:10276"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Delete the second check_handin block, lines 44-48.",
+     "file": "content/quests/necropolis/Neb.pl"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "degrades",
+   "text": "a_swarming_beetle calls quest::depop() two minutes after it spawns. Beetles placed by spawn2 (seven nest spots, such as 31054 and 31060) switch their spot off that way, so nests and beetles die out until the zone restarts. Use quest::depop_withtimer() in line 6.",
+   "cites": [
+    "content/quests/necropolis/a_swarming_beetle.pl:6",
+    "spawnentry:130073/123132",
+    "spawnentry:130079/123132",
+    "server/zone/spawn2.cpp:357"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "degrades",
+   "text": "Chetari_Courier (123102, 123117) is in no spawn group. It is the only source of Wurmscale Scroll (1718) for the Mask of War quest; the fix is in the Kael report.",
+   "cites": [
+    "npc_types:123102",
+    "npc_types:123117",
+    "items:1718",
+    "wiki:Mask_of_War_Quest"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "a_pile_of_bones.pl never runs: no NPC of that name spawns in this zone, so touching the bones doesn't wake a dragon construct.",
+   "cites": [
+    "content/quests/necropolis/a_pile_of_bones.pl:1"
+   ]
+  },
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "123105.pl hides a_Paebala_Spirit_Talker.lua for that one spirit talker, so it lacks the combat lines of the others.",
+   "cites": [
+    "content/quests/necropolis/123105.pl:4",
+    "content/quests/necropolis/a_Paebala_Spirit_Talker.lua:1"
+   ]
+  }
+ ]
+}

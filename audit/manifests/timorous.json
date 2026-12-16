@@ -1,0 +1,3196 @@
+{
+ "zone": "timorous",
+ "long_name": "Timorous Deep",
+ "zone_id": 96,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 2,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 1,
+  "cross_zone_quests_starting_here": 1,
+  "quests_from_other_zones": 8,
+  "scripts": 55,
+  "scripts_by_kind": {
+   "dialogue": 4,
+   "flavour": 9,
+   "gives_without_handin": 2,
+   "handin": 13,
+   "scripted_event": 22,
+   "unreachable": 5
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Cannibalize_II_(Evil)",
+   "bucket": "MATCHED",
+   "title": "Cannibalize II (Evil)",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Cannibalize_II_(Evil)",
+   "wiki_revision": 432427,
+   "start_zones": [
+    "timorous"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "citymist",
+    "dreadlands",
+    "kaesora",
+    "karnor",
+    "trakanon"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": null,
+   "min_level_text": null,
+   "classes": "Shaman",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An army behemoth",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "citymist"
+     ],
+     "wiki_zones": [
+      "citymist"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A froglok yun shaman",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "gukbottom",
+      "trakanon"
+     ],
+     "wiki_zones": [
+      "gukbottom",
+      "trakanon"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gem cutter skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "dreadlands"
+     ],
+     "wiki_zones": [
+      "dreadlands"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "The Great Oowomp",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "timorous"
+     ],
+     "wiki_zones": [
+      "timorous"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Skeletal warlord",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "karnor",
+      "sebilis"
+     ],
+     "wiki_zones": [
+      "karnor"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Spectral Guardian",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "kaesora"
+     ],
+     "wiki_zones": [
+      "kaesora"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Crushed Diamonds",
+     "db_ids": [
+      12945
+     ]
+    },
+    {
+     "name": "Greyish Bone Chips",
+     "db_ids": [
+      12943
+     ]
+    },
+    {
+     "name": "Strange Ochre Clay",
+     "db_ids": [
+      12942
+     ]
+    },
+    {
+     "name": "Yun Shaman Powder",
+     "db_ids": [
+      12944
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dread Diamond",
+     "db_ids": [
+      12946
+     ]
+    },
+    {
+     "name": "McMerin's Feast",
+     "db_ids": []
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "McMerin's Feast"
+   ],
+   "scripts": [
+    {
+     "path": "dreadlands/gem_cutter_skeleton.pl",
+     "npc": "gem cutter skeleton",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 40,
+       "requires": [
+        {
+         "id": 10073,
+         "name": "Dufrenite",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12946,
+         "name": "Dread Diamond"
+        }
+       ],
+       "factions": [],
+       "exp": 3000,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "timorous/The_Great_Oowomp.pl",
+     "npc": "The Great Oowomp",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 57,
+       "requires": [
+        {
+         "id": 12942,
+         "name": "Strange Ochre Clay",
+         "qty": 1
+        },
+        {
+         "id": 12945,
+         "name": "Crushed Diamonds",
+         "qty": 1
+        },
+        {
+         "id": 12944,
+         "name": "Yun Shaman Powder",
+         "qty": 1
+        },
+        {
+         "id": 12943,
+         "name": "Greyish Bone Chips",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 12941,
+         "name": "Spell: Cannibalize II"
+        }
+       ],
+       "factions": [],
+       "exp": 45000,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The dialogue, all four components, both ways to the crushed diamonds and the scroll work."
+   }
+  },
+  {
+   "id": "wiki:Medallion_of_the_Jarsath_Quest",
+   "bucket": "MATCHED",
+   "title": "Medallion of the Jarsath Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Medallion_of_the_Jarsath_Quest",
+   "wiki_revision": 423232,
+   "start_zones": [
+    "timorous"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "firiona",
+    "lakeofillomen",
+    "swampofnohope"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Hole"
+   ],
+   "era_source": "page",
+   "min_level": 51,
+   "min_level_text": "51+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An Ancient Jarsath",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "firiona"
+     ],
+     "wiki_zones": [
+      "firiona"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Bloodgill Marauder",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "lakeofillomen"
+     ],
+     "wiki_zones": [
+      "lakeofillomen"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Xiblin Fizzlebik",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "timorous"
+     ],
+     "wiki_zones": [
+      "timorous"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Medallion of the Jarsath",
+     "db_ids": [
+      19954
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "timorous/Xiblin_Fizzlebik.pl",
+     "npc": "Xiblin Fizzlebik",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 19,
+       "requires": [
+        {
+         "id": 19959,
+         "name": "Piece of a medallion",
+         "qty": 1
+        },
+        {
+         "id": 19960,
+         "name": "Piece of a medallion",
+         "qty": 1
+        },
+        {
+         "id": 19961,
+         "name": "Piece of a medallion",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 19954,
+         "name": "Medallion of the Jarsath"
+        }
+       ],
+       "factions": [],
+       "exp": 100,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The three pieces can be had and give the medallion, but Xiblin keeps every wrong or incomplete hand-in."
+   }
+  },
+  {
+   "id": "repo:timorous/Scout_Sihmoj",
+   "bucket": "REPO_ONLY",
+   "title": "Scout Sihmoj (timorous)",
+   "script": "timorous/Scout_Sihmoj.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 9048,
+     "name": "Sack of Broken Glass"
+    },
+    {
+     "id": 17360,
+     "name": "Black Silk Sack"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 96078,
+     "name": "Scout_Sihmoj",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 8,
+     "requires": [
+      {
+       "id": 9045,
+       "name": "Seal of Elder Dumul",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 17360,
+       "name": "Black Silk Sack"
+      }
+     ],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn",
+       "npc_id": 96328
+      }
+     ]
+    },
+    {
+     "line": 15,
+     "requires": [
+      {
+       "id": 9047,
+       "name": "Sack of Broken Glass",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 9048,
+       "name": "Sack of Broken Glass"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "A step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal has no source."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Cleric_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "lakerathe"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "timorous/96080.pl",
+    "timorous/Avatar_of_Water.pl",
+    "timorous/Jhassad_Oceanson.pl",
+    "timorous/Natasha_Whitewater.pl",
+    "timorous/Omat_Vastsea.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "timorous/Alrik_Farsight.pl",
+    "timorous/Dolgin_Codslayer.pl",
+    "timorous/Xiblin_Fizzlebik.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monk_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "timorous/118043.pl",
+    "timorous/Lheao.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Monk_Shackle_Quests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "timorous/The_Great_Oowomp.pl",
+    "timorous/a_dancing_skeleton.pl",
+    "timorous/an_Iksar_master.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Necromancer_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "nektulos"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "timorous/Drendico_Metalbones.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "timorous/Alrik_Farsight.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Saucy_Salted_Seadragon_Steak",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cobaltscar"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Sebilis_and_Veeshan's_Peak_Key_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "trakanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "timorous/Xiblin_Fizzlebik.pl"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "timorous/#Barrel_Barge.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Barrel Barge",
+   "npcs": [
+    {
+     "id": 96316,
+     "name": "#Barrel_Barge",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     37160
+    ],
+    "grid_ids": [
+     39
+    ],
+    "npc_ids": [
+     37160,
+     96316
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#Bloated_Belly.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Bloated Belly",
+   "npcs": [
+    {
+     "id": 96317,
+     "name": "#Bloated_Belly",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     93301
+    ],
+    "grid_ids": [
+     38
+    ],
+    "npc_ids": [
+     93301,
+     96317
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::debugshout": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#Deela.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Deela",
+   "npcs": [
+    {
+     "id": 96071,
+     "name": "#Deela",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 8
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 19
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 41
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "butcher",
+    "firiona",
+    "oasis",
+    "overthere"
+   ],
+   "refs": {
+    "grid_ids": [
+     20,
+     30
+    ],
+    "npc_ids": [
+     96075,
+     96301
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 8,
+    "quest::saylink": 4,
+    "quest::set_proximity": 1,
+    "quest::setglobal": 8,
+    "quest::spawn2": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#Deela_org.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Deela org",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 20
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "butcher",
+    "firiona",
+    "oasis",
+    "overthere"
+   ],
+   "refs": {
+    "grid_ids": [
+     20,
+     30
+    ],
+    "npc_ids": [
+     96075,
+     96301
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 8,
+    "quest::say": 6,
+    "quest::set_proximity": 1,
+    "quest::setglobal": 8,
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#Island_Shuttle.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Island Shuttle",
+   "npcs": [
+    {
+     "id": 96075,
+     "name": "#Island_Shuttle",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 37,
+    "quest::depop": 1,
+    "quest::setglobal": 37
+   },
+   "flags": [
+    "event_never_called:EVENT_WAYPOINT"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#Maidens_Voyage.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Maidens Voyage",
+   "npcs": [
+    {
+     "id": 96301,
+     "name": "#Maidens_Voyage",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT",
+     "line": 15
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     20
+    ],
+    "npc_ids": [
+     96075
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 33,
+    "quest::depop": 1,
+    "quest::setglobal": 33,
+    "quest::spawn2": 1
+   },
+   "flags": [
+    "event_never_called:EVENT_WAYPOINT",
+    "shadowed_by_id_script:96301"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#ZonerToButcherblock.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToButcherblock",
+   "npcs": [
+    {
+     "id": 96359,
+     "name": "#ZonerToButcherBlock",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     68
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::shout": 1
+   },
+   "flags": [
+    "file_name_case_differs"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#ZonerToFiriona.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToFiriona",
+   "npcs": [
+    {
+     "id": 96360,
+     "name": "#ZonerToFiriona",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     84
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::shout": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#ZonerToOasis.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToOasis",
+   "npcs": [
+    {
+     "id": 96362,
+     "name": "#ZonerToOasis",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     37
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::shout": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#ZonerToOverthere.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "ZonerToOverthere",
+   "npcs": [
+    {
+     "id": 96361,
+     "name": "#ZonerToOverthere",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 13
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     93
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::shout": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#_#_4.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "# 4",
+   "npcs": [
+    {
+     "id": 96314,
+     "name": "#_#_4",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 11
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     37
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/#_8_.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "8",
+   "npcs": [
+    {
+     "id": 96315,
+     "name": "#_8_",
+     "level": 2,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     93
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/118043.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an elder shardwurm",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "I have found the book Immortals",
+    "I will take this responsibility",
+    "What Celestial Fists"
+   ],
+   "refs": {
+    "item_ids": [
+     1682,
+     1683,
+     12970
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/2030.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Tomer Instogle",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "i want to see the dancing skeleton",
+    "i will help gather components",
+    "who is McMerin clan"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [
+    "npc_not_in_this_zone"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96080.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Natasha Whitewater",
+   "npcs": [
+    {
+     "id": 96080,
+     "name": "Natasha_Whitewater",
+     "level": 40,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28018,
+     28052,
+     28054,
+     28056
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::depop": 2,
+    "quest::emote": 1,
+    "quest::say": 2,
+    "quest::settimer": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/96301.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Maidens Voyage",
+   "npcs": [
+    {
+     "id": 96301,
+     "name": "#Maidens_Voyage",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_DEPART",
+     "line": 10
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 14
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 62
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 154
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     84401
+    ],
+    "npc_ids": [
+     84401,
+     96301,
+     96320,
+     96353,
+     96354,
+     96355,
+     96356,
+     96357,
+     96358
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 1,
+    "quest::debugshout": 11,
+    "quest::depop": 1,
+    "quest::pause": 5,
+    "quest::resume": 1,
+    "quest::settimer": 2,
+    "quest::shout": 2,
+    "quest::signalwith": 9,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96320.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Island",
+   "npcs": [
+    {
+     "id": 96320,
+     "name": "#Captains_Skiff_Island",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 4
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     33
+    ],
+    "npc_ids": [
+     96301
+    ]
+   },
+   "api_calls": {
+    "quest::shout": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1,
+    "quest::stop": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96353.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Boat Controller",
+   "npcs": [
+    {
+     "id": 96353,
+     "name": "#Boat_Controller",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     68150,
+     68319,
+     68320,
+     68321
+    ],
+    "grid_ids": [
+     31
+    ],
+    "npc_ids": [
+     68150,
+     68319,
+     68320,
+     68321,
+     96301,
+     96316,
+     96317,
+     96355,
+     96356,
+     96357,
+     96358
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 4,
+    "quest::debugshout": 3,
+    "quest::set_proximity": 1,
+    "quest::shout": 2,
+    "quest::signalwith": 2,
+    "quest::spawn2": 7
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96354.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Island",
+   "npcs": [
+    {
+     "id": 96354,
+     "name": "#Captains_Skiff_Island",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 4
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     32
+    ],
+    "npc_ids": [
+     96301
+    ]
+   },
+   "api_calls": {
+    "quest::shout": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1,
+    "quest::stop": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96355.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Butcher",
+   "npcs": [
+    {
+     "id": 96355,
+     "name": "#Captains_Skiff_Butcher",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 3
+    },
+    {
+     "event": "EVENT_WAYPOINT_DEPART",
+     "line": 13
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     68315
+    ],
+    "grid_ids": [
+     34
+    ],
+    "npc_ids": [
+     68315,
+     96301,
+     96355
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 2,
+    "quest::debugshout": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96356.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Butcher",
+   "npcs": [
+    {
+     "id": 96356,
+     "name": "#Captains_Skiff_Butcher",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 3
+    },
+    {
+     "event": "EVENT_WAYPOINT_DEPART",
+     "line": 13
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     68315
+    ],
+    "grid_ids": [
+     35
+    ],
+    "npc_ids": [
+     68315,
+     96301,
+     96356
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96357.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Butcher",
+   "npcs": [
+    {
+     "id": 96357,
+     "name": "#Captains_Skiff_Butcher",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 3
+    },
+    {
+     "event": "EVENT_WAYPOINT_DEPART",
+     "line": 13
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     68315
+    ],
+    "grid_ids": [
+     36
+    ],
+    "npc_ids": [
+     68315,
+     96301,
+     96357
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/96358.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Captains Skiff Butcher",
+   "npcs": [
+    {
+     "id": 96358,
+     "name": "#Captains_Skiff_Butcher",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 3
+    },
+    {
+     "event": "EVENT_WAYPOINT_DEPART",
+     "line": 13
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "cross_zone_signal_npc_ids": [
+     68315
+    ],
+    "grid_ids": [
+     37
+    ],
+    "npc_ids": [
+     68315,
+     96301,
+     96358
+    ]
+   },
+   "api_calls": {
+    "quest::crosszonesignalnpcbynpctypeid": 1,
+    "quest::depop": 1,
+    "quest::pause": 1,
+    "quest::signalwith": 1,
+    "quest::start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Alrik_Farsight.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Alrik Farsight",
+   "npcs": [
+    {
+     "id": 96032,
+     "name": "Alrik_Farsight",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 41
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "ancient artifacts",
+    "ancient type of bowl",
+    "hail",
+    "take the artifact"
+   ],
+   "refs": {
+    "item_ids": [
+     18960,
+     20457,
+     20474
+    ],
+    "npc_ids": [
+     96035
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 3,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::signalwith": 2,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Avatar_of_Water.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Avatar of Water",
+   "npcs": [
+    {
+     "id": 96086,
+     "name": "Avatar_of_Water",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     5532,
+     28023
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Cursed_Traveler.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Cursed Traveler",
+   "npcs": [
+    {
+     "id": 96056,
+     "name": "Cursed_Traveler",
+     "level": 1,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Dolgin_Codslayer.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Dolgin Codslayer",
+   "npcs": [
+    {
+     "id": 96018,
+     "name": "Dolgin_Codslayer",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "beast",
+    "faydedar",
+    "hail",
+    "risk it"
+   ],
+   "refs": {
+    "item_ids": [
+     20696
+    ],
+    "npc_ids": [
+     96073
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::say": 5,
+    "quest::spawn2": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Draz_Nurakk.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Draz Nurakk",
+   "npcs": [
+    {
+     "id": 96328,
+     "name": "Draz_Nurakk",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     96322
+    ]
+   },
+   "api_calls": {
+    "quest::spawn": 6
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Drendico_Metalbones.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "Drendico Metalbones",
+   "npcs": [
+    {
+     "id": 96034,
+     "name": "Drendico_Metalbones",
+     "level": 56,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     18086,
+     20653
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::ding": 2,
+    "quest::emote": 2,
+    "quest::exp": 2,
+    "quest::say": 2,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Necromancer_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Faydedar.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Faydedar",
+   "npcs": [
+    {
+     "id": 96363,
+     "name": "Faydedar",
+     "level": 54,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     96073
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Grandmaster_Rinmark.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Grandmaster Rinmark",
+   "npcs": [
+    {
+     "id": 96325,
+     "name": "Grandmaster_Rinmark",
+     "level": 61,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     96326
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::settimer": 1,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Jhassad_Oceanson.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jhassad Oceanson",
+   "npcs": [
+    {
+     "id": 96074,
+     "name": "Jhassad_Oceanson",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     21
+    ],
+    "item_ids": [
+     28023,
+     28048,
+     28049,
+     28050
+    ],
+    "npc_ids": [
+     96086
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1,
+    "quest::unique_spawn": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Lheao.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Lheao",
+   "npcs": [
+    {
+     "id": 96001,
+     "name": "Lheao",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "celestial fists",
+    "found the book of immortals",
+    "hail",
+    "responsibility"
+   ],
+   "refs": {
+    "item_ids": [
+     1682,
+     1683,
+     12970
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 2,
+    "quest::say": 6,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Master_Rinmark.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Master Rinmark",
+   "npcs": [
+    {
+     "id": 96326,
+     "name": "Master_Rinmark",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     96327
+    ]
+   },
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::emote": 1,
+    "quest::settimer": 1,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Natasha_Whitewater.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Natasha Whitewater",
+   "npcs": [
+    {
+     "id": 96080,
+     "name": "Natasha_Whitewater",
+     "level": 40,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     28018,
+     28052,
+     28054,
+     28056
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::depop": 2,
+    "quest::emote": 1,
+    "quest::say": 3,
+    "quest::settimer": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [
+    "shadowed_by_id_script:96080"
+   ],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Ogre_Wise_One.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ogre Wise One",
+   "npcs": [
+    {
+     "id": 96000,
+     "name": "Ogre_Wise_One",
+     "level": 18,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96003,
+     "name": "Ogre_Wise_One",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Omat_Vastsea.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Omat Vastsea",
+   "npcs": [
+    {
+     "id": 96033,
+     "name": "Omat_Vastsea",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 18
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "Fennin Ro",
+    "Triumvirate",
+    "hail",
+    "plasmatic priesthood"
+   ],
+   "refs": {
+    "item_ids": [
+     1299,
+     18170,
+     28017,
+     28019,
+     28047,
+     28048,
+     28049,
+     28050,
+     28051
+    ],
+    "npc_ids": [
+     96074,
+     96080
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 1,
+    "plugin::check_handin": 4,
+    "plugin::return_items": 1,
+    "quest::ding": 4,
+    "quest::emote": 1,
+    "quest::exp": 3,
+    "quest::say": 8,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1,
+    "quest::summonitem": 4,
+    "quest::unique_spawn": 3
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cleric_Epic_Quest"
+   ]
+  },
+  {
+   "path": "timorous/Raider_Watchman.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Raider Watchman",
+   "npcs": [
+    {
+     "id": 96006,
+     "name": "Raider_Watchman",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96031,
+     "name": "Raider_Watchman",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Rinmark.pl",
+   "lang": "perl",
+   "kind": "scripted_event",
+   "npc_name": "Rinmark",
+   "npcs": [
+    {
+     "id": 96327,
+     "name": "Rinmark",
+     "level": 42,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 3
+    },
+    {
+     "event": "EVENT_AGGRO",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::depop": 1,
+    "quest::say": 2,
+    "quest::settimer": 1,
+    "quest::stoptimer": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/Scout_Sihmoj.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Scout Sihmoj",
+   "npcs": [
+    {
+     "id": 96078,
+     "name": "Scout_Sihmoj",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     9045,
+     9047,
+     9048,
+     17360
+    ],
+    "npc_ids": [
+     96328
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 2,
+    "plugin::return_items": 1,
+    "quest::say": 4,
+    "quest::spawn": 1,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/The_Great_Oowomp.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "The Great Oowomp",
+   "npcs": [
+    {
+     "id": 96004,
+     "name": "The_Great_Oowomp",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 33
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 49
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 67
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 78
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 84
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "McMerin clan",
+    "dancing skeleton",
+    "hail",
+    "help gather components"
+   ],
+   "refs": {
+    "item_ids": [
+     12941,
+     12942,
+     12943,
+     12944,
+     12945
+    ],
+    "npc_ids": [
+     96352
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 1,
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 8,
+    "quest::settimer": 2,
+    "quest::signalwith": 1,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cannibalize_II_(Evil)",
+    "Monk_Shackle_Quests"
+   ]
+  },
+  {
+   "path": "timorous/Xiblin_Fizzlebik.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Xiblin Fizzlebik",
+   "npcs": [
+    {
+     "id": 96035,
+     "name": "Xiblin_Fizzlebik",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 18
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 27
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Jarsath tribe",
+    "hail",
+    "help",
+    "looking for"
+   ],
+   "refs": {
+    "item_ids": [
+     19954,
+     19959,
+     19960,
+     19961
+    ],
+    "npc_ids": [
+     96032
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::signalwith": 1,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Medallion_of_the_Jarsath_Quest",
+    "Sebilis_and_Veeshan's_Peak_Key_Quest"
+   ]
+  },
+  {
+   "path": "timorous/a_dancing_skeleton.pl",
+   "lang": "perl",
+   "kind": "gives_without_handin",
+   "npc_name": "a dancing skeleton",
+   "npcs": [
+    {
+     "id": 96352,
+     "name": "a_dancing_skeleton",
+     "level": 29,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 28
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 52
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 60
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "gomoz",
+    "hail",
+    "return the hand to cabilis",
+    "talon southpaw"
+   ],
+   "refs": {
+    "item_ids": [
+     17037
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 5,
+    "quest::depop": 1,
+    "quest::emote": 3,
+    "quest::say": 6,
+    "quest::settimer": 8,
+    "quest::stoptimer": 10,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Shackle_Quests"
+   ]
+  },
+  {
+   "path": "timorous/an_Elven_Overseer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Elven Overseer",
+   "npcs": [
+    {
+     "id": 96068,
+     "name": "an_Elven_Overseer",
+     "level": 24,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/an_Iksar_master.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an Iksar master",
+   "npcs": [
+    {
+     "id": 96002,
+     "name": "an_Iksar_master",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 43
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 54
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Gomoz",
+    "assist old Rinmark in completing his rock garden",
+    "hail",
+    "master rinmark",
+    "return the hand to Cabilis",
+    "student",
+    "talon southpaw",
+    "test of patience",
+    "whistling fists"
+   ],
+   "refs": {
+    "faction_ids": [
+     441,
+     444
+    ],
+    "item_ids": [
+     4195,
+     12797,
+     12815,
+     12829,
+     12836,
+     17036,
+     17039,
+     17040
+    ],
+    "npc_ids": [
+     96325
+    ]
+   },
+   "api_calls": {
+    "plugin::DoAnim": 2,
+    "plugin::check_handin": 3,
+    "plugin::return_items": 1,
+    "quest::depop": 1,
+    "quest::ding": 3,
+    "quest::emote": 9,
+    "quest::exp": 3,
+    "quest::faction": 6,
+    "quest::say": 4,
+    "quest::settimer": 3,
+    "quest::spawn2": 1,
+    "quest::stoptimer": 2,
+    "quest::summonitem": 5
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Monk_Shackle_Quests"
+   ]
+  },
+  {
+   "path": "timorous/an_Ogre_Raider.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an Ogre Raider",
+   "npcs": [
+    {
+     "id": 96005,
+     "name": "an_Ogre_Raider",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/an_elven_ranger.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elven ranger",
+   "npcs": [
+    {
+     "id": 96037,
+     "name": "an_elven_ranger",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96064,
+     "name": "an_elven_ranger",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/an_elven_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elven scout",
+   "npcs": [
+    {
+     "id": 96038,
+     "name": "an_elven_scout",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96063,
+     "name": "an_elven_scout",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96067,
+     "name": "an_elven_scout",
+     "level": 17,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/an_elven_war_scout.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "an elven war scout",
+   "npcs": [
+    {
+     "id": 96062,
+     "name": "an_elven_war_scout",
+     "level": 21,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 96065,
+     "name": "an_elven_war_scout",
+     "level": 19,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/test2.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "test2",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "butcherblock",
+    "go",
+    "north ro"
+   ],
+   "refs": {
+    "zone_ids": [
+     34,
+     68,
+     202
+    ]
+   },
+   "api_calls": {
+    "quest::emote": 3,
+    "quest::movepc": 3,
+    "quest::say": 4
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/old/#_#.pl",
+   "lang": "perl",
+   "kind": "unreachable",
+   "npc_name": "#",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 12
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     84
+    ]
+   },
+   "api_calls": {
+    "quest::movepc": 1,
+    "quest::set_proximity": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/old/96302.pl",
+   "lang": "perl",
+   "kind": "unreachable",
+   "npc_name": "96302",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 5
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 10
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "zone_ids": [
+     68
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 3,
+    "quest::movepc": 1,
+    "quest::set_proximity": 1,
+    "quest::setglobal": 3,
+    "quest::shout": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/old/96310.pl",
+   "lang": "perl",
+   "kind": "unreachable",
+   "npc_name": "96310",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 6
+    },
+    {
+     "event": "EVENT_WAYPOINT",
+     "line": 15
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 39
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 84
+    }
+   ],
+   "proximity": true,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     20,
+     30
+    ],
+    "npc_ids": [
+     96075,
+     96301
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 16,
+    "quest::set_proximity": 1,
+    "quest::setglobal": 16,
+    "quest::settimer": 3,
+    "quest::spawn2": 2,
+    "quest::stoptimer": 6
+   },
+   "flags": [
+    "event_never_called:EVENT_WAYPOINT"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/old/96320.pl",
+   "lang": "perl",
+   "kind": "unreachable",
+   "npc_name": "96320",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 192
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 207
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::delglobal": 41,
+    "quest::depop": 3,
+    "quest::setglobal": 41,
+    "quest::settimer": 1,
+    "quest::shout": 27,
+    "quest::stoptimer": 1
+   },
+   "flags": [
+    "event_never_called:EVENT_WAYPOINT"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "timorous/old/96321.pl",
+   "lang": "perl",
+   "kind": "unreachable",
+   "npc_name": "96321",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     25,
+     26
+    ],
+    "npc_ids": [
+     96320
+    ]
+   },
+   "api_calls": {
+    "quest::delglobal": 1,
+    "quest::depop": 3,
+    "quest::setglobal": 1,
+    "quest::shout": 1,
+    "quest::signal": 2,
+    "quest::spawn2": 2
+   },
+   "flags": [
+    "event_never_called:EVENT_WAYPOINT"
+   ],
+   "wiki_quests": []
+  }
+ ]
+}

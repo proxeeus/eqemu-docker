@@ -1,0 +1,2238 @@
+{
+ "zone": "droga",
+ "long_name": "The Temple of Droga",
+ "zone_id": 81,
+ "era": "Kunark",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 0,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 2,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 3,
+  "scripts": 32,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 26,
+   "handin": 4,
+   "scripted_event": 1
+  }
+ },
+ "quests": [
+  {
+   "id": "repo:droga/Jeren_Manri",
+   "bucket": "REPO_ONLY",
+   "title": "Jeren Manri (droga)",
+   "script": "droga/Jeren_Manri.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 15960,
+     "name": "The Reflecting Pools of Tanaan"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 81116,
+     "name": "Jeren_Manri",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 13,
+     "requires": [
+      {
+       "id": 15959,
+       "name": "Goblins and Their Religions",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 15960,
+       "name": "The Reflecting Pools of Tanaan"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "A middle step of a book errand between Thiran and Jeren Manri; Jeren never spawns, the book he wants has no source and Thiran doesn't exist."
+   }
+  },
+  {
+   "id": "repo:droga/an_Iksar_slave",
+   "bucket": "REPO_ONLY",
+   "title": "an Iksar slave (droga)",
+   "script": "droga/an_Iksar_slave.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "An_iksar_slave",
+   "wiki_npc_page_quests": [
+    "Monk_Shackle_Quests"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Kunark",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 81333,
+     "name": "an_Iksar_slave",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 107324,
+     "name": "an_Iksar_slave",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 107325,
+     "name": "an_Iksar_slave",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 39,
+     "requires": [
+      {
+       "id": 12839,
+       "name": "Coppernickel Key",
+       "qty": 1
+      },
+      {
+       "id": 4195,
+       "name": "Shackle of Bronze",
+       "qty": 1
+      },
+      {
+       "id": 4194,
+       "name": "Shackle of Copper",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 4196,
+       "name": "Shackle of Steel"
+      }
+     ],
+     "factions": [],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The Shackle of Steel step of the Monk Shackle Quests (wiki: Monk_Shackle_Quests); it works."
+   },
+   "chain_links": [
+    {
+     "item_id": 4194,
+     "from": "cabeast/Master_Niska.pl"
+    },
+    {
+     "item_id": 4195,
+     "from": "timorous/an_Iksar_master.pl"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Crusader's_Tests",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "cabeast"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "droga/an_enslaved_iksar.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Di'Zok_Signet_of_Service_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "chardok"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Regal_Band_of_Bathezid_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "chardok"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "droga/an_angry_goblin.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "droga/#A_Fierce_Drogan_Spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "A Fierce Drogan Spider",
+   "npcs": [
+    {
+     "id": 81163,
+     "name": "#A_Fierce_Drogan_Spider",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/#a_savage_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a savage drogan spider",
+   "npcs": [
+    {
+     "id": 81042,
+     "name": "#a_savage_drogan_spider",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/#an_iksar_slave.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "an iksar slave",
+   "npcs": [
+    {
+     "id": 81335,
+     "name": "#an_iksar_slave",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 16
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 22
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "digalis",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/Jeren_Manri.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Jeren Manri",
+   "npcs": [
+    {
+     "id": 81116,
+     "name": "Jeren_Manri",
+     "level": 35,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 12
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {
+    "item_ids": [
+     15959,
+     15960
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::emote": 1,
+    "quest::say": 2,
+    "quest::summonitem": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/Warlord_Skargus.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Warlord Skargus",
+   "npcs": [
+    {
+     "id": 81476,
+     "name": "Warlord_Skargus",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 2
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 6
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_deadly_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a deadly drogan spider",
+   "npcs": [
+    {
+     "id": 81014,
+     "name": "a_deadly_drogan_spider",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81029,
+     "name": "a_deadly_drogan_spider",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81093,
+     "name": "a_deadly_drogan_spider",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81178,
+     "name": "a_deadly_drogan_spider",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81193,
+     "name": "a_deadly_drogan_spider",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81257,
+     "name": "a_deadly_drogan_spider",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a drogan spider",
+   "npcs": [
+    {
+     "id": 81080,
+     "name": "a_drogan_spider",
+     "level": 46,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81092,
+     "name": "a_drogan_spider",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81121,
+     "name": "a_drogan_spider",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81206,
+     "name": "a_drogan_spider",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81244,
+     "name": "a_drogan_spider",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81256,
+     "name": "a_drogan_spider",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81285,
+     "name": "a_drogan_spider",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_blood_ritualist.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin blood ritualist",
+   "npcs": [
+    {
+     "id": 81038,
+     "name": "a_goblin_blood_ritualist",
+     "level": 46,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81067,
+     "name": "a_goblin_blood_ritualist",
+     "level": 47,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81079,
+     "name": "a_goblin_blood_ritualist",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81107,
+     "name": "a_goblin_blood_ritualist",
+     "level": 48,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81108,
+     "name": "a_goblin_blood_ritualist",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81202,
+     "name": "a_goblin_blood_ritualist",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81231,
+     "name": "a_goblin_blood_ritualist",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81243,
+     "name": "a_goblin_blood_ritualist",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81271,
+     "name": "a_goblin_blood_ritualist",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81272,
+     "name": "a_goblin_blood_ritualist",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_bone_caller.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin bone caller",
+   "npcs": [
+    {
+     "id": 81025,
+     "name": "a_goblin_bone_caller",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81027,
+     "name": "a_goblin_bone_caller",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81030,
+     "name": "a_goblin_bone_caller",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81189,
+     "name": "a_goblin_bone_caller",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81191,
+     "name": "a_goblin_bone_caller",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81194,
+     "name": "a_goblin_bone_caller",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_bone_caster.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin bone caster",
+   "npcs": [
+    {
+     "id": 81017,
+     "name": "a_goblin_bone_caster",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81037,
+     "name": "a_goblin_bone_caster",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81043,
+     "name": "a_goblin_bone_caster",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81181,
+     "name": "a_goblin_bone_caster",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81201,
+     "name": "a_goblin_bone_caster",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81207,
+     "name": "a_goblin_bone_caster",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_bone_knight.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin bone knight",
+   "npcs": [
+    {
+     "id": 81016,
+     "name": "a_goblin_bone_knight",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81031,
+     "name": "a_goblin_bone_knight",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81084,
+     "name": "a_goblin_bone_knight",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81180,
+     "name": "a_goblin_bone_knight",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81195,
+     "name": "a_goblin_bone_knight",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81248,
+     "name": "a_goblin_bone_knight",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_bone_ritualist.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin bone ritualist",
+   "npcs": [
+    {
+     "id": 81056,
+     "name": "a_goblin_bone_ritualist",
+     "level": 59,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81059,
+     "name": "a_goblin_bone_ritualist",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81082,
+     "name": "a_goblin_bone_ritualist",
+     "level": 61,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81220,
+     "name": "a_goblin_bone_ritualist",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81223,
+     "name": "a_goblin_bone_ritualist",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81246,
+     "name": "a_goblin_bone_ritualist",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_bone_trooper.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin bone trooper",
+   "npcs": [
+    {
+     "id": 81003,
+     "name": "a_goblin_bone_trooper",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81028,
+     "name": "a_goblin_bone_trooper",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81105,
+     "name": "a_goblin_bone_trooper",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81167,
+     "name": "a_goblin_bone_trooper",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81192,
+     "name": "a_goblin_bone_trooper",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81269,
+     "name": "a_goblin_bone_trooper",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_cave_guardian.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin cave guardian",
+   "npcs": [
+    {
+     "id": 81051,
+     "name": "a_goblin_cave_guardian",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81061,
+     "name": "a_goblin_cave_guardian",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81063,
+     "name": "a_goblin_cave_guardian",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81215,
+     "name": "a_goblin_cave_guardian",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81225,
+     "name": "a_goblin_cave_guardian",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81227,
+     "name": "a_goblin_cave_guardian",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_cave_lord.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin cave lord",
+   "npcs": [
+    {
+     "id": 81081,
+     "name": "a_goblin_cave_lord",
+     "level": 61,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81101,
+     "name": "a_goblin_cave_lord",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81245,
+     "name": "a_goblin_cave_lord",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81265,
+     "name": "a_goblin_cave_lord",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_cavehunter.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin cavehunter",
+   "npcs": [
+    {
+     "id": 81133,
+     "name": "a_goblin_cavehunter",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81297,
+     "name": "a_goblin_cavehunter",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_death_ritualist.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin death ritualist",
+   "npcs": [
+    {
+     "id": 81049,
+     "name": "a_goblin_death_ritualist",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81062,
+     "name": "a_goblin_death_ritualist",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81104,
+     "name": "a_goblin_death_ritualist",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81213,
+     "name": "a_goblin_death_ritualist",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81226,
+     "name": "a_goblin_death_ritualist",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81268,
+     "name": "a_goblin_death_ritualist",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_dirt_criminal.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin dirt criminal",
+   "npcs": [
+    {
+     "id": 81024,
+     "name": "a_goblin_dirt_criminal",
+     "level": 58,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81033,
+     "name": "a_goblin_dirt_criminal",
+     "level": 57,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81100,
+     "name": "a_goblin_dirt_criminal",
+     "level": 56,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81188,
+     "name": "a_goblin_dirt_criminal",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81197,
+     "name": "a_goblin_dirt_criminal",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81264,
+     "name": "a_goblin_dirt_criminal",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_dirt_defender.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin dirt defender",
+   "npcs": [
+    {
+     "id": 81065,
+     "name": "a_goblin_dirt_defender",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81069,
+     "name": "a_goblin_dirt_defender",
+     "level": 47,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81075,
+     "name": "a_goblin_dirt_defender",
+     "level": 46,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81078,
+     "name": "a_goblin_dirt_defender",
+     "level": 48,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81109,
+     "name": "a_goblin_dirt_defender",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81229,
+     "name": "a_goblin_dirt_defender",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81233,
+     "name": "a_goblin_dirt_defender",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81239,
+     "name": "a_goblin_dirt_defender",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81242,
+     "name": "a_goblin_dirt_defender",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81273,
+     "name": "a_goblin_dirt_defender",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_magic_adept.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin magic adept",
+   "npcs": [
+    {
+     "id": 81005,
+     "name": "a_goblin_magic_adept",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81018,
+     "name": "a_goblin_magic_adept",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81023,
+     "name": "a_goblin_magic_adept",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81169,
+     "name": "a_goblin_magic_adept",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81182,
+     "name": "a_goblin_magic_adept",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81187,
+     "name": "a_goblin_magic_adept",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_slinker.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin slinker",
+   "npcs": [
+    {
+     "id": 81076,
+     "name": "a_goblin_slinker",
+     "level": 46,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81094,
+     "name": "a_goblin_slinker",
+     "level": 48,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81110,
+     "name": "a_goblin_slinker",
+     "level": 45,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81111,
+     "name": "a_goblin_slinker",
+     "level": 47,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81115,
+     "name": "a_goblin_slinker",
+     "level": 49,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81240,
+     "name": "a_goblin_slinker",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81258,
+     "name": "a_goblin_slinker",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81274,
+     "name": "a_goblin_slinker",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81275,
+     "name": "a_goblin_slinker",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81279,
+     "name": "a_goblin_slinker",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_stalag_trooper.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin stalag trooper",
+   "npcs": [
+    {
+     "id": 81039,
+     "name": "a_goblin_stalag_trooper",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81045,
+     "name": "a_goblin_stalag_trooper",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81060,
+     "name": "a_goblin_stalag_trooper",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81203,
+     "name": "a_goblin_stalag_trooper",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81209,
+     "name": "a_goblin_stalag_trooper",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81224,
+     "name": "a_goblin_stalag_trooper",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_stone_crook.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin stone crook",
+   "npcs": [
+    {
+     "id": 81011,
+     "name": "a_goblin_stone_crook",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81085,
+     "name": "a_goblin_stone_crook",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81120,
+     "name": "a_goblin_stone_crook",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81175,
+     "name": "a_goblin_stone_crook",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81249,
+     "name": "a_goblin_stone_crook",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81284,
+     "name": "a_goblin_stone_crook",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_stone_mystic.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin stone mystic",
+   "npcs": [
+    {
+     "id": 81000,
+     "name": "a_goblin_stone_mystic",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81012,
+     "name": "a_goblin_stone_mystic",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81021,
+     "name": "a_goblin_stone_mystic",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81164,
+     "name": "a_goblin_stone_mystic",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81176,
+     "name": "a_goblin_stone_mystic",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81185,
+     "name": "a_goblin_stone_mystic",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_stone_seer.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a goblin stone seer",
+   "npcs": [
+    {
+     "id": 81047,
+     "name": "a_goblin_stone_seer",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81048,
+     "name": "a_goblin_stone_seer",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81053,
+     "name": "a_goblin_stone_seer",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81211,
+     "name": "a_goblin_stone_seer",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81212,
+     "name": "a_goblin_stone_seer",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81217,
+     "name": "a_goblin_stone_seer",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 18
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 5
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_goblin_traitor.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a goblin traitor",
+   "npcs": [
+    {
+     "id": 81117,
+     "name": "a_goblin_traitor",
+     "level": 40,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81281,
+     "name": "a_goblin_traitor",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_noxious_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a noxious drogan spider",
+   "npcs": [
+    {
+     "id": 81057,
+     "name": "a_noxious_drogan_spider",
+     "level": 59,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81090,
+     "name": "a_noxious_drogan_spider",
+     "level": 60,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81098,
+     "name": "a_noxious_drogan_spider",
+     "level": 61,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81221,
+     "name": "a_noxious_drogan_spider",
+     "level": 33,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81254,
+     "name": "a_noxious_drogan_spider",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81262,
+     "name": "a_noxious_drogan_spider",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/a_swift_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "a swift drogan spider",
+   "npcs": [
+    {
+     "id": 81001,
+     "name": "a_swift_drogan_spider",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81006,
+     "name": "a_swift_drogan_spider",
+     "level": 54,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81007,
+     "name": "a_swift_drogan_spider",
+     "level": 53,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81165,
+     "name": "a_swift_drogan_spider",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81170,
+     "name": "a_swift_drogan_spider",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81171,
+     "name": "a_swift_drogan_spider",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/an_Iksar_slave.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "an Iksar slave",
+   "npcs": [
+    {
+     "id": 81333,
+     "name": "an_Iksar_slave",
+     "level": 22,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 107324,
+     "name": "an_Iksar_slave",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 107325,
+     "name": "an_Iksar_slave",
+     "level": 32,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 24
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 36
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "coppernickel",
+    "hail",
+    "sent",
+    "veltar"
+   ],
+   "refs": {
+    "item_ids": [
+     4194,
+     4195,
+     4196,
+     12839
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/an_angry_goblin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "an angry goblin",
+   "npcs": [
+    {
+     "id": 81131,
+     "name": "an_angry_goblin",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     6474
+    ],
+    "npc_ids": [
+     81476
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.get_qglobals": 2,
+    "eq.unique_spawn": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Regal_Band_of_Bathezid_Quest"
+   ]
+  },
+  {
+   "path": "droga/an_enraged_drogan_spider.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "an enraged drogan spider",
+   "npcs": [
+    {
+     "id": 81052,
+     "name": "an_enraged_drogan_spider",
+     "level": 50,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81095,
+     "name": "an_enraged_drogan_spider",
+     "level": 52,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81103,
+     "name": "an_enraged_drogan_spider",
+     "level": 51,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81216,
+     "name": "an_enraged_drogan_spider",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81259,
+     "name": "an_enraged_drogan_spider",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81267,
+     "name": "an_enraged_drogan_spider",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 4
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "droga/an_enslaved_iksar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "an enslaved iksar",
+   "npcs": [
+    {
+     "id": 81127,
+     "name": "an_enslaved_iksar",
+     "level": 30,
+     "spawns": false,
+     "spawned_by_script": false
+    },
+    {
+     "id": 81291,
+     "name": "an_enslaved_iksar",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 24
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Vok Na Zov",
+    "contraption needle",
+    "hail",
+    "kaesora library",
+    "pen keys",
+    "stupendous contraption"
+   ],
+   "refs": {
+    "item_ids": [
+     12708,
+     12712,
+     12713,
+     12714
+    ]
+   },
+   "api_calls": {
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::ding": 1,
+    "quest::emote": 2,
+    "quest::exp": 1,
+    "quest::say": 5,
+    "quest::summonitem": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Crusader's_Tests"
+   ]
+  }
+ ]
+}

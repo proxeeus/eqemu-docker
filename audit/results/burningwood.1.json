@@ -1,0 +1,106 @@
+{"zone": "burningwood", "part": 1,
+ "quests": [
+  {"id": "wiki:Druid_Epic_Quest", "status": "BROKEN", "confidence": "HIGH",
+   "tags": ["EPIC", "CROSS_ZONE:akanon", "CROSS_ZONE:citymist", "CROSS_ZONE:eastkarana", "CROSS_ZONE:emeraldjungle", "CROSS_ZONE:everfrost", "CROSS_ZONE:felwithea", "CROSS_ZONE:felwitheb", "CROSS_ZONE:firiona", "CROSS_ZONE:frontiermtns", "CROSS_ZONE:gfaydark", "CROSS_ZONE:innothule", "CROSS_ZONE:kaladimb", "CROSS_ZONE:karnor", "CROSS_ZONE:kedge", "CROSS_ZONE:kithicor", "CROSS_ZONE:lakeofillomen", "CROSS_ZONE:lakerathe", "CROSS_ZONE:lfaydark", "CROSS_ZONE:misty", "CROSS_ZONE:northkarana", "CROSS_ZONE:oot", "CROSS_ZONE:overthere", "CROSS_ZONE:qrg", "CROSS_ZONE:rathemtn", "CROSS_ZONE:southkarana", "CROSS_ZONE:swampofnohope", "CROSS_ZONE:timorous"],
+   "summary": "Everything works up to the Elaborate Scimitar and two of the three spirits, but the tainted mammoth spawns an ice giant instead of the corrupted mammoth, so the Cleansed Spirit of Antonica and the epic can't be obtained.",
+   "verified": [
+    "Note chain: Telin 87082 gives 20472, Faelin 54237 -> 20446, Giz 20058 -> 20447, Telin -> 20448, Althele 15044 -> 20450",
+    "Druid event: 20450/20451 go through Sionae 15178, Nuien 15167 and Teloa 15170; Althele's timer spawns Corruptor 15153 (100% tome 20452), tome -> note 18959",
+    "Hardened Mixture: forage rows 394-397, recipe 8514 in bowl 17860 from Ella 33077",
+    "Runecrested Bowl: recipe 8515 in a pottery wheel (type 21) from 18960, 20456 and 20455; each sub-chain traced",
+    "Stones: Ella gives 20462; remains 102099 take globe 10295, spirit 102123 takes 15392, Venril Sathir 102126 drops 20461; Foloal gives 20468; Ella gives scimitar 20440",
+    "Faydwer: corrupted 64050, 69142 and 57117 drop 20691-20693 at 100%, unicorn 57035 -> 20694, Silox 55006 -> 20697",
+    "Kunark: 83030, 94140, 85234 and Faydedar 96073 drop the four items at 100%, Nekexin 93043 -> 20699",
+    "Antonica: 50126 drops 20688 and 51141 drops 20689; only mammoth 30100 (20690) never spawns. Xanuusus 13061 gives 20490 for the four items; click spell 1926 fits the client"
+   ],
+   "issues": [
+    {"category": "Script", "severity": "blocks", "text": "Killing tainted_wooly_mammoth (30007) spawns npc 30090, an_ice_giant, instead of corrupted_wooly_mammoth (30100). 30100 has no other spawn and is the only source of Chunk of Tundra (20690), so the withered treant, Yeka Ias and Xanuusus hand-ins can't be completed.",
+     "cites": ["content/quests/everfrost/tainted_wooly_mammoth.lua:2", "npc_types:30090", "npc_types:30100", "lootdrop_entries:26640/20690"]},
+    {"category": "Faction", "severity": "degrades", "text": "Telin needs kindly (faction below 4, 500 points) for dialogue and hand-ins; the wiki says amiable. A wood elf druid of Tunare starts at +150 (amiable) and is refused.",
+     "cites": ["content/quests/burningwood/Telin_Darkforest.lua:6", "content/quests/burningwood/Telin_Darkforest.lua:36", "server/common/ruletypes.h:1023", "wiki:Druid_Epic_Quest"]},
+    {"category": "Script", "severity": "degrades", "text": "Wrong or incomplete hand-ins are lost for good, no-drop epic pieces included: Nekexin, Venril Sathirs remains and Spirit of Venril Sathir never return items, and Alrik returns them only when faction is too low.",
+     "cites": ["content/quests/overthere/Nekexin_Virulence.pl:1", "content/quests/karnor/Venril_Sathirs_remains.pl:15", "content/quests/karnor/Spirit_of_Venril_Sathir.pl:18", "content/quests/timorous/Alrik_Farsight.pl:26"]},
+    {"category": "NPC/Spawn", "severity": "degrades", "text": "Nekexin, Dolgin, the human skeleton and Venril Sathirs remains leave with quest::depop, which turns their spawn timer off. They don't come back until the zone shuts down, so a second druid in the zone is stuck.",
+     "cites": ["server/zone/questmgr.cpp:170", "server/zone/spawn2.cpp:358", "content/quests/overthere/Nekexin_Virulence.pl:5", "content/quests/timorous/Dolgin_Codslayer.pl:22", "content/quests/frontiermtns/a_human_skeleton.pl:10", "content/quests/karnor/Venril_Sathirs_remains.pl:23"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Nature Walkers Scimitar has no required level; the wiki says 46. The other stats match.",
+     "cites": ["items:20490", "wiki:Nature_Walkers_Scimitar"]},
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "Ella gives the Shiny Tin Bowl when asked about the 'two tasks', not for the note alone. Her hand-in text leads to that phrase.",
+     "cites": ["content/quests/misty/Ella_Foodcrafter.pl:10", "content/quests/misty/Ella_Foodcrafter.pl:19"]}
+   ],
+   "fixes": [
+    {"text": "Spawn the corrupted mammoth when the tainted one dies.", "file": "content/quests/everfrost/tainted_wooly_mammoth.lua",
+     "code": "eq.spawn2(30100,0,0,e.self:GetX(), e.self:GetY(), e.self:GetZ(), e.self:GetHeading());"},
+    {"text": "Accept amiable at Telin: change both 'fac < 4' checks (lines 6 and 36). The ranger epic uses the same checks.", "file": "content/quests/burningwood/Telin_Darkforest.lua",
+     "code": "if(fac < 5) then"},
+    {"text": "Return unused items at the end of EVENT_ITEM, after the check_handin block.", "file": "content/quests/overthere/Nekexin_Virulence.pl",
+     "code": "plugin::return_items(\\%itemcount);"},
+    {"text": "The same at the end of EVENT_ITEM for the remains.", "file": "content/quests/karnor/Venril_Sathirs_remains.pl",
+     "code": "plugin::return_items(\\%itemcount);"},
+    {"text": "The same at the end of EVENT_ITEM for the spirit.", "file": "content/quests/karnor/Spirit_of_Venril_Sathir.pl",
+     "code": "plugin::return_items(\\%itemcount);"},
+    {"text": "Move return_items out of the else branch to the end of EVENT_ITEM, so it runs at every faction level.", "file": "content/quests/timorous/Alrik_Farsight.pl",
+     "code": "  else {\n    quest::say(\"I do not know you well enough to help you.\");\n  }\n  plugin::return_items(\\%itemcount);\n}"},
+    {"text": "Start the respawn timer when the NPC leaves: replace quest::depop() in EVENT_ITEM of Nekexin_Virulence.pl:5, timorous/Dolgin_Codslayer.pl:22, frontiermtns/a_human_skeleton.pl:10 and karnor/Venril_Sathirs_remains.pl:23.", "file": "content/quests/overthere/Nekexin_Virulence.pl",
+     "code": "quest::depop_withtimer();"}
+   ]},
+
+  {"id": "repo:burningwood/Asmodin_Jru-dac", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:droga"],
+   "summary": "Hand-in for a later version of Droga: the level 59-61 goblins that drop its items never spawn here, so it can't be finished.",
+   "verified": [
+    "Asmodin_Jru`dac (npc 87081) spawns: spawn2 16023, and its script loads",
+    "3x 62098 and 1x 62099 -> 62205, Asmodin_Jru-dac.pl:11",
+    "62098 drops only from a_goblin_ice_master 81002, 81009 and 81054 (L59-61), 62099 only from #Ice_Master_Cialin 81153 (L61); none spawn",
+    "Era is an inference: spawned Droga NPCs are level 1-40, and the reward sits in an item block with gear for Beastlords (62191, 62211)"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "cosmetic", "text": "Fetish of Ice Mastery and Cialin's Ice Staff can't be obtained. Their goblins are level 59-61 and belong to a later Droga; the wiki's Droga is level 29-38. Remove the script, or at least its dialogue, so players aren't sent after items that don't exist.",
+     "cites": ["npc_types:81002", "npc_types:81153", "items:62098", "items:62099", "items:62211", "wiki:Temple_of_Droga"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Every other hand-in is kept: EVENT_ITEM has no return_items. Its hail text is a placeholder ('need correct text').",
+     "cites": ["content/quests/burningwood/Asmodin_Jru-dac.pl:10", "content/quests/burningwood/Asmodin_Jru-dac.pl:2"]}
+   ],
+   "fixes": [
+    {"text": "If the script is kept, return unused items at the end of EVENT_ITEM.", "file": "content/quests/burningwood/Asmodin_Jru-dac.pl",
+     "code": "plugin::return_items(\\%itemcount);"}
+   ]},
+
+  {"id": "repo:burningwood/Atheling_Plague", "status": "REPO_ONLY_EXTRA", "confidence": "MED", "tags": ["ERA_MISMATCH", "CROSS_ZONE:droga", "CROSS_ZONE:cabeast"],
+   "summary": "A working step of Shaman Skull Quest No. 6 (wiki: Shaman_Skull_Quests), which the wiki says was not added until Luclin.",
+   "verified": [
+    "Atheling_Plague (npc 87101) spawns: spawn2 16082, on no faction, so it can be talked to",
+    "Iksar Skull 12764 (Skull of Digalis) drops 10% from #an_iksar_slave (npc 81335), spawn2 226453 in droga, who answers to 'Digalis'",
+    "12764 -> unique_spawn of Clerk_Doval 87156 next to Atheling, Atheling_Plague.lua:19",
+    "Doval drops Iksar Skull 12749 at 100%, which Hierophant_Dexl (cabeast) takes, Hierophant_Dexl.pl:27",
+    "Wrong items are returned, Atheling_Plague.lua:23",
+    "Only this step was judged; the other two skulls of quest 6 were not traced"
+   ],
+   "issues": [
+    {"category": "Wiki Discrepancy", "severity": "cosmetic", "text": "The wiki says only the first five shaman skull quests are classic and the rest came with Luclin. It works with items this client can show, so keeping it is harmless.",
+     "cites": ["wiki:Shaman_Skull_Quests", "content/quests/burningwood/Atheling_Plague.lua:1"]},
+    {"category": "Script", "severity": "cosmetic", "text": "Atheling should heal Doval every 20 s, but CastSpell gets Doval's npc type id where an entity id is needed, so the heal doesn't reach him.",
+     "cites": ["content/quests/burningwood/Atheling_Plague.lua:28", "server/zone/lua_mob.cpp:881"]}
+   ],
+   "fixes": [
+    {"text": "Look up Doval's entity id for the heal.", "file": "content/quests/burningwood/Atheling_Plague.lua",
+     "code": "local doval = eq.get_entity_list():GetMobByNpcTypeID(87156);\nif(doval.valid) then\n\te.self:CastSpell(12, doval:GetID());\nend"}
+   ]},
+
+  {"id": "wiki:Entalon's_Quest", "status": "BROKEN", "confidence": "HIGH", "tags": ["CROSS_ZONE:firiona", "CROSS_ZONE:dreadlands"],
+   "summary": "Dialogue, hand-in and teleport are fine, but nothing in the game gives the Scribblings.",
+   "verified": [
+    "Entalon (npc 87143 and 87146) spawns: spawn2 15992, 25% each; hostile to all players, so he must be charmed as on the wiki",
+    "12990 and 12755 -> exp and MovePC to (-4039, 6280, -53), next to Atheling Plague (spawn2 16082), Entalon.lua:11",
+    "Stoneleer Emerald Plume 12755 drops 19% from a_stoneleer_cockatrice (86072, 86078, 86096) in dreadlands",
+    "Scribblings 12990: no drop, merchant, forage, recipe or script source",
+    "The wood elf a_pilgrim NPCs 84015, 84053, 84224, 84230 and 84247 all spawn in firiona, all without a loot table",
+    "Wrong items are returned, Entalon.lua:17"
+   ],
+   "issues": [
+    {"category": "Items/Obtainability", "severity": "blocks", "text": "Scribblings (12990) have no source. The wiki has them drop from the wood elf version of a pilgrim in Firiona Vie, but every wood elf a_pilgrim has loottable 0.",
+     "cites": ["items:12990", "npc_types:84015", "npc_types:84053", "npc_types:84224", "npc_types:84230", "npc_types:84247", "wiki:Entalon's_Quest", "wiki:Scribblings"]}
+   ],
+   "fixes": [
+    {"text": "Give the wood elf pilgrims a loot table with the Scribblings (source NPC from the wiki). The drop chance is unknown: the wiki only calls that pilgrim a rare spawn. Here these pilgrims are always up, so the 10% below is a placeholder to adjust.",
+     "sql": "SET @chance = 10;\nINSERT INTO lootdrop (name) VALUES ('a_pilgrim_scribblings');\nSET @ld = LAST_INSERT_ID();\nINSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance, multiplier) VALUES (@ld, 12990, 1, 0, @chance, 1);\nINSERT INTO loottable (name) VALUES ('a_pilgrim_wood_elf');\nSET @lt = LAST_INSERT_ID();\nINSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (@lt, @ld, 1, 0, 0, 100);\nUPDATE npc_types SET loottable_id = @lt WHERE id IN (84015, 84053, 84224, 84230, 84247) AND loottable_id = 0;"}
+   ]}
+ ],
+ "zone_issues": []}

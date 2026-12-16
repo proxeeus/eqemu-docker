@@ -1,0 +1,893 @@
+{
+ "zone": "oggok",
+ "part": 1,
+ "quests": [
+  {
+   "id": "wiki:Exotic_Drinks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:oot",
+    "CROSS_ZONE:rivervale",
+    "CROSS_ZONE:kithicor",
+    "CROSS_ZONE:erudnext",
+    "CROSS_ZONE:qeynos2",
+    "CROSS_ZONE:freporte"
+   ],
+   "summary": "The whole chain works and gives the Stein of Moggok, but Clurg swallows the Compendium of a player below amiable, his introduction is missing, and his faction hits are wrong.",
+   "verified": [
+    "Kiola Nut 13340 is sold by Cleonae_Kalen (69075/69110, spawn2 12281): merchantlist 500949 and 500953 slot 7",
+    "3x Honeycomb 13953 (bixies, misty and kithicor) + 30 gold -> Honey Jum 13952, rivervale/Kizzie_Mintopp.lua:28",
+    "Innoruuk's Kiss of Death 13121 (sold in freporte and erudnext) -> Erud's Tonic 13118, erudnext/Sinnkin_Highbrow.lua:12",
+    "Koalindl Fish 13383 drops from a_Koalindl (2005, qeynos2, ~22%); Frostbite (12082/12154) also gives it for Regurgitonic 12140",
+    "The four items -> Barkeep Compendium 13379, 2pp, 200 exp and the wiki's five factions, freporte/Gregor_Nasin.lua:27-37",
+    "Clurg (49049, spawn2 14884) gives Stein of Moggok 13380 at amiable or better, Clurg.pl:67; stats match the wiki",
+    "Ogres start indifferent with Clurg (228 has no r10 row); Pickled Frogloks and lizard quests raise it to amiable"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Below amiable the Barkeep Compendium (lore, no drop) is lost: check_handin takes it out of the list before the faction is tested, so return_items no longer sees it. The player must repeat the whole chain.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:67",
+      "content/plugins/check_handin.pl:15",
+      "items:13379"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Clurg offers [unique drinks] but has no answer to it. [barkeeps in Freeport] and [special book] are missing too, so nobody in Oggok tells the player about the lost book.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:33",
+      "content/quests/oggok/Clurg.pl:35",
+      "wiki:Exotic_Drinks"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The stein hand-in lowers Clan Grikbar (1604, kobolds in Steamfont) instead of raising Craknek Warriors, Green Blood Knights and Oggok Guards as on the wiki.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:72",
+      "faction_list:1604",
+      "wiki:Exotic_Drinks"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Clurg says nothing when he takes the book. The wiki has a line for it.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:67",
+      "wiki:Exotic_Drinks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 67-74: test the faction first, so the book is returned otherwise, and use the wiki's factions and line. The amounts for 232, 261 and 337 are placeholders.",
+     "file": "content/quests/oggok/Clurg.pl",
+     "code": "if(($faction < 5) && plugin::check_handin(\\%itemcount, 13379 => 1)) { #Barkeep Compendium\n   quest::say(\"My book!! I never thought I'd see it again. Here, take this with my thanks.\");\n   quest::summonitem(13380); #Stein of Moggok\n   quest::exp(12500);\n   quest::ding();\n   quest::faction(228, 10);  #Clurg\n   quest::faction(232, 10);  #Craknek Warriors\n   quest::faction(261, 10);  #Green Blood Knights\n   quest::faction(337, 10);  #Oggok Guards\n   quest::faction(274, -30); #Kazon Stormhammer\n }"
+    },
+    {
+     "text": "Add the introduction to EVENT_SAY after line 34 (text from the wiki).",
+     "file": "content/quests/oggok/Clurg.pl",
+     "code": "if($text=~/unique drinks/i){\n  quest::say(\"I have been all over Norrath and even served with some very great [barkeeps in Freeport]. I am the creator of the [Flaming Clurg] and Ogre Swill.\");\n  }\nif($text=~/barkeeps in freeport/i){\n  quest::say(\"Yes. I have journeyed to many taverns, but it was in Freeport where I acquired most of my art. I compiled all my drinks in a [special book].\");\n  }\nif($text=~/special book/i){\n  quest::say(\"I compiled all my drinks into one book. I lost this book while in Freeport. No doubt that some barkeep is experimenting with it. I would pay greatly for the return of my Barkeep Compendium.\");\n  }"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Become_PvP_(Oggok)",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [],
+   "summary": "Works: the Priest of Discord gives the tome and takes it back to turn the player PvP.",
+   "verified": [
+    "Priest_of_Discord (npc 49015) spawns: spawn2 14850, at the wiki's place; he uses global/Priest_of_Discord.lua",
+    "Hail -> [Tome of Order and Discord] -> [like to read] gives 18700: lines 41, 51, 54",
+    "18700 -> SetPVP(true), line 68; SetPVP is registered at server/zone/lua_client.cpp:3926",
+    "The client gets the wiki's message 'You are now player kill and follow the ways of Discord.': server/zone/trilogy_client.cpp:4264",
+    "Wrong items are returned: line 84"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "His greeting is from Omens of War: it offers passage to Kuua and talks of crystal shards. The wiki's greeting is used only in Grobb. Discord travel always answers 'closed'.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:41",
+      "content/quests/global/Priest_of_Discord.lua:56",
+      "content/quests/grobb/Priest_of_Discord.pl:3"
+     ]
+    },
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "The Bloodfields spell hand-in can't be done here: its items have ids above 65535 and drop only from NPCs that never spawn.",
+     "cites": [
+      "content/quests/global/Priest_of_Discord.lua:70",
+      "items:77765",
+      "items:77766"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Optional: use the wiki's greeting (line 41) and delete the branches 'know more', 'information', 'shards', 'parchment', 'wish' and the Bloodfields hand-in (lines 42-49, 55-60, 70-83).",
+     "file": "content/quests/global/Priest_of_Discord.lua",
+     "code": "e.self:Say(\"Greetings, \" .. e.other:GetName() .. \". Are you a child of Order? If you have come seeking the path of Discord, I require only that you give me your [Tome of Order and Discord] and I shall show you the way. Only then will you be freed from Order's confining restraints.\");"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Marda's_Secret_Mission",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:grobb",
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:nro"
+   ],
+   "summary": "Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and Zimbittle doesn't drop her pouch.",
+   "verified": [
+    "a_prisoner (52047, spawn2 5977, grobb): 'Glib sent me' works; Intestine Necklace 13311 (24 Bashers and others drop it) -> Empty Vial 13375, a_prisoner.lua:13",
+    "Forager_Grikk (46011, spawn2 5820, innothule) spawns, but the script is called Forager_Grik.lua",
+    "Ochre Liquid 13376 -> Tattered Note 18884, a_prisoner.lua:18; books 'MardasInfo' names Zimbittle and Innothule",
+    "Zimbittle (46044, spawn2 42951) spawns; her loottable 11663 holds only a Wax Candle",
+    "Marda (49041, spawn2 14876): 18884 -> 15278, 1892, faction 394 +20; 17929 -> 15280, 394 +20, Marda.pl:29-42",
+    "Dorn_B`Dynn (34082, spawn2 816, nro) gives Sealed Letter 18886 for the password; its text in books matches the wiki"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Emissary Glib (49127) has no spawn point and no script spawns him, so the mission has no start. See wiki:The_Emissary.",
+     "cites": [
+      "npc_types:49127",
+      "content/quests/oggok/Marda.pl:3"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "The file Forager_Grik.lua doesn't match the NPC's name Forager_Grikk, so he keeps the vial. Ochre Liquid and the note 18884 can't be obtained.",
+     "cites": [
+      "content/quests/innothule/Forager_Grik.lua:10",
+      "npc_types:46011"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "blocks",
+     "text": "Zimbittle's Pouch 17929 has no source at all. The wiki has it on Zimbittle.",
+     "cites": [
+      "items:17929",
+      "loottable_entries:11663/46649",
+      "wiki:Zimbittle's_Pouch"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "For the Zimbittle note Marda speaks the text of the other note and sends the player to North Ro. She never asks for the pouch.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:31",
+      "items:18884",
+      "wiki:Marda's_Secret_Mission"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The other half of the quest can't happen: the prisoner never gives the Tattered Cloth Note 18885, the only place that tells the password 'Mukk', and Marda doesn't take it.",
+     "cites": [
+      "content/quests/grobb/a_prisoner.lua:20",
+      "items:18885",
+      "content/quests/nro/Dorn_B-Dynn.pl:37"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Dorn wants amiable with the Indigo Brotherhood for the password. An ogre shaman of Rallos Zek starts at -300, and the wiki has no such requirement.",
+     "cites": [
+      "content/quests/nro/Dorn_B-Dynn.pl:37",
+      "faction_list_mod:3575",
+      "wiki:Marda's_Secret_Mission"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The prisoner gives no faction for either hand-in, and no experience for the second. The wiki has Oggok Citizens better (here 374 Oggok Resident) and experience both times.",
+     "cites": [
+      "content/quests/grobb/a_prisoner.lua:13",
+      "content/quests/grobb/a_prisoner.lua:18",
+      "faction_list:374",
+      "wiki:Marda's_Secret_Mission"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Marda gives Spirit of Wolf, Burst of Strength and an Empty Jar nothing uses. The wiki lists Drowsy, Endure Disease, Spirit of Bear and Summon Drink.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:30",
+      "content/quests/oggok/Marda.pl:34",
+      "content/quests/oggok/Marda.pl:40",
+      "items:1892"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "After taking the note she also says 'I can't use this right now': the else belongs to the second if only.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:37",
+      "content/quests/oggok/Marda.pl:44"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Rename Forager_Grik.lua to Forager_Grikk.lua (git mv). Grikk also attacks every player race; the faction fix is under repo:innothule/Forager_Grik in innothule part 1.",
+     "file": "content/quests/innothule/Forager_Grikk.lua",
+     "code": "function event_say(e)\n\tif(e.message:findi(\"hail\")) then\n\t\te.self:Say(\"Grikk.. Please leave me be. I but a humble forager. My people are starving.\");\n\tend\nend\n\nfunction event_trade(e)\n\tlocal item_lib = require(\"items\");\n\n\tif(item_lib.check_turn_in(e.trade, {item1 = 13375})) then\n\t\te.self:Say(\"Grrrikk.. This is Groak's vial!! He must be in danger. Here. Return this liquid to him. Be quick!\");\n\t\te.other:SummonItem(13376);\n\t\te.other:Ding();\n\t\te.other:Faction(251,20,0);\n\t\te.other:AddEXP(500);\n\tend\n\titem_lib.return_items(e.self, e.other, e.trade)\nend",
+     "new": true
+    },
+    {
+     "text": "Put the pouch on Zimbittle. The wiki gives no rate; 100% is chosen because she is the only source.",
+     "sql": "INSERT INTO lootdrop (name) VALUES ('Zimbittle_Pouch'); SET @ld = LAST_INSERT_ID(); INSERT INTO lootdrop_entries (lootdrop_id, item_id, item_charges, equip_item, chance) VALUES (@ld, 17929, 1, 0, 100); INSERT INTO loottable_entries (loottable_id, lootdrop_id, multiplier, droplimit, mindrop, probability) VALUES (11663, @ld, 1, 1, 1, 100);"
+    },
+    {
+     "text": "Spawn Glib from Marda: see the fixes of wiki:The_Emissary.",
+     "file": "content/quests/oggok/Marda.pl",
+     "code": "quest::unique_spawn(49127, 0, 0, 360, -210, 68.5, 0);"
+    },
+    {
+     "text": "Replace Marda's EVENT_ITEM: each note gets its own wiki text, the jar goes, and the else covers all hand-ins. Which spell belongs to which step is not on the wiki; this draws from its list.",
+     "file": "content/quests/oggok/Marda.pl",
+     "code": "sub EVENT_ITEM {\n  if(plugin::check_handin(\\%itemcount, 18884 => 1)) { # note about Zimbittle\n    quest::say(\"I see you finally decided to return. Hmmm. What is this? Those little hoppers have done well. What!! So the troll scum have been aiding our foes, the lizards!! The lizard mystics are trained by this troll shaman called Zimbittle. Find him!! Kill him. Bring me his shaman pouch!! Now!!\");\n    quest::summonitem(quest::ChooseRandom(15270,15226,15279,15211));\n    quest::faction(394,20); quest::exp(8450); quest::ding();\n  }\n  elsif(plugin::check_handin(\\%itemcount, 18885 => 1)) { # note about B'Dynn\n    quest::say(\"What is this? More information? There seems to be a larger plan in the making. B'Dynn sounds like a Dark Elf name. I do not like the sound of this. You must go quickly to North Ro. Find this Dark Elf. Find out what he knows, any way you can.\");\n    quest::summonitem(quest::ChooseRandom(15270,15226,15279,15211));\n    quest::faction(394,20); quest::exp(8450); quest::ding();\n  }\n  elsif(plugin::check_handin(\\%itemcount, 17929 => 1)) { # Zimbittle's Pouch\n    quest::say(\"Ahhh!! Good work. You are a bright one. Now let us see if you can master this spell. Learn it well and may it bring you much glory.\");\n    quest::summonitem(quest::ChooseRandom(15270,15226,15279,15211));\n    quest::faction(394,20); quest::exp(8450); quest::ding();\n  }\n  else {\n    quest::say(\"I can't use this right now, and frankly, it's distracting.\");\n    plugin::return_items(\\%itemcount);\n  }\n}"
+    },
+    {
+     "text": "Let the prisoner give either note (line 20), and add the faction to both hand-ins (after lines 17 and 21) and experience to the second. Amounts are placeholders.",
+     "file": "content/quests/grobb/a_prisoner.lua",
+     "code": "\t\te.other:SummonItem(eq.ChooseRandom(18884,18885)); -- line 20\n\t\te.other:Faction(374,10,0); -- Oggok Resident, both hand-ins\n\t\te.other:AddEXP(500); -- second hand-in"
+    },
+    {
+     "text": "Drop Dorn's faction gate (line 37).",
+     "file": "content/quests/nro/Dorn_B-Dynn.pl",
+     "code": "elsif($text=~/Mukk/i) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Clurg's_Revenge",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:neriaka",
+    "CROSS_ZONE:butcher"
+   ],
+   "summary": "Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an ogre in Butcherblock whom he never mentions.",
+   "verified": [
+    "Clurg (49049, spawn2 14884): [Bouncers] -> [Flaming Clurg] -> [imposter drink]; the bounty is told at amiable or better, Clurg.pl:43",
+    "Pungla (40051, spawn2 14684, neriaka) spawns and drops Ogre Head 13378 'Pungla's Head' at 100%: lootdrop 87902",
+    "Clurg takes 13740, whose lore is 'Corflunk's Head', for 5pp, exp and the reward, Clurg.pl:57-65; Corflunk (68146, spawn2 9549, butcher, 20% of the spawn group) drops it at 100%",
+    "No script takes 13378 (q.py uses 13378); return_items gives it back"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The hand-in has the wrong item id. Pungla's head 13378 is refused, and Corflunk's head 13740 from Butcherblock is paid instead. Nothing hints at Corflunk.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:57",
+      "items:13378",
+      "items:13740",
+      "lootdrop_entries:87902/13378",
+      "wiki:Ogre_Head"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "degrades",
+     "text": "The reward is a random ringmail piece (half of them human size) or the maul. The wiki has Crude Stein, Ogre War Maul, Pearl and Warhammer.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:61",
+      "wiki:Clurg's_Revenge"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Pungla keeps every item handed to her: her EVENT_ITEM has no return_items. Coin other than exactly 3 gold is lost as well.",
+     "cites": [
+      "content/quests/neriaka/Pungla.pl:36"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Clurg's [rival guilds] gets an answer only if the player types 'what rival guilds'.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:36",
+      "content/quests/oggok/Clurg.pl:49"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "He speaks other words than on the wiki when he takes the head. The wiki has no list of the faction hits, so the script's values can't be checked.",
+     "cites": [
+      "content/quests/oggok/Clurg.pl:59",
+      "wiki:Clurg's_Revenge"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take Pungla's head and give the wiki's rewards (lines 57 and 61). The wiki gives no odds.",
+     "file": "content/quests/oggok/Clurg.pl",
+     "code": "if(plugin::check_handin(\\%itemcount, 13378 => 1)) # Pungla's Head (neriaka)\n...\n   quest::summonitem(quest::ChooseRandom(13355,6302,10024,6006)); # Crude Stein, Ogre War Maul, Pearl, Warhammer"
+    },
+    {
+     "text": "Return unused items: insert after line 41.",
+     "file": "content/quests/neriaka/Pungla.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Preserved_Meat_Delivery",
+   "status": "COMPLETE",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:neriaka"
+   ],
+   "summary": "Works: Dooga gives the Preserved Leg, and the Gobbler pays for it with coin, faction, experience and one of the three rewards.",
+   "verified": [
+    "Chef_Dooga (49062, spawn2 14897): [HEHE meat] -> [the Gobbler] (indifferent or better) -> [deliver froglok legs] gives 13384, Chef_Dooga.pl:13-19",
+    "The_Gobbler (40040, spawn2 14672, neriaka) takes 13384: The_Gobbler.pl:22",
+    "Reward: 13386 gloves 10%, 13385 cleaver 10%, else 10021 quartz; 3sp 3gp, 875 exp, Neriak Ogre (353) +10: lines 24-38",
+    "Gloves and cleaver match the wiki's stats; wrong items are returned: line 44"
+   ],
+   "issues": [
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The Gobbler's own talk about [froggy legs] and [pick up froglok legs] is missing, so the delivery can only be started at Dooga. His thanks differ too.",
+     "cites": [
+      "content/quests/neriaka/The_Gobbler.pl:9",
+      "content/quests/neriaka/The_Gobbler.pl:23",
+      "wiki:Preserved_Meat_Delivery"
+     ]
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "id": "wiki:Crude_Stein_Quest",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule",
+    "CROSS_ZONE:neriaka",
+    "CROSS_ZONE:butcher",
+    "CROSS_ZONE:crushbone",
+    "CROSS_ZONE:everfrost"
+   ],
+   "summary": "Lork refuses the orc runner's letter because his script wants a different Sealed Letter, but the two hearts bring the last reward without it.",
+   "verified": [
+    "Ogre Arm 13356 drops from a_fat_alligator (46010, innothule, ~11%) -> Cracked Stein 13357, Lork.pl:15",
+    "Uglan (40030, spawn2 14662, neriaka) takes 13357 and sends the player to the orc runner, Uglan.pl:18",
+    "orc_runner (68223, 18 spawn points in butcher) drops Sealed Letter 18840 'Letter To King Naythox Thex' at 100%; its text is the wiki's",
+    "Lork takes 1717 'Sealed Letter to Wenglawks' for the Gatorsmash Maul 13359 and the order to bring the hearts, Lork.pl:19; it drops from Eichvul (30067, everfrost, ~11%) and the Shardwing_Courier (120052, westwastes)",
+    "Both hearts can be had: 13227 from Ambassador_DVinn (58059, crushbone), 13358 from Ambassador_K`Ryn (49092, oggok)",
+    "13227 + 13358 -> a Large Bronze piece or Crude Stein 13355, Lork.pl:24; this hand-in checks nothing about the letter, but only the letter step tells about it"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong item id: Lork wants 1717, a letter of other quests. The runner's letter 18840 is refused, so a player who follows the story gets neither the Gatorsmash Maul nor the order to bring the hearts.",
+     "cites": [
+      "content/quests/oggok/Lork.pl:19",
+      "items:1717",
+      "items:18840",
+      "lootdrop_entries:87920/18840",
+      "wiki:Sealed_Letter"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "None of the hand-ins of Lork and Uglan gives faction or experience. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience each time.",
+     "cites": [
+      "content/quests/oggok/Lork.pl:15",
+      "content/quests/oggok/Lork.pl:24",
+      "content/quests/neriaka/Uglan.pl:18",
+      "wiki:Crude_Stein_Quest"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Lork offers [help Crakneks] and [help self], but only 'i want to help crakneks' and 'i want to help self' are understood. The wiki's 'I help Crakneks' gets no answer.",
+     "cites": [
+      "content/quests/oggok/Lork.pl:3",
+      "content/quests/oggok/Lork.pl:5",
+      "content/quests/oggok/Lork.pl:8"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "oggok/Uglan.pl never runs: no Uglan spawns in Oggok, and it asks for an unrelated Stein (16547).",
+     "cites": [
+      "content/quests/oggok/Uglan.pl:8"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The maul is given for the letter. The wiki has it as a rare reward of the last step, with a random item for the letter.",
+     "cites": [
+      "content/quests/oggok/Lork.pl:21",
+      "wiki:Crude_Stein_Quest"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Take the runner's letter (line 19).",
+     "file": "content/quests/oggok/Lork.pl",
+     "code": "elsif(plugin::check_handin(\\%itemcount, 18840 => 1)) { # Letter To King Naythox Thex, from the orc runner"
+    },
+    {
+     "text": "Accept the offered keywords (lines 5 and 8).",
+     "file": "content/quests/oggok/Lork.pl",
+     "code": "if($text=~/help crakneks/i){\n...\nif($text=~/help self/i) {"
+    },
+    {
+     "text": "Add faction and experience to the hand-ins. Faction amounts are from the wiki; the experience is a placeholder.",
+     "file": "content/quests/oggok/Lork.pl",
+     "code": "# after the arm and after the letter\nquest::faction(232,10); quest::faction(228,1); quest::faction(261,-1);\nquest::exp(1000); quest::ding();\n# after the two hearts\nquest::faction(232,25); quest::faction(228,3); quest::faction(261,-3);\nquest::exp(5000); quest::ding();"
+    },
+    {
+     "text": "Uglan's hand-in, after line 19. The wiki gives no amounts; these are placeholders.",
+     "file": "content/quests/neriaka/Uglan.pl",
+     "code": "quest::faction(228,1); quest::faction(232,10); quest::faction(261,-1);\nquest::exp(1000); quest::ding();"
+    },
+    {
+     "text": "Delete content/quests/oggok/Uglan.pl.",
+     "file": "content/quests/oggok/Uglan.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Bakrishal",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Later era: Beastlord newbie armor and claws. The claw hand-in works, but Beastlord is not a class of this client. Remove it.",
+   "verified": [
+    "Bakrishal (npc 49087) spawns: spawn2 14922",
+    "4x Tree Snake Fang 55212 (tree snakes, e.g. 47050 in feerrott) -> Scaled Claws 55213, Beastlord and ogre only: line 55",
+    "Kit 51379 has recipes for all seven armor materials (9398-9410); the kit is given to Beastlords only: line 5"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Beastlord came after this client, so nobody can get the kit or use the claws.",
+     "cites": [
+      "content/quests/oggok/Bakrishal.pl:5",
+      "items:55213"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/oggok/Bakrishal.pl:53"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn.",
+     "file": "content/quests/oggok/Bakrishal.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 14922 AND zone = 'oggok';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Greenblood_Shadowknight_Tunic",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Works from start to finish, but Bonlarg doesn't check for amiable faction.",
+   "verified": [
+    "Bonlarg (npc 49036) spawns: spawn2 14871; his hail leads to [want black shadow tunic]",
+    "Lizardman Scout Fife 12198 drops ~88% from a_lizardman_scout (47000), 25 spawn points in feerrott",
+    "Guild tunic 13527 comes from Soonog (49038) for the starting note 18789: Soonog.pl:31",
+    "3x 12198 + 13527 -> Black Shadow Tunic 12199, 350 exp, Green Blood Knights (261) +51: Bonlarg.pl:14-21; stats match the wiki",
+    "Ogre shadowknights start at amiable with 261 (race +50, class +50), so they meet the wiki's requirement",
+    "Wrong items are returned: line 25"
+   ],
+   "issues": [
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "The wiki asks for amiable or better. The hand-in has no check, and the talk already works at indifferent. Bonlarg doesn't attack or refuse such players.",
+     "cites": [
+      "content/quests/oggok/Bonlarg.pl:8",
+      "content/quests/oggok/Bonlarg.pl:14",
+      "wiki:Greenblood_Shadowknight_Tunic"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Ask for amiable in the talk (lines 5 and 8) and in the hand-in (line 14). With the faction tested first, the items are returned otherwise.",
+     "file": "content/quests/oggok/Bonlarg.pl",
+     "code": "if(($text=~/black shadow tunic/i) && ($faction>4)) {\n...\nelsif(($text=~/black shadow tunic/i) && ($faction<5)) {\n...\nif (($faction < 5) && plugin::check_handin(\\%itemcount, 12198 => 3, 13527 => 1)) {"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Feeding_Dooga",
+   "status": "MISSING",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Only the dialogue exists: Dooga says she pays for any of the meats, but she has no hand-in for a single one and keeps it.",
+   "verified": [
+    "Chef_Dooga (npc 49062) spawns: spawn2 14897; [HEHE meat] gives the wiki's text, Chef_Dooga.pl:6",
+    "Human Flesh 13364 and High Elf Flesh 13365 drop in innothule, e.g. from Hogus_Durmas (46021): lootdrop 87928",
+    "The only hand-in with flesh wants human, Erudite (21964) and high elf together and gives HEHE Meat 13368: line 24",
+    "No other script takes 13364 or 13365"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "blocks",
+     "text": "There is no hand-in for Human Flesh or High Elf Flesh alone.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:24",
+      "wiki:Feeding_Dooga"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "She keeps the flesh without pay: EVENT_ITEM has no return_items.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:23",
+      "content/quests/oggok/Chef_Dooga.pl:41"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Insert after line 40. Text and coin are from the wiki; faction and experience amounts are placeholders. The wiki says it works at indifferent but not at dubious.",
+     "file": "content/quests/oggok/Chef_Dooga.pl",
+     "code": "elsif (($faction <= 6) && plugin::check_handin(\\%itemcount, 13364 => 1)) { # Human Flesh\n  quest::say(\"MmmmMmm. Human make good meat pies. Here. A little coins for you.\");\n  quest::faction(228,1); quest::faction(274,-1); quest::faction(261,1); quest::faction(232,1); quest::faction(337,1);\n  quest::ding();\n  quest::exp(100);\n  quest::givecash(5 + int(rand(5)),0,0,0);\n}\nelsif (($faction <= 6) && plugin::check_handin(\\%itemcount, 13365 => 1)) { # High Elf Flesh\n  quest::say(\"High elf! Now that is a good meat. Goes good with Ogre Swill.\");\n  quest::faction(228,1); quest::faction(274,-1); quest::faction(261,1); quest::faction(232,1); quest::faction(337,1);\n  quest::ding();\n  quest::exp(100);\n  quest::givecash(0,5,0,0);\n}\nplugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Pickled_Frogloks",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items and the Kazon Stormhammer faction hit is missing.",
+   "verified": [
+    "Chef_Dooga (npc 49062) spawns: spawn2 14897; her hail offers [pickled frogloks], which names the recipe",
+    "Pickled Froglok 13452: recipe 998 from 13409, 13427 and 13428 in an oven or Spit; Oggok has an oven (object 18), and all parts are obtainable",
+    "3x 13452 -> Apron 12217, 350 exp, factions 228 +10, 232 +1, 337 +5, 261 +1: Chef_Dooga.pl:30-39",
+    "The apron matches the wiki's stats, races and classes"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items, so one or two Pickled Frogloks are lost.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:23",
+      "content/quests/oggok/Chef_Dooga.pl:41"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Kazon Stormhammer (274) doesn't get worse as on the wiki.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:35",
+      "wiki:Pickled_Frogloks"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki asks for 10 gold as well. Here the frogloks are enough, and coin given with them is lost.",
+     "cites": [
+      "content/quests/oggok/Chef_Dooga.pl:30",
+      "wiki:Pickled_Frogloks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Add the faction after line 38. The amount is a placeholder.",
+     "file": "content/quests/oggok/Chef_Dooga.pl",
+     "code": "quest::faction(274,-1); # Kazon Stormhammer"
+    },
+    {
+     "text": "Return unused items: insert after line 40, before the end of EVENT_ITEM.",
+     "file": "content/quests/oggok/Chef_Dooga.pl",
+     "code": "plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Emissary",
+   "status": "BROKEN",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:innothule"
+   ],
+   "summary": "Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns him.",
+   "verified": [
+    "Marda (npc 49041) spawns: spawn2 14876; her talk leads to [secret mission], Marda.pl:6-24",
+    "Emissary_Glib (npc 49127) has no spawnentry, and no script spawns him; Marda.pl:3 says 'Pending spawnpoint'",
+    "a_troll_slayer (46040, spawn2 6049, innothule) drops 13369 and 13370 at ~11% each",
+    "Slayer_Captain (46034, spawn2 6014) always drops 13369, the ordinary slayer necklace",
+    "Glib's hand-ins: 13369 -> 8sp; 13370 -> 8sp and one of 14 items with Forager Bag 17928 and Hopper Spear 13371; both +10 faction 374, Emissary_Glib.pl:39-54",
+    "Shamen of War (394): ogre shamans and Rallos Zek ogres start at 100 or more (amiable); an ogre warrior of no deity at 75 (indifferent)"
+   ],
+   "issues": [
+    {
+     "category": "NPC/Spawn",
+     "severity": "blocks",
+     "text": "Emissary Glib never spawns. Forager Bag 17928 and Hopper Spear 13371 have no other source.",
+     "cites": [
+      "npc_types:49127",
+      "content/quests/oggok/Marda.pl:16",
+      "content/quests/oggok/Marda.pl:23",
+      "items:17928",
+      "items:13371"
+     ]
+    },
+    {
+     "category": "Items/Obtainability",
+     "severity": "degrades",
+     "text": "The Slayer Captain drops the ordinary necklace 13369. The wiki gives him the captain's necklace 13370, which here drops only from common slayers.",
+     "cites": [
+      "lootdrop_entries:88809/13369",
+      "items:13370",
+      "wiki:The_Emissary"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Marda wants amiable for the mission, which most ogres have but other races don't. The wiki has no faction requirement, and reports that dubious players could call Glib. Below amiable she says the player lacks five ranks, even at level 50.",
+     "cites": [
+      "content/quests/oggok/Marda.pl:15",
+      "content/quests/oggok/Marda.pl:18",
+      "content/quests/oggok/Marda.pl:22",
+      "faction_list_mod:4609"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Glib's answer to the captain's necklace leaves out Groak and 'Tell him Glib sent you', the words the prisoner in Grobb needs to hear next.",
+     "cites": [
+      "content/quests/oggok/Emissary_Glib.pl:49",
+      "content/quests/grobb/a_prisoner.lua:6",
+      "wiki:The_Emissary"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The rewards hold no Rusty Halberd, which the wiki lists.",
+     "cites": [
+      "content/quests/oggok/Emissary_Glib.pl:52",
+      "wiki:The_Emissary"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Let Marda spawn Glib on top of the guard tower, between Bouncer Skon (spawn2 14830) and Bouncer Haraan (14831), and drop the faction gates. Change lines 15 and 22 and add the spawn to both branches.",
+     "file": "content/quests/oggok/Marda.pl",
+     "code": "elsif(($text=~/secret mission/i) && ($ulevel >= 5)){\n  quest::say(\"...\");  # text unchanged\n  quest::unique_spawn(49127, 0, 0, 360, -210, 68.5, 0);\n}\n...\nelsif(($text=~/where is Emissary Glib/i) && ($ulevel >= 5)){\n  quest::say(\"He has just entered Oggok, from what I hear. He should be where you last met him.\");\n  quest::unique_spawn(49127, 0, 0, 360, -210, 68.5, 0);\n}"
+    },
+    {
+     "text": "Let Glib leave again. On the wiki he waits about two minutes and then walks to the Feerrott exit; this simply removes him after ten minutes.",
+     "file": "content/quests/oggok/Emissary_Glib.pl",
+     "code": "sub EVENT_SPAWN {\n  quest::settimer(\"leave\", 600);\n}\n\nsub EVENT_TIMER {\n  if($timer eq \"leave\") {\n    quest::stoptimer(\"leave\");\n    quest::depop();\n  }\n}"
+    },
+    {
+     "text": "Use the wiki's text for the captain's necklace (line 49).",
+     "file": "content/quests/oggok/Emissary_Glib.pl",
+     "code": "quest::say(\"Oooh!! .. You have dispatched the slayer captain. It will take them time to reorganize the slayers. During this time the froglok foragers can gather more provisions for Guk. Please take this as a token of my people's appreciation. Your standing with my brethren has grown. As for Marda's information.. within Grobb lies my aide, Groak. He was captured. Tell him [Glib sent you].\");"
+    },
+    {
+     "text": "Give the Slayer Captain his own necklace. Only his loot table uses this lootdrop.",
+     "sql": "UPDATE lootdrop_entries SET item_id = 13370 WHERE lootdrop_id = 88809 AND item_id = 13369;"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Exterminator_Glurg",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "WIKI_GAP"
+   ],
+   "summary": "Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong items.",
+   "verified": [
+    "Exterminator_Glurg (npc 49021) spawns: spawn2 14856, at the wiki's place",
+    "His hail asks for four husks; Armadillo Husk 19195 drops ~22% from armadillos 49011 and 49013, which spawn in oggok",
+    "4x 19195 -> 1cp 1sp 1gp, 100 exp, Oggok Guards (337) +10, Clurg (228) +10: lines 9-15"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four husks are lost too.",
+     "cites": [
+      "content/quests/oggok/Exterminator_Glurg.pl:7",
+      "content/quests/oggok/Exterminator_Glurg.pl:16"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "The wiki knows the NPC but no quest of his.",
+     "cites": [
+      "wiki:Exterminator_Glurg"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Return unused items: insert after line 16.",
+     "file": "content/quests/oggok/Exterminator_Glurg.pl",
+     "code": "  plugin::return_items(\\%itemcount);"
+    }
+   ]
+  },
+  {
+   "id": "repo:oggok/Grapok",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Later era: five Beastlord newbie tasks for the Ruthless set. All work, but Beastlord is not a class of this client. Remove it.",
+   "verified": [
+    "Grapok (npc 49047, class Beastlord) spawns: spawn2 14882",
+    "Five hand-ins give 7375-7379, all Beastlord only: lines 16-46",
+    "Every item asked for is obtainable: 13410, 16486 (recipe 5926), 13367, 13061, 13062, 13354"
+   ],
+   "issues": [
+    {
+     "category": "Server C++ / Client",
+     "severity": "cosmetic",
+     "text": "Beastlord came after this client, so no player can do these tasks.",
+     "cites": [
+      "content/quests/oggok/Grapok.pl:16",
+      "items:7379"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Players of any other class lose the items: check_handin takes them before race and class are tested. Lizard meat and tails are also wanted by other ogre guildmasters, so this can happen.",
+     "cites": [
+      "content/quests/oggok/Grapok.pl:16",
+      "content/quests/oggok/Grapok.pl:39"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Later-era content: delete the script and the NPC's spawn.",
+     "file": "content/quests/oggok/Grapok.pl",
+     "sql": "DELETE FROM spawn2 WHERE id = 14882 AND zone = 'oggok';"
+    }
+   ]
+  },
+  {
+   "id": "wiki:Lizard_Dolls",
+   "status": "PARTIAL",
+   "confidence": "HIGH",
+   "tags": [
+    "CROSS_ZONE:feerrott"
+   ],
+   "summary": "Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon instead of the wiki's spells, backpack and gold, and two faction hits are missing.",
+   "verified": [
+    "Grevak (npc 49037) spawns: spawn2 14872; hail -> [new peon] names the two dolls, Grevak.pl:34-39",
+    "Mystic Doll 13367 drops ~14% from lizardman mystics in feerrott, e.g. 47125",
+    "2x 13367 -> one of 13453, 5013, 5014, 5016, 5019, 5020, 5023, 5025, 500 exp, 261 +30, 308 -30: lines 66-73",
+    "Wrong items are returned: line 78"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "degrades",
+     "text": "The rewards are wrong. The wiki has 4 gold and a Backpack, Disease Cloud, Invisibility versus Undead or Leering Corpse, matching his promise of a 'great reward'. The script gives the same Pickled Lizard as for four tails, or a rusty weapon.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:69",
+      "content/quests/oggok/Grevak.pl:57",
+      "wiki:Lizard_Dolls"
+     ]
+    },
+    {
+     "category": "Faction",
+     "severity": "degrades",
+     "text": "Clurg (228) better and Kazon Stormhammer (274) worse are missing.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:72",
+      "wiki:Lizard_Dolls"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Grevak's thanks are made up. The wiki has his real line.",
+     "cites": [
+      "content/quests/oggok/Grevak.pl:68",
+      "wiki:Lizard_Dolls"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Replace lines 68-69 and add the factions. Text, items and coin are from the wiki, which gives no odds; the faction amounts follow the script's other values.",
+     "file": "content/quests/oggok/Grevak.pl",
+     "code": "quest::say(\"You no getting big head!! Me still bash you gud! You no longer peon....you BIG peon now! Har! Har!......ok den, here great reward.\");\n   quest::summonitem(quest::ChooseRandom(17005,15340,15235,15491)); # Backpack, Disease Cloud, Invisibility vs Undead, Leering Corpse\n   quest::givecash(0,0,4,0);\n   quest::faction(228,30);    # Clurg\n   quest::faction(274,-30);   # Kazon Stormhammer"
+    }
+   ]
+  }
+ ],
+ "zone_issues": [
+  {
+   "category": "Script",
+   "severity": "cosmetic",
+   "text": "Varrok Neckchopper offers [war mace] and [war hammer], but answers only to 'what war mace' and 'what war hammer'. Drop the 'what' from both patterns.",
+   "cites": [
+    "content/quests/oggok/Varrok_Neckchopper.pl:3",
+    "content/quests/oggok/Varrok_Neckchopper.pl:5",
+    "content/quests/oggok/Varrok_Neckchopper.pl:8"
+   ]
+  },
+  {
+   "category": "NPC/Spawn",
+   "severity": "cosmetic",
+   "text": "#Champion_Darkwater, a level 60 half-elf with blackened alloy loot and no script, stands next to the Priest of Discord. The wiki doesn't know him, and his twins in qeynos, qeynos2, nektulos and tox are disabled in spawn2_disabled. He looks like an event leftover: disable spawn2 223821.",
+   "cites": [
+    "spawn2:223821",
+    "npc_types:49133"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1549 @@
+{
+ "zone": "felwitheb",
+ "long_name": "Southern Felwithe",
+ "zone_id": 62,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 3,
+  "WIKI_ONLY": 1,
+  "REPO_ONLY": 4,
+  "cross_zone_quests_starting_here": 0,
+  "quests_from_other_zones": 8,
+  "scripts": 7,
+  "scripts_by_kind": {
+   "handin": 7
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Bard_Mail",
+   "bucket": "WIKI_ONLY",
+   "title": "Bard Mail",
+   "match": {
+    "confidence": null,
+    "reason": "npc_not_in_database"
+   },
+   "wiki_page": "Bard_Mail",
+   "wiki_revision": 377395,
+   "start_zones": [
+    "felwithea",
+    "felwitheb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1+",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Jakum Webdancer",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "gfaydark"
+     ],
+     "wiki_zones": [
+      "gfaydark"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mayong Mistmoore",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "mistmoore"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Tascar Tissleplay",
+     "roles": [
+      "giver"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "gfaydark/Jakum_Webdancer.pl",
+     "kind": "handin",
+     "handins": 4,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Tascar Tissleplay"
+   ]
+  },
+  {
+   "id": "wiki:Bat_Wings",
+   "bucket": "MATCHED",
+   "title": "Bat Wings",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Bat_Wings",
+   "wiki_revision": 408658,
+   "start_zones": [
+    "felwitheb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Magician",
+   "required_faction": "Indifferent",
+   "npcs": [
+    {
+     "name": "A bat",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "butcher",
+      "feerrott",
+      "freporte",
+      "freportw",
+      "kithicor",
+      "misty",
+      "qeytoqrg",
+      "qrgtoqrg",
+      "tox"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Niola Impholder",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "felwitheb"
+     ],
+     "wiki_zones": [
+      "felwitheb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Bat Wing",
+     "db_ids": [
+      13068
+     ],
+     "qty": 4
+    }
+   ],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Keepers of the Art",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "felwitheb/Niola_Impholder.lua",
+     "npc": "Niola Impholder",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 13068,
+         "name": "Bat Wing",
+         "qty": 4
+        }
+       ],
+       "gives": [
+        {
+         "id": 15310,
+         "name": "Spell: Flare",
+         "random": true
+        },
+        {
+         "id": 15332,
+         "name": "Spell: Shield of Fire",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": 5
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 5
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 5
+        },
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": -10
+        }
+       ],
+       "exp": 350,
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked."
+   }
+  },
+  {
+   "id": "wiki:Black_Wolf_Skin_Quest",
+   "bucket": "MATCHED",
+   "title": "Black Wolf Skin Quest",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Black_Wolf_Skin_Quest",
+   "wiki_revision": 365140,
+   "start_zones": [
+    "felwitheb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "gfaydark"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "A Black Wolf",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "ecommons",
+      "feerrott",
+      "gfaydark",
+      "kithicor",
+      "misty",
+      "nektulos",
+      "qey2hh1"
+     ],
+     "wiki_zones": [],
+     "in_db": true
+    },
+    {
+     "name": "Tarker Blazetoss",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "felwitheb"
+     ],
+     "wiki_zones": [
+      "felwitheb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Black Wolf Skin",
+     "db_ids": [
+      13758
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Bandages",
+     "db_ids": [
+      13009,
+      21779
+     ]
+    },
+    {
+     "name": "Copper Band",
+     "db_ids": [
+      10004
+     ]
+    },
+    {
+     "name": "Rusty Dagger",
+     "db_ids": [
+      7007,
+      13346,
+      94100
+     ]
+    },
+    {
+     "name": "Worn Great Staff",
+     "db_ids": [
+      6012
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Keepers of the Art",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Copper Band"
+   ],
+   "scripts": [
+    {
+     "path": "felwitheb/Tarker_Blazetoss.lua",
+     "npc": "Tarker Blazetoss",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 39,
+       "requires": [
+        {
+         "id": 13758,
+         "name": "Black Wolf Skin",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 7007,
+         "name": "Rusty Dagger",
+         "random": true
+        },
+        {
+         "id": 13009,
+         "name": "Bandages",
+         "random": true
+        },
+        {
+         "id": 58094,
+         "name": "Simple Copper Ring",
+         "random": true
+        },
+        {
+         "id": 59964,
+         "name": "Spell: Numbing Cold",
+         "random": true
+        },
+        {
+         "id": 6012,
+         "name": "Worn Great Staff",
+         "random": true
+        }
+       ],
+       "factions": [
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": 10
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 10
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 10
+        },
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": -10
+        }
+       ],
+       "exp": 350,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_The_Amethyst_Palace",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - The Amethyst Palace",
+   "match": {
+    "confidence": "low",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_The_Amethyst_Palace",
+   "wiki_revision": 468397,
+   "start_zones": [
+    "felwitheb"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "An Enrollment Letter",
+     "roles": [
+      "giver"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Tarker Blazetoss",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "felwitheb"
+     ],
+     "wiki_zones": [
+      "felwitheb"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "An Enrollment Letter",
+     "db_ids": [
+      18777,
+      18778,
+      18779
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Faded Blue Robe*",
+     "db_ids": [
+      13542
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Keepers of the Art",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      275
+     ]
+    },
+    {
+     "name": "King Tearis Thex",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      279
+     ]
+    },
+    {
+     "name": "Faydarks Champions",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      246
+     ]
+    },
+    {
+     "name": "The Dead",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      239
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Faded Blue Robe*"
+   ],
+   "scripts": [
+    {
+     "path": "felwitheb/Tarker_Blazetoss.lua",
+     "npc": "Tarker Blazetoss",
+     "dialogue_overlap": 0.93,
+     "handins": [
+      {
+       "line": 30,
+       "requires": [
+        {
+         "id": 18779,
+         "name": "Enrollment Letter",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13594,
+         "name": "Singed Training Robe*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 275,
+         "name": "Keepers of the Art",
+         "value": 100
+        },
+        {
+         "id": 279,
+         "name": "King Tearis Thex",
+         "value": 25
+        },
+        {
+         "id": 246,
+         "name": "Faydarks Champions",
+         "value": 15
+        },
+        {
+         "id": 239,
+         "name": "The Dead",
+         "value": -25
+        }
+       ],
+       "exp": 100,
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "The high elf wizard's guild summons works from start to finish; only the robe's name differs from the wiki."
+   },
+   "npcs_not_in_database": [
+    "An Enrollment Letter"
+   ]
+  },
+  {
+   "id": "repo:felwitheb/Elishia_Leafrunner",
+   "bucket": "REPO_ONLY",
+   "title": "Elishia Leafrunner (felwitheb)",
+   "script": "felwitheb/Elishia_Leafrunner.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 62017,
+     "name": "Elishia_Leafrunner",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 10,
+     "requires": [
+      {
+       "id": 8969,
+       "name": "Letter to Elishia",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": 10
+      },
+      {
+       "id": 279,
+       "name": "King Tearis Thex",
+       "value": 10
+      },
+      {
+       "id": 246,
+       "name": "Faydarks Champions",
+       "value": 10
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": -10
+      }
+     ],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the letter errand between Elishia and her grandson in Jaggedpine Forest. It can't be started, since this client has no files for jaggedpine. Remove the script."
+   }
+  },
+  {
+   "id": "repo:felwitheb/Kinool_Goldsinger",
+   "bucket": "REPO_ONLY",
+   "title": "Kinool Goldsinger (felwitheb)",
+   "script": "felwitheb/Kinool_Goldsinger.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Rain_Caller_Quest"
+   ],
+   "wiki_npc_page": "Kinool_Goldsinger",
+   "wiki_npc_page_quests": [
+    "Rain_Caller_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 62020,
+     "name": "Kinool_Goldsinger",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 18778,
+       "name": "Enrollment Letter",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13593,
+       "name": "Torn Training Robe*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": 100
+      },
+      {
+       "id": 279,
+       "name": "King Tearis Thex",
+       "value": 25
+      },
+      {
+       "id": 246,
+       "name": "Faydarks Champions",
+       "value": 15
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": -25
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The high elf enchanter's guild summons works from start to finish. The wiki lists 'Guild Summons - Enchanter' for Felwithe but has no page for it."
+   },
+   "chain_links": [
+    {
+     "item_id": 12333,
+     "from": "lfaydark/Princess_Joleena.pl"
+    },
+    {
+     "item_id": 12334,
+     "from": "freporte/Jyle_Windshot.lua"
+    },
+    {
+     "item_id": 12334,
+     "from": "freportw/Jyle_Windshot.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwitheb/Niola_Impholder",
+   "bucket": "REPO_ONLY",
+   "title": "Niola Impholder (felwitheb)",
+   "script": "felwitheb/Niola_Impholder.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Bat_Wings",
+    "Taskmaster_Earring"
+   ],
+   "wiki_npc_page": "Niola_Impholder",
+   "wiki_npc_page_quests": [
+    "Bat_Wings",
+    "Taskmaster_Earring"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 62021,
+     "name": "Niola_Impholder",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 39,
+     "requires": [
+      {
+       "id": 18777,
+       "name": "Enrollment Letter",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 13592,
+       "name": "Faded Training Robe*"
+      }
+     ],
+     "factions": [
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": 100
+      },
+      {
+       "id": 279,
+       "name": "King Tearis Thex",
+       "value": 25
+      },
+      {
+       "id": 246,
+       "name": "Faydarks Champions",
+       "value": 15
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": -25
+      }
+     ],
+     "exp": 100
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "The high elf magician's guild summons works from start to finish. The wiki lists 'Guild Summons - Magician' for Felwithe but has no page for it."
+   },
+   "chain_links": [
+    {
+     "item_id": 18902,
+     "from": "crushbone/an_elven_slave.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:felwitheb/Yuin_Starchaser",
+   "bucket": "REPO_ONLY",
+   "title": "Yuin Starchaser (felwitheb)",
+   "script": "felwitheb/Yuin_Starchaser.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 20296,
+     "name": "Rough Art Keepers Initiate Staff"
+    },
+    {
+     "id": 20332,
+     "name": "Art Keepers Initiate Staff"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 62036,
+     "name": "Yuin_Starchaser",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 20293,
+       "name": "Orc Thaumaturgists Spell Book",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 20296,
+       "name": "Rough Art Keepers Initiate Staff"
+      }
+     ],
+     "factions": [
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": 10
+      },
+      {
+       "id": 279,
+       "name": "King Tearis Thex",
+       "value": 10
+      },
+      {
+       "id": 246,
+       "name": "Faydarks Champions",
+       "value": 10
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": -10
+      }
+     ],
+     "exp": 250
+    },
+    {
+     "line": 50,
+     "requires": [
+      {
+       "id": 20296,
+       "name": "Rough Art Keepers Initiate Staff",
+       "qty": 1
+      },
+      {
+       "id": 20271,
+       "name": "Pristine Forest Drakeling Scales",
+       "qty": 1
+      },
+      {
+       "id": 20274,
+       "name": "Arborean Amber",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 20332,
+       "name": "Art Keepers Initiate Staff"
+      }
+     ],
+     "factions": [
+      {
+       "id": 275,
+       "name": "Keepers of the Art",
+       "value": 10
+      },
+      {
+       "id": 279,
+       "name": "King Tearis Thex",
+       "value": 10
+      },
+      {
+       "id": 246,
+       "name": "Faydarks Champions",
+       "value": 10
+      },
+      {
+       "id": 239,
+       "name": "The Dead",
+       "value": -10
+      }
+     ],
+     "exp": 250
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Art Keeper newbie armor and the Art Keepers Initiate Staff. Both work in full, but the wiki marks the NPC \"not classic\". Remove it."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "felwitheb/Farios_Elianos.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "felwitheb/Joren_Nobleheart.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Feskr's_Supplies",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "kerraridge"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rain_Caller_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "gfaydark"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "felwitheb/Kinool_Goldsinger.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "felwitheb/Farios_Elianos.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rogue_Redemption",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "soltemple"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Taskmaster_Earring",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "crushbone"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "felwitheb/Niola_Impholder.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Thex_Dagger_Quest",
+   "bucket": "WIKI_ONLY",
+   "start_zones": [
+    "highkeep"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "felwitheb/Elishia_Leafrunner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Elishia Leafrunner",
+   "npcs": [
+    {
+     "id": 62017,
+     "name": "Elishia_Leafrunner",
+     "level": 55,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "letter back to him"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     8969,
+     8970
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "felwitheb/Farios_Elianos.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Farios Elianos",
+   "npcs": [
+    {
+     "id": 62018,
+     "name": "Farios_Elianos",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     20457,
+     20458,
+     20459,
+     20474
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "felwitheb/Joren_Nobleheart.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Joren Nobleheart",
+   "npcs": [
+    {
+     "id": 62000,
+     "name": "Joren_Nobleheart",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 3
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "accept",
+    "hail",
+    "sent by the king"
+   ],
+   "refs": {
+    "item_ids": [
+     10608,
+     10627
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "felwitheb/Kinool_Goldsinger.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Kinool Goldsinger",
+   "npcs": [
+    {
+     "id": 62020,
+     "name": "Kinool_Goldsinger",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "enchanted bow",
+    "fairie folk",
+    "favor",
+    "gold dust",
+    "hail",
+    "rain caller",
+    "remaining component",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     8401,
+     8402,
+     12333,
+     12334,
+     13593,
+     18778,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rain_Caller_Quest"
+   ]
+  },
+  {
+   "path": "felwitheb/Niola_Impholder.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Niola Impholder",
+   "npcs": [
+    {
+     "id": 62021,
+     "name": "Niola_Impholder",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": true,
+   "handin_count": 3,
+   "triggers": [
+    "fetch",
+    "hail",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     1307,
+     13068,
+     13592,
+     15310,
+     15332,
+     18777,
+     18902,
+     51121,
+     51122
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bat_Wings",
+    "Taskmaster_Earring"
+   ]
+  },
+  {
+   "path": "felwitheb/Tarker_Blazetoss.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tarker Blazetoss",
+   "npcs": [
+    {
+     "id": 62019,
+     "name": "Tarker_Blazetoss",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 27
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "perform a task",
+    "second book",
+    "trades"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     6012,
+     7007,
+     13009,
+     13594,
+     13758,
+     18779,
+     51121,
+     51122,
+     58094,
+     59964
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Black_Wolf_Skin_Quest",
+    "Guild_Summons_-_The_Amethyst_Palace"
+   ]
+  },
+  {
+   "path": "felwitheb/Yuin_Starchaser.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Yuin Starchaser",
+   "npcs": [
+    {
+     "id": 62036,
+     "name": "Yuin_Starchaser",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "boots",
+    "cap",
+    "crushbone citadel",
+    "gloves",
+    "hail",
+    "pantaloons",
+    "robe",
+    "robe and clothing",
+    "sleeves",
+    "task",
+    "wristband"
+   ],
+   "refs": {
+    "faction_ids": [
+     239,
+     246,
+     275,
+     279
+    ],
+    "item_ids": [
+     11395,
+     17125,
+     19555,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561,
+     20271,
+     20274,
+     20293,
+     20296,
+     20332
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

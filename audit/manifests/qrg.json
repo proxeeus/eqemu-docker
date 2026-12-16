@@ -1,0 +1,5428 @@
+{
+ "zone": "qrg",
+ "long_name": "The Surefall Glade",
+ "zone_id": 3,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 12,
+  "WIKI_ONLY": 0,
+  "REPO_ONLY": 7,
+  "cross_zone_quests_starting_here": 4,
+  "quests_from_other_zones": 9,
+  "scripts": 24,
+  "scripts_by_kind": {
+   "dialogue": 1,
+   "flavour": 4,
+   "gives_without_handin": 2,
+   "handin": 17
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Blackburrow_Brewers",
+   "bucket": "MATCHED",
+   "title": "Blackburrow Brewers",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Blackburrow_Brewers",
+   "wiki_revision": 310220,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "blackburrow"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 12,
+   "min_level_text": "12",
+   "classes": "Druid, Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Gnoll Brewer",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "blackburrow"
+     ],
+     "wiki_zones": [
+      "blackburrow"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Gnoll Guardsman",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "blackburrow"
+     ],
+     "wiki_zones": [
+      "blackburrow"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Larsk Juton",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Master Brewer",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "blackburrow"
+     ],
+     "wiki_zones": [
+      "blackburrow"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Blackburrow Cask",
+     "db_ids": [
+      17970
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Cloak of Jaggedpine",
+     "db_ids": [
+      2915
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Larsk_Juton.lua",
+     "npc": "Larsk Juton",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 32,
+       "requires": [
+        {
+         "id": 17970,
+         "name": "Blackburrow Cask",
+         "qty": 3
+        }
+       ],
+       "gives": [
+        {
+         "id": 2915,
+         "name": "Cloak of Jaggedpine"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works: Larsk names the task after Gnasher's head, and three casks in one hand-in earn the Cloak of Jaggedpine."
+   }
+  },
+  {
+   "id": "wiki:Gnasher's_Head",
+   "bucket": "MATCHED",
+   "title": "Gnasher's Head",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Gnasher's_Head",
+   "wiki_revision": 459665,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qeynos",
+    "qeytoqrg"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Adventurer",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Captain Tillin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Executioner",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Gnasher Furgutt",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeytoqrg"
+     ],
+     "wiki_zones": [
+      "qeytoqrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Larsk Juton",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "McNeal Jocub",
+     "roles": [
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Medal of Merit",
+     "db_ids": [
+      13305
+     ]
+    },
+    {
+     "name": "Raw-hide Tunic",
+     "db_ids": [
+      2140
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    },
+    {
+     "name": "Gnoll Head",
+     "db_ids": [
+      13309,
+      13701,
+      13813,
+      14127
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qeynos/Captain_Tillin.lua",
+     "npc": "Captain Tillin",
+     "dialogue_overlap": 0.15,
+     "handins": [
+      {
+       "line": 61,
+       "requires": [
+        {
+         "id": 18815,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13305,
+         "name": "Medal of Merit"
+        }
+       ],
+       "factions": [
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 1
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -1
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": -1
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 1
+        },
+        {
+         "id": 291,
+         "name": "Merchants of Qeynos",
+         "value": 1
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 1202
+        }
+       ],
+       "match": "required_and_reward"
+      }
+     ]
+    },
+    {
+     "path": "qeynos/Executioner.lua",
+     "npc": "Executioner",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "qeytoqrg/Gnasher_Furgutt.lua",
+     "npc": "Gnasher Furgutt",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 10,
+       "requires": [
+        {
+         "id": 18800,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13131,
+         "name": "Case of Blackburrow Stout"
+        }
+       ],
+       "factions": [
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": 5
+        },
+        {
+         "id": 291,
+         "name": "Merchants of Qeynos",
+         "value": -10
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": -10
+        },
+        {
+         "id": 273,
+         "name": "Kane Bayle",
+         "value": 5
+        }
+       ],
+       "exp": 200,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "qrg/Larsk_Juton.lua",
+     "npc": "Larsk Juton",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 22,
+       "requires": [
+        {
+         "id": 13309,
+         "name": "Gnoll Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 2140,
+         "name": "Raw-hide Tunic"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 42,
+       "requires": [
+        {
+         "id": 18811,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18811,
+         "name": "Tattered Note"
+        }
+       ],
+       "factions": [],
+       "exp": 200,
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The head earns the Raw-hide Tunic, but Larsk returns the wrong note, so Captain Tillin never gives the Medal of Merit, and the Executioner doesn't exist."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "qeynos/McNeal_Jocub.lua",
+     "kind": "handin",
+     "handins": 5,
+     "dialogue_overlap": null
+    }
+   ],
+   "npcs_not_in_database": [
+    "Adventurer",
+    "Executioner"
+   ]
+  },
+  {
+   "id": "wiki:Gnoll_Paws",
+   "bucket": "MATCHED",
+   "title": "Gnoll Paws",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Gnoll_Paws",
+   "wiki_revision": 408678,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qeytoqrg"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Corun Finisc",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Corun_Finisc.lua",
+     "npc": "Corun Finisc",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 28,
+       "requires": [
+        {
+         "id": 13700,
+         "name": "Gnoll Paw",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1500,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Corun takes the paw and pays, but the gnoll in the bear caves he sends you after doesn't carry one; it only drops from a shaman in Blackburrow."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Jaggedpine_Treefolk",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Jaggedpine Treefolk",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Jaggedpine_Treefolk",
+   "wiki_revision": 451543,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Druid",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Te`Anara",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dried Grass Tunic*",
+     "db_ids": [
+      13510
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Te-Anara.lua",
+     "npc": "Te-Anara",
+     "dialogue_overlap": 0.9,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 18713,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13510,
+         "name": "Dried Grass Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 100
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 25
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 15
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -25
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "A new druid hands the starting note to Te'Anara and gets the tunic, faction and experience."
+   }
+  },
+  {
+   "id": "wiki:Guild_Summons_-_Protectors_of_the_Pine",
+   "bucket": "MATCHED",
+   "title": "Guild Summons - Protectors of the Pine",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Guild_Summons_-_Protectors_of_the_Pine",
+   "wiki_revision": 451660,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Ranger",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hager Sureshot",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A tattered note",
+     "db_ids": [
+      15005,
+      18052,
+      18053,
+      18066,
+      18709,
+      18710,
+      18711,
+      18713,
+      18714,
+      18715,
+      18716,
+      18717
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Dried Grass Tunic*",
+     "db_ids": [
+      13510
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Hager_Sureshot.lua",
+     "npc": "Hager Sureshot",
+     "dialogue_overlap": 0.97,
+     "handins": [
+      {
+       "line": 33,
+       "requires": [
+        {
+         "id": 18709,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13509,
+         "name": "Mud Stained Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 100
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 25
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -15
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 25
+        }
+       ],
+       "exp": 100,
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "qrg/Te-Anara.lua",
+     "npc": "Te-Anara",
+     "dialogue_overlap": null,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 18713,
+         "name": "Tattered Note",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13510,
+         "name": "Dried Grass Tunic*"
+        }
+       ],
+       "factions": [
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 100
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 25
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 15
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -25
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 15
+        }
+       ],
+       "exp": 100,
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Rangers who start in Surefall Glade get the note, and Hager trades it for the guild tunic."
+   }
+  },
+  {
+   "id": "wiki:Jagged_Pine_Crook_Staff",
+   "bucket": "MATCHED",
+   "title": "Jagged Pine Crook Staff",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Jagged_Pine_Crook_Staff",
+   "wiki_revision": 323588,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qeytoqrg"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "Druid, Ranger",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Corun Finisc",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Gnoll Hunter",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "qeytoqrg"
+     ],
+     "wiki_zones": [
+      "qeytoqrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Jaggedpine Crook",
+     "db_ids": [
+      13230
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Bottom of Broken Staff",
+     "db_ids": [
+      13231
+     ]
+    },
+    {
+     "name": "Top of Broken Staff",
+     "db_ids": [
+      13232
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Silent Fist Clan",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      309
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Corun_Finisc.lua",
+     "npc": "Corun Finisc",
+     "dialogue_overlap": 0.96,
+     "handins": [
+      {
+       "line": 37,
+       "requires": [
+        {
+         "id": 13231,
+         "name": "Bottom of Broken Staff",
+         "qty": 1
+        },
+        {
+         "id": 13232,
+         "name": "Top of Broken Staff",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13230,
+         "name": "Jaggedpine Crook"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1500,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Both staff halves can be found and traded for the Jaggedpine Crook; the faction changes and the missing faction check differ from the wiki."
+   }
+  },
+  {
+   "id": "wiki:Merona's_Brother",
+   "bucket": "MATCHED",
+   "title": "Merona's Brother",
+   "match": {
+    "confidence": "low",
+    "reason": null
+   },
+   "wiki_page": "Merona's_Brother",
+   "wiki_revision": 240111,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qcat",
+    "qeynos2"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 4,
+   "min_level_text": "4",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Merona Castekin",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ronn Castekin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "qcat"
+     ],
+     "wiki_zones": [
+      "qcat"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ronn Castekin's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Sneed Galliway",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Band of Tunare",
+     "db_ids": [
+      13184
+     ]
+    },
+    {
+     "name": "Bandages",
+     "db_ids": [
+      13009,
+      21779
+     ]
+    },
+    {
+     "name": "Loaf of Bread",
+     "db_ids": [
+      13015
+     ]
+    },
+    {
+     "name": "Mead",
+     "db_ids": [
+      13008
+     ]
+    },
+    {
+     "name": "Ration",
+     "db_ids": [
+      13007
+     ]
+    },
+    {
+     "name": "Ring of Pine",
+     "db_ids": [
+      13185
+     ]
+    },
+    {
+     "name": "Water Flask",
+     "db_ids": [
+      13006,
+      94227
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Torn Parchment",
+     "db_ids": [
+      13718,
+      18010,
+      18014,
+      18030,
+      18942,
+      18943
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Bloodsabers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      221
+     ]
+    },
+    {
+     "name": "Opal Dark Briar",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      296
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Band of Tunare",
+    "Bandages",
+    "Loaf of Bread",
+    "Mead",
+    "Ration",
+    "Ring of Pine",
+    "Water Flask"
+   ],
+   "scripts": [
+    {
+     "path": "qeynos2/Sneed_Galliway.lua",
+     "npc": "Sneed Galliway",
+     "dialogue_overlap": 0.99,
+     "handins": []
+    },
+    {
+     "path": "qrg/Merona_Castekin.lua",
+     "npc": "Merona Castekin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 18014,
+         "name": "Torn Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The trail from Merona to Ronn and back works, but she pays only coin: the Band of Tunare, the Ring of Pine and the other items are never given."
+   },
+   "npcs_not_in_database": [
+    "Ronn Castekin's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Nesiff's_Statue",
+   "bucket": "MATCHED",
+   "title": "Nesiff's Statue",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Nesiff's_Statue",
+   "wiki_revision": 63515,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qeynos"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Nesiff Tallaherd",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Vesteri Nomanoi",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Wooden Statue",
+     "db_ids": [
+      13864
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Coalition of Tradefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qeynos/Nesiff_Tallaherd.lua",
+     "npc": "Nesiff Tallaherd",
+     "dialogue_overlap": 0.74,
+     "handins": [
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 18012,
+         "name": "Claim Check",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13864,
+         "name": "Wooden Statue"
+        }
+       ],
+       "factions": [
+        {
+         "id": 291,
+         "name": "Merchants of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -20
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 10
+        },
+        {
+         "id": 229,
+         "name": "Coalition of Tradefolk",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 250,
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "qrg/Vesteri_Nomanoi.lua",
+     "npc": "Vesteri Nomanoi",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 13,
+       "requires": [
+        {
+         "id": 13864,
+         "name": "Wooden Statue",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 10
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 250,
+       "gives_coin": {
+        "copper": 10,
+        "silver": 2
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Works from the claim check to Vesteri's reward; Nesiff only says the wrong text."
+   }
+  },
+  {
+   "id": "wiki:Poacher's_Head_Quest_(Surefall_Glade)",
+   "bucket": "MATCHED",
+   "title": "Poacher's Head Quest (Surefall Glade)",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Poacher's_Head_Quest_(Surefall_Glade)",
+   "wiki_revision": 372831,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "blackburrow",
+    "tox"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 5,
+   "min_level_text": "5",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Gillarian Naelev",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gnoll Poacher",
+     "roles": [
+      "related"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Poacher",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "jaggedpine",
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Poacher Dell",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Poacher Hill",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Poacher Shelli",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Poacher Topi",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Poacher Willa",
+     "roles": [
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "tox"
+     ],
+     "wiki_zones": [
+      "tox"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Gnoll Head",
+     "db_ids": [
+      13309,
+      13701,
+      13813,
+      14127
+     ]
+    },
+    {
+     "name": "Poacher's Head",
+     "db_ids": [
+      13825,
+      20882
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Rough Elm Recurve Bow",
+     "db_ids": [
+      8803,
+      8805,
+      8807,
+      75702
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Gillarian_Naelev.lua",
+     "npc": "Gillarian Naelev",
+     "dialogue_overlap": 0.95,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13813,
+         "name": "Gnoll Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 8803,
+         "name": "Rough Elm Recurve Bow"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 3
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 3
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -3
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 3
+        }
+       ],
+       "exp": 6000,
+       "gives_coin": {
+        "silver": 2
+       },
+       "match": "required_and_reward"
+      },
+      {
+       "line": 26,
+       "requires": [
+        {
+         "id": 13825,
+         "name": "Poacher's Head",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 3
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 3
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -3
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 3
+        }
+       ],
+       "exp": 6000,
+       "gives_coin": {
+        "silver": 2
+       },
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "Both heads work: the gnoll's for the Rough Elm Recurve Bow, the poacher's for coin and the lead to Talym Shoontar."
+   }
+  },
+  {
+   "id": "wiki:Talym_Shoontar's_Head",
+   "bucket": "MATCHED",
+   "title": "Talym Shoontar's Head",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Talym_Shoontar's_Head",
+   "wiki_revision": 384753,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freporte",
+    "qeytoqrg"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 20,
+   "min_level_text": "20",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hager Sureshot",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mammoth",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Talym Shoontar",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "freporte",
+      "kaladimb",
+      "qeynos",
+      "qeytoqrg",
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qeytoqrg",
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Tailored Quiver",
+     "db_ids": [
+      17804
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Guards of Qeynos",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Karana Residents",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      345
+     ]
+    },
+    {
+     "name": "Knights of Thunder",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      280
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Hager_Sureshot.lua",
+     "npc": "Hager Sureshot",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 42,
+       "requires": [
+        {
+         "id": 13913,
+         "name": "Barbarian Head",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 17804,
+         "name": "Tailored Quiver"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 1000,
+       "gives_coin": {
+        "silver": 11,
+        "gold": 8,
+        "platinum": 4
+       },
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The bounty works and pays the Tailored Quiver, but killing Talym in the Surefall tunnels changes the wrong factions."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "freporte/Talym_Shoontar.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "qeytoqrg/Talym_Shoontar.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:The_Nitrates_and_the_Assassin",
+   "bucket": "MATCHED",
+   "title": "The Nitrates and the Assassin",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Nitrates_and_the_Assassin",
+   "wiki_revision": 397633,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qey2hh1",
+    "qeynos"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 10,
+   "min_level_text": "10",
+   "classes": "All",
+   "required_faction": "Amiable or better",
+   "npcs": [
+    {
+     "name": "Captain Tillin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Draze Slashyn",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Draze Slashyn's corpse",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    },
+    {
+     "name": "Gash Flockwalker",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gerael Woodone",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Linaya Sowlin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Raffel Minnmorn",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tasya Huntlan",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos"
+     ],
+     "wiki_zones": [
+      "qeynos"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Black Wood Chip",
+     "db_ids": [
+      12141
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Flask of Nitrates",
+     "db_ids": [
+      13945
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Human Blood",
+     "db_ids": [
+      22514
+     ]
+    },
+    {
+     "name": "Rusty Axe",
+     "db_ids": [
+      5014,
+      94170
+     ]
+    },
+    {
+     "name": "Rusty Dagger",
+     "db_ids": [
+      7007,
+      13346,
+      94100
+     ]
+    },
+    {
+     "name": "Tattered Cloth Note",
+     "db_ids": [
+      18885,
+      18891,
+      18892,
+      18903,
+      18911,
+      18912
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "better",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Unkempt Druids",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      324
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "QRG Protected Animals",
+     "change": "worse",
+     "amount": null,
+     "db_ids": []
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Corrupt Qeynos Guards",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      230
+     ]
+    },
+    {
+     "name": "Circle Of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qey2hh1/Linaya_Sowlin.lua",
+     "npc": "Linaya Sowlin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 25,
+       "requires": [
+        {
+         "id": 13945,
+         "name": "Flask of Nitrates",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 10
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "npc_refs": [
+        {
+         "call": "spawn2",
+         "npc_id": 12181
+        }
+       ],
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "qeynos/Captain_Tillin.lua",
+     "npc": "Captain Tillin",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 73,
+       "requires": [
+        {
+         "id": 18912,
+         "name": "Tattered Cloth Note",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 1
+        },
+        {
+         "id": 223,
+         "name": "Circle of Unseen Hands",
+         "value": -1
+        },
+        {
+         "id": 230,
+         "name": "Corrupt Qeynos Guards",
+         "value": -1
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 1
+        },
+        {
+         "id": 291,
+         "name": "Merchants of Qeynos",
+         "value": 1
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "shared_item_name"
+      }
+     ]
+    },
+    {
+     "path": "qeynos/Gash_Flockwalker.lua",
+     "npc": "Gash Flockwalker",
+     "dialogue_overlap": 0.89,
+     "handins": []
+    },
+    {
+     "path": "qeynos/Tasya_Huntlan.lua",
+     "npc": "Tasya Huntlan",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "qrg/Gerael_Woodone.lua",
+     "npc": "Gerael Woodone",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 21,
+       "requires": [
+        {
+         "id": 18911,
+         "name": "Tattered Cloth Note",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 10
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "shared_item_name"
+      },
+      {
+       "line": 31,
+       "requires": [
+        {
+         "id": 12141,
+         "name": "Black Wood Chip",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 343,
+         "name": "Surefall Protected Animals",
+         "value": 10
+        },
+        {
+         "id": 324,
+         "name": "Unkempt Druids",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 200,
+       "gives_coin": {
+        "copper": "variable",
+        "silver": "variable",
+        "gold": "variable",
+        "platinum": "variable"
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The flask, both druids and the black wood chip work, but Gerael keeps the note for Captain Tillin, so that step and the lead to Gash are lost."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "qey2hh1/Draze_Slashyn.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    },
+    {
+     "script": "qeynos/Raffel_Minnmorn.lua",
+     "kind": "scripted_event",
+     "handins": 0,
+     "dialogue_overlap": 0.24
+    }
+   ],
+   "npcs_not_in_database": [
+    "Draze Slashyn's corpse"
+   ]
+  },
+  {
+   "id": "wiki:Vengeance_for_Frenway",
+   "bucket": "MATCHED",
+   "title": "Vengeance for Frenway",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Vengeance_for_Frenway",
+   "wiki_revision": 399184,
+   "start_zones": [
+    "qrg"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1?",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Frenway Marthank",
+     "roles": [
+      "giver",
+      "mentioned",
+      "speaker"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Mammoth",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [
+      "qrg"
+     ],
+     "wiki_zones": [
+      "qrg"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Bayle List II",
+     "db_ids": [
+      18809
+     ]
+    },
+    {
+     "name": "Mammoth's Hide",
+     "db_ids": [
+      13912
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Protectors of Pine",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      302
+     ]
+    },
+    {
+     "name": "Jaggedpine Treefolk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      272
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qrg/Frenway_Marthank.lua",
+     "npc": "Frenway Marthank",
+     "dialogue_overlap": 0.61,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 18809,
+         "name": "Bayle List II",
+         "qty": 1
+        },
+        {
+         "id": 13912,
+         "name": "Mammoth's Hide",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 18809,
+         "name": "Bayle List II"
+        }
+       ],
+       "factions": [
+        {
+         "id": 302,
+         "name": "Protectors of Pine",
+         "value": 10
+        },
+        {
+         "id": 272,
+         "name": "Jaggedpine Treefolk",
+         "value": 10
+        },
+        {
+         "id": 306,
+         "name": "Sabertooths of Blackburrow",
+         "value": -30
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "silver": 6
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Frenway rewards the hide only if the Bayle List is in the same hand-in; the hide alone, which is what he asks for, is handed back."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "qrg/Mammoth.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Errin_Pinewhisper",
+   "bucket": "REPO_ONLY",
+   "title": "Errin Pinewhisper (qrg)",
+   "script": "qrg/Errin_Pinewhisper.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Errin_Pinewhisper",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 19950,
+     "name": "Rusty Pine Scout Sword"
+    },
+    {
+     "id": 20263,
+     "name": "Pine Scout Longsword"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 3041,
+     "name": "Errin_Pinewhisper",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 19949,
+       "name": "Yollis Jenkins Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 19950,
+       "name": "Rusty Pine Scout Sword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 30
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 30
+      },
+      {
+       "id": 343,
+       "name": "Surefall Protected Animals",
+       "value": 30
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -30
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 30
+      }
+     ],
+     "exp": 5000
+    },
+    {
+     "line": 48,
+     "requires": [
+      {
+       "id": 20104,
+       "name": "Sharpened Pine Scout Sword",
+       "qty": 1
+      },
+      {
+       "id": 13915,
+       "name": "Gnoll Fang",
+       "qty": 1
+      },
+      {
+       "id": 19945,
+       "name": "Large King Snake Skin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 20263,
+       "name": "Pine Scout Longsword"
+      }
+     ],
+     "factions": [
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 30
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 30
+      },
+      {
+       "id": 343,
+       "name": "Surefall Protected Animals",
+       "value": 30
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -30
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 30
+      }
+     ],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Pine Scout newbie armor and longsword for rangers. All of it works, but the wiki marks the NPC \"not classic\". Remove it."
+   }
+  },
+  {
+   "id": "repo:qrg/Gurrin_Nitestorm",
+   "bucket": "REPO_ONLY",
+   "title": "Gurrin Nitestorm (qrg)",
+   "script": "qrg/Gurrin_Nitestorm.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 8915,
+     "name": "Purified Silver Blade"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 3014,
+     "name": "Gurrin_Nitestorm",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 8908,
+       "name": "Writ of Thunder",
+       "qty": 1
+      },
+      {
+       "id": 8911,
+       "name": "Silver Blade of Rot",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8915,
+       "name": "Purified Silver Blade"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 20
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 20
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 20
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 20
+      }
+     ],
+     "exp": 1000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: one step of the Silver Blade of Thunder quest, which starts and ends in Jaggedpine Forest. It can't be done here. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 8908,
+     "from": "jaggedpine/#Kaithys_Galestrider.pl"
+    },
+    {
+     "item_id": 8915,
+     "to": "jaggedpine/#Kaithys_Galestrider.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Jhaya_Wyndrunner",
+   "bucket": "REPO_ONLY",
+   "title": "Jhaya Wyndrunner (qrg)",
+   "script": "qrg/Jhaya_Wyndrunner.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 8761,
+     "name": "Jade Studded Rawhide Tunic"
+    },
+    {
+     "id": 8883,
+     "name": "Shadowjade Circlet"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 3015,
+     "name": "Jhaya_Wyndrunner",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 36,
+     "requires": [
+      {
+       "id": 8763,
+       "name": "Black Rawhide Tunic",
+       "qty": 1
+      },
+      {
+       "id": 8762,
+       "name": "Pouch of Polished Jade Stones",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8761,
+       "name": "Jade Studded Rawhide Tunic"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 20
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 20
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 20
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 20
+      }
+     ],
+     "exp": 2000
+    },
+    {
+     "line": 45,
+     "requires": [
+      {
+       "id": 8884,
+       "name": "Shadowjade Weave",
+       "qty": 1
+      },
+      {
+       "id": 8885,
+       "name": "Blackened Mithril Chain",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8883,
+       "name": "Shadowjade Circlet"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 20
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 20
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 20
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 20
+      }
+     ],
+     "exp": 2000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: two steps of the druid Armor of the Pine, whose quest givers and materials are in Jaggedpine Forest. Neither can be done here. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 8761,
+     "to": "jaggedpine/#Nolan_Greenwood.pl"
+    },
+    {
+     "item_id": 8883,
+     "to": "jaggedpine/#Cheyloh_Greenwood.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Lerian_Wyndrunner",
+   "bucket": "REPO_ONLY",
+   "title": "Lerian Wyndrunner (qrg)",
+   "script": "qrg/Lerian_Wyndrunner.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 8764,
+     "name": "Cured Panther Hide"
+    },
+    {
+     "id": 8863,
+     "name": "Reinforced Rawhide Sleeves"
+    },
+    {
+     "id": 8865,
+     "name": "Bracer of Braided Pine"
+    },
+    {
+     "id": 8871,
+     "name": "Forest Woven Gloves"
+    },
+    {
+     "id": 8881,
+     "name": "Shadowjade Hide"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 3016,
+     "name": "Lerian_Wyndrunner",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 31,
+     "requires": [
+      {
+       "id": 8766,
+       "name": "Jaggedpine Sap",
+       "qty": 1
+      },
+      {
+       "id": 8767,
+       "name": "Dew of the Hatchling",
+       "qty": 1
+      },
+      {
+       "id": 8765,
+       "name": "Flawless Panther Hide",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8764,
+       "name": "Cured Panther Hide"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 10
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 10
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      }
+     ],
+     "exp": 2000
+    },
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 8799,
+       "name": "Flayed Panther Hide",
+       "qty": 1
+      },
+      {
+       "id": 8797,
+       "name": "Shark Rib",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8863,
+       "name": "Reinforced Rawhide Sleeves"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 10
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 10
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      }
+     ],
+     "exp": 2000
+    },
+    {
+     "line": 49,
+     "requires": [
+      {
+       "id": 8879,
+       "name": "Jaggedpine Panther Hide",
+       "qty": 1
+      },
+      {
+       "id": 8873,
+       "name": "Shadowjade Fern Seeds",
+       "qty": 1
+      },
+      {
+       "id": 8878,
+       "name": "Shadowjade Fern Leaves",
+       "qty": 2
+      }
+     ],
+     "gives": [
+      {
+       "id": 8881,
+       "name": "Shadowjade Hide"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 10
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 10
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      }
+     ],
+     "exp": 2000
+    },
+    {
+     "line": 58,
+     "requires": [
+      {
+       "id": 8866,
+       "name": "Braids of Pine",
+       "qty": 1
+      },
+      {
+       "id": 8867,
+       "name": "Black Rawhide Bracer",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8865,
+       "name": "Bracer of Braided Pine"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 10
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 10
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      }
+     ],
+     "exp": 2000
+    },
+    {
+     "line": 67,
+     "requires": [
+      {
+       "id": 8872,
+       "name": "Blackened Mithril Netted Gloves",
+       "qty": 1
+      },
+      {
+       "id": 8792,
+       "name": "Shadowjade Moss",
+       "qty": 1
+      },
+      {
+       "id": 8878,
+       "name": "Shadowjade Fern Leaves",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 8871,
+       "name": "Forest Woven Gloves"
+      }
+     ],
+     "factions": [
+      {
+       "id": 1597,
+       "name": "Residents of Jaggedpine",
+       "value": 10
+      },
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 10
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 10
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 10
+      }
+     ],
+     "exp": 2000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: five middle steps of the druid Armor of the Pine, which is finished in Jaggedpine Forest. None of the five hand-ins can be done. Remove the script."
+   },
+   "chain_links": [
+    {
+     "item_id": 8865,
+     "to": "jaggedpine/#Cheyloh_Greenwood.pl"
+    },
+    {
+     "item_id": 8871,
+     "to": "jaggedpine/#Cheyloh_Greenwood.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:qrg/Qaelin_Hailstorm",
+   "bucket": "REPO_ONLY",
+   "title": "Qaelin Hailstorm (qrg)",
+   "script": "qrg/Qaelin_Hailstorm.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 3042,
+     "name": "Qaelin_Hailstorm",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: gives followers of Karana a Mark of Karana for cultural fletching. The client never sees the item, so it is useless here. Remove the script."
+   }
+  },
+  {
+   "id": "repo:qrg/Salmekia_Treherth",
+   "bucket": "REPO_ONLY",
+   "title": "Salmekia Treherth (qrg)",
+   "script": "qrg/Salmekia_Treherth.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Salmekia_Treherth",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 20258,
+     "name": "Rusty Pine Druid Scimitar"
+    },
+    {
+     "id": 20265,
+     "name": "Pine Druid Scimitar"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 3037,
+     "name": "Salmekia_Treherth",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 40,
+     "requires": [
+      {
+       "id": 20268,
+       "name": "Bloodsaber Defilers Head",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 20258,
+       "name": "Rusty Pine Druid Scimitar"
+      }
+     ],
+     "factions": [
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 30
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 30
+      },
+      {
+       "id": 343,
+       "name": "Surefall Protected Animals",
+       "value": 30
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 30
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -30
+      }
+     ],
+     "exp": 5000
+    },
+    {
+     "line": 50,
+     "requires": [
+      {
+       "id": 20259,
+       "name": "Sharp Pine Druid Scimitar",
+       "qty": 1
+      },
+      {
+       "id": 13915,
+       "name": "Gnoll Fang",
+       "qty": 1
+      },
+      {
+       "id": 19945,
+       "name": "Large King Snake Skin",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 20265,
+       "name": "Pine Druid Scimitar"
+      }
+     ],
+     "factions": [
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 30
+      },
+      {
+       "id": 302,
+       "name": "Protectors of Pine",
+       "value": 30
+      },
+      {
+       "id": 343,
+       "name": "Surefall Protected Animals",
+       "value": 30
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 30
+      },
+      {
+       "id": 324,
+       "name": "Unkempt Druids",
+       "value": -30
+      }
+     ],
+     "exp": 10000
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Pine Druid newbie armor and the Pine Druid Scimitar. Both work in full, but the set is of the kind the wiki calls \"not classic\"."
+   }
+  },
+  {
+   "id": "repo:qrg/Sivina_Lutewhisper",
+   "bucket": "REPO_ONLY",
+   "title": "Sivina Lutewhisper (qrg)",
+   "script": "qrg/Sivina_Lutewhisper.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Sivina_Lutewhisper",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 3006,
+     "name": "Sivina_Lutewhisper",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The Surefall Glade to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them."
+   }
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Blank_Scrolls",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Bonethunder_Staff_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Frenway_Marthank.lua",
+    "qrg/Mammoth.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Druid_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qrg/Merdan_Fleetfoot.lua",
+    "qrg/Niera_Farbreeze.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Gharin's_Note_(evil)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Te-Anara.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Gharin's_Note_(good)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Te-Anara.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Plaguebringer_Proof",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Te-Anara.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Ranger_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "burningwood"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qrg/Merdan_Fleetfoot.lua",
+    "qrg/Niera_Farbreeze.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Bayle_List",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Frenway_Marthank.lua",
+    "qrg/Mammoth.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Regurgitonic",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "akanon"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qrg/Te-Anara.lua"
+   ],
+   "npc_interaction": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "qrg/Bren_Treeclimber.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Bren Treeclimber",
+   "npcs": [
+    {
+     "id": 3027,
+     "name": "Bren_Treeclimber",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 11
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 24
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 30
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "millers",
+    "poacher"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.set_anim": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Corun_Finisc.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Corun Finisc",
+   "npcs": [
+    {
+     "id": 3022,
+     "name": "Corun_Finisc",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    },
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 51
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 59
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 65
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "crook",
+    "destroy",
+    "gnolls",
+    "hail",
+    "inhabitants",
+    "reward",
+    "sabertooths",
+    "tunare"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     13230,
+     13231,
+     13232,
+     13700
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gnoll_Paws",
+    "Jagged_Pine_Crook_Staff"
+   ]
+  },
+  {
+   "path": "qrg/Errin_Pinewhisper.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Errin Pinewhisper",
+   "npcs": [
+    {
+     "id": 3041,
+     "name": "Errin_Pinewhisper",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 35
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "boots",
+    "bracer",
+    "cap",
+    "gloves",
+    "hail",
+    "issue",
+    "leggings",
+    "silk thread",
+    "sleeves",
+    "sturdy outfit",
+    "tunic"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     13915,
+     17125,
+     19555,
+     19556,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561,
+     19945,
+     19949,
+     19950,
+     20104,
+     20263
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Frenway_Marthank.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Frenway Marthank",
+   "npcs": [
+    {
+     "id": 3021,
+     "name": "Frenway_Marthank",
+     "level": 31,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 30
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 36
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "bad news",
+    "bayle list",
+    "hail",
+    "mammoth"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     13912,
+     18809
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bonethunder_Staff_Quest",
+    "The_Bayle_List",
+    "Vengeance_for_Frenway"
+   ]
+  },
+  {
+   "path": "qrg/Gerael_Woodone.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gerael Woodone",
+   "npcs": [
+    {
+     "id": 3034,
+     "name": "Gerael_Woodone",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Jale Phlintoes",
+    "Unkempt Druid",
+    "deliver a flask",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     12141,
+     13945,
+     18911
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Nitrates_and_the_Assassin"
+   ]
+  },
+  {
+   "path": "qrg/Gillarian_Naelev.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gillarian Naelev",
+   "npcs": [
+    {
+     "id": 3025,
+     "name": "Gillarian_Naelev",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "join the hunt",
+    "master poacher",
+    "poaching"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     8803,
+     13813,
+     13825
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Poacher's_Head_Quest_(Surefall_Glade)"
+   ]
+  },
+  {
+   "path": "qrg/Gurrin_Nitestorm.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gurrin Nitestorm",
+   "npcs": [
+    {
+     "id": 3014,
+     "name": "Gurrin_Nitestorm",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "barricade",
+    "duty",
+    "guide",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     1597
+    ],
+    "item_ids": [
+     8908,
+     8911,
+     8915
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Hager_Sureshot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Hager Sureshot",
+   "npcs": [
+    {
+     "id": 3032,
+     "name": "Hager_Sureshot",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 8
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 56
+    }
+   ],
+   "proximity": true,
+   "handin_count": 2,
+   "triggers": [
+    "abide by the laws",
+    "hail",
+    "mammoth",
+    "talym shoontar",
+    "tunare",
+    "wish to collect the bounty"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     13509,
+     13913,
+     17804,
+     18709
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "eq.set_timer": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Guild_Summons_-_Protectors_of_the_Pine",
+    "Talym_Shoontar's_Head"
+   ]
+  },
+  {
+   "path": "qrg/Jhaya_Wyndrunner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Jhaya Wyndrunner",
+   "npcs": [
+    {
+     "id": 3015,
+     "name": "Jhaya_Wyndrunner",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "Greshvoule",
+    "Polished Jade Stones",
+    "black rawhide tunic",
+    "blackened mithril chain",
+    "cured panther hide",
+    "gifts of the forest",
+    "hail",
+    "how to make",
+    "items",
+    "jade studded",
+    "shadowjade circlet",
+    "stolen pouches",
+    "trying",
+    "wisps of potameid hair"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     1597
+    ],
+    "item_ids": [
+     8761,
+     8762,
+     8763,
+     8883,
+     8884,
+     8885
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Krystal_Aspen.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Krystal Aspen",
+   "npcs": [
+    {
+     "id": 3026,
+     "name": "Krystal_Aspen",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Larsk_Juton.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Larsk Juton",
+   "npcs": [
+    {
+     "id": 3024,
+     "name": "Larsk_Juton",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 3,
+   "triggers": [
+    "Cloak of Jaggedpin",
+    "Sabertooths",
+    "assist in the extermination of the gnoll brewers",
+    "hai",
+    "halt this meeting",
+    "pact"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     2140,
+     2915,
+     13309,
+     17970,
+     18811
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Blackburrow_Brewers",
+    "Gnasher's_Head"
+   ]
+  },
+  {
+   "path": "qrg/Lerian_Wyndrunner.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lerian Wyndrunner",
+   "npcs": [
+    {
+     "id": 3016,
+     "name": "Lerian_Wyndrunner",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "blackened mithril netting",
+    "bracer",
+    "braids of pine",
+    "forest woven gloves",
+    "hail",
+    "leggings",
+    "mithril fern boots",
+    "more must i do",
+    "needed components",
+    "sharktooth sleeves",
+    "spool of moss thread"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     1597
+    ],
+    "item_ids": [
+     8764,
+     8765,
+     8766,
+     8767,
+     8792,
+     8797,
+     8799,
+     8863,
+     8865,
+     8866,
+     8867,
+     8871,
+     8872,
+     8873,
+     8878,
+     8879,
+     8881
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Mammoth.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Mammoth",
+   "npcs": [
+    {
+     "id": 3050,
+     "name": "Mammoth",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     272,
+     302,
+     343,
+     366
+    ],
+    "item_ids": [
+     12140,
+     18809
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bonethunder_Staff_Quest",
+    "The_Bayle_List"
+   ]
+  },
+  {
+   "path": "qrg/Merdan_Fleetfoot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Merdan Fleetfoot",
+   "npcs": [
+    {
+     "id": 3017,
+     "name": "Merdan_Fleetfoot",
+     "level": 38,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "niera"
+   ],
+   "refs": {
+    "item_ids": [
+     12774,
+     20475
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qrg/Merona_Castekin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Merona Castekin",
+   "npcs": [
+    {
+     "id": 3023,
+     "name": "Merona_Castekin",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "brother",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     306
+    ],
+    "item_ids": [
+     18014
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Merona's_Brother"
+   ]
+  },
+  {
+   "path": "qrg/Narwkend_Falgon.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Narwkend Falgon",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Niera_Farbreeze.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Niera Farbreeze",
+   "npcs": [
+    {
+     "id": 3018,
+     "name": "Niera_Farbreeze",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 11
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 18
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 30
+    }
+   ],
+   "proximity": true,
+   "handin_count": 1,
+   "triggers": [
+    "always there",
+    "giving it up",
+    "humming",
+    "speckled flecked dust",
+    "tune"
+   ],
+   "refs": {
+    "item_ids": [
+     20456,
+     20476
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "eq.set_timer": 1,
+    "eq.stop_timer": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Druid_Epic_Quest",
+    "Ranger_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qrg/Poacher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Poacher",
+   "npcs": [
+    {
+     "id": 3045,
+     "name": "Poacher",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Qaelin_Hailstorm.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Qaelin Hailstorm",
+   "npcs": [
+    {
+     "id": 3042,
+     "name": "Qaelin_Hailstorm",
+     "level": 60,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "need a mark"
+   ],
+   "refs": {
+    "item_ids": [
+     66172
+    ]
+   },
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Salmekia_Treherth.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Salmekia Treherth",
+   "npcs": [
+    {
+     "id": 3037,
+     "name": "Salmekia_Treherth",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 37
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "bloodsabers",
+    "boot",
+    "bracer",
+    "cap",
+    "glove",
+    "hail",
+    "legging",
+    "silk thread",
+    "sleeve",
+    "suit of clothing",
+    "task",
+    "tunic"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     13915,
+     17125,
+     19555,
+     19556,
+     19557,
+     19558,
+     19559,
+     19560,
+     19561,
+     19945,
+     20258,
+     20259,
+     20265,
+     20268
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Sivina_Lutewhisper.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Sivina Lutewhisper",
+   "npcs": [
+    {
+     "id": 3006,
+     "name": "Sivina_Lutewhisper",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "deliver to qeynos",
+    "hail",
+    "interested",
+    "mail"
+   ],
+   "refs": {
+    "item_ids": [
+     18150
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qrg/Te-Anara.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Te-Anara",
+   "npcs": [
+    {
+     "id": 3035,
+     "name": "Te`Anara",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_ENTER",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 13
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 28
+    }
+   ],
+   "proximity": true,
+   "handin_count": 3,
+   "triggers": [
+    "great bear",
+    "hail",
+    "laws of the jaggedpine",
+    "special potion",
+    "wrong with mammoth"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     13510,
+     13945,
+     15222,
+     18713,
+     18807,
+     18809
+    ]
+   },
+   "api_calls": {
+    "eq.set_proximity": 1,
+    "item_lib.check_turn_in": 3,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gharin's_Note_(evil)",
+    "Gharin's_Note_(good)",
+    "Guild_Summons_-_Jaggedpine_Treefolk",
+    "Guild_Summons_-_Protectors_of_the_Pine",
+    "Plaguebringer_Proof",
+    "The_Regurgitonic"
+   ]
+  },
+  {
+   "path": "qrg/Vesteri_Nomanoi.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Vesteri Nomanoi",
+   "npcs": [
+    {
+     "id": 3038,
+     "name": "Vesteri_Nomanoi",
+     "level": 65,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "favor",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     13864,
+     18012
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Nesiff's_Statue"
+   ]
+  },
+  {
+   "path": "qrg/a_poacher.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a poacher",
+   "npcs": [
+    {
+     "id": 3044,
+     "name": "a_poacher",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  }
+ ]
+}

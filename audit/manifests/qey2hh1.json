@@ -1,0 +1,5967 @@
+{
+ "zone": "qey2hh1",
+ "long_name": "The Western Plains of Karana",
+ "zone_id": 12,
+ "era": "Classic",
+ "sources": {
+  "wiki": "project1999-wiki_2026-11.zim",
+  "wiki_uuid": "248c8c7a962b630b2f9effccf3374200",
+  "quests_commit": "9529784a2a86",
+  "db_snapshot": "7be7f501296be976"
+ },
+ "summary": {
+  "MATCHED": 6,
+  "WIKI_ONLY": 2,
+  "REPO_ONLY": 12,
+  "cross_zone_quests_starting_here": 4,
+  "quests_from_other_zones": 26,
+  "scripts": 68,
+  "scripts_by_kind": {
+   "dialogue": 4,
+   "flavour": 34,
+   "gives_without_handin": 6,
+   "handin": 21,
+   "scripted_event": 3
+  }
+ },
+ "quests": [
+  {
+   "id": "wiki:Blessed_Oil",
+   "bucket": "MATCHED",
+   "title": "Blessed Oil",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Blessed_Oil",
+   "wiki_revision": 279116,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "paw",
+    "qeynos2",
+    "southkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": null,
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Brother Estle",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Brother Hayle",
+     "roles": [
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "paw"
+     ],
+     "wiki_zones": [
+      "paw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nomsoe Jusagta",
+     "roles": [
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priestess Jahnda",
+     "roles": [
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tyokan Mekase",
+     "roles": [
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Whysia Flock",
+     "roles": [
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Life",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Knights of Thunder",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      280
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Bloodsabers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      221
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Bloodsabers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      221
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qey2hh1/Brother_Estle.lua",
+     "npc": "Brother Estle",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13910,
+         "name": "Blessed Oil Flask",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13911,
+         "name": "PrayerBeads"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 10
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -10
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "qeynos2/Nomsoe_Jusagta.lua",
+     "npc": "Nomsoe Jusagta",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "qeynos2/Priestess_Jahnda.lua",
+     "npc": "Priestess Jahnda",
+     "dialogue_overlap": 0.7,
+     "handins": []
+    },
+    {
+     "path": "qeynos2/Tyokan_Mekase.lua",
+     "npc": "Tyokan Mekase",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13306,
+         "name": "T.O.L. 2020",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15126,
+         "name": "Spell: Inspire Fear",
+         "random": true
+        },
+        {
+         "id": 15126,
+         "name": "Spell: Inspire Fear",
+         "random": true
+        },
+        {
+         "id": 15248,
+         "name": "Spell: Ward Summoned",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "qeynos2/Whysia_Flock.lua",
+     "npc": "Whysia Flock",
+     "dialogue_overlap": 0.98,
+     "handins": []
+    },
+    {
+     "path": "southkarana/#Brother_Hayle.lua",
+     "npc": "Brother Hayle",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 18927,
+         "name": "Temple Summons",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13306,
+         "name": "T.O.L. 2020"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 5
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 5
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -5
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 5
+        }
+       ],
+       "exp": 200,
+       "match": "named_in_text"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The oil delivery works, but Priestess Jahnda doesn't take the prayer beads, so the rescue of Brother Hayle and the spell reward can't be reached."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "paw/Brother_Hayle.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": 0.02
+    }
+   ]
+  },
+  {
+   "id": "wiki:Blessed_Oil_Quest",
+   "bucket": "MATCHED",
+   "title": "Blessed Oil Quest",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Blessed_Oil_Quest",
+   "wiki_revision": 290307,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "paw",
+    "qeynos2",
+    "southkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "Cleric",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Brother Estle",
+     "roles": [
+      "giver",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Brother Hayle",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "paw"
+     ],
+     "wiki_zones": [
+      "paw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Nomsoe Jusagta",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Priestess Jahnda",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Tyokan Mekase",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Whysia Flock",
+     "roles": [
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "PrayerBeads",
+     "db_ids": [
+      13296,
+      13911
+     ]
+    },
+    {
+     "name": "T.O.L. 2020",
+     "db_ids": [
+      13306
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Priests of Life",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Knights of Thunder",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      280
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Bloodsabers",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      221
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Bloodsabers",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      221
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qey2hh1/Brother_Estle.lua",
+     "npc": "Brother Estle",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 41,
+       "requires": [
+        {
+         "id": 13910,
+         "name": "Blessed Oil Flask",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13911,
+         "name": "PrayerBeads"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 10
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -10
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 10
+        }
+       ],
+       "exp": 500,
+       "gives_coin": {
+        "silver": 1
+       },
+       "match": "reward_only"
+      }
+     ]
+    },
+    {
+     "path": "qeynos2/Nomsoe_Jusagta.lua",
+     "npc": "Nomsoe Jusagta",
+     "dialogue_overlap": 1.0,
+     "handins": []
+    },
+    {
+     "path": "qeynos2/Priestess_Jahnda.lua",
+     "npc": "Priestess Jahnda",
+     "dialogue_overlap": 0.7,
+     "handins": []
+    },
+    {
+     "path": "qeynos2/Tyokan_Mekase.lua",
+     "npc": "Tyokan Mekase",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 12,
+       "requires": [
+        {
+         "id": 13306,
+         "name": "T.O.L. 2020",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 15126,
+         "name": "Spell: Inspire Fear",
+         "random": true
+        },
+        {
+         "id": 15126,
+         "name": "Spell: Inspire Fear",
+         "random": true
+        },
+        {
+         "id": 15248,
+         "name": "Spell: Ward Summoned",
+         "random": true
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "match": "named_in_text"
+      }
+     ]
+    },
+    {
+     "path": "qeynos2/Whysia_Flock.lua",
+     "npc": "Whysia Flock",
+     "dialogue_overlap": 0.98,
+     "handins": []
+    },
+    {
+     "path": "southkarana/#Brother_Hayle.lua",
+     "npc": "Brother Hayle",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 15,
+       "requires": [
+        {
+         "id": 18927,
+         "name": "Temple Summons",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 13306,
+         "name": "T.O.L. 2020"
+        }
+       ],
+       "factions": [
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 5
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 5
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 5
+        },
+        {
+         "id": 221,
+         "name": "Bloodsabers",
+         "value": -5
+        },
+        {
+         "id": 219,
+         "name": "Antonius Bayle",
+         "value": 5
+        }
+       ],
+       "exp": 200,
+       "match": "reward_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "Second wiki page of the Blessed Oil quest, with the same breaks: Jahnda refuses the prayer beads and Hayle doesn't know the summons."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "paw/Brother_Hayle.pl",
+     "kind": "handin",
+     "handins": 2,
+     "dialogue_overlap": 0.02
+    }
+   ]
+  },
+  {
+   "id": "wiki:Gathering_Grain",
+   "bucket": "MATCHED",
+   "title": "Gathering Grain",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "Gathering_Grain",
+   "wiki_revision": 368854,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [],
+   "cross_zone": null,
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [
+    "Classic"
+   ],
+   "era_source": "page",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Cleet Miller",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Henina Miller",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A scarecrow",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Tiny Miller",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [],
+   "mentioned_items": [
+    {
+     "name": "Sack of Hay",
+     "db_ids": [
+      13990
+     ]
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Karana Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      345
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Priests of Life",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      341
+     ]
+    },
+    {
+     "name": "Knights of Thunder",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      280
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qey2hh1/Henina_Miller.lua",
+     "npc": "Henina Miller",
+     "dialogue_overlap": 0.99,
+     "handins": [
+      {
+       "line": 16,
+       "requires": [
+        {
+         "id": 13990,
+         "name": "Sack of Hay",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 345,
+         "name": "Karana Residents",
+         "value": 10
+        },
+        {
+         "id": 262,
+         "name": "Guards of Qeynos",
+         "value": 10
+        },
+        {
+         "id": 341,
+         "name": "Priests of Life",
+         "value": 10
+        },
+        {
+         "id": 280,
+         "name": "Knights of Thunder",
+         "value": 10
+        }
+       ],
+       "exp": 100,
+       "gives_coin": {
+        "copper": 4
+       },
+       "match": "required_only"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Henina's hand-in works, but the Sacks of Hay on the ground hang in the air, and the only other source is a level 37 farmhand."
+   },
+   "npcs_not_in_database": [
+    "A scarecrow"
+   ]
+  },
+  {
+   "id": "wiki:Gindlin's_Poison",
+   "bucket": "MATCHED",
+   "title": "Gindlin's Poison",
+   "match": {
+    "confidence": "high",
+    "reason": null
+   },
+   "wiki_page": "Gindlin's_Poison",
+   "wiki_revision": 327355,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "qeynos2"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 8,
+   "min_level_text": "8",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Crow",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "qeynos2"
+     ],
+     "wiki_zones": [
+      "qeynos2"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Giant Spider",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "kithicor",
+      "lfaydark",
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "ecommons",
+      "kithicor",
+      "lfaydark",
+      "misty",
+      "qey2hh1",
+      "steamfont"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Gindlin Toxfodder",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Spider Venom",
+     "db_ids": [
+      14015
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "A Spider Venom Sac",
+     "db_ids": [
+      14018
+     ]
+    },
+    {
+     "name": "Crows Special Brew",
+     "db_ids": [
+      13799,
+      13901
+     ]
+    }
+   ],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [],
+   "scripts": [
+    {
+     "path": "qey2hh1/Gindlin_Toxfodder.lua",
+     "npc": "Gindlin Toxfodder",
+     "dialogue_overlap": 0.02,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 14017,
+         "name": "Snake Venom Sac",
+         "qty": 1
+        },
+        {
+         "id": 13901,
+         "name": "Crow's Special Brew",
+         "qty": 1
+        }
+       ],
+       "gives": [
+        {
+         "id": 14015,
+         "name": "Spider Venom"
+        }
+       ],
+       "factions": [],
+       "exp": 0,
+       "requires_coin": {
+        "gold": 20
+       },
+       "match": "required_and_reward"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Spider Venom can be had, but for the wrong ingredients: a snake sac and a quest-only brew, not two spider sacs and the brew that Crow sells. Gindlin also gives no lead to the quest."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "qeynos2/Crow.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "wiki:Hollow_Skull_Quest",
+   "bucket": "MATCHED",
+   "title": "Hollow Skull Quest",
+   "match": {
+    "confidence": "low",
+    "reason": null
+   },
+   "wiki_page": "Hollow_Skull_Quest",
+   "wiki_revision": 383080,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "freportw",
+    "innothule",
+    "southkarana"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Kunark",
+   "era_tags": [
+    "Kunark"
+   ],
+   "era_source": "page",
+   "min_level": 30,
+   "min_level_text": "30",
+   "classes": "Enchanter, Magician, Necromancer, Wizard",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "Hyrill Pon",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "freportw"
+     ],
+     "wiki_zones": [
+      "freportw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kurrpok Splitpaw",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "paw"
+     ],
+     "wiki_zones": [
+      "paw"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Lynuga",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "innothule"
+     ],
+     "wiki_zones": [
+      "innothule"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A Splitpaw assassin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Yiz Pon",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "Hollow Skull (Skull of Wun Toque)",
+     "db_ids": []
+    },
+    {
+     "name": "Jeweled Skull",
+     "db_ids": [
+      13987,
+      13988
+     ]
+    },
+    {
+     "name": "Ruby Pendant",
+     "db_ids": [
+      13985
+     ]
+    },
+    {
+     "name": "Torn Parchment",
+     "db_ids": [
+      13718,
+      18010,
+      18014,
+      18030,
+      18942,
+      18943
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "Jeweled Skull",
+     "db_ids": [
+      13987,
+      13988
+     ]
+    },
+    {
+     "name": "Torn Parchment",
+     "db_ids": [
+      13718,
+      18010,
+      18014,
+      18030,
+      18942,
+      18943
+     ]
+    }
+   ],
+   "mentioned_items": [
+    {
+     "name": "Hollow Skull (Skull of the Tower Cook)",
+     "db_ids": []
+    }
+   ],
+   "faction_hits": [
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    },
+    {
+     "name": "Karana Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      345
+     ]
+    },
+    {
+     "name": "Sabertooths of Blackburrow",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      306
+     ]
+    },
+    {
+     "name": "Commons Residents",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      346
+     ]
+    },
+    {
+     "name": "The Freeport Militia",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      330
+     ]
+    },
+    {
+     "name": "Knights of Truth",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      281
+     ]
+    },
+    {
+     "name": "Priests of Marr",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      362
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [
+    "Hollow Skull (Skull of Wun Toque)",
+    "Jeweled Skull",
+    "Ruby Pendant"
+   ],
+   "scripts": [
+    {
+     "path": "freportw/Hyrill_Pon.lua",
+     "npc": "Hyrill Pon",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 11,
+       "requires": [
+        {
+         "id": 18010,
+         "name": "Torn Parchment",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [
+        {
+         "id": 346,
+         "name": "Commons Residents",
+         "value": 3
+        },
+        {
+         "id": 330,
+         "name": "The Freeport Militia",
+         "value": 3
+        },
+        {
+         "id": 281,
+         "name": "Knights of Truth",
+         "value": 3
+        },
+        {
+         "id": 362,
+         "name": "Priests of Marr",
+         "value": 3
+        },
+        {
+         "id": 0,
+         "name": "NoFaction",
+         "value": 0
+        }
+       ],
+       "exp": 1000,
+       "match": "shared_item_name"
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "The Hollow Skull can't be obtained, because Yiz Pon calls the bandit Paglan instead of the Splitpaw assassin, and the combine only works for shamans."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "innothule/Lynuga.lua",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    },
+    {
+     "script": "qey2hh1/Yiz_Pon.lua",
+     "kind": "gives_without_handin",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ],
+   "npcs_not_in_database": [
+    "A Splitpaw assassin"
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(W_Karana_Danin)",
+   "bucket": "WIKI_ONLY",
+   "title": "The Bread Shipment (W Karana Danin)",
+   "match": {
+    "confidence": null,
+    "reason": "npc_has_no_script"
+   },
+   "wiki_page": "The_Bread_Shipment_(W_Karana_Danin)",
+   "wiki_revision": 317476,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "southkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "The Bread Shipment",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "southkarana"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Innkeep Danin",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jarlen Meadowgreen",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bag of Bread Loaves",
+     "db_ids": [
+      1838
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Circle of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Coalition of Trade Folk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Nothing of this quest exists except the bread: Innkeep Danin has no script and the baker Jarlen Meadowgreen isn't in the database."
+   },
+   "npcs_not_in_database": [
+    "The Bread Shipment",
+    "Jarlen Meadowgreen"
+   ]
+  },
+  {
+   "id": "wiki:The_Bread_Shipment_(W_Karana_Rislarn)",
+   "bucket": "WIKI_ONLY",
+   "title": "The Bread Shipment (W Karana Rislarn)",
+   "match": {
+    "confidence": null,
+    "reason": "npc_script_without_handin"
+   },
+   "wiki_page": "The_Bread_Shipment_(W_Karana_Rislarn)",
+   "wiki_revision": 317475,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "southkarana"
+   ],
+   "cross_zone": "gather_only",
+   "chain": null,
+   "era": "Classic",
+   "era_tags": [],
+   "era_source": "start_zone",
+   "min_level": 1,
+   "min_level_text": "1",
+   "classes": "All",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "The Bread Shipment",
+     "roles": [
+      "mentioned",
+      "related"
+     ],
+     "db_zones": [],
+     "wiki_zones": [
+      "southkarana"
+     ],
+     "in_db": false
+    },
+    {
+     "name": "Innkeep Rislarn",
+     "roles": [
+      "giver",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Jarlen Meadowgreen",
+     "roles": [
+      "speaker"
+     ],
+     "db_zones": [],
+     "wiki_zones": [],
+     "in_db": false
+    }
+   ],
+   "required_items": [],
+   "reward_items": [
+    {
+     "name": "Bag of Bread Loaves",
+     "db_ids": [
+      1838
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [
+    {
+     "name": "Merchants of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      291
+     ]
+    },
+    {
+     "name": "Circle of Unseen Hands",
+     "change": "worse",
+     "amount": null,
+     "db_ids": [
+      223
+     ]
+    },
+    {
+     "name": "Antonius Bayle",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      219
+     ]
+    },
+    {
+     "name": "Coalition of Trade Folk",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      229
+     ]
+    },
+    {
+     "name": "Guards of Qeynos",
+     "change": "better",
+     "amount": null,
+     "db_ids": [
+      262
+     ]
+    }
+   ],
+   "items_in_no_matched_handin": [],
+   "scripts": [],
+   "audit": {
+    "status": "MISSING",
+    "notes": "Nothing of this quest exists except the bread: Innkeep Rislarn only has a greeting and the baker Jarlen Meadowgreen isn't in the database."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "qey2hh1/Innkeep_Rislarn.lua",
+     "kind": "flavour",
+     "handins": 0,
+     "dialogue_overlap": 0.0
+    }
+   ],
+   "npcs_not_in_database": [
+    "The Bread Shipment",
+    "Jarlen Meadowgreen"
+   ]
+  },
+  {
+   "id": "wiki:The_Sword_of_Nobility",
+   "bucket": "MATCHED",
+   "title": "The Sword of Nobility",
+   "match": {
+    "confidence": "medium",
+    "reason": null
+   },
+   "wiki_page": "The_Sword_of_Nobility",
+   "wiki_revision": 460638,
+   "start_zones": [
+    "qey2hh1"
+   ],
+   "start_zone_source": "start_zone_field",
+   "secondary_zones": [
+    "butcher",
+    "cauldron",
+    "highkeep",
+    "lavastorm",
+    "najena",
+    "unrest"
+   ],
+   "cross_zone": "npc_chain",
+   "chain": null,
+   "era": "Velious",
+   "era_tags": [
+    "Warrens"
+   ],
+   "era_source": "page",
+   "min_level": 30,
+   "min_level_text": "30",
+   "classes": "Paladin",
+   "required_faction": null,
+   "npcs": [
+    {
+     "name": "A Crazed Ghoul",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "unrest"
+     ],
+     "wiki_zones": [
+      "unrest"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A crazed goblin",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest"
+     ],
+     "db_zones": [
+      "butcher",
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "butcher",
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Kanthuk Ogrebane",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "butcher"
+     ],
+     "wiki_zones": [
+      "butcher"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Llara",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "cauldron"
+     ],
+     "wiki_zones": [
+      "cauldron"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A pickclaw warrior",
+     "roles": [
+      "mentioned"
+     ],
+     "db_zones": [
+      "highkeep"
+     ],
+     "wiki_zones": [
+      "highkeep"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ruathey",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related",
+      "speaker"
+     ],
+     "db_zones": [
+      "lavastorm"
+     ],
+     "wiki_zones": [
+      "lavastorm"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "Ryshon Hunsti",
+     "roles": [
+      "giver",
+      "mentioned",
+      "npc_page_lists_quest",
+      "speaker"
+     ],
+     "db_zones": [
+      "qey2hh1"
+     ],
+     "wiki_zones": [
+      "qey2hh1"
+     ],
+     "in_db": true
+    },
+    {
+     "name": "A skeleton",
+     "roles": [
+      "mentioned",
+      "npc_page_lists_quest",
+      "related"
+     ],
+     "db_zones": [
+      "commons",
+      "ecommons",
+      "everfrost",
+      "feerrott",
+      "fieldofbone",
+      "grobb",
+      "kerraridge",
+      "kithicor",
+      "lakeofillomen",
+      "lakerathe",
+      "lfaydark",
+      "misty",
+      "najena",
+      "nektulos",
+      "northkarana",
+      "nro",
+      "qcat",
+      "qeynos2",
+      "rathemtn",
+      "southkarana",
+      "sro",
+      "steamfont",
+      "swampofnohope",
+      "tox",
+      "warslikswood"
+     ],
+     "wiki_zones": [
+      "fieldofbone",
+      "lakeofillomen",
+      "najena",
+      "swampofnohope",
+      "warslikswood"
+     ],
+     "in_db": true
+    }
+   ],
+   "required_items": [
+    {
+     "name": "A Ghoul's Heart",
+     "db_ids": [
+      2410
+     ]
+    },
+    {
+     "name": "A Pendant",
+     "db_ids": [
+      2414
+     ]
+    },
+    {
+     "name": "Amstaf's Scroll",
+     "db_ids": [
+      2411
+     ]
+    },
+    {
+     "name": "Blade of Nobility",
+     "db_ids": [
+      2412
+     ]
+    },
+    {
+     "name": "Hilt of the Nobleman",
+     "db_ids": [
+      2413
+     ]
+    },
+    {
+     "name": "Nobleman's Bag",
+     "db_ids": [
+      17878
+     ]
+    },
+    {
+     "name": "Note to Kanthuk",
+     "db_ids": [
+      2416
+     ]
+    },
+    {
+     "name": "Note to Ruathey",
+     "db_ids": [
+      2417
+     ]
+    }
+   ],
+   "reward_items": [
+    {
+     "name": "A Pendant",
+     "db_ids": [
+      2414
+     ]
+    },
+    {
+     "name": "Ghoulbane",
+     "db_ids": [
+      5403
+     ]
+    },
+    {
+     "name": "Nobleman's Bag",
+     "db_ids": [
+      17878
+     ]
+    },
+    {
+     "name": "Note to Kanthuk",
+     "db_ids": [
+      2416
+     ]
+    },
+    {
+     "name": "Note to Ruathey",
+     "db_ids": [
+      2417
+     ]
+    }
+   ],
+   "mentioned_items": [],
+   "faction_hits": [],
+   "items_in_no_matched_handin": [
+    "A Ghoul's Heart",
+    "Amstaf's Scroll",
+    "Blade of Nobility",
+    "Ghoulbane",
+    "Hilt of the Nobleman",
+    "Nobleman's Bag",
+    "Note to Kanthuk"
+   ],
+   "scripts": [
+    {
+     "path": "butcher/Kanthuk_Ogrebane.pl",
+     "npc": "Kanthuk Ogrebane",
+     "dialogue_overlap": 0.94,
+     "handins": []
+    },
+    {
+     "path": "cauldron/#Llara.pl",
+     "npc": "Llara",
+     "dialogue_overlap": 1.0,
+     "handins": [
+      {
+       "line": 50,
+       "requires": [
+        {
+         "id": 2414,
+         "name": "Pendant",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "lavastorm/#Ruathey.pl",
+     "npc": "Ruathey",
+     "dialogue_overlap": 0.98,
+     "handins": [
+      {
+       "line": 14,
+       "requires": [
+        {
+         "id": 2417,
+         "name": "Note to Ruathey",
+         "qty": 1
+        }
+       ],
+       "gives": [],
+       "factions": [],
+       "exp": 0,
+       "match": "required_only"
+      }
+     ]
+    },
+    {
+     "path": "qey2hh1/Ryshon_Hunsti.lua",
+     "npc": "Ryshon Hunsti",
+     "dialogue_overlap": 0.92,
+     "handins": []
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Ghoulbane can be made, but Ryshon ignores his own keyword [sword], and three of the NPCs keep any wrong item."
+   },
+   "npc_scripts_without_this_quest": [
+    {
+     "script": "tox/a_skeleton.pl",
+     "kind": "handin",
+     "handins": 1,
+     "dialogue_overlap": null
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/#Yuanda",
+   "bucket": "REPO_ONLY",
+   "title": "Yuanda (qey2hh1)",
+   "script": "qey2hh1/#Yuanda.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 16,
+     "requires": [
+      {
+       "id": 15809,
+       "name": "Note to Yuanda",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0,
+     "npc_refs": [
+      {
+       "call": "spawn2",
+       "npc_id": 12183
+      },
+      {
+       "call": "spawn2",
+       "npc_id": 12183
+      },
+      {
+       "call": "spawn2",
+       "npc_id": 12183
+      },
+      {
+       "call": "spawn2",
+       "npc_id": 12183
+      },
+      {
+       "call": "spawn2",
+       "npc_id": 12184
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: a step of the Necromancer Epic 1.5. It can't run, since neither Yuanda nor her note can be found in the game. Remove it."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Coron_Finisc",
+   "bucket": "REPO_ONLY",
+   "title": "Coron Finisc (qey2hh1)",
+   "script": "qey2hh1/Coron_Finisc.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 20,
+     "requires": [
+      {
+       "id": 12169,
+       "name": "Gnoll Paw",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [
+      {
+       "id": 272,
+       "name": "Jaggedpine Treefolk",
+       "value": 2
+      }
+     ],
+     "exp": 350,
+     "gives_coin": {
+      "copper": 5,
+      "silver": 5,
+      "gold": 10
+     }
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Not a quest of its own: an older sketch of wiki:Gnoll_Paws with a misspelled name, in the wrong zone. The version that runs is qrg/Corun_Finisc.lua, so delete this file."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Guard_Gregor",
+   "bucket": "REPO_ONLY",
+   "title": "Guard Gregor (qey2hh1)",
+   "script": "qey2hh1/Guard_Gregor.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Guard_Gregor",
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 12116,
+     "name": "Guard_Gregor",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: Gregor only offers a task. It does nothing, since the task isn't in the database and this client can't show tasks."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Hetina_Miller",
+   "bucket": "REPO_ONLY",
+   "title": "Hetina Miller (qey2hh1)",
+   "script": "qey2hh1/Hetina_Miller.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [
+    {
+     "line": 28,
+     "requires": [
+      {
+       "id": 13990,
+       "name": "Sack of Hay",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 70
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Not a quest of its own: an unused older version of wiki:Gathering_Grain under a misspelled name. Henina_Miller.lua does the work, so delete this file."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Minda",
+   "bucket": "REPO_ONLY",
+   "title": "Minda (qey2hh1)",
+   "script": "qey2hh1/Minda.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Karana's_Blessing"
+   ],
+   "wiki_npc_page": "Minda",
+   "wiki_npc_page_quests": [
+    "Karana's_Blessing"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 12104,
+     "name": "Empty Chalice"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 12084,
+     "name": "Minda",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12151,
+     "name": "Minda",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 22,
+     "requires": [
+      {
+       "id": 12105,
+       "name": "Pixie Dust",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 12104,
+       "name": "Empty Chalice"
+      }
+     ],
+     "factions": [
+      {
+       "id": 345,
+       "name": "Karana Residents",
+       "value": 1
+      },
+      {
+       "id": 280,
+       "name": "Knights of Thunder",
+       "value": 1
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": 1
+      },
+      {
+       "id": 341,
+       "name": "Priests of Life",
+       "value": 1
+      }
+     ],
+     "exp": 500
+    }
+   ],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Minda's step of wiki:Karana's_Blessing: she refuses the Full Chalice that Gehna sends her. She only gives the Empty Chalice for Pixie Dust, which nobody mentions."
+   },
+   "chain_links": [
+    {
+     "item_id": 12104,
+     "to": "qeynos/Gehna_Solbenya.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/Misla_McMannus",
+   "bucket": "REPO_ONLY",
+   "title": "Misla McMannus (qey2hh1)",
+   "script": "qey2hh1/Misla_McMannus.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Misla_McMannus",
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 12094,
+     "name": "Misla_McMannus",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "Misla's step of wiki:Lion_Meat_Shipment_Quest: she gives away the quest's reward, Lion Delight, instead of the shipment. Einhorst hands out the shipment, so the quest itself can be done."
+   },
+   "chain_links": [
+    {
+     "item_id": 12221,
+     "to": "everfrost/Iceberg.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/Mistrana_Two_Notes",
+   "bucket": "REPO_ONLY",
+   "title": "Mistrana Two Notes (qey2hh1)",
+   "script": "qey2hh1/Mistrana_Two_Notes.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Mistrana_Two_Notes",
+   "wiki_npc_page_quests": [
+    "Going_Postal"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 12118,
+     "name": "Mistrana_Two_Notes",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "PARTIAL",
+    "notes": "The West Karana to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Renux_Herkanor",
+   "bucket": "REPO_ONLY",
+   "title": "Renux Herkanor (qey2hh1)",
+   "script": "qey2hh1/Renux_Herkanor.pl",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Renux_Herkanor",
+   "wiki_npc_page_quests": [
+    "Package_from_Lomarc",
+    "Rogue_Epic_Quest"
+   ],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 24073,
+     "name": "Grandmaster Assassin's Seal"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 12032,
+     "name": "Renux_Herkanor",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 28,
+     "requires": [
+      {
+       "id": 24072,
+       "name": "Grandmaster's Box",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 24073,
+       "name": "Grandmaster Assassin's Seal"
+      }
+     ],
+     "factions": [
+      {
+       "id": 223,
+       "name": "Circle of Unseen Hands",
+       "value": 20
+      },
+      {
+       "id": 291,
+       "name": "Merchants of Qeynos",
+       "value": -20
+      },
+      {
+       "id": 230,
+       "name": "Corrupt Qeynos Guards",
+       "value": 20
+      },
+      {
+       "id": 262,
+       "name": "Guards of Qeynos",
+       "value": -20
+      },
+      {
+       "id": 273,
+       "name": "Kane Bayle",
+       "value": 20
+      }
+     ],
+     "exp": 200000,
+     "faction_gate": [
+      "<= 2"
+     ]
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the Grandmaster Assassin's Seal quest needs Make Poison 278, and a level 60 rogue stops at 250. It can't be started or finished here."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Scary_Miller",
+   "bucket": "REPO_ONLY",
+   "title": "Scary Miller (qey2hh1)",
+   "script": "qey2hh1/Scary_Miller.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": null,
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [],
+   "handins": [],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Halloween event NPC from a later era. He isn't in the database and his treats can't be seen by this client. Remove the script."
+   }
+  },
+  {
+   "id": "repo:qey2hh1/Tarnic_McWillows",
+   "bucket": "REPO_ONLY",
+   "title": "Tarnic McWillows (qey2hh1)",
+   "script": "qey2hh1/Tarnic_McWillows.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": null,
+   "wiki_npc_page_quests": [],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": true,
+   "rewards_not_on_wiki": [
+    {
+     "id": 21988,
+     "name": "Antidote of the wind"
+    }
+   ],
+   "npcs": [
+    {
+     "id": 12087,
+     "name": "Tarnic_McWillows",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 4,
+     "requires": [
+      {
+       "id": 21987,
+       "name": "Elven Medicine Bag",
+       "qty": 1
+      }
+     ],
+     "gives": [
+      {
+       "id": 21988,
+       "name": "Antidote of the wind"
+      }
+     ],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "REPO_ONLY_EXTRA",
+    "notes": "Later era: the herb step of Faerik Windrunner's search for Gandak, which leads to the Broken Skull pirates. It can't be done, because nothing gives the Elven Medicine Bag. Remove it."
+   },
+   "chain_links": [
+    {
+     "item_id": 21988,
+     "to": "gfaydark/Faerik_Windrunner.pl"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/Yiz_Pon",
+   "bucket": "REPO_ONLY",
+   "title": "Yiz Pon (qey2hh1)",
+   "script": "qey2hh1/Yiz_Pon.lua",
+   "kind": "gives_without_handin",
+   "match": {
+    "reason": "no_wiki_quest_found"
+   },
+   "wiki_quests_for_other_handins": [],
+   "wiki_npc_page": "Yiz_Pon",
+   "wiki_npc_page_quests": [
+    "Hollow_Skull_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 12167,
+     "name": "Yiz_Pon",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [],
+   "audit": {
+    "status": "BROKEN",
+    "notes": "This is the first step of wiki:Hollow_Skull_Quest. The letter to Hyrill works, but Yiz spawns Paglan instead of the Splitpaw assassin, so the Hollow Skull can't be had and the Jeweled Skull can't be made."
+   },
+   "chain_links": [
+    {
+     "item_id": 18010,
+     "to": "freportw/Hyrill_Pon.lua"
+    }
+   ]
+  },
+  {
+   "id": "repo:qey2hh1/a_wandering_spirit",
+   "bucket": "REPO_ONLY",
+   "title": "a wandering spirit (qey2hh1)",
+   "script": "qey2hh1/a_wandering_spirit.lua",
+   "kind": "handin",
+   "match": {
+    "reason": "script_partly_covered_by_wiki"
+   },
+   "wiki_quests_for_other_handins": [
+    "Shaman_Epic_Quest"
+   ],
+   "wiki_npc_page": "A_wandering_spirit",
+   "wiki_npc_page_quests": [
+    "Shaman_Epic_Quest"
+   ],
+   "cross_zone": "item_chain",
+   "era": "Classic",
+   "era_source": "zone",
+   "maybe_post_velious": false,
+   "rewards_not_on_wiki": [],
+   "npcs": [
+    {
+     "id": 12083,
+     "name": "a_wandering_spirit",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "handins": [
+    {
+     "line": 35,
+     "requires": [
+      {
+       "id": 1669,
+       "name": "Obsidian Pebble",
+       "qty": 1
+      },
+      {
+       "id": 1670,
+       "name": "Marble Pebble",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 38,
+     "requires": [
+      {
+       "id": 1669,
+       "name": "Obsidian Pebble",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    },
+    {
+     "line": 41,
+     "requires": [
+      {
+       "id": 1670,
+       "name": "Marble Pebble",
+       "qty": 1
+      }
+     ],
+     "gives": [],
+     "factions": [],
+     "exp": 0
+    }
+   ],
+   "audit": {
+    "status": "COMPLETE",
+    "notes": "These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who served Glaron or Tabien brings their pebble and is sent away. That works; the main path of the same NPC doesn't (see the zone issues)."
+   },
+   "chain_links": [
+    {
+     "item_id": 1667,
+     "from": "erudsxing/a_greater_spirit.lua"
+    },
+    {
+     "item_id": 1669,
+     "from": "rathemtn/Glaron_the_Wicked.pl"
+    },
+    {
+     "item_id": 1670,
+     "from": "rathemtn/Tabien_the_Goodly.pl"
+    }
+   ]
+  }
+ ],
+ "quests_from_other_zones": [
+  {
+   "id": "wiki:Bandit_Sashes",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Bard_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "dreadlands"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qey2hh1/Konia_Swiftfoot.lua",
+    "qey2hh1/Maligar.pl"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Brother_Trintle_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Bug_Collection",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "misty"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Corrupt_Guards",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "northkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Cure_for_Lempeck_Hargrin",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Lempeck_Hargrin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Enchanter_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "erudnext"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qey2hh1/Chrislin_Baker.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Exotic_Drinks",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "oggok"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Frostbite.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Frostbite's_Fish",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Frostbite.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Karana's_Blessing",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Minda.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Karana_Clovers",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "halas"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Einhorst_McMannus.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Langseax_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "halas"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Frostbite.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Lion_Meat_Shipment_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "halas"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Einhorst_McMannus.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Lupine_Claw_Gauntlets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Morin's_Sword",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "kithicor"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Necromancer_Words_-_X`Ta_Tompi",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "neriaka"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Paladin_Hunting",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Paw_of_Opolla_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Caninel.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Rabid_Grizzlies",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos2"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Rogue_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qcat"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qey2hh1/Vilnius_the_Small.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shakey's_Stuffing",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rivervale"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Brother_Estle.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Shaman_Epic_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "rathemtn"
+   ],
+   "chain": "epic",
+   "scripts_here": [
+    "qey2hh1/a_wandering_spirit.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Temple_Blankets_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qeynos"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Rongol.lua",
+    "qey2hh1/Tukk.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:The_Nitrates_and_the_Assassin",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "qrg"
+   ],
+   "chain": null,
+   "scripts_here": [
+    "qey2hh1/Linaya_Sowlin.lua"
+   ],
+   "npc_interaction": true
+  },
+  {
+   "id": "wiki:Unkempt_Druids_(Quest)",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "southkarana"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  },
+  {
+   "id": "wiki:Werewolf_Skin_Cloak_Quest",
+   "bucket": "MATCHED",
+   "start_zones": [
+    "everfrost"
+   ],
+   "chain": null,
+   "scripts_here": [],
+   "npc_interaction": false
+  }
+ ],
+ "scripts": [
+  {
+   "path": "qey2hh1/#Chief_Goonda.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Chief Goonda",
+   "npcs": [
+    {
+     "id": 12068,
+     "name": "#Chief_Goonda",
+     "level": 34,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/#Shady_Bandit.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Shady Bandit",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 4
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 8
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 14
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.attack": 1,
+    "eq.depop": 1,
+    "eq.set_timer": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/#Thrackin_Griften.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Thrackin Griften",
+   "npcs": [
+    {
+     "id": 12172,
+     "name": "#Thrackin_Griften",
+     "level": 55,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     181
+    ]
+   },
+   "api_calls": {
+    "eq.start": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/#Yuanda.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Yuanda",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 4
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {
+    "item_ids": [
+     15809
+    ],
+    "npc_ids": [
+     12183,
+     12184
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.spawn2": 5,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Anderia.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Anderia",
+   "npcs": [
+    {
+     "id": 12106,
+     "name": "Anderia",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12152,
+     "name": "Anderia",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Basil.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Basil",
+   "npcs": [
+    {
+     "id": 12183,
+     "name": "Basil",
+     "level": 20,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 6
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     12082,
+     12154
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1,
+    "eq.signal": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Brenzl_McMannus.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Brenzl McMannus",
+   "npcs": [
+    {
+     "id": 12096,
+     "name": "Brenzl_McMannus",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Brother_Chintle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brother Chintle",
+   "npcs": [
+    {
+     "id": 12144,
+     "name": "Brother_Chintle",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Brother_Estle.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Brother Estle",
+   "npcs": [
+    {
+     "id": 12043,
+     "name": "Brother_Estle",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_WAYPOINT_ARRIVE",
+     "line": 6
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 14
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 28
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 34
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 38
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "blessed oil",
+    "hail",
+    "mass",
+    "prime healer",
+    "temple of life"
+   ],
+   "refs": {
+    "faction_ids": [
+     219,
+     221,
+     262,
+     280,
+     341
+    ],
+    "item_ids": [
+     13910,
+     13911
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Blessed_Oil",
+    "Blessed_Oil_Quest",
+    "Shakey's_Stuffing"
+   ]
+  },
+  {
+   "path": "qey2hh1/Brother_Trintle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Brother Trintle",
+   "npcs": [
+    {
+     "id": 12057,
+     "name": "Brother_Trintle",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Caninel.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Caninel",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "jewels",
+    "paw of opolla"
+   ],
+   "refs": {
+    "item_ids": [
+     10019,
+     10021,
+     10070
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": [
+    "Paw_of_Opolla_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Chief_Dooga.pl",
+   "lang": "perl",
+   "kind": "dialogue",
+   "npc_name": "Chief Dooga",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH",
+     "line": 16
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail",
+    "enchantment of the stone"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::echo": 1,
+    "quest::say": 3
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Chrislin_Baker.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Chrislin Baker",
+   "npcs": [
+    {
+     "id": 12074,
+     "name": "Chrislin_Baker",
+     "level": 45,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "paper",
+    "writing materials"
+   ],
+   "refs": {
+    "item_ids": [
+     12100,
+     13051,
+     13063
+    ],
+    "npc_ids": [
+     12172
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 1,
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Enchanter_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Cleet_Miller_Jr.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Cleet Miller Jr",
+   "npcs": [
+    {
+     "id": 12029,
+     "name": "Cleet_Miller_Jr",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::emote": 1,
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Coron_Finisc.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Coron Finisc",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "reward",
+    "sabertooth gnolls"
+   ],
+   "refs": {
+    "faction_ids": [
+     272
+    ],
+    "item_ids": [
+     12169
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::exp": 1,
+    "quest::faction": 1,
+    "quest::givecash": 1,
+    "quest::say": 5
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Draze_Slashyn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Draze Slashyn",
+   "npcs": [
+    {
+     "id": 12181,
+     "name": "Draze_Slashyn",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.move_to": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Einhorst_McMannus.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Einhorst McMannus",
+   "npcs": [
+    {
+     "id": 12091,
+     "name": "Einhorst_McMannus",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 23
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 29
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 33
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "lion meat shipment",
+    "searching for the fugitive"
+   ],
+   "refs": {
+    "faction_ids": [
+     311,
+     320,
+     327,
+     328
+    ],
+    "item_ids": [
+     13961,
+     13962,
+     18831
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Karana_Clovers",
+    "Lion_Meat_Shipment_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Frostbite.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Frostbite",
+   "npcs": [
+    {
+     "id": 12082,
+     "name": "Frostbite",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": true
+    },
+    {
+     "id": 12154,
+     "name": "Frostbite",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 15
+    },
+    {
+     "event": "EVENT_SIGNAL",
+     "line": 34
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [],
+   "refs": {
+    "grid_ids": [
+     188
+    ],
+    "item_ids": [
+     12140,
+     12226,
+     13383
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 3,
+    "eq.depop_with_timer": 1,
+    "eq.follow": 1,
+    "eq.get_entity_list": 1,
+    "eq.move_to": 1,
+    "eq.set_timer": 2,
+    "eq.stop_follow": 1,
+    "eq.stop_timer": 2,
+    "eq.unique_spawn": 1,
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Exotic_Drinks",
+    "Frostbite's_Fish",
+    "Langseax_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Furball_Miller.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Furball Miller",
+   "npcs": [
+    {
+     "id": 12041,
+     "name": "Furball_Miller",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "blackburrow",
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Gindlin_Toxfodder.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Gindlin Toxfodder",
+   "npcs": [
+    {
+     "id": 12011,
+     "name": "Gindlin_Toxfodder",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "poison"
+   ],
+   "refs": {
+    "item_ids": [
+     13901,
+     14015,
+     14017
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gindlin's_Poison"
+   ]
+  },
+  {
+   "path": "qey2hh1/Gomo_Limerin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Gomo Limerin",
+   "npcs": [
+    {
+     "id": 12155,
+     "name": "Gomo_Limerin",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Grebin_Sneztop.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Grebin Sneztop",
+   "npcs": [
+    {
+     "id": 12130,
+     "name": "Grebin_Sneztop",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Ason.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Ason",
+   "npcs": [
+    {
+     "id": 12112,
+     "name": "Guard_Ason",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Donlan.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Guard Donlan",
+   "npcs": [
+    {
+     "id": 12089,
+     "name": "Guard_Donlan",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12147,
+     "name": "Guard_Donlan",
+     "level": 29,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Gregor.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Guard Gregor",
+   "npcs": [
+    {
+     "id": 12116,
+     "name": "Guard_Gregor",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 12
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "task"
+   ],
+   "refs": {
+    "task_ids": [
+     143
+    ]
+   },
+   "api_calls": {
+    "eq.task_selector": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Justyn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Justyn",
+   "npcs": [
+    {
+     "id": 12113,
+     "name": "Guard_Justyn",
+     "level": 35,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Kilson.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Kilson",
+   "npcs": [
+    {
+     "id": 12111,
+     "name": "Guard_Kilson",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_McCluskey.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Guard McCluskey",
+   "npcs": [
+    {
+     "id": 12090,
+     "name": "Guard_McCluskey",
+     "level": 36,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 3
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Guard_Pryde.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Guard Pryde",
+   "npcs": [
+    {
+     "id": 12110,
+     "name": "Guard_Pryde",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Habastash_Gikin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Habastash Gikin",
+   "npcs": [
+    {
+     "id": 12124,
+     "name": "Habastash_Gikin",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Henina_Miller.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Henina Miller",
+   "npcs": [
+    {
+     "id": 12026,
+     "name": "Henina_Miller",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "cleet",
+    "hail",
+    "scarecrow"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     280,
+     341,
+     345
+    ],
+    "item_ids": [
+     13990
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Gathering_Grain"
+   ]
+  },
+  {
+   "path": "qey2hh1/Hetina_Miller.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Hetina Miller",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 26
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail, $mname",
+    "no",
+    "what grains do you grow",
+    "yes"
+   ],
+   "refs": {
+    "item_ids": [
+     13990
+    ]
+   },
+   "api_calls": {
+    "quest::ding": 1,
+    "quest::emote": 1,
+    "quest::exp": 1,
+    "quest::getcash": 1,
+    "quest::say": 5
+   },
+   "flags": [
+    "npc_not_in_database",
+    "unknown_api:quest::getcash"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Innkeep_Rislarn.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Innkeep Rislarn",
+   "npcs": [
+    {
+     "id": 12103,
+     "name": "Innkeep_Rislarn",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Junth_McMannus.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Junth McMannus",
+   "npcs": [
+    {
+     "id": 12101,
+     "name": "Junth_McMannus",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Kobot_Dellin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Kobot Dellin",
+   "npcs": [
+    {
+     "id": 12165,
+     "name": "Kobot_Dellin",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Konia_Swiftfoot.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Konia Swiftfoot",
+   "npcs": [
+    {
+     "id": 12117,
+     "name": "Konia_Swiftfoot",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 21
+    }
+   ],
+   "proximity": false,
+   "handin_count": 2,
+   "triggers": [
+    "hail",
+    "like to participate",
+    "ready"
+   ],
+   "refs": {
+    "item_ids": [
+     20366,
+     20376,
+     20379,
+     20383,
+     20532
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 2,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bard_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Kyle_Rinlin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Kyle Rinlin",
+   "npcs": [
+    {
+     "id": 12159,
+     "name": "Kyle_Rinlin",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Lander_Billkin.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Lander Billkin",
+   "npcs": [
+    {
+     "id": 12166,
+     "name": "Lander_Billkin",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Lars_McMannus.pl",
+   "lang": "perl",
+   "kind": "flavour",
+   "npc_name": "Lars McMannus",
+   "npcs": [
+    {
+     "id": 12093,
+     "name": "Lars_McMannus",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "Hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "quest::say": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Lempeck_Hargrin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Lempeck Hargrin",
+   "npcs": [
+    {
+     "id": 12080,
+     "name": "Lempeck_Hargrin",
+     "level": 20,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "faction_ids": [
+     219,
+     221,
+     262,
+     280,
+     341
+    ],
+    "item_ids": [
+     13954,
+     13970
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Cure_for_Lempeck_Hargrin"
+   ]
+  },
+  {
+   "path": "qey2hh1/Linaya_Sowlin.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Linaya Sowlin",
+   "npcs": [
+    {
+     "id": 12088,
+     "name": "Linaya_Sowlin",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 10
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 22
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "hail",
+    "move from the jaggedpine",
+    "note",
+    "unkempt druids"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     272,
+     302,
+     324,
+     343
+    ],
+    "item_ids": [
+     13945
+    ],
+    "npc_ids": [
+     12181
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1,
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "The_Nitrates_and_the_Assassin"
+   ]
+  },
+  {
+   "path": "qey2hh1/Maligar.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Maligar",
+   "npcs": [
+    {
+     "id": 12076,
+     "name": "Maligar",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 8
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     20368
+    ],
+    "npc_ids": [
+     12173
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::attack": 1,
+    "quest::say": 1,
+    "quest::spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Bard_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Melaara_Tenwinds.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Melaara Tenwinds",
+   "npcs": [
+    {
+     "id": 12119,
+     "name": "Melaara_Tenwinds",
+     "level": 65,
+     "spawns": false,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {
+    "item_lib.return_items": 1
+   },
+   "flags": [
+    "npc_never_spawns"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Minda.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Minda",
+   "npcs": [
+    {
+     "id": 12084,
+     "name": "Minda",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12151,
+     "name": "Minda",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 9
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 15
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "follower of karana",
+    "hail"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     280,
+     341,
+     345
+    ],
+    "item_ids": [
+     12104,
+     12105
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Karana's_Blessing"
+   ]
+  },
+  {
+   "path": "qey2hh1/Misla_McMannus.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Misla McMannus",
+   "npcs": [
+    {
+     "id": 12094,
+     "name": "Misla_McMannus",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "lion roast"
+   ],
+   "refs": {
+    "item_ids": [
+     12221
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Mistrana_Two_Notes.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Mistrana Two Notes",
+   "npcs": [
+    {
+     "id": 12118,
+     "name": "Mistrana_Two_Notes",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "deliver to qeynos",
+    "hail",
+    "interested",
+    "mail"
+   ],
+   "refs": {
+    "item_ids": [
+     18150
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Misty_Storyswapper.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Misty Storyswapper",
+   "npcs": [
+    {
+     "id": 12100,
+     "name": "Misty_Storyswapper",
+     "level": 13,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12153,
+     "name": "Misty_Storyswapper",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Mystik.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Mystik",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 14
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "ready to start",
+    "test"
+   ],
+   "refs": {},
+   "api_calls": {
+    "eq.attack": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Oobnopterbevny_Biddilets.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Oobnopterbevny Biddilets",
+   "npcs": [
+    {
+     "id": 12008,
+     "name": "Oobnopterbevny_Biddilets",
+     "level": 40,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    },
+    {
+     "event": "EVENT_SLAY",
+     "line": 11
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Paglan.lua",
+   "lang": "lua",
+   "kind": "scripted_event",
+   "npc_name": "Paglan",
+   "npcs": [
+    {
+     "id": 12182,
+     "name": "Paglan",
+     "level": 22,
+     "spawns": false,
+     "spawned_by_script": true
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 6
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 10
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {
+    "npc_ids": [
+     12082,
+     12154
+    ]
+   },
+   "api_calls": {
+    "eq.depop": 1,
+    "eq.set_timer": 1,
+    "eq.signal": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Parcil_Vinder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Parcil Vinder",
+   "npcs": [
+    {
+     "id": 12171,
+     "name": "Parcil_Vinder",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Quegin_Hadder.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Quegin Hadder",
+   "npcs": [
+    {
+     "id": 12164,
+     "name": "Quegin_Hadder",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Renux_Herkanor.pl",
+   "lang": "perl",
+   "kind": "handin",
+   "npc_name": "Renux Herkanor",
+   "npcs": [
+    {
+     "id": 12032,
+     "name": "Renux_Herkanor",
+     "level": 50,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 9
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 25
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 47
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 53
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "Hail",
+    "ruined"
+   ],
+   "refs": {
+    "faction_ids": [
+     223,
+     230,
+     262,
+     273,
+     291
+    ],
+    "item_ids": [
+     17148,
+     24072,
+     24073
+    ]
+   },
+   "api_calls": {
+    "plugin::check_handin": 1,
+    "plugin::return_items": 1,
+    "quest::depop_withtimer": 1,
+    "quest::exp": 1,
+    "quest::faction": 5,
+    "quest::say": 7,
+    "quest::summonitem": 2
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Rongol.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Rongol",
+   "npcs": [
+    {
+     "id": 12107,
+     "name": "Rongol",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 13
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 19
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 23
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "blanket",
+    "follower of Karana",
+    "hail",
+    "karana bandits"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     280,
+     341,
+     345
+    ],
+    "item_ids": [
+     12102
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Temple_Blankets_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Ronly_Jogmill.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Ronly Jogmill",
+   "npcs": [
+    {
+     "id": 12170,
+     "name": "Ronly_Jogmill",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Ryshon_Hunsti.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Ryshon Hunsti",
+   "npcs": [
+    {
+     "id": 12081,
+     "name": "Ryshon_Hunsti",
+     "level": 23,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "enlightenment",
+    "hail",
+    "looking for a sword",
+    "power",
+    "sword of nobility"
+   ],
+   "refs": {
+    "item_ids": [
+     2416
+    ]
+   },
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": [
+    "The_Sword_of_Nobility"
+   ]
+  },
+  {
+   "path": "qey2hh1/Scary_Miller.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Scary Miller",
+   "npcs": [],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_TIMER",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "trick or treat"
+   ],
+   "refs": {
+    "item_ids": [
+     84090,
+     84091,
+     84092,
+     84093
+    ]
+   },
+   "api_calls": {
+    "eq.ChooseRandom": 1,
+    "eq.set_timer": 1,
+    "eq.update_task_activity": 1
+   },
+   "flags": [
+    "npc_not_in_database"
+   ],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Tarnic_McWillows.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tarnic McWillows",
+   "npcs": [
+    {
+     "id": 12087,
+     "name": "Tarnic_McWillows",
+     "level": 61,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_TRADE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [],
+   "refs": {
+    "item_ids": [
+     21987,
+     21988
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Tiny_Miller.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tiny Miller",
+   "npcs": [
+    {
+     "id": 12109,
+     "name": "Tiny_Miller",
+     "level": 37,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Tolony_Marle.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "Tolony Marle",
+   "npcs": [
+    {
+     "id": 12162,
+     "name": "Tolony_Marle",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SPAWN",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SAY",
+     "line": 5
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Tukk.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Tukk",
+   "npcs": [
+    {
+     "id": 12085,
+     "name": "Tukk",
+     "level": 7,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 13
+    }
+   ],
+   "proximity": false,
+   "handin_count": 1,
+   "triggers": [
+    "blanket",
+    "follower of Karana",
+    "hail",
+    "karana bandits"
+   ],
+   "refs": {
+    "faction_ids": [
+     262,
+     280,
+     341,
+     345
+    ],
+    "item_ids": [
+     12102
+    ]
+   },
+   "api_calls": {
+    "item_lib.check_turn_in": 1,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Temple_Blankets_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Ulrich_McMannus.lua",
+   "lang": "lua",
+   "kind": "dialogue",
+   "npc_name": "Ulrich McMannus",
+   "npcs": [
+    {
+     "id": 12092,
+     "name": "Ulrich_McMannus",
+     "level": 30,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_COMBAT",
+     "line": 11
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 17
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "hail",
+    "searching for the fugitive",
+    "tracking prey"
+   ],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/Vilnius_the_Small.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "Vilnius the Small",
+   "npcs": [
+    {
+     "id": 12019,
+     "name": "Vilnius_the_Small",
+     "level": 46,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 4,
+   "triggers": [
+    "delayed",
+    "hail",
+    "job",
+    "malka",
+    "rump",
+    "you"
+   ],
+   "refs": {
+    "item_ids": [
+     1253,
+     1354,
+     1357,
+     1360,
+     5308,
+     5401,
+     5410,
+     5411,
+     7020,
+     7041,
+     7505,
+     7506,
+     7508,
+     7509,
+     28014
+    ]
+   },
+   "api_calls": {
+    "eq.attack": 1,
+    "item_lib.check_turn_in": 4,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Rogue_Epic_Quest"
+   ]
+  },
+  {
+   "path": "qey2hh1/Yiz_Pon.lua",
+   "lang": "lua",
+   "kind": "gives_without_handin",
+   "npc_name": "Yiz Pon",
+   "npcs": [
+    {
+     "id": 12167,
+     "name": "Yiz_Pon",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 3
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [
+    "assassin",
+    "hail",
+    "hurry",
+    "message"
+   ],
+   "refs": {
+    "item_ids": [
+     18010
+    ],
+    "npc_ids": [
+     12182
+    ]
+   },
+   "api_calls": {
+    "eq.spawn2": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/a_bandit.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a bandit",
+   "npcs": [
+    {
+     "id": 12016,
+     "name": "a_bandit",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12034,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12039,
+     "name": "a_bandit",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12040,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12042,
+     "name": "a_bandit",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12046,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12048,
+     "name": "a_bandit",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12049,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12050,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12052,
+     "name": "a_bandit",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12055,
+     "name": "a_bandit",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12056,
+     "name": "a_bandit",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12059,
+     "name": "a_bandit",
+     "level": 11,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12062,
+     "name": "a_bandit",
+     "level": 9,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12075,
+     "name": "a_bandit",
+     "level": 12,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12146,
+     "name": "a_bandit",
+     "level": 10,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_SPAWN",
+     "line": 14
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 20
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {
+    "eq.ChooseRandom": 1
+   },
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/a_brigand.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a brigand",
+   "npcs": [
+    {
+     "id": 12123,
+     "name": "a_brigand",
+     "level": 14,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12139,
+     "name": "a_brigand",
+     "level": 16,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12148,
+     "name": "a_brigand",
+     "level": 15,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_COMBAT",
+     "line": 1
+    },
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 7
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/a_farmer.lua",
+   "lang": "lua",
+   "kind": "flavour",
+   "npc_name": "a farmer",
+   "npcs": [
+    {
+     "id": 12020,
+     "name": "a_farmer",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12021,
+     "name": "a_farmer",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12058,
+     "name": "a_farmer",
+     "level": 4,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12064,
+     "name": "a_farmer",
+     "level": 6,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12105,
+     "name": "a_farmer",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    },
+    {
+     "id": 12141,
+     "name": "a_farmer",
+     "level": 5,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_DEATH_COMPLETE",
+     "line": 1
+    }
+   ],
+   "proximity": false,
+   "handin_count": 0,
+   "triggers": [],
+   "refs": {},
+   "api_calls": {},
+   "flags": [],
+   "wiki_quests": []
+  },
+  {
+   "path": "qey2hh1/a_wandering_spirit.lua",
+   "lang": "lua",
+   "kind": "handin",
+   "npc_name": "a wandering spirit",
+   "npcs": [
+    {
+     "id": 12083,
+     "name": "a_wandering_spirit",
+     "level": 25,
+     "spawns": true,
+     "spawned_by_script": false
+    }
+   ],
+   "events": [
+    {
+     "event": "EVENT_SAY",
+     "line": 1
+    },
+    {
+     "event": "EVENT_TRADE",
+     "line": 19
+    }
+   ],
+   "proximity": false,
+   "handin_count": 5,
+   "triggers": [
+    "hail",
+    "last path",
+    "shield of falsehood"
+   ],
+   "refs": {
+    "faction_ids": [
+     404
+    ],
+    "item_ids": [
+     1667,
+     1668,
+     1669,
+     1670,
+     1675,
+     1676,
+     1677,
+     1679
+    ]
+   },
+   "api_calls": {
+    "eq.depop_with_timer": 2,
+    "eq.pause": 1,
+    "item_lib.check_turn_in": 5,
+    "item_lib.return_items": 1
+   },
+   "flags": [],
+   "wiki_quests": [
+    "Shaman_Epic_Quest"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "zone": "lakeofillomen",
+ "part": 2,
+ "quests": [
+  {
+   "id": "repo:lakeofillomen/Xiokai_Rissthrum",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nurga"
+   ],
+   "summary": "Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used here, and the script gives Crafty Mask of Awareness for any item at all; remove it.",
+   "verified": [
+    "Xiokai_Rissthrum (npc 85134) spawns: spawn2 21704, 100%, 600 s",
+    "hail -> justice works; EVENT_ITEM is nested in EVENT_SAY, but Perl still defines it (tested)",
+    "Asks for Scrolls of Joepla 62077 x1 and Bracer of Blood 62076 x3, lakeofillomen/Xiokai_Rissthrum.pl:10; reward item 62194 exists and its id fits the client",
+    "#Death_Caller_Joepla (npc 107142) and a_goblin_blood_knight (npcs 107009, 107082, 107089) are only in spawn groups that have no spawn2 row; nothing else drops or gives the items",
+    "Era: these targets are level 46-51; the wiki says Nurga got its level 45+ mobs in a LoY-era revamp and stopped near level 37 before it. All 254 nurga spawn2 rows are the old low-level population"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "summonitem(62194) is outside the check_handin block, so any hand-in, even one junk item, gives the no-drop Crafty Mask of Awareness, without the quest text. A live exploit for a later-era reward; the item is LORE, so one at a time per character.",
+     "cites": [
+      "content/quests/lakeofillomen/Xiokai_Rissthrum.pl:13",
+      "items:62194"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The quest can't be done as written: #Death_Caller_Joepla and all a_goblin_blood_knights never spawn, so items 62077 and 62076 can't be obtained.",
+     "cites": [
+      "npc_types:107142",
+      "npc_types:107009",
+      "npc_types:107082",
+      "npc_types:107089",
+      "items:62077",
+      "items:62076"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items are kept: there is no return_items call in EVENT_ITEM.",
+     "cites": [
+      "content/quests/lakeofillomen/Xiokai_Rissthrum.pl:9"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later-era content: it belongs to the LoY-era Nurga revamp.",
+     "cites": [
+      "wiki:Mines_of_Nurga",
+      "npc_types:107142"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the quest: stop Xiokai_Rissthrum from spawning. Delete the script too, or keep it with the next fix.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21704, 0, 1);"
+    },
+    {
+     "text": "If the NPC stays, replace the nested EVENT_ITEM (lines 9-14) so that only the right items give the reward, and put it after the closing brace of EVENT_SAY.",
+     "file": "content/quests/lakeofillomen/Xiokai_Rissthrum.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 62077 => 1, 62076 => 3)) {\n    quest::say(\"Excellent, justice has been served.  Please take this as your reward.\");\n    quest::summonitem(62194);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  },
+  {
+   "id": "repo:lakeofillomen/Yimic_Pxo-hab",
+   "status": "REPO_ONLY_EXTRA",
+   "confidence": "HIGH",
+   "tags": [
+    "ERA_MISMATCH",
+    "CROSS_ZONE:nurga"
+   ],
+   "summary": "Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used here, and the script gives Grim Necklace of Destruction for any item at all; remove it.",
+   "verified": [
+    "Yimic_Pxo`hab (npc 85131) spawns: spawn2 21701, 100%, 600 s",
+    "hail -> justice works; EVENT_ITEM is nested in EVENT_SAY, but Perl still defines it (tested)",
+    "Asks for Donkot's Deathblade 62091 x1 and Totem of Death Casting 62090 x3, lakeofillomen/Yimic_Pxo-hab.pl:10; reward item 62201 exists and its id fits the client",
+    "#Death_Knight_Donkot (npc 107066) and a_goblin_death_caster (npcs 107070, 107093, 107095) are only in spawn groups that have no spawn2 row; nothing else drops or gives the items",
+    "Era: these targets are level 46-51; the wiki says Nurga got its level 45+ mobs in a LoY-era revamp and stopped near level 37 before it. All 254 nurga spawn2 rows are the old low-level population"
+   ],
+   "issues": [
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "summonitem(62201) is outside the check_handin block, so any hand-in, even one junk item, gives the no-drop Grim Necklace of Destruction, without the quest text. A live exploit for a later-era reward; the item is LORE, so one at a time per character.",
+     "cites": [
+      "content/quests/lakeofillomen/Yimic_Pxo-hab.pl:13",
+      "items:62201"
+     ]
+    },
+    {
+     "category": "NPC/Spawn",
+     "severity": "cosmetic",
+     "text": "The quest can't be done as written: #Death_Knight_Donkot and all a_goblin_death_casters never spawn, so items 62091 and 62090 can't be obtained.",
+     "cites": [
+      "npc_types:107066",
+      "npc_types:107070",
+      "npc_types:107093",
+      "npc_types:107095",
+      "items:62091",
+      "items:62090"
+     ]
+    },
+    {
+     "category": "Script",
+     "severity": "cosmetic",
+     "text": "Wrong items are kept: there is no return_items call in EVENT_ITEM.",
+     "cites": [
+      "content/quests/lakeofillomen/Yimic_Pxo-hab.pl:9"
+     ]
+    },
+    {
+     "category": "Wiki Discrepancy",
+     "severity": "cosmetic",
+     "text": "Later-era content: it belongs to the LoY-era Nurga revamp. The reward is also flagged for Beastlords and Berserkers.",
+     "cites": [
+      "wiki:Mines_of_Nurga",
+      "npc_types:107066",
+      "items:62201"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "text": "Remove the quest: stop Yimic_Pxo`hab from spawning. Delete the script too, or keep it with the next fix.",
+     "sql": "INSERT INTO spawn2_disabled (spawn2_id, instance_id, disabled) VALUES (21701, 0, 1);"
+    },
+    {
+     "text": "If the NPC stays, replace the nested EVENT_ITEM (lines 9-14) so that only the right items give the reward, and put it after the closing brace of EVENT_SAY.",
+     "file": "content/quests/lakeofillomen/Yimic_Pxo-hab.pl",
+     "code": "sub EVENT_ITEM {\n  if (plugin::check_handin(\\%itemcount, 62091 => 1, 62090 => 3)) {\n    quest::say(\"Excellent, justice has been served.  Please take this as your reward.\");\n    quest::summonitem(62201);\n  }\n  plugin::return_items(\\%itemcount);\n}"
+    }
+   ]
+  }
+ ],
+ "zone_issues": []
+}
