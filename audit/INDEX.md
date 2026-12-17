@@ -7,12 +7,12 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 309, PARTIAL 478, BROKEN 181, MISSING 60, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 330, PARTIAL 462, BROKEN 176, MISSING 60, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
 |---|---|---|--:|--:|--:|--:|--:|--:|---|---|
-| [airplane](manifests/airplane.json) | The Plane of Sky | Classic | 16 | 0 | 15 | 1 | 3 | 129 | done | [report](reports/airplane.md): 31 audited, COMPLETE 2, PARTIAL 23, BROKEN 5, REPO_ONLY_EXTRA 1 |
+| [airplane](manifests/airplane.json) | The Plane of Sky | Classic | 16 | 0 | 15 | 1 | 3 | 129 | done | [report](reports/airplane.md): 31 audited, COMPLETE 23, PARTIAL 7, REPO_ONLY_EXTRA 1 |
 | [akanon](manifests/akanon.json) | Ak'Anon | Classic | 32 | 1 | 22 | 10 | 7 | 106 | done | [report](reports/akanon.md): 55 audited, COMPLETE 14, PARTIAL 11, BROKEN 9, MISSING 1, REPO_ONLY_EXTRA 20 |
 | [befallen](manifests/befallen.json) | Befallen | Classic | 0 | 0 | 3 | 0 | 3 | 35 | done | [report](reports/befallen.md): 3 audited, PARTIAL 1, REPO_ONLY_EXTRA 2 |
 | [beholder](manifests/beholder.json) | Gorge of King Xorbb | Classic | 1 | 0 | 0 | 1 | 3 | 4 | done | [report](reports/beholder.md): 1 audited, PARTIAL 1 |

@@ -93,6 +93,8 @@ World
 - The 2001 client has no files for jaggedpine, hateplaneb, nedaria, shadowrest, tutoriala and tutorialb. A quest
   that needs them can't be done: ERA_MISMATCH. The Chardok revamp is also after this client.
 - Level cap is 60. PlayerBots and bots are custom and wanted, as is the warrior taunt.
+- Players quest for their bots, so a quest NPC that answers every class is wanted, even where the wiki says it checks the class. Don't
+  propose class checks.
 
 Trilogy client
 - It never sees an item with an id above 65535 (`zone/trilogy_client.cpp:8055`, `zone/trilogy_zone.cpp:4793`).

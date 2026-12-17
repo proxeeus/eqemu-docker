@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 
+import report
 import script_index as si
 from common import ZoneMap, norm
 from wiki_source import FACTION, js_value
@@ -86,6 +87,22 @@ class Text(unittest.TestCase):
         z = ZoneMap([dict(zoneidnumber="9", short_name="freportw", long_name="West Freeport", expansion="0", version="0"),
                      dict(zoneidnumber="383", short_name="freeportwest", long_name="West Freeport", expansion="11", version="0")])
         self.assertEqual(z.resolve("West Freeport, Kelethin or Nowhere"), (["freportw", "gfaydark"], ["Nowhere"]))
+
+
+class Repairs(unittest.TestCase):
+    def quest(self, status, *issues):
+        return {"status": status, "issues": [{"severity": s, "fixed": f} for s, f in issues]}
+
+    def test_status_follows_the_fixes(self):
+        now = report.status_now
+        self.assertEqual(now(self.quest("BROKEN", ("blocks", None), ("degrades", {"date": "x"}))), "BROKEN")
+        self.assertEqual(now(self.quest("BROKEN", ("blocks", {"date": "x"}), ("degrades", None))), "PARTIAL")
+        self.assertEqual(now(self.quest("BROKEN", ("blocks", {"date": "x"}), ("cosmetic", None))), "COMPLETE")
+        self.assertEqual(now(self.quest("REPO_ONLY_EXTRA", ("cosmetic", None))), "REPO_ONLY_EXTRA")
+
+    def test_repaired_files_do_not_invalidate_a_result(self):
+        issue = {"category": "Script", "severity": "blocks", "text": "a long enough text", "cites": ["content/quests/gone.lua:1"]}
+        self.assertTrue(report.Checker(strict=False).issue("q", issue) == [])
 
 
 if __name__ == "__main__":
