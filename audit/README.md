@@ -1,6 +1,12 @@
 # Quest audit
 
-Start with [dashboard.html](dashboard.html) (open it in a browser) or [INDEX.md](INDEX.md).
+Double-click `Open dashboard.command` in this folder. It opens the dashboard in your browser with tick boxes: open a quest, tick
+what you fixed, or use **Mark quest as repaired**. Everything is saved at once. Leave the Terminal window open meanwhile.
+**Copy prompt**, on every quest and zone with something left to fix, copies a ready prompt for Claude: the findings, the files, the
+proposed fixes and the open questions. Paste it into a Claude Code session in this folder.
+(On systems other than macOS, start it with `python3 tools/quest_audit/serve.py`.)
+
+To only read, open [dashboard.html](dashboard.html) itself or [INDEX.md](INDEX.md).
 
 | File | What it is |
 |---|---|
@@ -12,15 +18,22 @@ Start with [dashboard.html](dashboard.html) (open it in a browser) or [INDEX.md]
 | `results/<zone>.<part>.json` | The source of the reports; edit these, not the reports |
 | `manifests/`, `cross_zone_quests.json` | Which quests each zone has, from the wiki, the scripts and the database |
 
-Run from the `eqemu-docker` folder:
+The same from the command line, in the `eqemu-docker` folder:
 
 ```sh
 python3 tools/quest_audit/report.py status                      # progress and totals
-python3 tools/quest_audit/report.py fixed qeynos-161d75 "note"  # mark a finding as fixed
+python3 tools/quest_audit/report.py fixed "Monk Plane of Sky" "note"       # a quest is repaired
+python3 tools/quest_audit/report.py fixed airplane-e9c568 airplane-c553ba "note"  # only these findings are
+python3 tools/quest_audit/report.py unfixed airplane-e9c568     # take that back
 python3 tools/quest_audit/report.py check qeynos.1              # validate a result file after editing it
 python3 tools/quest_audit/report.py render                      # rebuild reports, index and dashboard
 python3 tools/quest_audit/q.py                                  # look up NPCs, items, factions, scripts, wiki pages
 ```
+
+Marking a whole quest marks its blocking and degrading findings; cosmetic ones are ticked one by one. Each change
+rebuilds the dashboard, reports and index. The status follows: with all blocking findings fixed a quest is
+Partial, and with the degrading ones fixed too it is Complete. The audited status stays visible next to it, and the marks are
+kept in `fixes_done.json`.
 
 After changing quests or the database, refresh the evidence before auditing a zone again (about 3 minutes):
 

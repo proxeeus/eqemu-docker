@@ -8,49 +8,49 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 31 | 2 | 23 | 5 | 0 | 0 | 1 |
+| 31 | 23 | 7 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bard Plane of Sky Tests | PARTIAL | HIGH | All six tests can be finished, but Tone takes the Light Woolen Mantle instead of the mask, and Wind also needs a Glowing Diamond that nobody asks for. |
-| Cleric Plane of Sky Tests | PARTIAL | HIGH | All six tests can be finished, but the Test of Protection takes the wrong diamond, from island 7, and Deric doesn't mention the Mithril Bands. |
-| Druid Plane of Sky Tests | PARTIAL | HIGH | Five of six tests work as described. The Test of the Bee refuses the three items it asks for, because the script wants a fourth, and Strandar keeps wrong items. |
-| Enchanter Plane of Sky Tests | PARTIAL | HIGH | All six tests can be finished, but Disillusion takes the monk's sapphire instead of the enchanter's, and Jolas keeps wrong items. |
-| Magician Plane of Sky Tests | PARTIAL | HIGH | All seven tests can be finished, but Shielding wants an item it doesn't ask for, Frederic offers a test only Roanis gives, and the Duennan Shielding Ring's click is dead. |
-| Monk Plane of Sky Tests | BROKEN | HIGH | Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because two items have no source, and Tranquility needs an item nobody mentions. |
-| Necromancer Plane of Sky Tests | BROKEN | HIGH | Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has no source, and Finger refuses the three items it asks for. |
-| Paladin Plane of Sky Tests | PARTIAL | HIGH | All four tests can be finished, but Sacrifice and Love also need a Large Sky Diamond that nobody mentions. |
+| Bard Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but Tone takes the Light Woolen Mantle instead of the mask, and Wind also needs a Glowing Diamond that nobody asks for. |
+| Cleric Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but the Test of Protection takes the wrong diamond, from island 7, and Deric doesn't mention the Mithril Bands. |
+| Druid Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Five of six tests work as described. The Test of the Bee refuses the three items it asks for, because the script wants a fourth, and Strandar keeps wrong items. |
+| Enchanter Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but Disillusion takes the monk's sapphire instead of the enchanter's, and Jolas keeps wrong items. |
+| Magician Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All seven tests can be finished, but Shielding wants an item it doesn't ask for, Frederic offers a test only Roanis gives, and the Duennan Shielding Ring's click is dead. |
+| Monk Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because two items have no source, and Tranquility needs an item nobody mentions. |
+| Necromancer Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has no source, and Finger refuses the three items it asks for. |
+| Paladin Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All four tests can be finished, but Sacrifice and Love also need a Large Sky Diamond that nobody mentions. |
 | Plane of Sky Keys | COMPLETE | HIGH | All eight keys can be earned from Sirran, every boss that brings him can be spawned, and each key opens the right platform. |
-| Ranger Plane of Sky Tests | BROKEN | HIGH | Five of the six tests work; the Test of the Earth can't be done because the Spiroc Earth totem has no source. |
-| Rogue Plane of Sky Tests | BROKEN | HIGH | Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions. |
-| Shadow Knight Plane of Sky Tests | PARTIAL | HIGH | All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps wrong items. |
-| Shaman Plane of Sky Tests | BROKEN | HIGH | Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can't, because one item of each has no source. |
+| Ranger Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Five of the six tests work; the Test of the Earth can't be done because the Spiroc Earth totem has no source. |
+| Rogue Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions. |
+| Shadow Knight Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps wrong items. |
+| Shaman Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can't, because one item of each has no source. |
 | The Fiery Avenger | PARTIAL | MED | The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books. |
-| Warrior Plane of Sky Tests | PARTIAL | HIGH | All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items. |
-| Wizard Plane of Sky Tests | PARTIAL | HIGH | All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist. |
+| Warrior Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items. |
+| Wizard Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist. |
 | Cilin Spellsinger (airplane) | PARTIAL | HIGH | The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost. |
-| Dason Goldblade (airplane) | PARTIAL | HIGH | The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost. |
+| Dason Goldblade (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost. |
 | Drakis Bloodcaster (airplane) | PARTIAL | HIGH | First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items. |
 | Enchanter Jolas (airplane) | PARTIAL | HIGH | First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items. |
 | Eternal Spirit (airplane) | REPO_ONLY_EXTRA | HIGH | Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC nor the one who gives the potion spawns. Remove the hand-in. |
-| Gina McStargan (airplane) | PARTIAL | HIGH | Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Tests: all can be finished, but the Test of Sight silently needs an extra Ceremonial Belt. |
+| Gina McStargan (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Tests: all can be finished, but the Test of Sight silently needs an extra Ceremonial Belt. |
 | Josin Faithbringer (airplane) | PARTIAL | HIGH | The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
 | Kendrick the Great (airplane) | COMPLETE | HIGH | Kendrick's three tests of the wiki quest Rogue Plane of Sky Tests work from hand-in to reward. |
-| Magus Frinon (airplane) | PARTIAL | HIGH | The summoning step of the wiki quest Magician Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
-| Medicine Man Veetra (airplane) | PARTIAL | HIGH | The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
+| Magus Frinon (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Magician Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
+| Medicine Man Veetra (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
 | Strandar Pinemist (airplane) | PARTIAL | HIGH | Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost. |
-| Thalik Silenthand (airplane) | PARTIAL | HIGH | Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost. |
-| Torgon Blademaster (airplane) | PARTIAL | HIGH | Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost. |
-| Wizard Schrock (airplane) | PARTIAL | HIGH | Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost. |
+| Thalik Silenthand (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost. |
+| Torgon Blademaster (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost. |
+| Wizard Schrock (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost. |
 | a thunder spirit princess (airplane) | PARTIAL | HIGH | Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets. |
 
 ## Quests
 
 ### Bard Plane of Sky Tests
 
-**Bard Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Bard Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All six tests can be finished, but Tone takes the Light Woolen Mantle instead of the mask, and Wind also needs a Glowing Diamond that nobody asks for.
+(Repaired; at the audit PARTIAL:) All six tests can be finished, but Tone takes the Light Woolen Mantle instead of the mask, and Wind also needs a Glowing Diamond that nobody asks for.
 
 `wiki:Bard_Plane_of_Sky_Tests`
 
@@ -66,10 +66,10 @@ All six tests can be finished, but Tone takes the Light Woolen Mantle instead of
 
 **Missing / broken**
 
-- `[Script]` Test of Tone: the script checks the Light Woolen Mantle 20823 (Keeper of Souls, the Voice item) instead of the Light Woolen Mask 20821. Denise asks for a 'light woolen cloak', which doesn't exist. The mask is refused; the mantle works. (degrades; [airplane/Denise_Songweaver.lua:32](<../../content/quests/airplane/Denise_Songweaver.lua#L32>), [airplane/Denise_Songweaver.lua:14](<../../content/quests/airplane/Denise_Songweaver.lua#L14>), `items:20823`, `items:20821`, `wiki:Bard_Plane_of_Sky_Tests`) `airplane-c24a5a`
-- `[Script]` Test of Wind: the script also needs a Glowing Diamond 20829 (Sister of the Spire), an item of the Brass test. Neither Clarisa nor the wiki asks for it, so the three named items alone are given back. (degrades; [airplane/Clarisa_Spiritsong.lua:29](<../../content/quests/airplane/Clarisa_Spiritsong.lua#L29>), [airplane/Clarisa_Spiritsong.lua:13](<../../content/quests/airplane/Clarisa_Spiritsong.lua#L13>), `items:20829`, `wiki:Bard_Plane_of_Sky_Tests`) `airplane-9e2c25`
-- `[Script]` Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Cilin_Spellsinger.lua:15](<../../content/quests/airplane/Cilin_Spellsinger.lua#L15>), [airplane/Cilin_Spellsinger.lua:25](<../../content/quests/airplane/Cilin_Spellsinger.lua#L25>)) `airplane-b44d69`
-- `[Script]` Denise asks whether the player has come for trade but has no reply or hand-in. The old items (2710, 2711, 14564) have no source, and her tests give the new versions. (cosmetic; [airplane/Denise_Songweaver.lua:8](<../../content/quests/airplane/Denise_Songweaver.lua#L8>), `items:2710`, `items:2711`, `items:14564`) `airplane-c3f754`
+- `[Script]` ~~Test of Tone: the script checks the Light Woolen Mantle 20823 (Keeper of Souls, the Voice item) instead of the Light Woolen Mask 20821. Denise asks for a 'light woolen cloak', which doesn't exist. The mask is refused; the mantle works.~~ **fixed** (degrades; [airplane/Denise_Songweaver.lua:32](<../../content/quests/airplane/Denise_Songweaver.lua#L32>), [airplane/Denise_Songweaver.lua:14](<../../content/quests/airplane/Denise_Songweaver.lua#L14>), `items:20823`, `items:20821`, `wiki:Bard_Plane_of_Sky_Tests`) `airplane-c24a5a`
+- `[Script]` ~~Test of Wind: the script also needs a Glowing Diamond 20829 (Sister of the Spire), an item of the Brass test. Neither Clarisa nor the wiki asks for it, so the three named items alone are given back.~~ **fixed** (degrades; [airplane/Clarisa_Spiritsong.lua:29](<../../content/quests/airplane/Clarisa_Spiritsong.lua#L29>), [airplane/Clarisa_Spiritsong.lua:13](<../../content/quests/airplane/Clarisa_Spiritsong.lua#L13>), `items:20829`, `wiki:Bard_Plane_of_Sky_Tests`) `airplane-9e2c25`
+- `[Script]` ~~Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Cilin_Spellsinger.lua:15](<../../content/quests/airplane/Cilin_Spellsinger.lua#L15>), [airplane/Cilin_Spellsinger.lua:25](<../../content/quests/airplane/Cilin_Spellsinger.lua#L25>)) `airplane-b44d69`
+- `[Script]` ~~Denise asks whether the player has come for trade but has no reply or hand-in. The old items (2710, 2711, 14564) have no source, and her tests give the new versions.~~ **fixed** (cosmetic; [airplane/Denise_Songweaver.lua:8](<../../content/quests/airplane/Denise_Songweaver.lua#L8>), `items:2710`, `items:2711`, `items:14564`) `airplane-c3f754`
 
 **Steps to full completion**
 
@@ -95,9 +95,9 @@ All six tests can be finished, but Tone takes the Light Woolen Mantle instead of
 
 ### Cleric Plane of Sky Tests
 
-**Cleric Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Cleric Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All six tests can be finished, but the Test of Protection takes the wrong diamond, from island 7, and Deric doesn't mention the Mithril Bands.
+(Repaired; at the audit PARTIAL:) All six tests can be finished, but the Test of Protection takes the wrong diamond, from island 7, and Deric doesn't mention the Mithril Bands.
 
 `wiki:Cleric_Plane_of_Sky_Tests`
 
@@ -112,10 +112,10 @@ All six tests can be finished, but the Test of Protection takes the wrong diamon
 
 **Missing / broken**
 
-- `[Script]` Test of Protection: the script wants the no-drop Glowing Diamond 20829 of the Sister of the Spire (island 7, a bard item) and gives back the Faintly Glowing Diamond 20810 (island 4) that the wiki lists. Alan's 'Glowing Diamond' is the lore name of both. (degrades; [airplane/Alan_Harten.lua:32](<../../content/quests/airplane/Alan_Harten.lua#L32>), [airplane/Alan_Harten.lua:14](<../../content/quests/airplane/Alan_Harten.lua#L14>), `items:20810`, `items:20829`, `wiki:Faintly_Glowing_Diamond`) `airplane-987b9e`
-- `[Script]` Test of the Weak: Deric names three items, but the script also needs Mithril Bands 20819 from the Eye of Veeshan. Only the wiki tells the player. (degrades; [airplane/Deric_Lennox.lua:14](<../../content/quests/airplane/Deric_Lennox.lua#L14>), [airplane/Deric_Lennox.lua:32](<../../content/quests/airplane/Deric_Lennox.lua#L32>), `items:20819`, `wiki:Cleric_Plane_of_Sky_Tests`) `airplane-19c443`
-- `[Script]` Josin Faithbringer keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Josin_Faithbringer.lua:15](<../../content/quests/airplane/Josin_Faithbringer.lua#L15>), [airplane/Josin_Faithbringer.lua:25](<../../content/quests/airplane/Josin_Faithbringer.lua#L25>)) `airplane-bb6a54`
-- `[Script]` Alan and Deric offer trades for the old rewards but have no reply or hand-in. The old items (Darkwood Aegis 9201, Glowing Pauldrons 4323, Theurgist 11692) have no source, and the tests give the new versions. (cosmetic; [airplane/Alan_Harten.lua:8](<../../content/quests/airplane/Alan_Harten.lua#L8>), [airplane/Deric_Lennox.lua:8](<../../content/quests/airplane/Deric_Lennox.lua#L8>), `items:9201`, `items:4323`, `items:11692`) `airplane-1f5234`
+- `[Script]` ~~Test of Protection: the script wants the no-drop Glowing Diamond 20829 of the Sister of the Spire (island 7, a bard item) and gives back the Faintly Glowing Diamond 20810 (island 4) that the wiki lists. Alan's 'Glowing Diamond' is the lore name of both.~~ **fixed** (degrades; [airplane/Alan_Harten.lua:32](<../../content/quests/airplane/Alan_Harten.lua#L32>), [airplane/Alan_Harten.lua:14](<../../content/quests/airplane/Alan_Harten.lua#L14>), `items:20810`, `items:20829`, `wiki:Faintly_Glowing_Diamond`) `airplane-987b9e`
+- `[Script]` ~~Test of the Weak: Deric names three items, but the script also needs Mithril Bands 20819 from the Eye of Veeshan. Only the wiki tells the player.~~ **fixed** (degrades; [airplane/Deric_Lennox.lua:14](<../../content/quests/airplane/Deric_Lennox.lua#L14>), [airplane/Deric_Lennox.lua:32](<../../content/quests/airplane/Deric_Lennox.lua#L32>), `items:20819`, `wiki:Cleric_Plane_of_Sky_Tests`) `airplane-19c443`
+- `[Script]` ~~Josin Faithbringer keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Josin_Faithbringer.lua:15](<../../content/quests/airplane/Josin_Faithbringer.lua#L15>), [airplane/Josin_Faithbringer.lua:25](<../../content/quests/airplane/Josin_Faithbringer.lua#L25>)) `airplane-bb6a54`
+- `[Script]` ~~Alan and Deric offer trades for the old rewards but have no reply or hand-in. The old items (Darkwood Aegis 9201, Glowing Pauldrons 4323, Theurgist 11692) have no source, and the tests give the new versions.~~ **fixed** (cosmetic; [airplane/Alan_Harten.lua:8](<../../content/quests/airplane/Alan_Harten.lua#L8>), [airplane/Deric_Lennox.lua:8](<../../content/quests/airplane/Deric_Lennox.lua#L8>), `items:9201`, `items:4323`, `items:11692`) `airplane-1f5234`
 
 **Steps to full completion**
 
@@ -141,9 +141,9 @@ All six tests can be finished, but the Test of Protection takes the wrong diamon
 
 ### Druid Plane of Sky Tests
 
-**Druid Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Druid Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Five of six tests work as described. The Test of the Bee refuses the three items it asks for, because the script wants a fourth, and Strandar keeps wrong items.
+(Repaired; at the audit PARTIAL:) Five of six tests work as described. The Test of the Bee refuses the three items it asks for, because the script wants a fourth, and Strandar keeps wrong items.
 
 `wiki:Druid_Plane_of_Sky_Tests`
 
@@ -159,9 +159,9 @@ Five of six tests work as described. The Test of the Bee refuses the three items
 
 **Missing / broken**
 
-- `[Script]` Test of the Bee: the script also wants a Storm Sky Opal (20740), which neither Fenalla nor the wiki mentions. The three items she asks for come back without a reward. The opal is no-drop, belongs to the Test of Nature and drops only from the Eye of Veeshan (12%, weekly spawn). (degrades; [airplane/Fenalla_Moonshadow.lua:26](<../../content/quests/airplane/Fenalla_Moonshadow.lua#L26>), [airplane/Fenalla_Moonshadow.lua:12](<../../content/quests/airplane/Fenalla_Moonshadow.lua#L12>), `wiki:Storm_Sky_Opal`, `lootdrop_entries:26692/20740`) `airplane-6f670f`
-- `[Script]` Strandar keeps wrong items: his event_trade has no return_items. (degrades; [airplane/Strandar_Pinemist.lua:15](<../../content/quests/airplane/Strandar_Pinemist.lua#L15>)) `airplane-a6d921`
-- `[Wiki Discrepancy]` Strandar respawns after 8 hours; the wiki says 3. (cosmetic; `spawn2:6603`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-066b16`
+- `[Script]` ~~Test of the Bee: the script also wants a Storm Sky Opal (20740), which neither Fenalla nor the wiki mentions. The three items she asks for come back without a reward. The opal is no-drop, belongs to the Test of Nature and drops only from the Eye of Veeshan (12%, weekly spawn).~~ **fixed** (degrades; [airplane/Fenalla_Moonshadow.lua:26](<../../content/quests/airplane/Fenalla_Moonshadow.lua#L26>), [airplane/Fenalla_Moonshadow.lua:12](<../../content/quests/airplane/Fenalla_Moonshadow.lua#L12>), `wiki:Storm_Sky_Opal`, `lootdrop_entries:26692/20740`) `airplane-6f670f`
+- `[Script]` ~~Strandar keeps wrong items: his event_trade has no return_items.~~ **fixed** (degrades; [airplane/Strandar_Pinemist.lua:15](<../../content/quests/airplane/Strandar_Pinemist.lua#L15>)) `airplane-a6d921`
+- `[Wiki Discrepancy]` ~~Strandar respawns after 8 hours; the wiki says 3.~~ **fixed** (cosmetic; `spawn2:6603`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-066b16`
 
 **Steps to full completion**
 
@@ -180,9 +180,9 @@ Five of six tests work as described. The Test of the Bee refuses the three items
 
 ### Enchanter Plane of Sky Tests
 
-**Enchanter Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Enchanter Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All six tests can be finished, but Disillusion takes the monk's sapphire instead of the enchanter's, and Jolas keeps wrong items.
+(Repaired; at the audit PARTIAL:) All six tests can be finished, but Disillusion takes the monk's sapphire instead of the enchanter's, and Jolas keeps wrong items.
 
 `wiki:Enchanter_Plane_of_Sky_Tests`
 
@@ -198,12 +198,12 @@ All six tests can be finished, but Disillusion takes the monk's sapphire instead
 
 **Missing / broken**
 
-- `[Script]` Test of Disillusion takes Nebulous Sapphire (20802, Sister of the Spire, 9%), which the wiki gives to the Monk Test of Fists. The enchanter's item is Black Nebulous Sapphire (20773, island 5 spirocs). It drops here, but no script takes it, so a player who brings it is refused. (degrades; [airplane/Enderbite.lua:22](<../../content/quests/airplane/Enderbite.lua#L22>), `items:20773`, `wiki:Black_Nebulous_Sapphire`, `wiki:Nebulous_Sapphire`, [airplane/Wu_the_Enlightened.lua:28](<../../content/quests/airplane/Wu_the_Enlightened.lua#L28>)) `airplane-b3c689`
-- `[Script]` Jolas keeps wrong items: his event_trade has no return_items. (degrades; [airplane/Enchanter_Jolas.lua:16](<../../content/quests/airplane/Enchanter_Jolas.lua#L16>)) `airplane-05eafe`
-- `[Script]` Lelulean asks for a 'Finely Woven Gold Cord'. No such item exists; she takes the Finely Woven Cloth Cord (20768), as on the wiki. (cosmetic; [airplane/Lelulean.lua:12](<../../content/quests/airplane/Lelulean.lua#L12>), `items:20768`) `airplane-871982`
-- `[Script]` 'Test' is checked before the test names, so 'test of illusion' only repeats the list. The single words work. (cosmetic; [airplane/Lelulean.lua:9](<../../content/quests/airplane/Lelulean.lua#L9>), [airplane/Enderbite.lua:9](<../../content/quests/airplane/Enderbite.lua#L9>)) `airplane-b8397f`
-- `[Script]` Enderbite offers to trade back an old item, but has no reply or hand-in for the Rod of Warding Winds (11688). That rod has no source here. She also still names it as the Incapacitation reward. (cosmetic; [airplane/Enderbite.lua:8](<../../content/quests/airplane/Enderbite.lua#L8>), [airplane/Enderbite.lua:16](<../../content/quests/airplane/Enderbite.lua#L16>), `items:11688`) `airplane-748e34`
-- `[Wiki Discrepancy]` Jolas respawns after 8 hours; the wiki says 3. (cosmetic; `spawn2:6609`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-46db7a`
+- `[Script]` ~~Test of Disillusion takes Nebulous Sapphire (20802, Sister of the Spire, 9%), which the wiki gives to the Monk Test of Fists. The enchanter's item is Black Nebulous Sapphire (20773, island 5 spirocs). It drops here, but no script takes it, so a player who brings it is refused.~~ **fixed** (degrades; [airplane/Enderbite.lua:22](<../../content/quests/airplane/Enderbite.lua#L22>), `items:20773`, `wiki:Black_Nebulous_Sapphire`, `wiki:Nebulous_Sapphire`, [airplane/Wu_the_Enlightened.lua:28](<../../content/quests/airplane/Wu_the_Enlightened.lua#L28>)) `airplane-b3c689`
+- `[Script]` ~~Jolas keeps wrong items: his event_trade has no return_items.~~ **fixed** (degrades; [airplane/Enchanter_Jolas.lua:16](<../../content/quests/airplane/Enchanter_Jolas.lua#L16>)) `airplane-05eafe`
+- `[Script]` ~~Lelulean asks for a 'Finely Woven Gold Cord'. No such item exists; she takes the Finely Woven Cloth Cord (20768), as on the wiki.~~ **fixed** (cosmetic; [airplane/Lelulean.lua:12](<../../content/quests/airplane/Lelulean.lua#L12>), `items:20768`) `airplane-871982`
+- `[Script]` ~~'Test' is checked before the test names, so 'test of illusion' only repeats the list. The single words work.~~ **fixed** (cosmetic; [airplane/Lelulean.lua:9](<../../content/quests/airplane/Lelulean.lua#L9>), [airplane/Enderbite.lua:9](<../../content/quests/airplane/Enderbite.lua#L9>)) `airplane-b8397f`
+- `[Script]` ~~Enderbite offers to trade back an old item, but has no reply or hand-in for the Rod of Warding Winds (11688). That rod has no source here. She also still names it as the Incapacitation reward.~~ **fixed** (cosmetic; [airplane/Enderbite.lua:8](<../../content/quests/airplane/Enderbite.lua#L8>), [airplane/Enderbite.lua:16](<../../content/quests/airplane/Enderbite.lua#L16>), `items:11688`) `airplane-748e34`
+- `[Wiki Discrepancy]` ~~Jolas respawns after 8 hours; the wiki says 3.~~ **fixed** (cosmetic; `spawn2:6609`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-46db7a`
 
 **Steps to full completion**
 
@@ -222,9 +222,9 @@ All six tests can be finished, but Disillusion takes the monk's sapphire instead
 
 ### Magician Plane of Sky Tests
 
-**Magician Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Magician Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All seven tests can be finished, but Shielding wants an item it doesn't ask for, Frederic offers a test only Roanis gives, and the Duennan Shielding Ring's click is dead.
+(Repaired; at the audit PARTIAL:) All seven tests can be finished, but Shielding wants an item it doesn't ask for, Frederic offers a test only Roanis gives, and the Duennan Shielding Ring's click is dead.
 
 `wiki:Magician_Plane_of_Sky_Tests`
 
@@ -239,13 +239,13 @@ All seven tests can be finished, but Shielding wants an item it doesn't ask for,
 
 **Missing / broken**
 
-- `[Script]` Test of Shielding: the script also wants a Hazy Opal (20872), which neither Frederic nor the wiki mentions. The three items he asks for come back without a reward. The opal is no-drop, belongs to the Test of Gesticulation and drops only from the Eye of Veeshan (12%, weekly spawn). (degrades; [airplane/Frederic_Calermin.lua:34](<../../content/quests/airplane/Frederic_Calermin.lua#L34>), [airplane/Frederic_Calermin.lua:16](<../../content/quests/airplane/Frederic_Calermin.lua#L16>), `wiki:Hazy_Opal`, `lootdrop_entries:88040/20872`) `airplane-e25817`
-- `[Script]` Frederic offers Gesticulation, where the wiki has it, but he neither answers the word nor takes the items. Only Roanis does, and Frinon is gone for 8 hours after summoning Frederic. (degrades; [airplane/Frederic_Calermin.lua:10](<../../content/quests/airplane/Frederic_Calermin.lua#L10>), [airplane/Roanis_Elindar.lua:42](<../../content/quests/airplane/Roanis_Elindar.lua#L42>), `wiki:Magician_Plane_of_Sky_Tests`, `spawn2:6610`) `airplane-de18eb`
-- `[Script]` Frinon keeps wrong items: his event_trade has no return_items. (degrades; [airplane/Magus_Frinon.lua:17](<../../content/quests/airplane/Magus_Frinon.lua#L17>)) `airplane-5aa655`
-- `[Items/Obtainability]` The click on the Duennan Shielding Ring (11687) does nothing: its spell 7254 doesn't exist. The wiki says Harmshield, spell 199. (degrades; `items:11687`, `spells_new:7254 absent`, `spells_new:199`, `wiki:Duennan_Shielding_Ring`) `airplane-9a05fa`
-- `[Wiki Discrepancy]` The wiki lists the focus effect Servant of Air on the Staff of Elemental Mastery: Air. It has none here, like every other item in this database, so this looks like a server-wide choice. (cosmetic; `items:11568`, `wiki:Staff_of_Elemental_Mastery:_Air`) `airplane-66da9b`
-- `[Wiki Discrepancy]` Efreeti Magi Staff (20870) drops only from Overseer of Air (about 4%). The wiki also has it on Noble Dojorn. (cosmetic; `lootdrop_entries:88020/20870`, `wiki:Efreeti_Magi_Staff`) `airplane-1541f2`
-- `[Wiki Discrepancy]` Frinon respawns after 8 hours; the wiki says 3. (cosmetic; `spawn2:6610`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-403feb`
+- `[Script]` ~~Test of Shielding: the script also wants a Hazy Opal (20872), which neither Frederic nor the wiki mentions. The three items he asks for come back without a reward. The opal is no-drop, belongs to the Test of Gesticulation and drops only from the Eye of Veeshan (12%, weekly spawn).~~ **fixed** (degrades; [airplane/Frederic_Calermin.lua:34](<../../content/quests/airplane/Frederic_Calermin.lua#L34>), [airplane/Frederic_Calermin.lua:16](<../../content/quests/airplane/Frederic_Calermin.lua#L16>), `wiki:Hazy_Opal`, `lootdrop_entries:88040/20872`) `airplane-e25817`
+- `[Script]` ~~Frederic offers Gesticulation, where the wiki has it, but he neither answers the word nor takes the items. Only Roanis does, and Frinon is gone for 8 hours after summoning Frederic.~~ **fixed** (degrades; [airplane/Frederic_Calermin.lua:10](<../../content/quests/airplane/Frederic_Calermin.lua#L10>), [airplane/Roanis_Elindar.lua:42](<../../content/quests/airplane/Roanis_Elindar.lua#L42>), `wiki:Magician_Plane_of_Sky_Tests`, `spawn2:6610`) `airplane-de18eb`
+- `[Script]` ~~Frinon keeps wrong items: his event_trade has no return_items.~~ **fixed** (degrades; [airplane/Magus_Frinon.lua:17](<../../content/quests/airplane/Magus_Frinon.lua#L17>)) `airplane-5aa655`
+- `[Items/Obtainability]` ~~The click on the Duennan Shielding Ring (11687) does nothing: its spell 7254 doesn't exist. The wiki says Harmshield, spell 199.~~ **fixed** (degrades; `items:11687`, `spells_new:7254 absent`, `spells_new:199`, `wiki:Duennan_Shielding_Ring`) `airplane-9a05fa`
+- `[Wiki Discrepancy]` ~~The wiki lists the focus effect Servant of Air on the Staff of Elemental Mastery: Air. It has none here, like every other item in this database, so this looks like a server-wide choice.~~ **fixed** (cosmetic; `items:11568`, `wiki:Staff_of_Elemental_Mastery:_Air`) `airplane-66da9b`
+- `[Wiki Discrepancy]` ~~Efreeti Magi Staff (20870) drops only from Overseer of Air (about 4%). The wiki also has it on Noble Dojorn.~~ **fixed** (cosmetic; `lootdrop_entries:88020/20870`, `wiki:Efreeti_Magi_Staff`) `airplane-1541f2`
+- `[Wiki Discrepancy]` ~~Frinon respawns after 8 hours; the wiki says 3.~~ **fixed** (cosmetic; `spawn2:6610`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-403feb`
 
 **Steps to full completion**
 
@@ -284,9 +284,9 @@ All seven tests can be finished, but Shielding wants an item it doesn't ask for,
 
 ### Monk Plane of Sky Tests
 
-**Monk Plane of Sky Tests** | **BROKEN** | **HIGH** | Classic
+**Monk Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because two items have no source, and Tranquility needs an item nobody mentions.
+(Repaired; at the audit BROKEN:) Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because two items have no source, and Tranquility needs an item nobody mentions.
 
 `wiki:Monk_Plane_of_Sky_Tests`
 
@@ -301,14 +301,14 @@ Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because t
 
 **Missing / broken**
 
-- `[Script]` Test of Tranquility also needs a White Spiroc Feather (20960), an item of the Fists test. Wu never asks for it and the wiki has only three items; without it they are handed back. (degrades; [airplane/Wu_the_Enlightened.lua:34](<../../content/quests/airplane/Wu_the_Enlightened.lua#L34>), `wiki:Monk_Plane_of_Sky_Tests`) `airplane-b862c5`
-- `[Script]` For the Test of Tranquility Wu asks for a Glowing Diamond, which he doesn't take (it is for other classes' tests). He takes the Tear of Quellious (20805), which he never names. (degrades; [airplane/Wu_the_Enlightened.lua:14](<../../content/quests/airplane/Wu_the_Enlightened.lua#L14>), [airplane/Wu_the_Enlightened.lua:34](<../../content/quests/airplane/Wu_the_Enlightened.lua#L34>), `items:20829`, `items:20805`) `airplane-8bdcb8`
-- `[Script]` Holwin keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Holwin.lua:15](<../../content/quests/airplane/Holwin.lua#L15>)) `airplane-430781`
-- `[Script]` Wu asks for an 'Emerald Amethyst'; the item is the Ethereal Amethyst (20801). (cosmetic; [airplane/Wu_the_Enlightened.lua:12](<../../content/quests/airplane/Wu_the_Enlightened.lua#L12>), `items:20801`) `airplane-7569ff`
-- `[Script]` Holwin checks the word 'test' before the names, so the wiki's 'I wish to be tested by ton po' only repeats the choice. The bare name works. (cosmetic; [airplane/Holwin.lua:4](<../../content/quests/airplane/Holwin.lua#L4>)) `airplane-b5c4ce`
-- `[Items/Obtainability]` Test of Tears: the Silken Wrap (20800) has no source, so Ton Po's Shoulder Wraps (1283) can't be earned. The wiki has it on Bazzt Zzzt, whose loot table 87618 lacks it. (blocks; `items:20800`, `loottable:87618`, [airplane/Wu_the_Enlightened.lua:22](<../../content/quests/airplane/Wu_the_Enlightened.lua#L22>), `wiki:Silken_Wrap`) `airplane-e9c568`
-- `[Items/Obtainability]` Test of Fists: the Brass Knuckles (20803) have no source, so Wu's Tranquil Fist (11690) and its upgrade Wu's Fist of Mastery (27715) can't be earned. The wiki has them on Noble Dojorn, the Overseer of Air and the Hand of Veeshan. (blocks; `items:20803`, `loottable:776`, `loottable:1088`, `loottable:774`, [airplane/Wu_the_Enlightened.lua:28](<../../content/quests/airplane/Wu_the_Enlightened.lua#L28>), `wiki:Brass_Knuckles`) `airplane-c553ba`
-- `[Wiki Discrepancy]` The wiki's and Wu's 'Writ of Quellious' is item 20804, named Decree of Quellious here. The wiki's old-quest page gives both names. (cosmetic; `items:20804`, [airplane/Wu_the_Enlightened.lua:14](<../../content/quests/airplane/Wu_the_Enlightened.lua#L14>), `wiki:Plane_of_Sky_Quests_(Old)`) `airplane-73c29b`
+- `[Script]` ~~Test of Tranquility also needs a White Spiroc Feather (20960), an item of the Fists test. Wu never asks for it and the wiki has only three items; without it they are handed back.~~ **fixed** (degrades; [airplane/Wu_the_Enlightened.lua:34](<../../content/quests/airplane/Wu_the_Enlightened.lua#L34>), `wiki:Monk_Plane_of_Sky_Tests`) `airplane-b862c5`
+- `[Script]` ~~For the Test of Tranquility Wu asks for a Glowing Diamond, which he doesn't take (it is for other classes' tests). He takes the Tear of Quellious (20805), which he never names.~~ **fixed** (degrades; [airplane/Wu_the_Enlightened.lua:14](<../../content/quests/airplane/Wu_the_Enlightened.lua#L14>), [airplane/Wu_the_Enlightened.lua:34](<../../content/quests/airplane/Wu_the_Enlightened.lua#L34>), `items:20829`, `items:20805`) `airplane-8bdcb8`
+- `[Script]` ~~Holwin keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Holwin.lua:15](<../../content/quests/airplane/Holwin.lua#L15>)) `airplane-430781`
+- `[Script]` ~~Wu asks for an 'Emerald Amethyst'; the item is the Ethereal Amethyst (20801).~~ **fixed** (cosmetic; [airplane/Wu_the_Enlightened.lua:12](<../../content/quests/airplane/Wu_the_Enlightened.lua#L12>), `items:20801`) `airplane-7569ff`
+- `[Script]` ~~Holwin checks the word 'test' before the names, so the wiki's 'I wish to be tested by ton po' only repeats the choice. The bare name works.~~ **fixed** (cosmetic; [airplane/Holwin.lua:4](<../../content/quests/airplane/Holwin.lua#L4>)) `airplane-b5c4ce`
+- `[Items/Obtainability]` ~~Test of Tears: the Silken Wrap (20800) has no source, so Ton Po's Shoulder Wraps (1283) can't be earned. The wiki has it on Bazzt Zzzt, whose loot table 87618 lacks it.~~ **fixed** (blocks; `items:20800`, `loottable:87618`, [airplane/Wu_the_Enlightened.lua:22](<../../content/quests/airplane/Wu_the_Enlightened.lua#L22>), `wiki:Silken_Wrap`) `airplane-e9c568`
+- `[Items/Obtainability]` ~~Test of Fists: the Brass Knuckles (20803) have no source, so Wu's Tranquil Fist (11690) and its upgrade Wu's Fist of Mastery (27715) can't be earned. The wiki has them on Noble Dojorn, the Overseer of Air and the Hand of Veeshan.~~ **fixed** (blocks; `items:20803`, `loottable:776`, `loottable:1088`, `loottable:774`, [airplane/Wu_the_Enlightened.lua:28](<../../content/quests/airplane/Wu_the_Enlightened.lua#L28>), `wiki:Brass_Knuckles`) `airplane-c553ba`
+- `[Wiki Discrepancy]` ~~The wiki's and Wu's 'Writ of Quellious' is item 20804, named Decree of Quellious here. The wiki's old-quest page gives both names.~~ **fixed** (cosmetic; `items:20804`, [airplane/Wu_the_Enlightened.lua:14](<../../content/quests/airplane/Wu_the_Enlightened.lua#L14>), `wiki:Plane_of_Sky_Quests_(Old)`) `airplane-73c29b`
 
 **Steps to full completion**
 
@@ -345,9 +345,9 @@ Ton Po's three tests work; Wu's tests of Tears and Fists can't be done because t
 
 ### Necromancer Plane of Sky Tests
 
-**Necromancer Plane of Sky Tests** | **BROKEN** | **HIGH** | Classic
+**Necromancer Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has no source, and Finger refuses the three items it asks for.
+(Repaired; at the audit BROKEN:) Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has no source, and Finger refuses the three items it asks for.
 
 `wiki:Necromancer_Plane_of_Sky_Tests`
 
@@ -364,13 +364,13 @@ Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has n
 
 **Missing / broken**
 
-- `[Script]` Test of Finger: the script also wants an Efreeti Great Staff (20792), which neither Dugaas nor the wiki mentions. The three items he asks for come back without a reward. The staff belongs to the Test of Hands and drops only from the Eye of Veeshan (11%, weekly spawn). (degrades; [airplane/Dugaas_Helpyre.lua:32](<../../content/quests/airplane/Dugaas_Helpyre.lua#L32>), [airplane/Dugaas_Helpyre.lua:14](<../../content/quests/airplane/Dugaas_Helpyre.lua#L14>), `lootdrop_entries:88040/20792`) `airplane-e8f5c9`
-- `[Script]` Drakis keeps wrong items: his event_trade has no return_items. (degrades; [airplane/Drakis_Bloodcaster.lua:16](<../../content/quests/airplane/Drakis_Bloodcaster.lua#L16>)) `airplane-e90d08`
-- `[Script]` Jzil answers only to 'test of power', not to 'power' alone, while 'flight' and 'mind' work alone. (cosmetic; [airplane/Jzil_GSix.lua:13](<../../content/quests/airplane/Jzil_GSix.lua#L13>)) `airplane-79764a`
-- `[Script]` Both testers offer to trade old rewards, but have no reply and no hand-in for it. The old rewards (2709, 14561) have no source here, so nothing is lost. (cosmetic; [airplane/Jzil_GSix.lua:10](<../../content/quests/airplane/Jzil_GSix.lua#L10>), [airplane/Dugaas_Helpyre.lua:8](<../../content/quests/airplane/Dugaas_Helpyre.lua#L8>), `items:2709`, `items:14561`) `airplane-9c8f13`
-- `[Items/Obtainability]` Test of Mind: Fine Cloth Raiment (20785) has no drop, merchant, recipe or script. The wiki has it on The Spiroc Lord, whose loot table 768 lacks it, so Bloodsoaked Raiment can't be earned. (blocks; [airplane/Jzil_GSix.lua:36](<../../content/quests/airplane/Jzil_GSix.lua#L36>), `items:20785`, `lootdrop_entries:88063/20785 absent`, `wiki:Fine_Cloth_Raiment`) `airplane-4907c0`
-- `[Wiki Discrepancy]` Dugaas asks for a 'Nebulous Ring'. The wiki has the same text and says the item is the Nebulous Ruby, which the script takes. (cosmetic; [airplane/Dugaas_Helpyre.lua:14](<../../content/quests/airplane/Dugaas_Helpyre.lua#L14>), `wiki:Nebulous_Ruby`) `airplane-41e6c6`
-- `[Wiki Discrepancy]` Drakis respawns after 8 hours; the wiki says 3. He also answers every class, not only necromancers. (cosmetic; `spawn2:6613`, `wiki:Necromancer_Plane_of_Sky_Tests`) `airplane-6895fe`
+- `[Script]` ~~Test of Finger: the script also wants an Efreeti Great Staff (20792), which neither Dugaas nor the wiki mentions. The three items he asks for come back without a reward. The staff belongs to the Test of Hands and drops only from the Eye of Veeshan (11%, weekly spawn).~~ **fixed** (degrades; [airplane/Dugaas_Helpyre.lua:32](<../../content/quests/airplane/Dugaas_Helpyre.lua#L32>), [airplane/Dugaas_Helpyre.lua:14](<../../content/quests/airplane/Dugaas_Helpyre.lua#L14>), `lootdrop_entries:88040/20792`) `airplane-e8f5c9`
+- `[Script]` ~~Drakis keeps wrong items: his event_trade has no return_items.~~ **fixed** (degrades; [airplane/Drakis_Bloodcaster.lua:16](<../../content/quests/airplane/Drakis_Bloodcaster.lua#L16>)) `airplane-e90d08`
+- `[Script]` ~~Jzil answers only to 'test of power', not to 'power' alone, while 'flight' and 'mind' work alone.~~ **fixed** (cosmetic; [airplane/Jzil_GSix.lua:13](<../../content/quests/airplane/Jzil_GSix.lua#L13>)) `airplane-79764a`
+- `[Script]` ~~Both testers offer to trade old rewards, but have no reply and no hand-in for it. The old rewards (2709, 14561) have no source here, so nothing is lost.~~ **fixed** (cosmetic; [airplane/Jzil_GSix.lua:10](<../../content/quests/airplane/Jzil_GSix.lua#L10>), [airplane/Dugaas_Helpyre.lua:8](<../../content/quests/airplane/Dugaas_Helpyre.lua#L8>), `items:2709`, `items:14561`) `airplane-9c8f13`
+- `[Items/Obtainability]` ~~Test of Mind: Fine Cloth Raiment (20785) has no drop, merchant, recipe or script. The wiki has it on The Spiroc Lord, whose loot table 768 lacks it, so Bloodsoaked Raiment can't be earned.~~ **fixed** (blocks; [airplane/Jzil_GSix.lua:36](<../../content/quests/airplane/Jzil_GSix.lua#L36>), `items:20785`, `lootdrop_entries:88063/20785 absent`, `wiki:Fine_Cloth_Raiment`) `airplane-4907c0`
+- `[Wiki Discrepancy]` ~~Dugaas asks for a 'Nebulous Ring'. The wiki has the same text and says the item is the Nebulous Ruby, which the script takes.~~ **fixed** (cosmetic; [airplane/Dugaas_Helpyre.lua:14](<../../content/quests/airplane/Dugaas_Helpyre.lua#L14>), `wiki:Nebulous_Ruby`) `airplane-41e6c6`
+- `[Wiki Discrepancy]` ~~Drakis respawns after 8 hours; the wiki says 3. He also answers every class, not only necromancers.~~ **fixed** (cosmetic; `spawn2:6613`, `wiki:Necromancer_Plane_of_Sky_Tests`) `airplane-6895fe`
 
 **Steps to full completion**
 
@@ -395,9 +395,9 @@ Four of six tests work. Mind can't be finished, because Fine Cloth Raiment has n
 
 ### Paladin Plane of Sky Tests
 
-**Paladin Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Paladin Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All four tests can be finished, but Sacrifice and Love also need a Large Sky Diamond that nobody mentions.
+(Repaired; at the audit PARTIAL:) All four tests can be finished, but Sacrifice and Love also need a Large Sky Diamond that nobody mentions.
 
 `wiki:Paladin_Plane_of_Sky_Tests`
 
@@ -412,11 +412,11 @@ All four tests can be finished, but Sacrifice and Love also need a Large Sky Dia
 
 **Missing / broken**
 
-- `[Script]` Tests of Sacrifice and Love: the script needs a Large Sky Diamond 20727 (Eye of Veeshan, an item of the Compassion test) as a fourth item. Neither Gregori nor the wiki asks for it, so the three named items alone are given back. (degrades; [airplane/Gregori_Lightbringer.lua:32](<../../content/quests/airplane/Gregori_Lightbringer.lua#L32>), [airplane/Gregori_Lightbringer.lua:38](<../../content/quests/airplane/Gregori_Lightbringer.lua#L38>), [airplane/Gregori_Lightbringer.lua:16](<../../content/quests/airplane/Gregori_Lightbringer.lua#L16>), [airplane/Gregori_Lightbringer.lua:18](<../../content/quests/airplane/Gregori_Lightbringer.lua#L18>), `items:20727`, `wiki:Paladin_Plane_of_Sky_Tests`) `airplane-d7e65e`
-- `[Script]` Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-92a9e2`
-- `[Script]` Gregori checks the word 'test' before the test names, so 'test of love' only repeats the choice. The bare words work. (cosmetic; [airplane/Gregori_Lightbringer.lua:11](<../../content/quests/airplane/Gregori_Lightbringer.lua#L11>)) `airplane-2728b2`
-- `[Server C++ / Client]` The procs of Zephyrwind and Thelvorn (6845) and Truvinan (6846) are above the client's last spell id 2010, so it shows no effect. Spells 115 and 117 have the same names and the same damage and resist values. (cosmetic; `items:11681`, `items:27709`, `items:11682`, `spells_new:6845`, `spells_new:115`, `spells_new:6846`, `spells_new:117`) `airplane-7040a1`
-- `[Wiki Discrepancy]` Aldryn, Blade of the Ocean is usable by seven races here; the wiki has Human and Erudite only. (cosmetic; `items:27708`, `wiki:Aldryn,_Blade_of_the_Ocean`) `airplane-6ffeef`
+- `[Script]` ~~Tests of Sacrifice and Love: the script needs a Large Sky Diamond 20727 (Eye of Veeshan, an item of the Compassion test) as a fourth item. Neither Gregori nor the wiki asks for it, so the three named items alone are given back.~~ **fixed** (degrades; [airplane/Gregori_Lightbringer.lua:32](<../../content/quests/airplane/Gregori_Lightbringer.lua#L32>), [airplane/Gregori_Lightbringer.lua:38](<../../content/quests/airplane/Gregori_Lightbringer.lua#L38>), [airplane/Gregori_Lightbringer.lua:16](<../../content/quests/airplane/Gregori_Lightbringer.lua#L16>), [airplane/Gregori_Lightbringer.lua:18](<../../content/quests/airplane/Gregori_Lightbringer.lua#L18>), `items:20727`, `wiki:Paladin_Plane_of_Sky_Tests`) `airplane-d7e65e`
+- `[Script]` ~~Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-92a9e2`
+- `[Script]` ~~Gregori checks the word 'test' before the test names, so 'test of love' only repeats the choice. The bare words work.~~ **fixed** (cosmetic; [airplane/Gregori_Lightbringer.lua:11](<../../content/quests/airplane/Gregori_Lightbringer.lua#L11>)) `airplane-2728b2`
+- `[Server C++ / Client]` ~~The procs of Zephyrwind and Thelvorn (6845) and Truvinan (6846) are above the client's last spell id 2010, so it shows no effect. Spells 115 and 117 have the same names and the same damage and resist values.~~ **fixed** (cosmetic; `items:11681`, `items:27709`, `items:11682`, `spells_new:6845`, `spells_new:115`, `spells_new:6846`, `spells_new:117`) `airplane-7040a1`
+- `[Wiki Discrepancy]` ~~Aldryn, Blade of the Ocean is usable by seven races here; the wiki has Human and Erudite only.~~ **fixed** (cosmetic; `items:27708`, `wiki:Aldryn,_Blade_of_the_Ocean`) `airplane-6ffeef`
 
 **Steps to full completion**
 
@@ -474,9 +474,9 @@ All eight keys can be earned from Sirran, every boss that brings him can be spaw
 
 ### Ranger Plane of Sky Tests
 
-**Ranger Plane of Sky Tests** | **BROKEN** | **HIGH** | Classic
+**Ranger Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Five of the six tests work; the Test of the Earth can't be done because the Spiroc Earth totem has no source.
+(Repaired; at the audit BROKEN:) Five of the six tests work; the Test of the Earth can't be done because the Spiroc Earth totem has no source.
 
 `wiki:Ranger_Plane_of_Sky_Tests`
 
@@ -492,10 +492,10 @@ Five of the six tests work; the Test of the Earth can't be done because the Spir
 
 **Missing / broken**
 
-- `[Script]` The Ranger Spirit keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Ranger_Spirit.lua:15](<../../content/quests/airplane/Ranger_Spirit.lua#L15>)) `airplane-b06fd0`
-- `[Script]` Relinin and Gordon offer a trade but have no reply or hand-in for it. The old items they want on the wiki (Spiroc Healer's Cloak 2715, Yannikil 11697) have no source here, and the tests give the new versions directly. (cosmetic; [airplane/Relinin_Skyrunner.lua:8](<../../content/quests/airplane/Relinin_Skyrunner.lua#L8>), [airplane/Gordon_Treecaller.lua:8](<../../content/quests/airplane/Gordon_Treecaller.lua#L8>), `items:2715`, `items:11697`) `airplane-af668c`
-- `[Script]` Gordon asks for a 'circlet of thorns'; the item is the Circlet of Brambles (20860). (cosmetic; [airplane/Gordon_Treecaller.lua:12](<../../content/quests/airplane/Gordon_Treecaller.lua#L12>), `items:20860`, `wiki:Ranger_Plane_of_Sky_Tests`) `airplane-44761a`
-- `[Items/Obtainability]` Test of the Earth: the Spiroc Earth totem (20855) has no source of any kind, so Earthshaker's Mantle (2714) can't be earned. The wiki has it on The Spiroc Lord, whose loot table 768 lacks it. (blocks; `items:20855`, `loottable:768`, [airplane/Relinin_Skyrunner.lua:32](<../../content/quests/airplane/Relinin_Skyrunner.lua#L32>), `wiki:Spiroc_Earth_Totem`) `airplane-174d49`
+- `[Script]` ~~The Ranger Spirit keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Ranger_Spirit.lua:15](<../../content/quests/airplane/Ranger_Spirit.lua#L15>)) `airplane-b06fd0`
+- `[Script]` ~~Relinin and Gordon offer a trade but have no reply or hand-in for it. The old items they want on the wiki (Spiroc Healer's Cloak 2715, Yannikil 11697) have no source here, and the tests give the new versions directly.~~ **fixed** (cosmetic; [airplane/Relinin_Skyrunner.lua:8](<../../content/quests/airplane/Relinin_Skyrunner.lua#L8>), [airplane/Gordon_Treecaller.lua:8](<../../content/quests/airplane/Gordon_Treecaller.lua#L8>), `items:2715`, `items:11697`) `airplane-af668c`
+- `[Script]` ~~Gordon asks for a 'circlet of thorns'; the item is the Circlet of Brambles (20860).~~ **fixed** (cosmetic; [airplane/Gordon_Treecaller.lua:12](<../../content/quests/airplane/Gordon_Treecaller.lua#L12>), `items:20860`, `wiki:Ranger_Plane_of_Sky_Tests`) `airplane-44761a`
+- `[Items/Obtainability]` ~~Test of the Earth: the Spiroc Earth totem (20855) has no source of any kind, so Earthshaker's Mantle (2714) can't be earned. The wiki has it on The Spiroc Lord, whose loot table 768 lacks it.~~ **fixed** (blocks; `items:20855`, `loottable:768`, [airplane/Relinin_Skyrunner.lua:32](<../../content/quests/airplane/Relinin_Skyrunner.lua#L32>), `wiki:Spiroc_Earth_Totem`) `airplane-174d49`
 
 **Steps to full completion**
 
@@ -520,9 +520,9 @@ Five of the six tests work; the Test of the Earth can't be done because the Spir
 
 ### Rogue Plane of Sky Tests
 
-**Rogue Plane of Sky Tests** | **BROKEN** | **HIGH** | Classic
+**Rogue Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions.
+(Repaired; at the audit BROKEN:) Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions.
 
 `wiki:Rogue_Plane_of_Sky_Tests`
 
@@ -538,13 +538,13 @@ Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine 
 
 **Missing / broken**
 
-- `[Script]` Test of Stealth and Test of Cunning: the script also requires a Bloodsky Sapphire (20996), which Rayne's text and the wiki don't list (it belongs to Deception only). Handing in the three named items only gives them back. With the sapphire added, Cunning can be finished. (degrades; [airplane/Rayne.lua:30](<../../content/quests/airplane/Rayne.lua#L30>), [airplane/Rayne.lua:36](<../../content/quests/airplane/Rayne.lua#L36>), [airplane/Rayne.lua:14](<../../content/quests/airplane/Rayne.lua#L14>), [airplane/Rayne.lua:16](<../../content/quests/airplane/Rayne.lua#L16>), `wiki:Rogue_Plane_of_Sky_Tests`) `airplane-39808a`
-- `[Script]` Thalik keeps any wrong item or coin: no return_items in event_trade. (degrades; [airplane/Thalik_Silenthand.lua:15](<../../content/quests/airplane/Thalik_Silenthand.lua#L15>)) `airplane-134862`
-- `[Script]` 'test' is checked before the test names, so 'test of deception' or 'test of thievery' only repeats the question; the single word (deception, thievery) works. (cosmetic; [airplane/Rayne.lua:9](<../../content/quests/airplane/Rayne.lua#L9>), [airplane/Kendrick_the_Great.lua:9](<../../content/quests/airplane/Kendrick_the_Great.lua#L9>)) `airplane-9f062f`
-- `[Script]` Rayne offers to upgrade the Bracer of Protection, but no hand-in takes item 2701. The wiki has the same text and names no upgraded bracer. (cosmetic; [airplane/Rayne.lua:18](<../../content/quests/airplane/Rayne.lua#L18>), `items:2701`) `airplane-d249a7`
-- `[Items/Obtainability]` Test of Stealth: Fine Wool Cloak (20991) has no drop, vendor or script source. The wiki has it as a rare drop of Bazzt Zzzt, whose loot table 87618 lacks it. (blocks; `items:20991`, `npc_types:71072`, `loottable_entries:87618/88006`, `wiki:Bazzt_Zzzt`) `airplane-f97e70`
-- `[Wiki Discrepancy]` Cunning and Deception give the old rewards (Transparent Mask, Ebonsting), which Rayne then trades for Crystal Mask and Thornstinger; the wiki gives the new ones directly. (cosmetic; [airplane/Rayne.lua:25](<../../content/quests/airplane/Rayne.lua#L25>), [airplane/Rayne.lua:37](<../../content/quests/airplane/Rayne.lua#L37>), [airplane/Rayne.lua:42](<../../content/quests/airplane/Rayne.lua#L42>), [airplane/Rayne.lua:46](<../../content/quests/airplane/Rayne.lua#L46>)) `airplane-6aed4e`
-- `[Wiki Discrepancy]` Thalik leaves for 8 hours after each summoning (respawn 28800 s); the wiki says quest NPCs return after 3 hours. (cosmetic; `spawn2:6611`, [airplane/Thalik_Silenthand.lua:20](<../../content/quests/airplane/Thalik_Silenthand.lua#L20>), `wiki:Plane_of_Sky_Quests_(Old)`) `airplane-944672`
+- `[Script]` ~~Test of Stealth and Test of Cunning: the script also requires a Bloodsky Sapphire (20996), which Rayne's text and the wiki don't list (it belongs to Deception only). Handing in the three named items only gives them back. With the sapphire added, Cunning can be finished.~~ **fixed** (degrades; [airplane/Rayne.lua:30](<../../content/quests/airplane/Rayne.lua#L30>), [airplane/Rayne.lua:36](<../../content/quests/airplane/Rayne.lua#L36>), [airplane/Rayne.lua:14](<../../content/quests/airplane/Rayne.lua#L14>), [airplane/Rayne.lua:16](<../../content/quests/airplane/Rayne.lua#L16>), `wiki:Rogue_Plane_of_Sky_Tests`) `airplane-39808a`
+- `[Script]` ~~Thalik keeps any wrong item or coin: no return_items in event_trade.~~ **fixed** (degrades; [airplane/Thalik_Silenthand.lua:15](<../../content/quests/airplane/Thalik_Silenthand.lua#L15>)) `airplane-134862`
+- `[Script]` ~~'test' is checked before the test names, so 'test of deception' or 'test of thievery' only repeats the question; the single word (deception, thievery) works.~~ **fixed** (cosmetic; [airplane/Rayne.lua:9](<../../content/quests/airplane/Rayne.lua#L9>), [airplane/Kendrick_the_Great.lua:9](<../../content/quests/airplane/Kendrick_the_Great.lua#L9>)) `airplane-9f062f`
+- `[Script]` ~~Rayne offers to upgrade the Bracer of Protection, but no hand-in takes item 2701. The wiki has the same text and names no upgraded bracer.~~ **fixed** (cosmetic; [airplane/Rayne.lua:18](<../../content/quests/airplane/Rayne.lua#L18>), `items:2701`) `airplane-d249a7`
+- `[Items/Obtainability]` ~~Test of Stealth: Fine Wool Cloak (20991) has no drop, vendor or script source. The wiki has it as a rare drop of Bazzt Zzzt, whose loot table 87618 lacks it.~~ **fixed** (blocks; `items:20991`, `npc_types:71072`, `loottable_entries:87618/88006`, `wiki:Bazzt_Zzzt`) `airplane-f97e70`
+- `[Wiki Discrepancy]` ~~Cunning and Deception give the old rewards (Transparent Mask, Ebonsting), which Rayne then trades for Crystal Mask and Thornstinger; the wiki gives the new ones directly.~~ **fixed** (cosmetic; [airplane/Rayne.lua:25](<../../content/quests/airplane/Rayne.lua#L25>), [airplane/Rayne.lua:37](<../../content/quests/airplane/Rayne.lua#L37>), [airplane/Rayne.lua:42](<../../content/quests/airplane/Rayne.lua#L42>), [airplane/Rayne.lua:46](<../../content/quests/airplane/Rayne.lua#L46>)) `airplane-6aed4e`
+- `[Wiki Discrepancy]` ~~Thalik leaves for 8 hours after each summoning (respawn 28800 s); the wiki says quest NPCs return after 3 hours.~~ **fixed** (cosmetic; `spawn2:6611`, [airplane/Thalik_Silenthand.lua:20](<../../content/quests/airplane/Thalik_Silenthand.lua#L20>), `wiki:Plane_of_Sky_Quests_(Old)`) `airplane-944672`
 
 **Steps to full completion**
 
@@ -575,9 +575,9 @@ Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine 
 
 ### Shadow Knight Plane of Sky Tests
 
-**Shadow Knight Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Shadow Knight Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps wrong items.
+(Repaired; at the audit PARTIAL:) All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps wrong items.
 
 `wiki:Shadow_Knight_Plane_of_Sky_Tests`
 
@@ -593,10 +593,10 @@ All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps w
 
 **Missing / broken**
 
-- `[Script]` Sarkis Ebonblade keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Sarkis_Ebonblade.lua:15](<../../content/quests/airplane/Sarkis_Ebonblade.lua#L15>)) `airplane-8d1f9d`
-- `[Script]` The word 'test' is checked before the names, so 'I wish to be tested by Tynicon' or 'test of necropotence' only repeats the list. The bare name works. (cosmetic; [airplane/Sarkis_Ebonblade.lua:4](<../../content/quests/airplane/Sarkis_Ebonblade.lua#L4>), [airplane/Tynicon_DLin.lua:9](<../../content/quests/airplane/Tynicon_DLin.lua#L9>)) `airplane-b76868`
-- `[Script]` Tynicon lists the test as 'Disempowement', but only the correct spelling 'disempowerment' gets a reply. (cosmetic; [airplane/Tynicon_DLin.lua:10](<../../content/quests/airplane/Tynicon_DLin.lua#L10>), [airplane/Tynicon_DLin.lua:11](<../../content/quests/airplane/Tynicon_DLin.lua#L11>)) `airplane-718883`
-- `[Wiki Discrepancy]` Bash, Smash and Necropotence give the older reward first (14554, 14553, 11679), which is then traded for the version the wiki shows as the reward. (cosmetic; [airplane/Gragrot.lua:25](<../../content/quests/airplane/Gragrot.lua#L25>), [airplane/Gragrot.lua:31](<../../content/quests/airplane/Gragrot.lua#L31>), [airplane/Tynicon_DLin.lua:45](<../../content/quests/airplane/Tynicon_DLin.lua#L45>), `wiki:Shadow_Knight_Plane_of_Sky_Tests`) `airplane-82ddd3`
+- `[Script]` ~~Sarkis Ebonblade keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Sarkis_Ebonblade.lua:15](<../../content/quests/airplane/Sarkis_Ebonblade.lua#L15>)) `airplane-8d1f9d`
+- `[Script]` ~~The word 'test' is checked before the names, so 'I wish to be tested by Tynicon' or 'test of necropotence' only repeats the list. The bare name works.~~ **fixed** (cosmetic; [airplane/Sarkis_Ebonblade.lua:4](<../../content/quests/airplane/Sarkis_Ebonblade.lua#L4>), [airplane/Tynicon_DLin.lua:9](<../../content/quests/airplane/Tynicon_DLin.lua#L9>)) `airplane-b76868`
+- `[Script]` ~~Tynicon lists the test as 'Disempowement', but only the correct spelling 'disempowerment' gets a reply.~~ **fixed** (cosmetic; [airplane/Tynicon_DLin.lua:10](<../../content/quests/airplane/Tynicon_DLin.lua#L10>), [airplane/Tynicon_DLin.lua:11](<../../content/quests/airplane/Tynicon_DLin.lua#L11>)) `airplane-718883`
+- `[Wiki Discrepancy]` ~~Bash, Smash and Necropotence give the older reward first (14554, 14553, 11679), which is then traded for the version the wiki shows as the reward.~~ **fixed** (cosmetic; [airplane/Gragrot.lua:25](<../../content/quests/airplane/Gragrot.lua#L25>), [airplane/Gragrot.lua:31](<../../content/quests/airplane/Gragrot.lua#L31>), [airplane/Tynicon_DLin.lua:45](<../../content/quests/airplane/Tynicon_DLin.lua#L45>), `wiki:Shadow_Knight_Plane_of_Sky_Tests`) `airplane-82ddd3`
 
 **Steps to full completion**
 
@@ -609,9 +609,9 @@ All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps w
 
 ### Shaman Plane of Sky Tests
 
-**Shaman Plane of Sky Tests** | **BROKEN** | **HIGH** | Classic
+**Shaman Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can't, because one item of each has no source.
+(Repaired; at the audit BROKEN:) Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can't, because one item of each has no source.
 
 `wiki:Shaman_Plane_of_Sky_Tests`
 
@@ -626,14 +626,14 @@ Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can'
 
 **Missing / broken**
 
-- `[Script]` Test of Snake also needs Wooden Bands (20841), an item of the Shrink test. Ooga never asks for them and the wiki has only three items. (degrades; [airplane/Ooga.lua:27](<../../content/quests/airplane/Ooga.lua#L27>), [airplane/Ooga.lua:12](<../../content/quests/airplane/Ooga.lua#L12>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-284f4b`
-- `[Script]` Test of Sight also needs a Ceremonial Belt (20838), which Gina never asks for. With only the three items she names (phosphoric globe, sphinx hide, light damask mantle) they are handed back. The belt belongs to the Test of Health. (degrades; [airplane/Gina_McStargan.lua:34](<../../content/quests/airplane/Gina_McStargan.lua#L34>), [airplane/Gina_McStargan.lua:14](<../../content/quests/airplane/Gina_McStargan.lua#L14>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-989be6`
-- `[Script]` Ooga offers the test of 'witch doktor', but only 'witch doctor' gets a reply, so a player who repeats his words never hears which items he wants. (degrades; [airplane/Ooga.lua:8](<../../content/quests/airplane/Ooga.lua#L8>), [airplane/Ooga.lua:13](<../../content/quests/airplane/Ooga.lua#L13>)) `airplane-673d81`
-- `[Script]` Medicine Man Veetra keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Medicine_Man_Veetra.lua:15](<../../content/quests/airplane/Medicine_Man_Veetra.lua#L15>)) `airplane-2eda2b`
-- `[Script]` Gina offers to trade the Elder Shaman's Ceremonial Bracelet (2713) and the Sphinx-Hide Mantle (2712), but only the Drake Fang Amulet trade exists. Neither item has a source here and the tests give the new versions directly, so nobody can miss it. (cosmetic; [airplane/Gina_McStargan.lua:16](<../../content/quests/airplane/Gina_McStargan.lua#L16>), [airplane/Gina_McStargan.lua:40](<../../content/quests/airplane/Gina_McStargan.lua#L40>), `items:2713`, `items:2712`) `airplane-c0d61a`
-- `[Script]` Ooga says he trades too, but has no reply or hand-in for it. The old items he wants on the wiki (such as Crimson Ring of Desinence 11695) have no source here and the tests give the new versions. (cosmetic; [airplane/Ooga.lua:8](<../../content/quests/airplane/Ooga.lua#L8>), `items:11695`) `airplane-bd5056`
-- `[Items/Obtainability]` Test of Snake: the Spiritualist's Ring (20844) has no source, so the Vermilion Sky Ring (27730) can't be earned. The wiki has it on the Sister of the Spire, whose loot table 6679 lacks it. (blocks; `items:20844`, `loottable:6679`, [airplane/Ooga.lua:27](<../../content/quests/airplane/Ooga.lua#L27>), `wiki:Spiritualist's_Ring`) `airplane-137c13`
-- `[Items/Obtainability]` Test of the Witch Doctor: the Symbol of Veeshan (20847) has no source, so Garduk (11694) can't be earned. The wiki has it on the Eye of Veeshan, whose loot table 6673 lacks it. (blocks; `items:20847`, `loottable:6673`, [airplane/Ooga.lua:34](<../../content/quests/airplane/Ooga.lua#L34>), `wiki:Symbol_of_Veeshan`) `airplane-d79c75`
+- `[Script]` ~~Test of Snake also needs Wooden Bands (20841), an item of the Shrink test. Ooga never asks for them and the wiki has only three items.~~ **fixed** (degrades; [airplane/Ooga.lua:27](<../../content/quests/airplane/Ooga.lua#L27>), [airplane/Ooga.lua:12](<../../content/quests/airplane/Ooga.lua#L12>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-284f4b`
+- `[Script]` ~~Test of Sight also needs a Ceremonial Belt (20838), which Gina never asks for. With only the three items she names (phosphoric globe, sphinx hide, light damask mantle) they are handed back. The belt belongs to the Test of Health.~~ **fixed** (degrades; [airplane/Gina_McStargan.lua:34](<../../content/quests/airplane/Gina_McStargan.lua#L34>), [airplane/Gina_McStargan.lua:14](<../../content/quests/airplane/Gina_McStargan.lua#L14>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-989be6`
+- `[Script]` ~~Ooga offers the test of 'witch doktor', but only 'witch doctor' gets a reply, so a player who repeats his words never hears which items he wants.~~ **fixed** (degrades; [airplane/Ooga.lua:8](<../../content/quests/airplane/Ooga.lua#L8>), [airplane/Ooga.lua:13](<../../content/quests/airplane/Ooga.lua#L13>)) `airplane-673d81`
+- `[Script]` ~~Medicine Man Veetra keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Medicine_Man_Veetra.lua:15](<../../content/quests/airplane/Medicine_Man_Veetra.lua#L15>)) `airplane-2eda2b`
+- `[Script]` ~~Gina offers to trade the Elder Shaman's Ceremonial Bracelet (2713) and the Sphinx-Hide Mantle (2712), but only the Drake Fang Amulet trade exists. Neither item has a source here and the tests give the new versions directly, so nobody can miss it.~~ **fixed** (cosmetic; [airplane/Gina_McStargan.lua:16](<../../content/quests/airplane/Gina_McStargan.lua#L16>), [airplane/Gina_McStargan.lua:40](<../../content/quests/airplane/Gina_McStargan.lua#L40>), `items:2713`, `items:2712`) `airplane-c0d61a`
+- `[Script]` ~~Ooga says he trades too, but has no reply or hand-in for it. The old items he wants on the wiki (such as Crimson Ring of Desinence 11695) have no source here and the tests give the new versions.~~ **fixed** (cosmetic; [airplane/Ooga.lua:8](<../../content/quests/airplane/Ooga.lua#L8>), `items:11695`) `airplane-bd5056`
+- `[Items/Obtainability]` ~~Test of Snake: the Spiritualist's Ring (20844) has no source, so the Vermilion Sky Ring (27730) can't be earned. The wiki has it on the Sister of the Spire, whose loot table 6679 lacks it.~~ **fixed** (blocks; `items:20844`, `loottable:6679`, [airplane/Ooga.lua:27](<../../content/quests/airplane/Ooga.lua#L27>), `wiki:Spiritualist's_Ring`) `airplane-137c13`
+- `[Items/Obtainability]` ~~Test of the Witch Doctor: the Symbol of Veeshan (20847) has no source, so Garduk (11694) can't be earned. The wiki has it on the Eye of Veeshan, whose loot table 6673 lacks it.~~ **fixed** (blocks; `items:20847`, `loottable:6673`, [airplane/Ooga.lua:34](<../../content/quests/airplane/Ooga.lua#L34>), `wiki:Symbol_of_Veeshan`) `airplane-d79c75`
 
 **Steps to full completion**
 
@@ -739,9 +739,9 @@ The sword can be earned from start to finish, but Inte Akera wants ally instead 
 
 ### Warrior Plane of Sky Tests
 
-**Warrior Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Warrior Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items.
+(Repaired; at the audit PARTIAL:) All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items.
 
 `wiki:Warrior_Plane_of_Sky_Tests`
 
@@ -757,12 +757,12 @@ All six tests can be finished, but Skill takes the wrong ruby, Think doesn't nee
 
 **Missing / broken**
 
-- `[Script]` Test of Skill asks for and takes a Tiny Ruby (20795), which the wiki gives to the Monk Test of Sight. The warrior's item is Small Ruby (20970, Protector of Sky). It drops here, but no script takes it. (degrades; [airplane/Falorn.lua:36](<../../content/quests/airplane/Falorn.lua#L36>), [airplane/Falorn.lua:18](<../../content/quests/airplane/Falorn.lua#L18>), `items:20970`, `wiki:Small_Ruby`, `wiki:Tiny_Ruby`, [airplane/Ton_Po.lua:28](<../../content/quests/airplane/Ton_Po.lua#L28>)) `airplane-cbd3b5`
-- `[Script]` Test of Think: Ogog asks for a pegasus statue, but the script doesn't check it. The belt is given without it, and a statuette that is handed in comes back. (degrades; [airplane/Ogog.lua:34](<../../content/quests/airplane/Ogog.lua#L34>), [airplane/Ogog.lua:12](<../../content/quests/airplane/Ogog.lua#L12>), `items:20949`) `airplane-98ea74`
-- `[Script]` Torgon keeps wrong items: his event_trade has no return_items. (degrades; [airplane/Torgon_Blademaster.lua:15](<../../content/quests/airplane/Torgon_Blademaster.lua#L15>)) `airplane-d33cb5`
-- `[Script]` Falorn calls every player 'Gendal' in the Test of Force text. (cosmetic; [airplane/Falorn.lua:16](<../../content/quests/airplane/Falorn.lua#L16>)) `airplane-744620`
-- `[Items/Obtainability]` The click on Aerated Pauldrons (4321) does nothing: its spell 7256 doesn't exist. The wiki says Spirit of Cheetah, spell 220. The upgraded Pauldrons of the Blue Sky have the right spell. (degrades; `items:4321`, `spells_new:7256 absent`, `spells_new:220`, `wiki:Aerated_Pauldrons`) `airplane-a3442a`
-- `[Wiki Discrepancy]` Torgon respawns after 8 hours; the wiki says 3. (cosmetic; `spawn2:6605`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-5f7372`
+- `[Script]` ~~Test of Skill asks for and takes a Tiny Ruby (20795), which the wiki gives to the Monk Test of Sight. The warrior's item is Small Ruby (20970, Protector of Sky). It drops here, but no script takes it.~~ **fixed** (degrades; [airplane/Falorn.lua:36](<../../content/quests/airplane/Falorn.lua#L36>), [airplane/Falorn.lua:18](<../../content/quests/airplane/Falorn.lua#L18>), `items:20970`, `wiki:Small_Ruby`, `wiki:Tiny_Ruby`, [airplane/Ton_Po.lua:28](<../../content/quests/airplane/Ton_Po.lua#L28>)) `airplane-cbd3b5`
+- `[Script]` ~~Test of Think: Ogog asks for a pegasus statue, but the script doesn't check it. The belt is given without it, and a statuette that is handed in comes back.~~ **fixed** (degrades; [airplane/Ogog.lua:34](<../../content/quests/airplane/Ogog.lua#L34>), [airplane/Ogog.lua:12](<../../content/quests/airplane/Ogog.lua#L12>), `items:20949`) `airplane-98ea74`
+- `[Script]` ~~Torgon keeps wrong items: his event_trade has no return_items.~~ **fixed** (degrades; [airplane/Torgon_Blademaster.lua:15](<../../content/quests/airplane/Torgon_Blademaster.lua#L15>)) `airplane-d33cb5`
+- `[Script]` ~~Falorn calls every player 'Gendal' in the Test of Force text.~~ **fixed** (cosmetic; [airplane/Falorn.lua:16](<../../content/quests/airplane/Falorn.lua#L16>)) `airplane-744620`
+- `[Items/Obtainability]` ~~The click on Aerated Pauldrons (4321) does nothing: its spell 7256 doesn't exist. The wiki says Spirit of Cheetah, spell 220. The upgraded Pauldrons of the Blue Sky have the right spell.~~ **fixed** (degrades; `items:4321`, `spells_new:7256 absent`, `spells_new:220`, `wiki:Aerated_Pauldrons`) `airplane-a3442a`
+- `[Wiki Discrepancy]` ~~Torgon respawns after 8 hours; the wiki says 3.~~ **fixed** (cosmetic; `spawn2:6605`, `wiki:Enchanter_Plane_of_Sky_Tests`) `airplane-5f7372`
 
 **Steps to full completion**
 
@@ -793,9 +793,9 @@ All six tests can be finished, but Skill takes the wrong ruby, Think doesn't nee
 
 ### Wizard Plane of Sky Tests
 
-**Wizard Plane of Sky Tests** | **PARTIAL** | **HIGH** | Classic
+**Wizard Plane of Sky Tests** | **COMPLETE** | **HIGH** | Classic
 
-All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist.
+(Repaired; at the audit PARTIAL:) All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist.
 
 `wiki:Wizard_Plane_of_Sky_Tests`
 
@@ -811,10 +811,10 @@ All six tests can be finished, but the Test of Preparation takes an Ivory Pendan
 
 **Missing / broken**
 
-- `[Script]` Test of Preparation: the script checks Ivory Pendant 20758 where Abec's text and the wiki have the Large Sky Sapphire 20752. The sapphire comes back, and nothing tells the player to bring a pendant. With the pendant the hand-in works. (degrades; [airplane/Abec_Ianor.lua:36](<../../content/quests/airplane/Abec_Ianor.lua#L36>), [airplane/Abec_Ianor.lua:16](<../../content/quests/airplane/Abec_Ianor.lua#L16>), `items:20758`, `items:20752`, `wiki:Large_Sky_Sapphire`) `airplane-7a7bb3`
-- `[Script]` Abec offers to replace the Amulet of Planar Transference (14556) with a better one, and the wiki names Amulet of the Void (27710) as the reward, but there is no such hand-in and 27710 can't be obtained. (degrades; [airplane/Abec_Ianor.lua:18](<../../content/quests/airplane/Abec_Ianor.lua#L18>), [airplane/Abec_Ianor.lua:31](<../../content/quests/airplane/Abec_Ianor.lua#L31>), `items:27710`, `wiki:Wizard_Plane_of_Sky_Tests`) `airplane-acf279`
-- `[Script]` Wizard Schrock keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Wizard_Schrock.lua:15](<../../content/quests/airplane/Wizard_Schrock.lua#L15>), [airplane/Wizard_Schrock.lua:27](<../../content/quests/airplane/Wizard_Schrock.lua#L27>)) `airplane-e20a23`
-- `[Script]` The word 'test' is checked before the test names and 'finished', so 'test of conception' or the wiki's 'I have already finished all tests' only repeats the choice. The bare words work. (cosmetic; [airplane/Abec_Ianor.lua:9](<../../content/quests/airplane/Abec_Ianor.lua#L9>), [airplane/Neasin_Leornic.lua:9](<../../content/quests/airplane/Neasin_Leornic.lua#L9>)) `airplane-ae9faa`
+- `[Script]` ~~Test of Preparation: the script checks Ivory Pendant 20758 where Abec's text and the wiki have the Large Sky Sapphire 20752. The sapphire comes back, and nothing tells the player to bring a pendant. With the pendant the hand-in works.~~ **fixed** (degrades; [airplane/Abec_Ianor.lua:36](<../../content/quests/airplane/Abec_Ianor.lua#L36>), [airplane/Abec_Ianor.lua:16](<../../content/quests/airplane/Abec_Ianor.lua#L16>), `items:20758`, `items:20752`, `wiki:Large_Sky_Sapphire`) `airplane-7a7bb3`
+- `[Script]` ~~Abec offers to replace the Amulet of Planar Transference (14556) with a better one, and the wiki names Amulet of the Void (27710) as the reward, but there is no such hand-in and 27710 can't be obtained.~~ **fixed** (degrades; [airplane/Abec_Ianor.lua:18](<../../content/quests/airplane/Abec_Ianor.lua#L18>), [airplane/Abec_Ianor.lua:31](<../../content/quests/airplane/Abec_Ianor.lua#L31>), `items:27710`, `wiki:Wizard_Plane_of_Sky_Tests`) `airplane-acf279`
+- `[Script]` ~~Wizard Schrock keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Wizard_Schrock.lua:15](<../../content/quests/airplane/Wizard_Schrock.lua#L15>), [airplane/Wizard_Schrock.lua:27](<../../content/quests/airplane/Wizard_Schrock.lua#L27>)) `airplane-e20a23`
+- `[Script]` ~~The word 'test' is checked before the test names and 'finished', so 'test of conception' or the wiki's 'I have already finished all tests' only repeats the choice. The bare words work.~~ **fixed** (cosmetic; [airplane/Abec_Ianor.lua:9](<../../content/quests/airplane/Abec_Ianor.lua#L9>), [airplane/Neasin_Leornic.lua:9](<../../content/quests/airplane/Neasin_Leornic.lua#L9>)) `airplane-ae9faa`
 
 **Steps to full completion**
 
@@ -860,7 +860,7 @@ The summoning step of the Bard Plane of Sky Tests: both books bring the right NP
 **Missing / broken**
 
 - `[Script]` Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Cilin_Spellsinger.lua:15](<../../content/quests/airplane/Cilin_Spellsinger.lua#L15>), [airplane/Cilin_Spellsinger.lua:25](<../../content/quests/airplane/Cilin_Spellsinger.lua#L25>)) `airplane-71069c`
-- `[Wiki Discrepancy]` Cilin leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8. (cosmetic; `spawn2:6602`, [airplane/Cilin_Spellsinger.lua:20](<../../content/quests/airplane/Cilin_Spellsinger.lua#L20>), `wiki:Plane_of_Sky`, `wiki:Josin_Faithbringer`) `airplane-1507b5`
+- `[Wiki Discrepancy]` ~~Cilin leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8.~~ **fixed** (cosmetic; `spawn2:6602`, [airplane/Cilin_Spellsinger.lua:20](<../../content/quests/airplane/Cilin_Spellsinger.lua#L20>), `wiki:Plane_of_Sky`, `wiki:Josin_Faithbringer`) `airplane-1507b5`
 
 **Steps to full completion**
 
@@ -874,9 +874,9 @@ The summoning step of the Bard Plane of Sky Tests: both books bring the right NP
 
 ### Dason Goldblade (airplane)
 
-**Dason Goldblade (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Dason Goldblade (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost.
+(Repaired; at the audit PARTIAL:) The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost.
 
 `repo:airplane/Dason_Goldblade`
 
@@ -889,8 +889,8 @@ The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both
 
 **Missing / broken**
 
-- `[Script]` Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-0b612d`
-- `[Wiki Discrepancy]` Dason leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8. (cosmetic; `spawn2:6594`, [airplane/Dason_Goldblade.lua:20](<../../content/quests/airplane/Dason_Goldblade.lua#L20>), `wiki:Plane_of_Sky`, `wiki:Josin_Faithbringer`) `airplane-d237f6`
+- `[Script]` ~~Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-0b612d`
+- `[Wiki Discrepancy]` ~~Dason leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8.~~ **fixed** (cosmetic; `spawn2:6594`, [airplane/Dason_Goldblade.lua:20](<../../content/quests/airplane/Dason_Goldblade.lua#L20>), `wiki:Plane_of_Sky`, `wiki:Josin_Faithbringer`) `airplane-d237f6`
 
 **Steps to full completion**
 
@@ -987,9 +987,9 @@ Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC no
 
 ### Gina McStargan (airplane)
 
-**Gina McStargan (airplane)** | **PARTIAL** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
+**Gina McStargan (airplane)** | **COMPLETE** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
 
-Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Tests: all can be finished, but the Test of Sight silently needs an extra Ceremonial Belt.
+(Repaired; at the audit PARTIAL:) Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Tests: all can be finished, but the Test of Sight silently needs an extra Ceremonial Belt.
 
 `repo:airplane/Gina_McStargan`
 
@@ -1004,8 +1004,8 @@ Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Te
 
 **Missing / broken**
 
-- `[Script]` Test of Sight also needs a Ceremonial Belt (20838), which Gina never asks for. With only the three items she names (phosphoric globe, sphinx hide, light damask mantle) they are handed back. The belt belongs to the Test of Health. (degrades; [airplane/Gina_McStargan.lua:34](<../../content/quests/airplane/Gina_McStargan.lua#L34>), [airplane/Gina_McStargan.lua:14](<../../content/quests/airplane/Gina_McStargan.lua#L14>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-72d118`
-- `[Script]` Gina offers to trade the Elder Shaman's Ceremonial Bracelet (2713) and the Sphinx-Hide Mantle (2712), but only the Drake Fang Amulet trade exists. Neither item has a source here and the tests give the new versions directly, so nobody can miss it. (cosmetic; [airplane/Gina_McStargan.lua:16](<../../content/quests/airplane/Gina_McStargan.lua#L16>), [airplane/Gina_McStargan.lua:40](<../../content/quests/airplane/Gina_McStargan.lua#L40>), `items:2713`, `items:2712`) `airplane-08419b`
+- `[Script]` ~~Test of Sight also needs a Ceremonial Belt (20838), which Gina never asks for. With only the three items she names (phosphoric globe, sphinx hide, light damask mantle) they are handed back. The belt belongs to the Test of Health.~~ **fixed** (degrades; [airplane/Gina_McStargan.lua:34](<../../content/quests/airplane/Gina_McStargan.lua#L34>), [airplane/Gina_McStargan.lua:14](<../../content/quests/airplane/Gina_McStargan.lua#L14>), `wiki:Shaman_Plane_of_Sky_Tests`) `airplane-72d118`
+- `[Script]` ~~Gina offers to trade the Elder Shaman's Ceremonial Bracelet (2713) and the Sphinx-Hide Mantle (2712), but only the Drake Fang Amulet trade exists. Neither item has a source here and the tests give the new versions directly, so nobody can miss it.~~ **fixed** (cosmetic; [airplane/Gina_McStargan.lua:16](<../../content/quests/airplane/Gina_McStargan.lua#L16>), [airplane/Gina_McStargan.lua:40](<../../content/quests/airplane/Gina_McStargan.lua#L40>), `items:2713`, `items:2712`) `airplane-08419b`
 
 **Steps to full completion**
 
@@ -1064,13 +1064,13 @@ Kendrick's three tests of the wiki quest Rogue Plane of Sky Tests work from hand
 
 **Missing / broken**
 
-- `[Script]` The word 'test' is checked first, so 'test of silence' only repeats the list. The bare words thievery, silence and trickery work. (cosmetic; [airplane/Kendrick_the_Great.lua:9](<../../content/quests/airplane/Kendrick_the_Great.lua#L9>)) `airplane-ef747b`
+- `[Script]` ~~The word 'test' is checked first, so 'test of silence' only repeats the list. The bare words thievery, silence and trickery work.~~ **fixed** (cosmetic; [airplane/Kendrick_the_Great.lua:9](<../../content/quests/airplane/Kendrick_the_Great.lua#L9>)) `airplane-ef747b`
 
 ### Magus Frinon (airplane)
 
-**Magus Frinon (airplane)** | **PARTIAL** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
+**Magus Frinon (airplane)** | **COMPLETE** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
 
-The summoning step of the wiki quest Magician Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
+(Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Magician Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
 
 `repo:airplane/Magus_Frinon`
 
@@ -1084,7 +1084,7 @@ The summoning step of the wiki quest Magician Plane of Sky Tests: both books sum
 
 **Missing / broken**
 
-- `[Script]` Magus Frinon keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Magus_Frinon.lua:15](<../../content/quests/airplane/Magus_Frinon.lua#L15>)) `airplane-86d643`
+- `[Script]` ~~Magus Frinon keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Magus_Frinon.lua:15](<../../content/quests/airplane/Magus_Frinon.lua#L15>)) `airplane-86d643`
 - `[Script]` The word 'test' is checked before the names, so 'I wish to be tested by Roanis' only repeats the choice. The bare name works. (cosmetic; [airplane/Magus_Frinon.lua:4](<../../content/quests/airplane/Magus_Frinon.lua#L4>)) `airplane-32dd1b`
 
 **Steps to full completion**
@@ -1098,9 +1098,9 @@ The summoning step of the wiki quest Magician Plane of Sky Tests: both books sum
 
 ### Medicine Man Veetra (airplane)
 
-**Medicine Man Veetra (airplane)** | **PARTIAL** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
+**Medicine Man Veetra (airplane)** | **COMPLETE** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
 
-The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
+(Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
 
 `repo:airplane/Medicine_Man_Veetra`
 
@@ -1113,7 +1113,7 @@ The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summo
 
 **Missing / broken**
 
-- `[Script]` Medicine Man Veetra keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Medicine_Man_Veetra.lua:15](<../../content/quests/airplane/Medicine_Man_Veetra.lua#L15>)) `airplane-38825a`
+- `[Script]` ~~Medicine Man Veetra keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Medicine_Man_Veetra.lua:15](<../../content/quests/airplane/Medicine_Man_Veetra.lua#L15>)) `airplane-38825a`
 
 **Steps to full completion**
 
@@ -1154,9 +1154,9 @@ Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but
 
 ### Thalik Silenthand (airplane)
 
-**Thalik Silenthand (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Thalik Silenthand (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost.
+(Repaired; at the audit PARTIAL:) Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost.
 
 `repo:airplane/Thalik_Silenthand`
 
@@ -1168,7 +1168,7 @@ Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but
 
 **Missing / broken**
 
-- `[Script]` event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC. (degrades; [airplane/Thalik_Silenthand.lua:15](<../../content/quests/airplane/Thalik_Silenthand.lua#L15>)) `airplane-41bc37`
+- `[Script]` ~~event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.~~ **fixed** (degrades; [airplane/Thalik_Silenthand.lua:15](<../../content/quests/airplane/Thalik_Silenthand.lua#L15>)) `airplane-41bc37`
 
 **Steps to full completion**
 
@@ -1181,9 +1181,9 @@ Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but
 
 ### Torgon Blademaster (airplane)
 
-**Torgon Blademaster (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Torgon Blademaster (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost.
+(Repaired; at the audit PARTIAL:) Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost.
 
 `repo:airplane/Torgon_Blademaster`
 
@@ -1196,7 +1196,7 @@ Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, b
 
 **Missing / broken**
 
-- `[Script]` event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC. (degrades; [airplane/Torgon_Blademaster.lua:15](<../../content/quests/airplane/Torgon_Blademaster.lua#L15>)) `airplane-0af5e8`
+- `[Script]` ~~event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.~~ **fixed** (degrades; [airplane/Torgon_Blademaster.lua:15](<../../content/quests/airplane/Torgon_Blademaster.lua#L15>)) `airplane-0af5e8`
 
 **Steps to full completion**
 
@@ -1209,9 +1209,9 @@ Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, b
 
 ### Wizard Schrock (airplane)
 
-**Wizard Schrock (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Wizard Schrock (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost.
+(Repaired; at the audit PARTIAL:) Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost.
 
 `repo:airplane/Wizard_Schrock`
 
@@ -1224,7 +1224,7 @@ Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, bu
 
 **Missing / broken**
 
-- `[Script]` event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC. (degrades; [airplane/Wizard_Schrock.lua:15](<../../content/quests/airplane/Wizard_Schrock.lua#L15>)) `airplane-8e7bbf`
+- `[Script]` ~~event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.~~ **fixed** (degrades; [airplane/Wizard_Schrock.lua:15](<../../content/quests/airplane/Wizard_Schrock.lua#L15>)) `airplane-8e7bbf`
 
 **Steps to full completion**
 
