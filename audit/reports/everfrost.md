@@ -182,7 +182,7 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 | Mammoth Calf Hides | [halas](halas.md) | PARTIAL |
 | Mammoth Tusks Quest | [neriakc](neriakc.md) | PARTIAL |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
-| The Fiery Avenger | [airplane](airplane.md) | PARTIAL |
+| The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Seax | [halas](halas.md) | PARTIAL |
 | The Vengeful Musicians | [halas](halas.md) | COMPLETE |
 | Tishan's Kilt Quest | [soltemple](soltemple.md) | COMPLETE |

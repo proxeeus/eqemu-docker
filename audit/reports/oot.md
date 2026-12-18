@@ -393,7 +393,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Shark Hunting | [freportn](freportn.md) | BROKEN |
 | Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | The Falchion | [felwithea](felwithea.md) | PARTIAL |
-| The Fiery Avenger | [airplane](airplane.md) | PARTIAL |
+| The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | Toko's Head | [akanon](akanon.md) | BROKEN |
 | Tonics for Groflah | [freporte](freporte.md) | PARTIAL |

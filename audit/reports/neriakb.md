@@ -595,5 +595,5 @@ Later era: the Spurned Initiate newbie armor for dark elf casters and the Ceremo
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
-| The Fiery Avenger | [airplane](airplane.md) | PARTIAL |
+| The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Visiting Priestess | [najena](najena.md) | BROKEN |
