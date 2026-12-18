@@ -1890,7 +1890,7 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | The Blessed Ring | [qeynos](qeynos.md) | WIKI_ONLY_UNVERIFIED |
 | The Bridge | [erudnext](erudnext.md) | BROKEN |
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
-| The Fiery Avenger | [airplane](airplane.md) | PARTIAL |
+| The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Tattered Pouch | [qeynos](qeynos.md) | COMPLETE |
 | Tribunal Initiate | [halas](halas.md) | PARTIAL |
 | Unsar's Glory | [qeynos](qeynos.md) | COMPLETE |

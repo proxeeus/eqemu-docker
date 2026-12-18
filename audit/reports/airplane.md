@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 31 | 23 | 7 | 0 | 0 | 0 | 1 |
+| 31 | 30 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -25,24 +25,24 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Rogue Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Thievery, Silence, Trickery and Deception work. Stealth can't be finished (Fine Wool Cloak has no source). Cunning works only with a Bloodsky Sapphire that nobody mentions. |
 | Shadow Knight Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All seven tests and the three upgrade trades work; only Sarkis Ebonblade keeps wrong items. |
 | Shaman Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Might, Health, Sight and Shrink can be finished; Snake and the Witch Doctor can't, because one item of each has no source. |
-| The Fiery Avenger | PARTIAL | MED | The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books. |
+| The Fiery Avenger | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books. |
 | Warrior Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but Skill takes the wrong ruby, Think doesn't need the Pegasus Statuette, and Torgon keeps wrong items. |
 | Wizard Plane of Sky Tests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six tests can be finished, but the Test of Preparation takes an Ivory Pendant instead of the Large Sky Sapphire that Abec asks for, and the amulet upgrade he offers doesn't exist. |
-| Cilin Spellsinger (airplane) | PARTIAL | HIGH | The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost. |
+| Cilin Spellsinger (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost. |
 | Dason Goldblade (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the Paladin Plane of Sky Tests and The Fiery Avenger: both books bring the right NPC, but wrong items are lost. |
-| Drakis Bloodcaster (airplane) | PARTIAL | HIGH | First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items. |
-| Enchanter Jolas (airplane) | PARTIAL | HIGH | First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items. |
+| Drakis Bloodcaster (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items. |
+| Enchanter Jolas (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items. |
 | Eternal Spirit (airplane) | REPO_ONLY_EXTRA | HIGH | Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC nor the one who gives the potion spawns. Remove the hand-in. |
 | Gina McStargan (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Gina's three tests and the amulet trade of the wiki quest Shaman Plane of Sky Tests: all can be finished, but the Test of Sight silently needs an extra Ceremonial Belt. |
-| Josin Faithbringer (airplane) | PARTIAL | HIGH | The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
+| Josin Faithbringer (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
 | Kendrick the Great (airplane) | COMPLETE | HIGH | Kendrick's three tests of the wiki quest Rogue Plane of Sky Tests work from hand-in to reward. |
 | Magus Frinon (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Magician Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
 | Medicine Man Veetra (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Shaman Plane of Sky Tests: both books summon the right tester, but wrong items are kept. |
-| Strandar Pinemist (airplane) | PARTIAL | HIGH | Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost. |
+| Strandar Pinemist (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost. |
 | Thalik Silenthand (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Rogue Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Thalik is lost. |
 | Torgon Blademaster (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Warrior Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Torgon is lost. |
 | Wizard Schrock (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of Wizard Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Schrock is lost. |
-| a thunder spirit princess (airplane) | PARTIAL | HIGH | Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets. |
+| a thunder spirit princess (airplane) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets. |
 
 ## Quests
 
@@ -676,9 +676,9 @@ All eight keys can be earned from Sirran, every boss that brings him can be spaw
 
 ### The Fiery Avenger
 
-**The Fiery Avenger** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:everfrost, CROSS_ZONE:oot, CROSS_ZONE:neriakb, CROSS_ZONE:qeynos2, CROSS_ZONE:paw, CROSS_ZONE:guktop, CROSS_ZONE:soldungb, CROSS_ZONE:permafrost
+**The Fiery Avenger** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:everfrost, CROSS_ZONE:oot, CROSS_ZONE:neriakb, CROSS_ZONE:qeynos2, CROSS_ZONE:paw, CROSS_ZONE:guktop, CROSS_ZONE:soldungb, CROSS_ZONE:permafrost
 
-The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books.
+(Repaired; at the audit PARTIAL:) The sword can be earned from start to finish, but Inte Akera wants ally instead of warmly, and Rysva can swallow both dragon books.
 
 `wiki:The_Fiery_Avenger`
 
@@ -695,13 +695,13 @@ The sword can be earned from start to finish, but Inte Akera wants ally instead 
 
 **Missing / broken**
 
-- `[Script]` Rysva removes both dragon books before she looks at the coin. With less than 1000pp the hand-in falls through to the else branch with nothing left to return: books and coin are lost. Rineval Talyas handles this correctly. (degrades; [neriakb/Rysva_To-Biath.pl:27](<../../content/quests/neriakb/Rysva_To-Biath.pl#L27>), [neriakb/Rysva_To-Biath.pl:35](<../../content/quests/neriakb/Rysva_To-Biath.pl#L35>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), [qeynos2/Rineval_Talyas.lua:14](<../../content/quests/qeynos2/Rineval_Talyas.lua#L14>)) `airplane-f25ed5`
-- `[Script]` Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-8540f2`
-- `[NPC/Spawn]` The Lich of Miragul, a skeleton necromancer, has body type 1 (humanoid), so a necromancer's charms refuse him as 'not undead'; only an enchanter or bard can charm him. That he should be undead (3) is inferred: 763 of the 802 skeleton NPCs are. (degrades; `npc_types:30145`, `spells_new:1624`, [server/zone/spells.cpp:2251](<../../server/zone/spells.cpp#L2251>), `wiki:Lich_of_Miragul`) `airplane-bc03e2`
-- `[Faction]` Inte Akera accepts items only at ally (1100) with Deepwater Knights. The wiki confirms the start of warmly (750). Below ally he gives the items back without saying why. (degrades; [airplane/Inte_Akera.lua:31](<../../content/quests/airplane/Inte_Akera.lua#L31>), `npc_faction:1613`, `wiki:The_Fiery_Avenger`) `airplane-dd75df`
-- `[Faction]` The Oracle lowers Oracle of Marud (403), a faction that no NPC has. (cosmetic; [oot/Oracle_of_K-Arnon.pl:78](<../../content/quests/oot/Oracle_of_K-Arnon.pl#L78>), `faction_list:403`) `airplane-a627dd`
-- `[Server C++ / Client]` The procs of Fiery Avenger (6862) and Ghoulbane (6846) are above the client's last spell id 2010, so it shows no effect. Spells 657 and 117 have the same names and the same damage and resist values. (cosmetic; `items:11050`, `items:5403`, `spells_new:6862`, `spells_new:657`, `spells_new:117`) `airplane-7e3990`
-- `[Wiki Discrepancy]` Inte Akera stays until he is killed, because his depop timer is commented out. The wiki has him leave after five minutes. The Lich respawns in 20 minutes here, in about 7 days on the wiki. (cosmetic; [airplane/Inte_Akera.lua:4](<../../content/quests/airplane/Inte_Akera.lua#L4>), `spawn2:224068`, `wiki:Inte_Akera`, `wiki:Lich_of_Miragul`) `airplane-90b63a`
+- `[Script]` ~~Rysva removes both dragon books before she looks at the coin. With less than 1000pp the hand-in falls through to the else branch with nothing left to return: books and coin are lost. Rineval Talyas handles this correctly.~~ **fixed** (degrades; [neriakb/Rysva_To-Biath.pl:27](<../../content/quests/neriakb/Rysva_To-Biath.pl#L27>), [neriakb/Rysva_To-Biath.pl:35](<../../content/quests/neriakb/Rysva_To-Biath.pl#L35>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), [qeynos2/Rineval_Talyas.lua:14](<../../content/quests/qeynos2/Rineval_Talyas.lua#L14>)) `airplane-f25ed5`
+- `[Script]` ~~Dason Goldblade keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Dason_Goldblade.lua:15](<../../content/quests/airplane/Dason_Goldblade.lua#L15>), [airplane/Dason_Goldblade.lua:25](<../../content/quests/airplane/Dason_Goldblade.lua#L25>)) `airplane-8540f2`
+- `[NPC/Spawn]` ~~The Lich of Miragul, a skeleton necromancer, has body type 1 (humanoid), so a necromancer's charms refuse him as 'not undead'; only an enchanter or bard can charm him. That he should be undead (3) is inferred: 763 of the 802 skeleton NPCs are.~~ **fixed** (degrades; `npc_types:30145`, `spells_new:1624`, [server/zone/spells.cpp:2251](<../../server/zone/spells.cpp#L2251>), `wiki:Lich_of_Miragul`) `airplane-bc03e2`
+- `[Faction]` ~~Inte Akera accepts items only at ally (1100) with Deepwater Knights. The wiki confirms the start of warmly (750). Below ally he gives the items back without saying why.~~ **fixed** (degrades; [airplane/Inte_Akera.lua:31](<../../content/quests/airplane/Inte_Akera.lua#L31>), `npc_faction:1613`, `wiki:The_Fiery_Avenger`) `airplane-dd75df`
+- `[Faction]` ~~The Oracle lowers Oracle of Marud (403), a faction that no NPC has.~~ **fixed** (cosmetic; [oot/Oracle_of_K-Arnon.pl:78](<../../content/quests/oot/Oracle_of_K-Arnon.pl#L78>), `faction_list:403`) `airplane-a627dd`
+- `[Server C++ / Client]` ~~The procs of Fiery Avenger (6862) and Ghoulbane (6846) are above the client's last spell id 2010, so it shows no effect. Spells 657 and 117 have the same names and the same damage and resist values.~~ **fixed** (cosmetic; `items:11050`, `items:5403`, `spells_new:6862`, `spells_new:657`, `spells_new:117`) `airplane-7e3990`
+- `[Wiki Discrepancy]` ~~Inte Akera stays until he is killed, because his depop timer is commented out. The wiki has him leave after five minutes. The Lich respawns in 20 minutes here, in about 7 days on the wiki.~~ **fixed** (cosmetic; [airplane/Inte_Akera.lua:4](<../../content/quests/airplane/Inte_Akera.lua#L4>), `spawn2:224068`, `wiki:Inte_Akera`, `wiki:Lich_of_Miragul`) `airplane-90b63a`
 
 **Steps to full completion**
 
@@ -844,9 +844,9 @@ The sword can be earned from start to finish, but Inte Akera wants ally instead 
 
 ### Cilin Spellsinger (airplane)
 
-**Cilin Spellsinger (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Cilin Spellsinger (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost.
+(Repaired; at the audit PARTIAL:) The summoning step of the Bard Plane of Sky Tests: both books bring the right NPC, but wrong items are lost.
 
 `repo:airplane/Cilin_Spellsinger`
 
@@ -859,7 +859,7 @@ The summoning step of the Bard Plane of Sky Tests: both books bring the right NP
 
 **Missing / broken**
 
-- `[Script]` Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost. (degrades; [airplane/Cilin_Spellsinger.lua:15](<../../content/quests/airplane/Cilin_Spellsinger.lua#L15>), [airplane/Cilin_Spellsinger.lua:25](<../../content/quests/airplane/Cilin_Spellsinger.lua#L25>)) `airplane-71069c`
+- `[Script]` ~~Cilin Spellsinger keeps everything except the two books: event_trade has no return_items, so a test item, coin or extra item given to the quest giver by mistake is lost.~~ **fixed** (degrades; [airplane/Cilin_Spellsinger.lua:15](<../../content/quests/airplane/Cilin_Spellsinger.lua#L15>), [airplane/Cilin_Spellsinger.lua:25](<../../content/quests/airplane/Cilin_Spellsinger.lua#L25>)) `airplane-71069c`
 - `[Wiki Discrepancy]` ~~Cilin leaves for 8 hours after each summoning (respawn 28800 s). The zone page says three hours; the page of Josin, the same kind of NPC, says 8.~~ **fixed** (cosmetic; `spawn2:6602`, [airplane/Cilin_Spellsinger.lua:20](<../../content/quests/airplane/Cilin_Spellsinger.lua#L20>), `wiki:Plane_of_Sky`, `wiki:Josin_Faithbringer`) `airplane-1507b5`
 
 **Steps to full completion**
@@ -904,9 +904,9 @@ The summoning step of the Bard Plane of Sky Tests: both books bring the right NP
 
 ### Drakis Bloodcaster (airplane)
 
-**Drakis Bloodcaster (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Drakis Bloodcaster (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items.
+(Repaired; at the audit PARTIAL:) First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon their tester, but Drakis keeps wrong items.
 
 `repo:airplane/Drakis_Bloodcaster`
 
@@ -918,7 +918,7 @@ First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon t
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: event_trade has no return_items. (degrades; [airplane/Drakis_Bloodcaster.lua:16](<../../content/quests/airplane/Drakis_Bloodcaster.lua#L16>)) `airplane-a609d4`
+- `[Script]` ~~Wrong items are kept: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Drakis_Bloodcaster.lua:16](<../../content/quests/airplane/Drakis_Bloodcaster.lua#L16>)) `airplane-a609d4`
 
 **Steps to full completion**
 
@@ -931,9 +931,9 @@ First step of the wiki quest Necromancer Plane of Sky Tests: both tomes summon t
 
 ### Enchanter Jolas (airplane)
 
-**Enchanter Jolas (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Enchanter Jolas (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items.
+(Repaired; at the audit PARTIAL:) First step of the wiki quest Enchanter Plane of Sky Tests: both books summon their tester, but Jolas keeps wrong items.
 
 `repo:airplane/Enchanter_Jolas`
 
@@ -945,7 +945,7 @@ First step of the wiki quest Enchanter Plane of Sky Tests: both books summon the
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: event_trade has no return_items. (degrades; [airplane/Enchanter_Jolas.lua:16](<../../content/quests/airplane/Enchanter_Jolas.lua#L16>)) `airplane-26b712`
+- `[Script]` ~~Wrong items are kept: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Enchanter_Jolas.lua:16](<../../content/quests/airplane/Enchanter_Jolas.lua#L16>)) `airplane-26b712`
 
 **Steps to full completion**
 
@@ -973,8 +973,8 @@ Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC no
 
 **Missing / broken**
 
-- `[Script]` The death event should spawn two soul harvesters, but id 71110 is a Bazzzazzt bee in this database. The soul harvester is 71106. (cosmetic; [airplane/Eternal_Spirit.lua:8](<../../content/quests/airplane/Eternal_Spirit.lua#L8>), `npc_types:71110`, `npc_types:71106`) `airplane-acbbba`
-- `[NPC/Spawn]` The hand-in can't happen: Eternal Spirit (71078) and the giver of the Potion of Sustenance (8115) never spawn. Remove event_trade. (cosmetic; `npc_types:71078`, `npc_types:8115`, [airplane/Eternal_Spirit.lua:12](<../../content/quests/airplane/Eternal_Spirit.lua#L12>), `items:57400`) `airplane-118f58`
+- `[Script]` ~~The death event should spawn two soul harvesters, but id 71110 is a Bazzzazzt bee in this database. The soul harvester is 71106.~~ **fixed** (cosmetic; [airplane/Eternal_Spirit.lua:8](<../../content/quests/airplane/Eternal_Spirit.lua#L8>), `npc_types:71110`, `npc_types:71106`) `airplane-acbbba`
+- `[NPC/Spawn]` ~~The hand-in can't happen: Eternal Spirit (71078) and the giver of the Potion of Sustenance (8115) never spawn. Remove event_trade.~~ **fixed** (cosmetic; `npc_types:71078`, `npc_types:8115`, [airplane/Eternal_Spirit.lua:12](<../../content/quests/airplane/Eternal_Spirit.lua#L12>), `items:57400`) `airplane-118f58`
 
 **Steps to full completion**
 
@@ -1018,9 +1018,9 @@ Later era: a step of the Shaman Epic 1.5. It can't run, since neither the NPC no
 
 ### Josin Faithbringer (airplane)
 
-**Josin Faithbringer (airplane)** | **PARTIAL** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
+**Josin Faithbringer (airplane)** | **COMPLETE** | **HIGH** | Classic, SCRIPT_ONLY_DIFF
 
-The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
+(Repaired; at the audit PARTIAL:) The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summon the right tester, but wrong items are kept.
 
 `repo:airplane/Josin_Faithbringer`
 
@@ -1034,7 +1034,7 @@ The summoning step of the wiki quest Cleric Plane of Sky Tests: both books summo
 
 **Missing / broken**
 
-- `[Script]` Josin Faithbringer keeps every wrong item handed in: event_trade has no return_items. (degrades; [airplane/Josin_Faithbringer.lua:15](<../../content/quests/airplane/Josin_Faithbringer.lua#L15>)) `airplane-353aa6`
+- `[Script]` ~~Josin Faithbringer keeps every wrong item handed in: event_trade has no return_items.~~ **fixed** (degrades; [airplane/Josin_Faithbringer.lua:15](<../../content/quests/airplane/Josin_Faithbringer.lua#L15>)) `airplane-353aa6`
 
 **Steps to full completion**
 
@@ -1126,9 +1126,9 @@ Kendrick's three tests of the wiki quest Rogue Plane of Sky Tests work from hand
 
 ### Strandar Pinemist (airplane)
 
-**Strandar Pinemist (airplane)** | **PARTIAL** | **HIGH** | Classic
+**Strandar Pinemist (airplane)** | **COMPLETE** | **HIGH** | Classic
 
-Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost.
+(Repaired; at the audit PARTIAL:) Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but any other item given to Strandar is lost.
 
 `repo:airplane/Strandar_Pinemist`
 
@@ -1141,7 +1141,7 @@ Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but
 
 **Missing / broken**
 
-- `[Script]` event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC. (degrades; [airplane/Strandar_Pinemist.lua:15](<../../content/quests/airplane/Strandar_Pinemist.lua#L15>)) `airplane-468b83`
+- `[Script]` ~~event_trade never calls return_items, so a wrong item, coin or an extra item given with the book is kept by the NPC.~~ **fixed** (degrades; [airplane/Strandar_Pinemist.lua:15](<../../content/quests/airplane/Strandar_Pinemist.lua#L15>)) `airplane-468b83`
 
 **Steps to full completion**
 
@@ -1237,9 +1237,9 @@ Step of Druid Plane of Sky Tests: returning the book summons the apprentice, but
 
 ### a thunder spirit princess (airplane)
 
-**a thunder spirit princess (airplane)** | **PARTIAL** | **HIGH** | Classic, EPIC
+**a thunder spirit princess (airplane)** | **COMPLETE** | **HIGH** | Classic, EPIC
 
-Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets.
+(Repaired; at the audit PARTIAL:) Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any other hand-in, and the princess keeps whatever she gets.
 
 `repo:airplane/a_thunder_spirit_princess`
 
@@ -1253,8 +1253,8 @@ Step of the Necromancer Epic Quest: 10 gold brings Gkzzallk, but so does any oth
 
 **Missing / broken**
 
-- `[Script]` {gold == 10} is a comparison, not a price: the table holds only 'false', so check_turn_in checks nothing and every hand-in (one copper, any item) succeeds. The wiki price is 10 gold. (degrades; [airplane/a_thunder_spirit_princess.lua:13](<../../content/quests/airplane/a_thunder_spirit_princess.lua#L13>), [content/lua_modules/items.lua:16](<../../content/lua_modules/items.lua#L16>), `wiki:Necromancer_Epic_Quest`) `airplane-c591f5`
-- `[Script]` No return_items: items and extra coin given to her are lost. (degrades; [airplane/a_thunder_spirit_princess.lua:11](<../../content/quests/airplane/a_thunder_spirit_princess.lua#L11>)) `airplane-9cef21`
+- `[Script]` ~~{gold == 10} is a comparison, not a price: the table holds only 'false', so check_turn_in checks nothing and every hand-in (one copper, any item) succeeds. The wiki price is 10 gold.~~ **fixed** (degrades; [airplane/a_thunder_spirit_princess.lua:13](<../../content/quests/airplane/a_thunder_spirit_princess.lua#L13>), [content/lua_modules/items.lua:16](<../../content/lua_modules/items.lua#L16>), `wiki:Necromancer_Epic_Quest`) `airplane-c591f5`
+- `[Script]` ~~No return_items: items and extra coin given to her are lost.~~ **fixed** (degrades; [airplane/a_thunder_spirit_princess.lua:11](<../../content/quests/airplane/a_thunder_spirit_princess.lua#L11>)) `airplane-9cef21`
 
 **Steps to full completion**
 
