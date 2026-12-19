@@ -1499,7 +1499,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
 | Shark Hunting | [freportn](freportn.md) | BROKEN |
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
-| Telescope Lenses | [akanon](akanon.md) | BROKEN |
+| Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Painting | [qeynos](qeynos.md) | BROKEN |
 | The Rogue Take | [neriakc](neriakc.md) | BROKEN |

@@ -1261,7 +1261,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
-| Tergon's Spellbook Quest | [akanon](akanon.md) | PARTIAL |
+| Tergon's Spellbook Quest | [akanon](akanon.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | PARTIAL |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |

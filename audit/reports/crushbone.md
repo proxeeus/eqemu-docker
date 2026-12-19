@@ -239,5 +239,5 @@ Five of the six branches work, but the male dwarf's Worn Rune can't be handed in
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Parrying Pick Quest | [kaladimb](kaladimb.md) | BROKEN |
 | Scouts Cape Quest | [gfaydark](gfaydark.md) | COMPLETE |
-| Tergon's Spellbook Quest | [akanon](akanon.md) | PARTIAL |
+| Tergon's Spellbook Quest | [akanon](akanon.md) | COMPLETE |
 | The Falchion | [felwithea](felwithea.md) | PARTIAL |

@@ -224,7 +224,7 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Soil of Underfoot Quest | [kaladimb](kaladimb.md) | PARTIAL |
 | Solusek's Flower | [mistmoore](mistmoore.md) | COMPLETE |
 | Sylvani Leaf Quest | [kerraridge](kerraridge.md) | MISSING |
-| Telescope Lenses | [akanon](akanon.md) | BROKEN |
+| Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Orc Impaler | [kithicor](kithicor.md) | MISSING |
 | The Summoning of Fright | [paineel](paineel.md) | BROKEN |
 | Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |

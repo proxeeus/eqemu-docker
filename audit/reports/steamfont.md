@@ -211,6 +211,6 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Series C Black Boxes | [akanon](akanon.md) | COMPLETE |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
 | Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
-| Telescope Lenses | [akanon](akanon.md) | BROKEN |
+| Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | BROKEN |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |

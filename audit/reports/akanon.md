@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 55 | 27 | 3 | 4 | 1 | 0 | 20 |
+| 55 | 33 | 1 | 1 | 0 | 0 | 20 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Bertoxxulous Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Both parts are blocked: the female rat eats the vial and gives nothing back, and the reagents for part 2 have no recipe. |
 | Bozinite Pestle Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop. |
 | Bugglegupp (Quest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but the amiable faction the wiki asks for is not checked. |
-| Duster Models | PARTIAL | HIGH | Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duster X can't be made to appear. The scraps only come from other clockworks. |
+| Duster Models | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duster X can't be made to appear. The scraps only come from other clockworks. |
 | Gearheart (Quest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest can be done from start to finish, but it gives no experience or coin, and almost every reward item can't be worn by gnomes. |
 | Going Postal | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) 13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair. |
 | Guild Summons - Abbey of Deep Musing Cleric | COMPLETE | HIGH | Works: the starting note gives the tunic, factions and experience. |
@@ -39,12 +39,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Rusted Black Boxes | COMPLETE | HIGH | Works: two rusted blackboxes give coin, experience and the wiki's factions. |
 | Scrap Metal Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given. |
 | Series C Black Boxes | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) All four clockwork spiders give the same blackbox, XIIC, so the set of four for Manik can't be collected and the quest stops there. |
-| Telescope Lenses | BROKEN | HIGH | Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two. |
-| Tergon's Spellbook Quest | PARTIAL | MED | Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose. |
+| Telescope Lenses | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two. |
+| Tergon's Spellbook Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose. |
 | The Regurgitonic | COMPLETE | HIGH | Works from Te`Anara's flask to the Regurgitonic, and on to Mammoth and Spell: Invigor. |
-| Tinmizer's Fabulous Compactor (Quest) | MISSING | HIGH | Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabulous Compactor. |
-| Tiny Skeletons | BROKEN | HIGH | Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny skeletons, so the bones don't exist. |
-| Toko's Head | BROKEN | HIGH | Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants. |
+| Tinmizer's Fabulous Compactor (Quest) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabulous Compactor. |
+| Tiny Skeletons | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny skeletons, so the bones don't exist. |
+| Toko's Head | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants. |
 | Clockwork SmithXIII (akanon) | REPO_ONLY_EXTRA | MED | Later era: the last step of the Dark Reflection newbie weapon quests. Staff, stiletto and short sword work, the axe gives the wrong weapon. Remove the hand-ins. |
 | Derthix Gibblix (akanon) | REPO_ONLY_EXTRA | MED | Later era: the cleric's weapon quest of the Dark Reflection newbie line. It works. Remove it. |
 | Exterminator VIII (akanon) | REPO_ONLY_EXTRA | MED | Works: four Clockwork Rat Leg Sections for coin, experience and faction. The wiki has the NPC but no quest, and nothing found shows its era. |
@@ -339,9 +339,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Duster Models
 
-**Duster Models** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:steamfont
+**Duster Models** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont
 
-Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duster X can't be made to appear. The scraps only come from other clockworks.
+(Repaired; at the audit PARTIAL:) Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duster X can't be made to appear. The scraps only come from other clockworks.
 
 `wiki:Duster_Models`
 
@@ -357,10 +357,10 @@ Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duste
 
 **Missing / broken**
 
-- `[Script]` Sanfyrd says 'there is one more on the loose' together with the reward text, not for a single scrap, and doesn't give the 7 silver. (cosmetic; [akanon/Sanfyrd_Featherhead.lua:45](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L45>), `wiki:Duster_Models`) `akanon-cef16a`
-- `[NPC/Spawn]` Duster X never appears: only Drekon spawns him, for Daily Log 18838, and that log can't be reached while Series C Black Boxes is broken. (degrades; [akanon/Drekon_Vebnebber.lua:34](<../../content/quests/akanon/Drekon_Vebnebber.lua#L34>), [akanon/Clockwork_XVIIC.lua:8](<../../content/quests/akanon/Clockwork_XVIIC.lua#L8>), `items:18838`) `akanon-45aa9d`
-- `[Grid]` Duster X is spawned on grid 54, which doesn't exist, so he would stand still at the end of the pier and the waypoint script never runs. (cosmetic; [akanon/Drekon_Vebnebber.lua:36](<../../content/quests/akanon/Drekon_Vebnebber.lua#L36>), `grid:55/54 absent`, [akanon/##Duster_X.lua:2](<../../content/quests/akanon/%23%23Duster_X.lua#L2>)) `akanon-c8f69a`
-- `[Items/Obtainability]` Duster V and Duster X drop nothing, though each has its own scrap item and the wiki says they always drop it. The quest can only be finished with scraps from rogue clockworks or city guards. (degrades; `npc_types:55163`, `loottable:88113`, `items:13216`, `items:13217`, `wiki:Duster_V`, `wiki:Duster_X`) `akanon-459b44`
+- `[Script]` ~~Sanfyrd says 'there is one more on the loose' together with the reward text, not for a single scrap, and doesn't give the 7 silver.~~ **fixed** (cosmetic; [akanon/Sanfyrd_Featherhead.lua:45](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L45>), `wiki:Duster_Models`) `akanon-cef16a`
+- `[NPC/Spawn]` ~~Duster X never appears: only Drekon spawns him, for Daily Log 18838, and that log can't be reached while Series C Black Boxes is broken.~~ **fixed** (degrades; [akanon/Drekon_Vebnebber.lua:34](<../../content/quests/akanon/Drekon_Vebnebber.lua#L34>), [akanon/Clockwork_XVIIC.lua:8](<../../content/quests/akanon/Clockwork_XVIIC.lua#L8>), `items:18838`) `akanon-45aa9d`
+- `[Grid]` ~~Duster X is spawned on grid 54, which doesn't exist, so he would stand still at the end of the pier and the waypoint script never runs.~~ **fixed** (cosmetic; [akanon/Drekon_Vebnebber.lua:36](<../../content/quests/akanon/Drekon_Vebnebber.lua#L36>), `grid:55/54 absent`, [akanon/##Duster_X.lua:2](<../../content/quests/akanon/%23%23Duster_X.lua#L2>)) `akanon-c8f69a`
+- `[Items/Obtainability]` ~~Duster V and Duster X drop nothing, though each has its own scrap item and the wiki says they always drop it. The quest can only be finished with scraps from rogue clockworks or city guards.~~ **fixed** (degrades; `npc_types:55163`, `loottable:88113`, `items:13216`, `items:13217`, `wiki:Duster_V`, `wiki:Duster_X`) `akanon-459b44`
 
 **Steps to full completion**
 
@@ -924,7 +924,7 @@ Works: two rusted blackboxes give coin, experience and the wiki's factions.
 
 - `[Script]` ~~The reward text is marked as not official.~~ **fixed** (cosmetic; [akanon/Sanfyrd_Featherhead.lua:22](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L22>)) `akanon-bb57c5`
 - `[Wiki Discrepancy]` ~~Earring of Fire Reflection (10303) and Small Scarab Helm (2175) are listed as rewards but are not in the random list. The helm's own wiki page also names this quest; the earring's doesn't.~~ **fixed** (degrades; [akanon/Sanfyrd_Featherhead.lua:23](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L23>), `wiki:Scrap_Metal_Quest`, `wiki:Small_Scarab_Helm`, `items:10303`, `items:2175`) `akanon-302ccc`
-- `[Wiki Discrepancy]` The wiki's Tinmizer's Fabulous Compactor is not in the database; the script gives Tinmizer's Stupendous Contraption, which the wiki also ties to this quest. (cosmetic; `items:17033`, `wiki:Scrap_Metal_Quest`, `wiki:Tinmizer's_Stupendous_Contraption`) `akanon-b2ec1f`
+- `[Wiki Discrepancy]` ~~The wiki's Tinmizer's Fabulous Compactor is not in the database; the script gives Tinmizer's Stupendous Contraption, which the wiki also ties to this quest.~~ **fixed** (cosmetic; `items:17033`, `wiki:Scrap_Metal_Quest`, `wiki:Tinmizer's_Stupendous_Contraption`) `akanon-b2ec1f`
 
 **Steps to full completion**
 
@@ -1003,9 +1003,9 @@ Works: two rusted blackboxes give coin, experience and the wiki's factions.
 
 ### Telescope Lenses
 
-**Telescope Lenses** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:steamfont, CROSS_ZONE:lfaydark, CROSS_ZONE:gfaydark, CROSS_ZONE:freporte
+**Telescope Lenses** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont, CROSS_ZONE:lfaydark, CROSS_ZONE:gfaydark, CROSS_ZONE:freporte
 
-Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two.
+(Repaired; at the audit BROKEN:) Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two.
 
 `wiki:Telescope_Lenses`
 
@@ -1020,12 +1020,12 @@ Three of the four lenses can be collected. Fodin never gives his, so the hand-in
 
 **Missing / broken**
 
-- `[Script]` Fodin has no reply to 'spare lens' and doesn't give Telescope Lens 13277. Nothing else gives it, and Tobon needs it. (blocks; [steamfont/Fodin_Frugrin.pl:1-10](<../../content/quests/steamfont/Fodin_Frugrin.pl#L1>), `items:13277`, [akanon/Tobon_Starpyre.lua:47](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>)) `akanon-1355de`
-- `[Script]` Tindo and Phiz answer only a hail. The clues to Bidl in Kelethin and to the dark elf in Freeport are missing, and so is Phiz's Filthy Towel (18867), which names the tavern. (degrades; [steamfont/Tindo_Frugrin.pl:2-4](<../../content/quests/steamfont/Tindo_Frugrin.pl#L2>), [steamfont/Phiz_Frugrin.pl:2-4](<../../content/quests/steamfont/Phiz_Frugrin.pl#L2>), `items:18867`) `akanon-e2cd36`
-- `[Script]` Of the losing cards, only 22299 and 22295 get a reply: the 'or' list checks just its first entry. The others are handed back as unwanted. There are also seven cards, not the five she speaks of. (cosmetic; [freporte/Zenita_D-Rin.lua:28-30](<../../content/quests/freporte/Zenita_D-Rin.lua#L28>)) `akanon-e43814`
-- `[NPC/Spawn]` Zenita offers a fight for the lens, but neither version of her has a loot table, so killing her gives nothing. (degrades; [freporte/Zenita_D-Rin.lua:12-14](<../../content/quests/freporte/Zenita_D-Rin.lua#L12>), `npc_types:10113`, `npc_types:10153`) `akanon-1f710a`
-- `[Faction]` The lens hand-in changes no faction. The wiki lists Eldritch Collective, Gem Choppers and King Ak'Anon better, Dark Reflection and The Dead worse. (degrades; [akanon/Tobon_Starpyre.lua:47-52](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>), `wiki:Telescope_Lenses`) `akanon-f2fe1e`
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [akanon/Tobon_Starpyre.lua:47](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>), `wiki:Telescope_Lenses`) `akanon-e1e3a6`
+- `[Script]` ~~Fodin has no reply to 'spare lens' and doesn't give Telescope Lens 13277. Nothing else gives it, and Tobon needs it.~~ **fixed** (blocks; [steamfont/Fodin_Frugrin.pl:1-10](<../../content/quests/steamfont/Fodin_Frugrin.pl#L1>), `items:13277`, [akanon/Tobon_Starpyre.lua:47](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>)) `akanon-1355de`
+- `[Script]` ~~Tindo and Phiz answer only a hail. The clues to Bidl in Kelethin and to the dark elf in Freeport are missing, and so is Phiz's Filthy Towel (18867), which names the tavern.~~ **fixed** (degrades; [steamfont/Tindo_Frugrin.pl:2-4](<../../content/quests/steamfont/Tindo_Frugrin.pl#L2>), [steamfont/Phiz_Frugrin.pl:2-4](<../../content/quests/steamfont/Phiz_Frugrin.pl#L2>), `items:18867`) `akanon-e2cd36`
+- `[Script]` ~~Of the losing cards, only 22299 and 22295 get a reply: the 'or' list checks just its first entry. The others are handed back as unwanted. There are also seven cards, not the five she speaks of.~~ **fixed** (cosmetic; [freporte/Zenita_D-Rin.lua:28-30](<../../content/quests/freporte/Zenita_D-Rin.lua#L28>)) `akanon-e43814`
+- `[NPC/Spawn]` ~~Zenita offers a fight for the lens, but neither version of her has a loot table, so killing her gives nothing.~~ **fixed** (degrades; [freporte/Zenita_D-Rin.lua:12-14](<../../content/quests/freporte/Zenita_D-Rin.lua#L12>), `npc_types:10113`, `npc_types:10153`) `akanon-1f710a`
+- `[Faction]` ~~The lens hand-in changes no faction. The wiki lists Eldritch Collective, Gem Choppers and King Ak'Anon better, Dark Reflection and The Dead worse.~~ **fixed** (degrades; [akanon/Tobon_Starpyre.lua:47-52](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>), `wiki:Telescope_Lenses`) `akanon-f2fe1e`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [akanon/Tobon_Starpyre.lua:47](<../../content/quests/akanon/Tobon_Starpyre.lua#L47>), `wiki:Telescope_Lenses`) `akanon-e1e3a6`
 
 **Steps to full completion**
 
@@ -1082,9 +1082,9 @@ Three of the four lenses can be collected. Fodin never gives his, so the hand-in
 
 ### Tergon's Spellbook Quest
 
-**Tergon's Spellbook Quest** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:crushbone
+**Tergon's Spellbook Quest** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:crushbone
 
-Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose.
+(Repaired; at the audit PARTIAL:) Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose.
 
 `wiki:Tergon's_Spellbook_Quest`
 
@@ -1098,10 +1098,10 @@ Can be finished, but returning the spellbook gives no item, and the trail throug
 
 **Missing / broken**
 
-- `[Script]` Tergon says 'here is your reward for such effort' and gives no item. The wiki says an item, usually a scroll; its newer write-up lists only factions, hence MED. (degrades; [akanon/Tergon_Brenclog.lua:41](<../../content/quests/akanon/Tergon_Brenclog.lua#L41>), `wiki:Tergon's_Spellbook_Quest`) `akanon-30e3f8`
-- `[Script]` Dooly only answers 'Retlon Brenclog'. Tergon calls him just 'my brother Retlon', and the wiki's 'Where is Retlon?' gets no answer, so the lead to Crushbone is missed. (degrades; [freportw/Dooly_Jonkers.lua:4](<../../content/quests/freportw/Dooly_Jonkers.lua#L4>), [akanon/Tergon_Brenclog.lua:13](<../../content/quests/akanon/Tergon_Brenclog.lua#L13>)) `akanon-0070cb`
-- `[Script]` Retlon has no reply to 'get me out' or 'spellbook', and leaves on taking the letter, right after asking for key 15. (cosmetic; [crushbone/Retlon_Brenclog.lua:2](<../../content/quests/crushbone/Retlon_Brenclog.lua#L2>), [crushbone/Retlon_Brenclog.lua:29](<../../content/quests/crushbone/Retlon_Brenclog.lua#L29>)) `akanon-b5ef51`
-- `[Faction]` Retlon's letter hand-in doesn't lower Dark Reflection, as it does on the wiki. (degrades; [crushbone/Retlon_Brenclog.lua:24](<../../content/quests/crushbone/Retlon_Brenclog.lua#L24>), `wiki:Tergon's_Spellbook_Quest`) `akanon-077a73`
+- `[Script]` ~~Tergon says 'here is your reward for such effort' and gives no item. The wiki says an item, usually a scroll; its newer write-up lists only factions, hence MED.~~ **fixed** (degrades; [akanon/Tergon_Brenclog.lua:41](<../../content/quests/akanon/Tergon_Brenclog.lua#L41>), `wiki:Tergon's_Spellbook_Quest`) `akanon-30e3f8`
+- `[Script]` ~~Dooly only answers 'Retlon Brenclog'. Tergon calls him just 'my brother Retlon', and the wiki's 'Where is Retlon?' gets no answer, so the lead to Crushbone is missed.~~ **fixed** (degrades; [freportw/Dooly_Jonkers.lua:4](<../../content/quests/freportw/Dooly_Jonkers.lua#L4>), [akanon/Tergon_Brenclog.lua:13](<../../content/quests/akanon/Tergon_Brenclog.lua#L13>)) `akanon-0070cb`
+- `[Script]` ~~Retlon has no reply to 'get me out' or 'spellbook', and leaves on taking the letter, right after asking for key 15.~~ **fixed** (cosmetic; [crushbone/Retlon_Brenclog.lua:2](<../../content/quests/crushbone/Retlon_Brenclog.lua#L2>), [crushbone/Retlon_Brenclog.lua:29](<../../content/quests/crushbone/Retlon_Brenclog.lua#L29>)) `akanon-b5ef51`
+- `[Faction]` ~~Retlon's letter hand-in doesn't lower Dark Reflection, as it does on the wiki.~~ **fixed** (degrades; [crushbone/Retlon_Brenclog.lua:24](<../../content/quests/crushbone/Retlon_Brenclog.lua#L24>), `wiki:Tergon's_Spellbook_Quest`) `akanon-077a73`
 
 **Steps to full completion**
 
@@ -1157,9 +1157,9 @@ Works from Te`Anara's flask to the Regurgitonic, and on to Mammoth and Spell: In
 
 ### Tinmizer's Fabulous Compactor (Quest)
 
-**Tinmizer's Fabulous Compactor (Quest)** | **MISSING** | **HIGH** | Classic
+**Tinmizer's Fabulous Compactor (Quest)** | **COMPLETE** | **HIGH** | Classic
 
-Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabulous Compactor.
+(Repaired; at the audit MISSING:) Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabulous Compactor.
 
 `wiki:Tinmizer's_Fabulous_Compactor_(Quest)`
 
@@ -1173,8 +1173,8 @@ Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabu
 
 **Missing / broken**
 
-- `[Script]` Kozyn has no script: he doesn't speak and takes nothing for a gem. (blocks; `npc_types:55223`, `wiki:Tinmizer's_Fabulous_Compactor_(Quest)`) `akanon-2d62ae`
-- `[Items/Obtainability]` Tinmizer's Fabulous Compactor, the item to hand in, is not in the items table, and the scrap metal reward list has no entry for it. The wiki describes it as a container with no slots. (blocks; [akanon/Sanfyrd_Featherhead.lua:23](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L23>), `wiki:Scrap_Metal_Quest`) `akanon-f37aed`
+- `[Script]` ~~Kozyn has no script: he doesn't speak and takes nothing for a gem.~~ **fixed** (blocks; `npc_types:55223`, `wiki:Tinmizer's_Fabulous_Compactor_(Quest)`) `akanon-2d62ae`
+- `[Items/Obtainability]` ~~Tinmizer's Fabulous Compactor, the item to hand in, is not in the items table, and the scrap metal reward list has no entry for it. The wiki describes it as a container with no slots.~~ **fixed** (blocks; [akanon/Sanfyrd_Featherhead.lua:23](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L23>), `wiki:Scrap_Metal_Quest`) `akanon-f37aed`
 
 **Steps to full completion**
 
@@ -1222,9 +1222,9 @@ Nothing of it exists: Kozyn has no script, and no item is called Tinmizer's Fabu
 
 ### Tiny Skeletons
 
-**Tiny Skeletons** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:northkarana
+**Tiny Skeletons** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:northkarana
 
-Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny skeletons, so the bones don't exist.
+(Repaired; at the audit BROKEN:) Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny skeletons, so the bones don't exist.
 
 `wiki:Tiny_Skeletons`
 
@@ -1239,12 +1239,12 @@ Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny
 
 **Missing / broken**
 
-- `[Script]` The 'spawns' timer is never stopped: five more mobs appear every 10 seconds until Dexlin is gone. (degrades; [northkarana/Watchman_Dexlin.lua:20](<../../content/quests/northkarana/Watchman_Dexlin.lua#L20>), [northkarana/Watchman_Dexlin.lua:41](<../../content/quests/northkarana/Watchman_Dexlin.lua#L41>)) `akanon-2cead1`
-- `[NPC/Spawn]` The script spawns npc 13120, a grizzly bear, five times. The tiny skeleton is 13118, the only source of the Very Tiny Crumpled Skeleton (12377). (blocks; [northkarana/Watchman_Dexlin.lua:43](<../../content/quests/northkarana/Watchman_Dexlin.lua#L43>), `npc_types:13120`, `npc_types:13118`, `items:12377`) `akanon-e07e88`
-- `[NPC/Spawn]` One spawn point has y 10351, far outside the zone (spawns there run from y -4217 to 1427). It looks like 1035.1 without its decimal point. (degrades; [northkarana/Watchman_Dexlin.lua:44](<../../content/quests/northkarana/Watchman_Dexlin.lua#L44>)) `akanon-4e49d6`
-- `[NPC/Spawn]` No day cycle: when the L45 merchant Bilbis Briar wins the 50/50 roll, he stays and Dexlin can't appear until somebody kills him or the zone restarts. The wiki has one of the two appear each morning and Dexlin leave at 8 PM. (degrades; `spawn2:9850`, `spawnentry:12149/13075`, `wiki:Tiny_Skeletons`) `akanon-63025c`
-- `[Grid]` The spawned mobs get grid 106, which has no waypoints in this zone. They should stand still anyway. (cosmetic; `grid:106/13`, [northkarana/Watchman_Dexlin.lua:43](<../../content/quests/northkarana/Watchman_Dexlin.lua#L43>)) `akanon-059e2b`
-- `[Faction]` The wiki asks for amiable faction; the script has no check. Dexlin's primary faction is Miners Guild 628, not Gem Choppers. (degrades; [northkarana/Watchman_Dexlin.lua:17](<../../content/quests/northkarana/Watchman_Dexlin.lua#L17>), `npc_faction:3331`, `wiki:Tiny_Skeletons`) `akanon-83a4e9`
+- `[Script]` ~~The 'spawns' timer is never stopped: five more mobs appear every 10 seconds until Dexlin is gone.~~ **fixed** (degrades; [northkarana/Watchman_Dexlin.lua:20](<../../content/quests/northkarana/Watchman_Dexlin.lua#L20>), [northkarana/Watchman_Dexlin.lua:41](<../../content/quests/northkarana/Watchman_Dexlin.lua#L41>)) `akanon-2cead1`
+- `[NPC/Spawn]` ~~The script spawns npc 13120, a grizzly bear, five times. The tiny skeleton is 13118, the only source of the Very Tiny Crumpled Skeleton (12377).~~ **fixed** (blocks; [northkarana/Watchman_Dexlin.lua:43](<../../content/quests/northkarana/Watchman_Dexlin.lua#L43>), `npc_types:13120`, `npc_types:13118`, `items:12377`) `akanon-e07e88`
+- `[NPC/Spawn]` ~~One spawn point has y 10351, far outside the zone (spawns there run from y -4217 to 1427). It looks like 1035.1 without its decimal point.~~ **fixed** (degrades; [northkarana/Watchman_Dexlin.lua:44](<../../content/quests/northkarana/Watchman_Dexlin.lua#L44>)) `akanon-4e49d6`
+- `[NPC/Spawn]` ~~No day cycle: when the L45 merchant Bilbis Briar wins the 50/50 roll, he stays and Dexlin can't appear until somebody kills him or the zone restarts. The wiki has one of the two appear each morning and Dexlin leave at 8 PM.~~ **fixed** (degrades; `spawn2:9850`, `spawnentry:12149/13075`, `wiki:Tiny_Skeletons`) `akanon-63025c`
+- `[Grid]` ~~The spawned mobs get grid 106, which has no waypoints in this zone. They should stand still anyway.~~ **fixed** (cosmetic; `grid:106/13`, [northkarana/Watchman_Dexlin.lua:43](<../../content/quests/northkarana/Watchman_Dexlin.lua#L43>)) `akanon-059e2b`
+- `[Faction]` ~~The wiki asks for amiable faction; the script has no check. Dexlin's primary faction is Miners Guild 628, not Gem Choppers.~~ **fixed** (degrades; [northkarana/Watchman_Dexlin.lua:17](<../../content/quests/northkarana/Watchman_Dexlin.lua#L17>), `npc_faction:3331`, `wiki:Tiny_Skeletons`) `akanon-83a4e9`
 
 **Steps to full completion**
 
@@ -1279,9 +1279,9 @@ Can't be finished: Watchman Dexlin's script spawns grizzly bears instead of tiny
 
 ### Toko's Head
 
-**Toko's Head** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:oot
+**Toko's Head** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oot
 
-Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants.
+(Repaired; at the audit BROKEN:) Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants.
 
 `wiki:Toko's_Head`
 
@@ -1295,8 +1295,8 @@ Can't be finished: Toko Binlittle doesn't drop the head that Tergon wants.
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Teir`Dal Head (13388) can't be obtained. The wiki has Toko always drop it; his loottable 5446 lacks it. (blocks; `items:13388`, `loottable:5446`, [akanon/Tergon_Brenclog.lua:49](<../../content/quests/akanon/Tergon_Brenclog.lua#L49>), `wiki:Toko_Binlittle`) `akanon-482e01`
-- `[Wiki Discrepancy]` The Elemental Grimoire has 10 slots and weighs 4.0; the wiki says 4 slots and 0.4. (cosmetic; `items:17502`, `wiki:Elemental_Grimoire`) `akanon-39b948`
+- `[Items/Obtainability]` ~~Teir`Dal Head (13388) can't be obtained. The wiki has Toko always drop it; his loottable 5446 lacks it.~~ **fixed** (blocks; `items:13388`, `loottable:5446`, [akanon/Tergon_Brenclog.lua:49](<../../content/quests/akanon/Tergon_Brenclog.lua#L49>), `wiki:Toko_Binlittle`) `akanon-482e01`
+- `[Wiki Discrepancy]` The Elemental Grimoire has 10 slots and weighs 4.0; the wiki says 4 slots and 0.4. **kept as it is**: Kept at 10 slots and 4.0: it is the magician research container, and 18 of its 99 recipes need 5 or 6 items, so the wiki's 4 slots would break them. The other research books are also 10 slots and 4.0. (cosmetic; `items:17502`, `wiki:Elemental_Grimoire`) `akanon-39b948`
 
 **Steps to full completion**
 

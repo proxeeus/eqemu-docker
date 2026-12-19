@@ -374,6 +374,6 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | The Bind | [rivervale](rivervale.md) | PARTIAL |
 | The Summoning of Dread | [paineel](paineel.md) | BROKEN |
-| Tiny Skeletons | [akanon](akanon.md) | BROKEN |
+| Tiny Skeletons | [akanon](akanon.md) | COMPLETE |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |
 | Winds of Karana | [southkarana](southkarana.md) | PARTIAL |

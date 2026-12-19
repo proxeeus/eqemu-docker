@@ -1342,5 +1342,5 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Soil of Underfoot | [kaladimb](kaladimb.md) | PARTIAL |
 | Soil of Underfoot Quest | [kaladimb](kaladimb.md) | PARTIAL |
 | Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
-| Telescope Lenses | [akanon](akanon.md) | BROKEN |
+| Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |
