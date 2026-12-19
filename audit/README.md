@@ -25,6 +25,8 @@ python3 tools/quest_audit/report.py status                      # progress and t
 python3 tools/quest_audit/report.py fixed "Monk Plane of Sky" "note"       # a quest is repaired
 python3 tools/quest_audit/report.py fixed airplane-e9c568 airplane-c553ba "note"  # only these findings are
 python3 tools/quest_audit/report.py unfixed airplane-e9c568     # take that back
+python3 tools/quest_audit/report.py kept akanon-139d01 "why"    # reviewed, left as it is on purpose
+python3 tools/quest_audit/report.py unkept akanon-139d01        # take that back
 python3 tools/quest_audit/report.py check qeynos.1              # validate a result file after editing it
 python3 tools/quest_audit/report.py render                      # rebuild reports, index and dashboard
 python3 tools/quest_audit/q.py                                  # look up NPCs, items, factions, scripts, wiki pages
@@ -33,7 +35,9 @@ python3 tools/quest_audit/q.py                                  # look up NPCs, 
 Marking a whole quest marks its blocking and degrading findings; cosmetic ones are ticked one by one. Each change
 rebuilds the dashboard, reports and index. The status follows: with all blocking findings fixed a quest is
 Partial, and with the degrading ones fixed too it is Complete. The audited status stays visible next to it, and the marks are
-kept in `fixes_done.json`.
+stored in `fixes_done.json`. A finding you decide to leave as it is (a wiki difference where the database is right, say) is
+marked kept, with the reason as its note: it is no longer open, but it doesn't count as fixed and doesn't change the status.
+In the dashboard, the Findings tab with the state filter on Open lists what is still to review.
 
 After changing quests or the database, refresh the evidence before auditing a zone again (about 3 minutes):
 

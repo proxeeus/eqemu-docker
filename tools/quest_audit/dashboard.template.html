@@ -54,7 +54,8 @@ pre{padding:8px 10px;overflow:auto;margin:6px 0;max-height:360px}
 .act button.plain{background:none;color:inherit;border-color:var(--line)}.act input{flex:0 1 280px}
 li.tickable{list-style:none;margin-left:-20px;display:grid;grid-template-columns:22px minmax(0,1fr)}
 li.tickable input,td input[type=checkbox]{width:16px;height:16px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
-.done>.txt,tr.done .txt{opacity:.55;text-decoration:line-through}.when{color:var(--ink2);font-size:12px}
+.done>.txt,tr.done .txt{opacity:.55;text-decoration:line-through}.kept>.txt,tr.kept .txt{opacity:.55}
+button.keep{font-size:12px;padding:1px 8px;margin-left:6px}.when{color:var(--ink2);font-size:12px}
 .flag{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--ink2)}
 td .copy{font:inherit;white-space:nowrap;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
 .busy{opacity:.5;pointer-events:none}
@@ -77,7 +78,7 @@ td .copy{font:inherit;white-space:nowrap;color:inherit;background:none;border:1p
   <select id="f-era" aria-label="Era"></select>
   <select id="f-cat" aria-label="Issue category"></select>
   <select id="f-sev" aria-label="Severity"><option value="">Any severity</option><option value="blocks">Blocks</option><option value="degrades">Degrades</option><option value="cosmetic">Cosmetic</option></select>
-  <label class="tick"><input type="checkbox" id="f-open"> Hide fixed</label>
+  <select id="f-state" aria-label="Finding state"><option value="">Any state</option><option value="open">Open</option><option value="fixed">Fixed</option><option value="kept">Kept as it is</option></select>
   <button class="link" id="clear">Clear filters</button>
 </div>
 <div class="card" id="out"></div>
@@ -88,7 +89,7 @@ const D = /*DATA*/null;
 const ST = {COMPLETE:["--good","✓","Complete"],PARTIAL:["--warn","!","Partial"],BROKEN:["--crit","✕","Broken"],MISSING:["--serious","?","Missing"],
   WIKI_ONLY_UNVERIFIED:["--none","W","Wiki only, unverified"],REPO_ONLY_EXTRA:["--extra","+","Repo only, extra"]};
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const S = {v:"zones",text:"",zone:"",era:"",cat:"",sev:"",open:false,status:"",sort:"era",dir:1};
+const S = {v:"zones",text:"",zone:"",era:"",cat:"",sev:"",state:"",status:"",sort:"era",dir:1};
 const Q = D.zones.flatMap(z => z.quests.map(q => ({...q, z:z.z, issues:q.issues||[], fixes:q.fixes||[], hay:JSON.stringify([q.id,q.tags,q.title,q.summary,q.issues,q.fixes,q.verified]).toLowerCase()})));
 let EDIT = false;
 const total = D.zones.reduce((a,z)=>a+z.total,0), left = total - Q.length;
@@ -99,24 +100,26 @@ function bar(c, all){
   return `<div class="bar" role="img" aria-label="${D.statuses.filter(s=>c[s]).map(s=>ST[s][2]+" "+c[s]).join(", ")||"not audited"}">${parts}${rest>0?`<i style="flex:${rest}" title="Not audited: ${rest}"></i>`:""}</div>`;
 }
 const count = qs => qs.reduce((c,q)=>(c[q.status]=(c[q.status]||0)+1,c),{});
-const openIssues = is => is.filter(i=>!i.fixed && i.severity!=="cosmetic").length;
-function hitIssue(i){return (!S.cat||i.category===S.cat)&&(!S.sev||i.severity===S.sev)&&(!S.open||!i.fixed)}
+const isOpen = i => !i.fixed && !i.kept, stateOf = i => i.fixed ? "fixed" : i.kept ? "kept" : "open";
+const openIssues = is => is.filter(i=>isOpen(i) && i.severity!=="cosmetic").length;
+function hitIssue(i){return (!S.cat||i.category===S.cat)&&(!S.sev||i.severity===S.sev)&&(!S.state||stateOf(i)===S.state)}
 function quests(){
   const t = S.text.toLowerCase();
   return Q.filter(q=>(!S.zone||q.z===S.zone)&&(!S.era||q.era===S.era)&&(!S.status||q.status===S.status)&&(!t||q.hay.includes(t)||q.z===t)
-    &&(!(S.cat||S.sev||S.open)||q.issues.some(hitIssue)));
+    &&(!(S.cat||S.sev||S.state)||q.issues.some(hitIssue)));
 }
 function overview(){
-  const c = count(Q), done = D.zones.filter(z=>z.done===z.parts).length, all = D.zones.flatMap(z=>z.issues).concat(Q.flatMap(q=>q.issues)), fixed = all.filter(i=>i.fixed).length;
-  $("#sub").textContent = EDIT ? "Tick a finding when it is fixed. Changes are saved at once." : `Updated ${D.made}. To tick off findings here, open this page with "Open dashboard.command" in the audit folder.`;
+  const c = count(Q), done = D.zones.filter(z=>z.done===z.parts).length, all = D.zones.flatMap(z=>z.issues).concat(Q.flatMap(q=>q.issues)), fixed = all.filter(i=>i.fixed).length, kept = all.filter(i=>i.kept).length;
+  $("#sub").textContent = EDIT ? "Tick a finding when it is fixed, or keep it as it is when you decide not to change it. Changes are saved at once." : `Updated ${D.made}. To tick off findings here, open this page with "Open dashboard.command" in the audit folder.`;
   $("#over").innerHTML = `<div class="row"><div><div class="big">${Q.length} of ${total}</div><small>quests audited</small></div>
     <div><div class="big">${done} of ${D.zones.length}</div><small>zones done</small></div>
     <div><div class="big">${fixed} of ${all.length}</div><small>findings fixed</small></div>
+    <div><div class="big">${kept}</div><small>kept as they are</small></div>
     <div><div class="big">${Q.filter(q=>q.was).length}</div><small>quests repaired</small></div></div>${bar(c,total)}
     <div class="legend">${D.statuses.map(s=>`<button data-s="${s}" aria-pressed="${S.status===s}">${tag(s)} ${c[s]||0}</button>`).join("")}${left?`<span style="padding:4px 10px;color:var(--ink2)">Not audited ${left}</span>`:""}</div>`;
 }
 function zonesView(){
-  const t = S.text.toLowerCase(), filtered = S.status||S.cat||S.sev||S.open;
+  const t = S.text.toLowerCase(), filtered = S.status||S.cat||S.sev||S.state;
   let rows = D.zones.map(z=>{
     const qs = quests().filter(q=>q.z===z.z), all = Q.filter(q=>q.z===z.z);
     return {z:z.z,name:z.name,era:z.era||"",total:z.total,c:count(filtered?qs:all),n:all.length,hits:qs.length,state:z.done===z.parts?"done":z.done?"in progress":"pending",
@@ -129,17 +132,19 @@ function zonesView(){
     `<tr class="go" data-zone="${r.z}"><td><button class="link">${esc(r.name)}</button> <span class="meta" style="color:var(--ink2)">${r.z}</span></td><td>${r.era}</td><td>${r.total?bar(r.c,filtered?r.hits:r.total):'<span style="color:var(--ink2)">no quests start here</span>'}</td><td class="n">${r.total}</td><td class="n">${r.open}</td><td>${r.state}</td><td>${r.state==="pending"?"":`<a href="reports/${r.z}.md">report</a>`}</td><td>${zoneTodo(r.z)?`<button class="copy" data-copy="zone" aria-label="Copy prompt for ${esc(r.name)}">Copy prompt</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No zone matches these filters.</p>`;
 }
 const cites = c => (c||[]).map(x=>`<code>${esc(x)}</code>`).join(" ");
-const when = i => i.fixed ? ` <span class="when">fixed ${esc(i.fixed.date)}${i.fixed.note?": "+esc(i.fixed.note):""}</span>` : "";
+const when = i => { const m = i.fixed||i.kept; return m ? ` <span class="when">${i.fixed?"fixed":"kept as it is"} ${esc(m.date)}${m.note?": "+esc(m.note):""}</span>` : ""; };
+const cls = i => i.fixed ? "done" : i.kept ? "kept" : "";
 const box = i => `<input type="checkbox" data-fid="${i.fid}" ${i.fixed?"checked":""} aria-label="Fixed: ${esc(i.text.slice(0,80))}">`;
+const keep = i => i.fixed ? "" : `<button class="plain keep" data-keep="${i.fid}" aria-pressed="${!!i.kept}" title="${i.kept?"Make it open again":"Reviewed: leave it as it is. Doesn't count as fixed."}">${i.kept?"Undo keep":"Keep as is"}</button>`;
 const issue = i => {
-  const text = `<span class="txt"><b>${esc(i.category)}</b>, ${i.severity}: ${esc(i.text)} ${cites(i.cites)}</span> <code>${i.fid}</code>${when(i)}`;
-  return EDIT ? `<li class="tickable ${i.fixed?"done":""}">${box(i)}<span class="${i.fixed?"done":""}">${text}</span></li>` : `<li class="${i.fixed?"done":""}">${text}</li>`;
+  const text = `<span class="txt"><b>${esc(i.category)}</b>, ${i.severity}: ${esc(i.text)} ${cites(i.cites)}</span> <code>${i.fid}</code>${when(i)}${EDIT?keep(i):""}`;
+  return EDIT ? `<li class="tickable ${cls(i)}">${box(i)}<span class="${cls(i)}">${text}</span></li>` : `<li class="${cls(i)}">${text}</li>`;
 };
-const openOf = q => q.issues.filter(i=>!i.fixed), seriousOf = q => openOf(q).filter(i=>i.severity!=="cosmetic");
+const openOf = q => q.issues.filter(isOpen), seriousOf = q => openOf(q).filter(i=>i.severity!=="cosmetic");
 function actions(q){
-  const serious = q.issues.filter(i=>i.severity!=="cosmetic"), open = seriousOf(q), todo = openOf(q).length;
+  const repaired = q.issues.filter(i=>i.severity!=="cosmetic"&&i.fixed), open = seriousOf(q), todo = openOf(q).length;
   if(!EDIT && !todo) return "";
-  return `<div class="act">${EDIT&&open.length?`<button data-all="${esc(q.id)}">Mark quest as repaired</button>`:""}${EDIT&&serious.length>open.length?`<button class="plain" data-none="${esc(q.id)}">Undo its repairs</button>`:""}
+  return `<div class="act">${EDIT&&open.length?`<button data-all="${esc(q.id)}">Mark quest as repaired</button>`:""}${EDIT&&repaired.length?`<button class="plain" data-none="${esc(q.id)}">Undo its repairs</button>`:""}
     ${todo?`<button class="plain" data-copy="quest">Copy prompt</button>${q.ask.length?`<span class="flag" title="${esc(q.ask.join("\n"))}">Has an open question</span>`:""}`:""}
     ${EDIT?`<input type="text" class="note" maxlength="500" placeholder="Note for the next tick (optional)" aria-label="Note">`:""}</div>`;
 }
@@ -149,7 +154,8 @@ const RULES = `How to work:
 - The facts about this server are in tools/quest_audit/AUDITOR.md. Look things up with python3 tools/quest_audit/q.py (a copy of the database from the audit). Don't use upstream EQEmu or ProjectEQ repositories.
 - Edit scripts in content/quests. Put database changes in one SQL file for me to review, and don't run it.
 - Ask me about open questions instead of guessing. If I say so, use the placeholder values.
-- When you are done, mark what is really fixed with: python3 tools/quest_audit/report.py fixed <finding id>... "note". Leave out findings that still wait for SQL to be run, and list them for me.`;
+- When you are done, mark what is really fixed with: python3 tools/quest_audit/report.py fixed <finding id>... "note". Leave out findings that still wait for SQL to be run, and list them for me.
+- If I decide to leave a finding as it is, mark it with: python3 tools/quest_audit/report.py kept <finding id> "why".`;
 const fence = (lang, text) => "```"+lang+"\n"+String(text).trim()+"\n```";
 function questPrompt(q){
   const done = q.issues.length-openOf(q).length;
@@ -160,7 +166,7 @@ function questPrompt(q){
     q.ask.length&&`Open questions, ask me first:\n${q.ask.map(x=>"- "+x).join("\n")}`, RULES].filter(Boolean).join("\n\n");
 }
 function zonePrompt(name){
-  const z = D.zones.find(z=>z.z===name), qs = Q.filter(q=>q.z===name&&seriousOf(q).length), own = z.issues.filter(i=>!i.fixed&&i.severity!=="cosmetic");
+  const z = D.zones.find(z=>z.z===name), qs = Q.filter(q=>q.z===name&&seriousOf(q).length), own = z.issues.filter(i=>isOpen(i)&&i.severity!=="cosmetic");
   const list = qs => qs.map(q=>`${q.title} (${q.id}), ${ST[q.status][2].toLowerCase()}\n${seriousOf(q).map(line).join("\n")}${q.ask.length?`\n- OPEN QUESTION: ${q.ask.join(" ")}`:""}`).join("\n\n");
   const ready = qs.filter(q=>!q.ask.length), ask = qs.filter(q=>q.ask.length);
   return [`Fix the open findings of the zone ${name} (${z.name}). They come from the quest audit in this repository (eqemu-docker). The proposed fixes, with code and SQL, are under each quest's "Steps to full completion" in audit/reports/${name}.md: read them there. Cosmetic findings are left out here.`,
@@ -169,7 +175,7 @@ function zonePrompt(name){
     own.length&&`ZONE DEFECTS OUTSIDE THE QUESTS\n${own.map(line).join("\n")}`,
     `Some fixes of different quests touch the same script, NPC or loot table. Compare them before you apply them.`, RULES].filter(Boolean).join("\n\n");
 }
-const zoneTodo = name => Q.some(q=>q.z===name&&seriousOf(q).length)||D.zones.find(z=>z.z===name).issues.some(i=>!i.fixed&&i.severity!=="cosmetic");
+const zoneTodo = name => Q.some(q=>q.z===name&&seriousOf(q).length)||D.zones.find(z=>z.z===name).issues.some(i=>isOpen(i)&&i.severity!=="cosmetic");
 async function copy(text, what){
   let ok = false;
   try{await navigator.clipboard.writeText(text);ok=true}catch(e){
@@ -200,7 +206,7 @@ function findingsView(){
   const order = {blocks:0,degrades:1,cosmetic:2};
   const r = rows.filter(x=>hitIssue(x.i)&&(!t||JSON.stringify([x.z,x.q,x.i]).toLowerCase().includes(t))).sort((a,b)=>order[a.i.severity]-order[b.i.severity]||a.z.localeCompare(b.z));
   return r.length?`<div class="scroll"><table><thead><tr>${EDIT?"<th>Fixed</th>":""}<th>Severity</th><th>Zone</th><th>Quest</th><th>Category</th><th>Finding</th><th>Id</th></tr></thead><tbody>${r.slice(0,shown*2).map(x=>
-    `<tr class="${x.i.fixed?"done":""}">${EDIT?`<td>${box(x.i)}</td>`:""}<td>${x.i.severity}</td><td>${x.z}</td><td>${x.id?`<button class="link" data-open="${esc(x.id)}">${esc(x.q)}</button>`:x.q}</td><td>${esc(x.i.category)}</td><td style="min-width:320px"><span class="txt">${esc(x.i.text)}</span>${when(x.i)}</td><td><code>${x.i.fid}</code></td></tr>`).join("")}</tbody></table></div>${r.length>shown*2?`<p class="empty"><button class="link" id="more">Show more (${r.length-shown*2} left)</button></p>`:""}`:`<p class="empty">No finding matches these filters.</p>`;
+    `<tr class="${cls(x.i)}">${EDIT?`<td>${box(x.i)}</td>`:""}<td>${x.i.severity}</td><td>${x.z}</td><td>${x.id?`<button class="link" data-open="${esc(x.id)}">${esc(x.q)}</button>`:x.q}</td><td>${esc(x.i.category)}</td><td style="min-width:320px"><span class="txt">${esc(x.i.text)}</span>${when(x.i)}${EDIT?keep(x.i):""}</td><td><code>${x.i.fid}</code></td></tr>`).join("")}</tbody></table></div>${r.length>shown*2?`<p class="empty"><button class="link" id="more">Show more (${r.length-shown*2} left)</button></p>`:""}`:`<p class="empty">No finding matches these filters.</p>`;
 }
 function draw(){
   overview();
@@ -208,7 +214,7 @@ function draw(){
   $("#out").innerHTML = {zones:zonesView,quests:questsView,findings:findingsView}[S.v]();
   for(const [k,id] of [["zone","f-zone"],["era","f-era"],["cat","f-cat"],["sev","f-sev"]]) $("#"+id).value = S[k];
   if($("#f-text").value!==S.text) $("#f-text").value = S.text;
-  $("#f-open").checked = S.open;
+  $("#f-state").value = S.state;
   const h = new URLSearchParams(Object.entries(S).filter(([k,v])=>v&&!["sort","dir"].includes(k)).map(([k,v])=>[k,String(v)]));
   history.replaceState(null,"","#"+h);
 }
@@ -218,8 +224,8 @@ $("#f-era").innerHTML = `<option value="">All eras</option>`+D.eras.map(e=>`<opt
 $("#f-cat").innerHTML = `<option value="">Any category</option>`+D.categories.map(e=>`<option>${esc(e)}</option>`).join("");
 $("#f-text").oninput = e=>set({text:e.target.value.trim()});
 for(const [k,id] of [["zone","f-zone"],["era","f-era"],["cat","f-cat"],["sev","f-sev"]]) $("#"+id).onchange = e=>set({[k]:e.target.value});
-$("#f-open").onchange = e=>set({open:e.target.checked});
-$("#clear").onclick = ()=>set({text:"",zone:"",era:"",cat:"",sev:"",open:false,status:""});
+$("#f-state").onchange = e=>set({state:e.target.value});
+$("#clear").onclick = ()=>set({text:"",zone:"",era:"",cat:"",sev:"",state:"",status:""});
 document.querySelector(".tabs").onclick = e=>e.target.dataset.v&&set({v:e.target.dataset.v});
 $("#over").onclick = e=>{const b=e.target.closest("[data-s]");if(b) set({status:S.status===b.dataset.s?"":b.dataset.s,v:S.v==="zones"?"quests":S.v})};
 $("#out").addEventListener("click",e=>{
@@ -234,18 +240,18 @@ $("#out").addEventListener("click",e=>{
   if(e.target.id==="more"){shown+=300;draw()}
   else if(th) set({sort:th.dataset.sort,dir:S.sort===th.dataset.sort?-S.dir:(["total","open"].includes(th.dataset.sort)?-1:1)});
   else if(tr) set({zone:tr.dataset.zone,v:"quests"});
-  else if(op){set({v:"quests",text:op.dataset.open.toLowerCase(),zone:"",cat:"",sev:"",open:false});const d=$("details.q");if(d)d.open=true}
+  else if(op){set({v:"quests",text:op.dataset.open.toLowerCase(),zone:"",cat:"",sev:"",state:""});const d=$("details.q");if(d)d.open=true}
 });
 const byFid = {};
 for(const i of D.zones.flatMap(z=>z.issues).concat(Q.flatMap(q=>q.issues))) byFid[i.fid] = i;
 let toastTimer;
 function toast(t){$("#toast").textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").textContent="",4000)}
-async function save(fids, fixed, note, area){
+async function save(fids, kind, on, note, area){
   area.classList.add("busy");
   try{
-    const r = await fetch("api/mark",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fids,fixed,note})}), a = await r.json();
+    const r = await fetch("api/mark",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fids,kind,on,note})}), a = await r.json();
     if(!r.ok) throw new Error(a.error);
-    for(const [f,m] of Object.entries(a.findings)) byFid[f].fixed = m;
+    for(const [f,m] of Object.entries(a.findings)) Object.assign(byFid[f], m);
     for(const c of a.quests) for(const q of Q) if(q.id===c.id&&q.z===c.zone){q.status=c.status;q.was=c.was}
     const c = a.quests[0];
     toast(c ? `Saved. ${Q.find(q=>q.id===c.id).title}: ${ST[c.status][2].toLowerCase()}` : "Saved");
@@ -259,16 +265,23 @@ async function save(fids, fixed, note, area){
 $("#out").addEventListener("change",e=>{
   const f=e.target.dataset.fid;if(!f) return;
   const d=e.target.closest("details.q"), note=d?d.querySelector(".note")?.value.trim():"";
-  save([f],e.target.checked,note||"",d?d.querySelector(".body"):e.target.closest("tr"));
+  save([f],"fixed",e.target.checked,note||"",d?d.querySelector(".body"):e.target.closest("tr"));
+});
+$("#out").addEventListener("click",e=>{
+  const b=e.target.closest("[data-keep]");if(!b) return;
+  const f=b.dataset.keep, on=!byFid[f].kept, d=b.closest("details.q");
+  let note=d?d.querySelector(".note")?.value.trim()||"":"";
+  if(on&&!note){note=prompt("Why keep it as it is? (optional)");if(note===null) return}
+  save([f],"kept",on,(note||"").trim(),d?d.querySelector(".body"):b.closest("tr"));
 });
 $("#out").addEventListener("click",e=>{
   const b=e.target.closest("[data-all],[data-none]");if(!b) return;
   const d=b.closest("details.q"), q=Q.find(q=>q.id===d.dataset.k&&q.z===d.dataset.z), on="all" in b.dataset;
-  save(q.issues.filter(i=>i.severity!=="cosmetic"&&!!i.fixed!==on).map(i=>i.fid),on,d.querySelector(".note").value.trim(),d.querySelector(".body"));
+  save((on?seriousOf(q):q.issues.filter(i=>i.severity!=="cosmetic"&&i.fixed)).map(i=>i.fid),"fixed",on,d.querySelector(".note").value.trim(),d.querySelector(".body"));
 });
 $("#out").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.sort) e.target.click()});
 $("#out").addEventListener("toggle",e=>{const d=e.target;if(d.open&&d.dataset.k&&!d.querySelector(".body")) d.insertAdjacentHTML("beforeend",questBody(Q.find(q=>q.id===d.dataset.k&&q.z===d.dataset.z)))},true);
-for(const [k,v] of new URLSearchParams(location.hash.slice(1))) if(k in S) S[k] = k==="open"?v==="true":v;
+for(const [k,v] of new URLSearchParams(location.hash.slice(1))) if(k in S) S[k] = v; else if(k==="open"&&v==="true") S.state = "open";
 draw();
 if(location.protocol==="http:") fetch("api/ping").then(r=>r.json()).then(a=>{if(a.app==="quest-audit"){EDIT=true;draw()}}).catch(()=>{});
 </script>

@@ -3,7 +3,7 @@
 
     serve.py [--port 8765] [--no-open]
 
-Every tick is saved in audit/fixes_done.json and rebuilds the reports, as "report.py fixed" does. The server
+Every tick is saved in audit/fixes_done.json and rebuilds the reports, as "report.py fixed" and "report.py kept" do. The server
 only listens on this computer, only serves audit/, and only takes changes from its own page.
 """
 import argparse
@@ -60,11 +60,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if self.path != "/api/mark" or not 0 < size < 100000:
                 return self.answer(404, {"error": "unknown request"})
             ask = json.loads(self.rfile.read(size))
-            fids, fixed, note = ask["fids"], ask["fixed"], str(ask.get("note") or "")[:500]
-            if not fids or not isinstance(fixed, bool) or not all(re.match(r"^[a-z0-9]+-[0-9a-f]{6}$", f) for f in fids):
+            fids, kind, on, note = ask["fids"], ask["kind"], ask["on"], str(ask.get("note") or "")[:500]
+            if kind not in ("fixed", "kept") or not isinstance(on, bool):
+                raise ValueError("bad mark")
+            if not fids or not all(re.match(r"^[a-z0-9]+-[0-9a-f]{6}$", f) for f in fids):
                 raise ValueError("bad finding ids")
             with LOCK:
-                self.answer(200, report.change(fids, fixed, note))
+                self.answer(200, report.change(fids, kind, on, note))
         except (KeyError, TypeError, ValueError) as e:
             self.answer(400, {"error": str(e)})
 
