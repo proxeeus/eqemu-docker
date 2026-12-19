@@ -571,7 +571,7 @@ The other half of the Beastlord quest of Ankhefenmut; it can't run here and shou
 | Armor of the Priest Quests | [soltemple](soltemple.md) | PARTIAL |
 | Basilisk Tongues | [akanon](akanon.md) | COMPLETE |
 | Caduceus of Sacrament Quest | [soltemple](soltemple.md) | BROKEN |
-| Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
+| Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |

@@ -68,7 +68,7 @@ The hand-in works but gives the wrong poison and no experience, and coin other t
 | Quest | Audited in | Status |
 |---|---|---|
 | Armor of the Priest Quests | [soltemple](soltemple.md) | PARTIAL |
-| Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
+| Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |

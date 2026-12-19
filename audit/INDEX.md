@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 358, PARTIAL 444, BROKEN 167, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 359, PARTIAL 444, BROKEN 166, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -17,7 +17,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [befallen](manifests/befallen.json) | Befallen | Classic | 0 | 0 | 3 | 0 | 3 | 35 | done | [report](reports/befallen.md): 3 audited, PARTIAL 1, REPO_ONLY_EXTRA 2 |
 | [beholder](manifests/beholder.json) | Gorge of King Xorbb | Classic | 1 | 0 | 0 | 1 | 3 | 4 | done | [report](reports/beholder.md): 1 audited, PARTIAL 1 |
 | [blackburrow](manifests/blackburrow.json) | Blackburrow | Classic | 0 | 0 | 1 | 0 | 7 | 22 | done | [report](reports/blackburrow.md): 1 audited, REPO_ONLY_EXTRA 1 |
-| [butcher](manifests/butcher.json) | Butcherblock Mountains | Classic | 1 | 0 | 6 | 1 | 26 | 83 | done | [report](reports/butcher.md): 7 audited, BROKEN 1, REPO_ONLY_EXTRA 6 |
+| [butcher](manifests/butcher.json) | Butcherblock Mountains | Classic | 1 | 0 | 6 | 1 | 26 | 83 | done | [report](reports/butcher.md): 7 audited, COMPLETE 1, REPO_ONLY_EXTRA 6 |
 | [cauldron](manifests/cauldron.json) | Dagnor's Cauldron | Classic | 1 | 0 | 0 | 0 | 10 | 17 | done | [report](reports/cauldron.md): 1 audited, PARTIAL 1 |
 | [cazicthule](manifests/cazicthule.json) | Accursed Temple of CazicThule | Classic | 0 | 0 | 3 | 0 | 5 | 5 | done | [report](reports/cazicthule.md): 3 audited, REPO_ONLY_EXTRA 3 |
 | [commons](manifests/commons.json) | West Commonlands | Classic | 3 | 1 | 2 | 1 | 17 | 29 | done | [report](reports/commons.md): 6 audited, PARTIAL 5, BROKEN 1 |

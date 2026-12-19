@@ -888,7 +888,7 @@ First step of Rozzut's Whistler: she gives the plans, but the weapon can't be ma
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Frontier Ore 12880 has no source, so Rozzut's Whistler 6551 can't be obtained and the plans lead nowhere. (cosmetic; `items:12880`, [butcher/Dapper_Blackhammer.pl:14](<../../content/quests/butcher/Dapper_Blackhammer.pl#L14>), `wiki:Rozzut's_Whistler`) `firiona-3ecdc6`
+- `[Items/Obtainability]` Frontier Ore 12880 has no source, so Rozzut's Whistler 6551 can't be obtained and the plans lead nowhere. (cosmetic; `items:12880`, `content/quests/butcher/Dapper_Blackhammer.pl:14`, `wiki:Rozzut's_Whistler`) `firiona-3ecdc6`
 
 **Steps to full completion**
 
