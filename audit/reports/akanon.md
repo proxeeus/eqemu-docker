@@ -8,21 +8,21 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 55 | 14 | 11 | 9 | 1 | 0 | 20 |
+| 55 | 27 | 3 | 4 | 1 | 0 | 20 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Air Tight Box Quest | BROKEN | HIGH | Larkon, Fodin and the hand-in work, but the box can't be combined: there is no recipe for ten livers in the Air Tight Box. |
-| Basilisk Tongues | PARTIAL | MED | Can be finished and gives a random Magician spell, but the kindly requirement is missing and half of the tongues drop as a copy the client can't see. |
+| Air Tight Box Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Larkon, Fodin and the hand-in work, but the box can't be combined: there is no recipe for ten livers in the Air Tight Box. |
+| Basilisk Tongues | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be finished and gives a random Magician spell, but the kindly requirement is missing and half of the tongues drop as a copy the client can't see. |
 | Become PvP (Ak'Anon) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
-| Bertoxxulous Symbol Quests | BROKEN | HIGH | Both parts are blocked: the female rat eats the vial and gives nothing back, and the reagents for part 2 have no recipe. |
-| Bozinite Pestle Quest | BROKEN | HIGH | Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop. |
-| Bugglegupp (Quest) | PARTIAL | HIGH | Works from start to finish, but the amiable faction the wiki asks for is not checked. |
+| Bertoxxulous Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Both parts are blocked: the female rat eats the vial and gives nothing back, and the reagents for part 2 have no recipe. |
+| Bozinite Pestle Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop. |
+| Bugglegupp (Quest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but the amiable faction the wiki asks for is not checked. |
 | Duster Models | PARTIAL | HIGH | Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duster X can't be made to appear. The scraps only come from other clockworks. |
-| Gearheart (Quest) | PARTIAL | HIGH | The quest can be done from start to finish, but it gives no experience or coin, and almost every reward item can't be worn by gnomes. |
-| Going Postal | BROKEN | HIGH | 13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair. |
+| Gearheart (Quest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest can be done from start to finish, but it gives no experience or coin, and almost every reward item can't be worn by gnomes. |
+| Going Postal | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) 13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair. |
 | Guild Summons - Abbey of Deep Musing Cleric | COMPLETE | HIGH | Works: the starting note gives the tunic, factions and experience. |
-| Guild Summons - Abbey of Deep Musing Rogue | PARTIAL | HIGH | The starting note gives the tunic, experience and four faction changes, but Dark Reflection goes the wrong way. |
+| Guild Summons - Abbey of Deep Musing Rogue | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The starting note gives the tunic, experience and four faction changes, but Dark Reflection goes the wrong way. |
 | Guild Summons - Dark Reflection Cleric | COMPLETE | HIGH | Works: a new gnome cleric of Bertoxxulous starts with the note and gets the tunic for it. |
 | Guild Summons - Dark Reflection Enchanter | COMPLETE | HIGH | Works: the starting letter gives the robe, factions and experience. |
 | Guild Summons - Dark Reflection Magician | COMPLETE | HIGH | Works: the starting letter gives the robe, all four faction changes and experience. |
@@ -33,12 +33,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Gemchopper Hall | COMPLETE | HIGH | Works: a new gnome warrior starts with the summons and gets the tunic for it. |
 | Guild Summons - Libary Mechanimagica Enchanter | COMPLETE | HIGH | Works: the starting letter gives the robe, factions and experience. |
 | Guild Summons - Libary Mechanimagica Magician | COMPLETE | HIGH | Works: the starting letter gives the robe, all five faction changes and experience. |
-| Guild Summons - Libary Mechanimagica Wizard | PARTIAL | MED | The starting letter gives the robe, experience and five faction changes, but the Merchants of Ak'Anon change is missing. |
-| Minotaur Horns | PARTIAL | MED | Can be finished with the right text, factions and coin, but the indifferent requirement is missing. |
-| Red V Clockwork | PARTIAL | HIGH | Can be finished, but the repair step is missing: Red V drops the finished blackbox, and the Incomplete Blackbox and its recipe don't exist in game. |
+| Guild Summons - Libary Mechanimagica Wizard | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The starting letter gives the robe, experience and five faction changes, but the Merchants of Ak'Anon change is missing. |
+| Minotaur Horns | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be finished with the right text, factions and coin, but the indifferent requirement is missing. |
+| Red V Clockwork | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished, but the repair step is missing: Red V drops the finished blackbox, and the Incomplete Blackbox and its recipe don't exist in game. |
 | Rusted Black Boxes | COMPLETE | HIGH | Works: two rusted blackboxes give coin, experience and the wiki's factions. |
-| Scrap Metal Quest | PARTIAL | MED | Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given. |
-| Series C Black Boxes | BROKEN | HIGH | All four clockwork spiders give the same blackbox, XIIC, so the set of four for Manik can't be collected and the quest stops there. |
+| Scrap Metal Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given. |
+| Series C Black Boxes | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) All four clockwork spiders give the same blackbox, XIIC, so the set of four for Manik can't be collected and the quest stops there. |
 | Telescope Lenses | BROKEN | HIGH | Three of the four lenses can be collected. Fodin never gives his, so the hand-in to Tobon can't be done; Tindo and Phiz give no clues to the other two. |
 | Tergon's Spellbook Quest | PARTIAL | MED | Can be finished, but returning the spellbook gives no item, and the trail through Dooly Jonkers is easy to lose. |
 | The Regurgitonic | COMPLETE | HIGH | Works from Te`Anara's flask to the Regurgitonic, and on to Mammoth and Spell: Invigor. |
@@ -72,9 +72,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Air Tight Box Quest
 
-**Air Tight Box Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:steamfont
+**Air Tight Box Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont
 
-Larkon, Fodin and the hand-in work, but the box can't be combined: there is no recipe for ten livers in the Air Tight Box.
+(Repaired; at the audit BROKEN:) Larkon, Fodin and the hand-in work, but the box can't be combined: there is no recipe for ten livers in the Air Tight Box.
 
 `wiki:Air_Tight_Box_Quest`
 
@@ -89,9 +89,9 @@ Larkon, Fodin and the hand-in work, but the box can't be combined: there is no r
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The filled Air Tight Box 13271 has no source: the recipe for ten Infected Rat Livers in box 17923 is missing. (blocks; `items:13271`, `items:17923`, [akanon/Larkon_Theardor.lua:31](<../../content/quests/akanon/Larkon_Theardor.lua#L31>)) `akanon-a07835`
-- `[Wiki Discrepancy]` Larkon's hand-in text and coin differ: the script gives 2 gold, 1 silver, 6 copper, the wiki 5 silver, 6 copper. (cosmetic; [akanon/Larkon_Theardor.lua:32](<../../content/quests/akanon/Larkon_Theardor.lua#L32>), [akanon/Larkon_Theardor.lua:40](<../../content/quests/akanon/Larkon_Theardor.lua#L40>), `wiki:Air_Tight_Box_Quest`) `akanon-605f66`
-- `[Wiki Discrepancy]` Fodin always gives the reply for apprehensive players. The amiable one, which says to fill all ten slots and bring the box to Larkon, is missing. (cosmetic; [steamfont/Fodin_Frugrin.pl:6-7](<../../content/quests/steamfont/Fodin_Frugrin.pl#L6>), `wiki:Air_Tight_Box_Quest`) `akanon-5eea07`
+- `[Items/Obtainability]` ~~The filled Air Tight Box 13271 has no source: the recipe for ten Infected Rat Livers in box 17923 is missing.~~ **fixed** (blocks; `items:13271`, `items:17923`, [akanon/Larkon_Theardor.lua:31](<../../content/quests/akanon/Larkon_Theardor.lua#L31>)) `akanon-a07835`
+- `[Wiki Discrepancy]` ~~Larkon's hand-in text and coin differ: the script gives 2 gold, 1 silver, 6 copper, the wiki 5 silver, 6 copper.~~ **fixed** (cosmetic; [akanon/Larkon_Theardor.lua:32](<../../content/quests/akanon/Larkon_Theardor.lua#L32>), [akanon/Larkon_Theardor.lua:40](<../../content/quests/akanon/Larkon_Theardor.lua#L40>), `wiki:Air_Tight_Box_Quest`) `akanon-605f66`
+- `[Wiki Discrepancy]` ~~Fodin always gives the reply for apprehensive players. The amiable one, which says to fill all ten slots and bring the box to Larkon, is missing.~~ **fixed** (cosmetic; [steamfont/Fodin_Frugrin.pl:6-7](<../../content/quests/steamfont/Fodin_Frugrin.pl#L6>), `wiki:Air_Tight_Box_Quest`) `akanon-5eea07`
 
 **Steps to full completion**
 
@@ -124,9 +124,9 @@ Larkon, Fodin and the hand-in work, but the box can't be combined: there is no r
 
 ### Basilisk Tongues
 
-**Basilisk Tongues** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:rathemtn
+**Basilisk Tongues** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:rathemtn
 
-Can be finished and gives a random Magician spell, but the kindly requirement is missing and half of the tongues drop as a copy the client can't see.
+(Repaired; at the audit PARTIAL:) Can be finished and gives a random Magician spell, but the kindly requirement is missing and half of the tongues drop as a copy the client can't see.
 
 `wiki:Basilisk_Tongues`
 
@@ -141,8 +141,8 @@ Can be finished and gives a random Magician spell, but the kindly requirement is
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Every tongue drop rolls evenly between 12160 and a stackable copy, 66187. The client never sees the copy and Larkon doesn't take it, so half of the tongues are lost. (degrades; `lootdrop_entries:19512/66187`, `lootdrop_entries:19516/66187`, `lootdrop_entries:19520/66187`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `akanon-845452`
-- `[Faction]` The wiki requires kindly or better, but the script has no check, so any player Larkon doesn't attack gets a spell. (degrades; [akanon/Larkon_Theardor.lua:41](<../../content/quests/akanon/Larkon_Theardor.lua#L41>), `wiki:Basilisk_Tongues`) `akanon-50947e`
+- `[Items/Obtainability]` ~~Every tongue drop rolls evenly between 12160 and a stackable copy, 66187. The client never sees the copy and Larkon doesn't take it, so half of the tongues are lost.~~ **fixed** (degrades; `lootdrop_entries:19512/66187`, `lootdrop_entries:19516/66187`, `lootdrop_entries:19520/66187`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `akanon-845452`
+- `[Faction]` ~~The wiki requires kindly or better, but the script has no check, so any player Larkon doesn't attack gets a spell.~~ **fixed** (degrades; [akanon/Larkon_Theardor.lua:41](<../../content/quests/akanon/Larkon_Theardor.lua#L41>), `wiki:Basilisk_Tongues`) `akanon-50947e`
 
 **Steps to full completion**
 
@@ -186,9 +186,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Bertoxxulous Symbol Quests
 
-**Bertoxxulous Symbol Quests** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:steamfont
+**Bertoxxulous Symbol Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:steamfont
 
-Both parts are blocked: the female rat eats the vial and gives nothing back, and the reagents for part 2 have no recipe.
+(Repaired; at the audit BROKEN:) Both parts are blocked: the female rat eats the vial and gives nothing back, and the reagents for part 2 have no recipe.
 
 `wiki:Bertoxxulous_Symbol_Quests`
 
@@ -204,11 +204,11 @@ Both parts are blocked: the female rat eats the vial and gives nothing back, and
 
 **Missing / broken**
 
-- `[Script]` The female rat never accepts the vial: '10262 == 1' should be '10262 => 1'. The script has no return_items either, so the vial and any other item are lost. (blocks; [steamfont/a_female_rat.pl:4](<../../content/quests/steamfont/a_female_rat.pl#L4>), `items:10262`, `items:10263`) `akanon-39f691`
-- `[Items/Obtainability]` Container of Infectious Reagents 10266 can't be made: no recipe exists for the Airtight Metal Box, and nothing else gives it. (blocks; `items:10266`, `items:17357`, [akanon/Evah_Xokez.lua:53](<../../content/quests/akanon/Evah_Xokez.lua#L53>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-4cb4ef`
-- `[Faction]` The vial hand-in lowers King Tormax (429), a Velious giant faction. The comment says King Ak'Anon. The wiki has Deep Muses (240) here, which neither hand-in lowers. (degrades; [akanon/Evah_Xokez.lua:51](<../../content/quests/akanon/Evah_Xokez.lua#L51>), `faction_list:429`, `faction_list:240`, `wiki:Bertoxxulous_Symbol_Quests`) `akanon-213ddd`
-- `[Faction]` The wiki needs indifferent or better. Evah checks nothing. (degrades; [akanon/Evah_Xokez.lua:18](<../../content/quests/akanon/Evah_Xokez.lua#L18>), [akanon/Evah_Xokez.lua:43](<../../content/quests/akanon/Evah_Xokez.lua#L43>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-fec0f2`
-- `[Wiki Discrepancy]` Ennixy's answer about wormwood and Evah's last line differ from the wiki. (cosmetic; [steamfont/Ennixy_Frennor.pl:14](<../../content/quests/steamfont/Ennixy_Frennor.pl#L14>), [akanon/Evah_Xokez.lua:54](<../../content/quests/akanon/Evah_Xokez.lua#L54>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-41ed2b`
+- `[Script]` ~~The female rat never accepts the vial: '10262 == 1' should be '10262 => 1'. The script has no return_items either, so the vial and any other item are lost.~~ **fixed** (blocks; [steamfont/a_female_rat.pl:4](<../../content/quests/steamfont/a_female_rat.pl#L4>), `items:10262`, `items:10263`) `akanon-39f691`
+- `[Items/Obtainability]` ~~Container of Infectious Reagents 10266 can't be made: no recipe exists for the Airtight Metal Box, and nothing else gives it.~~ **fixed** (blocks; `items:10266`, `items:17357`, [akanon/Evah_Xokez.lua:53](<../../content/quests/akanon/Evah_Xokez.lua#L53>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-4cb4ef`
+- `[Faction]` ~~The vial hand-in lowers King Tormax (429), a Velious giant faction. The comment says King Ak'Anon. The wiki has Deep Muses (240) here, which neither hand-in lowers.~~ **fixed** (degrades; [akanon/Evah_Xokez.lua:51](<../../content/quests/akanon/Evah_Xokez.lua#L51>), `faction_list:429`, `faction_list:240`, `wiki:Bertoxxulous_Symbol_Quests`) `akanon-213ddd`
+- `[Faction]` ~~The wiki needs indifferent or better. Evah checks nothing.~~ **fixed** (degrades; [akanon/Evah_Xokez.lua:18](<../../content/quests/akanon/Evah_Xokez.lua#L18>), [akanon/Evah_Xokez.lua:43](<../../content/quests/akanon/Evah_Xokez.lua#L43>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-fec0f2`
+- `[Wiki Discrepancy]` ~~Ennixy's answer about wormwood and Evah's last line differ from the wiki.~~ **fixed** (cosmetic; [steamfont/Ennixy_Frennor.pl:14](<../../content/quests/steamfont/Ennixy_Frennor.pl#L14>), [akanon/Evah_Xokez.lua:54](<../../content/quests/akanon/Evah_Xokez.lua#L54>), `wiki:Bertoxxulous_Symbol_Quests`) `akanon-41ed2b`
 
 **Steps to full completion**
 
@@ -248,9 +248,9 @@ Both parts are blocked: the female rat eats the vial and gives nothing back, and
 
 ### Bozinite Pestle Quest
 
-**Bozinite Pestle Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:kaladimb
+**Bozinite Pestle Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kaladimb
 
-Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop.
+(Repaired; at the audit BROKEN:) Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a hail, and the Bozinite Pestle doesn't drop.
 
 `wiki:Bozinite_Pestle_Quest`
 
@@ -265,11 +265,11 @@ Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a
 
 **Missing / broken**
 
-- `[Script]` Larkon has no reply that sends the player to Kaladim, so nothing starts the quest. (degrades; [akanon/Larkon_Theardor.lua:14-16](<../../content/quests/akanon/Larkon_Theardor.lua#L14>), `wiki:Bozinite_Pestle_Quest`) `akanon-ab33c6`
-- `[Script]` Myre's script only answers a hail, so she doesn't tell the player about the clockwork rat. (degrades; [kaladimb/Myre.pl:2](<../../content/quests/kaladimb/Myre.pl#L2>), `wiki:Bozinite_Pestle_Quest`) `akanon-cd31b1`
-- `[Items/Obtainability]` Bozinite Pestle 13272 has no source. Cleaner VII should drop it, but his loot table has only Scrap Metal. (blocks; `items:13272`, `loottable_entries:88170/88800`, `wiki:Bozinite_Pestle`) `akanon-737bed`
-- `[Faction]` The pestle hand-in changes no faction. The wiki raises Eldritch Collective, Gem Choppers and King Ak'Anon and lowers Dark Reflection and The Dead. (degrades; [akanon/Larkon_Theardor.lua:52-57](<../../content/quests/akanon/Larkon_Theardor.lua#L52>), `wiki:Bozinite_Pestle_Quest`) `akanon-1d46bd`
-- `[Wiki Discrepancy]` Larkon's hand-in text differs from the wiki. (cosmetic; [akanon/Larkon_Theardor.lua:53](<../../content/quests/akanon/Larkon_Theardor.lua#L53>), `wiki:Bozinite_Pestle_Quest`) `akanon-87b20a`
+- `[Script]` ~~Larkon has no reply that sends the player to Kaladim, so nothing starts the quest.~~ **fixed** (degrades; [akanon/Larkon_Theardor.lua:14-16](<../../content/quests/akanon/Larkon_Theardor.lua#L14>), `wiki:Bozinite_Pestle_Quest`) `akanon-ab33c6`
+- `[Script]` ~~Myre's script only answers a hail, so she doesn't tell the player about the clockwork rat.~~ **fixed** (degrades; [kaladimb/Myre.pl:2](<../../content/quests/kaladimb/Myre.pl#L2>), `wiki:Bozinite_Pestle_Quest`) `akanon-cd31b1`
+- `[Items/Obtainability]` ~~Bozinite Pestle 13272 has no source. Cleaner VII should drop it, but his loot table has only Scrap Metal.~~ **fixed** (blocks; `items:13272`, `loottable_entries:88170/88800`, `wiki:Bozinite_Pestle`) `akanon-737bed`
+- `[Faction]` ~~The pestle hand-in changes no faction. The wiki raises Eldritch Collective, Gem Choppers and King Ak'Anon and lowers Dark Reflection and The Dead.~~ **fixed** (degrades; [akanon/Larkon_Theardor.lua:52-57](<../../content/quests/akanon/Larkon_Theardor.lua#L52>), `wiki:Bozinite_Pestle_Quest`) `akanon-1d46bd`
+- `[Wiki Discrepancy]` ~~Larkon's hand-in text differs from the wiki.~~ **fixed** (cosmetic; [akanon/Larkon_Theardor.lua:53](<../../content/quests/akanon/Larkon_Theardor.lua#L53>), `wiki:Bozinite_Pestle_Quest`) `akanon-87b20a`
 
 **Steps to full completion**
 
@@ -307,9 +307,9 @@ Only the last hand-in exists. Larkon never mentions Kaladim, Myre only answers a
 
 ### Bugglegupp (Quest)
 
-**Bugglegupp (Quest)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:steamfont
+**Bugglegupp (Quest)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont
 
-Works from start to finish, but the amiable faction the wiki asks for is not checked.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but the amiable faction the wiki asks for is not checked.
 
 `wiki:Bugglegupp_(Quest)`
 
@@ -324,9 +324,9 @@ Works from start to finish, but the amiable faction the wiki asks for is not che
 
 **Missing / broken**
 
-- `[Faction]` The wiki asks for at least amiable faction; the script has no check. (degrades; [akanon/Tergon_Brenclog.lua:29](<../../content/quests/akanon/Tergon_Brenclog.lua#L29>), `wiki:Bugglegupp_(Quest)`) `akanon-8b79ff`
-- `[Wiki Discrepancy]` Gives two spells, and the random list also has Elementaling: Air and Earth. The wiki lists Elementalkin: Air and Earth and Elementaling: Fire and Water. (cosmetic; [akanon/Tergon_Brenclog.lua:31](<../../content/quests/akanon/Tergon_Brenclog.lua#L31>), `wiki:Bugglegupp_(Quest)`) `akanon-a91f69`
-- `[Wiki Discrepancy]` The pellet drops at 88%; the wiki says always. (cosmetic; `lootdrop_entries:10192/13333`, `wiki:Bugglegupp`) `akanon-f39370`
+- `[Faction]` ~~The wiki asks for at least amiable faction; the script has no check.~~ **fixed** (degrades; [akanon/Tergon_Brenclog.lua:29](<../../content/quests/akanon/Tergon_Brenclog.lua#L29>), `wiki:Bugglegupp_(Quest)`) `akanon-8b79ff`
+- `[Wiki Discrepancy]` ~~Gives two spells, and the random list also has Elementaling: Air and Earth. The wiki lists Elementalkin: Air and Earth and Elementaling: Fire and Water.~~ **fixed** (cosmetic; [akanon/Tergon_Brenclog.lua:31](<../../content/quests/akanon/Tergon_Brenclog.lua#L31>), `wiki:Bugglegupp_(Quest)`) `akanon-a91f69`
+- `[Wiki Discrepancy]` ~~The pellet drops at 88%; the wiki says always.~~ **fixed** (cosmetic; `lootdrop_entries:10192/13333`, `wiki:Bugglegupp`) `akanon-f39370`
 
 **Steps to full completion**
 
@@ -400,9 +400,9 @@ Sanfyrd takes both scraps and pays, but neither Duster drops its scrap and Duste
 
 ### Gearheart (Quest)
 
-**Gearheart (Quest)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:lfaydark
+**Gearheart (Quest)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lfaydark
 
-The quest can be done from start to finish, but it gives no experience or coin, and almost every reward item can't be worn by gnomes.
+(Repaired; at the audit PARTIAL:) The quest can be done from start to finish, but it gives no experience or coin, and almost every reward item can't be worn by gnomes.
 
 `wiki:Gearheart_(Quest)`
 
@@ -417,9 +417,9 @@ The quest can be done from start to finish, but it gives no experience or coin, 
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience and no coin. The wiki has both (4 silver). (degrades; [akanon/Baxok_Curhunter.lua:47](<../../content/quests/akanon/Baxok_Curhunter.lua#L47>), `wiki:Gearheart_(Quest)`) `akanon-493d85`
-- `[Script]` The reward pool is the medium cloth set and a Round Shield. Of these only Cloth Cap 1001 can be worn by gnomes, dwarves or halflings. The one reward the wiki names, Small Leather Wristbands 2021, isn't in the pool. (degrades; [akanon/Baxok_Curhunter.lua:48](<../../content/quests/akanon/Baxok_Curhunter.lua#L48>), `items:9002`, `items:1004`, `items:2021`, `wiki:Gearheart_(Quest)`) `akanon-7b5afc`
-- `[Wiki Discrepancy]` Baxok's text for the task and the missing line at the hand-in differ from the wiki. (cosmetic; [akanon/Baxok_Curhunter.lua:24](<../../content/quests/akanon/Baxok_Curhunter.lua#L24>), `wiki:Gearheart_(Quest)`) `akanon-e4f638`
+- `[Script]` ~~The hand-in gives no experience and no coin. The wiki has both (4 silver).~~ **fixed** (degrades; [akanon/Baxok_Curhunter.lua:47](<../../content/quests/akanon/Baxok_Curhunter.lua#L47>), `wiki:Gearheart_(Quest)`) `akanon-493d85`
+- `[Script]` ~~The reward pool is the medium cloth set and a Round Shield. Of these only Cloth Cap 1001 can be worn by gnomes, dwarves or halflings. The one reward the wiki names, Small Leather Wristbands 2021, isn't in the pool.~~ **fixed** (degrades; [akanon/Baxok_Curhunter.lua:48](<../../content/quests/akanon/Baxok_Curhunter.lua#L48>), `items:9002`, `items:1004`, `items:2021`, `wiki:Gearheart_(Quest)`) `akanon-7b5afc`
+- `[Wiki Discrepancy]` ~~Baxok's text for the task and the missing line at the hand-in differ from the wiki.~~ **fixed** (cosmetic; [akanon/Baxok_Curhunter.lua:24](<../../content/quests/akanon/Baxok_Curhunter.lua#L24>), `wiki:Gearheart_(Quest)`) `akanon-e4f638`
 
 **Steps to full completion**
 
@@ -436,9 +436,9 @@ The quest can be done from start to finish, but it gives no experience or coin, 
 
 ### Going Postal
 
-**Going Postal** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:butcher, CROSS_ZONE:erudnext, CROSS_ZONE:qeynos, CROSS_ZONE:feerrott, CROSS_ZONE:freportn, CROSS_ZONE:felwithea, CROSS_ZONE:highkeep, CROSS_ZONE:halas, CROSS_ZONE:innothule, CROSS_ZONE:kaladima, CROSS_ZONE:nektulos, CROSS_ZONE:rivervale, CROSS_ZONE:qrg, CROSS_ZONE:qey2hh1
+**Going Postal** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:butcher, CROSS_ZONE:erudnext, CROSS_ZONE:qeynos, CROSS_ZONE:feerrott, CROSS_ZONE:freportn, CROSS_ZONE:felwithea, CROSS_ZONE:highkeep, CROSS_ZONE:halas, CROSS_ZONE:innothule, CROSS_ZONE:kaladima, CROSS_ZONE:nektulos, CROSS_ZONE:rivervale, CROSS_ZONE:qrg, CROSS_ZONE:qey2hh1
 
-13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair.
+(Repaired; at the audit BROKEN:) 13 of the wiki's 21 routes work, Ak'Anon to Kelethin among them. Those from Butcherblock, Erudin, High Keep (to Qeynos) and Innothule (to Qeynos) can't be completed, and Qeynos to Freeport isn't offered. The three pouches for Ton in Freeport are only paid as a pair.
 
 `wiki:Going_Postal`
 
@@ -453,14 +453,14 @@ The quest can be done from start to finish, but it gives no experience or coin, 
 
 **Missing / broken**
 
-- `[Script]` Erudin, High Keep and Innothule to Qeynos: Tralyn tests (18150 or 18151) and (18153 or 18154), which in Lua are just 18150 and 18153. The letters from Ticar (18151), Lislia and Dark Deathsinger (18154) are handed back. (blocks; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>), [highkeep/Lislia_Goldtune.lua:11](<../../content/quests/highkeep/Lislia_Goldtune.lua#L11>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `akanon-d2343c`
-- `[Script]` Butcherblock to Kelethin: Siltria Marwind has no dialogue and never gives her letter 18160, though Jakum accepts it. (blocks; [butcher/Siltria_Marwind.lua:1](<../../content/quests/butcher/Siltria_Marwind.lua#L1>), [gfaydark/Jakum_Webdancer.pl:25](<../../content/quests/gfaydark/Jakum_Webdancer.pl#L25>), `items:18160`) `akanon-f20f38`
-- `[Script]` Kelethin, High Keep and Rivervale to Freeport: Ton Twostring only accepts the pouches 18164 and 18166 together. A single delivery is handed back. A player who brings Idia's pouch 18166 and one 18164 from Lislia or Silna in the same trade is paid once, but nothing says so. (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>), [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>)) `akanon-0b8e3c`
-- `[Script]` Rivervale: Silna gives the pouch 18164 for Ton. On the wiki this letter goes to Felisity Starbright, who accepts 18159, a letter nobody gives. (degrades; [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [freportn/Felisity_Starbright.lua:20](<../../content/quests/freportn/Felisity_Starbright.lua#L20>), `wiki:Going_Postal`) `akanon-87e91d`
-- `[Script]` Qeynos to Freeport is missing: Eve offers Highpass only. (degrades; [qeynos/Eve_Marsinger.lua:5](<../../content/quests/qeynos/Eve_Marsinger.lua#L5>), `wiki:Going_Postal`) `akanon-9594b4`
-- `[Script]` The obvious answer to '[deliver] mail to [Kelethin]' fails. 'I will deliver mail to Kelethin' hits the 'mail' branch first at Lyra, Eve and most Lua bards, and the others want the exact words 'deliver to <city>', which no text shows. (degrades; [akanon/Lyra_Lyrestringer.lua:7](<../../content/quests/akanon/Lyra_Lyrestringer.lua#L7>), [qeynos/Eve_Marsinger.lua:8](<../../content/quests/qeynos/Eve_Marsinger.lua#L8>), [erudnext/Ticar_Lorestring.lua:8](<../../content/quests/erudnext/Ticar_Lorestring.lua#L8>), [kaladima/Kilam_Oresinger.pl:18](<../../content/quests/kaladima/Kilam_Oresinger.pl#L18>)) `akanon-914209`
-- `[Script]` Lislia only answers the full sentence 'I am interested in delivering mail'; her own keywords [interested] and [mail] do nothing. (degrades; [highkeep/Lislia_Goldtune.lua:4](<../../content/quests/highkeep/Lislia_Goldtune.lua#L4>)) `akanon-8034b3`
-- `[Script]` Dark Deathsinger offers Highpass or Freeport, but the script answers Qeynos or Freeport, as the wiki has it. (degrades; [innothule/Dark_Deathsinger.lua:15](<../../content/quests/innothule/Dark_Deathsinger.lua#L15>), [innothule/Dark_Deathsinger.lua:18](<../../content/quests/innothule/Dark_Deathsinger.lua#L18>)) `akanon-499ea4`
+- `[Script]` ~~Erudin, High Keep and Innothule to Qeynos: Tralyn tests (18150 or 18151) and (18153 or 18154), which in Lua are just 18150 and 18153. The letters from Ticar (18151), Lislia and Dark Deathsinger (18154) are handed back.~~ **fixed** (blocks; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>), [highkeep/Lislia_Goldtune.lua:11](<../../content/quests/highkeep/Lislia_Goldtune.lua#L11>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `akanon-d2343c`
+- `[Script]` ~~Butcherblock to Kelethin: Siltria Marwind has no dialogue and never gives her letter 18160, though Jakum accepts it.~~ **fixed** (blocks; [butcher/Siltria_Marwind.lua:1](<../../content/quests/butcher/Siltria_Marwind.lua#L1>), [gfaydark/Jakum_Webdancer.pl:25](<../../content/quests/gfaydark/Jakum_Webdancer.pl#L25>), `items:18160`) `akanon-f20f38`
+- `[Script]` ~~Kelethin, High Keep and Rivervale to Freeport: Ton Twostring only accepts the pouches 18164 and 18166 together. A single delivery is handed back. A player who brings Idia's pouch 18166 and one 18164 from Lislia or Silna in the same trade is paid once, but nothing says so.~~ **fixed** (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>), [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>)) `akanon-0b8e3c`
+- `[Script]` ~~Rivervale: Silna gives the pouch 18164 for Ton. On the wiki this letter goes to Felisity Starbright, who accepts 18159, a letter nobody gives.~~ **fixed** (degrades; [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [freportn/Felisity_Starbright.lua:20](<../../content/quests/freportn/Felisity_Starbright.lua#L20>), `wiki:Going_Postal`) `akanon-87e91d`
+- `[Script]` ~~Qeynos to Freeport is missing: Eve offers Highpass only.~~ **fixed** (degrades; [qeynos/Eve_Marsinger.lua:5](<../../content/quests/qeynos/Eve_Marsinger.lua#L5>), `wiki:Going_Postal`) `akanon-9594b4`
+- `[Script]` ~~The obvious answer to '[deliver] mail to [Kelethin]' fails. 'I will deliver mail to Kelethin' hits the 'mail' branch first at Lyra, Eve and most Lua bards, and the others want the exact words 'deliver to <city>', which no text shows.~~ **fixed** (degrades; [akanon/Lyra_Lyrestringer.lua:7](<../../content/quests/akanon/Lyra_Lyrestringer.lua#L7>), [qeynos/Eve_Marsinger.lua:8](<../../content/quests/qeynos/Eve_Marsinger.lua#L8>), [erudnext/Ticar_Lorestring.lua:8](<../../content/quests/erudnext/Ticar_Lorestring.lua#L8>), [kaladima/Kilam_Oresinger.pl:18](<../../content/quests/kaladima/Kilam_Oresinger.pl#L18>)) `akanon-914209`
+- `[Script]` ~~Lislia only answers the full sentence 'I am interested in delivering mail'; her own keywords [interested] and [mail] do nothing.~~ **fixed** (degrades; [highkeep/Lislia_Goldtune.lua:4](<../../content/quests/highkeep/Lislia_Goldtune.lua#L4>)) `akanon-8034b3`
+- `[Script]` ~~Dark Deathsinger offers Highpass or Freeport, but the script answers Qeynos or Freeport, as the wiki has it.~~ **fixed** (degrades; [innothule/Dark_Deathsinger.lua:15](<../../content/quests/innothule/Dark_Deathsinger.lua#L15>), [innothule/Dark_Deathsinger.lua:18](<../../content/quests/innothule/Dark_Deathsinger.lua#L18>)) `akanon-499ea4`
 - `[Wiki Discrepancy]` The wiki sends the High Keep and Innothule mail for Qeynos to Eve; the scripts send it to Tralyn, next to her. (cosmetic; `wiki:Going_Postal`, [highkeep/Lislia_Goldtune.lua:10](<../../content/quests/highkeep/Lislia_Goldtune.lua#L10>)) `akanon-6084e4`
 
 **Steps to full completion**
@@ -554,9 +554,9 @@ Works: the starting note gives the tunic, factions and experience.
 
 ### Guild Summons - Abbey of Deep Musing Rogue
 
-**Guild Summons - Abbey of Deep Musing Rogue** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Abbey of Deep Musing Rogue** | **COMPLETE** | **HIGH** | Classic
 
-The starting note gives the tunic, experience and four faction changes, but Dark Reflection goes the wrong way.
+(Repaired; at the audit PARTIAL:) The starting note gives the tunic, experience and four faction changes, but Dark Reflection goes the wrong way.
 
 `wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue`
 
@@ -570,8 +570,8 @@ The starting note gives the tunic, experience and four faction changes, but Dark
 
 **Missing / broken**
 
-- `[Faction]` Dark Reflection (238) gets better by 10. The wiki says worse, and it is the enemy of the Deep Muses: Vaenor lowers 240 for his own recruits. (degrades; [akanon/Welno_Tanboots.pl:81](<../../content/quests/akanon/Welno_Tanboots.pl#L81>), [akanon/Vaenor_Husga.lua:31](<../../content/quests/akanon/Vaenor_Husga.lua#L31>), `wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue`) `akanon-501906`
-- `[Wiki Discrepancy]` The note has a different text from the wiki's. Both send the player to Welno. (cosmetic; `items:18776`, `wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue`) `akanon-af48c5`
+- `[Faction]` ~~Dark Reflection (238) gets better by 10. The wiki says worse, and it is the enemy of the Deep Muses: Vaenor lowers 240 for his own recruits.~~ **fixed** (degrades; [akanon/Welno_Tanboots.pl:81](<../../content/quests/akanon/Welno_Tanboots.pl#L81>), [akanon/Vaenor_Husga.lua:31](<../../content/quests/akanon/Vaenor_Husga.lua#L31>), `wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue`) `akanon-501906`
+- `[Wiki Discrepancy]` The note has a different text from the wiki's. Both send the player to Welno. **kept as it is**: The DB note text is the original; the wiki's version is wrong (calls the rogue GM a cleric). Both send the player to Welno. (cosmetic; `items:18776`, `wiki:Guild_Summons_-_Abbey_of_Deep_Musing_Rogue`) `akanon-af48c5`
 
 **Steps to full completion**
 
@@ -765,9 +765,9 @@ Works: the starting letter gives the robe, all five faction changes and experien
 
 ### Guild Summons - Libary Mechanimagica Wizard
 
-**Guild Summons - Libary Mechanimagica Wizard** | **PARTIAL** | **MED** | Classic
+**Guild Summons - Libary Mechanimagica Wizard** | **COMPLETE** | **MED** | Classic
 
-The starting letter gives the robe, experience and five faction changes, but the Merchants of Ak'Anon change is missing.
+(Repaired; at the audit PARTIAL:) The starting letter gives the robe, experience and five faction changes, but the Merchants of Ak'Anon change is missing.
 
 `wiki:Guild_Summons_-_Libary_Mechanimagica_Wizard`
 
@@ -782,8 +782,8 @@ The starting letter gives the robe, experience and five faction changes, but the
 
 **Missing / broken**
 
-- `[Faction]` Merchants of Ak'Anon (288) doesn't get better, as the wiki lists for this hand-in. (degrades; [akanon/Tobon_Starpyre.lua:40-44](<../../content/quests/akanon/Tobon_Starpyre.lua#L40>), `faction_list:288`, `wiki:Guild_Summons_-_Libary_Mechanimagica_Wizard`) `akanon-8af87f`
-- `[Wiki Discrepancy]` Gives Soot Stained Gold Robe* (13523); the wiki names Dirty Gold Felt Robe* (13522). Same stats. (cosmetic; [akanon/Tobon_Starpyre.lua:39](<../../content/quests/akanon/Tobon_Starpyre.lua#L39>), `items:13522`, `items:13523`) `akanon-139d01`
+- `[Faction]` ~~Merchants of Ak'Anon (288) doesn't get better, as the wiki lists for this hand-in.~~ **fixed** (degrades; [akanon/Tobon_Starpyre.lua:40-44](<../../content/quests/akanon/Tobon_Starpyre.lua#L40>), `faction_list:288`, `wiki:Guild_Summons_-_Libary_Mechanimagica_Wizard`) `akanon-8af87f`
+- `[Wiki Discrepancy]` Gives Soot Stained Gold Robe* (13523); the wiki names Dirty Gold Felt Robe* (13522). Same stats. **kept as it is**: Each Library Mechanimagica class has its own robe with the same stats (Enchanter 13521, Magician 13522, Wizard 13523); the wiki names 13522 for all three. Keep 13523. (cosmetic; [akanon/Tobon_Starpyre.lua:39](<../../content/quests/akanon/Tobon_Starpyre.lua#L39>), `items:13522`, `items:13523`) `akanon-139d01`
 
 **Steps to full completion**
 
@@ -796,9 +796,9 @@ The starting letter gives the robe, experience and five faction changes, but the
 
 ### Minotaur Horns
 
-**Minotaur Horns** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:steamfont
+**Minotaur Horns** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:steamfont
 
-Can be finished with the right text, factions and coin, but the indifferent requirement is missing.
+(Repaired; at the audit PARTIAL:) Can be finished with the right text, factions and coin, but the indifferent requirement is missing.
 
 `wiki:Minotaur_Horns`
 
@@ -812,7 +812,7 @@ Can be finished with the right text, factions and coin, but the indifferent requ
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires indifferent or better. The script has no check, so apprehensive and dubious players are rewarded too. (degrades; [akanon/Larkon_Theardor.lua:21](<../../content/quests/akanon/Larkon_Theardor.lua#L21>), `wiki:Minotaur_Horns`) `akanon-148aba`
+- `[Faction]` ~~The wiki requires indifferent or better. The script has no check, so apprehensive and dubious players are rewarded too.~~ **fixed** (degrades; [akanon/Larkon_Theardor.lua:21](<../../content/quests/akanon/Larkon_Theardor.lua#L21>), `wiki:Minotaur_Horns`) `akanon-148aba`
 
 **Steps to full completion**
 
@@ -825,9 +825,9 @@ Can be finished with the right text, factions and coin, but the indifferent requ
 
 ### Red V Clockwork
 
-**Red V Clockwork** | **PARTIAL** | **HIGH** | Classic
+**Red V Clockwork** | **COMPLETE** | **HIGH** | Classic
 
-Can be finished, but the repair step is missing: Red V drops the finished blackbox, and the Incomplete Blackbox and its recipe don't exist in game.
+(Repaired; at the audit PARTIAL:) Can be finished, but the repair step is missing: Red V drops the finished blackbox, and the Incomplete Blackbox and its recipe don't exist in game.
 
 `wiki:Red_V_Clockwork`
 
@@ -842,10 +842,10 @@ Can be finished, but the repair step is missing: Red V drops the finished blackb
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The step 'fill the Incomplete Blackbox with 4 Blackbox Fragments' is missing. Red V drops the result 13215, item 17921 drops nowhere, there is no recipe, and the obsolete models drop no fragments. (degrades; `lootdrop_entries:88736/13215`, `items:17921`, `items:13218`, `npc_types:55160`, `wiki:Red_V`, `wiki:Incomplete_Blackbox`) `akanon-8d3119`
-- `[Faction]` The wiki needs better than indifferent for the hand-in. Manik checks nothing. (degrades; [akanon/Manik_Compolten.lua:44](<../../content/quests/akanon/Manik_Compolten.lua#L44>), `wiki:Red_V_Clockwork`) `akanon-c53dad`
-- `[Wiki Discrepancy]` Red V also drops the quest reward Bull Smasher directly (20%). The wiki lists only the Incomplete Blackbox and fragments as his loot. (cosmetic; `lootdrop_entries:88736/13219`, `wiki:Red_V`) `akanon-a8e928`
-- `[Wiki Discrepancy]` The wiki also mentions a potion among the rewards, without its name. The script has none. (cosmetic; [akanon/Manik_Compolten.lua:46](<../../content/quests/akanon/Manik_Compolten.lua#L46>), `wiki:Red_V_Clockwork`) `akanon-d0167d`
+- `[Items/Obtainability]` ~~The step 'fill the Incomplete Blackbox with 4 Blackbox Fragments' is missing. Red V drops the result 13215, item 17921 drops nowhere, there is no recipe, and the obsolete models drop no fragments.~~ **fixed** (degrades; `lootdrop_entries:88736/13215`, `items:17921`, `items:13218`, `npc_types:55160`, `wiki:Red_V`, `wiki:Incomplete_Blackbox`) `akanon-8d3119`
+- `[Faction]` ~~The wiki needs better than indifferent for the hand-in. Manik checks nothing.~~ **fixed** (degrades; [akanon/Manik_Compolten.lua:44](<../../content/quests/akanon/Manik_Compolten.lua#L44>), `wiki:Red_V_Clockwork`) `akanon-c53dad`
+- `[Wiki Discrepancy]` ~~Red V also drops the quest reward Bull Smasher directly (20%). The wiki lists only the Incomplete Blackbox and fragments as his loot.~~ **fixed** (cosmetic; `lootdrop_entries:88736/13219`, `wiki:Red_V`) `akanon-a8e928`
+- `[Wiki Discrepancy]` The wiki also mentions a potion among the rewards, without its name. The script has none. **kept as it is**: The wiki names no potion, and neither EverQuest.chm nor P2002 gives one; the reward list stays as it is (decided 2026-12-19). (cosmetic; [akanon/Manik_Compolten.lua:46](<../../content/quests/akanon/Manik_Compolten.lua#L46>), `wiki:Red_V_Clockwork`) `akanon-d0167d`
 
 **Steps to full completion**
 
@@ -906,9 +906,9 @@ Works: two rusted blackboxes give coin, experience and the wiki's factions.
 
 ### Scrap Metal Quest
 
-**Scrap Metal Quest** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:steamfont
+**Scrap Metal Quest** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:steamfont
 
-Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given.
+(Repaired; at the audit PARTIAL:) Four scrap metal give coin, experience, factions and a random item, but two of the three rewards the wiki lists are never given.
 
 `wiki:Scrap_Metal_Quest`
 
@@ -922,8 +922,8 @@ Four scrap metal give coin, experience, factions and a random item, but two of t
 
 **Missing / broken**
 
-- `[Script]` The reward text is marked as not official. (cosmetic; [akanon/Sanfyrd_Featherhead.lua:22](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L22>)) `akanon-bb57c5`
-- `[Wiki Discrepancy]` Earring of Fire Reflection (10303) and Small Scarab Helm (2175) are listed as rewards but are not in the random list. The helm's own wiki page also names this quest; the earring's doesn't. (degrades; [akanon/Sanfyrd_Featherhead.lua:23](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L23>), `wiki:Scrap_Metal_Quest`, `wiki:Small_Scarab_Helm`, `items:10303`, `items:2175`) `akanon-302ccc`
+- `[Script]` ~~The reward text is marked as not official.~~ **fixed** (cosmetic; [akanon/Sanfyrd_Featherhead.lua:22](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L22>)) `akanon-bb57c5`
+- `[Wiki Discrepancy]` ~~Earring of Fire Reflection (10303) and Small Scarab Helm (2175) are listed as rewards but are not in the random list. The helm's own wiki page also names this quest; the earring's doesn't.~~ **fixed** (degrades; [akanon/Sanfyrd_Featherhead.lua:23](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L23>), `wiki:Scrap_Metal_Quest`, `wiki:Small_Scarab_Helm`, `items:10303`, `items:2175`) `akanon-302ccc`
 - `[Wiki Discrepancy]` The wiki's Tinmizer's Fabulous Compactor is not in the database; the script gives Tinmizer's Stupendous Contraption, which the wiki also ties to this quest. (cosmetic; `items:17033`, `wiki:Scrap_Metal_Quest`, `wiki:Tinmizer's_Stupendous_Contraption`) `akanon-b2ec1f`
 
 **Steps to full completion**
@@ -937,9 +937,9 @@ Four scrap metal give coin, experience, factions and a random item, but two of t
 
 ### Series C Black Boxes
 
-**Series C Black Boxes** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:steamfont
+**Series C Black Boxes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont
 
-All four clockwork spiders give the same blackbox, XIIC, so the set of four for Manik can't be collected and the quest stops there.
+(Repaired; at the audit BROKEN:) All four clockwork spiders give the same blackbox, XIIC, so the set of four for Manik can't be collected and the quest stops there.
 
 `wiki:Series_C_Black_Boxes`
 
@@ -954,10 +954,10 @@ All four clockwork spiders give the same blackbox, XIIC, so the set of four for 
 
 **Missing / broken**
 
-- `[Script]` Clockwork XVIIC, XXVIC and XXVIIC give Blackbox XIIC 13212 in place of their own box. Boxes 13213, 13211 and 13214 have no other source, so Manik's hand-in can't be made and the Daily Logs can't be reached. (blocks; [akanon/Clockwork_XVIIC.lua:8](<../../content/quests/akanon/Clockwork_XVIIC.lua#L8>), [akanon/Clockwork_XXVIC.lua:8](<../../content/quests/akanon/Clockwork_XXVIC.lua#L8>), [akanon/Clockwork_XXVIIC.lua:8](<../../content/quests/akanon/Clockwork_XXVIIC.lua#L8>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `items:13213`, `items:13211`, `items:13214`) `akanon-2dcb2f`
-- `[Script]` Jogl keeps every wrong item: his EVENT_ITEM has no return_items. (degrades; [steamfont/Jogl_Doobraugh.pl:1](<../../content/quests/steamfont/Jogl_Doobraugh.pl#L1>)) `akanon-ec2b7d`
-- `[Script]` Jogl has no greeting, and Manik doesn't say 'There are a total of four C series clockworks' for an incomplete set. (cosmetic; [steamfont/Jogl_Doobraugh.pl:1](<../../content/quests/steamfont/Jogl_Doobraugh.pl#L1>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `wiki:Series_C_Black_Boxes`) `akanon-5b1671`
-- `[Faction]` The wiki needs amiable or better. Manik checks nothing. (degrades; [akanon/Manik_Compolten.lua:6](<../../content/quests/akanon/Manik_Compolten.lua#L6>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `wiki:Series_C_Black_Boxes`) `akanon-5dfdff`
+- `[Script]` ~~Clockwork XVIIC, XXVIC and XXVIIC give Blackbox XIIC 13212 in place of their own box. Boxes 13213, 13211 and 13214 have no other source, so Manik's hand-in can't be made and the Daily Logs can't be reached.~~ **fixed** (blocks; [akanon/Clockwork_XVIIC.lua:8](<../../content/quests/akanon/Clockwork_XVIIC.lua#L8>), [akanon/Clockwork_XXVIC.lua:8](<../../content/quests/akanon/Clockwork_XXVIC.lua#L8>), [akanon/Clockwork_XXVIIC.lua:8](<../../content/quests/akanon/Clockwork_XXVIIC.lua#L8>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `items:13213`, `items:13211`, `items:13214`) `akanon-2dcb2f`
+- `[Script]` ~~Jogl keeps every wrong item: his EVENT_ITEM has no return_items.~~ **fixed** (degrades; [steamfont/Jogl_Doobraugh.pl:1](<../../content/quests/steamfont/Jogl_Doobraugh.pl#L1>)) `akanon-ec2b7d`
+- `[Script]` ~~Jogl has no greeting, and Manik doesn't say 'There are a total of four C series clockworks' for an incomplete set.~~ **fixed** (cosmetic; [steamfont/Jogl_Doobraugh.pl:1](<../../content/quests/steamfont/Jogl_Doobraugh.pl#L1>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `wiki:Series_C_Black_Boxes`) `akanon-5b1671`
+- `[Faction]` ~~The wiki needs amiable or better. Manik checks nothing.~~ **fixed** (degrades; [akanon/Manik_Compolten.lua:6](<../../content/quests/akanon/Manik_Compolten.lua#L6>), [akanon/Manik_Compolten.lua:34](<../../content/quests/akanon/Manik_Compolten.lua#L34>), `wiki:Series_C_Black_Boxes`) `akanon-5dfdff`
 
 **Steps to full completion**
 

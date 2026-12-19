@@ -194,21 +194,21 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Air Tight Box Quest | [akanon](akanon.md) | BROKEN |
+| Air Tight Box Quest | [akanon](akanon.md) | COMPLETE |
 | Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
-| Bertoxxulous Symbol Quests | [akanon](akanon.md) | BROKEN |
-| Bugglegupp (Quest) | [akanon](akanon.md) | PARTIAL |
+| Bertoxxulous Symbol Quests | [akanon](akanon.md) | COMPLETE |
+| Bugglegupp (Quest) | [akanon](akanon.md) | COMPLETE |
 | Darkforge Armor Quests | [soltemple](soltemple.md) | COMPLETE |
 | Gnomish Toy | [kerraridge](kerraridge.md) | MISSING |
 | Hero Bracers Quest | [qeynos](qeynos.md) | COMPLETE |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | BROKEN |
-| Minotaur Horns | [akanon](akanon.md) | PARTIAL |
+| Minotaur Horns | [akanon](akanon.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Rusted Black Boxes | [akanon](akanon.md) | COMPLETE |
-| Scrap Metal Quest | [akanon](akanon.md) | PARTIAL |
-| Series C Black Boxes | [akanon](akanon.md) | BROKEN |
+| Scrap Metal Quest | [akanon](akanon.md) | COMPLETE |
+| Series C Black Boxes | [akanon](akanon.md) | COMPLETE |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
 | Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
 | Telescope Lenses | [akanon](akanon.md) | BROKEN |

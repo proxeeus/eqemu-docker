@@ -7,10 +7,14 @@
     report.py fixed <finding id>... [note]    mark findings as fixed (kept in audit/fixes_done.json), then render
     report.py fixed "<quest>" [note]          the same for every blocking and degrading finding of a quest
     report.py unfixed <finding id>... | "<quest>"   take that back
+    report.py kept <finding id>... [note]     reviewed and kept as it is on purpose; the note says why
+    report.py unkept <finding id>...          take that back
 
 A quest is named by its title or id, or by a part of them that fits one quest only. Fixed findings change the
 status that the reports show: with every blocking finding fixed a quest is PARTIAL, and with every degrading one
-fixed too it is COMPLETE. The result files keep the audited status.
+fixed too it is COMPLETE. The result files keep the audited status. Kept findings are no longer open, but they
+don't count as fixed, so they don't change the status. A finding is either fixed or kept; both marks are stored
+in audit/fixes_done.json, a kept one with "kept": true.
 """
 import collections
 import glob
@@ -253,6 +257,12 @@ def finding_id(zone, owner, i):
     return "%s-%s" % (zone, hashlib.sha1(("%s|%s|%s" % (owner, i["category"], i["text"])).encode()).hexdigest()[:6])
 
 
+def marks_of(mark):
+    """A stored mark as the finding's {"fixed", "kept"} fields."""
+    kept = bool(mark and mark.get("kept"))
+    return {"fixed": None if kept else mark, "kept": mark if kept else None}
+
+
 def status_now(q):
     """The audited status, moved on by the findings that are fixed."""
     if q["status"] not in ("PARTIAL", "BROKEN", "MISSING"):
@@ -298,13 +308,13 @@ def collect():
             q.update(title=m["title"], era=m["era"], bucket=m["bucket"], wiki_page=m.get("wiki_page"))
             for i in q.get("issues") or []:
                 i["fid"] = finding_id(name, q["id"], i)
-                i["fixed"] = fixed.get(i["fid"])
+                i.update(marks_of(fixed.get(i["fid"])))
             now = status_now(q)
             if now != q["status"]:
                 q["was"], q["status"] = q["status"], now
         for i in z["zone_issues"]:
             i["fid"] = finding_id(name, "zone", i)
-            i["fixed"] = fixed.get(i["fid"])
+            i.update(marks_of(fixed.get(i["fid"])))
     return zones, problems
 
 
@@ -318,6 +328,14 @@ def cite_md(c):
     if m and "/" in m.group(1) and not c.startswith(("/", "wiki:")) and os.path.exists(os.path.join(ROOT, m.group(1))):
         return "[%s](<../../%s#L%s>)" % (c.replace("content/quests/", ""), urllib.parse.quote(m.group(1)), m.group(2))
     return "`%s`" % c
+
+
+def mark_md(i):
+    if i["fixed"]:
+        return "~~%s~~ **fixed**" % i["text"]
+    if i["kept"]:
+        return "%s **kept as it is**%s" % (i["text"], ": " + i["kept"]["note"] if i["kept"].get("note") else "")
+    return i["text"]
 
 
 def at_audit(q):
@@ -350,8 +368,8 @@ def zone_report(name, z, all_quests):
         if q.get("issues"):
             o += ["**Missing / broken**", ""]
             for i in sorted(q["issues"], key=lambda i: (CATEGORIES.index(i["category"]), SEVERITIES.index(i["severity"]))):
-                o.append("- `[%s]` %s%s (%s; %s) `%s`" % (i["category"], "~~" + i["text"] + "~~ **fixed**" if i["fixed"] else i["text"],
-                         "", i["severity"], ", ".join(cite_md(str(c)) for c in i["cites"]), i["fid"]))
+                o.append("- `[%s]` %s (%s; %s) `%s`" % (i["category"], mark_md(i), i["severity"],
+                         ", ".join(cite_md(str(c)) for c in i["cites"]), i["fid"]))
             o.append("")
         if q.get("fixes"):
             o += ["**Steps to full completion**", ""]
@@ -364,7 +382,7 @@ def zone_report(name, z, all_quests):
     if z["zone_issues"]:
         o += ["## Other defects in this zone", ""]
         o += ["- `[%s]` %s (%s; %s) `%s`%s" % (i["category"], i["text"], i["severity"], ", ".join(cite_md(str(c)) for c in i["cites"]), i["fid"],
-                                               " **fixed**" if i["fixed"] else "") for i in z["zone_issues"]] + [""]
+                                               " **fixed**" if i["fixed"] else " **kept as it is**" if i["kept"] else "") for i in z["zone_issues"]] + [""]
     if m["quests_from_other_zones"]:
         o += ["## Quests from other zones that pass through", "", "| Quest | Audited in | Status |", "|---|---|---|"]
         for v in m["quests_from_other_zones"]:
@@ -466,13 +484,14 @@ def find_quest(quests, text):
     sys.exit("no finding and no quest fits %r" % text)
 
 
-def save_marks(fids, fixed, note):
+def save_marks(fids, kind, on, note):
+    """kind "fixed" or "kept". Setting one replaces the other; taking one back leaves the other alone."""
     done = read(FIXED) if os.path.exists(FIXED) else {}
     for fid in fids:
-        if fixed:
-            done[fid] = {"date": time.strftime("%Y-%m-%d"), "note": note}
-        else:
-            done.pop(fid, None)
+        if on:
+            done[fid] = dict({"date": time.strftime("%Y-%m-%d"), "note": note}, **({"kept": True} if kind == "kept" else {}))
+        elif fid in done and bool(done[fid].get("kept")) == (kind == "kept"):
+            del done[fid]
     with open(FIXED + ".tmp", "w", encoding="utf8") as f:
         json.dump(done, f, indent=1, sort_keys=True, ensure_ascii=False)
         f.write("\n")
@@ -480,22 +499,22 @@ def save_marks(fids, fixed, note):
     return render()[0]
 
 
-def change(fids, fixed, note=""):
-    """For the dashboard: saves the marks and returns what changed, {"findings": {id: mark}, "quests": {id: status}}."""
+def change(fids, kind, on, note=""):
+    """For the dashboard: saves the marks and returns what changed, {"findings": {id: {"fixed", "kept"}}, "quests": [...]}."""
     zones = collect()[0]
     known = {i["fid"] for z in zones.values() for i in z["zone_issues"] + [x for q in z["quests"] for x in q.get("issues") or []]}
     unknown = [f for f in fids if f not in known]
     if unknown:
         raise ValueError("no finding " + ", ".join(unknown))
-    zones, want = save_marks(fids, fixed, note), set(fids)
+    zones, want = save_marks(fids, kind, on, note), set(fids)
     quests = [(n, q) for n, z in zones.items() for q in z["quests"] if any(i["fid"] in want for i in q.get("issues") or [])]
     marks = read(FIXED)
-    return {"findings": {f: marks.get(f) for f in fids},
+    return {"findings": {f: marks_of(marks.get(f)) for f in fids},
             "quests": [{"zone": n, "id": q["id"], "status": q["status"], "was": q.get("was")} for n, q in quests]}
 
 
-def mark(fixed, args):
-    """fixed or unfixed: finding ids, or one quest; what follows them is the note."""
+def mark(kind, on, args):
+    """kind "fixed" (finding ids or one quest) or "kept" (finding ids only); what follows them is the note."""
     zones = collect()[0]
     quests = [q for z in zones.values() for q in z["quests"]]
     owner = {i["fid"]: q for q in quests for i in q.get("issues") or []}
@@ -505,18 +524,21 @@ def mark(fixed, args):
         if args[0] not in owner:
             sys.exit("no finding %r; nothing was changed" % args[0])
         fids.append(args.pop(0))
+    if not fids and kind == "kept":
+        sys.exit("name the findings to keep by their ids, e.g. akanon-139d01; nothing was changed")
     if not fids:
         q = find_quest(quests, args.pop(0))
-        fids = [i["fid"] for i in q.get("issues") or [] if i["severity"] != "cosmetic" and bool(i["fixed"]) != fixed]
+        fids = [i["fid"] for i in q.get("issues") or [] if i["severity"] != "cosmetic" and bool(i["fixed"]) != on and not i["kept"]]
         if not fids:
             sys.exit("%s: no blocking or degrading finding to change" % q["id"])
-    after = {q["id"]: q for z in save_marks(fids, fixed, " ".join(args)).values() for q in z["quests"]}
-    print("%s: %s" % ("fixed" if fixed else "not fixed", " ".join(fids)))
+    after = {q["id"]: q for z in save_marks(fids, kind, on, " ".join(args)).values() for q in z["quests"]}
+    print("%s: %s" % (kind if on else "not " + kind, " ".join(fids)))
     for qid in dict.fromkeys(owner[f]["id"] for f in fids if owner[f]):
-        q, left = after[qid], [i for i in after[qid]["issues"] if not i["fixed"]]
+        q = after[qid]
         print("%s is %s%s" % (q["title"], q["status"], " (audited as %s)" % q["was"] if q.get("was") else ""))
-        for i in left:
-            print("  still open, %s: %s %s" % (i["severity"], i["fid"], i["text"][:110]))
+        for i in q["issues"]:
+            if not i["fixed"]:
+                print("  %s, %s: %s %s" % ("kept" if i["kept"] else "still open", i["severity"], i["fid"], i["text"][:110]))
 
 
 def main():
@@ -525,8 +547,8 @@ def main():
         bad = Checker().result(sys.argv[2].replace(".json", "").split("/")[-1])
         print("OK" if not bad else "%d problem(s):\n" % len(bad) + "\n".join(bad[:60]))
         sys.exit(1 if bad else 0)
-    if cmd in ("fixed", "unfixed") and len(sys.argv) >= 3:
-        mark(cmd == "fixed", sys.argv[2:])
+    if cmd in ("fixed", "unfixed", "kept", "unkept") and len(sys.argv) >= 3:
+        mark(cmd.replace("un", "", 1) if cmd.startswith("un") else cmd, not cmd.startswith("un"), sys.argv[2:])
         return
     if cmd in ("render", "status"):
         zones, problems = collect() if cmd == "status" else render()[:2]
