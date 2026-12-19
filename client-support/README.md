@@ -31,8 +31,8 @@ was tried in game.
 | ... deliberately ignored (acked or logged) | 10 |
 | ... not handled (fall to the UNHANDLED logger) | 37 |
 | Opcodes the client **can receive** | 225 |
-| ... sent by the server | 124 (55%) |
-| ... never sent | 101 |
+| ... sent by the server | 125 (56%; was 124 before Server#122) |
+| ... never sent | 100 |
 
 The raw percentages undersell it. Of the 138 gaps (37 unhandled + 101 never sent):
 
@@ -70,7 +70,7 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 | Spawns, appearance | Works | Hair colour corrupts the deity on other players' spawns (finding 5). |
 | Chat, socials, /who, LFG | Complete | The party-tell form `0x2017` and multi-line text `0x2014` are unused; the server sends ordinary channel messages instead. |
 | Combat | Works | A player's own arrows, thrown weapons and spell bolts (`0x2045`) are not relayed to others. The environmental-damage relay goes out on an opcode the client ignores. |
-| Skills | Works | **Apply Poison reply is dropped** (`0x21ba`: no outbound translator, *checked*), so the client never confirms and its "waiting" flags stay set. Sense Traps (`0x21f4`) doesn't turn you toward the trap. Disarm-trap and pick-lock success text (`0x214b`) is not sent. Disarm and Feign Death results come as substitute text. The active-discipline id (`0x21f2`) is never sent, so the client's own discipline checks don't apply. |
+| Skills | Works | Apply Poison result: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)*. Sense Traps (`0x21f4`) doesn't turn you toward the trap. Disarm-trap and pick-lock success text (`0x214b`) is not sent. Disarm and Feign Death results come as substitute text. The active-discipline id (`0x21f2`) is never sent, so the client's own discipline checks don't apply. |
 | Spells, buffs | Works | Missing-reagent names (`0x212f`) are not answered; you only get the generic line. Corpse-targeted effect `0x2106` is unhandled. Other casters' interrupt text (`0x21d3` inbound) is ignored. |
 | Inventory, items | Works | **Bags and books arrive as plain items on the cursor** (`0x2179`, `0x217a`: the server always sends `0x7821`, *checked*). The same happens in corpse loot (`0x2053`, `0x2056`) and in trade deliveries. "Destroy one charge" deletes the whole item (finding 11). Item-action acks `0x205e`, `0x207e`, `0x207f` are never sent; how much that matters is not traced. |
 | Loot, corpses | Works | The 30th corpse item is filed as bag contents (finding 10). Bags and books: see the row above. |
@@ -79,7 +79,7 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 | Bank | Complete | Server-ordered removals (`0x21b4`, `0x21b5`) are unused; nothing needs them. |
 | Tradeskills | Works | The station window doesn't close when you walk away (`0xd720` object id 0). A book in a world container is sent as a plain item (`0x20fc`). |
 | Money | Works | Coin removals made by the server aren't shown until relog: the "set purse" packet `0x21f9` is never sent, only increases are. The split share `0x219a` and the coin gift `0x203f` are unused. |
-| Groups | Works | **Making someone leader removes them from the client's group window** (`0x2640` action 1, *checked*). Incoming item gifts are misrouted to the invite handler (see Trade). |
+| Groups | Works | Leader change no longer drops the new leader from the window: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)* (text line instead; the client's own leader name can't be moved, so the new leader's client still treats itself as a member for `/invite` and `/disband`). Incoming item gifts are misrouted to the invite handler (see Trade). |
 | Guilds | Partial | Guild wars and peace (`0x216f`, `0x2191`, `0x2193`, `0x2194`) are refused as "not implemented". The guild MOTD packet `0x2204` is never sent (it goes out as guild chat). Player-guild creation result `0x212b`, member/officer/leader lookup `0x211e`, and single guild-table row `0x217b` are not sent. |
 | PvP | Works | The client's PK opt-in confirmation (`0x21cf`) is unused; the server's toggle only sends text. |
 | Doors, world objects | Works | Static world actors (`0x20f6`: ladders, grass, named models) are never placed. "The door says" text `0x2116` is never sent. A key click on an opentype-56 door (`0x210f`) is unhandled. |
@@ -92,8 +92,8 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 
 | # | Gap | Where to look |
 |---|---|---|
-| 1 | Group leader change removes the new leader from the group window | `zone/trilogy_client.cpp` ~7595 |
-| 2 | Apply Poison never confirmed | outbound `OP_ApplyPoison` has no case in `TranslateAndSend` |
+| 1 | ~~Group leader change removes the new leader from the group window~~ | fixed in Server#122 |
+| 2 | ~~Apply Poison never confirmed~~ | fixed in Server#122 |
 | 3 | Bags and books delivered as plain items (cursor, loot, trade) | `zone/trilogy_client.cpp` 8327, 8338, 8375 |
 | 4 | Trade accept flag sent in a 0-byte packet | `zone/trilogy_zone.cpp` ~11685 |
 | 5 | Give-by-hand item gift missing, and `0x3e20` misrouted to group invites | `zone/trilogy_zone.cpp` ~967, ~3116 |

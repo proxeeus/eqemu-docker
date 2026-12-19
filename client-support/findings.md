@@ -15,7 +15,7 @@ Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written
 
 | # | What | Client evidence | Server code | How sure |
 |---|---|---|---|---|
-| 1 | Making someone group leader removes them from the client's group window | Group update `0x2640` action 1 removes a name (`0x4a3050` -> `0x4a2f7c`). There is no "new leader" action; 0 add, 3 replace, 4 load all, 5 full | Sends 1 as "new leader" (`zone/trilogy_client.cpp` ~7595) | Checked |
+| 1 | Making someone group leader removes them from the client's group window | Group update `0x2640` action 1 removes a name (`0x4a3050` -> `0x4a2f7c`). There is no "new leader" action; 0 add, 3 replace, 4 load all, 5 full | Sends 1 as "new leader" (`zone/trilogy_client.cpp` ~7595) | Checked. **Fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)** |
 | 2 | Incoming `0x3e20` goes to the group-invite handler, but it is the player-to-player item gift ("You received a %s from %s", sent from `0x4cf46a`); the invite is `0x4020` | dispatcher case `0x203e`; invite `0x4caf5e` / `0x4cb248` | `zone/trilogy_zone.cpp` ~967 | Two agents |
 | 3 | Bind point written into a slot the client doesn't use | PP 3828 is `[coord][slot]`, the client reads slot 1 | Writes the bind into slot 0 (`trilogy_zone.cpp` ~6950) | Read |
 | 4 | Zone safe point may have X and Y swapped | NewZone offset 344 is Y, 348 is X (`0x414e9b`, `/loc` `0x4a93b9`) | Writes `safe_x` at 344 (~7312). DB not checked: it may store them swapped already | Read |
