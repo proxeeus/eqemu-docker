@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 55 | 33 | 1 | 1 | 0 | 0 | 20 |
+| 55 | 35 | 0 | 0 | 0 | 0 | 20 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -59,8 +59,8 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Lobal Postugger (akanon) | REPO_ONLY_EXTRA | HIGH | Later era: a sketch for Luclin rogue poisons. It can't be finished, since the poisons and the bottle to combine them have no source. Remove it. |
 | Mimtia Zethkog (akanon) | REPO_ONLY_EXTRA | HIGH | Plague Knight armor for gnome shadowknights: works for all seven pieces; the wiki has no page for it. |
 | Narron Jenork (akanon) | REPO_ONLY_EXTRA | HIGH | Initiate Watchman armor and long sword for gnome warriors: works; the wiki has no page for it. |
-| Naygog Mitope (akanon) | BROKEN | HIGH | The Yulcabis axe quest runs to its last step, where the smith gives the shadowknight sword instead of the warrior's battle axe. |
-| Rebbie Romblerum (akanon) | PARTIAL | HIGH | Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie never mentions the coif. |
+| Naygog Mitope (akanon) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The Yulcabis axe quest runs to its last step, where the smith gives the shadowknight sword instead of the warrior's battle axe. |
+| Rebbie Romblerum (akanon) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie never mentions the coif. |
 | Sanfyrd Featherhead (akanon) | REPO_ONLY_EXTRA | HIGH | A Planes of Power hand-in (wires, boar horn, energy shard, grease for a Note to Fimli). It can't be done here; remove it. |
 | Tesil Gludien (akanon) | REPO_ONLY_EXTRA | MED | Later era: pattern for the gnome Oxidized robes. Tesil gives and sells the pattern, but no robe can be made, since every ribbon comes from gunthak. Remove it. |
 | Tilkzog Mournunder (akanon) | REPO_ONLY_EXTRA | HIGH | Later era: Plague Sorcerer newbie armor and the Staff of Dark Reflections. Both work in full, but the wiki marks the NPC and the quest "not classic". Remove it. |
@@ -1674,9 +1674,9 @@ Initiate Watchman armor and long sword for gnome warriors: works; the wiki has n
 
 ### Naygog Mitope (akanon)
 
-**Naygog Mitope (akanon)** | **BROKEN** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:steamfont
+**Naygog Mitope (akanon)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:steamfont
 
-The Yulcabis axe quest runs to its last step, where the smith gives the shadowknight sword instead of the warrior's battle axe.
+(Repaired; at the audit BROKEN:) The Yulcabis axe quest runs to its last step, where the smith gives the shadowknight sword instead of the warrior's battle axe.
 
 `repo:akanon/Naygog_Mitope`
 
@@ -1692,7 +1692,7 @@ The Yulcabis axe quest runs to its last step, where the smith gives the shadowkn
 
 **Missing / broken**
 
-- `[Script]` For the sharpened axe the smith gives 11078, the Plague Knight Short Sword (shadowknight only), though he says 'an axe for you'. The warrior's reward 11077 can't be obtained. (blocks; [akanon/Clockwork_SmithXIII.lua:39](<../../content/quests/akanon/Clockwork_SmithXIII.lua#L39>), `items:11078`, `items:11077`) `akanon-ea7a60`
+- `[Script]` ~~For the sharpened axe the smith gives 11078, the Plague Knight Short Sword (shadowknight only), though he says 'an axe for you'. The warrior's reward 11077 can't be obtained.~~ **fixed** (blocks; [akanon/Clockwork_SmithXIII.lua:39](<../../content/quests/akanon/Clockwork_SmithXIII.lua#L39>), `items:11078`, `items:11077`) `akanon-ea7a60`
 
 **Steps to full completion**
 
@@ -1705,9 +1705,9 @@ The Yulcabis axe quest runs to its last step, where the smith gives the shadowkn
 
 ### Rebbie Romblerum (akanon)
 
-**Rebbie Romblerum (akanon)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:steamfont
+**Rebbie Romblerum (akanon)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:steamfont
 
-Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie never mentions the coif.
+(Repaired; at the audit PARTIAL:) Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie never mentions the coif.
 
 `repo:akanon/Rebbie_Romblerum`
 
@@ -1723,7 +1723,7 @@ Plague Rust armor for gnome rogues: all seven pieces can be made, but Rebbie nev
 
 **Missing / broken**
 
-- `[Script]` Her list of pieces leaves out [plague rust coif], though the script, pattern 19555 and recipe 9840 for it exist. Nothing leads the player to it. (degrades; [akanon/Rebbie_Romblerum.lua:42](<../../content/quests/akanon/Rebbie_Romblerum.lua#L42>), [akanon/Rebbie_Romblerum.lua:32](<../../content/quests/akanon/Rebbie_Romblerum.lua#L32>), `tradeskill_recipe:9840`) `akanon-9d0d54`
+- `[Script]` ~~Her list of pieces leaves out [plague rust coif], though the script, pattern 19555 and recipe 9840 for it exist. Nothing leads the player to it.~~ **fixed** (degrades; [akanon/Rebbie_Romblerum.lua:42](<../../content/quests/akanon/Rebbie_Romblerum.lua#L42>), [akanon/Rebbie_Romblerum.lua:32](<../../content/quests/akanon/Rebbie_Romblerum.lua#L32>), `tradeskill_recipe:9840`) `akanon-9d0d54`
 
 **Steps to full completion**
 
