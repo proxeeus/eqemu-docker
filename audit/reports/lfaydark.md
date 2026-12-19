@@ -212,7 +212,7 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Caduceus of Sacrament Quest | [soltemple](soltemple.md) | BROKEN |
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Gearheart (Quest) | [akanon](akanon.md) | PARTIAL |
+| Gearheart (Quest) | [akanon](akanon.md) | COMPLETE |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | BROKEN |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |

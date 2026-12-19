@@ -569,7 +569,7 @@ The other half of the Beastlord quest of Ankhefenmut; it can't run here and shou
 |---|---|---|
 | Armor of Ro Quests | [soltemple](soltemple.md) | BROKEN |
 | Armor of the Priest Quests | [soltemple](soltemple.md) | PARTIAL |
-| Basilisk Tongues | [akanon](akanon.md) | PARTIAL |
+| Basilisk Tongues | [akanon](akanon.md) | COMPLETE |
 | Caduceus of Sacrament Quest | [soltemple](soltemple.md) | BROKEN |
 | Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
