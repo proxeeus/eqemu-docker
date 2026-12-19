@@ -1,0 +1,115 @@
+# Trilogy client support: where the server stands
+
+2026-12-19. Server: [proxeeus/Server](https://github.com/proxeeus/Server) `master` (`936cefe58`); the comment re-sourcing
+is [proxeeus/Server#121](https://github.com/proxeeus/Server/pull/121). Client: the
+decompiled Trilogy client (`eqgame.exe` and `eqmain.dll`, built 21 Aug 2001). This is the only source used for the
+client; no other emulator was consulted.
+
+**What this measures.** The protocol: every packet the client can send or receive, and whether the server handles or
+sends it. It does not measure game mechanics (see [class-mechanics-assessment.md](../class-mechanics-assessment.md))
+or quest content (see [audit/](../audit/README.md)). Everything here comes from reading code on both sides. Nothing
+was tried in game.
+
+**Files.**
+- [opcodes.tsv](opcodes.tsv): one row per client opcode (325). Columns: client constant, server notation
+  (byte-swapped), feature, what the client does with it (with addresses), server inbound status, server outbound
+  status, mismatches, evidence (file:line on both sides).
+- [opcode_index.txt](opcode_index.txt): every opcode the client handles or sends, with how the dispatcher reaches it
+  (explicit compare, or `jt[N]` through the byte table at `0x49dca9 + opcode`) and the functions that send it. The
+  client binary doesn't change, so this stays valid.
+- [tools/comments_only_check.py](tools/comments_only_check.py): confirms an edit touched comments only.
+- [findings.md](findings.md): 47 places where the server's code and the client disagree, found while checking the
+  server's comments against the client. Several overlap with the gaps below.
+
+## Summary
+
+| | Count |
+|---|---|
+| Opcodes in the client (handled by its dispatcher `0x496743`, or sent through `0x4e1c45`) | 325 |
+| Opcodes the client **sends** | 197 |
+| ... handled by the server | 150 (76%) |
+| ... deliberately ignored (acked or logged) | 10 |
+| ... not handled (fall to the UNHANDLED logger) | 37 |
+| Opcodes the client **can receive** | 225 |
+| ... sent by the server | 124 (55%) |
+| ... never sent | 101 |
+
+The raw percentages undersell it. Of the 138 gaps (37 unhandled + 101 never sent):
+
+- **~50 are GM and staff tools**: the GM console, soulmarks, freeze/mute, inventory view and wipe, set level, stats.
+- **~25 are covered another way**: the server reaches the same result with a different packet. Examples: text
+  instead of the client's own result message, one door per packet instead of the bulk door list, guild chat
+  instead of the guild MOTD packet.
+- **~15 are harmless to ignore**: anti-tamper samples, profile uploads (the server owns the profile), debug-log-only
+  messages, a dead 8-slot exchange window, and a built-in login that eqmain replaces.
+- **~45 are real gaps or mismatches a player can run into.** They are listed below.
+
+**Verdict.** The everyday game is complete at the packet level, along with most of the extras: login, character
+select, zoning, movement, chat and socials, combat, skills, spells and buffs, inventory, loot, merchants, bank,
+tradeskills, groups, petitions, duels and corpses all have handlers on both sides. What's missing is mostly:
+
+- **Bags and books outside the inventory screen:** the cursor, corpse loot and trades all deliver them as plain items.
+- **A handful of skill and trade replies.**
+- **Guild wars and some guild messages.**
+- **Boats across zone lines.**
+- **Most GM tools.**
+
+Fidelity issues, where both sides handle a packet but disagree on it, are tracked in [findings.md](findings.md).
+
+## Status by feature
+
+Legend: **Complete**: everything the client does has a server side. **Works**: playable, with the gaps listed.
+**Partial**: core missing pieces. **Missing**: no server side.
+
+| Feature | Status | Gaps (client opcode) |
+|---|---|---|
+| Login, server select | Works | Session id only parses when exactly 9 characters long. Server list fields `showusercount`, `kunark` and `velious` are never read by the client (findings 18-19). The long-name world login variant `0x20fd` is not handled. |
+| Character select | Works | Only slots 0-7 can be selected. A refused delete leaves the screen locked (findings 6-7). |
+| Zone-in, session | Works | Boat transfer across zones (`0x20a2`, `0x400e`) is not supported. The client's own despawn notice `0x202b` is unhandled. |
+| Movement | Works | "Beneath the world" `0x2024` is unhandled, so there is no rescue when a player falls through the floor. |
+| Spawns, appearance | Works | Hair colour corrupts the deity on other players' spawns (finding 5). |
+| Chat, socials, /who, LFG | Complete | The party-tell form `0x2017` and multi-line text `0x2014` are unused; the server sends ordinary channel messages instead. |
+| Combat | Works | A player's own arrows, thrown weapons and spell bolts (`0x2045`) are not relayed to others. The environmental-damage relay goes out on an opcode the client ignores. |
+| Skills | Works | **Apply Poison reply is dropped** (`0x21ba`: no outbound translator, *checked*), so the client never confirms and its "waiting" flags stay set. Sense Traps (`0x21f4`) doesn't turn you toward the trap. Disarm-trap and pick-lock success text (`0x214b`) is not sent. Disarm and Feign Death results come as substitute text. The active-discipline id (`0x21f2`) is never sent, so the client's own discipline checks don't apply. |
+| Spells, buffs | Works | Missing-reagent names (`0x212f`) are not answered; you only get the generic line. Corpse-targeted effect `0x2106` is unhandled. Other casters' interrupt text (`0x21d3` inbound) is ignored. |
+| Inventory, items | Works | **Bags and books arrive as plain items on the cursor** (`0x2179`, `0x217a`: the server always sends `0x7821`, *checked*). The same happens in corpse loot (`0x2053`, `0x2056`) and in trade deliveries. "Destroy one charge" deletes the whole item (finding 11). Item-action acks `0x205e`, `0x207e`, `0x207f` are never sent; how much that matters is not traced. |
+| Loot, corpses | Works | The 30th corpse item is filed as bag contents (finding 10). Bags and books: see the row above. |
+| Trade | Works | **Item gift by hand** (`0x203c`-`0x203f`) is missing, and an incoming gift `0x203e` is sent to the group-invite handler. **The partner-accepted flag** is relayed in a 0-byte `0x20da` (*checked*), so the client reads it past the end of the packet. Bags and books in trades are sent as kind 0 (plain item). |
+| Merchant | Complete | The client has no bounds check on the list (`0x4937c3`), so the server's 30-item cap is what keeps it safe. |
+| Bank | Complete | Server-ordered removals (`0x21b4`, `0x21b5`) are unused; nothing needs them. |
+| Tradeskills | Works | The station window doesn't close when you walk away (`0xd720` object id 0). A book in a world container is sent as a plain item (`0x20fc`). |
+| Money | Works | Coin removals made by the server aren't shown until relog: the "set purse" packet `0x21f9` is never sent, only increases are. The split share `0x219a` and the coin gift `0x203f` are unused. |
+| Groups | Works | **Making someone leader removes them from the client's group window** (`0x2640` action 1, *checked*). Incoming item gifts are misrouted to the invite handler (see Trade). |
+| Guilds | Partial | Guild wars and peace (`0x216f`, `0x2191`, `0x2193`, `0x2194`) are refused as "not implemented". The guild MOTD packet `0x2204` is never sent (it goes out as guild chat). Player-guild creation result `0x212b`, member/officer/leader lookup `0x211e`, and single guild-table row `0x217b` are not sent. |
+| PvP | Works | The client's PK opt-in confirmation (`0x21cf`) is unused; the server's toggle only sends text. |
+| Doors, world objects | Works | Static world actors (`0x20f6`: ladders, grass, named models) are never placed. "The door says" text `0x2116` is never sent. A key click on an opentype-56 door (`0x210f`) is unhandled. |
+| Weather, sky | Works | Mid-zone sky change `0x21e2` is never sent. GM /rain and /snow (`0x218a`) do nothing. |
+| Petitions | Works | Soulmarks (`0x21d0`-`0x21d2`) have no server side. |
+| GM tools | Partial | Handled: /goto, /summon, /zone, /find, /kill, /kick, /becomenpc, /name, /emotezone, /delcorpse, /toggletell, /hideme, corpse search. Missing: the victim's message for kill and kick; freeze and unfreeze; mute and block melee; chat snoop; inventory view and wipe; set level; skill, ability, quest-reward and exp-give results; stats dump; name approval. |
+| Network layer | Works | Fragmentation threshold is off by two bytes; the `0x08` ack flag is not skipped (findings 16-17). |
+
+## What would matter most to a player
+
+| # | Gap | Where to look |
+|---|---|---|
+| 1 | Group leader change removes the new leader from the group window | `zone/trilogy_client.cpp` ~7595 |
+| 2 | Apply Poison never confirmed | outbound `OP_ApplyPoison` has no case in `TranslateAndSend` |
+| 3 | Bags and books delivered as plain items (cursor, loot, trade) | `zone/trilogy_client.cpp` 8327, 8338, 8375 |
+| 4 | Trade accept flag sent in a 0-byte packet | `zone/trilogy_zone.cpp` ~11685 |
+| 5 | Give-by-hand item gift missing, and `0x3e20` misrouted to group invites | `zone/trilogy_zone.cpp` ~967, ~3116 |
+| 6 | Bind point written into the slot the client ignores; zone safe point X/Y | findings 3-4 |
+| 7 | Hair colour corrupting deity on spawns | findings 5 |
+| 8 | Coin taken by the server not shown until relog | send `0x21f9` |
+| 9 | No rescue on falling through the world | handle `0x2024` |
+| 10 | Projectiles not shown to others | relay `0x2045` |
+| 11 | Character select limited to 8 slots; locks after a refused delete | findings 6-7 |
+| 12 | Guild MOTD, guild war/peace | `0x2204`; `0x216f`/`0x2191`/`0x2193`/`0x2194` |
+| 13 | Boats across zone lines | `0x20a2`, `0x400e` |
+| 14 | Sense Traps direction, disarm-trap / pick-lock text, missing-reagent names | `0x21f4`, `0x214b`, `0x212f` |
+
+## Confidence
+Rows marked *checked* were read in the client and the server by me. Everything else is one careful reading of both
+sides (the evidence column in `opcodes.tsv` gives the addresses and lines), and the gaps that two readers found
+independently are noted in findings.md. The client's opcode list was built from its dispatcher and its send routine.
+A few sends whose arguments Ghidra lost were recovered from the disassembly (door click, /assist). An opcode sent
+only through a path neither of those shows could still be missing from the list.
