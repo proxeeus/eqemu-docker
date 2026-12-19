@@ -1309,8 +1309,8 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 
 **Missing / broken**
 
-- `[Script]` The scout gives the note outside his check: any item handed in yields note 54019 and so the mask (STR 7, DEX 7). Remove his EVENT_ITEM and lines 82 to 87 of Tylfon. (cosmetic; [butcher/a_Tunarian_scout.pl:22](<../../content/quests/butcher/a_Tunarian_scout.pl#L22>), [gfaydark/Tylfon.pl:82](<../../content/quests/gfaydark/Tylfon.pl#L82>), `items:54022`, `wiki:Scout's_Mask`) `gfaydark-225620`
-- `[Script]` The scout's own check can't match either: it lists 54018 four times, which Perl reads as one. (cosmetic; [butcher/a_Tunarian_scout.pl:19](<../../content/quests/butcher/a_Tunarian_scout.pl#L19>), `items:54018`) `gfaydark-85f8d7`
+- `[Script]` ~~The scout gives the note outside his check: any item handed in yields note 54019 and so the mask (STR 7, DEX 7). Remove his EVENT_ITEM and lines 82 to 87 of Tylfon.~~ **fixed** (cosmetic; `content/quests/butcher/a_Tunarian_scout.pl:22`, [gfaydark/Tylfon.pl:82](<../../content/quests/gfaydark/Tylfon.pl#L82>), `items:54022`, `wiki:Scout's_Mask`) `gfaydark-225620`
+- `[Script]` ~~The scout's own check can't match either: it lists 54018 four times, which Perl reads as one.~~ **fixed** (cosmetic; `content/quests/butcher/a_Tunarian_scout.pl:19`, `items:54018`) `gfaydark-85f8d7`
 
 **Steps to full completion**
 

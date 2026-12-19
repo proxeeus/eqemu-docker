@@ -897,7 +897,7 @@ Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments wor
 | Bone Chips Grobb | [grobb](grobb.md) | PARTIAL |
 | Bozinite Pestle Quest | [akanon](akanon.md) | COMPLETE |
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
+| Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Cleaner Clockwork | [kaladima](kaladima.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Emerald Warriors' Items | [gfaydark](gfaydark.md) | PARTIAL |

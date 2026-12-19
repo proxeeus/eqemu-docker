@@ -8,11 +8,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 0 | 0 | 1 | 0 | 0 | 6 |
+| 7 | 1 | 0 | 0 | 0 | 0 | 6 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Chalice of Conquest Quest | BROKEN | MED | All scripts exist, but Nicholas and Datur can never be amiable, Captain Klunga attacks before he can be given the shovel, and the full Chalice Case has no recipe. |
+| Chalice of Conquest Quest | COMPLETE | MED | (Repaired; at the audit BROKEN:) All scripts exist, but Nicholas and Datur can never be amiable, Captain Klunga attacks before he can be given the shovel, and the full Chalice Case has no recipe. |
 | Alun Bilgum (butcher) | REPO_ONLY_EXTRA | HIGH | Only offers a task, and tasks don't exist in the Trilogy client. Remove the script; the NPC itself is classic. |
 | Atwin Keladryn (butcher) | REPO_ONLY_EXTRA | HIGH | Only offers a task, and tasks don't exist in the Trilogy client. Remove the script; the NPC itself is classic. |
 | Dapper Blackhammer (butcher) | REPO_ONLY_EXTRA | MED | Trades Frontier Ore, a Gem of Nimbleness and 500pp for Rozzut's Whistler. It can't be done, and the wiki marks both the NPC and the reward as not classic. |
@@ -24,9 +24,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Chalice of Conquest Quest
 
-**Chalice of Conquest Quest** | **BROKEN** | **MED** | Classic, CROSS_ZONE:rathemtn, CROSS_ZONE:lakerathe, CROSS_ZONE:kaladimb, CROSS_ZONE:gfaydark, CROSS_ZONE:halas, CROSS_ZONE:misty, CROSS_ZONE:cauldron
+**Chalice of Conquest Quest** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:rathemtn, CROSS_ZONE:lakerathe, CROSS_ZONE:kaladimb, CROSS_ZONE:gfaydark, CROSS_ZONE:halas, CROSS_ZONE:misty, CROSS_ZONE:cauldron
 
-All scripts exist, but Nicholas and Datur can never be amiable, Captain Klunga attacks before he can be given the shovel, and the full Chalice Case has no recipe.
+(Repaired; at the audit BROKEN:) All scripts exist, but Nicholas and Datur can never be amiable, Captain Klunga attacks before he can be given the shovel, and the full Chalice Case has no recipe.
 
 `wiki:Chalice_of_Conquest_Quest`
 
@@ -43,14 +43,14 @@ All scripts exist, but Nicholas and Datur can never be amiable, Captain Klunga a
 
 **Missing / broken**
 
-- `[Script]` Priestess Ghalea takes the 4 Fairy Dust before she checks faction, so a player below amiable loses them and gets nothing. (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-efecda`
-- `[Script]` Klunga's script sits him down and raises him through npc id 70072, which doesn't exist, so he just stands. At the end it sets NPC faction 5015, which is 'froglok_shin_shaman', not the faction General KOS 5015. It still makes him hostile, by chance. (cosmetic; [cauldron/#Captain_Klunga.lua:2](<../../content/quests/cauldron/%23Captain_Klunga.lua#L2>), [cauldron/#Captain_Klunga.lua:9](<../../content/quests/cauldron/%23Captain_Klunga.lua#L9>), [cauldron/#Captain_Klunga.lua:17](<../../content/quests/cauldron/%23Captain_Klunga.lua#L17>), `npc_types:70072 absent`, `npc_faction:5015`) `butcher-d66a99`
-- `[NPC/Spawn]` Captain Klunga spawns on faction 5015 General KOS (-1500) with an aggro radius of 70, so he attacks whoever comes near. An NPC in combat refuses trades, and a trade request breaks invisibility, so he can't be given the shovel. Only a pacify spell might avoid it (not tested). On the wiki he doesn't aggro until he drops the chalice. (blocks; `npc_types:70070`, `npc_faction:20207`, [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/trading.cpp:771](<../../server/zone/trading.cpp#L771>), `wiki:Chalice_of_Conquest_Quest`) `butcher-131df7`
-- `[Items/Obtainability]` The full Chalice Case 12279 can't be made: there is no recipe for the chalice and the candle in the empty case 17976, and no other source. (blocks; `items:12279`, `items:17976`, `wiki:Chalice_of_Conquest_Quest`) `butcher-ee1d67`
-- `[Faction]` Nicholas (npcs 50100, 50163, 50183) has no primary faction, so every player is indifferent (5) to him. He gives the stem 12276 and Klunga's Bracelet 12280 only at amiable (4) or better, and nothing else gives them. The same check stops his Boots of Ro quest. (blocks; `npc_faction:2681`, [rathemtn/Nicholas.pl:14](<../../content/quests/rathemtn/Nicholas.pl#L14>), [rathemtn/Nicholas.pl:32](<../../content/quests/rathemtn/Nicholas.pl#L32>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>)) `butcher-28a066`
-- `[Faction]` Datur Nightseer has no primary faction, so $faction is always 5 and his '$faction <= 4' test for the case never passes. He hands the case back. (blocks; `npc_faction:16819`, [kaladimb/Datur_Nightseer.pl:27](<../../content/quests/kaladimb/Datur_Nightseer.pl#L27>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>)) `butcher-923c12`
-- `[Faction]` Dru raises Veeshan (216), as on the wiki, but no NPC has that as its primary faction, so it has no effect. (cosmetic; [butcher/Dru_Razbind.lua:36](<../../content/quests/butcher/Dru_Razbind.lua#L36>), `faction_list:216`, `wiki:Chalice_of_Conquest_Quest`) `butcher-e0486a`
-- `[Wiki Discrepancy]` Datur also gives 3pp, which the wiki doesn't mention. (cosmetic; [kaladimb/Datur_Nightseer.pl:33](<../../content/quests/kaladimb/Datur_Nightseer.pl#L33>), `wiki:Chalice_of_Conquest_Quest`) `butcher-067617`
+- `[Script]` ~~Priestess Ghalea takes the 4 Fairy Dust before she checks faction, so a player below amiable loses them and gets nothing.~~ **fixed** (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-efecda`
+- `[Script]` ~~Klunga's script sits him down and raises him through npc id 70072, which doesn't exist, so he just stands. At the end it sets NPC faction 5015, which is 'froglok_shin_shaman', not the faction General KOS 5015. It still makes him hostile, by chance.~~ **fixed** (cosmetic; [cauldron/#Captain_Klunga.lua:2](<../../content/quests/cauldron/%23Captain_Klunga.lua#L2>), [cauldron/#Captain_Klunga.lua:9](<../../content/quests/cauldron/%23Captain_Klunga.lua#L9>), [cauldron/#Captain_Klunga.lua:17](<../../content/quests/cauldron/%23Captain_Klunga.lua#L17>), `npc_types:70072 absent`, `npc_faction:5015`) `butcher-d66a99`
+- `[NPC/Spawn]` ~~Captain Klunga spawns on faction 5015 General KOS (-1500) with an aggro radius of 70, so he attacks whoever comes near. An NPC in combat refuses trades, and a trade request breaks invisibility, so he can't be given the shovel. Only a pacify spell might avoid it (not tested). On the wiki he doesn't aggro until he drops the chalice.~~ **fixed** (blocks; `npc_types:70070`, `npc_faction:20207`, [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/trading.cpp:771](<../../server/zone/trading.cpp#L771>), `wiki:Chalice_of_Conquest_Quest`) `butcher-131df7`
+- `[Items/Obtainability]` ~~The full Chalice Case 12279 can't be made: there is no recipe for the chalice and the candle in the empty case 17976, and no other source.~~ **fixed** (blocks; `items:12279`, `items:17976`, `wiki:Chalice_of_Conquest_Quest`) `butcher-ee1d67`
+- `[Faction]` ~~Nicholas (npcs 50100, 50163, 50183) has no primary faction, so every player is indifferent (5) to him. He gives the stem 12276 and Klunga's Bracelet 12280 only at amiable (4) or better, and nothing else gives them. The same check stops his Boots of Ro quest.~~ **fixed** (blocks; `npc_faction:2681`, [rathemtn/Nicholas.pl:14](<../../content/quests/rathemtn/Nicholas.pl#L14>), [rathemtn/Nicholas.pl:32](<../../content/quests/rathemtn/Nicholas.pl#L32>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>)) `butcher-28a066`
+- `[Faction]` ~~Datur Nightseer has no primary faction, so $faction is always 5 and his '$faction <= 4' test for the case never passes. He hands the case back.~~ **fixed** (blocks; `npc_faction:16819`, [kaladimb/Datur_Nightseer.pl:27](<../../content/quests/kaladimb/Datur_Nightseer.pl#L27>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>)) `butcher-923c12`
+- `[Faction]` Dru raises Veeshan (216), as on the wiki, but no NPC has that as its primary faction, so it has no effect. **kept as it is**: Veeshan hit matches the wiki; harmless though no NPC uses it as primary (cosmetic; [butcher/Dru_Razbind.lua:36](<../../content/quests/butcher/Dru_Razbind.lua#L36>), `faction_list:216`, `wiki:Chalice_of_Conquest_Quest`) `butcher-e0486a`
+- `[Wiki Discrepancy]` Datur also gives 3pp, which the wiki doesn't mention. **kept as it is**: Extra 3pp from Datur is harmless; left as is (cosmetic; [kaladimb/Datur_Nightseer.pl:33](<../../content/quests/kaladimb/Datur_Nightseer.pl#L33>), `wiki:Chalice_of_Conquest_Quest`) `butcher-067617`
 
 **Steps to full completion**
 
@@ -109,7 +109,7 @@ Only offers a task, and tasks don't exist in the Trilogy client. Remove the scri
 
 **Missing / broken**
 
-- `[Server C++ / Client]` [task] opens a task selector that the Trilogy client has no packet for, so the player sees nothing. Task 14 is also another task here ('Clearing The Mines', levels 35 to 56) than the script's 'Tour of the Castle'. (cosmetic; [butcher/Alun_Bilgum.pl:14](<../../content/quests/butcher/Alun_Bilgum.pl#L14>), `tasks:14`, `wiki:Alun_Bilgum`) `butcher-2592e3`
+- `[Server C++ / Client]` ~~[task] opens a task selector that the Trilogy client has no packet for, so the player sees nothing. Task 14 is also another task here ('Clearing The Mines', levels 35 to 56) than the script's 'Tour of the Castle'.~~ **fixed** (cosmetic; `content/quests/butcher/Alun_Bilgum.pl:14`, `tasks:14`, `wiki:Alun_Bilgum`) `butcher-2592e3`
 
 **Steps to full completion**
 
@@ -131,7 +131,7 @@ Only offers a task, and tasks don't exist in the Trilogy client. Remove the scri
 
 **Missing / broken**
 
-- `[Server C++ / Client]` [task] opens a task selector that the Trilogy client has no packet for, and task 15 doesn't exist in the database. (cosmetic; [butcher/Atwin_Keladryn.pl:14](<../../content/quests/butcher/Atwin_Keladryn.pl#L14>), `tasks:15 absent`, `wiki:Atwin_Keladryn`) `butcher-3f77ab`
+- `[Server C++ / Client]` ~~[task] opens a task selector that the Trilogy client has no packet for, and task 15 doesn't exist in the database.~~ **fixed** (cosmetic; `content/quests/butcher/Atwin_Keladryn.pl:14`, `tasks:15 absent`, `wiki:Atwin_Keladryn`) `butcher-3f77ab`
 
 **Steps to full completion**
 
@@ -154,8 +154,8 @@ Trades Frontier Ore, a Gem of Nimbleness and 500pp for Rozzut's Whistler. It can
 
 **Missing / broken**
 
-- `[Script]` The items are taken by check_handin before the platinum is checked, so both are lost if the sum isn't exactly 500pp. The platinum is never returned. (cosmetic; [butcher/Dapper_Blackhammer.pl:14](<../../content/quests/butcher/Dapper_Blackhammer.pl#L14>), [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-b2820d`
-- `[Items/Obtainability]` Frontier Ore 12880 can't be obtained, so the reward 6551 can't either. (cosmetic; `items:12880`, [butcher/Dapper_Blackhammer.pl:14](<../../content/quests/butcher/Dapper_Blackhammer.pl#L14>), `wiki:Dapper_Blackhammer`) `butcher-cf21ed`
+- `[Script]` ~~The items are taken by check_handin before the platinum is checked, so both are lost if the sum isn't exactly 500pp. The platinum is never returned.~~ **fixed** (cosmetic; `content/quests/butcher/Dapper_Blackhammer.pl:14`, [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-b2820d`
+- `[Items/Obtainability]` ~~Frontier Ore 12880 can't be obtained, so the reward 6551 can't either.~~ **fixed** (cosmetic; `items:12880`, `content/quests/butcher/Dapper_Blackhammer.pl:14`, `wiki:Dapper_Blackhammer`) `butcher-cf21ed`
 
 **Steps to full completion**
 
@@ -182,7 +182,7 @@ Only offers a task, and tasks don't exist in the Trilogy client. Remove the scri
 
 **Missing / broken**
 
-- `[Server C++ / Client]` [tasks] opens a task selector that the Trilogy client has no packet for. Task 13 is also another task here ('By The Stones') than the script's 'They're a Bit Short'. (cosmetic; [butcher/Gibi_Bilgum.pl:14](<../../content/quests/butcher/Gibi_Bilgum.pl#L14>), `tasks:13`, `wiki:Gibi_Bilgum`) `butcher-2569be`
+- `[Server C++ / Client]` ~~[tasks] opens a task selector that the Trilogy client has no packet for. Task 13 is also another task here ('By The Stones') than the script's 'They're a Bit Short'.~~ **fixed** (cosmetic; `content/quests/butcher/Gibi_Bilgum.pl:14`, `tasks:13`, `wiki:Gibi_Bilgum`) `butcher-2569be`
 
 **Steps to full completion**
 
@@ -205,7 +205,7 @@ A middle step of the Reinforced Satchel of Abu-Kar quest, which needs Lost Dunge
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Shelie's Note 55270 can't be obtained, so this step can't be reached. (cosmetic; `items:55270`, [nro/Shelie_Dikop.pl:2](<../../content/quests/nro/Shelie_Dikop.pl#L2>), [butcher/Jilsuia_Lluarea.pl:2](<../../content/quests/butcher/Jilsuia_Lluarea.pl#L2>)) `butcher-7c78ca`
+- `[Items/Obtainability]` ~~Shelie's Note 55270 can't be obtained, so this step can't be reached.~~ **fixed** (cosmetic; `items:55270`, [nro/Shelie_Dikop.pl:2](<../../content/quests/nro/Shelie_Dikop.pl#L2>), `content/quests/butcher/Jilsuia_Lluarea.pl:2`) `butcher-7c78ca`
 
 **Steps to full completion**
 
@@ -233,8 +233,8 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 
 **Missing / broken**
 
-- `[Script]` The note and experience are given outside the hand-in test, so any item handed in gives the note, which Tylfon trades for a Scout's Mask with a Gaze effect (rogues). The item given is lost. (cosmetic; [butcher/a_Tunarian_scout.pl:22](<../../content/quests/butcher/a_Tunarian_scout.pl#L22>), [gfaydark/Tylfon.pl:82](<../../content/quests/gfaydark/Tylfon.pl#L82>), `items:54022`) `butcher-8b60bb`
-- `[Script]` The hand-in test lists 54018 four times in one hash, which counts as one, so four carcasses would fail it. (cosmetic; [butcher/a_Tunarian_scout.pl:19](<../../content/quests/butcher/a_Tunarian_scout.pl#L19>), [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-a128db`
+- `[Script]` ~~The note and experience are given outside the hand-in test, so any item handed in gives the note, which Tylfon trades for a Scout's Mask with a Gaze effect (rogues). The item given is lost.~~ **fixed** (cosmetic; `content/quests/butcher/a_Tunarian_scout.pl:22`, [gfaydark/Tylfon.pl:82](<../../content/quests/gfaydark/Tylfon.pl#L82>), `items:54022`) `butcher-8b60bb`
+- `[Script]` ~~The hand-in test lists 54018 four times in one hash, which counts as one, so four carcasses would fail it.~~ **fixed** (cosmetic; `content/quests/butcher/a_Tunarian_scout.pl:19`, [content/plugins/check_handin.pl:3](<../../content/plugins/check_handin.pl#L3>)) `butcher-a128db`
 
 **Steps to full completion**
 
@@ -247,7 +247,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 
 ## Other defects in this zone
 
-- `[Script]` Rokaon Sternheart (npc 68123, level 65) stands at the docks as gatekeeper to Shadowrest, a zone the 2001 client has no files for. His script stops at a misspelled call (getplayerburriedcorpsecount), so he never answers and can't send anyone there. Remove the script and spawn2 9510. (cosmetic; [butcher/Rokaon_Sternheart.pl:5](<../../content/quests/butcher/Rokaon_Sternheart.pl#L5>), [butcher/Rokaon_Sternheart.pl:13](<../../content/quests/butcher/Rokaon_Sternheart.pl#L13>), `spawn2:9510`) `butcher-8196a1`
+- `[Script]` Rokaon Sternheart (npc 68123, level 65) stands at the docks as gatekeeper to Shadowrest, a zone the 2001 client has no files for. His script stops at a misspelled call (getplayerburriedcorpsecount), so he never answers and can't send anyone there. Remove the script and spawn2 9510. (cosmetic; `content/quests/butcher/Rokaon_Sternheart.pl:5`, `content/quests/butcher/Rokaon_Sternheart.pl:13`, `spawn2:9510`) `butcher-8196a1` **fixed**
 
 ## Quests from other zones that pass through
 

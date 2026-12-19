@@ -311,7 +311,7 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 | Quest | Audited in | Status |
 |---|---|---|
 | Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
-| Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
+| Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |

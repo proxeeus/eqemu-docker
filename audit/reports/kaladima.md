@@ -1015,7 +1015,7 @@ Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carvin
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Chalice of Conquest Quest | [butcher](butcher.md) | BROKEN |
+| Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
 | Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
