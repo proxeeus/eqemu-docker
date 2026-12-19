@@ -1017,7 +1017,7 @@ Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carvin
 |---|---|---|
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
 | The Bridge | [erudnext](erudnext.md) | BROKEN |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |

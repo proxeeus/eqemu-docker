@@ -59,5 +59,5 @@ Later era: the Blackburrow step of Filian Weagleross's delivery, which ends the 
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
 | Moonstones Quest | [qeynos](qeynos.md) | COMPLETE |
 | Poacher's Head Quest (Surefall Glade) | [qrg](qrg.md) | COMPLETE |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | The Gnoll Slayer | [qeytoqrg](qeytoqrg.md) | COMPLETE |

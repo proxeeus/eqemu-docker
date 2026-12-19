@@ -271,6 +271,6 @@ Later era: Art Keeper newbie armor and the Art Keepers Initiate Staff. Both work
 | Feskr's Supplies | [kerraridge](kerraridge.md) | MISSING |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
 | Thex Dagger Quest | [highkeep](highkeep.md) | WIKI_ONLY_UNVERIFIED |

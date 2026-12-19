@@ -387,7 +387,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Miners Pick | [kaladimb](kaladimb.md) | BROKEN |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Shark Hunting | [freportn](freportn.md) | BROKEN |

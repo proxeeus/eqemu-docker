@@ -73,7 +73,7 @@ The hand-in works but gives the wrong poison and no experience, and coin other t
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |

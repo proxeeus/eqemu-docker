@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 23 | 8 | 7 | 1 | 0 | 0 | 7 |
+| 23 | 9 | 7 | 0 | 0 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Shadow Knight Epic Quest | PARTIAL | HIGH | The epic can be finished up to Innoruuk's Curse, but several NPCs swallow wrong hand-ins, the faction requirement is missing, and the Ghost of Glohnor stays away after one use. |
 | Shaman Spells (Evil) | COMPLETE | HIGH | Each of the four scrolls gives one of the four reward scrolls at random. |
 | The New Worker | PARTIAL | HIGH | A Jade gives the Worker Sledgemallet at amiable or while the foreman is charmed, but below amiable he keeps what he is given. |
-| Trooper Scale Armor | BROKEN | HIGH | Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pauldron has no script at all and the breastplate test can't be done because Streaven doesn't exist. |
+| Trooper Scale Armor | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pauldron has no script at all and the breastplate test can't be done because Streaven doesn't exist. |
 | Wizard Spells (Evil) | COMPLETE | HIGH | Each of the four scrolls gives one of the four reward scrolls at random. |
 | Irionu Bastun (overthere) | REPO_ONLY_EXTRA | HIGH | Step of a Beastlord quest from a later expansion; the NPC isn't in the database, so the script never runs. |
 | Yiln Darksly (overthere) | REPO_ONLY_EXTRA | HIGH | Quest for the pirates of Dulak's Harbor (Legacy of Ykesha); it can't be done because the trunk he wants has no source. Remove the script and the NPC. |
@@ -384,9 +384,9 @@ A Jade gives the Worker Sledgemallet at amiable or while the foreman is charmed,
 
 ### Trooper Scale Armor
 
-**Trooper Scale Armor** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:cabwest, CROSS_ZONE:swampofnohope, CROSS_ZONE:firiona, CROSS_ZONE:frontiermtns, CROSS_ZONE:lakeofillomen, CROSS_ZONE:dalnir, CROSS_ZONE:fieldofbone, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood
+**Trooper Scale Armor** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:cabwest, CROSS_ZONE:swampofnohope, CROSS_ZONE:firiona, CROSS_ZONE:frontiermtns, CROSS_ZONE:lakeofillomen, CROSS_ZONE:dalnir, CROSS_ZONE:fieldofbone, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood
 
-Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pauldron has no script at all and the breastplate test can't be done because Streaven doesn't exist.
+(Repaired; at the audit BROKEN:) Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pauldron has no script at all and the breastplate test can't be done because Streaven doesn't exist.
 
 `wiki:Trooper_Scale_Armor`
 
@@ -402,13 +402,13 @@ Boots, bracers, gauntlets, greaves, vambraces and helm can be earned, but the pa
 
 **Missing / broken**
 
-- `[Script]` Pauldron: Xlixinar offers [pauldrons] but has no answer, no note 14795 and no hand-in. Prime Hierophant Vek has no hand-in for the note or the goo, and no script turns the potion 14799 into Froglok Goo 14805. Trooper Scale Pauldron 4978 has no source. (blocks; [overthere/Xlixinar_Arcut.pl:6](<../../content/quests/overthere/Xlixinar_Arcut.pl#L6>), [overthere/Xlixinar_Arcut.pl:22](<../../content/quests/overthere/Xlixinar_Arcut.pl#L22>), [cabeast/Prime_Hierophant_Vek.pl:27](<../../content/quests/cabeast/Prime_Hierophant_Vek.pl#L27>), `items:14805`, `items:4978`) `overthere-6e30c7`
-- `[Script]` Helm: Glox's own note (and the wiki) ask for 2 star rubies, but the check wants exactly 1. A player who follows the note gets everything back and no reference. (degrades; [cabeast/Grand_Master_Glox.pl:39](<../../content/quests/cabeast/Grand_Master_Glox.pl#L39>), `items:18980`) `overthere-972649`
-- `[Script]` Gauntlets: the keyword is misspelled 'guantlets', so [gauntlets] gets no answer and no note. That hides the only clue to Kerosh Blackhand. (degrades; [overthere/Drixiv_Arcut.pl:25](<../../content/quests/overthere/Drixiv_Arcut.pl#L25>)) `overthere-e2e0ce`
-- `[Script]` Vambraces: Vek points to a goblin with a [unique weapon] but has no answer to it, so the player never hears about the pit fighter. (degrades; [cabeast/Prime_Hierophant_Vek.pl:54](<../../content/quests/cabeast/Prime_Hierophant_Vek.pl#L54>)) `overthere-d176d4`
-- `[NPC/Spawn]` Breastplate: Vekis appears when Sergeant Daelione dies but has no script, so she hands the implant back, and Commander Streaven is not in npc_types. Streaven's Head 14819, which Grik wants, has no source. The piece can only be had by the back door, with Glox's reference 14783, which Grik also hands out. (blocks; [firiona/Sergeant_Daelione.lua:6](<../../content/quests/firiona/Sergeant_Daelione.lua#L6>), `npc_types:84239`, `items:14819`, [swampofnohope/Grik_the_Exile.pl:24](<../../content/quests/swampofnohope/Grik_the_Exile.pl#L24>), [overthere/Xlixinar_Arcut.pl:35](<../../content/quests/overthere/Xlixinar_Arcut.pl#L35>)) `overthere-19061d`
-- `[NPC/Spawn]` Vekis never leaves: nothing depops her, so each kill of Daelione adds another. The wiki gives her less than 10 minutes. (cosmetic; [firiona/Sergeant_Daelione.lua:6](<../../content/quests/firiona/Sergeant_Daelione.lua#L6>), `wiki:Vekis`) `overthere-574371`
-- `[Wiki Discrepancy]` Xlixinar has shortened dialogue and no primary faction, where the wiki puts him on Legion of Cabilis with the same story as his brother. (cosmetic; [overthere/Xlixinar_Arcut.pl:3](<../../content/quests/overthere/Xlixinar_Arcut.pl#L3>), `npc_faction:7387`, `wiki:Trooper_Scale_Armor`) `overthere-285fb2`
+- `[Script]` ~~Pauldron: Xlixinar offers [pauldrons] but has no answer, no note 14795 and no hand-in. Prime Hierophant Vek has no hand-in for the note or the goo, and no script turns the potion 14799 into Froglok Goo 14805. Trooper Scale Pauldron 4978 has no source.~~ **fixed** (blocks; [overthere/Xlixinar_Arcut.pl:6](<../../content/quests/overthere/Xlixinar_Arcut.pl#L6>), [overthere/Xlixinar_Arcut.pl:22](<../../content/quests/overthere/Xlixinar_Arcut.pl#L22>), [cabeast/Prime_Hierophant_Vek.pl:27](<../../content/quests/cabeast/Prime_Hierophant_Vek.pl#L27>), `items:14805`, `items:4978`) `overthere-6e30c7`
+- `[Script]` ~~Helm: Glox's own note (and the wiki) ask for 2 star rubies, but the check wants exactly 1. A player who follows the note gets everything back and no reference.~~ **fixed** (degrades; [cabeast/Grand_Master_Glox.pl:39](<../../content/quests/cabeast/Grand_Master_Glox.pl#L39>), `items:18980`) `overthere-972649`
+- `[Script]` ~~Gauntlets: the keyword is misspelled 'guantlets', so [gauntlets] gets no answer and no note. That hides the only clue to Kerosh Blackhand.~~ **fixed** (degrades; [overthere/Drixiv_Arcut.pl:25](<../../content/quests/overthere/Drixiv_Arcut.pl#L25>)) `overthere-e2e0ce`
+- `[Script]` ~~Vambraces: Vek points to a goblin with a [unique weapon] but has no answer to it, so the player never hears about the pit fighter.~~ **fixed** (degrades; [cabeast/Prime_Hierophant_Vek.pl:54](<../../content/quests/cabeast/Prime_Hierophant_Vek.pl#L54>)) `overthere-d176d4`
+- `[NPC/Spawn]` ~~Breastplate: Vekis appears when Sergeant Daelione dies but has no script, so she hands the implant back, and Commander Streaven is not in npc_types. Streaven's Head 14819, which Grik wants, has no source. The piece can only be had by the back door, with Glox's reference 14783, which Grik also hands out.~~ **fixed** (blocks; [firiona/Sergeant_Daelione.lua:6](<../../content/quests/firiona/Sergeant_Daelione.lua#L6>), `npc_types:84239`, `items:14819`, [swampofnohope/Grik_the_Exile.pl:24](<../../content/quests/swampofnohope/Grik_the_Exile.pl#L24>), [overthere/Xlixinar_Arcut.pl:35](<../../content/quests/overthere/Xlixinar_Arcut.pl#L35>)) `overthere-19061d`
+- `[NPC/Spawn]` ~~Vekis never leaves: nothing depops her, so each kill of Daelione adds another. The wiki gives her less than 10 minutes.~~ **fixed** (cosmetic; [firiona/Sergeant_Daelione.lua:6](<../../content/quests/firiona/Sergeant_Daelione.lua#L6>), `wiki:Vekis`) `overthere-574371`
+- `[Wiki Discrepancy]` ~~Xlixinar has shortened dialogue and no primary faction, where the wiki puts him on Legion of Cabilis with the same story as his brother.~~ **fixed** (cosmetic; [overthere/Xlixinar_Arcut.pl:3](<../../content/quests/overthere/Xlixinar_Arcut.pl#L3>), `npc_faction:7387`, `wiki:Trooper_Scale_Armor`) `overthere-285fb2`
 
 **Steps to full completion**
 
@@ -778,7 +778,7 @@ Quest for the later level 60 version of the Temple of Droga, whose goblins don't
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Crusader's Tests | [cabeast](cabeast.md) | PARTIAL |
+| Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Dragon Scales Quest | [firiona](firiona.md) | BROKEN |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
