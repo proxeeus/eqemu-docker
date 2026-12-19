@@ -1,0 +1,74 @@
+# Trilogy client vs. server: findings from re-sourcing the comments
+
+2026-12-19. When the comments in [proxeeus/Server](https://github.com/proxeeus/Server) that cited EQClassic or EQMac
+were checked against the decompiled client (`eqgame.exe` and `eqmain.dll`, built 21 Aug 2001), these are the places
+where the client and the server's code disagree. **No code was changed.** Each one is marked `CLIENT DISAGREES:` in
+the source (47 markers), and the claims that couldn't be settled are marked `(not yet confirmed in the client)` (32).
+
+Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written byte-swapped relative to the client
+(server `0x9220` = client `0x2092`).
+
+**How sure.** *Checked*: I read the client code myself. *Two agents*: two independent readers found the same thing.
+*Read*: one agent read the client; not yet checked a second time. Nothing here was tried in game.
+
+## Likely visible in play
+
+| # | What | Client evidence | Server code | How sure |
+|---|---|---|---|---|
+| 1 | Making someone group leader removes them from the client's group window | Group update `0x2640` action 1 removes a name (`0x4a3050` -> `0x4a2f7c`). There is no "new leader" action; 0 add, 3 replace, 4 load all, 5 full | Sends 1 as "new leader" (`zone/trilogy_client.cpp` ~7595) | Checked |
+| 2 | Incoming `0x3e20` goes to the group-invite handler, but it is the player-to-player item gift ("You received a %s from %s", sent from `0x4cf46a`); the invite is `0x4020` | dispatcher case `0x203e`; invite `0x4caf5e` / `0x4cb248` | `zone/trilogy_zone.cpp` ~967 | Two agents |
+| 3 | Bind point written into a slot the client doesn't use | PP 3828 is `[coord][slot]`, the client reads slot 1 | Writes the bind into slot 0 (`trilogy_zone.cpp` ~6950) | Read |
+| 4 | Zone safe point may have X and Y swapped | NewZone offset 344 is Y, 348 is X (`0x414e9b`, `/loc` `0x4a93b9`) | Writes `safe_x` at 344 (~7312). DB not checked: it may store them swapped already | Read |
+| 5 | Hair colour corrupts deity on other players' spawns | Spawn byte 153 is the high byte of the int16 deity at 152 (`0x4a39e3`) | Writes hair colour there (`trilogy_zone.cpp` ~14484, 3 repeats) | Read |
+| 6 | Character select can only pick slots 0-7 | `0x4310f2`, `0x4c22ba`; last selection clamped below 8 | A 9th/10th character can be listed but not chosen | Read |
+| 7 | A refused character delete leaves character select locked | `0x4d2f41` sets the lock `0x6b6490`; only a new character list (`0x4923c8`) or zone-unavailable clears it | Rejection paths only ACK | Read |
+| 8 | Guild MOTD never shown as a MOTD | Inbound MOTD is `0x0422` (prints +0x24, colour 15); `0x0322` is client-to-server only (`0x4a54c8`) | Never sends `0x0422`; uses guild chat | Read |
+| 9 | Tradeskill station window doesn't close when you walk away | `0x40c30a` closes on distance using the object id the server sent; `0x4176a0` echoes it on close | Sends object id 0 (`trilogy_client.cpp` ~1379) | Read |
+| 10 | 30th corpse item lands in the wrong place | The `0x5220` handler treats wire slot >= 30 as bag content | Hands out slots 1..30 (`kLootWireSlots`) | Read |
+| 11 | "Destroy one charge" deletes the whole item | `0x2c21` with to_slot -1 frees the item and never reads the count (`0x492102`) | Maps a one-charge decrement onto it (~1488) | Read |
+| 12 | Bags and books in a player trade arrive as plain items | `0xdf20` kind byte: 0 item, 1 container, 2 book | Always sends 0 | Read |
+| 13 | Possible duplicate self-entity at zone-in | Client takes its own entity id from ServerZoneEntry +132 | Leaves it 0 | Read |
+| 14 | GM full rez not applied | Resurrect: value >= 100 is a full restore | Sends 0 | Read |
+| 15 | Summoned-item queue is server-side only | The client keeps its own 36-slot list (`0x494884`) and only rejects duplicates | Queues every item (`trilogy_client.cpp` ~6639) | Read |
+
+## Network, login and world
+
+| # | What | Client evidence | Server code | How sure |
+|---|---|---|---|---|
+| 16 | Fragmentation edge | Sender `0x4f3570` splits when opcode+payload > 512, into `(n+0x1ff)>>9` pieces | Splits at payload >= 512 (`frags = plen >> 9`), so 511 bytes go out as one 513-byte packet. Whether the receiver minds is unproven | Checked (sender) |
+| 17 | `0x08` header flag: the 2-byte ack is not skipped | `0x4f2990` treats 0x04 and 0x08 as separate ack forms; `0x4f60a0` writes 0x08 + 2 bytes | World skips nothing for 0x08; zone (~2044) uses the same pattern | Partly checked |
+| 18 | Login session id works only when exactly 9 characters | `eqmain 0x10021c20` reads string, string, int32 back to back | Fixed offsets (`loginserver/trilogy_ls.cpp` ~476) | Read |
+| 19 | Server list is a stream | `eqmain 0x1001f140`: count, then per server name, address, int8, int32, then trailer | Fixed struct; `showusercount`, `kunark`, `velious` are never read | Read |
+| 20 | The 40-byte DES login block goes to the login server, not world | `eqmain 0x100217e0`; world `0x5818` is 196 plaintext bytes (`0x4e013c`) | `world/client.cpp`'s DES path and the size-40 signature assume world | Read |
+| 21 | Packets the client never reads | EnterWorld ack `0x0180`, ClientError echo `0x4721`, SetAvatar `0x6f20`, GroupUpdate `0x2620` (the real one is `0x2640`): no handler in `0x496743` | Sent or defined anyway; harmless | Read |
+| 22 | World echoes opcodes that don't exist | No `0x80a9`, `0xab00`-`0xad00` anywhere in the client | Echo case in `world/trilogy_world.cpp` ~466 | Read |
+
+## Struct sizes that differ (mostly harmless)
+ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.
+ClassTrainEnd: the client sends 8 bytes, the server reads the low word. EnterWorld: strlen+1, not 30. CharacterSelect:
+the client copies 1172 of 1248 bytes. Spawn delta bitfield: 11/11/10 bits (server sends zeros). TeleportPC: heading
+stored raw if below 513 (not halved); no zero-z special case; an empty zone name is ignored. Consume: right-click sends
+999, not 222. Merchant list: the client stores with no bounds check (`0x4937c3`), so the server's cap is what protects it.
+
+## Comments that were wrong, code was already right
+Character create is sent on its own (`0x2049`, 8100 bytes, `0x4d1166`). The LFG packet is {spawn id, value}
+(`0x49602c`). A login-server fatal error doesn't disconnect the client. Guild MOTD `0x0422` has a client handler. The
+"Instill Doubt" opcode `0x9c21` is the client's Intimidation send (`0x41d790`). `0x4121` is the client asking about
+a spawn id it doesn't know, not an ack. The login guild poll (`0x4d5d0f`) fires only when the spawn has a guild.
+
+## Also seen
+- The client does its own zone lines: `0x41496f` parses zone-line regions from the zone file and asks to zone
+  (`0x20a3`) by itself, alongside the server's `trilogy_zone_points` checks. May matter for double zoning.
+- The XP table matches the client exactly (`0x4807fc` / `0x480391`), except the server's 3.1 at level 61+.
+- The Verant DES key and the packet CRC table match the client byte for byte.
+
+## Left as they were (your call)
+- **Data imported from EQClassic** (comments describing where rows came from): zone points and start zones in
+  `zone/zone.h`, `zone/zone.cpp`, `zone/zonedb.h`, `common/repositories/base/base_trilogy_zone_points_repository.h`,
+  `zone/gm_commands/fixzone*.cpp`, `zone/trilogy_client.cpp/.h`, `utils/sql/trilogy_start_zones_fix.sql` and three
+  `utils/sql/git/optional/*trilogy*` files; the NewZone byte table in `zone/trilogy_zone.cpp` ~7389.
+- **Not comments, so not changed:** rule descriptions in `common/ruletypes.h` (TrilogyEraRegen, TrilogyZoneSpawnsSplit,
+  EraResistModel); the field `m_trilogy_use_eqclassic_dest`; log strings in `zone/zoning.cpp` and
+  `zone/trilogy_zone.cpp`; the message in `#fixzoneheading`; two `static_assert` messages in `trilogy_structs.h`; the
+  generated-SQL text in `2026_10_25_trilogy_spells_from_spdat.pl` (running it again would put the old wording back
+  into the `.sql`).
