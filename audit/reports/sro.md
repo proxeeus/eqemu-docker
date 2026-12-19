@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 1 | 2 | 0 | 0 | 0 | 4 |
+| 7 | 2 | 1 | 0 | 0 | 0 | 4 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Evil Research | PARTIAL | HIGH | Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too. |
-| Ortallius' Cutthroat Rings | PARTIAL | HIGH | The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses. |
+| Ortallius' Cutthroat Rings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses. |
 | Rathmana's Traveling Offer | COMPLETE | HIGH | Works from start to finish: 30 gold buys one random scroll. |
 | Bratoq Jiplup (sro) | REPO_ONLY_EXTRA | HIGH | Later era: sells the vial for the shaman quest of the Spirit Sentinel, which needs an item from Taelosia. The NPC never spawns; remove the script. |
 | Saeko L-Vinec (sro) | REPO_ONLY_EXTRA | HIGH | Later era: a step of Sazan K`Jartan's froglok poison quest in Neriak. The note she wants can't be obtained or seen in this client. Remove her spawn and the script together with Sazan's. |
@@ -60,9 +60,9 @@ Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferen
 
 ### Ortallius' Cutthroat Rings
 
-**Ortallius' Cutthroat Rings** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:nro, CROSS_ZONE:oasis
+**Ortallius' Cutthroat Rings** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nro, CROSS_ZONE:oasis
 
-The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses.
+(Repaired; at the audit PARTIAL:) The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses.
 
 `wiki:Ortallius'_Cutthroat_Rings`
 
@@ -76,9 +76,9 @@ The ring hand-in works and pays, but the good faction hit goes to a faction that
 
 **Missing / broken**
 
-- `[Items/Obtainability]` His second hand-in, gems 12348 and 12349 for the Burning Rapier, can't be reached because both gems depend on items without a source. It belongs to the wiki's Rogue Redemption. (cosmetic; [sro/Ortallius.lua:23](<../../content/quests/sro/Ortallius.lua#L23>), `items:12348`, `items:12349`, `wiki:Rogue_Redemption`) `sro-7fcb96`
-- `[Faction]` Both hand-ins raise faction 5031 'Temple Of Sol Ro', which no NPC has. Ortallius himself and the temple's NPCs use 415 'Temple of Solusek Ro', so the reward has no effect. (degrades; [sro/Ortallius.lua:27](<../../content/quests/sro/Ortallius.lua#L27>), [sro/Ortallius.lua:36](<../../content/quests/sro/Ortallius.lua#L36>), `faction_list:5031`, `faction_list:415`, `npc_faction:2744`) `sro-ecd259`
-- `[Wiki Discrepancy]` The script also gives a random rusty weapon or Blackened Iron piece. The wiki lists only faction, experience and coin. (cosmetic; [sro/Ortallius.lua:35](<../../content/quests/sro/Ortallius.lua#L35>), `wiki:Ortallius'_Cutthroat_Rings`) `sro-0ece1f`
+- `[Items/Obtainability]` His second hand-in, gems 12348 and 12349 for the Burning Rapier, can't be reached because both gems depend on items without a source. It belongs to the wiki's Rogue Redemption. **kept as it is**: The gem hand-in is correct; the missing sources (Case of Spirits 12365, Tiny Key 12351) belong to the Rogue Redemption chain and will be fixed there (cosmetic; [sro/Ortallius.lua:23](<../../content/quests/sro/Ortallius.lua#L23>), `items:12348`, `items:12349`, `wiki:Rogue_Redemption`) `sro-7fcb96`
+- `[Faction]` ~~Both hand-ins raise faction 5031 'Temple Of Sol Ro', which no NPC has. Ortallius himself and the temple's NPCs use 415 'Temple of Solusek Ro', so the reward has no effect.~~ **fixed** (degrades; [sro/Ortallius.lua:27](<../../content/quests/sro/Ortallius.lua#L27>), [sro/Ortallius.lua:36](<../../content/quests/sro/Ortallius.lua#L36>), `faction_list:5031`, `faction_list:415`, `npc_faction:2744`) `sro-ecd259`
+- `[Wiki Discrepancy]` ~~The script also gives a random rusty weapon or Blackened Iron piece. The wiki lists only faction, experience and coin.~~ **fixed** (cosmetic; [sro/Ortallius.lua:35](<../../content/quests/sro/Ortallius.lua#L35>), `wiki:Ortallius'_Cutthroat_Rings`) `sro-0ece1f`
 
 **Steps to full completion**
 
@@ -224,7 +224,7 @@ Later era: takes back Wayfarers Brotherhood stones for adventure points. None of
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Kilij's Plans | [gfaydark](gfaydark.md) | PARTIAL |
 | Research Aid | [northkarana](northkarana.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | Terrorantula Quest | [misty](misty.md) | WIKI_ONLY_UNVERIFIED |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |

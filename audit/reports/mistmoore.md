@@ -161,7 +161,7 @@ Halloween trick-or-treat script for an NPC that doesn't exist in the database; s
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | BROKEN |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | The Visiting Priestess | [najena](najena.md) | BROKEN |

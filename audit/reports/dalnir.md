@@ -112,7 +112,7 @@ A working step of Shaman Skull Quest No. 6 (wiki: Shaman_Skull_Quests), which th
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Crusader's Tests | [cabeast](cabeast.md) | PARTIAL |
+| Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Drolvarg Teeth | [firiona](firiona.md) | PARTIAL |
 | Iksar Prisoner Quest | [cabeast](cabeast.md) | BROKEN |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |

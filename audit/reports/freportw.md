@@ -1259,7 +1259,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
 | Tergon's Spellbook Quest | [akanon](akanon.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |

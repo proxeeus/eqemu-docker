@@ -74,6 +74,6 @@ The Shackle of Steel step of the Monk Shackle Quests (wiki: Monk_Shackle_Quests)
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Crusader's Tests | [cabeast](cabeast.md) | PARTIAL |
+| Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Di'Zok Signet of Service Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |
 | Regal Band of Bathezid Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |

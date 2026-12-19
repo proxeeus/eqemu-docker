@@ -1374,5 +1374,5 @@ Later era: a sketch for later rogue poisons. It can't be done, since the Shrieki
 | Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Wizard Epic Quest | [soltemple](soltemple.md) | PARTIAL |

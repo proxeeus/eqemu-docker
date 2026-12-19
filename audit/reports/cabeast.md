@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 37 | 11 | 8 | 5 | 1 | 1 | 11 |
+| 37 | 12 | 7 | 5 | 1 | 1 | 11 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Blood Ink | WIKI_ONLY_UNVERIFIED | MED | Only Kobl's dialogue exists; the wiki calls it always broken on live, and neither the ink nor the globules are in the item table. |
 | Cabilis Pale Ale (Cabilis) | COMPLETE | HIGH | Four Cabilis Pale Ales to Grype at night give 1 copper; only his burp is missing. |
-| Crusader's Tests | PARTIAL | MED | All nine khukris can be earned from start to finish, but Azeal never kneels, the second use of Dalnir's mirror spawns the wrong NPC and two faction rewards are wrong. |
+| Crusader's Tests | COMPLETE | MED | (Repaired; at the audit PARTIAL:) All nine khukris can be earned from start to finish, but Azeal never kneels, the second use of Dalnir's mirror spawns the wrong NPC and two faction rewards are wrong. |
 | Curscale Armor Quest | COMPLETE | HIGH | Works from the greeting to a random piece of curscale armor. |
 | Curscale Shield | COMPLETE | HIGH | Works from start to finish. |
 | Cursed Wafers Quest | COMPLETE | HIGH | Works from the mortar to the two Cursed Wafers. |
@@ -103,9 +103,9 @@ Four Cabilis Pale Ales to Grype at night give 1 copper; only his burp is missing
 
 ### Crusader's Tests
 
-**Crusader's Tests** | **PARTIAL** | **MED** | Post-Velious, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood, CROSS_ZONE:firiona, CROSS_ZONE:dalnir, CROSS_ZONE:kaesora, CROSS_ZONE:citymist, CROSS_ZONE:mistmoore, CROSS_ZONE:droga, CROSS_ZONE:chardok, CROSS_ZONE:overthere, CROSS_ZONE:karnor, CROSS_ZONE:charasis
+**Crusader's Tests** | **COMPLETE** | **MED** | Post-Velious, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood, CROSS_ZONE:firiona, CROSS_ZONE:dalnir, CROSS_ZONE:kaesora, CROSS_ZONE:citymist, CROSS_ZONE:mistmoore, CROSS_ZONE:droga, CROSS_ZONE:chardok, CROSS_ZONE:overthere, CROSS_ZONE:karnor, CROSS_ZONE:charasis
 
-All nine khukris can be earned from start to finish, but Azeal never kneels, the second use of Dalnir's mirror spawns the wrong NPC and two faction rewards are wrong.
+(Repaired; at the audit PARTIAL:) All nine khukris can be earned from start to finish, but Azeal never kneels, the second use of Dalnir's mirror spawns the wrong NPC and two faction rewards are wrong.
 
 `wiki:Crusader's_Tests`
 
@@ -121,15 +121,15 @@ All nine khukris can be earned from start to finish, but Azeal never kneels, the
 
 **Missing / broken**
 
-- `[Script]` Using the Cracked Mirror again spawns The Kly (104075), a sarnak, instead of Haggle Baron Dalnir (104078). The Baron tells the player to come back this way, so it fails whenever the first Baron is gone. (degrades; [dalnir/a_tormented_tradesman.pl:22](<../../content/quests/dalnir/a_tormented_tradesman.pl#L22>), [dalnir/Haggle_Baron_Dalnir.pl:5](<../../content/quests/dalnir/Haggle_Baron_Dalnir.pl#L5>), `npc_types:104075`) `cabeast-fb03ae`
-- `[Script]` Tracker Azeal never kneels, the sign the player is told to watch for: the script asks for 'crouch', which SetAnim doesn't know, so he stands. The Coin is accepted anyway. (degrades; [firiona/Tracker_Azeal_.pl:39](<../../content/quests/firiona/Tracker_Azeal_.pl#L39>), [content/plugins/anim.pl:84](<../../content/plugins/anim.pl#L84>), [cabeast/an_Iksar_crusader.pl:23](<../../content/quests/cabeast/an_Iksar_crusader.pl#L23>)) `cabeast-fac33f`
-- `[Script]` Lord Qyzar says the 'You disappoint me' and 'I am saddened by your failure' lines on successful hand-ins. (cosmetic; [cabeast/Lord_Qyzar.pl:39](<../../content/quests/cabeast/Lord_Qyzar.pl#L39>), [cabeast/Lord_Qyzar.pl:50](<../../content/quests/cabeast/Lord_Qyzar.pl#L50>)) `cabeast-d8ae0d`
-- `[Script]` [matter of betrayal] spawns NPC 106301, which doesn't exist. Harmless: an_Iksar_crusader (106136) always stands in the lower temple. (cosmetic; [cabeast/Lord_Qyzar.pl:21](<../../content/quests/cabeast/Lord_Qyzar.pl#L21>), `npc_types:106301 absent`, `spawn2:226316`) `cabeast-4b48d5`
-- `[Script]` Each morning the patrolling Azeal spawns a new Tracker Azeal although the normal spawn has already come back, so one more is added per unused night while the zone stays up. (cosmetic; [firiona/Tracker_Azeal_.pl:30](<../../content/quests/firiona/Tracker_Azeal_.pl#L30>), [firiona/Tracker_Azeal.pl:21](<../../content/quests/firiona/Tracker_Azeal.pl#L21>), `spawn2:19265`) `cabeast-34beaa`
-- `[Faction]` Librarian Zimor raises Crusaders of Greenmist (442) in both hand-ins where the wiki has Brood of Kotiz (443). Hierophant Oxyn does the same for the ore where the wiki has Scaled Mystics (445). (degrades; [cabeast/Librarian_Zimor.pl:15](<../../content/quests/cabeast/Librarian_Zimor.pl#L15>), [cabeast/Librarian_Zimor.pl:23](<../../content/quests/cabeast/Librarian_Zimor.pl#L23>), [cabeast/Hierophant_Oxyn.pl:57](<../../content/quests/cabeast/Hierophant_Oxyn.pl#L57>), `faction_list:443`, `faction_list:445`, `wiki:Crusader's_Tests`) `cabeast-ae85e7`
-- `[Wiki Discrepancy]` Drusella Sathir drops either the Mirror of Self-loathing (51%) or the Spirit Wracked Urn; the wiki says she always has the mirror. Scroll V drops 22%; the wiki has 35%. (cosmetic; `lootdrop_entries:4068/3889`, `lootdrop_entries:4068/6477`, `wiki:Drusella_Sathir`, `loottable_entries:87695/87711`, `wiki:A_Dark_Librarian`) `cabeast-4e9667`
-- `[Wiki Discrepancy]` The wiki dates the last test (Crusaders of Greenmist) to the Chardok revamp of late 2001, after this client. It works here without the revamp. (cosmetic; `wiki:Crusader's_Tests`, `wiki:Loremaster_Piza`tak`) `cabeast-ef9906`
-- `[Wiki Discrepancy]` The wiki names a minimum faction of 'amiable?', with a question mark. The scripts have no faction check. (cosmetic; `wiki:Crusader's_Tests`, [cabeast/Lord_Gikzic.pl:24](<../../content/quests/cabeast/Lord_Gikzic.pl#L24>)) `cabeast-c66772`
+- `[Script]` ~~Using the Cracked Mirror again spawns The Kly (104075), a sarnak, instead of Haggle Baron Dalnir (104078). The Baron tells the player to come back this way, so it fails whenever the first Baron is gone.~~ **fixed** (degrades; [dalnir/a_tormented_tradesman.pl:22](<../../content/quests/dalnir/a_tormented_tradesman.pl#L22>), [dalnir/Haggle_Baron_Dalnir.pl:5](<../../content/quests/dalnir/Haggle_Baron_Dalnir.pl#L5>), `npc_types:104075`) `cabeast-fb03ae`
+- `[Script]` ~~Tracker Azeal never kneels, the sign the player is told to watch for: the script asks for 'crouch', which SetAnim doesn't know, so he stands. The Coin is accepted anyway.~~ **fixed** (degrades; [firiona/Tracker_Azeal_.pl:39](<../../content/quests/firiona/Tracker_Azeal_.pl#L39>), [content/plugins/anim.pl:84](<../../content/plugins/anim.pl#L84>), [cabeast/an_Iksar_crusader.pl:23](<../../content/quests/cabeast/an_Iksar_crusader.pl#L23>)) `cabeast-fac33f`
+- `[Script]` ~~Lord Qyzar says the 'You disappoint me' and 'I am saddened by your failure' lines on successful hand-ins.~~ **fixed** (cosmetic; [cabeast/Lord_Qyzar.pl:39](<../../content/quests/cabeast/Lord_Qyzar.pl#L39>), [cabeast/Lord_Qyzar.pl:50](<../../content/quests/cabeast/Lord_Qyzar.pl#L50>)) `cabeast-d8ae0d`
+- `[Script]` ~~[matter of betrayal] spawns NPC 106301, which doesn't exist. Harmless: an_Iksar_crusader (106136) always stands in the lower temple.~~ **fixed** (cosmetic; [cabeast/Lord_Qyzar.pl:21](<../../content/quests/cabeast/Lord_Qyzar.pl#L21>), `npc_types:106301 absent`, `spawn2:226316`) `cabeast-4b48d5`
+- `[Script]` ~~Each morning the patrolling Azeal spawns a new Tracker Azeal although the normal spawn has already come back, so one more is added per unused night while the zone stays up.~~ **fixed** (cosmetic; [firiona/Tracker_Azeal_.pl:30](<../../content/quests/firiona/Tracker_Azeal_.pl#L30>), [firiona/Tracker_Azeal.pl:21](<../../content/quests/firiona/Tracker_Azeal.pl#L21>), `spawn2:19265`) `cabeast-34beaa`
+- `[Faction]` ~~Librarian Zimor raises Crusaders of Greenmist (442) in both hand-ins where the wiki has Brood of Kotiz (443). Hierophant Oxyn does the same for the ore where the wiki has Scaled Mystics (445).~~ **fixed** (degrades; [cabeast/Librarian_Zimor.pl:15](<../../content/quests/cabeast/Librarian_Zimor.pl#L15>), [cabeast/Librarian_Zimor.pl:23](<../../content/quests/cabeast/Librarian_Zimor.pl#L23>), [cabeast/Hierophant_Oxyn.pl:57](<../../content/quests/cabeast/Hierophant_Oxyn.pl#L57>), `faction_list:443`, `faction_list:445`, `wiki:Crusader's_Tests`) `cabeast-ae85e7`
+- `[Wiki Discrepancy]` ~~Drusella Sathir drops either the Mirror of Self-loathing (51%) or the Spirit Wracked Urn; the wiki says she always has the mirror. Scroll V drops 22%; the wiki has 35%.~~ **fixed** (cosmetic; `lootdrop_entries:4068/3889`, `lootdrop_entries:4068/6477`, `wiki:Drusella_Sathir`, `loottable_entries:87695/87711`, `wiki:A_Dark_Librarian`) `cabeast-4e9667`
+- `[Wiki Discrepancy]` The wiki dates the last test (Crusaders of Greenmist) to the Chardok revamp of late 2001, after this client. It works here without the revamp. **kept as it is**: The last test works with the 2001 client without the Chardok revamp; kept as it is (cosmetic; `wiki:Crusader's_Tests`, `wiki:Loremaster_Piza`tak`) `cabeast-ef9906`
+- `[Wiki Discrepancy]` ~~The wiki names a minimum faction of 'amiable?', with a question mark. The scripts have no faction check.~~ **fixed** (cosmetic; `wiki:Crusader's_Tests`, [cabeast/Lord_Gikzic.pl:24](<../../content/quests/cabeast/Lord_Gikzic.pl#L24>)) `cabeast-c66772`
 
 **Steps to full completion**
 
@@ -1287,4 +1287,4 @@ A step of the Beastlord claw quests (Luclin); the hand-in works but leads nowher
 | Catfish Croak Sandwich Quest | [lakeofillomen](lakeofillomen.md) | BROKEN |
 | Spirit of Golin | [dalnir](dalnir.md) | WIKI_ONLY_UNVERIFIED |
 | Tayla Ironforge | [qeynos2](qeynos2.md) | BROKEN |
-| Trooper Scale Armor | [overthere](overthere.md) | BROKEN |
+| Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |

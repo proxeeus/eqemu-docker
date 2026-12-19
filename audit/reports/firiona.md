@@ -1114,7 +1114,7 @@ A piece of the later rogue epic (1.5); it can't run because Vorla never spawns, 
 | Quest | Audited in | Status |
 |---|---|---|
 | Catfish Croak Sandwich Quest | [lakeofillomen](lakeofillomen.md) | BROKEN |
-| Crusader's Tests | [cabeast](cabeast.md) | PARTIAL |
+| Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
 | Entalon's Quest | [burningwood](burningwood.md) | BROKEN |

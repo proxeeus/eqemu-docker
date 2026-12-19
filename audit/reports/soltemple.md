@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 33 | 2 | 24 | 6 | 0 | 0 | 1 |
+| 33 | 3 | 24 | 5 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Respecialization | PARTIAL | HIGH | A ruby resets the five specialization skills to 49 as it should, but Ostorm keeps any other item or sum of coin. |
 | Robe of the Elements Quest | PARTIAL | HIGH | The robe can be made, but Joyce keeps wrong or incomplete hand-ins. |
 | Rod of Insidious Glamour Quest | PARTIAL | HIGH | The rod can be earned, but Sultin doesn't ask for amiable faction, and he and Cynthia keep wrong items. |
-| Rogue Redemption | BROKEN | HIGH | Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirits, nor the Sparkling Sapphire that Toxdil wants. The scripts of every step are there and work. |
+| Rogue Redemption | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirits, nor the Sparkling Sapphire that Toxdil wants. The scripts of every step are there and work. |
 | Runescale Cloak Quest | PARTIAL | HIGH | The cloak can be made, but Vilissia keeps wrong or incomplete hand-ins. |
 | ShadowBound Armor Quests | PARTIAL | HIGH | Boots, gloves and robe can all be earned, but Syllina keeps every wrong or incomplete hand-in. |
 | Shield of the Devout Quest | PARTIAL | HIGH | The shield can be made if the bars go to Vilissia one at a time; she keeps both when the player hands her two at once. |
@@ -1099,9 +1099,9 @@ The rod can be earned, but Sultin doesn't ask for amiable faction, and he and Cy
 
 ### Rogue Redemption
 
-**Rogue Redemption** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:cauldron, CROSS_ZONE:highpass, CROSS_ZONE:soldunga, CROSS_ZONE:kaladima, CROSS_ZONE:felwithea, CROSS_ZONE:mistmoore, CROSS_ZONE:erudnext, CROSS_ZONE:oot, CROSS_ZONE:ecommons, CROSS_ZONE:rivervale, CROSS_ZONE:blackburrow, CROSS_ZONE:halas, CROSS_ZONE:commons, CROSS_ZONE:freportw, CROSS_ZONE:freporte, CROSS_ZONE:sro
+**Rogue Redemption** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:cauldron, CROSS_ZONE:highpass, CROSS_ZONE:soldunga, CROSS_ZONE:kaladima, CROSS_ZONE:felwithea, CROSS_ZONE:mistmoore, CROSS_ZONE:erudnext, CROSS_ZONE:oot, CROSS_ZONE:ecommons, CROSS_ZONE:rivervale, CROSS_ZONE:blackburrow, CROSS_ZONE:halas, CROSS_ZONE:commons, CROSS_ZONE:freportw, CROSS_ZONE:freporte, CROSS_ZONE:sro
 
-Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirits, nor the Sparkling Sapphire that Toxdil wants. The scripts of every step are there and work.
+(Repaired; at the audit BROKEN:) Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirits, nor the Sparkling Sapphire that Toxdil wants. The scripts of every step are there and work.
 
 `wiki:Rogue_Redemption`
 
@@ -1117,11 +1117,11 @@ Neither gem can be had: nobody sells Lendel's Grand Lager for the Case of Spirit
 
 **Missing / broken**
 
-- `[Script]` Bubar has no answer to 'gem case', so nothing in the game names him as the craftsman Noresa speaks of. (cosmetic; [ecommons/Bubar.pl:3](<../../content/quests/ecommons/Bubar.pl#L3>), [commons/Noresa_Sparkle.pl:16](<../../content/quests/commons/Noresa_Sparkle.pl#L16>), `wiki:Rogue_Redemption`) `soltemple-d3629d`
-- `[Items/Obtainability]` Sparkling Sapphire 12353 has no source. Noresa Sparkle should sell it. Without it Toxdil gives no Tiny Key 12351, and Bubar gives no Gem of Righteousness. (blocks; `items:12353`, `merchantlist:500360/19`, [freportw/Toxdil.lua:16](<../../content/quests/freportw/Toxdil.lua#L16>), `wiki:Noresa_Sparkle`) `soltemple-169a55`
-- `[Items/Obtainability]` Lendel's Grand Lager 12331 has no source. Mac and Flyndia Deeppockets in Rivervale should sell it. Without it there is no Case of Spirits and no Gem of Stamina. (blocks; `items:12331`, `merchantlist:500332/14`, `tradeskill_recipe:8790`, `wiki:Lendel's_Grand_Lager`) `soltemple-fc54f7`
-- `[Faction]` The final reward raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs, Ortallius too, use 415 Temple of Solusek Ro. (degrades; [sro/Ortallius.lua:27](<../../content/quests/sro/Ortallius.lua#L27>), [sro/Ortallius.lua:36](<../../content/quests/sro/Ortallius.lua#L36>), `faction_list:5031`, `npc_faction:2744`) `soltemple-e6f60e`
-- `[Wiki Discrepancy]` Kizdean Gix drops his note about Lynada in about 11% of kills; the wiki says always. It is only a clue. (cosmetic; `lootdrop_entries:22248/18954`, `wiki:Kizdean_Gix`) `soltemple-196d80`
+- `[Script]` ~~Bubar has no answer to 'gem case', so nothing in the game names him as the craftsman Noresa speaks of.~~ **fixed** (cosmetic; [ecommons/Bubar.pl:3](<../../content/quests/ecommons/Bubar.pl#L3>), [commons/Noresa_Sparkle.pl:16](<../../content/quests/commons/Noresa_Sparkle.pl#L16>), `wiki:Rogue_Redemption`) `soltemple-d3629d`
+- `[Items/Obtainability]` ~~Sparkling Sapphire 12353 has no source. Noresa Sparkle should sell it. Without it Toxdil gives no Tiny Key 12351, and Bubar gives no Gem of Righteousness.~~ **fixed** (blocks; `items:12353`, `merchantlist:500360/19`, [freportw/Toxdil.lua:16](<../../content/quests/freportw/Toxdil.lua#L16>), `wiki:Noresa_Sparkle`) `soltemple-169a55`
+- `[Items/Obtainability]` ~~Lendel's Grand Lager 12331 has no source. Mac and Flyndia Deeppockets in Rivervale should sell it. Without it there is no Case of Spirits and no Gem of Stamina.~~ **fixed** (blocks; `items:12331`, `merchantlist:500332/14`, `tradeskill_recipe:8790`, `wiki:Lendel's_Grand_Lager`) `soltemple-fc54f7`
+- `[Faction]` ~~The final reward raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs, Ortallius too, use 415 Temple of Solusek Ro.~~ **fixed** (degrades; [sro/Ortallius.lua:27](<../../content/quests/sro/Ortallius.lua#L27>), [sro/Ortallius.lua:36](<../../content/quests/sro/Ortallius.lua#L36>), `faction_list:5031`, `npc_faction:2744`) `soltemple-e6f60e`
+- `[Wiki Discrepancy]` ~~Kizdean Gix drops his note about Lynada in about 11% of kills; the wiki says always. It is only a clue.~~ **fixed** (cosmetic; `lootdrop_entries:22248/18954`, `wiki:Kizdean_Gix`) `soltemple-196d80`
 
 **Steps to full completion**
 

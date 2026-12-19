@@ -249,5 +249,5 @@ This is the breastplate step of wiki:Trooper_Scale_Armor. Grik's dialogue works,
 | Shaman Skull Quests | [cabeast](cabeast.md) | BROKEN |
 | Sparring Armor | [cabeast](cabeast.md) | COMPLETE |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
-| Trooper Scale Armor | [overthere](overthere.md) | BROKEN |
+| Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |
 | Warrior Pike Quests | [cabeast](cabeast.md) | PARTIAL |

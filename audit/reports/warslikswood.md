@@ -130,7 +130,7 @@ The last trial of the Berserker epic. The class is from after this client and th
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Crusader's Tests | [cabeast](cabeast.md) | PARTIAL |
+| Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Cures | [swampofnohope](swampofnohope.md) | BROKEN |
 | Curscale Shield | [cabeast](cabeast.md) | COMPLETE |
 | Geozite Tool Quest | [cabeast](cabeast.md) | PARTIAL |

@@ -582,4 +582,4 @@ Rank 8 of the Necromancer Skullcap Quests, which the wiki marks as not classic; 
 | Catfish Croak Sandwich Quest | [lakeofillomen](lakeofillomen.md) | BROKEN |
 | The Penance | [cabeast](cabeast.md) | PARTIAL |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
-| Trooper Scale Armor | [overthere](overthere.md) | BROKEN |
+| Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |

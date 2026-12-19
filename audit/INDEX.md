@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 359, PARTIAL 444, BROKEN 166, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 363, PARTIAL 442, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -81,12 +81,12 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [soldunga](manifests/soldunga.json) | Solusek's Eye | Classic | 0 | 0 | 0 | 0 | 7 | 49 | done | [report](reports/soldunga.md): 0 audited |
 | [soldungb](manifests/soldungb.json) | Nagafen's Lair | Classic | 0 | 0 | 0 | 0 | 4 | 18 | done | [report](reports/soldungb.md): 0 audited |
 | [southkarana](manifests/southkarana.json) | The Southern Plains of Karana | Classic | 5 | 0 | 4 | 2 | 32 | 33 | done | [report](reports/southkarana.md): 9 audited, COMPLETE 3, PARTIAL 3, BROKEN 1, REPO_ONLY_EXTRA 2 |
-| [sro](manifests/sro.json) | Southern Desert of Ro | Classic | 3 | 0 | 4 | 1 | 9 | 30 | done | [report](reports/sro.md): 7 audited, COMPLETE 1, PARTIAL 2, REPO_ONLY_EXTRA 4 |
+| [sro](manifests/sro.json) | Southern Desert of Ro | Classic | 3 | 0 | 4 | 1 | 9 | 30 | done | [report](reports/sro.md): 7 audited, COMPLETE 2, PARTIAL 1, REPO_ONLY_EXTRA 4 |
 | [steamfont](manifests/steamfont.json) | Steamfont Mountains | Classic | 1 | 0 | 4 | 0 | 20 | 47 | done | [report](reports/steamfont.md): 5 audited, COMPLETE 1, PARTIAL 1, BROKEN 1, REPO_ONLY_EXTRA 2 |
 | [tox](manifests/tox.json) | Toxxulia Forest | Classic | 1 | 1 | 5 | 0 | 24 | 49 | done | [report](reports/tox.md): 7 audited, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 4 |
 | [unrest](manifests/unrest.json) | The Estate of Unrest | Classic | 0 | 0 | 0 | 0 | 13 | 5 | done | [report](reports/unrest.md): 0 audited |
 | [burningwood](manifests/burningwood.json) | The Burning Wood | Kunark | 4 | 0 | 2 | 2 | 6 | 11 | done | [report](reports/burningwood.md): 6 audited, COMPLETE 1, PARTIAL 1, BROKEN 2, REPO_ONLY_EXTRA 2 |
-| [cabeast](manifests/cabeast.json) | Cabilis East | Kunark | 21 | 1 | 15 | 9 | 4 | 79 | done | [report](reports/cabeast.md): 37 audited, COMPLETE 11, PARTIAL 8, BROKEN 5, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
+| [cabeast](manifests/cabeast.json) | Cabilis East | Kunark | 21 | 1 | 15 | 9 | 4 | 79 | done | [report](reports/cabeast.md): 37 audited, COMPLETE 12, PARTIAL 7, BROKEN 5, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
 | [cabwest](manifests/cabwest.json) | Cabilis West | Kunark | 7 | 1 | 7 | 1 | 4 | 37 | done | [report](reports/cabwest.md): 15 audited, COMPLETE 4, PARTIAL 4, BROKEN 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [charasis](manifests/charasis.json) | The Howling Stones | Kunark | 0 | 0 | 2 | 0 | 3 | 4 | done | [report](reports/charasis.md): 2 audited, REPO_ONLY_EXTRA 2 |
 | [chardok](manifests/chardok.json) | Chardok | Kunark | 4 | 0 | 1 | 3 | 4 | 91 | done | [report](reports/chardok.md): 5 audited, PARTIAL 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 1 |
@@ -104,10 +104,10 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [lakeofillomen](manifests/lakeofillomen.json) | Lake of Ill Omen | Kunark | 4 | 0 | 12 | 1 | 17 | 41 | done | [report](reports/lakeofillomen.md): 16 audited, COMPLETE 2, PARTIAL 1, BROKEN 1, REPO_ONLY_EXTRA 12 |
 | [nektulos](manifests/nektulos.json) | The Nektulos Forest | Kunark | 1 | 0 | 6 | 1 | 8 | 79 | done | [report](reports/nektulos.md): 7 audited, PARTIAL 2, REPO_ONLY_EXTRA 5 |
 | [nurga](manifests/nurga.json) | The Mines of Nurga | Kunark | 0 | 0 | 0 | 0 | 1 | 2 | done | [report](reports/nurga.md): 0 audited |
-| [overthere](manifests/overthere.json) | The Overthere | Kunark | 12 | 0 | 11 | 3 | 15 | 44 | done | [report](reports/overthere.md): 23 audited, COMPLETE 8, PARTIAL 7, BROKEN 1, REPO_ONLY_EXTRA 7 |
+| [overthere](manifests/overthere.json) | The Overthere | Kunark | 12 | 0 | 11 | 3 | 15 | 44 | done | [report](reports/overthere.md): 23 audited, COMPLETE 9, PARTIAL 7, REPO_ONLY_EXTRA 7 |
 | [sebilis](manifests/sebilis.json) | The Ruins of Sebilis | Kunark | 0 | 0 | 1 | 0 | 3 | 4 | done | [report](reports/sebilis.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [skyfire](manifests/skyfire.json) | The Skyfire Mountains | Kunark | 0 | 0 | 3 | 0 | 3 | 10 | done | [report](reports/skyfire.md): 3 audited, REPO_ONLY_EXTRA 3 |
-| [soltemple](manifests/soltemple.json) | The Temple of Solusek Ro | Kunark | 31 | 0 | 2 | 9 | 3 | 23 | done | [report](reports/soltemple.md): 33 audited, COMPLETE 2, PARTIAL 24, BROKEN 6, REPO_ONLY_EXTRA 1 |
+| [soltemple](manifests/soltemple.json) | The Temple of Solusek Ro | Kunark | 31 | 0 | 2 | 9 | 3 | 23 | done | [report](reports/soltemple.md): 33 audited, COMPLETE 3, PARTIAL 24, BROKEN 5, REPO_ONLY_EXTRA 1 |
 | [swampofnohope](manifests/swampofnohope.json) | The Swamp of No Hope | Kunark | 2 | 1 | 2 | 0 | 18 | 21 | done | [report](reports/swampofnohope.md): 5 audited, COMPLETE 1, PARTIAL 2, BROKEN 2 |
 | [timorous](manifests/timorous.json) | Timorous Deep | Kunark | 2 | 0 | 1 | 1 | 8 | 55 | done | [report](reports/timorous.md): 3 audited, COMPLETE 1, PARTIAL 1, REPO_ONLY_EXTRA 1 |
 | [trakanon](manifests/trakanon.json) | Trakanon's Teeth | Kunark | 1 | 0 | 1 | 1 | 7 | 40 | done | [report](reports/trakanon.md): 2 audited, PARTIAL 1, REPO_ONLY_EXTRA 1 |

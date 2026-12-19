@@ -20,6 +20,6 @@ No quest starts in this zone.
 | Emberfold Exchange | [dreadlands](dreadlands.md) | WIKI_ONLY_UNVERIFIED |
 | Old Dreams | [eastwastes](eastwastes.md) | WIKI_ONLY_UNVERIFIED |
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
 | The Visiting Priestess | [najena](najena.md) | BROKEN |

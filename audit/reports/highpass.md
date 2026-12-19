@@ -152,7 +152,7 @@ Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Rogue Errands | [qeynos2](qeynos2.md) | PARTIAL |
-| Rogue Redemption | [soltemple](soltemple.md) | BROKEN |
+| Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
