@@ -1,0 +1,521 @@
+#!/usr/bin/env python3
+"""Spell audit: every spell id the database and the quests use, checked against the Trilogy client's spdat.eff.
+
+    python3 tools/spell_audit/spell_audit.py              read the live database, write audit/spells/
+    python3 tools/spell_audit/spell_audit.py --spdat FILE  re-read the client file into client_spells.json first
+
+Reads only. Needs the db container running (docker compose exec db). The client side is client_spells.json:
+the id and name of every filled record of spdat.eff (eqgame.exe 0x48760d reads record id at id * 0x260).
+"""
+import collections
+import csv
+import io
+import json
+import os
+import pickle
+import re
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(ROOT, "audit", "spells")
+QUESTS = os.path.join(ROOT, "content", "quests")
+WIKI = os.path.join(ROOT, "tools", "quest_audit", ".cache")
+CLIENT = os.path.join(HERE, "client_spells.json")
+# The zones of this era: the quest audit's manifests (classic, Kunark, Velious). NPCs elsewhere can't be met.
+MANIFESTS = os.path.join(ROOT, "audit", "manifests")
+RECORD = 0x260
+LEVEL_CAP = 60
+# Effects whose base value is the id of another spell the server casts.
+CHAIN = {85: "weapon proc buff", 201: "ranged proc buff", 289: "cast on fade", 323: "defensive proc buff",
+         373: "cast on fade", 374: "apply effect", 377: "cast on fade", 386: "cast on curer", 387: "cast on cure",
+         406: "cast on numhits fade"}
+# Bot spell lists of classes the 2001 client doesn't have.
+SKIP_BOT_LISTS = {3015: "Beastlord bot (no Beastlord in this client)"}
+
+
+def read_spdat(path):
+    data = open(path, "rb").read()
+    out = {}
+    for i in range(len(data) // RECORD):
+        rec = data[i * RECORD:(i + 1) * RECORD]
+        if any(rec):
+            out[str(i)] = rec[:64].split(b"\0")[0].decode("latin1")
+    json.dump(out, open(CLIENT, "w"), indent=0, ensure_ascii=False)
+
+
+def sql(query):
+    p = subprocess.run(["docker", "compose", "exec", "-T", "db", "sh", "-c",
+                        'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" -B "$MARIADB_DATABASE"'],
+                       input=query, capture_output=True, text=True, cwd=ROOT, check=True)
+    return list(csv.DictReader(io.StringIO(p.stdout), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def i(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
+def load():
+    eff = ",".join("effectid%d,effect_base_value%d" % (n, n) for n in range(1, 13))
+    d = {
+        "spells": sql("SELECT id,name,RecourseLink,targettype,%s FROM spells_new" % eff),
+        "spawning": sql("SELECT DISTINCT se.npcID, s.zone FROM spawnentry se JOIN spawn2 s ON s.spawngroupID=se.spawngroupID "
+                        "WHERE se.chance>0 AND s.id NOT IN (SELECT spawn2_id FROM spawn2_disabled WHERE disabled=1)"),
+        "npcs": sql("SELECT id,name,level,npc_spells_id,loottable_id,merchant_id FROM npc_types"),
+        "lists": sql("SELECT id,name,parent_list,attack_proc,range_proc,defensive_proc FROM npc_spells"),
+        "entries": sql("SELECT id,npc_spells_id,spellid,type,minlevel,maxlevel FROM npc_spells_entries"),
+        "bot_entries": sql("SELECT id,npc_spells_id,spell_id AS spellid,type,minlevel,maxlevel FROM bot_spells_entries"),
+        "playerbot_classes": sql("SELECT class,npc_spells_id FROM playerbot_classes"),
+        "items": sql("SELECT id,Name,clickeffect,proceffect,worneffect,focuseffect,scrolleffect,bardeffect FROM items "
+                     "WHERE clickeffect>0 OR proceffect>0 OR worneffect>0 OR focuseffect>0 OR scrolleffect>0 OR bardeffect>0"),
+        "loot": sql("SELECT DISTINCT le.item_id, lt.loottable_id FROM lootdrop_entries le JOIN loottable_entries lt "
+                    "ON lt.lootdrop_id=le.lootdrop_id WHERE le.chance>0 AND lt.probability>0"),
+        "merchant": sql("SELECT DISTINCT item, merchantid FROM merchantlist"),
+        "other": sql("SELECT item_id AS item, 'start' AS src FROM starting_items UNION SELECT item, 'ground' FROM ground_spawns "
+                     "UNION SELECT Itemid, 'forage' FROM forage UNION SELECT Itemid, 'fishing' FROM fishing "
+                     "UNION SELECT e.item_id, 'tradeskill' FROM tradeskill_recipe_entries e JOIN tradeskill_recipe r "
+                     "ON r.id=e.recipe_id WHERE e.successcount>0 AND r.enabled=1"),
+        "traps": sql("SELECT id,zone,effect,effectvalue FROM traps"),
+    }
+    return d
+
+
+CALL = re.compile(r"\b(CastSpell|SpellFinished|castspell|selfcast|self_cast|cast_spell|ScribeSpell|scribespell|"
+                  r"ApplySpell\w*|AddBuff|BuffFadeBySpellID|FindBuff|MemSpell|CastToClient|SpellEffect)\s*\(\s*([^,)]+)(?:,\s*([^,)]+))?", re.I)
+
+
+def scan_quests():
+    calls, tokens = [], set()
+    for d, _, files in os.walk(QUESTS):
+        for f in files:
+            if not f.endswith((".pl", ".lua")):
+                continue
+            path = os.path.join(d, f)
+            rel = os.path.relpath(path, QUESTS)
+            text = open(path, encoding="latin1").read()
+            tokens.update(int(n) for n in re.findall(r"(?<![\w.])(\d{4,6})(?![\w.])", text))
+            for ln, line in enumerate(text.split("\n"), 1):
+                code = line.split("#")[0] if f.endswith(".pl") else line.split("--")[0]
+                for m in CALL.finditer(code):
+                    a = m.group(2).strip().strip("\"'")
+                    b = (m.group(3) or "").strip().strip("\"'")
+                    if a.isdigit():
+                        calls.append((rel, ln, m.group(1), int(a), line.strip()[:140]))
+                    elif m.group(1) == "castspell" and b.isdigit() and "userid" in a.lower():
+                        # quest::castspell(spell_id, target_id) (zone/embparser_api.cpp:319): with the
+                        # arguments swapped it casts the spell whose id is the player's entity id.
+                        calls.append((rel, ln, "castspell arguments swapped", int(b), line.strip()[:140]))
+    return calls, tokens
+
+
+def wiki_names():
+    for f in sorted(os.listdir(WIKI)) if os.path.isdir(WIKI) else []:
+        if f.startswith("wiki_") and f.endswith(".pickle"):
+            pages, alias = pickle.load(open(os.path.join(WIKI, f), "rb"))
+            return {norm(k) for k in pages} | {norm(k) for k in alias}
+    return None
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower().replace("`", "'"))
+
+
+def main():
+    if "--spdat" in sys.argv:
+        read_spdat(sys.argv[sys.argv.index("--spdat") + 1])
+    client = {int(k): v for k, v in json.load(open(CLIENT)).items()}
+    d = load()
+    SP = {i(r["id"]): r for r in d["spells"]}
+    wiki = wiki_names()
+
+    def known(s):
+        return s in client
+
+    def name(s):
+        return SP[s]["name"] if s in SP else "(no such spell)"
+
+    def effects(s):
+        r = SP.get(s)
+        return [(i(r["effectid%d" % n]), i(r["effect_base_value%d" % n])) for n in range(1, 13)
+                if r and i(r["effectid%d" % n]) not in (254, 0)] if r else []
+
+    def chained(s):
+        """Unknown spells a known spell makes the server cast (not recourse: the server translates those)."""
+        return [(CHAIN[e], b) for e, b in effects(s) if e in CHAIN and b > 0 and not known(b)]
+
+    byname = collections.defaultdict(list)
+    for s in client:
+        byname[client[s].strip().lower()].append(s)
+
+    def twin(s):
+        hit = byname.get(name(s).strip().lower())
+        return min(hit) if hit else None
+
+    def candidate(s):
+        """Nearest client spell with the same effect types and target type: a hint, never applied."""
+        e = dict(effects(s))
+        if not e or s not in SP:
+            return None
+        best = None
+        for c in client:
+            if c not in SP or set(dict(effects(c))) != set(e) or SP[c]["targettype"] != SP[s]["targettype"]:
+                continue
+            ce = dict(effects(c))
+            dist = sum(abs(abs(ce[k]) - abs(v)) / (abs(v) + 1) for k, v in e.items())
+            if best is None or dist < best[0]:
+                best = (dist, c)
+        return {"id": best[1], "name": client[best[1]], "distance": round(best[0], 2)} if best else None
+
+    npcs = {i(r["id"]): r for r in d["npcs"]}
+    zones = collections.defaultdict(set)
+    era_zones = {f[:-5] for f in os.listdir(MANIFESTS) if f.endswith(".json")}
+    for r in d["spawning"]:
+        if r["zone"] in era_zones:
+            zones[i(r["npcID"])].add(r["zone"])
+    calls, qtokens = scan_quests()
+
+    # where items come from
+    lt, mer = collections.defaultdict(set), collections.defaultdict(set)
+    for n, r in npcs.items():
+        if n in zones:
+            lt[i(r["loottable_id"])].add(n)
+            mer[i(r["merchant_id"])].add(n)
+    src = collections.defaultdict(set)
+    for r in d["loot"]:
+        if lt.get(i(r["loottable_id"])):
+            src[i(r["item_id"])].add("loot")
+    for r in d["merchant"]:
+        if mer.get(i(r["merchantid"])):
+            src[i(r["item"])].add("merchant")
+    for r in d["other"]:
+        src[i(r["item"])].add(r["src"])
+
+    F = []
+
+    def add(**k):
+        s = k["spell"]
+        k.setdefault("via", None)
+        k["spell_name"] = name(s)
+        k["in_spells_new"] = s in SP
+        k["below_2010"] = s <= 2010
+        k["twin"] = twin(s)
+        k["twin_name"] = client.get(k["twin"])
+        k["candidate"] = None if k["twin"] else candidate(s)
+        F.append(k)
+
+    def check(s, **k):
+        if s <= 0 or s == 65535:
+            return
+        if not known(s):
+            add(spell=s, **k)
+        else:
+            for how, b in chained(s):
+                add(spell=b, via="%s of %d %s" % (how, s, client[s]), **k)
+
+    # items
+    for r in d["items"]:
+        iid = i(r["id"])
+        s_ = set(src.get(iid, ()))
+        if iid in qtokens:
+            s_.add("quest script")
+        for col, kind in (("clickeffect", "click"), ("proceffect", "proc"), ("worneffect", "worn"),
+                          ("focuseffect", "focus"), ("scrolleffect", "scroll"), ("bardeffect", "bard")):
+            check(i(r[col]), source="item", kind=kind, ref=iid, ref_name=r["Name"], sources=sorted(s_),
+                  live=iid <= 65535 and bool(s_), era=(norm(r["Name"]) in wiki) if wiki else None,
+                  fix_sql="UPDATE items SET %s = {twin} WHERE id = %d;" % (col, iid))
+
+    # NPC spell lists, with parents, and playerbot class lists
+    lists = {i(r["id"]): r for r in d["lists"]}
+    users = collections.defaultdict(list)
+    for n, r in npcs.items():
+        if i(r["npc_spells_id"]):
+            users[i(r["npc_spells_id"])].append(n)
+    pbot = {i(r["npc_spells_id"]): r["class"] for r in d["playerbot_classes"] if i(r["npc_spells_id"])}
+
+    def chain_of(l, seen=()):
+        if l not in lists or l in seen:
+            return []
+        p = i(lists[l]["parent_list"])
+        return [l] + (chain_of(p, seen + (l,)) if p else [])
+
+    reach = collections.defaultdict(set)  # list id -> live npc ids that cast from it
+    pbot_reach = collections.defaultdict(set)
+    for l in lists:
+        for li in chain_of(l):
+            reach[li].update(n for n in users[l] if n in zones)
+            if l in pbot:
+                pbot_reach[li].add(pbot[l])
+    by_list = collections.defaultdict(list)
+    for e in d["entries"]:
+        by_list[i(e["npc_spells_id"])].append(e)
+
+    def covered(entries, e):
+        """A client-known spell of the same type in the same list overlapping the entry's levels."""
+        lo, hi = i(e["minlevel"]), min(i(e["maxlevel"]), 65)
+        spans = sorted((i(o["minlevel"]), i(o["maxlevel"])) for o in entries
+                       if o is not e and o["type"] == e["type"] and known(i(o["spellid"])))
+        for a, b in spans:  # every level of the entry must be covered
+            if a <= lo <= b:
+                lo = b + 1
+        return lo > hi
+
+    for li, L in lists.items():
+        live = sorted(reach[li])
+        info = dict(ref=li, ref_name=L["name"], playerbot_classes=sorted(pbot_reach[li]),
+                    npcs=["%d %s" % (n, npcs[n]["name"]) for n in live[:12]],
+                    zones=sorted({z for n in live for z in zones[n]}), live=bool(live) or bool(pbot_reach[li]))
+        for col in ("attack_proc", "range_proc", "defensive_proc"):
+            check(i(L[col]), source="npc_spells", kind=col.replace("_", " "),
+                  fix_sql="UPDATE npc_spells SET %s = {twin} WHERE id = %d;" % (col, li), **info)
+        for e in by_list[li]:
+            lo, hi = i(e["minlevel"]), i(e["maxlevel"])
+            lv = [n for n in live if lo <= i(npcs[n]["level"]) <= hi]
+            k = dict(info, npcs=["%d %s" % (n, npcs[n]["name"]) for n in lv[:12]],
+                     zones=sorted({z for n in lv for z in zones[n]}),
+                     live=bool(lv) or (bool(pbot_reach[li]) and lo <= LEVEL_CAP))
+            check(i(e["spellid"]), source="npc_spells", kind="cast, type %s, levels %d-%d" % (e["type"], lo, hi),
+                  entry=i(e["id"]), covered=covered(by_list[li], e),
+                  fix_sql="UPDATE npc_spells_entries SET spellid = {twin} WHERE id = %s;" % e["id"], **k)
+
+    bots = collections.defaultdict(list)
+    for e in d["bot_entries"]:
+        bots[i(e["npc_spells_id"])].append(e)
+    for li, es in bots.items():
+        for e in es:
+            lo, hi = i(e["minlevel"]), i(e["maxlevel"])
+            check(i(e["spellid"]), source="bot_spells", kind="type %s, levels %d-%d" % (e["type"], lo, hi),
+                  ref=li, ref_name=SKIP_BOT_LISTS.get(li) or (lists[li]["name"] if li in lists else "bot list %d" % li),
+                  entry=i(e["id"]), covered=covered(es, e), live=lo <= LEVEL_CAP and li not in SKIP_BOT_LISTS,
+                  fix_sql="UPDATE bot_spells_entries SET spell_id = {twin} WHERE id = %s;" % e["id"])
+
+    for r in d["traps"]:
+        if r["effect"] == "0":
+            check(i(r["effectvalue"]), source="trap", kind="spell trap", ref=i(r["id"]), ref_name=r["zone"], live=r["zone"] in era_zones,
+                  fix_sql="UPDATE traps SET effectvalue = {twin} WHERE id = %s;" % r["id"])
+
+    for rel, ln, fn, s, line in calls:
+        k = dict(source="quest", kind=fn, ref="%s:%d" % (rel, ln), ref_name=line, live=True, fix_sql=None)
+        if "swapped" in fn:
+            add(spell=s, **k)  # a bug whether or not the client knows the spell
+        else:
+            check(s, **k)
+
+    for f in F:
+        f["fix_sql"] = f["fix_sql"].format(twin=f["twin"]) if f.get("fix_sql") and f["twin"] else None
+        f["bucket"] = bucket(f)
+    os.makedirs(OUT, exist_ok=True)
+    keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell")]
+    json.dump(keep, open(os.path.join(OUT, "findings.json"), "w"), indent=1, ensure_ascii=False)
+    write_sql(F)
+    write_report(F, client, SP)
+    write_dashboard(keep)
+    print(collections.Counter(f["bucket"] for f in F))
+
+
+def bucket(f):
+    if not f["in_spells_new"]:
+        return "not_a_spell"
+    if not f["live"]:
+        return "dormant"
+    if f["source"] == "quest":
+        return "choose"
+    if f["twin"]:
+        return "repoint"
+    if f["source"] == "item":
+        if f["kind"] == "focus":
+            return "cosmetic"
+        return "era_item_choose" if f.get("era") else "later_item"
+    if f["source"] in ("npc_spells", "bot_spells") and f.get("covered"):
+        return "delete_entry"
+    return "choose"
+
+
+def write_sql(F):
+    rows = [f for f in F if f["bucket"] == "repoint"]
+    with open(os.path.join(OUT, "repoint.sql"), "w") as o:
+        o.write("-- Spell audit: point these at the spell of the same name that the Trilogy client has.\n"
+                "-- Generated by tools/spell_audit/spell_audit.py. Not run. Review, then apply with ./eqctl or the db container.\n\n")
+        for f in sorted(rows, key=lambda f: (f["source"], str(f["ref"]))):
+            if f["fix_sql"]:
+                o.write("%s  -- %s %s: %s %d -> %d\n" % (f["fix_sql"], f["source"], f["ref_name"][:40].replace("\n", " "),
+                                                         f["spell_name"], f["spell"], f["twin"]))
+    dels = [f for f in F if f["bucket"] == "delete_entry"]
+    with open(os.path.join(OUT, "delete_entries.sql"), "w") as o:
+        o.write("-- Spell audit: list entries whose spell the client lacks, where the same list already has a client\n"
+                "-- spell of the same type for those levels. Deleting them changes nothing the player can see except that\n"
+                "-- the cast becomes visible. Not run.\n\n")
+        for f in sorted(dels, key=lambda f: (f["source"], f["ref"])):
+            t = "npc_spells_entries" if f["source"] == "npc_spells" else "bot_spells_entries"
+            o.write("DELETE FROM %s WHERE id = %d;  -- %s: %d %s (%s)\n" % (t, f["entry"], f["ref_name"], f["spell"],
+                                                                           f["spell_name"], f["kind"]))
+
+
+FIX_ORDER = """## How to fix, in order
+
+1. **`repoint.sql`.** The same spell under its 2001 id, so there is nothing to choose. The later copies (68xx and so on)
+   sometimes carry different values; the client's own record is the 2001 one, so the repoint also restores the era
+   numbers.
+2. **`delete_entries.sql`.** NPC and bot list entries whose levels the same list already covers with a client spell
+   of the same type.
+3. **Quest scripts.** Teleports and binds don't need a spell: the Translocators and the two Magi can move the player
+   with `quest::movepc` / `e.other:MovePC` to the spell's own target (`spells_new.teleport_zone` and its first four
+   effect values), and the Soulbinders can call `SetBindPoint` instead of casting 2049 Bind Affinity. That keeps
+   the result and drops the unknown spell. The Soulbinders in firiona and neriaka also pass `quest::castspell`
+   its arguments in the wrong order (`(spell_id, target_id)`, `zone/embparser_api.cpp:319`), so they cast the
+   spell whose id is the player's entity id. All of these NPCs are later than 2001 themselves (boat
+   replacements, Luclin soulbinders), so they also belong to the keep/remove decision; Teleport: Nedaria needs a
+   zone this client doesn't have.
+4. **Bot lists.** The spells and songs are all later than the client, and a bot without them simply doesn't cast
+   that kind of spell: delete them rather than repoint.
+5. **NPC lists and procs left to choose.** The candidate column is the nearest client spell with the same effect
+   types and target type: a hint to check, not a fix. The Velious dragons' 2080 Call of the Zero has an exact match
+   in 1771 Call of the Hero.
+6. **Era items.** The P99 wiki page of the item gives its 2001 effect.
+7. **Later-era items.** Wait for the keep/remove decision.
+"""
+
+
+BUCKETS = [  # dashboard order: key, label, short label, colour variable
+    ("repoint", "Repoint to the same-name client spell", "Repoint", "--good"),
+    ("delete_entry", "Delete the list entry: the list already covers those levels", "Delete entry", "--extra"),
+    ("choose", "Era content: choose a client spell or remove", "Choose", "--crit"),
+    ("era_item_choose", "Era item (P99 wiki page): choose a client spell", "Era item", "--serious"),
+    ("later_item", "Later-era item: part of the keep/remove decision", "Later-era item", "--warn"),
+    ("cosmetic", "Focus effect: only the item text is missing", "Cosmetic", "--none"),
+]
+
+
+def write_dashboard(F):
+    """audit/spells/dashboard.html: one self-contained, read-only page over findings.json."""
+    rows = []
+    for n, f in enumerate(F):
+        r = {k: f.get(k) for k in ("bucket", "source", "kind", "ref", "ref_name", "spell", "spell_name", "via", "twin",
+                                   "twin_name", "candidate", "zones", "npcs", "sources", "playerbot_classes", "era", "entry")}
+        r["i"] = n
+        r["sql"] = f.get("fix_sql") if f["bucket"] == "repoint" else (
+            "DELETE FROM %s WHERE id = %d;" % ("npc_spells_entries" if f["source"] == "npc_spells" else "bot_spells_entries", f["entry"])
+            if f["bucket"] == "delete_entry" else None)
+        rows.append({k: v for k, v in r.items() if v not in (None, [], "")})
+    data = {"generated": time.strftime("%Y-%m-%d %H:%M"), "findings": rows,
+            "buckets": [{"key": k, "label": l, "short": sh, "color": c} for k, l, sh, c in BUCKETS]}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = open(os.path.join(HERE, "dashboard.template.html")).read().replace("/*DATA*/", blob, 1)
+    open(os.path.join(OUT, "dashboard.html"), "w").write(page)
+
+
+def md(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def write_report(F, client, SP):
+    C = collections.Counter
+    live = [f for f in F if f["live"] and f["in_spells_new"]]
+    L = []
+    w = L.append
+    holes = [s for s in range(1, 2011) if s not in client]
+    w("# Spell audit\n")
+    w("Every spell id that items, NPC and bot spell lists, traps and quest scripts use, checked against the client's own "
+      "`spdat.eff`. Generated by `tools/spell_audit/spell_audit.py` from the live database. The SQL files hold only what is still to do and have not been run; what was applied is in `applied/`. "
+      "To search and filter the findings, open [dashboard.html](dashboard.html).\n")
+    w("## The client's limit\n")
+    w("- `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).")
+    w("- %d records are filled: ids %d to %d, with **%d empty ids below 2010** (%s ...). An id is known only if its record "
+      "is filled, so `id <= 2010` is not the test." % (len(client), min(client), max(client), len(holes), ", ".join(map(str, holes[:12]))))
+    w("- Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is "
+      "a superset and a spell with the same name in the client is the era original.")
+    w("- With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, "
+      "message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and "
+      "bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` "
+      "(`zone/trilogy_client.cpp`), but only for ids above 2010, not for the empty ones below.\n")
+    w("## Summary\n")
+    names = {"repoint": "Repoint to the same-name client spell (`repoint.sql`)",
+             "delete_entry": "Delete the list entry: the list already covers those levels (`delete_entries.sql`)",
+             "choose": "Era content: choose a client spell or remove",
+             "era_item_choose": "Era item (has a P99 wiki page): choose a client spell",
+             "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
+             "cosmetic": "Focus effect: the server applies it, only the item text is missing",
+             "dormant": "Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60)",
+             "not_a_spell": "Value is not a spell id (instrument modifiers and the like)"}
+    cnt = C((f["bucket"], f["source"]) for f in F)
+    srcs = ["item", "npc_spells", "bot_spells", "quest", "trap"]
+    w("| What to do | " + " | ".join(srcs) + " |")
+    w("|---|" + "--:|" * len(srcs))
+    for b in names:
+        w("| %s | %s |" % (names[b], " | ".join(str(cnt.get((b, s), "")) for s in srcs)))
+    w("\nRecourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for "
+      "this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are "
+      "only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.\n")
+
+    w(FIX_ORDER)
+
+    def table(rows, cols, title, note=""):
+        if not rows:
+            return
+        w("## %s (%d)\n" % (title, len(rows)))
+        if note:
+            w(note + "\n")
+        w("| " + " | ".join(c for c, _ in cols) + " |")
+        w("|" + "---|" * len(cols))
+        for f in rows:
+            w("| " + " | ".join(md(fn(f)) for _, fn in cols) + " |")
+        w("")
+
+    sp = ("Spell", lambda f: "%d %s" % (f["spell"], f["spell_name"]))
+    via = ("Via", lambda f: f["via"] or "")
+    where = ("Where", lambda f: ", ".join(f.get("zones") or [])[:120] or ("playerbots: classes " + ", ".join(f.get("playerbot_classes") or []) if f.get("playerbot_classes") else ""))
+    cand = ("Candidate (hint, check it)", lambda f: "%d %s (distance %s)" % (f["candidate"]["id"], f["candidate"]["name"], f["candidate"]["distance"]) if f["candidate"] else "none")
+    ref = ("Ref", lambda f: "%s %s" % (f["ref"], f["ref_name"][:60]))
+    srcol = ("From", lambda f: ", ".join(f.get("sources") or []))
+    order = lambda f: (f["source"], str(f["ref"]), f["spell"])
+
+    table(sorted([f for f in live if f["bucket"] == "repoint"], key=order),
+          [("Source", lambda f: f["source"] + " " + f["kind"]), ref, sp, ("Client twin", lambda f: "%d %s" % (f["twin"], f["twin_name"])), via],
+          "Repoint: the client has the same spell under its original id",
+          "Mostly classic weapons whose proc was moved to a later copy (68xx) of the same spell. `repoint.sql` has one statement each.")
+    table(sorted([f for f in live if f["source"] == "quest" and f["bucket"] == "choose"], key=order),
+          [("Script", lambda f: f["ref"]), ("Call", lambda f: f["kind"]), sp, via, ("Line", lambda f: f["ref_name"][:90])], "Quest scripts")
+    table(sorted([f for f in live if f["source"] == "trap" and f["bucket"] == "choose"], key=order),
+          [("Trap", lambda f: f["ref"]), ("Zone", lambda f: f["ref_name"]), sp, cand], "Traps")
+    table(sorted([f for f in live if f["source"] == "npc_spells" and f["bucket"] == "choose"], key=order),
+          [("List", lambda f: "%s %s" % (f["ref"], f["ref_name"])), ("Kind", lambda f: f["kind"]), sp, via, where,
+           ("NPCs", lambda f: ", ".join(f.get("npcs") or [])[:120]), cand],
+          "NPC spell lists and procs: choose",
+          "No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.")
+    table(sorted([f for f in live if f["source"] == "bot_spells" and f["bucket"] == "choose"], key=order),
+          [("List", lambda f: "%s %s" % (f["ref"], f["ref_name"])), ("Entry", lambda f: f["entry"]), ("Kind", lambda f: f["kind"]), sp, cand],
+          "Bot spell lists: choose",
+          "Bots cast these at level 60 or below, unseen by the players next to them.")
+    table(sorted([f for f in live if f["bucket"] == "era_item_choose"], key=order),
+          [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp, via, srcol, cand],
+          "Era items (on the P99 wiki) with a later spell",
+          "The wiki item page shows the 2001 effect; use it to pick the replacement.")
+    table(sorted([f for f in live if f["bucket"] == "delete_entry"], key=order),
+          [("Source", lambda f: f["source"]), ("List", lambda f: "%s %s" % (f["ref"], f["ref_name"])), ("Entry", lambda f: f["entry"]), ("Kind", lambda f: f["kind"]), sp],
+          "List entries to delete")
+    later = [f for f in live if f["bucket"] == "later_item"]
+    w("## Later-era items that can be obtained (%d)\n" % len(later))
+    w("Items without a P99 wiki page whose spell the client lacks. They are later-era content, so they go with the open "
+      "keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:\n")
+    w("| Effect | " + " | ".join(["loot", "merchant", "tradeskill", "quest script", "other"]) + " |")
+    w("|---|--:|--:|--:|--:|--:|")
+    for k in ("scroll", "click", "proc", "worn", "bard"):
+        rows = [f for f in later if f["kind"] == k]
+        def n(s):
+            return sum(1 for f in rows if s in f["sources"])
+        oth = sum(1 for f in rows if set(f["sources"]) & {"start", "ground", "forage", "fishing"})
+        w("| %s | %d | %d | %d | %d | %d |" % (k, n("loot"), n("merchant"), n("tradeskill"), n("quest script"), oth))
+    w("\nThe full list is in `later_items.md`.\n")
+    open(os.path.join(OUT, "README.md"), "w").write("\n".join(L))
+    with open(os.path.join(OUT, "later_items.md"), "w") as o:
+        o.write("# Later-era items with a spell the client lacks\n\n| Item | Effect | Spell | From |\n|---|---|---|---|\n")
+        for f in sorted(later, key=lambda f: (f["kind"], f["ref"])):
+            o.write("| %d %s | %s | %d %s | %s |\n" % (f["ref"], md(f["ref_name"]), f["kind"], f["spell"], md(f["spell_name"]), ", ".join(f["sources"])))
+
+
+if __name__ == "__main__":
+    main()

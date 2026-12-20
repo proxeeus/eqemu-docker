@@ -98,7 +98,7 @@ World
 
 Trilogy client
 - It never sees an item with an id above 65535 (`zone/trilogy_client.cpp:8055`, `zone/trilogy_zone.cpp:4793`).
-- Its spell data ends at spell id 2010 (the cast isn't shown and a clicky has no name) and its race names at 213.
+- It knows a spell only if its `spdat.eff` record is filled: ids 3 to 2010, minus 225 empty ones below 2010 (`tools/spell_audit/client_spells.json` lists them; `audit/spells/` has the spell audit). With any other id the cast isn't shown and a clicky has no name. Its race names end at 213.
   Mounts are Luclin content and don't work.
 - Server packets without a case in `TrilogyClient::TranslateAndSend` are dropped. That includes tasks, popups,
   marquees, titles, expeditions and zone flags windows. Say links are stripped to their text, so a player can

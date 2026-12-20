@@ -17,6 +17,7 @@ To only read, open [dashboard.html](dashboard.html) itself or [INDEX.md](INDEX.m
 | `reports/<zone>.md` | Full report of a zone |
 | `results/<zone>.<part>.json` | The source of the reports; edit these, not the reports |
 | `manifests/`, `cross_zone_quests.json` | Which quests each zone has, from the wiki, the scripts and the database |
+| `spells/` | Spell audit: every spell id in items, NPC and bot lists, traps and quests that the client's `spdat.eff` lacks, with the SQL for the safe fixes; open `spells/dashboard.html` to browse it. Rerun with `python3 tools/spell_audit/spell_audit.py` |
 
 The same from the command line, in the `eqemu-docker` folder:
 
