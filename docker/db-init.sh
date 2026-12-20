@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # First-run database restore.
 #
-# Imports the newest dump found in ./import (*.sql, *.sql.gz or *.zip) into DB_NAME,
-# but ONLY when DB_NAME has no tables yet. It never drops or overwrites anything:
+# Imports the newest dump found in ./import (*.sql, *.sql.gz or *.zip) into DB_NAME. When ./import
+# has none, it downloads and imports the starter database from DB_SHARE_REPO instead
+# (proxeeus/eqemu_db: the game content, no accounts, characters or bots).
+# It does this ONLY when DB_NAME has no tables yet, and never drops or overwrites anything:
 #   - a database that already has tables is left alone (this run just reports it);
 #   - an import that was interrupted is reported, and nothing is retried automatically.
 # Bookkeeping lives in a separate schema (eqemu_docker) so your game database is untouched.
@@ -57,6 +59,20 @@ if (( tables > 0 )); then
 fi
 
 dump=$(ls -1t /import/*.sql /import/*.sql.gz /import/*.zip 2>/dev/null | head -n 1 || true)
+source_name=""
+share_repo="${DB_SHARE_REPO-https://github.com/proxeeus/eqemu_db.git}"
+if [[ -z "$dump" && -n "$share_repo" ]]; then
+    # No dump of your own: download the shareable one (game content, no player data).
+    share_ref="${DB_SHARE_REF:-master}"
+    echo "[db-init] no dump in import/: downloading the starter database from ${share_repo} (${share_ref})..."
+    rm -rf /tmp/eqemu_db
+    if GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --branch "$share_ref" "$share_repo" /tmp/eqemu_db; then
+        dump=$(ls -1t /tmp/eqemu_db/*.sql /tmp/eqemu_db/*.sql.gz /tmp/eqemu_db/*.zip 2>/dev/null | head -n 1 || true)
+        source_name="$(basename "$share_repo" .git)@$(git -C /tmp/eqemu_db rev-parse --short HEAD):$(basename "${dump:-none}")"
+    else
+        echo "[db-init] the download failed." >&2
+    fi
+fi
 if [[ -z "$dump" ]]; then
     cat >&2 <<EOF
 [db-init] ERROR: ${DB_NAME} is empty and there is no dump to import.
@@ -65,10 +81,11 @@ if [[ -z "$dump" ]]; then
 EOF
     exit 1
 fi
+source_name="${source_name:-$(basename "$dump")}"
 
-echo "[db-init] importing $(basename "$dump") into ${DB_NAME} ($(du -h "$dump" | cut -f1)). This takes a few minutes."
+echo "[db-init] importing ${source_name} into ${DB_NAME} ($(du -h "$dump" | cut -f1)). This takes a few minutes."
 sql -e "CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;
-        INSERT INTO eqemu_docker.import_log (db_name, file, started_at) VALUES ('${DB_NAME}', '$(basename "$dump")', NOW());"
+        INSERT INTO eqemu_docker.import_log (db_name, file, started_at) VALUES ('${DB_NAME}', '${source_name}', NOW());"
 
 case "$dump" in
     *.sql.gz) reader=(gzip -dc "$dump") ;;
@@ -92,3 +109,6 @@ sql -e "UPDATE eqemu_docker.import_log SET finished_at=NOW() WHERE db_name='${DB
 tables=$(sql -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='${DB_NAME}'")
 chars=$(sql -e "SELECT COUNT(*) FROM \`${DB_NAME}\`.character_data")
 echo "[db-init] done: ${tables} tables, ${chars} characters."
+if (( chars == 0 )); then
+    echo "[db-init] No accounts yet: logging in with a new name creates one (AUTO_CREATE_ACCOUNTS)."
+fi
