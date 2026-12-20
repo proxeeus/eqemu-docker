@@ -8,23 +8,23 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 15 | 4 | 4 | 4 | 0 | 1 | 2 |
+| 15 | 8 | 0 | 4 | 0 | 1 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bone Granite Powder Quest | PARTIAL | HIGH | The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed. |
+| Bone Granite Powder Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed. |
 | Fern Flower Collection | BROKEN | HIGH | Jondin hands out the pouch, but the Fern Flower, the full pouch, the recipe and the hand-in don't exist. |
 | Keeper Rott's Pages | BROKEN | HIGH | The dialogue and the hand-in are there, but page 1 of the four notes drops nowhere. |
 | Legion Lager Quest | WIKI_ONLY_UNVERIFIED | MED | Nothing of this quest exists here: Trooper Neozite is not in the database and has no script. The wiki itself calls the quest unsolved or broken and says he may have been removed from the game in 2000, so it can't be shown to belong on a 2001 server. |
-| Necro Spells | PARTIAL | HIGH | Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up. |
-| Necromancer Skullcap Quests | PARTIAL | HIGH | Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era. |
+| Necro Spells | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up. |
+| Necromancer Skullcap Quests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era. |
 | Necromancer Spells (Cabilis) | COMPLETE | HIGH | Any of the four scrolls gives one of the four reward scrolls at random. |
 | Renew Bones Quest | BROKEN | HIGH | Keeper Pain's script is right, but a coerced revenant (Wand of Pain) is missing from Dalnir and the Giant Hornet Egg can't be foraged, so neither hand-in can be done. |
 | Harbinger Glosk (cabwest) | COMPLETE | HIGH | The necromancer newbie note, the seventh skullcap (Necromancer Skullcap Quests) and the marauder head all give their reward; the Gem of Reflection that the last one leads to belongs to a later-era quest and can't be made. |
 | Izarod Fristan (cabwest) | COMPLETE | HIGH | The same hand-in as the wiki quest Necromancer Spells (Cabilis); it works for each of the four scrolls. |
 | Keeper Pain (cabwest) | BROKEN | HIGH | This is the last step of the wiki's Renew Bones Quest; the hand-in works, but the Full Component Chest can't be made. |
 | Marthor (cabwest) | REPO_ONLY_EXTRA | HIGH | A step of the Tynnonium shackle and Whistling Fists quest for monks, which the wiki marks as post-Velious; neither hand-in can be done, as both items have no source. |
-| Trooper Gegren (cabwest) | PARTIAL | HIGH | One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales. |
+| Trooper Gegren (cabwest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales. |
 | a mortician (cabwest) | COMPLETE | HIGH | A step of the wiki quest The Penance: he hands out the Grotesque Mortar and Pestle on request. Only this step is judged here. |
 | an iksar hermit (cabwest) | REPO_ONLY_EXTRA | HIGH | Rank 8 of the Necromancer Skullcap Quests, which the wiki marks as not classic; it can't be finished, because two of the three parts of the whip have no source. |
 
@@ -32,9 +32,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 ### Bone Granite Powder Quest
 
-**Bone Granite Powder Quest** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:swampofnohope
+**Bone Granite Powder Quest** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:swampofnohope
 
-The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed.
+(Repaired; at the audit PARTIAL:) The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every other item he is handed.
 
 `wiki:Bone_Granite_Powder_Quest`
 
@@ -47,8 +47,8 @@ The powder can be made and gives the Kromdul Toothpick, but Jondin keeps every o
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM has no return_items: any wrong item or extra handed to Jondin is lost. (degrades; [cabwest/Jondin.pl:19-28](<../../content/quests/cabwest/Jondin.pl#L19>)) `cabwest-455808`
-- `[Wiki Discrepancy]` Jondin asks for three piles of bone chips and alchemy; the recipe is blacksmithing with two piles and a forging hammer. The wiki has the same text and the same recipe. (cosmetic; [cabwest/Jondin.pl:16](<../../content/quests/cabwest/Jondin.pl#L16>), `tradeskill_recipe:7874`, `wiki:Bone_Granite_Powder_Quest`) `cabwest-979054`
+- `[Script]` ~~EVENT_ITEM has no return_items: any wrong item or extra handed to Jondin is lost.~~ **fixed** (degrades; [cabwest/Jondin.pl:19-28](<../../content/quests/cabwest/Jondin.pl#L19>)) `cabwest-455808`
+- `[Wiki Discrepancy]` Jondin asks for three piles of bone chips and alchemy; the recipe is blacksmithing with two piles and a forging hammer. The wiki has the same text and the same recipe. **kept as it is**: Era-authentic: the wiki quotes the same live dialogue (three piles, alchemy) next to the forge recipe, and P2002 has the same line; Verant's own mismatch, kept on purpose (cosmetic; [cabwest/Jondin.pl:16](<../../content/quests/cabwest/Jondin.pl#L16>), `tradeskill_recipe:7874`, `wiki:Bone_Granite_Powder_Quest`) `cabwest-979054`
 
 **Steps to full completion**
 
@@ -204,9 +204,9 @@ Nothing of this quest exists here: Trooper Neozite is not in the database and ha
 
 ### Necro Spells
 
-**Necro Spells** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:lakeofillomen
+**Necro Spells** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:lakeofillomen
 
-Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up.
+(Repaired; at the audit PARTIAL:) Keeper Bile gives a random low-level necromancer spell for the components, but he gives no faction and no coin, and his dialogue and item counts are made up.
 
 `wiki:Necro_Spells`
 
@@ -219,8 +219,8 @@ Keeper Bile gives a random low-level necromancer spell for the components, but h
 
 **Missing / broken**
 
-- `[Faction]` The hand-in changes no faction; the wiki has Brood of Kotiz (443) and Legion of Cabilis (441) get better. (degrades; [cabwest/Keeper_Bile.pl:12-16](<../../content/quests/cabwest/Keeper_Bile.pl#L12>), `faction_list:443`, `faction_list:441`, `wiki:Necro_Spells`) `cabwest-8b57d1`
-- `[Wiki Discrepancy]` The script's own comment says the dialogue is made up. The wiki has the real text, two brittle skulls instead of one, the keyword [collect components] and a coin reward. Two skulls are refused here, but Bile's text asks for one. (cosmetic; [cabwest/Keeper_Bile.pl:22](<../../content/quests/cabwest/Keeper_Bile.pl#L22>), [cabwest/Keeper_Bile.pl:6](<../../content/quests/cabwest/Keeper_Bile.pl#L6>), `wiki:Necro_Spells`) `cabwest-c88cbc`
+- `[Faction]` ~~The hand-in changes no faction; the wiki has Brood of Kotiz (443) and Legion of Cabilis (441) get better.~~ **fixed** (degrades; [cabwest/Keeper_Bile.pl:12-16](<../../content/quests/cabwest/Keeper_Bile.pl#L12>), `faction_list:443`, `faction_list:441`, `wiki:Necro_Spells`) `cabwest-8b57d1`
+- `[Wiki Discrepancy]` ~~The script's own comment says the dialogue is made up. The wiki has the real text, two brittle skulls instead of one, the keyword [collect components] and a coin reward. Two skulls are refused here, but Bile's text asks for one.~~ **fixed** (cosmetic; [cabwest/Keeper_Bile.pl:22](<../../content/quests/cabwest/Keeper_Bile.pl#L22>), [cabwest/Keeper_Bile.pl:6](<../../content/quests/cabwest/Keeper_Bile.pl#L6>), `wiki:Necro_Spells`) `cabwest-c88cbc`
 
 **Steps to full completion**
 
@@ -252,9 +252,9 @@ Keeper Bile gives a random low-level necromancer spell for the components, but h
 
 ### Necromancer Skullcap Quests
 
-**Necromancer Skullcap Quests** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:lakeofillomen, CROSS_ZONE:swampofnohope, CROSS_ZONE:fieldofbone, CROSS_ZONE:warslikswood, CROSS_ZONE:overthere, CROSS_ZONE:firiona, CROSS_ZONE:nurga, CROSS_ZONE:emeraldjungle, CROSS_ZONE:dalnir
+**Necromancer Skullcap Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:cabeast, CROSS_ZONE:lakeofillomen, CROSS_ZONE:swampofnohope, CROSS_ZONE:fieldofbone, CROSS_ZONE:warslikswood, CROSS_ZONE:overthere, CROSS_ZONE:firiona, CROSS_ZONE:nurga, CROSS_ZONE:emeraldjungle, CROSS_ZONE:dalnir
 
-Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era.
+(Repaired; at the audit PARTIAL:) Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items in rank 5 and the faction needs of ranks 6 and 7 are missing; rank 8 is later than this era.
 
 `wiki:Necromancer_Skullcap_Quests`
 
@@ -270,13 +270,13 @@ Ranks 1 to 7 can be done, but two NPCs in the Overthere can swallow quest items 
 
 **Missing / broken**
 
-- `[Script]` Rank 5: the skeleton worker takes the four items before it looks at the level. At level 20 or lower the player gets nothing and loses the no-drop mask, ringband and spectacle without a word. The wiki asks for level 20. (degrades; [overthere/93303.pl:10-17](<../../content/quests/overthere/93303.pl#L10>), `wiki:Necromancer_Skullcap_Quests`) `cabwest-a43465`
-- `[Script]` Rank 5: the Tin Banker Assistant has no return_items, so everything but the Metal Key that is handed to it is lost. (degrades; [overthere/Tin_Banker_Assistant.pl:11-19](<../../content/quests/overthere/Tin_Banker_Assistant.pl#L11>)) `cabwest-4ef65c`
-- `[Script]` Kyvix's hint for the occultist checks for item 4246 (Rhino Hide Skullcap) instead of 4264 (Occultist Skullcap), so it never shows. He already sends the player to Rott at the end of rank 5. (cosmetic; [cabwest/Master_Kyvix.pl:5](<../../content/quests/cabwest/Master_Kyvix.pl#L5>), `items:4246`, `items:4264`) `cabwest-9789c7`
-- `[Items/Obtainability]` The Dusty Tome opens blank: there is no books row MST2DustyTome. It only has to be handed in. (cosmetic; `items:55978`) `cabwest-61031b`
+- `[Script]` ~~Rank 5: the skeleton worker takes the four items before it looks at the level. At level 20 or lower the player gets nothing and loses the no-drop mask, ringband and spectacle without a word. The wiki asks for level 20.~~ **fixed** (degrades; [overthere/93303.pl:10-17](<../../content/quests/overthere/93303.pl#L10>), `wiki:Necromancer_Skullcap_Quests`) `cabwest-a43465`
+- `[Script]` ~~Rank 5: the Tin Banker Assistant has no return_items, so everything but the Metal Key that is handed to it is lost.~~ **fixed** (degrades; [overthere/Tin_Banker_Assistant.pl:11-19](<../../content/quests/overthere/Tin_Banker_Assistant.pl#L11>)) `cabwest-4ef65c`
+- `[Script]` ~~Kyvix's hint for the occultist checks for item 4246 (Rhino Hide Skullcap) instead of 4264 (Occultist Skullcap), so it never shows. He already sends the player to Rott at the end of rank 5.~~ **fixed** (cosmetic; [cabwest/Master_Kyvix.pl:5](<../../content/quests/cabwest/Master_Kyvix.pl#L5>), `items:4246`, `items:4264`) `cabwest-9789c7`
+- `[Items/Obtainability]` ~~The Dusty Tome opens blank: there is no books row MST2DustyTome. It only has to be handed in.~~ **fixed** (cosmetic; `items:55978`) `cabwest-61031b`
 - `[Items/Obtainability]` Rank 8 can't be done: the Yellow Whip (12890) and the Large Tassel Bookmark (12889) have no source. The wiki marks this rank as not classic; see an iksar hermit. (cosmetic; `items:12890`, `items:12889`, `wiki:Necromancer_Skullcap_Quests`, `wiki:Flaxen_Lock_of_Hair`) `cabwest-17813e`
-- `[Faction]` No faction checks: the wiki needs high amiable with Brood of Kotiz for rank 6 and kindly to get the Unfinished Sceptre for rank 7. Both NPCs' primary faction is 443, so $faction works. (degrades; [cabwest/Master_Kyvix.pl:41](<../../content/quests/cabwest/Master_Kyvix.pl#L41>), [cabwest/Harbinger_Glosk.pl:18](<../../content/quests/cabwest/Harbinger_Glosk.pl#L18>), `npc_faction:5812`, `wiki:Necromancer_Skullcap_Quests`) `cabwest-1523ef`
-- `[Wiki Discrepancy]` Rank 2 and the banker pay no coin; the wiki has coin for the banker (6 gold 6 silver 6 copper) and Xydoz promises it for the tapestry. (cosmetic; [cabwest/Master_Xydoz.pl:33-41](<../../content/quests/cabwest/Master_Xydoz.pl#L33>), [cabwest/Master_Xydoz.pl:18](<../../content/quests/cabwest/Master_Xydoz.pl#L18>), [overthere/Tin_Banker_Assistant.pl:13-18](<../../content/quests/overthere/Tin_Banker_Assistant.pl#L13>)) `cabwest-d01adc`
+- `[Faction]` ~~No faction checks: the wiki needs high amiable with Brood of Kotiz for rank 6 and kindly to get the Unfinished Sceptre for rank 7. Both NPCs' primary faction is 443, so $faction works.~~ **fixed** (degrades; [cabwest/Master_Kyvix.pl:41](<../../content/quests/cabwest/Master_Kyvix.pl#L41>), [cabwest/Harbinger_Glosk.pl:18](<../../content/quests/cabwest/Harbinger_Glosk.pl#L18>), `npc_faction:5812`, `wiki:Necromancer_Skullcap_Quests`) `cabwest-1523ef`
+- `[Wiki Discrepancy]` ~~Rank 2 and the banker pay no coin; the wiki has coin for the banker (6 gold 6 silver 6 copper) and Xydoz promises it for the tapestry.~~ **fixed** (cosmetic; [cabwest/Master_Xydoz.pl:33-41](<../../content/quests/cabwest/Master_Xydoz.pl#L33>), [cabwest/Master_Xydoz.pl:18](<../../content/quests/cabwest/Master_Xydoz.pl#L18>), [overthere/Tin_Banker_Assistant.pl:13-18](<../../content/quests/overthere/Tin_Banker_Assistant.pl#L13>)) `cabwest-d01adc`
 
 **Steps to full completion**
 
@@ -478,9 +478,9 @@ A step of the Tynnonium shackle and Whistling Fists quest for monks, which the w
 
 ### Trooper Gegren (cabwest)
 
-**Trooper Gegren (cabwest)** | **PARTIAL** | **HIGH** | Kunark, WIKI_GAP
+**Trooper Gegren (cabwest)** | **COMPLETE** | **HIGH** | Kunark, WIKI_GAP
 
-One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales.
+(Repaired; at the audit PARTIAL:) One Loose Scale gives a Bat Wing, but he keeps everything else, including extra scales.
 
 `repo:cabwest/Trooper_Gegren`
 
@@ -493,8 +493,8 @@ One Loose Scale gives a Bat Wing, but he keeps everything else, including extra 
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM has no return_items and tests for exactly one scale: wrong items, and two or more scales handed in together, are lost for nothing. (degrades; [cabwest/Trooper_Gegren.pl:9-14](<../../content/quests/cabwest/Trooper_Gegren.pl#L9>)) `cabwest-5e430e`
-- `[Wiki Discrepancy]` The wiki page of this NPC has no bat wing trade, so its origin can't be shown. (cosmetic; `wiki:Trooper_Gegren`, [cabwest/Trooper_Gegren.pl:6](<../../content/quests/cabwest/Trooper_Gegren.pl#L6>)) `cabwest-da2ef9`
+- `[Script]` ~~EVENT_ITEM has no return_items and tests for exactly one scale: wrong items, and two or more scales handed in together, are lost for nothing.~~ **fixed** (degrades; [cabwest/Trooper_Gegren.pl:9-14](<../../content/quests/cabwest/Trooper_Gegren.pl#L9>)) `cabwest-5e430e`
+- `[Wiki Discrepancy]` ~~The wiki page of this NPC has no bat wing trade, so its origin can't be shown.~~ **fixed** (cosmetic; `wiki:Trooper_Gegren`, [cabwest/Trooper_Gegren.pl:6](<../../content/quests/cabwest/Trooper_Gegren.pl#L6>)) `cabwest-da2ef9`
 
 **Steps to full completion**
 
@@ -580,6 +580,6 @@ Rank 8 of the Necromancer Skullcap Quests, which the wiki marks as not classic; 
 | Quest | Audited in | Status |
 |---|---|---|
 | Catfish Croak Sandwich Quest | [lakeofillomen](lakeofillomen.md) | BROKEN |
-| The Penance | [cabeast](cabeast.md) | PARTIAL |
+| The Penance | [cabeast](cabeast.md) | COMPLETE |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
 | Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |

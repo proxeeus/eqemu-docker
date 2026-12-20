@@ -240,7 +240,7 @@ This is the breastplate step of wiki:Trooper_Scale_Armor. Grik's dialogue works,
 | Cursed Wafers Quest | [cabeast](cabeast.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Fern Flower Collection | [cabwest](cabwest.md) | BROKEN |
-| Geozite Tool Quest | [cabeast](cabeast.md) | PARTIAL |
+| Geozite Tool Quest | [cabeast](cabeast.md) | COMPLETE |
 | Granite Pebbles | [cabeast](cabeast.md) | COMPLETE |
 | Illusion: Iksar Quest | [firiona](firiona.md) | COMPLETE |
 | Medallion of the Jarsath Quest | [timorous](timorous.md) | PARTIAL |
@@ -250,4 +250,4 @@ This is the breastplate step of wiki:Trooper_Scale_Armor. Grik's dialogue works,
 | Sparring Armor | [cabeast](cabeast.md) | COMPLETE |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
 | Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |
-| Warrior Pike Quests | [cabeast](cabeast.md) | PARTIAL |
+| Warrior Pike Quests | [cabeast](cabeast.md) | COMPLETE |

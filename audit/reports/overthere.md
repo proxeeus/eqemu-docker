@@ -787,8 +787,8 @@ Quest for the later level 60 version of the Temple of Droga, whose goblins don't
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |
 | Mirgon Dower's Head | [kurn](kurn.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
-| Monk Shackle Quests | [cabeast](cabeast.md) | PARTIAL |
-| Necromancer Skullcap Quests | [cabwest](cabwest.md) | PARTIAL |
+| Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |
+| Necromancer Skullcap Quests | [cabwest](cabwest.md) | COMPLETE |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |
 | Shaman Skull Quests | [cabeast](cabeast.md) | BROKEN |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |

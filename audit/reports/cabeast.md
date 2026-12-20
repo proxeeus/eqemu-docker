@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 37 | 12 | 7 | 5 | 1 | 1 | 11 |
+| 37 | 19 | 0 | 5 | 1 | 1 | 11 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -19,25 +19,25 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Curscale Shield | COMPLETE | HIGH | Works from start to finish. |
 | Cursed Wafers Quest | COMPLETE | HIGH | Works from the mortar to the two Cursed Wafers. |
 | Dreadscale Armor | BROKEN | HIGH | Seven of the eight pieces can be earned; the breastplate can't, because Scorpion Chitin drops from nothing. |
-| Geozite Tool Quest | PARTIAL | HIGH | All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong items. |
+| Geozite Tool Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong items. |
 | Granite Pebbles | COMPLETE | HIGH | Two Busted Froglok Slave Shackles give one Pile of Granite Pebbles, experience and the five factions. |
 | Iksar Prisoner Quest | BROKEN | HIGH | The opening with Drixiv and the Arch Duke works, but the prisoner has no script: he can't be freed, the Greenmist Icon can't be had and the Arch Duke doesn't know it. |
 | Illweed Parchment Quest | MISSING | MED | Kobl asks for four illweed reeds, but illweed can't be fished and he has no hand-in. |
 | Marauder Armor | COMPLETE | HIGH | Works: four snout rings give a random Leech Husk piece, coin, exp and faction. |
-| Monk Shackle Quests | PARTIAL | HIGH | All seven shackles, Dust to Steel, can be earned; Clay lacks its faction gate and the Left Hand combine of the Rock quest can fail and destroy four rare fingers. |
+| Monk Shackle Quests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All seven shackles, Dust to Steel, can be earned; Clay lacks its faction gate and the Left Hand combine of the Rock quest can fail and destroy four rare fingers. |
 | Scaled Mystic Armor Quests | BROKEN | HIGH | Five of the eight pieces can be earned; the Breastplate, Boots and Vambraces each need an item that nothing drops. |
 | Shaman Skull Quests | BROKEN | HIGH | Skull quests 1 and 2 work; quest 3 stops because undead crusader is missing from Kurn's Tower, which also blocks quests 4 and 5. |
-| Shaman Spells (Evil - Iksar) | PARTIAL | HIGH | Each of the four scrolls gives one of the four reward scrolls, but Himart never tells the player which scrolls he wants. |
-| Shestar's Scaled Coif Quest | PARTIAL | HIGH | The coif can be earned and forged, but three scales handed in without 5 gold coins are lost. |
+| Shaman Spells (Evil - Iksar) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Each of the four scrolls gives one of the four reward scrolls, but Himart never tells the player which scrolls he wants. |
+| Shestar's Scaled Coif Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The coif can be earned and forged, but three scales handed in without 5 gold coins are lost. |
 | Sparring Armor | COMPLETE | HIGH | Works from Master Bain through Klok Mugruk and the Toilmaster to a random piece of sparring armor. |
-| The Penance | PARTIAL | HIGH | All five classes can get their item back, but the instruction book opens blank, the monk step ignores the natural answer, and two hand-ins give no faction. |
+| The Penance | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All five classes can get their item back, but the instruction book opens blank, the monk step ignores the natural answer, and two hand-ins give no faction. |
 | The Restraining Order | BROKEN | HIGH | The order stops at three signatures: Trooper Inkin and Trooper Ogmire have no hand-in, so Clerk Doval's reward can't be reached. |
 | Visceral Dagger | COMPLETE | HIGH | Works: the three pieces and the hammer always drop from their NPCs, and the Grand Forge makes the dagger. |
-| Warrior Pike Quests | PARTIAL | HIGH | All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the start of the Trooper's Pike (#4), and several NPCs keep items they shouldn't. |
+| Warrior Pike Quests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the start of the Trooper's Pike (#4), and several NPCs keep items they shouldn't. |
 | Prime Patriarch Vuzx (cabeast) | REPO_ONLY_EXTRA | HIGH | Beastlord guildmaster with the newbie tunic, the Patriarch's armor and Claw of the Cub: every hand-in works, but the class is from after this client. |
 | Drill Master Vygan (cabeast) | REPO_ONLY_EXTRA | HIGH | Start of pike #6 (Champion's Mancatcher), which the wiki dates to Gates of Discord; it is unfinished and can't be completed. |
 | Elder Patriarch Ixthal (cabeast) | REPO_ONLY_EXTRA | HIGH | Beastlord (Luclin) claw quests of an NPC that never spawns; not for this client. |
-| Exterminator Sahizz (cabeast) | PARTIAL | HIGH | Four loose scales give coin and faction, but every other hand-in is lost. |
+| Exterminator Sahizz (cabeast) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four loose scales give coin and faction, but every other hand-in is lost. |
 | Grype (cabeast) | COMPLETE | HIGH | Works: the Stein for Foot of Candlestick step of the wiki's Necromancer Skullcap Quests (6th rank). |
 | Hierophant Dexl (cabeast) | REPO_ONLY_EXTRA | HIGH | Shaman Skull Quest 6, which the wiki dates to Luclin; it can't be finished here because one skull has no source. |
 | Hierophant Granix (cabeast) | REPO_ONLY_EXTRA | HIGH | Shaman Skull Quest 7, which the wiki dates to Luclin and marks as not classic; no player can start it here. |
@@ -281,9 +281,9 @@ Seven of the eight pieces can be earned; the breastplate can't, because Scorpion
 
 ### Geozite Tool Quest
 
-**Geozite Tool Quest** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:swampofnohope, CROSS_ZONE:warslikswood
+**Geozite Tool Quest** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:swampofnohope, CROSS_ZONE:warslikswood
 
-All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong items.
+(Repaired; at the audit PARTIAL:) All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong items.
 
 `wiki:Geozite_Tool_Quest`
 
@@ -299,9 +299,9 @@ All three warlord branches give the Geozite Tool, but Warlord Hikyg keeps wrong 
 
 **Missing / broken**
 
-- `[Script]` Warlord Hikyg has no item return. The notes all have the same name, so a player who brings him the Vyzer or Zyzz note loses it and must redo the scorpion satchel. (degrades; [swampofnohope/Warlord_Hikyg.pl:19](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L19>)) `cabeast-4b6020`
-- `[Script]` Vygan needs 'what geozite tool'; the bracketed words [geozite tool] alone get no reply. (cosmetic; [cabeast/Drill_Master_Vygan.pl:23](<../../content/quests/cabeast/Drill_Master_Vygan.pl#L23>)) `cabeast-7f6913`
-- `[Wiki Discrepancy]` The wiki also has a goblin scout dropping the poem pages. Here only a goblin thief does, at 40-odd spawn points. (cosmetic; `lootdrop_entries:89186/18214`, `wiki:Page_of_a_Poem`) `cabeast-9cd88d`
+- `[Script]` ~~Warlord Hikyg has no item return. The notes all have the same name, so a player who brings him the Vyzer or Zyzz note loses it and must redo the scorpion satchel.~~ **fixed** (degrades; [swampofnohope/Warlord_Hikyg.pl:19](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L19>)) `cabeast-4b6020`
+- `[Script]` ~~Vygan needs 'what geozite tool'; the bracketed words [geozite tool] alone get no reply.~~ **fixed** (cosmetic; [cabeast/Drill_Master_Vygan.pl:23](<../../content/quests/cabeast/Drill_Master_Vygan.pl#L23>)) `cabeast-7f6913`
+- `[Wiki Discrepancy]` The wiki also has a goblin scout dropping the poem pages. Here only a goblin thief does, at 40-odd spawn points. **kept as it is**: Wiki item page says the poem pages are meant to drop from a goblin thief; the scout drop is a P99 quirk, so thief-only is kept (cosmetic; `lootdrop_entries:89186/18214`, `wiki:Page_of_a_Poem`) `cabeast-9cd88d`
 
 **Steps to full completion**
 
@@ -468,9 +468,9 @@ Works: four snout rings give a random Leech Husk piece, coin, exp and faction.
 
 ### Monk Shackle Quests
 
-**Monk Shackle Quests** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood, CROSS_ZONE:oasis, CROSS_ZONE:timorous, CROSS_ZONE:firiona, CROSS_ZONE:burningwood, CROSS_ZONE:frontiermtns, CROSS_ZONE:qey2hh1, CROSS_ZONE:overthere, CROSS_ZONE:permafrost, CROSS_ZONE:dalnir, CROSS_ZONE:droga
+**Monk Shackle Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:kurn, CROSS_ZONE:warslikswood, CROSS_ZONE:oasis, CROSS_ZONE:timorous, CROSS_ZONE:firiona, CROSS_ZONE:burningwood, CROSS_ZONE:frontiermtns, CROSS_ZONE:qey2hh1, CROSS_ZONE:overthere, CROSS_ZONE:permafrost, CROSS_ZONE:dalnir, CROSS_ZONE:droga
 
-All seven shackles, Dust to Steel, can be earned; Clay lacks its faction gate and the Left Hand combine of the Rock quest can fail and destroy four rare fingers.
+(Repaired; at the audit PARTIAL:) All seven shackles, Dust to Steel, can be earned; Clay lacks its faction gate and the Left Hand combine of the Rock quest can fail and destroy four rare fingers.
 
 `wiki:Monk_Shackle_Quests`
 
@@ -487,13 +487,13 @@ All seven shackles, Dust to Steel, can be earned; Clay lacks its faction gate an
 
 **Missing / broken**
 
-- `[Script]` Rock: asking the dancing skeleton about Talon Southpaw does not stop its dance timers, and Gomoz does not stop timer 13, so it can vanish mid-talk. The player can ask for the hand at once, or pay 5 gold again. (cosmetic; [timorous/a_dancing_skeleton.pl:40](<../../content/quests/timorous/a_dancing_skeleton.pl#L40>), [timorous/a_dancing_skeleton.pl:80](<../../content/quests/timorous/a_dancing_skeleton.pl#L80>)) `cabeast-79fb9c`
-- `[Script]` Rock: Oowomp accepts exactly 5 gold coins. The wiki says any equivalent works; here other coins of the same value are lost. (cosmetic; [timorous/The_Great_Oowomp.pl:50](<../../content/quests/timorous/The_Great_Oowomp.pl#L50>)) `cabeast-cd820d`
-- `[Script]` Steel: the frontiermtns slave says he flees but stays; the droga version depops. (cosmetic; [frontiermtns/92118.pl:20](<../../content/quests/frontiermtns/92118.pl#L20>), [droga/an_Iksar_slave.lua:46](<../../content/quests/droga/an_Iksar_slave.lua#L46>)) `cabeast-9a7420`
-- `[NPC/Spawn]` Steel: in frontiermtns the silent an_Iksar_slave 92082 shares Veltar's spot 50/50 under the same name and keeps the tradable Coppernickel Key. The wiki warns of this too: hail first. (cosmetic; `spawnentry:91184/92082`, `spawnentry:91184/92118`, `items:12839`) `cabeast-291f49`
-- `[Items/Obtainability]` Rock: recipe 10101 (Iksar Left Hand) is the only shackle combine that is not no-fail. At trivial 0 the success chance is about 95%, and a failure destroys all four fingers, which drop at 4.4% each from one spawn. (degrades; `tradeskill_recipe:10101`, [server/zone/tradeskills.cpp:1088](<../../server/zone/tradeskills.cpp#L1088>), [server/zone/tradeskills.cpp:1100](<../../server/zone/tradeskills.cpp#L1100>), `lootdrop_entries:2880/12817`, `spawn2:21366`) `cabeast-80f246`
-- `[Faction]` Clay: the wiki requires Amiable faction before Raska hands out the First Rite Pack; the script has no check. (degrades; [cabeast/Master_Raska.pl:8](<../../content/quests/cabeast/Master_Raska.pl#L8>), `wiki:Monk_Shackle_Quests`) `cabeast-726c3a`
-- `[Wiki Discrepancy]` The coin rewards of the wiki are not paid: 4 gold for Clay, 3 gold for Stone, 15 gold for Copper. (cosmetic; [cabeast/Master_Raska.pl:26](<../../content/quests/cabeast/Master_Raska.pl#L26>), [cabeast/Master_Raska.pl:37](<../../content/quests/cabeast/Master_Raska.pl#L37>), [cabeast/Master_Niska.pl:58](<../../content/quests/cabeast/Master_Niska.pl#L58>), `wiki:Monk_Shackle_Quests`) `cabeast-fa1a10`
+- `[Script]` ~~Rock: asking the dancing skeleton about Talon Southpaw does not stop its dance timers, and Gomoz does not stop timer 13, so it can vanish mid-talk. The player can ask for the hand at once, or pay 5 gold again.~~ **fixed** (cosmetic; [timorous/a_dancing_skeleton.pl:40](<../../content/quests/timorous/a_dancing_skeleton.pl#L40>), [timorous/a_dancing_skeleton.pl:80](<../../content/quests/timorous/a_dancing_skeleton.pl#L80>)) `cabeast-79fb9c`
+- `[Script]` ~~Rock: Oowomp accepts exactly 5 gold coins. The wiki says any equivalent works; here other coins of the same value are lost.~~ **fixed** (cosmetic; [timorous/The_Great_Oowomp.pl:50](<../../content/quests/timorous/The_Great_Oowomp.pl#L50>)) `cabeast-cd820d`
+- `[Script]` ~~Steel: the frontiermtns slave says he flees but stays; the droga version depops.~~ **fixed** (cosmetic; [frontiermtns/92118.pl:20](<../../content/quests/frontiermtns/92118.pl#L20>), [droga/an_Iksar_slave.lua:46](<../../content/quests/droga/an_Iksar_slave.lua#L46>)) `cabeast-9a7420`
+- `[NPC/Spawn]` Steel: in frontiermtns the silent an_Iksar_slave 92082 shares Veltar's spot 50/50 under the same name and keeps the tradable Coppernickel Key. The wiki warns of this too: hail first. **kept as it is**: Era behaviour the wiki documents (hail first); the silent slave keeps sharing Veltar's spot (cosmetic; `spawnentry:91184/92082`, `spawnentry:91184/92118`, `items:12839`) `cabeast-291f49`
+- `[Items/Obtainability]` ~~Rock: recipe 10101 (Iksar Left Hand) is the only shackle combine that is not no-fail. At trivial 0 the success chance is about 95%, and a failure destroys all four fingers, which drop at 4.4% each from one spawn.~~ **fixed** (degrades; `tradeskill_recipe:10101`, [server/zone/tradeskills.cpp:1088](<../../server/zone/tradeskills.cpp#L1088>), [server/zone/tradeskills.cpp:1100](<../../server/zone/tradeskills.cpp#L1100>), `lootdrop_entries:2880/12817`, `spawn2:21366`) `cabeast-80f246`
+- `[Faction]` ~~Clay: the wiki requires Amiable faction before Raska hands out the First Rite Pack; the script has no check.~~ **fixed** (degrades; [cabeast/Master_Raska.pl:8](<../../content/quests/cabeast/Master_Raska.pl#L8>), `wiki:Monk_Shackle_Quests`) `cabeast-726c3a`
+- `[Wiki Discrepancy]` ~~The coin rewards of the wiki are not paid: 4 gold for Clay, 3 gold for Stone, 15 gold for Copper.~~ **fixed** (cosmetic; [cabeast/Master_Raska.pl:26](<../../content/quests/cabeast/Master_Raska.pl#L26>), [cabeast/Master_Raska.pl:37](<../../content/quests/cabeast/Master_Raska.pl#L37>), [cabeast/Master_Niska.pl:58](<../../content/quests/cabeast/Master_Niska.pl#L58>), `wiki:Monk_Shackle_Quests`) `cabeast-fa1a10`
 
 **Steps to full completion**
 
@@ -653,9 +653,9 @@ Skull quests 1 and 2 work; quest 3 stops because undead crusader is missing from
 
 ### Shaman Spells (Evil - Iksar)
 
-**Shaman Spells (Evil - Iksar)** | **PARTIAL** | **HIGH** | Kunark
+**Shaman Spells (Evil - Iksar)** | **COMPLETE** | **HIGH** | Kunark
 
-Each of the four scrolls gives one of the four reward scrolls, but Himart never tells the player which scrolls he wants.
+(Repaired; at the audit PARTIAL:) Each of the four scrolls gives one of the four reward scrolls, but Himart never tells the player which scrolls he wants.
 
 `wiki:Shaman_Spells_(Evil_-_Iksar)`
 
@@ -669,7 +669,7 @@ Each of the four scrolls gives one of the four reward scrolls, but Himart never 
 
 **Missing / broken**
 
-- `[Script]` The hail offers [rare scrolls], but there is no reply to it. That reply is the only text that names the four scrolls. (degrades; [cabeast/Himart_Kichith.lua:3](<../../content/quests/cabeast/Himart_Kichith.lua#L3>), [cabeast/Himart_Kichith.lua:4](<../../content/quests/cabeast/Himart_Kichith.lua#L4>), `wiki:Shaman_Spells_(Evil_-_Iksar)`) `cabeast-932e53`
+- `[Script]` ~~The hail offers [rare scrolls], but there is no reply to it. That reply is the only text that names the four scrolls.~~ **fixed** (degrades; [cabeast/Himart_Kichith.lua:3](<../../content/quests/cabeast/Himart_Kichith.lua#L3>), [cabeast/Himart_Kichith.lua:4](<../../content/quests/cabeast/Himart_Kichith.lua#L4>), `wiki:Shaman_Spells_(Evil_-_Iksar)`) `cabeast-932e53`
 
 **Steps to full completion**
 
@@ -683,9 +683,9 @@ Each of the four scrolls gives one of the four reward scrolls, but Himart never 
 
 ### Shestar's Scaled Coif Quest
 
-**Shestar's Scaled Coif Quest** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone
+**Shestar's Scaled Coif Quest** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:fieldofbone
 
-The coif can be earned and forged, but three scales handed in without 5 gold coins are lost.
+(Repaired; at the audit PARTIAL:) The coif can be earned and forged, but three scales handed in without 5 gold coins are lost.
 
 `wiki:Shestar's_Scaled_Coif_Quest`
 
@@ -699,7 +699,7 @@ The coif can be earned and forged, but three scales handed in without 5 gold coi
 
 **Missing / broken**
 
-- `[Script]` check_handin runs before the gold check and removes the scales from the hand-in. With fewer than 5 gold coins (or the fee in platinum or silver) the player gets no coif and return_items has nothing left to return. (degrades; [cabeast/Trooper_Shestar.pl:12](<../../content/quests/cabeast/Trooper_Shestar.pl#L12>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `cabeast-d96993`
+- `[Script]` ~~check_handin runs before the gold check and removes the scales from the hand-in. With fewer than 5 gold coins (or the fee in platinum or silver) the player gets no coif and return_items has nothing left to return.~~ **fixed** (degrades; [cabeast/Trooper_Shestar.pl:12](<../../content/quests/cabeast/Trooper_Shestar.pl#L12>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `cabeast-d96993`
 
 **Steps to full completion**
 
@@ -733,9 +733,9 @@ Works from Master Bain through Klok Mugruk and the Toilmaster to a random piece 
 
 ### The Penance
 
-**The Penance** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:cabwest
+**The Penance** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:cabwest
 
-All five classes can get their item back, but the instruction book opens blank, the monk step ignores the natural answer, and two hand-ins give no faction.
+(Repaired; at the audit PARTIAL:) All five classes can get their item back, but the instruction book opens blank, the monk step ignores the natural answer, and two hand-ins give no faction.
 
 `wiki:The_Penance`
 
@@ -749,9 +749,9 @@ All five classes can get their item back, but the instruction book opens blank, 
 
 **Missing / broken**
 
-- `[Script]` Master Niska asks 'You do have your bracer, correct?' but only answers to "i don't". 'No' and the wiki phrase 'I do not have my ...' get no reply, so a monk can look stuck at the first step. (degrades; [cabeast/Master_Niska.pl:6](<../../content/quests/cabeast/Master_Niska.pl#L6>), `wiki:The_Penance`) `cabeast-62df7b`
-- `[Items/Obtainability]` Rites of Exoneration opens blank: the item asks for book 'riteexo', the books row is named 'riteexon'. That text is the only in-game source telling the player to ask for the hammer, the bag and the mortician's mortar. (degrades; `items:18272`, `books:681`, [server/common/shareddb.cpp:1408](<../../server/common/shareddb.cpp#L1408>)) `cabeast-231a0c`
-- `[Faction]` The wiki shows faction gains for the shadow knight (Cabilis Residents, Legion of Cabilis) and the monk (Legion of Cabilis, Swift Tails) hand-ins. The scripts give none. (degrades; [cabeast/Squire_Gristle.pl:17](<../../content/quests/cabeast/Squire_Gristle.pl#L17>), [cabeast/Master_Niska.pl:80](<../../content/quests/cabeast/Master_Niska.pl#L80>), `wiki:The_Penance`) `cabeast-2d7d82`
+- `[Script]` ~~Master Niska asks 'You do have your bracer, correct?' but only answers to "i don't". 'No' and the wiki phrase 'I do not have my ...' get no reply, so a monk can look stuck at the first step.~~ **fixed** (degrades; [cabeast/Master_Niska.pl:6](<../../content/quests/cabeast/Master_Niska.pl#L6>), `wiki:The_Penance`) `cabeast-62df7b`
+- `[Items/Obtainability]` ~~Rites of Exoneration opens blank: the item asks for book 'riteexo', the books row is named 'riteexon'. That text is the only in-game source telling the player to ask for the hammer, the bag and the mortician's mortar.~~ **fixed** (degrades; `items:18272`, `books:681`, [server/common/shareddb.cpp:1408](<../../server/common/shareddb.cpp#L1408>)) `cabeast-231a0c`
+- `[Faction]` ~~The wiki shows faction gains for the shadow knight (Cabilis Residents, Legion of Cabilis) and the monk (Legion of Cabilis, Swift Tails) hand-ins. The scripts give none.~~ **fixed** (degrades; [cabeast/Squire_Gristle.pl:17](<../../content/quests/cabeast/Squire_Gristle.pl#L17>), [cabeast/Master_Niska.pl:80](<../../content/quests/cabeast/Master_Niska.pl#L80>), `wiki:The_Penance`) `cabeast-2d7d82`
 
 **Steps to full completion**
 
@@ -914,9 +914,9 @@ Works: the three pieces and the hammer always drop from their NPCs, and the Gran
 
 ### Warrior Pike Quests
 
-**Warrior Pike Quests** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:warslikswood, CROSS_ZONE:kurn, CROSS_ZONE:frontiermtns, CROSS_ZONE:burningwood
+**Warrior Pike Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:swampofnohope, CROSS_ZONE:lakeofillomen, CROSS_ZONE:warslikswood, CROSS_ZONE:kurn, CROSS_ZONE:frontiermtns, CROSS_ZONE:burningwood
 
-All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the start of the Trooper's Pike (#4), and several NPCs keep items they shouldn't.
+(Repaired; at the audit PARTIAL:) All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the start of the Trooper's Pike (#4), and several NPCs keep items they shouldn't.
 
 `wiki:Warrior_Pike_Quests`
 
@@ -932,13 +932,13 @@ All six weapons can be made, but a typo in Drill Master Kyg's keyword hides the 
 
 **Missing / broken**
 
-- `[Script]` #4: Kyg offers [assist Warlord Hikyg] but the script waits for 'assist warlord kikyg'. The Sealed Note 18234 has no other source, so #4 and #5 can only be done by a player who types the misspelled name; no text leads to it. (degrades; [cabeast/Drill_Master_Kyg.pl:18](<../../content/quests/cabeast/Drill_Master_Kyg.pl#L18>), [swampofnohope/Footman_Moglok.lua:10](<../../content/quests/swampofnohope/Footman_Moglok.lua#L10>), [swampofnohope/Warlord_Hikyg.pl:38](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L38>)) `cabeast-53126e`
-- `[Script]` #4 and #5: Warlord Hikyg keeps whatever doesn't match. Handing in the Soldier's Pike with only two heads loses all of them. (degrades; [swampofnohope/Warlord_Hikyg.pl:19](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L19>)) `cabeast-884fdb`
-- `[Script]` #1: Klok Unlar keeps every item that isn't the pie, the Partisan's Pike included. (degrades; [cabeast/Klok_Unlar.pl:10](<../../content/quests/cabeast/Klok_Unlar.pl#L10>)) `cabeast-34dafd`
-- `[Script]` #5: Vygan takes a handed-in Legionnaire's Mancatcher 5135, says one line and doesn't give it back. The final reward of this quest is lost. (degrades; [cabeast/Drill_Master_Vygan.pl:81](<../../content/quests/cabeast/Drill_Master_Vygan.pl#L81>), `items:5135`) `cabeast-43161b`
-- `[Script]` On a correct hand-in War Baron Eator first says three times that the gems or letters are missing. (cosmetic; [cabeast/War_Baron_Eator.pl:34](<../../content/quests/cabeast/War_Baron_Eator.pl#L34>), [cabeast/War_Baron_Eator.pl:48](<../../content/quests/cabeast/War_Baron_Eator.pl#L48>)) `cabeast-fc6f25`
-- `[Script]` Grugl answers 'footman pike' but not "footman's pike", the wording used by Kyg and the wiki. Klok Poklon needs 'What steelhead gang', not only the bracketed words. (cosmetic; [cabeast/Weaponsmith_Grugl.pl:5](<../../content/quests/cabeast/Weaponsmith_Grugl.pl#L5>), [cabeast/Klok_Poklon.pl:14](<../../content/quests/cabeast/Klok_Poklon.pl#L14>)) `cabeast-3e0d1e`
-- `[Wiki Discrepancy]` Pikes #6 to #8 were only finished in Gates of Discord according to the wiki. They are unfinished here and rightly so; they don't count in this verdict. (cosmetic; `wiki:Warrior_Pike_Quests`, `items:48013`) `cabeast-d56ef7`
+- `[Script]` ~~#4: Kyg offers [assist Warlord Hikyg] but the script waits for 'assist warlord kikyg'. The Sealed Note 18234 has no other source, so #4 and #5 can only be done by a player who types the misspelled name; no text leads to it.~~ **fixed** (degrades; [cabeast/Drill_Master_Kyg.pl:18](<../../content/quests/cabeast/Drill_Master_Kyg.pl#L18>), [swampofnohope/Footman_Moglok.lua:10](<../../content/quests/swampofnohope/Footman_Moglok.lua#L10>), [swampofnohope/Warlord_Hikyg.pl:38](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L38>)) `cabeast-53126e`
+- `[Script]` ~~#4 and #5: Warlord Hikyg keeps whatever doesn't match. Handing in the Soldier's Pike with only two heads loses all of them.~~ **fixed** (degrades; [swampofnohope/Warlord_Hikyg.pl:19](<../../content/quests/swampofnohope/Warlord_Hikyg.pl#L19>)) `cabeast-884fdb`
+- `[Script]` ~~#1: Klok Unlar keeps every item that isn't the pie, the Partisan's Pike included.~~ **fixed** (degrades; [cabeast/Klok_Unlar.pl:10](<../../content/quests/cabeast/Klok_Unlar.pl#L10>)) `cabeast-34dafd`
+- `[Script]` ~~#5: Vygan takes a handed-in Legionnaire's Mancatcher 5135, says one line and doesn't give it back. The final reward of this quest is lost.~~ **fixed** (degrades; [cabeast/Drill_Master_Vygan.pl:81](<../../content/quests/cabeast/Drill_Master_Vygan.pl#L81>), `items:5135`) `cabeast-43161b`
+- `[Script]` ~~On a correct hand-in War Baron Eator first says three times that the gems or letters are missing.~~ **fixed** (cosmetic; [cabeast/War_Baron_Eator.pl:34](<../../content/quests/cabeast/War_Baron_Eator.pl#L34>), [cabeast/War_Baron_Eator.pl:48](<../../content/quests/cabeast/War_Baron_Eator.pl#L48>)) `cabeast-fc6f25`
+- `[Script]` ~~Grugl answers 'footman pike' but not "footman's pike", the wording used by Kyg and the wiki. Klok Poklon needs 'What steelhead gang', not only the bracketed words.~~ **fixed** (cosmetic; [cabeast/Weaponsmith_Grugl.pl:5](<../../content/quests/cabeast/Weaponsmith_Grugl.pl#L5>), [cabeast/Klok_Poklon.pl:14](<../../content/quests/cabeast/Klok_Poklon.pl#L14>)) `cabeast-3e0d1e`
+- `[Wiki Discrepancy]` Pikes #6 to #8 were only finished in Gates of Discord according to the wiki. They are unfinished here and rightly so; they don't count in this verdict. **kept as it is**: Gates of Discord pikes, left unfinished on purpose for this client (cosmetic; `wiki:Warrior_Pike_Quests`, `items:48013`) `cabeast-d56ef7`
 
 **Steps to full completion**
 
@@ -1034,9 +1034,9 @@ Beastlord (Luclin) claw quests of an NPC that never spawns; not for this client.
 
 ### Exterminator Sahizz (cabeast)
 
-**Exterminator Sahizz (cabeast)** | **PARTIAL** | **HIGH** | Kunark, WIKI_GAP
+**Exterminator Sahizz (cabeast)** | **COMPLETE** | **HIGH** | Kunark, WIKI_GAP
 
-Four loose scales give coin and faction, but every other hand-in is lost.
+(Repaired; at the audit PARTIAL:) Four loose scales give coin and faction, but every other hand-in is lost.
 
 `repo:cabeast/Exterminator_Sahizz`
 
@@ -1049,8 +1049,8 @@ Four loose scales give coin and faction, but every other hand-in is lost.
 
 **Missing / broken**
 
-- `[Script]` Wrong items, or fewer than four scales, are kept: EVENT_ITEM has no return_items. (degrades; [cabeast/Exterminator_Sahizz.pl:21](<../../content/quests/cabeast/Exterminator_Sahizz.pl#L21>)) `cabeast-ef4f70`
-- `[Wiki Discrepancy]` The wiki has no page for this NPC and lists only another quest for Loose Scale. (cosmetic; `wiki:Loose_Scale`) `cabeast-2a6b3d`
+- `[Script]` ~~Wrong items, or fewer than four scales, are kept: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [cabeast/Exterminator_Sahizz.pl:21](<../../content/quests/cabeast/Exterminator_Sahizz.pl#L21>)) `cabeast-ef4f70`
+- `[Wiki Discrepancy]` The wiki has no page for this NPC and lists only another quest for Loose Scale. **kept as it is**: Wiki gap only; the NPC and the Loose Scale drop exist in cabeast, nothing to change (cosmetic; `wiki:Loose_Scale`) `cabeast-2a6b3d`
 
 **Steps to full completion**
 

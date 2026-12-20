@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| The Bones of Darak Lightforge | PARTIAL | MED | The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives the Special Fire Emerald, keeps every wrong item. |
+| The Bones of Darak Lightforge | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives the Special Fire Emerald, keeps every wrong item. |
 
 ## Quests
 
 ### The Bones of Darak Lightforge
 
-**The Bones of Darak Lightforge** | **PARTIAL** | **MED** | Kunark, CROSS_ZONE:freportn, CROSS_ZONE:freportw, CROSS_ZONE:commons, CROSS_ZONE:firiona, CROSS_ZONE:steamfont, CROSS_ZONE:mistmoore, CROSS_ZONE:unrest, CROSS_ZONE:everfrost, CROSS_ZONE:kaladimb, CROSS_ZONE:erudnext, CROSS_ZONE:kedge
+**The Bones of Darak Lightforge** | **COMPLETE** | **MED** | Kunark, CROSS_ZONE:freportn, CROSS_ZONE:freportw, CROSS_ZONE:commons, CROSS_ZONE:firiona, CROSS_ZONE:steamfont, CROSS_ZONE:mistmoore, CROSS_ZONE:unrest, CROSS_ZONE:everfrost, CROSS_ZONE:kaladimb, CROSS_ZONE:erudnext, CROSS_ZONE:kedge
 
-The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives the Special Fire Emerald, keeps every wrong item.
+(Repaired; at the audit PARTIAL:) The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives the Special Fire Emerald, keeps every wrong item.
 
 `wiki:The_Bones_of_Darak_Lightforge`
 
@@ -37,9 +37,9 @@ The whole chain to Spell: Divine Might works, but Drake Mountainstorm, who gives
 
 **Missing / broken**
 
-- `[Script]` Drake Mountainstorm calls quest::return_items, which doesn't exist, so the handler stops there. Anything but exactly one Fire Emerald is lost, also two at once. (degrades; [firiona/Drake_Mountainstorm.pl:11](<../../content/quests/firiona/Drake_Mountainstorm.pl#L11>), [content/plugins/check_handin.pl:27](<../../content/plugins/check_handin.pl#L27>)) `beholder-66fb78`
-- `[Wiki Discrepancy]` On the wiki Valeron gives experience for the leg bone; the script gives none. (cosmetic; [freportn/Valeron_Dushire.lua:36](<../../content/quests/freportn/Valeron_Dushire.lua#L36>), `wiki:The_Bones_of_Darak_Lightforge`) `beholder-f4220c`
-- `[Wiki Discrepancy]` Dusty Ribcage has no lore flag here; the wiki lists it as a lore item. (cosmetic; `items:6705`, `wiki:Dusty_Ribcage`) `beholder-192bbe`
+- `[Script]` ~~Drake Mountainstorm calls quest::return_items, which doesn't exist, so the handler stops there. Anything but exactly one Fire Emerald is lost, also two at once.~~ **fixed** (degrades; [firiona/Drake_Mountainstorm.pl:11](<../../content/quests/firiona/Drake_Mountainstorm.pl#L11>), [content/plugins/check_handin.pl:27](<../../content/plugins/check_handin.pl#L27>)) `beholder-66fb78`
+- `[Wiki Discrepancy]` On the wiki Valeron gives experience for the leg bone; the script gives none. **kept as it is**: Kept on purpose: the P2002 script and the era guide (EverQuest.chm, Divine_Might) give no experience for the leg bone; the wiki shows exp but no amount (cosmetic; [freportn/Valeron_Dushire.lua:36](<../../content/quests/freportn/Valeron_Dushire.lua#L36>), `wiki:The_Bones_of_Darak_Lightforge`) `beholder-f4220c`
+- `[Wiki Discrepancy]` ~~Dusty Ribcage has no lore flag here; the wiki lists it as a lore item.~~ **fixed** (cosmetic; `items:6705`, `wiki:Dusty_Ribcage`) `beholder-192bbe`
 
 **Steps to full completion**
 

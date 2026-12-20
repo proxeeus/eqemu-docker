@@ -258,8 +258,8 @@ This Bregna gives the first clue of the lost potions, but wants an item that doe
 
 **Missing / broken**
 
-- `[Script]` The hand-in asks for item 77522, which doesn't exist. The potions are the Crate of Potions, 13984. Nothing tells the player to take them to Grobb instead. (degrades; [neriaka/Bregna.pl:28](<../../content/quests/neriaka/Bregna.pl#L28>), `items:77522 absent`, `items:13984`, [befallen/Zeek.lua:12](<../../content/quests/befallen/Zeek.lua#L12>), [grobb/Bregna.lua:22](<../../content/quests/grobb/Bregna.lua#L22>)) `neriaka-544b43`
-- `[Script]` EVENT_ITEM returns nothing, so the no-drop crate and every wrong item are lost. (degrades; [neriaka/Bregna.pl:26](<../../content/quests/neriaka/Bregna.pl#L26>), `items:13984`) `neriaka-25d231`
+- `[Script]` The hand-in asks for item 77522, which doesn't exist. The potions are the Crate of Potions, 13984. Nothing tells the player to take them to Grobb instead. (degrades; `content/quests/neriaka/Bregna.pl:28`, `items:77522 absent`, `items:13984`, [befallen/Zeek.lua:12](<../../content/quests/befallen/Zeek.lua#L12>), [grobb/Bregna.lua:22](<../../content/quests/grobb/Bregna.lua#L22>)) `neriaka-544b43`
+- `[Script]` EVENT_ITEM returns nothing, so the no-drop crate and every wrong item are lost. (degrades; `content/quests/neriaka/Bregna.pl:26`, `items:13984`) `neriaka-25d231`
 - `[Items/Obtainability]` The note 18651 has no text in books and opens blank, so the player isn't told where to look next. (degrades; `items:18651`, `books:NNARiddleone absent`) `neriaka-9a3b8a`
 - `[Wiki Discrepancy]` The wiki has no quest for Bregna, places this NPC only in Grobb, and does not list him among Neriak's NPCs. It gives the doll to Urako. Nothing found shows when he came to Neriak. (cosmetic; `wiki:Bregna`, `wiki:Neriak_Foreign_Quarter`, `wiki:Bregna's_Big_Mistake`) `neriaka-409e2e`
 

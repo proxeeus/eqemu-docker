@@ -388,7 +388,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Miners Pick | [kaladimb](kaladimb.md) | BROKEN |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | PARTIAL |
+| Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Shark Hunting | [freportn](freportn.md) | BROKEN |
 | Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |

@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 29 | 6 | 9 | 2 | 4 | 0 | 8 |
+| 29 | 7 | 8 | 2 | 4 | 0 | 8 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Ranjor's Test | MISSING | HIGH | Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back. |
 | Urako's Big Mistake | BROKEN | HIGH | Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist. |
 | Wolf Meat for Wista | COMPLETE | MED | Works from the greeting to the Large Bag, but the wiki marks the quest as not classic, without a reason or date, so its era is not established. |
-| Bregna (grobb) | PARTIAL | HIGH | Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era. |
+| Bregna (grobb) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era. |
 | Carver Cagrek (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: four Halfling Foot Bones for a Fine Antique Poniard. It works. Remove it if later content isn't wanted. |
 | Exterminator Filrog (grobb) | PARTIAL | HIGH | Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items. |
 | Gardunk (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: the Beastlord guild summons. The hand-in works, but Beastlord is not a class of this client. Remove it. |
@@ -893,9 +893,9 @@ Works from the greeting to the Large Bag, but the wiki marks the quest as not cl
 
 ### Bregna (grobb)
 
-**Bregna (grobb)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:befallen, CROSS_ZONE:neriaka
+**Bregna (grobb)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:befallen, CROSS_ZONE:neriaka
 
-Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era.
+(Repaired; at the audit PARTIAL:) Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era.
 
 `repo:grobb/Bregna`
 
@@ -910,10 +910,10 @@ Bregna's lost potions can be finished, but three of the four clues open blank an
 
 **Missing / broken**
 
-- `[Script]` Bregna in Neriak (40012) gives the same note, but asks for item 77522, which doesn't exist, and returns nothing. She keeps the no-drop crate. (degrades; [neriaka/Bregna.pl:22](<../../content/quests/neriaka/Bregna.pl#L22>), [neriaka/Bregna.pl:28](<../../content/quests/neriaka/Bregna.pl#L28>), `items:77522 absent`, `npc_types:40012`) `grobb-1b91d6`
-- `[Items/Obtainability]` Notes 18651, 18653 and 18654 have no text in books and open blank, so nothing tells the player about the halflings, the willowisps or Zeek. Only 18652 can be read. (degrades; `items:18651`, `items:18653`, `items:18654`, `books:NNARiddleone absent`) `grobb-e3fa15`
-- `[Items/Obtainability]` The Aid Garuuk branch can't be done: its items drop only from NPCs of the Planes of Power zones 204 and 205, or not at all, and Garuuk has no script. Later era: remove it. (cosmetic; [grobb/Bregna.lua:27](<../../content/quests/grobb/Bregna.lua#L27>), `items:26632`, `items:26640`, `npc_types:202123`) `grobb-0fb2a8`
-- `[Wiki Discrepancy]` The wiki has no quest for Bregna, only the riddle items and Zeek. It gives the doll to Urako's Big Mistake. (cosmetic; `wiki:Bregna`, `wiki:Third_Riddle_for_the_Troll`, `wiki:Zeek`) `grobb-3640ed`
+- `[Script]` ~~Bregna in Neriak (40012) gives the same note, but asks for item 77522, which doesn't exist, and returns nothing. She keeps the no-drop crate.~~ **fixed** (degrades; `content/quests/neriaka/Bregna.pl:22`, `content/quests/neriaka/Bregna.pl:28`, `items:77522 absent`, `npc_types:40012`) `grobb-1b91d6`
+- `[Items/Obtainability]` ~~Notes 18651, 18653 and 18654 have no text in books and open blank, so nothing tells the player about the halflings, the willowisps or Zeek. Only 18652 can be read.~~ **fixed** (degrades; `items:18651`, `items:18653`, `items:18654`, `books:NNARiddleone absent`) `grobb-e3fa15`
+- `[Items/Obtainability]` ~~The Aid Garuuk branch can't be done: its items drop only from NPCs of the Planes of Power zones 204 and 205, or not at all, and Garuuk has no script. Later era: remove it.~~ **fixed** (cosmetic; [grobb/Bregna.lua:27](<../../content/quests/grobb/Bregna.lua#L27>), `items:26632`, `items:26640`, `npc_types:202123`) `grobb-0fb2a8`
+- `[Wiki Discrepancy]` The wiki has no quest for Bregna, only the riddle items and Zeek. It gives the doll to Urako's Big Mistake. **kept as it is**: Wiki note only: the wiki has no Bregna quest and gives the doll to Urako's Big Mistake; Bregna's potions quest also gives it, as in the P2002 scripts (cosmetic; `wiki:Bregna`, `wiki:Third_Riddle_for_the_Troll`, `wiki:Zeek`) `grobb-3640ed`
 
 **Steps to full completion**
 

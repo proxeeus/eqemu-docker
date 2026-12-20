@@ -169,10 +169,10 @@ A step of warrior pike #6 (Champion's Mancatcher), which the wiki dates to Gates
 |---|---|---|
 | Cures | [swampofnohope](swampofnohope.md) | BROKEN |
 | Curscale Armor Quest | [cabeast](cabeast.md) | COMPLETE |
-| Geozite Tool Quest | [cabeast](cabeast.md) | PARTIAL |
+| Geozite Tool Quest | [cabeast](cabeast.md) | COMPLETE |
 | Marauder Armor | [cabeast](cabeast.md) | COMPLETE |
-| Necro Spells | [cabwest](cabwest.md) | PARTIAL |
+| Necro Spells | [cabwest](cabwest.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Shaman Skull Quests | [cabeast](cabeast.md) | BROKEN |
-| Shestar's Scaled Coif Quest | [cabeast](cabeast.md) | PARTIAL |
+| Shestar's Scaled Coif Quest | [cabeast](cabeast.md) | COMPLETE |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |

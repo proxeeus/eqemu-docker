@@ -7,18 +7,18 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 363, PARTIAL 442, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 383, PARTIAL 422, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
 |---|---|---|--:|--:|--:|--:|--:|--:|---|---|
 | [airplane](manifests/airplane.json) | The Plane of Sky | Classic | 16 | 0 | 15 | 1 | 3 | 129 | done | [report](reports/airplane.md): 31 audited, COMPLETE 30, REPO_ONLY_EXTRA 1 |
 | [akanon](manifests/akanon.json) | Ak'Anon | Classic | 32 | 1 | 22 | 10 | 7 | 106 | done | [report](reports/akanon.md): 55 audited, COMPLETE 35, REPO_ONLY_EXTRA 20 |
-| [befallen](manifests/befallen.json) | Befallen | Classic | 0 | 0 | 3 | 0 | 3 | 35 | done | [report](reports/befallen.md): 3 audited, PARTIAL 1, REPO_ONLY_EXTRA 2 |
-| [beholder](manifests/beholder.json) | Gorge of King Xorbb | Classic | 1 | 0 | 0 | 1 | 3 | 4 | done | [report](reports/beholder.md): 1 audited, PARTIAL 1 |
+| [befallen](manifests/befallen.json) | Befallen | Classic | 0 | 0 | 3 | 0 | 3 | 35 | done | [report](reports/befallen.md): 3 audited, COMPLETE 1, REPO_ONLY_EXTRA 2 |
+| [beholder](manifests/beholder.json) | Gorge of King Xorbb | Classic | 1 | 0 | 0 | 1 | 3 | 4 | done | [report](reports/beholder.md): 1 audited, COMPLETE 1 |
 | [blackburrow](manifests/blackburrow.json) | Blackburrow | Classic | 0 | 0 | 1 | 0 | 7 | 22 | done | [report](reports/blackburrow.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [butcher](manifests/butcher.json) | Butcherblock Mountains | Classic | 1 | 0 | 6 | 1 | 26 | 83 | done | [report](reports/butcher.md): 7 audited, COMPLETE 1, REPO_ONLY_EXTRA 6 |
-| [cauldron](manifests/cauldron.json) | Dagnor's Cauldron | Classic | 1 | 0 | 0 | 0 | 10 | 17 | done | [report](reports/cauldron.md): 1 audited, PARTIAL 1 |
+| [cauldron](manifests/cauldron.json) | Dagnor's Cauldron | Classic | 1 | 0 | 0 | 0 | 10 | 17 | done | [report](reports/cauldron.md): 1 audited, COMPLETE 1 |
 | [cazicthule](manifests/cazicthule.json) | Accursed Temple of CazicThule | Classic | 0 | 0 | 3 | 0 | 5 | 5 | done | [report](reports/cazicthule.md): 3 audited, REPO_ONLY_EXTRA 3 |
 | [commons](manifests/commons.json) | West Commonlands | Classic | 3 | 1 | 2 | 1 | 17 | 29 | done | [report](reports/commons.md): 6 audited, PARTIAL 5, BROKEN 1 |
 | [crushbone](manifests/crushbone.json) | Crushbone | Classic | 3 | 0 | 0 | 1 | 11 | 33 | done | [report](reports/crushbone.md): 3 audited, PARTIAL 3 |
@@ -37,7 +37,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [freportn](manifests/freportn.json) | North Freeport | Classic | 12 | 0 | 19 | 2 | 12 | 66 | done | [report](reports/freportn.md): 31 audited, COMPLETE 16, PARTIAL 5, BROKEN 2, REPO_ONLY_EXTRA 8 |
 | [freportw](manifests/freportw.json) | West Freeport | Classic | 19 | 0 | 15 | 6 | 25 | 87 | done | [report](reports/freportw.md): 34 audited, COMPLETE 6, PARTIAL 9, BROKEN 5, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 13 |
 | [gfaydark](manifests/gfaydark.json) | The Greater Faydark | Classic | 23 | 1 | 14 | 7 | 19 | 80 | done | [report](reports/gfaydark.md): 38 audited, COMPLETE 9, PARTIAL 16, MISSING 1, REPO_ONLY_EXTRA 12 |
-| [grobb](manifests/grobb.json) | Grobb | Classic | 18 | 0 | 11 | 5 | 12 | 42 | done | [report](reports/grobb.md): 29 audited, COMPLETE 6, PARTIAL 9, BROKEN 2, MISSING 4, REPO_ONLY_EXTRA 8 |
+| [grobb](manifests/grobb.json) | Grobb | Classic | 18 | 0 | 11 | 5 | 12 | 42 | done | [report](reports/grobb.md): 29 audited, COMPLETE 7, PARTIAL 8, BROKEN 2, MISSING 4, REPO_ONLY_EXTRA 8 |
 | [gukbottom](manifests/gukbottom.json) | The Ruins of Old Guk | Classic | 0 | 0 | 0 | 0 | 10 | 25 | done | [report](reports/gukbottom.md): 0 audited |
 | [guktop](manifests/guktop.json) | The City of Guk | Classic | 0 | 0 | 1 | 0 | 10 | 42 | done | [report](reports/guktop.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [halas](manifests/halas.json) | Halas | Classic | 25 | 1 | 12 | 7 | 5 | 48 | done | [report](reports/halas.md): 38 audited, COMPLETE 13, PARTIAL 13, BROKEN 2, MISSING 1, REPO_ONLY_EXTRA 9 |
@@ -85,10 +85,10 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [tox](manifests/tox.json) | Toxxulia Forest | Classic | 1 | 1 | 5 | 0 | 24 | 49 | done | [report](reports/tox.md): 7 audited, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 4 |
 | [unrest](manifests/unrest.json) | The Estate of Unrest | Classic | 0 | 0 | 0 | 0 | 13 | 5 | done | [report](reports/unrest.md): 0 audited |
 | [burningwood](manifests/burningwood.json) | The Burning Wood | Kunark | 4 | 0 | 2 | 2 | 6 | 11 | done | [report](reports/burningwood.md): 6 audited, COMPLETE 1, PARTIAL 1, BROKEN 2, REPO_ONLY_EXTRA 2 |
-| [cabeast](manifests/cabeast.json) | Cabilis East | Kunark | 21 | 1 | 15 | 9 | 4 | 79 | done | [report](reports/cabeast.md): 37 audited, COMPLETE 12, PARTIAL 7, BROKEN 5, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
-| [cabwest](manifests/cabwest.json) | Cabilis West | Kunark | 7 | 1 | 7 | 1 | 4 | 37 | done | [report](reports/cabwest.md): 15 audited, COMPLETE 4, PARTIAL 4, BROKEN 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
+| [cabeast](manifests/cabeast.json) | Cabilis East | Kunark | 21 | 1 | 15 | 9 | 4 | 79 | done | [report](reports/cabeast.md): 37 audited, COMPLETE 19, BROKEN 5, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
+| [cabwest](manifests/cabwest.json) | Cabilis West | Kunark | 7 | 1 | 7 | 1 | 4 | 37 | done | [report](reports/cabwest.md): 15 audited, COMPLETE 8, BROKEN 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [charasis](manifests/charasis.json) | The Howling Stones | Kunark | 0 | 0 | 2 | 0 | 3 | 4 | done | [report](reports/charasis.md): 2 audited, REPO_ONLY_EXTRA 2 |
-| [chardok](manifests/chardok.json) | Chardok | Kunark | 4 | 0 | 1 | 3 | 4 | 91 | done | [report](reports/chardok.md): 5 audited, PARTIAL 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 1 |
+| [chardok](manifests/chardok.json) | Chardok | Kunark | 4 | 0 | 1 | 3 | 4 | 91 | done | [report](reports/chardok.md): 5 audited, COMPLETE 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 1 |
 | [citymist](manifests/citymist.json) | The City of Mist | Kunark | 0 | 0 | 0 | 0 | 9 | 11 | done | [report](reports/citymist.md): 0 audited |
 | [dalnir](manifests/dalnir.json) | The Crypt of Dalnir | Kunark | 0 | 2 | 1 | 1 | 6 | 11 | done | [report](reports/dalnir.md): 3 audited, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
 | [dreadlands](manifests/dreadlands.json) | The Dreadlands | Kunark | 2 | 1 | 2 | 1 | 7 | 6 | done | [report](reports/dreadlands.md): 5 audited, PARTIAL 3, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
@@ -112,7 +112,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [trakanon](manifests/trakanon.json) | Trakanon's Teeth | Kunark | 1 | 0 | 1 | 1 | 7 | 40 | done | [report](reports/trakanon.md): 2 audited, PARTIAL 1, REPO_ONLY_EXTRA 1 |
 | [veeshan](manifests/veeshan.json) | Veeshan's Peak | Kunark | 0 | 0 | 0 | 0 | 0 | 8 | done | [report](reports/veeshan.md): 0 audited |
 | [warslikswood](manifests/warslikswood.json) | The Warsliks Woods | Kunark | 2 | 0 | 2 | 0 | 13 | 24 | done | [report](reports/warslikswood.md): 4 audited, COMPLETE 2, REPO_ONLY_EXTRA 2 |
-| [cobaltscar](manifests/cobaltscar.json) | Cobaltscar | Velious | 7 | 0 | 0 | 0 | 9 | 13 | done | [report](reports/cobaltscar.md): 7 audited, COMPLETE 3, PARTIAL 4 |
+| [cobaltscar](manifests/cobaltscar.json) | Cobaltscar | Velious | 7 | 0 | 0 | 0 | 9 | 13 | done | [report](reports/cobaltscar.md): 7 audited, COMPLETE 7 |
 | [crystal](manifests/crystal.json) | The Crystal Caverns | Velious | 0 | 0 | 1 | 0 | 4 | 31 | done | [report](reports/crystal.md): 1 audited, BROKEN 1 |
 | [eastwastes](manifests/eastwastes.json) | Eastern Wastes | Velious | 2 | 2 | 1 | 2 | 16 | 88 | done | [report](reports/eastwastes.md): 5 audited, PARTIAL 2, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 1 |
 | [frozenshadow](manifests/frozenshadow.json) | The Tower of Frozen Shadow | Velious | 0 | 0 | 0 | 0 | 5 | 58 | done | [report](reports/frozenshadow.md): 0 audited |

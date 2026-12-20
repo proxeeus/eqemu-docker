@@ -1337,7 +1337,7 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Going Postal (Felwithe to Kelethin) | [felwithea](felwithea.md) | PARTIAL |
 | Going Postal (Kaladim to Kelethin) | [kaladima](kaladima.md) | PARTIAL |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
-| Poison Sales | [cauldron](cauldron.md) | PARTIAL |
+| Poison Sales | [cauldron](cauldron.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
 | Soil of Underfoot | [kaladimb](kaladimb.md) | PARTIAL |
 | Soil of Underfoot Quest | [kaladimb](kaladimb.md) | PARTIAL |
