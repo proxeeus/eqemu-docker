@@ -34,6 +34,15 @@ CHAIN = {85: "weapon proc buff", 201: "ranged proc buff", 289: "cast on fade", 3
          406: "cast on numhits fade"}
 # Bot spell lists of classes the 2001 client doesn't have.
 SKIP_BOT_LISTS = {3015: "Beastlord bot (no Beastlord in this client)"}
+# Later-expansion spells, left out of the audit (decided 2026-12-20). Each uses an effect or target type no spell of the
+# 2001 spdat.eff uses (tools/spdat/spdat.py fit), and none belongs to this era.
+OUT_OF_ERA_SPELLS = {
+    2049: "Bind Affinity", 2522: "Grow", 2553: "Minor Familiar", 2555: "Lesser Familiar",
+    2602: "Song of Sustenance", 2603: "Amplification", 2605: "Selo`s Accelerating Chorus",
+    2609: "Chorus of Replenishment", 2626: "Spirit of Zehkes", 2631: "Spirit of Khati Sha",
+    3681: "Aria of Innocence", 4074: "Guard of Alendar", 4159: "Sonic Blast",
+    6897: "Bristlebane's Surprise", 7189: "Wave of Fire",
+}
 
 
 def read_spdat(path):
@@ -309,7 +318,7 @@ def main():
         f["fix_sql"] = f["fix_sql"].format(twin=f["twin"]) if f.get("fix_sql") and f["twin"] else None
         f["bucket"] = bucket(f)
     os.makedirs(OUT, exist_ok=True)
-    keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell")]
+    keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era")]
     json.dump(keep, open(os.path.join(OUT, "findings.json"), "w"), indent=1, ensure_ascii=False)
     write_sql(F)
     write_report(F, client, SP)
@@ -322,6 +331,8 @@ def bucket(f):
         return "not_a_spell"
     if not f["live"]:
         return "dormant"
+    if f["spell"] in OUT_OF_ERA_SPELLS:
+        return "out_of_era"
     if f["source"] == "quest":
         return "choose"
     if f["twin"]:
@@ -439,6 +450,7 @@ def write_report(F, client, SP):
              "era_item_choose": "Era item (has a P99 wiki page): choose a client spell",
              "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
              "cosmetic": "Focus effect: the server applies it, only the item text is missing",
+             "out_of_era": "Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script)",
              "dormant": "Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60)",
              "not_a_spell": "Value is not a spell id (instrument modifiers and the like)"}
     cnt = C((f["bucket"], f["source"]) for f in F)

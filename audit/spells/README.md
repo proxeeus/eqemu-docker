@@ -15,10 +15,11 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 |---|--:|--:|--:|--:|--:|
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
-| Era content: choose a client spell or remove |  | 48 | 31 | 34 | 2 |
+| Era content: choose a client spell or remove |  | 40 | 11 | 22 | 2 |
 | Era item (has a P99 wiki page): choose a client spell | 18 |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision | 669 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 666 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
+| Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 12 |  |
 | Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5837 | 422 | 80 |  | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
@@ -47,14 +48,12 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki page of the item gives its 2001 effect.
 7. **Later-era items.** Wait for the keep/remove decision.
 
-## Quest scripts (34)
+## Quest scripts (22)
 
 | Script | Call | Spell | Via | Line |
 |---|---|---|---|---|
-| akanon/Soulbinder_Toglonoit.lua:8 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
 | butcher/#Translocator_Fithop.pl:11 | selfcast | 2279 Portal to Ocean |  | quest::selfcast(2279); |
 | erudnext/#Translocator_Eniela.pl:6 | selfcast | 2289 Portal to Erud's Crossing |  | quest::selfcast("2289"); } |
-| erudnext/Soulbinder_Altira_Mamar.lua:6 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
 | erudsxing/#Translocator_Jempar.pl:16 | selfcast | 2290 Portal to Erudin |  | quest::selfcast("2290"); } |
 | erudsxing/#Translocator_Jempar.pl:19 | selfcast | 2288 Portal to Qeynos |  | quest::selfcast("2288"); } |
 | everfrost/Magus_Delin.lua:11 | CastSpell | 4179 Teleport: Butcherblock |  | e.self:CastSpell(4179,e.other:GetID(),0,1); |
@@ -63,22 +62,12 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 | everfrost/Magus_Delin.lua:17 | CastSpell | 4178 Teleport: South Ro |  | e.self:CastSpell(4178,e.other:GetID(),0,1); |
 | everfrost/Magus_Delin.lua:23 | CastSpell | 4580 Teleport: Nedaria |  | e.self:CastSpell(4580,e.other:GetID(),0,1); |
 | everfrost/Magus_Delin.lua:9 | CastSpell | 4176 Teleport: East Commons |  | e.self:CastSpell(4176,e.other:GetID(),0,1); |
-| felwithea/Soulbinder_Elendalira.lua:8 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
-| firiona/6051.pl:4 | castspell arguments swapped | 2049 Bind Affinity |  | quest::castspell($userid,2049); } |
-| freporte/Soulbinder_Grunson.lua:7 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
-| global/a_jester_of_bristlebane.pl:82 | CastSpell | 2522 Grow |  | $npc->CastSpell(2522, $ClientID); |
-| global/a_jester_of_bristlebane.pl:89 | CastSpell | 6897 Bristlebane's Surprise |  | $npc->CastSpell(6897, $c, 10, 0); |
-| grobb/Soulbinder_Snog.lua:8 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
-| halas/Soulbinder_Jarle.lua:8 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
 | iceclad/#Translocator_Eniela.pl:4 | selfcast | 2282 Portal to Ro |  | quest::selfcast("2282"); } |
 | kaesora/A_Freed_Soul.pl:5 | selfcast | 6043 Firebomb |  | quest::selfcast(6043); |
-| neriaka/Soulbinder_Novalu.pl:4 | castspell arguments swapped | 2049 Bind Affinity |  | quest::castspell($userid,2049); } |
 | nro/#Translocator_Ionie.pl:4 | selfcast | 2284 Portal to Iceclad |  | quest::selfcast("2284"); } |
 | oot/#Translocator_Narrik.pl:3 | selfcast | 2283 Portal to Freeport |  | if ($text=~/travel to freeport/i){quest::selfcast("2283"); } |
 | oot/#Translocator_Narrik.pl:4 | selfcast | 2281 Portal to Butcher |  | if ($text=~/travel to butcherblock/i){quest::selfcast("2281"); } |
 | qeynos/#Translocator_Sedina.lua:5 | SelfCast | 2289 Portal to Erud's Crossing |  | eq.SelfCast(2289); |
-| qeynos/Soulbinder_Novalu.lua:6 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
-| rivervale/Soulbinder_Hoggle_Grubbytoe.lua:8 | CastSpell | 2049 Bind Affinity |  | e.self:CastSpell(2049,e.other:GetID(),0,1); |
 | sro/Magus_Jerira.lua:11 | CastSpell | 4180 Teleport: Everfrost |  | e.self:CastSpell(4180,e.other:GetID(),0,1); |
 | sro/Magus_Jerira.lua:13 | CastSpell | 4580 Teleport: Nedaria |  | e.self:CastSpell(4580,e.other:GetID(),0,1); |
 | sro/Magus_Jerira.lua:15 | CastSpell | 4177 Teleport: North Ro |  | e.self:CastSpell(4177,e.other:GetID(),0,1); |
@@ -93,7 +82,7 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 | 23 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
 | 25 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
 
-## NPC spell lists and procs: choose (48)
+## NPC spell lists and procs: choose (40)
 
 No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.
 
@@ -104,7 +93,6 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 1002 Wraith_of_a_Shissar | attack proc | 2903 Breath of the Shissar |  | fearplane | 72001 Wraith_of_a_Shissar | none |
 | 1003 #Guardian_of_the_Seal | attack proc | 4188 Earthen Shrapnel |  | hole | 39115 #Guardian_of_the_Seal | none |
 | 104 An Emerald Watcher | cast, type 1, levels 0-255 | 2582 Desist |  | templeveeshan | 124110 an_emerald_watcher | 1439 Fury of Air (distance 0.0) |
-| 11 Default Bard List | cast, type 2, levels 58-61 | 2609 Chorus of Replenishment |  | freportn, gfaydark, kerraridge, qeynos, velketor | 1123 Joffrey_Clay, 8032 Nashia_Lanseb, 8066 Marus_Kemson, 8067 Sten_Harnak, 8068 Caskin_Marsheart, 54070 Sarialiyn_Tranq | none |
 | 12 Default Beastlord List | cast, type 1, levels 15-57 | 2068 Blast of Frost |  | grobb, halas, neriaka, oggok, westwastes | 29011 Hoyce_MacTaegan, 40011 Gargh, 49047 Grapok, 52076 Gargh, 120028 Rontar_O`Karn | none |
 | 12 Default Beastlord List | cast, type 256, levels 44-64 | 3689 Malaria |  | grobb, halas, kerraridge, neriaka, oggok, westwastes | 29011 Hoyce_MacTaegan, 40011 Gargh, 49047 Grapok, 52070 Gardunk, 74266 Animist_Poren, 74365 Elder_Animist_Sahdi, 120028  | 96 Counteract Disease (distance 0.25) |
 | 145 Dozekar the Cursed | cast, type 128, levels 1-255 | 2080 Call of the Zero |  | templeveeshan | 124037 #Dozekar_the_Cursed | 1771 Call of the Hero (distance 0.0) |
@@ -112,8 +100,6 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 147 Sontalak | cast, type 2, levels 0-255 | 2830 Annul Self |  | westwastes | 120005 Sontalak | none |
 | 149 Lady Nevederia | cast, type 4, levels 0-255 | 2080 Call of the Zero |  | templeveeshan | 124076 #Lady_Nevederia | 1771 Call of the Hero (distance 0.0) |
 | 152 Lord Vyemm | cast, type 4, levels 1-255 | 2080 Call of the Zero |  | templeveeshan | 124017 Lord_Vyemm | 1771 Call of the Hero (distance 0.0) |
-| 214 Default  Pet  Wizard List | cast, type 32, levels 29-48 | 2553 Minor Familiar |  | beholder, droga, frontiermtns, frozenshadow, kael, nurga, runnyeye | 11086 #Battlewizard_Unak, 16034 #King_Xorbb, 81174 ###The_Magic_Adept, 81313 ###The_Flame_Adept, 81314 ###The_Flame_Mast | none |
-| 214 Default  Pet  Wizard List | cast, type 32, levels 49-53 | 2555 Lesser Familiar |  | citymist, kael, lakeofillomen | 85220 #Fullic_D`Vinn, 90164 #Tzirathk, 113208 #Senior_Guard_Grelden, 113354 #Senior_Guard_Redbones, 113372 #Stormcaller_ | none |
 | 215 Default  Pet  Necromancer List | cast, type 1, levels 55-255 | 2015 Conglaciation of Bone |  | hateplane, necropolis, qcat | 45064 Bruax_Grengar, 45065 Nulima_Opalis, 45066 Kurne_Rextula, 45090 Lyris_Moonbane, 76051 #Ashenbone_Broodmaster, 12314 | 2005 Natures Holy Wrath (distance 3.0) |
 | 215 Default  Pet  Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | charasis, nektulos, southkarana | 14145 #Zrithsadioun, 25099 Venenzi_Oberzendi, 105180 #The_Crypt_Keeper | none |
 | 215 Default  Pet  Necromancer List | cast, type 1, levels 54-255 | 3572 Torbas' Venom Blast |  | hateplane, necropolis, qcat | 45064 Bruax_Grengar, 45065 Nulima_Opalis, 45066 Kurne_Rextula, 45090 Lyris_Moonbane, 76051 #Ashenbone_Broodmaster, 12314 | none |
@@ -122,8 +108,6 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 219 Default  Pet  Druid List | cast, type 1, levels 60-64 | 2877 Moonfire |  | airplane, jaggedpine | 71013 The_Spiroc_Guardian, 181086 #Cheyloh_Greenwood, 181177 #Cheyloh_Greenwood, 181215 #Nolan_Greenwood | none |
 | 220 Default  Pet  Paladin List | cast, type 2, levels 44-58 | 3683 Ethereal Cleansing |  | firiona, velketor | 84161 #Realla_Segoan, 112048 #Jelek_Icepaw, 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | 1283 Celestial Cleansing (distance 0.0) |
 | 220 Default  Pet  Paladin List | cast, type 2, levels 52-56 | 3684 Light of Life |  | velketor | 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | none |
-| 224 Default  Pet  Beastlord List | cast, type 32, levels 56-67 | 2626 Spirit of Zehkes |  | cabeast, oggok | 49052 #Bordag, 106084 #Prime_Patriarch_Vuzx | none |
-| 224 Default  Pet  Beastlord List | cast, type 32, levels 60-61 | 2631 Spirit of Khati Sha |  | cabeast, oggok | 49052 #Bordag, 106084 #Prime_Patriarch_Vuzx | none |
 | 224 Default  Pet  Beastlord List | cast, type 256, levels 44-64 | 3689 Malaria |  | cabeast, oggok | 49052 #Bordag, 106084 #Prime_Patriarch_Vuzx | 96 Counteract Disease (distance 0.25) |
 | 3 Default Necromancer List | cast, type 1, levels 55-255 | 2015 Conglaciation of Bone |  | akanon, cabeast, cabwest, feerrott, freporte, hateplane, hole, lakerathe, mischiefplane, necropolis, neriakc, oggok, pai | 10091 Thuzin_Kaver, 10092 Mheno_Raveus, 10093 Xelha_Nevagon, 10094 Opal_Darkbriar, 10123 Miocaei_Herlsas, 10124 Marv_Ori | 2005 Natures Holy Wrath (distance 3.0) |
 | 3 Default Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | cabwest, charasis, chardok, hateplane, highpass, hole, necropolis, overthere, rathemtn, sebilis, southkarana, trakanon | 5039 Vranol_Blackguard, 14121 Sir_Nandruar, 39149 Niltoth_the_Unholy, 39150 Initiate_Sirlis, 39162 Irslak_the_Wretched,  | none |
@@ -131,10 +115,8 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 3041 a_glare_lord | attack proc | 2098 Nulling Void |  | fearplane | 72020 a_glare_lord, 72024 a_glare_lord, 72026 a_glare_lord, 72027 a_glare_lord, 72076 a_glare_lord | 839 Lightning Breath (distance 0.0) |
 | 3066 a_sarnak_caedosaur | attack proc | 2130 Horrific Force |  | chardok | 103219 a_sarnak_caedosaur | none |
 | 4 Default Magician List | cast, type 1, levels 60-63 | 1394 Maelstrom of Electricity |  | airplane, akanon, cauldron, erudnint, felwitheb, firiona, freporte, freportw, necropolis, neriakb, skyfire, sleeper | 9076 Dooly_Jonkers, 9077 Tara_Neklene, 9078 Lorme_Tredore, 9111 Respin_Yawg, 10121 Heneva_Jexsped, 23037 Markus_Jaevins, | none |
-| 65 Lord Feshlak | cast, type 1, levels 1-255 | 7189 Wave of Fire |  | templeveeshan | 124008 #Lord_Feshlak | none |
 | 725 #Ancient_Megalodon | attack proc | 6496 Tugging Whirlpool |  | lakerathe | 51152 #Ancient_Megalodon | none |
 | 725 #Ancient_Megalodon | cast, type 1, levels 1-255 | 6496 Tugging Whirlpool |  | lakerathe | 51152 #Ancient_Megalodon | none |
-| 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4159 Sonic Blast |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4707 Cauldron Lance |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4708 Tempest |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4709 Slumber |  | cauldron | 70000 Praklion_of_the_Cauldron | 724 Kelin`s Lucid Lullaby (distance 0.33) |
@@ -146,30 +128,13 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 89 Mistress of the Darkwater | cast, type 256, levels 0-255 | 3784 Drowning Panic |  | sirens | 125045 #Mistress_of_the_Darkwater | none |
 | 91 The Chilling Terror | cast, type 1, levels 0-255 | 3590 Ethereal Stun |  | permafrost | 73092 The_Chilling_Terror | none |
 | 93 A Mature Chromadrac | cast, type 1, levels 0-255 | 2252 Incinerating Spirit |  | skyfire | 91004 a_chromadrac, 91010 a_mature_chromadrac, 91012 Faerie_of_Dismay, 91015 a_chromadrac, 91016 a_mature_chromadrac, 91 | 25 Pillage Enchantment (distance 0.0) |
-| 996 a_forsaken_revenant_female | cast, type 8, levels 1-255 | 4074 Guard of Alendar |  | hateplane | 76004 a_forsaken_revenant | none |
 
-## Bot spell lists: choose (31)
+## Bot spell lists: choose (11)
 
 Bots cast these at level 60 or below, unseen by the players next to them.
 
 | List | Entry | Kind | Spell | Candidate (hint, check it) |
 |---|---|---|---|---|
-| 3008 Bard Bot | 2179 | type 524288, levels 15-127 | 2602 Song of Sustenance | none |
-| 3008 Bard Bot | 2311 | type 524288, levels 15-127 | 2602 Song of Sustenance | none |
-| 3008 Bard Bot | 2443 | type 524288, levels 15-127 | 2602 Song of Sustenance | none |
-| 3008 Bard Bot | 2575 | type 524288, levels 15-127 | 2602 Song of Sustenance | none |
-| 3008 Bard Bot | 2176 | type 524288, levels 30-127 | 2603 Amplification | none |
-| 3008 Bard Bot | 2308 | type 524288, levels 30-127 | 2603 Amplification | none |
-| 3008 Bard Bot | 2440 | type 524288, levels 30-127 | 2603 Amplification | none |
-| 3008 Bard Bot | 2572 | type 524288, levels 30-127 | 2603 Amplification | none |
-| 3008 Bard Bot | 2178 | type 524288, levels 49-127 | 2605 Selo`s Accelerating Chorus | none |
-| 3008 Bard Bot | 2310 | type 524288, levels 49-127 | 2605 Selo`s Accelerating Chorus | none |
-| 3008 Bard Bot | 2442 | type 524288, levels 49-127 | 2605 Selo`s Accelerating Chorus | none |
-| 3008 Bard Bot | 2574 | type 524288, levels 49-127 | 2605 Selo`s Accelerating Chorus | none |
-| 3008 Bard Bot | 2092 | type 32768, levels 52-127 | 3681 Aria of Innocence | none |
-| 3008 Bard Bot | 2224 | type 32768, levels 52-127 | 3681 Aria of Innocence | none |
-| 3008 Bard Bot | 2356 | type 32768, levels 52-127 | 3681 Aria of Innocence | none |
-| 3008 Bard Bot | 2488 | type 32768, levels 52-127 | 3681 Aria of Innocence | none |
 | 3008 Bard Bot | 2089 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 3008 Bard Bot | 2221 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 3008 Bard Bot | 2353 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
@@ -179,10 +144,6 @@ Bots cast these at level 60 or below, unseen by the players next to them.
 | 3008 Bard Bot | 2345 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 | 3008 Bard Bot | 2477 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 | 3011 Necromancer Bot | 218 | type 64, levels 60-60 | 1393 Gangrenous Touch of Zum`uul | none |
-| 711 bot list 711 | 2707 | type 524288, levels 15-127 | 2602 Song of Sustenance | none |
-| 711 bot list 711 | 2704 | type 524288, levels 30-127 | 2603 Amplification | none |
-| 711 bot list 711 | 2706 | type 524288, levels 49-127 | 2605 Selo`s Accelerating Chorus | none |
-| 711 bot list 711 | 2620 | type 32768, levels 52-127 | 3681 Aria of Innocence | none |
 | 711 bot list 711 | 2617 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 711 bot list 711 | 2609 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 
@@ -217,14 +178,14 @@ The wiki item page shows the 2001 effect; use it to pick the replacement.
 |---|---|---|---|---|
 | npc_spells | 254 ZonersLevitate | 2787 | cast, type 8, levels 1-255 | 769 Levitate Test |
 
-## Later-era items that can be obtained (669)
+## Later-era items that can be obtained (666)
 
 Items without a P99 wiki page whose spell the client lacks. They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 107 | 184 | 54 | 10 | 1 |
-| click | 1 | 0 | 279 | 40 | 0 |
+| scroll | 107 | 184 | 54 | 8 | 1 |
+| click | 1 | 0 | 278 | 40 | 0 |
 | proc | 1 | 0 | 35 | 38 | 0 |
 | worn | 0 | 0 | 19 | 1 | 0 |
 | bard | 0 | 0 | 0 | 0 | 0 |

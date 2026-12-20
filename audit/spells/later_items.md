@@ -103,7 +103,6 @@
 | 16711 Stanos' Wicked Leggings | click | 3661 Summon Scoriae Venom | tradeskill |
 | 16755 Jaylia's Legplates of the Valiant | click | 3424 Pious Might | tradeskill |
 | 16761 Greaves of Emblazoned Souls | click | 2580 Cloak of the Akheva | tradeskill |
-| 16769 Composers Greaves | click | 2605 Selo`s Accelerating Chorus | tradeskill |
 | 16775 Planestriders Greaves | click | 3192 Earthen Roots | tradeskill |
 | 16783 Leggings of the Khati Sha | click | 2628 Sha's Ferocity | tradeskill |
 | 16797 Ultor's Greaves of Faith | click | 3477 Mark of the Righteous | tradeskill |
@@ -414,7 +413,6 @@
 | 7649 Spell: Mind Wrack | scroll | 2549 Mind Wrack | tradeskill |
 | 7650 Spell: Zevfeer's Theft of Vitae | scroll | 2550 Zevfeer's Theft of Vitae | tradeskill |
 | 7651 Spell: O`Keil's Embers | scroll | 2551 O'Keils Embers | merchant |
-| 7655 Spell: Lesser Familiar | scroll | 2555 Lesser Familiar | quest script |
 | 7656 Spell: Firetree's Familiar Augment | scroll | 2556 Firetree's Familiar Augment | tradeskill |
 | 7658 Spell: Decession | scroll | 2558 Decession | tradeskill |
 | 7659 Spell: Spell Shield | scroll | 2559 Spellshield | tradeskill |
@@ -578,7 +576,6 @@
 | 28556 Spell: Supernal Remedy | scroll | 3465 Supernal Remedy | merchant |
 | 28720 Spell: Blast of Frost | scroll | 2068 Blast of Frost | loot, merchant |
 | 29364 Spell: Rod of Mystical Transvergance | scroll | 3188 Rod of Mystical Transvergance | merchant |
-| 59001 Song: Aria of Innocence | scroll | 3681 Aria of Innocence | quest script |
 | 59005 Spell: Comatose | scroll | 3685 Comatose | merchant |
 | 59006 Spell: Blood of Pain | scroll | 3686 Blood of Pain | quest script |
 | 59008 Spell: Icewind | scroll | 3688 Icewind | quest script |
