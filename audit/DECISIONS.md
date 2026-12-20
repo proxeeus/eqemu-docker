@@ -42,7 +42,7 @@ The entries behind it:
 - [ ] jaggedpine: Whether to remove the jaggedpine scripts together with the steps in other zones that only serve them: qrg Lerian and Jhaya Wyndrunner and Gurrin Nitestorm, felwitheb Elishia Leafrunner, the Lord Mrallon step in qeynos, and the Beastlord scripts in cazicthule, oot, overthere and westwastes. *Zone dropped from the audit on 2026-12-20: the 2001 client has no files for it. Its scripts are still in content/quests.*
 - [ ] [kael](reports/kael.md): Decide whether to remove the Beastlord armor NPC Nerik_Wolfsoul (113146): he works, but Beastlords came after this client.
 - [ ] [kaesora](reports/kaesora.md): The Tome Raider's reward is only used for necromancer skullcap rank 8, which the wiki calls not classic: decide whether to build it.
-- [ ] [lakeofillomen](reports/lakeofillomen.md): Remove or keep the later-era NPCs that can't finish their quests (Crix, Doovix, Pagik, Keras, Axefall, Syrik); Doovix gives a strong bracelet for any junk item right now.
+- [ ] [lakeofillomen](reports/lakeofillomen.md): Remove or keep the later-era NPCs that can't finish their quests (Crix, Doovix, Pagik, Keras, Axefall, Syrik); Doovix gives a strong bracelet for any junk item right now. *Lingering Axefall no longer spawns (2026-12-20, spell audit); the others are still open.*
 - [x] [lakerathe](reports/lakerathe.md): Remove the later-era Ancient Megalodon (level 70, kill on sight, spawn2 223345) that is always up in Lake Rathetear? *Done 2026-12-20: spawn2 223345 disabled (spell audit, group 4).*
 - [ ] [lakerathe](reports/lakerathe.md): Remove the later-era Froglok NPC Guja Master Therik (spawn2 11728) and the epic 1.5 scripts of Egonis and Kimm McShannel?
 - [ ] [nektulos](reports/nektulos.md): Glob (trolls, Bat Blood for Neriak faction) works, but his story is from the later era when the Frogloks had taken Grobb: keep or remove him?
@@ -67,7 +67,7 @@ The entries behind it:
 - [ ] [skyshrine](reports/skyshrine.md): Ralgyn's Promise: keep the Kardakor and Taskmaster step as required, or drop it because the wiki calls it post-Velious?
 - [ ] [skyshrine](reports/skyshrine.md): Should Ancient Dragon Tome be repaired or left out, since the wiki marks it "not classic" without a date?
 - [ ] soldungc: Delete the whole content/quests/soldungc folder? It is for a later-era zone with no spawns here that the 2001 client has no files for. *Zone dropped from the audit on 2026-12-20; the folder is still there.*
-- [ ] [sro](reports/sro.md): Decide whether to remove the later-era adventure camp NPCs in South Ro (Saeko, Dahdd, Dible, Farwein, Magus Jerira); Jerira sends any player to Nedaria, a zone this client has no files for. *Magus Jerira no longer spawns (2026-12-20, spawn2 10829 disabled); the others are still open.*
+- [ ] [sro](reports/sro.md): Decide whether to remove the later-era adventure camp NPCs in South Ro (Saeko, Dahdd, Dible, Farwein, Magus Jerira); Jerira sends any player to Nedaria, a zone this client has no files for. *Magus Jerira no longer spawns (2026-12-20, spawn2 10829 disabled); Dible Hedledrap neither (spawn2 10818); the others are still open.*
 - [ ] [thurgadina](reports/thurgadina.md): Remove Pearce Icefang's Beastlord-only armor script or leave it: the class does not exist in this client, yet other classes can still hand in their leather there.
 - [ ] [thurgadinb](reports/thurgadinb.md): Decide whether to remove the Luclin-era eighth shawl steps (the Dain, Krystorf, Solstrin); Krystorf's step also lets anyone with the seventh shawl respawn the Dain at will, with full loot.
 

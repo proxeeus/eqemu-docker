@@ -329,17 +329,26 @@ def main():
         for root, _, files in os.walk(zd):
             for fn_ in files:
                 if fn_.endswith((".pl", ".lua")):
-                    for m in QSPAWN.finditer(open(os.path.join(root, fn_), errors="replace").read()):
-                        qspawn[int(m.group(1))].add(zone)
+                    mark = "#" if fn_.endswith(".pl") else "--"   # a commented-out spawn spawns nothing
+                    for line in open(os.path.join(root, fn_), errors="replace"):
+                        for m in QSPAWN.finditer(line.split(mark)[0]):
+                            qspawn[int(m.group(1))].add(zone)
     where = collections.defaultdict(set)
     for n, zs in list(zones.items()) + list(qspawn.items()):
         where[n] |= zs
     spawned = {(z, norm(npcs[n]["name"])) for n, zs in where.items() if n in npcs for z in zs}
     spawned |= {(z, str(n)) for n, zs in where.items() for z in zs}
 
+    spawned_anywhere = {n for _, n in spawned}
+    npc_names = {norm(r["name"]) for r in npcs.values()}
+
     def script_live(rel):
         parts = rel.split(os.sep)
-        if len(parts) != 2 or parts[0] in ("global", "plugins", "lua_modules"):
+        if len(parts) == 2 and parts[0] == "global":
+            # global/<npc name>.pl runs for that NPC in any zone: live only if it spawns somewhere in the era.
+            base = norm(os.path.splitext(parts[1])[0])
+            return base not in npc_names or base in spawned_anywhere
+        if len(parts) != 2 or parts[0] in ("plugins", "lua_modules"):
             return True
         zone, base = parts[0], os.path.splitext(parts[1])[0]
         if base.lower().startswith("player"):
