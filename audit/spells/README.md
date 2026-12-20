@@ -14,8 +14,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 
 | What to do | item | npc_spells | bot_spells | quest | trap |
 |---|--:|--:|--:|--:|--:|
-| Repoint to the same-name client spell (`repoint.sql`) | 1 |  |  |  |  |
-| Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) | 1 |  |  |  |  |
+| Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
+| Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
 | Era content: choose a client spell or remove |  | 38 | 10 | 22 | 2 |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
@@ -51,22 +51,6 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
-
-## Repoint: the client has the same spell under its original id (1)
-
-Mostly classic weapons whose proc was moved to a later copy (68xx) of the same spell. `repoint.sql` has one statement each.
-
-| Source | Ref | Spell | Client twin | Via |
-|---|---|---|---|---|
-| item proc | 24613 Veldrak's Shortblade | 6839 Static Strike | 2 Static Strike |  |
-
-## Era repoint: P2002 and the P99 wiki agree on a spell the client has (1)
-
-P2002 is a 2002-era database and the wiki shows P99's server, so neither alone is the truth; only their agreement is proposed here. Where they disagree, the era item below shows both. `era_repoint.sql` has one statement each.
-
-| Item | Effect | Spell | Era spell | Source |
-|---|---|---|---|---|
-| 10821 Veridix's Shortsword | proc | 6839 Static Strike | 22 Force Shock | P2002 and P99 wiki |
 
 ## Quest scripts (22)
 
