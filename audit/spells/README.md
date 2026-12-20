@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 30 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2106 Gift of A'err, 2575 Abduction of Strength, 2881 Everlasting Breath).
-- 1813 records are filled: ids 2 to 2881, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 35 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2098 Nulling Void, 2106 Gift of A'err, 2130 Horrific Force, 2575 Abduction of Strength, 2582 Desist, 2830 Annul Self, 2881 Everlasting Breath, 2903 Breath of the Shissar).
+- 1818 records are filled: ids 2 to 2903, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -17,12 +17,12 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
-| Era content: choose a client spell or remove |  | 30 |  |  | 2 |
+| Era content: choose a client spell or remove |  |  |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision | 650 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 649 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
-| Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 10 |  |
-| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 408 | 80 | 23 | 9 |
+| Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 7 | 20 | 10 |  |
+| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 412 | 80 | 23 | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -52,63 +52,19 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
 
-## Traps (2)
-
-| Trap | Zone | Spell | Candidate (hint, check it) |
-|---|---|---|---|
-| 23 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
-| 25 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
-
-## NPC spell lists and procs: choose (30)
-
-No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.
-
-| List | Kind | Spell | Via | Where | NPCs | Candidate (hint, check it) |
-|---|---|---|---|---|---|---|
-| 1002 Wraith_of_a_Shissar | attack proc | 2903 Breath of the Shissar |  | fearplane | 72001 Wraith_of_a_Shissar | none |
-| 1003 #Guardian_of_the_Seal | attack proc | 4188 Earthen Shrapnel |  | hole | 39115 #Guardian_of_the_Seal | none |
-| 104 An Emerald Watcher | cast, type 1, levels 0-255 | 2582 Desist |  | templeveeshan | 124110 an_emerald_watcher | 1439 Fury of Air (distance 0.0) |
-| 12 Default Beastlord List | cast, type 1, levels 15-57 | 2068 Blast of Frost |  | grobb, halas, neriaka, oggok, westwastes | 29011 Hoyce_MacTaegan, 40011 Gargh, 49047 Grapok, 52076 Gargh, 120028 Rontar_O`Karn | none |
-| 12 Default Beastlord List | cast, type 256, levels 44-64 | 3689 Malaria |  | grobb, halas, kerraridge, neriaka, oggok, westwastes | 29011 Hoyce_MacTaegan, 40011 Gargh, 49047 Grapok, 52070 Gardunk, 74266 Animist_Poren, 74365 Elder_Animist_Sahdi, 120028  | 96 Counteract Disease (distance 0.25) |
-| 147 Sontalak | cast, type 2, levels 0-255 | 2830 Annul Self |  | westwastes | 120005 Sontalak | none |
-| 215 Default  Pet  Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | charasis, nektulos, southkarana | 14145 #Zrithsadioun, 25099 Venenzi_Oberzendi, 105180 #The_Crypt_Keeper | none |
-| 215 Default  Pet  Necromancer List | cast, type 1, levels 54-255 | 3572 Torbas' Venom Blast |  | hateplane, necropolis, qcat | 45064 Bruax_Grengar, 45065 Nulima_Opalis, 45066 Kurne_Rextula, 45090 Lyris_Moonbane, 76051 #Ashenbone_Broodmaster, 12314 | none |
-| 216 Default  Pet  Magician List | cast, type 1, levels 60-63 | 1394 Maelstrom of Electricity |  | playerbots: classes 13 |  | none |
-| 219 Default  Pet  Druid List | cast, type 2, levels 60-255 | 2520 Nature's Recovery |  | airplane, growthplane, jaggedpine | 71013 The_Spiroc_Guardian, 127001 #_Tunare, 181086 #Cheyloh_Greenwood, 181177 #Cheyloh_Greenwood, 181215 #Nolan_Greenwoo | none |
-| 219 Default  Pet  Druid List | cast, type 1, levels 60-64 | 2877 Moonfire |  | airplane, jaggedpine | 71013 The_Spiroc_Guardian, 181086 #Cheyloh_Greenwood, 181177 #Cheyloh_Greenwood, 181215 #Nolan_Greenwood | none |
-| 220 Default  Pet  Paladin List | cast, type 2, levels 44-58 | 3683 Ethereal Cleansing |  | firiona, velketor | 84161 #Realla_Segoan, 112048 #Jelek_Icepaw, 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | 1283 Celestial Cleansing (distance 0.0) |
-| 220 Default  Pet  Paladin List | cast, type 2, levels 52-56 | 3684 Light of Life |  | velketor | 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | none |
-| 224 Default  Pet  Beastlord List | cast, type 256, levels 44-64 | 3689 Malaria |  | cabeast, oggok | 49052 #Bordag, 106084 #Prime_Patriarch_Vuzx | 96 Counteract Disease (distance 0.25) |
-| 3 Default Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | cabwest, charasis, chardok, hateplane, highpass, hole, necropolis, overthere, rathemtn, sebilis, southkarana, trakanon | 5039 Vranol_Blackguard, 14121 Sir_Nandruar, 39149 Niltoth_the_Unholy, 39150 Initiate_Sirlis, 39162 Irslak_the_Wretched,  | none |
-| 3 Default Necromancer List | cast, type 1, levels 54-255 | 3572 Torbas' Venom Blast |  | akanon, cabeast, cabwest, feerrott, freporte, hateplane, hole, lakerathe, mischiefplane, necropolis, neriakc, oggok, pai | 10091 Thuzin_Kaver, 10092 Mheno_Raveus, 10093 Xelha_Nevagon, 10094 Opal_Darkbriar, 10123 Miocaei_Herlsas, 10124 Marv_Ori | none |
-| 3041 a_glare_lord | attack proc | 2098 Nulling Void |  | fearplane | 72020 a_glare_lord, 72024 a_glare_lord, 72026 a_glare_lord, 72027 a_glare_lord, 72076 a_glare_lord | 839 Lightning Breath (distance 0.0) |
-| 3066 a_sarnak_caedosaur | attack proc | 2130 Horrific Force |  | chardok | 103219 a_sarnak_caedosaur | none |
-| 4 Default Magician List | cast, type 1, levels 60-63 | 1394 Maelstrom of Electricity |  | airplane, akanon, cauldron, erudnint, felwitheb, firiona, freporte, freportw, necropolis, neriakb, skyfire, sleeper | 9076 Dooly_Jonkers, 9077 Tara_Neklene, 9078 Lorme_Tredore, 9111 Respin_Yawg, 10121 Heneva_Jexsped, 23037 Markus_Jaevins, | none |
-| 725 #Ancient_Megalodon | attack proc | 6496 Tugging Whirlpool |  | lakerathe | 51152 #Ancient_Megalodon | none |
-| 725 #Ancient_Megalodon | cast, type 1, levels 1-255 | 6496 Tugging Whirlpool |  | lakerathe | 51152 #Ancient_Megalodon | none |
-| 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4707 Cauldron Lance |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
-| 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4708 Tempest |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
-| 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4709 Slumber |  | cauldron | 70000 Praklion_of_the_Cauldron | 724 Kelin`s Lucid Lullaby (distance 0.33) |
-| 8 Default Paladin List | cast, type 1, levels 9-14 | 2581 Cease |  | freportw, lavastorm, qeynos2, rathemtn, steamfont, timorous | 2035 Grennet_Stormhand, 9118 Raenna_Griff, 27050 Sir_Lindeal, 50099 Nancine, 56098 Donlix_Bonkle, 96018 Dolgin_Codslayer | 1392 Lightning_Call (distance 0.0) |
-| 8 Default Paladin List | cast, type 1, levels 15-29 | 2582 Desist |  | erudnext, erudnint, firiona, freporte, freportn, oot, qey2hh1, rathemtn | 8001 Groflah_Steadirt, 8071 Sir_Mollin, 8080 Sir_Fosco, 10204 Groflah_Steadirt, 12081 Ryshon_Hunsti, 23022 Warden_Lius,  | 1439 Fury of Air (distance 0.0) |
-| 88 Queen Nhyalia | cast, type 1, levels 0-255 | 2262 Annulling Spirit |  | jaggedpine | 181120 #Queen_Nhyalia | none |
-| 89 Mistress of the Darkwater | cast, type 256, levels 0-255 | 3784 Drowning Panic |  | sirens | 125045 #Mistress_of_the_Darkwater | none |
-| 91 The Chilling Terror | cast, type 1, levels 0-255 | 3590 Ethereal Stun |  | permafrost | 73092 The_Chilling_Terror | none |
-| 93 A Mature Chromadrac | cast, type 1, levels 0-255 | 2252 Incinerating Spirit |  | skyfire | 91004 a_chromadrac, 91010 a_mature_chromadrac, 91012 Faerie_of_Dismay, 91015 a_chromadrac, 91016 a_mature_chromadrac, 91 | 25 Pillage Enchantment (distance 0.0) |
-
 ## List entries to delete (1)
 
 | Source | List | Entry | Kind | Spell |
 |---|---|---|---|---|
 | npc_spells | 254 ZonersLevitate | 2787 | cast, type 8, levels 1-255 | 769 Levitate Test |
 
-## Later-era items that can be obtained (650)
+## Later-era items that can be obtained (649)
 
 Items whose spell the client lacks and that the P99 wiki doesn't tag with an era: no page, a page tagged Non-P99 Content, or a page without an era tag (for a scroll, the same goes for its spell's page). They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 95 | 171 | 50 | 8 | 1 |
+| scroll | 95 | 170 | 50 | 8 | 1 |
 | click | 0 | 0 | 279 | 41 | 0 |
 | proc | 1 | 0 | 35 | 39 | 0 |
 | worn | 0 | 0 | 19 | 1 | 0 |
