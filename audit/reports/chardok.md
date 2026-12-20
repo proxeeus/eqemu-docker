@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 0 | 1 | 0 | 0 | 3 | 1 |
+| 5 | 1 | 0 | 0 | 0 | 3 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Di'Zok Signet of Service Quest | WIKI_ONLY_UNVERIFIED | HIGH | Later era (Chardok revamp). The skin and salt hand-ins work, but Telcha can never give the Signet, whatever the player's faction. |
-| Niblek's Gems | PARTIAL | HIGH | The quest works from start to finish, but Niblek keeps anything else he is given, gems included. |
+| Niblek's Gems | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest works from start to finish, but Niblek keeps anything else he is given, gems included. |
 | Regal Band of Bathezid Quest | WIKI_ONLY_UNVERIFIED | HIGH | Later era (Chardok revamp). It can't be finished: the Signet is never given, the goblin traitor has no quest script in Droga, and three more steps are broken. |
 | Spirit Wracked Cord Quest | WIKI_ONLY_UNVERIFIED | HIGH | Later era (Chardok revamp). It can't be finished: the Regal Band can't be obtained, and ally with the Queen's faction is out of reach. |
 | Tani Cogswin (chardok) | REPO_ONLY_EXTRA | HIGH | Later era: the Chardok step of Pellillo Cogswin's 'Page 38' quest. It can't run, since Tani never spawns and the client can't see any of its items. Remove it. |
@@ -66,9 +66,9 @@ Later era (Chardok revamp). The skin and salt hand-ins work, but Telcha can neve
 
 ### Niblek's Gems
 
-**Niblek's Gems** | **PARTIAL** | **HIGH** | Kunark
+**Niblek's Gems** | **COMPLETE** | **HIGH** | Kunark
 
-The quest works from start to finish, but Niblek keeps anything else he is given, gems included.
+(Repaired; at the audit PARTIAL:) The quest works from start to finish, but Niblek keeps anything else he is given, gems included.
 
 `wiki:Niblek's_Gems`
 
@@ -82,7 +82,7 @@ The quest works from start to finish, but Niblek keeps anything else he is given
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM returns nothing. One gem handed in alone, two of the same gem, or any wrong item is lost. (degrades; [chardok/Niblek.pl:15](<../../content/quests/chardok/Niblek.pl#L15>), `items:10036`, `items:10035`) `chardok-505ddb`
+- `[Script]` ~~EVENT_ITEM returns nothing. One gem handed in alone, two of the same gem, or any wrong item is lost.~~ **fixed** (degrades; [chardok/Niblek.pl:15](<../../content/quests/chardok/Niblek.pl#L15>), `items:10036`, `items:10035`) `chardok-505ddb`
 
 **Steps to full completion**
 

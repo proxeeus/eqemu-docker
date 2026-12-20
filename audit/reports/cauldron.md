@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Poison Sales | PARTIAL | HIGH | The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost. |
+| Poison Sales | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost. |
 
 ## Quests
 
 ### Poison Sales
 
-**Poison Sales** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark
+**Poison Sales** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark
 
-The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost.
+(Repaired; at the audit PARTIAL:) The hand-in works but gives the wrong poison and no experience, and coin other than exactly 30 gold pieces is lost.
 
 `wiki:Poison_Sales`
 
@@ -35,10 +35,10 @@ The hand-in works but gives the wrong poison and no experience, and coin other t
 
 **Missing / broken**
 
-- `[Script]` Wrong reward: the script gives Regalis Poison (14032). The wiki and Conium's own words name Giant Wasp Venom, which is 14024. (degrades; [cauldron/Conium_Darkblade.pl:25](<../../content/quests/cauldron/Conium_Darkblade.pl#L25>), [cauldron/Conium_Darkblade.pl:10](<../../content/quests/cauldron/Conium_Darkblade.pl#L10>), `items:14024`, `items:14032`, `wiki:Poison_Sales`) `cauldron-bbac2e`
-- `[Script]` Coin is lost unless it is exactly 30 gold pieces. 3 platinum, or 2 platinum and 10 gold, is worth the same, but the player gets only the sacs back. (degrades; [cauldron/Conium_Darkblade.pl:22](<../../content/quests/cauldron/Conium_Darkblade.pl#L22>), [cauldron/Conium_Darkblade.pl:32](<../../content/quests/cauldron/Conium_Darkblade.pl#L32>)) `cauldron-a832e6`
-- `[Script]` The hand-in gives no experience; the wiki says the player gains some. (degrades; [cauldron/Conium_Darkblade.pl:25](<../../content/quests/cauldron/Conium_Darkblade.pl#L25>), `wiki:Poison_Sales`) `cauldron-82456a`
-- `[Wiki Discrepancy]` The wiki lists the quest for Rogues from level 8. The script checks neither, and the poison is usable by all classes. (cosmetic; [cauldron/Conium_Darkblade.pl:22](<../../content/quests/cauldron/Conium_Darkblade.pl#L22>), `items:14024`, `wiki:Poison_Sales`) `cauldron-82b230`
+- `[Script]` ~~Wrong reward: the script gives Regalis Poison (14032). The wiki and Conium's own words name Giant Wasp Venom, which is 14024.~~ **fixed** (degrades; [cauldron/Conium_Darkblade.pl:25](<../../content/quests/cauldron/Conium_Darkblade.pl#L25>), [cauldron/Conium_Darkblade.pl:10](<../../content/quests/cauldron/Conium_Darkblade.pl#L10>), `items:14024`, `items:14032`, `wiki:Poison_Sales`) `cauldron-bbac2e`
+- `[Script]` ~~Coin is lost unless it is exactly 30 gold pieces. 3 platinum, or 2 platinum and 10 gold, is worth the same, but the player gets only the sacs back.~~ **fixed** (degrades; [cauldron/Conium_Darkblade.pl:22](<../../content/quests/cauldron/Conium_Darkblade.pl#L22>), [cauldron/Conium_Darkblade.pl:32](<../../content/quests/cauldron/Conium_Darkblade.pl#L32>)) `cauldron-a832e6`
+- `[Script]` ~~The hand-in gives no experience; the wiki says the player gains some.~~ **fixed** (degrades; [cauldron/Conium_Darkblade.pl:25](<../../content/quests/cauldron/Conium_Darkblade.pl#L25>), `wiki:Poison_Sales`) `cauldron-82456a`
+- `[Wiki Discrepancy]` The wiki lists the quest for Rogues from level 8. The script checks neither, and the poison is usable by all classes. **kept as it is**: No class or level checks on quest NPCs: bots of other classes do these quests, and the poison is usable by all classes (cosmetic; [cauldron/Conium_Darkblade.pl:22](<../../content/quests/cauldron/Conium_Darkblade.pl#L22>), `items:14024`, `wiki:Poison_Sales`) `cauldron-82b230`
 
 **Steps to full completion**
 

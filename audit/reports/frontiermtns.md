@@ -93,7 +93,7 @@ Quest for the later Nurga revamp; it can't be done because its items have no wor
 | Di'Zok Signet of Service Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Handy Shillelagh | [firiona](firiona.md) | COMPLETE |
-| Monk Shackle Quests | [cabeast](cabeast.md) | PARTIAL |
+| Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |
 | Protect the Shipyard | [overthere](overthere.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
 | Regal Band of Bathezid Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |

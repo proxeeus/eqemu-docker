@@ -133,7 +133,7 @@ The last trial of the Berserker epic. The class is from after this client and th
 | Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Cures | [swampofnohope](swampofnohope.md) | BROKEN |
 | Curscale Shield | [cabeast](cabeast.md) | COMPLETE |
-| Geozite Tool Quest | [cabeast](cabeast.md) | PARTIAL |
+| Geozite Tool Quest | [cabeast](cabeast.md) | COMPLETE |
 | Goblin Battlemasters | [firiona](firiona.md) | MISSING |
 | Keeper Rott's Pages | [cabwest](cabwest.md) | BROKEN |
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |
@@ -142,4 +142,4 @@ The last trial of the Berserker epic. The class is from after this client and th
 | Regal Band of Bathezid Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
-| Warrior Pike Quests | [cabeast](cabeast.md) | PARTIAL |
+| Warrior Pike Quests | [cabeast](cabeast.md) | COMPLETE |

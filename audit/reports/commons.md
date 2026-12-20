@@ -279,6 +279,6 @@ This is the other half of the wiki quest Armor Size. All four resizes work, but 
 | Paladin Message | [freportn](freportn.md) | PARTIAL |
 | Reserve Militia | [freportw](freportw.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| The Bones of Darak Lightforge | [beholder](beholder.md) | PARTIAL |
+| The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | Thex Mallet Quest | [neriakc](neriakc.md) | PARTIAL |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

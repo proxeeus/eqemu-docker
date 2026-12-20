@@ -796,7 +796,7 @@ Step of The Grammar Manual: his own script is right, but he never appears becaus
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Lodizal Shell Shield Quest | [cobaltscar](cobaltscar.md) | PARTIAL |
+| Lodizal Shell Shield Quest | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Reinforcements for The Tunarean Regiment | [kael](kael.md) | BROKEN |
 | The Pirate Ship | [westwastes](westwastes.md) | COMPLETE |
 | Toolset Delivery | [kael](kael.md) | PARTIAL |

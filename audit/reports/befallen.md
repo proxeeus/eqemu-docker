@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 3 | 0 | 1 | 0 | 0 | 0 | 2 |
+| 3 | 1 | 0 | 0 | 0 | 0 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Sir Ariam Arcanum (befallen) | REPO_ONLY_EXTRA | MED | A quest from after this client: both main branches hand out a bridle for a Luclin horse. The scroll and token hand-ins work; the horse does not exist in this client. |
 | Wraps McGee (befallen) | REPO_ONLY_EXTRA | HIGH | A Halloween event NPC from after this client. It never spawns and should be removed. |
-| Zeek (befallen) | PARTIAL | HIGH | Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb all work, but three of the four clues are blank when opened, and the second Bregna in Neriak swallows the crate. |
+| Zeek (befallen) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb all work, but three of the four clues are blank when opened, and the second Bregna in Neriak swallows the crate. |
 
 ## Quests
 
@@ -96,9 +96,9 @@ A Halloween event NPC from after this client. It never spawns and should be remo
 
 ### Zeek (befallen)
 
-**Zeek (befallen)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:grobb, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:neriaka
+**Zeek (befallen)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:grobb, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:neriaka
 
-Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb all work, but three of the four clues are blank when opened, and the second Bregna in Neriak swallows the crate.
+(Repaired; at the audit PARTIAL:) Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb all work, but three of the four clues are blank when opened, and the second Bregna in Neriak swallows the crate.
 
 `repo:befallen/Zeek`
 
@@ -113,9 +113,9 @@ Bregna's lost potions: the four clues, Zeek and the return to Bregna in Grobb al
 
 **Missing / broken**
 
-- `[Script]` The Bregna in Neriak (40012) spawns and gives the same note, but her hand-in wants item 77522, which does not exist, and returns nothing. A player who brings her the no-drop crate loses it. (degrades; [neriaka/Bregna.pl:22](<../../content/quests/neriaka/Bregna.pl#L22>), [neriaka/Bregna.pl:28](<../../content/quests/neriaka/Bregna.pl#L28>), `items:77522 absent`, `npc_types:40012`) `befallen-d5d4b5`
-- `[Items/Obtainability]` Notes 18651, 18653 and 18654 point to texts NNARiddleone, NNARiddlethree and NNARiddlefour, which are not in books. Opening them shows nothing, so the player is never told about the halflings' trail, the willowisps or Befallen. Only 18652 can be read. (degrades; `items:18651`, `items:18653`, `items:18654`, `books:NNARiddlethree absent`, [server/zone/client.cpp:2833](<../../server/zone/client.cpp#L2833>)) `befallen-27abf5`
-- `[Wiki Discrepancy]` The wiki has the three riddles and Zeek but no quest, and gives the doll only to Urako's Big Mistake. It places the Third Riddle on willowisps in West Commonlands; here only those in East Commonlands drop it, which still fits the riddle. (cosmetic; `wiki:Zeek`, `wiki:Third_Riddle_for_the_Troll`, `wiki:Kaglari_Mana_Doll`, `lootdrop_entries:45864/18654`) `befallen-bce7e9`
+- `[Script]` ~~The Bregna in Neriak (40012) spawns and gives the same note, but her hand-in wants item 77522, which does not exist, and returns nothing. A player who brings her the no-drop crate loses it.~~ **fixed** (degrades; `content/quests/neriaka/Bregna.pl:22`, `content/quests/neriaka/Bregna.pl:28`, `items:77522 absent`, `npc_types:40012`) `befallen-d5d4b5`
+- `[Items/Obtainability]` ~~Notes 18651, 18653 and 18654 point to texts NNARiddleone, NNARiddlethree and NNARiddlefour, which are not in books. Opening them shows nothing, so the player is never told about the halflings' trail, the willowisps or Befallen. Only 18652 can be read.~~ **fixed** (degrades; `items:18651`, `items:18653`, `items:18654`, `books:NNARiddlethree absent`, [server/zone/client.cpp:2833](<../../server/zone/client.cpp#L2833>)) `befallen-27abf5`
+- `[Wiki Discrepancy]` The wiki has the three riddles and Zeek but no quest, and gives the doll only to Urako's Big Mistake. It places the Third Riddle on willowisps in West Commonlands; here only those in East Commonlands drop it, which still fits the riddle. **kept as it is**: Third Riddle stays on the East Commons willowisps, as in the P2002 database (22037, lootdrop 'Third Riddle for the Troll'); the wiki item page's West Commons is not followed (cosmetic; `wiki:Zeek`, `wiki:Third_Riddle_for_the_Troll`, `wiki:Kaglari_Mana_Doll`, `lootdrop_entries:45864/18654`) `befallen-bce7e9`
 
 **Steps to full completion**
 

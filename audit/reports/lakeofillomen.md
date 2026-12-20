@@ -560,9 +560,9 @@ Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |
 | Medallion of the Jarsath Quest | [timorous](timorous.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
-| Necro Spells | [cabwest](cabwest.md) | PARTIAL |
+| Necro Spells | [cabwest](cabwest.md) | COMPLETE |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | The Restraining Order | [cabeast](cabeast.md) | BROKEN |
-| Warrior Pike Quests | [cabeast](cabeast.md) | PARTIAL |
+| Warrior Pike Quests | [cabeast](cabeast.md) | COMPLETE |
 | Watcher Torches | [warslikswood](warslikswood.md) | COMPLETE |

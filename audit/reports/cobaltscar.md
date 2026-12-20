@@ -8,25 +8,25 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Velious. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 3 | 4 | 0 | 0 | 0 | 0 |
+| 7 | 7 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bulthar Trunks | PARTIAL | HIGH | Both trunk hand-ins give their rewards, but the indifferent faction minimum is not checked. |
+| Bulthar Trunks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both trunk hand-ins give their rewards, but the indifferent faction minimum is not checked. |
 | Crustacean Shell Armor Quest | COMPLETE | HIGH | Two Barracuda Livers give the Bladder of Acidic Ooze. |
 | Emerald Dragonscale Quest | COMPLETE | HIGH | Emerald Dragon Scales, Ulthork Tusks and a Fine Plate Breastplate give the Emerald Dragonscale Tunic. |
-| Kelorek's Scales | PARTIAL | HIGH | The bracer can be obtained, but the script wants a warrior-only no-drop Fine Steel Bracer from frozenshadow instead of the crafted Fine Plate Bracer. |
-| Lodizal Shell Shield Quest | PARTIAL | HIGH | Shell plus 1000 platinum gives the shield, but the shell is lost when it is handed in with too little coin, and the wiki's faction minimum is not checked. |
-| Saucy Salted Seadragon Steak | PARTIAL | HIGH | The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instead of 2 and 1, and any other mix, the wiki's included, destroys the dragon meat. |
+| Kelorek's Scales | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bracer can be obtained, but the script wants a warrior-only no-drop Fine Steel Bracer from frozenshadow instead of the crafted Fine Plate Bracer. |
+| Lodizal Shell Shield Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Shell plus 1000 platinum gives the shield, but the shell is lost when it is handed in with too little coin, and the wiki's faction minimum is not checked. |
+| Saucy Salted Seadragon Steak | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instead of 2 and 1, and any other mix, the wiki's included, destroys the dragon meat. |
 | Ulthork Tusks Quest | COMPLETE | HIGH | Four Ulthork Tusks give a random gem or piece of jewellery, as on the wiki. |
 
 ## Quests
 
 ### Bulthar Trunks
 
-**Bulthar Trunks** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:sirens
+**Bulthar Trunks** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:sirens
 
-Both trunk hand-ins give their rewards, but the indifferent faction minimum is not checked.
+(Repaired; at the audit PARTIAL:) Both trunk hand-ins give their rewards, but the indifferent faction minimum is not checked.
 
 `wiki:Bulthar_Trunks`
 
@@ -41,10 +41,10 @@ Both trunk hand-ins give their rewards, but the indifferent faction minimum is n
 
 **Missing / broken**
 
-- `[Script]` The herd leader's trunk gets the text for normal trunks instead of the line about the herd leader being dead. (cosmetic; [cobaltscar/Chief_Kalan.pl:26](<../../content/quests/cobaltscar/Chief_Kalan.pl#L26>), `wiki:Bulthar_Trunks`) `cobaltscar-ef5c9e`
-- `[Items/Obtainability]` Normal bulthars also drop the herd leader's trunk 30068 (14.4%, about as often as their own). The quest page gives it to the herdleader only, so the spear is easier to get. (cosmetic; `lootdrop_entries:14116/30068`, `wiki:Bulthar_Trunks`) `cobaltscar-8e97c8`
-- `[Faction]` The wiki says the rewards need indifferent or better. The script has no check, and every player starts at apprehensive (base -50), so a new player is rewarded at once. (degrades; [cobaltscar/Chief_Kalan.pl:25](<../../content/quests/cobaltscar/Chief_Kalan.pl#L25>), [cobaltscar/Chief_Kalan.pl:31](<../../content/quests/cobaltscar/Chief_Kalan.pl#L31>), `faction_list:432`, `wiki:Bulthar_Trunks`) `cobaltscar-22777a`
-- `[Wiki Discrepancy]` The random list has Fire Emerald Ring 10049, Ruby and Star Ruby; the wiki lists Emerald Ring and neither gem. (cosmetic; [cobaltscar/Chief_Kalan.pl:35](<../../content/quests/cobaltscar/Chief_Kalan.pl#L35>), `wiki:Bulthar_Trunks`) `cobaltscar-ef426f`
+- `[Script]` ~~The herd leader's trunk gets the text for normal trunks instead of the line about the herd leader being dead.~~ **fixed** (cosmetic; [cobaltscar/Chief_Kalan.pl:26](<../../content/quests/cobaltscar/Chief_Kalan.pl#L26>), `wiki:Bulthar_Trunks`) `cobaltscar-ef5c9e`
+- `[Items/Obtainability]` ~~Normal bulthars also drop the herd leader's trunk 30068 (14.4%, about as often as their own). The quest page gives it to the herdleader only, so the spear is easier to get.~~ **fixed** (cosmetic; `lootdrop_entries:14116/30068`, `wiki:Bulthar_Trunks`) `cobaltscar-8e97c8`
+- `[Faction]` ~~The wiki says the rewards need indifferent or better. The script has no check, and every player starts at apprehensive (base -50), so a new player is rewarded at once.~~ **fixed** (degrades; [cobaltscar/Chief_Kalan.pl:25](<../../content/quests/cobaltscar/Chief_Kalan.pl#L25>), [cobaltscar/Chief_Kalan.pl:31](<../../content/quests/cobaltscar/Chief_Kalan.pl#L31>), `faction_list:432`, `wiki:Bulthar_Trunks`) `cobaltscar-22777a`
+- `[Wiki Discrepancy]` The random list has Fire Emerald Ring 10049, Ruby and Star Ruby; the wiki lists Emerald Ring and neither gem. **kept as it is**: Script's 14-item list matches wiki:Ulthork_Tusks_Quest exactly (same NPC, same list); the Bulthar page is incomplete and its Emerald Ring is the Fire Emerald Ring (cosmetic; [cobaltscar/Chief_Kalan.pl:35](<../../content/quests/cobaltscar/Chief_Kalan.pl#L35>), `wiki:Bulthar_Trunks`) `cobaltscar-ef426f`
 
 **Steps to full completion**
 
@@ -111,9 +111,9 @@ Emerald Dragon Scales, Ulthork Tusks and a Fine Plate Breastplate give the Emera
 
 ### Kelorek's Scales
 
-**Kelorek's Scales** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:sirens
+**Kelorek's Scales** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:sirens
 
-The bracer can be obtained, but the script wants a warrior-only no-drop Fine Steel Bracer from frozenshadow instead of the crafted Fine Plate Bracer.
+(Repaired; at the audit PARTIAL:) The bracer can be obtained, but the script wants a warrior-only no-drop Fine Steel Bracer from frozenshadow instead of the crafted Fine Plate Bracer.
 
 `wiki:Kelorek's_Scales`
 
@@ -128,8 +128,8 @@ The bracer can be obtained, but the script wants a warrior-only no-drop Fine Ste
 
 **Missing / broken**
 
-- `[Script]` The hand-in checks item 3509 Fine Steel Bracer (magic, lore, no drop, warrior only). The NPC asks for an unstained crafted bracer, which is Fine Plate Bracer 21009 as on the wiki; that one is handed back. (degrades; [cobaltscar/Qarrgy_Scallopgobbler.pl:37](<../../content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl#L37>), [cobaltscar/Qarrgy_Scallopgobbler.pl:25](<../../content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl#L25>), `items:3509`, `items:21009`, `wiki:Kelorek's_Scales`) `cobaltscar-e5db78`
-- `[Wiki Discrepancy]` The quest page has the necklace on neriad weavers; here sirens drop it, which agrees with the wiki item page (siren enticer). (cosmetic; `lootdrop_entries:1713/28515`, `wiki:Ornately_Runed_Shell_Necklace`) `cobaltscar-19e572`
+- `[Script]` ~~The hand-in checks item 3509 Fine Steel Bracer (magic, lore, no drop, warrior only). The NPC asks for an unstained crafted bracer, which is Fine Plate Bracer 21009 as on the wiki; that one is handed back.~~ **fixed** (degrades; [cobaltscar/Qarrgy_Scallopgobbler.pl:37](<../../content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl#L37>), [cobaltscar/Qarrgy_Scallopgobbler.pl:25](<../../content/quests/cobaltscar/Qarrgy_Scallopgobbler.pl#L25>), `items:3509`, `items:21009`, `wiki:Kelorek's_Scales`) `cobaltscar-e5db78`
+- `[Wiki Discrepancy]` The quest page has the necklace on neriad weavers; here sirens drop it, which agrees with the wiki item page (siren enticer). **kept as it is**: Sirens drop the necklace, which agrees with wiki:Ornately_Runed_Shell_Necklace (siren enticer); the quest page's neriad weavers is the outlier (cosmetic; `lootdrop_entries:1713/28515`, `wiki:Ornately_Runed_Shell_Necklace`) `cobaltscar-19e572`
 
 **Steps to full completion**
 
@@ -142,9 +142,9 @@ The bracer can be obtained, but the script wants a warrior-only no-drop Fine Ste
 
 ### Lodizal Shell Shield Quest
 
-**Lodizal Shell Shield Quest** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:iceclad
+**Lodizal Shell Shield Quest** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:iceclad
 
-Shell plus 1000 platinum gives the shield, but the shell is lost when it is handed in with too little coin, and the wiki's faction minimum is not checked.
+(Repaired; at the audit PARTIAL:) Shell plus 1000 platinum gives the shield, but the shell is lost when it is handed in with too little coin, and the wiki's faction minimum is not checked.
 
 `wiki:Lodizal_Shell_Shield_Quest`
 
@@ -158,8 +158,8 @@ Shell plus 1000 platinum gives the shield, but the shell is lost when it is hand
 
 **Missing / broken**
 
-- `[Script]` With the shell and less than 10000 gold, givecash runs first. It sets Stop_Return, so return_items returns nothing for 0.3 s and the shell (or any other item given with coin) is lost. (degrades; [cobaltscar/Bungre_Crawcrusher.pl:37](<../../content/quests/cobaltscar/Bungre_Crawcrusher.pl#L37>), [server/zone/client.cpp:3075](<../../server/zone/client.cpp#L3075>), [content/plugins/check_handin.pl:58](<../../content/plugins/check_handin.pl#L58>)) `cobaltscar-e16c00`
-- `[Faction]` The wiki needs apprehensive or better. The script has no check, and a dubious player is not attacked, so he can still get the shield. (degrades; [cobaltscar/Bungre_Crawcrusher.pl:27](<../../content/quests/cobaltscar/Bungre_Crawcrusher.pl#L27>), `wiki:Lodizal_Shell_Shield_Quest`, [server/zone/aggro.cpp:331](<../../server/zone/aggro.cpp#L331>)) `cobaltscar-0353ad`
+- `[Script]` ~~With the shell and less than 10000 gold, givecash runs first. It sets Stop_Return, so return_items returns nothing for 0.3 s and the shell (or any other item given with coin) is lost.~~ **fixed** (degrades; [cobaltscar/Bungre_Crawcrusher.pl:37](<../../content/quests/cobaltscar/Bungre_Crawcrusher.pl#L37>), [server/zone/client.cpp:3075](<../../server/zone/client.cpp#L3075>), [content/plugins/check_handin.pl:58](<../../content/plugins/check_handin.pl#L58>)) `cobaltscar-e16c00`
+- `[Faction]` ~~The wiki needs apprehensive or better. The script has no check, and a dubious player is not attacked, so he can still get the shield.~~ **fixed** (degrades; [cobaltscar/Bungre_Crawcrusher.pl:27](<../../content/quests/cobaltscar/Bungre_Crawcrusher.pl#L27>), `wiki:Lodizal_Shell_Shield_Quest`, [server/zone/aggro.cpp:331](<../../server/zone/aggro.cpp#L331>)) `cobaltscar-0353ad`
 
 **Steps to full completion**
 
@@ -181,9 +181,9 @@ Shell plus 1000 platinum gives the shield, but the shell is lost when it is hand
 
 ### Saucy Salted Seadragon Steak
 
-**Saucy Salted Seadragon Steak** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:oot, CROSS_ZONE:timorous
+**Saucy Salted Seadragon Steak** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:oot, CROSS_ZONE:timorous
 
-The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instead of 2 and 1, and any other mix, the wiki's included, destroys the dragon meat.
+(Repaired; at the audit PARTIAL:) The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instead of 2 and 1, and any other mix, the wiki's included, destroys the dragon meat.
 
 `wiki:Saucy_Salted_Seadragon_Steak`
 
@@ -198,9 +198,9 @@ The totem can be obtained, but the script wants 1 seaweed and 2 fish eggs instea
 
 **Missing / broken**
 
-- `[Script]` The counts are swapped: the script takes 1 Saltwater Seaweed and 2 Fish Eggs, the wiki 2 seaweed and 1 egg (confirmed there in 2018). The NPC names no counts, so the player can't tell. (degrades; [cobaltscar/Bloogy_Shellcracker.pl:11](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L11>), [cobaltscar/Bloogy_Shellcracker.pl:6](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L6>), `wiki:Saucy_Salted_Seadragon_Steak`) `cobaltscar-9b26ff`
-- `[Script]` The first check_handin removes the meat (22812 or 22813) from the item hash before the second one checks eggs and seaweed. If that one fails, the meat is neither rewarded nor returned. A player who follows the wiki loses it. (degrades; [cobaltscar/Bloogy_Shellcracker.pl:11](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L11>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>)) `cobaltscar-ac0b29`
-- `[Wiki Discrepancy]` The script also takes Water Dragon Meat, which the wiki only has in the NPC text. The wiki also lists Lord Koi`Doken as a meat source and Butcherblock for the seaweed; neither is in the database. Other sources work. (cosmetic; `wiki:Saucy_Salted_Seadragon_Steak`, `npc_types:124103`, `fishing:122`) `cobaltscar-8e785a`
+- `[Script]` ~~The counts are swapped: the script takes 1 Saltwater Seaweed and 2 Fish Eggs, the wiki 2 seaweed and 1 egg (confirmed there in 2018). The NPC names no counts, so the player can't tell.~~ **fixed** (degrades; [cobaltscar/Bloogy_Shellcracker.pl:11](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L11>), [cobaltscar/Bloogy_Shellcracker.pl:6](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L6>), `wiki:Saucy_Salted_Seadragon_Steak`) `cobaltscar-9b26ff`
+- `[Script]` ~~The first check_handin removes the meat (22812 or 22813) from the item hash before the second one checks eggs and seaweed. If that one fails, the meat is neither rewarded nor returned. A player who follows the wiki loses it.~~ **fixed** (degrades; [cobaltscar/Bloogy_Shellcracker.pl:11](<../../content/quests/cobaltscar/Bloogy_Shellcracker.pl#L11>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>)) `cobaltscar-ac0b29`
+- `[Wiki Discrepancy]` ~~The script also takes Water Dragon Meat, which the wiki only has in the NPC text. The wiki also lists Lord Koi`Doken as a meat source and Butcherblock for the seaweed; neither is in the database. Other sources work.~~ **fixed** (cosmetic; `wiki:Saucy_Salted_Seadragon_Steak`, `npc_types:124103`, `fishing:122`) `cobaltscar-8e785a`
 
 **Steps to full completion**
 

@@ -855,7 +855,7 @@ Freeport end of the wiki quest Going Postal: his own three pouches can be delive
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
-| The Bones of Darak Lightforge | [beholder](beholder.md) | PARTIAL |
+| The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | The Frikniller Family | [freporte](freporte.md) | COMPLETE |
 | The Painting | [qeynos](qeynos.md) | BROKEN |
 | Weapons Delivery | [freportw](freportw.md) | BROKEN |
