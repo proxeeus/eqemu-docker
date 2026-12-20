@@ -111,6 +111,8 @@ def load():
     return d
 
 
+NO_ITEMS = re.compile(r"\b(?:moveto|move_to|movepc|MovePC|spawn2|unique_spawn|creategroundobject|crosszone\w*|"
+                      r"signalwith|depopall|set_timer|settimer|setglobal|set_global|SetPosition|GMMove)\b", re.I)
 NPC_ID = re.compile(r"(?:spawn2|unique_spawn|spawn|signalwith|signal|depopall|isnpcspawned|GetMobByNpcTypeID|"
                     r"GetNPCByNPCTypeID|CountByNPCTypeID|GetNPCTypeID\(\)\s*==)\s*\(?\s*(\d{4,6})")
 QSPAWN = re.compile(r"(?:quest::|eq\.)(?:spawn2|unique_spawn|spawn)\s*\(\s*(\d+)")
@@ -119,7 +121,7 @@ CALL = re.compile(r"\b(CastSpell|SpellFinished|castspell|selfcast|self_cast|cast
 
 
 def scan_quests():
-    calls, tokens = [], set()
+    calls, tokens = [], collections.defaultdict(set)
     for d, _, files in os.walk(QUESTS):
         for f in files:
             if not f.endswith((".pl", ".lua")):
@@ -131,8 +133,12 @@ def scan_quests():
                 code = line.split("#")[0] if f.endswith(".pl") else line.split("--")[0]
                 # Item ids a script may give or take: numbers outside comments, minus the NPC ids it spawns,
                 # signals or looks up (those share the item ids' range and made Lake Rathetear look full of items).
+                # Lines that move, spawn or signal carry coordinates and NPC ids, never an item; negative numbers
+                # are coordinates too.
+                if NO_ITEMS.search(code):
+                    continue
                 npc_ids = {m.group(1) for m in NPC_ID.finditer(code)}
-                tokens.update(int(n) for n in re.findall(r"(?<![\w.])(\d{4,6})(?![\w.])", code) if n not in npc_ids)
+                tokens[rel].update(int(n) for n in re.findall(r"(?<![\w.\-])(\d{4,6})(?![\w.])", code) if n not in npc_ids)
                 for m in CALL.finditer(code):
                     a = m.group(2).strip().strip("\"'")
                     b = (m.group(3) or "").strip().strip("\"'")
@@ -310,6 +316,39 @@ def main():
         if r["zone"] in era_zones:
             zones[i(r["npcID"])].add(r["zone"])
     calls, qtokens = scan_quests()
+    # A zone's NPC script (zone/<npc name>.pl or .lua, or zone/<npc id>.pl) runs only when that NPC spawns there,
+    # so a script for an NPC that doesn't spawn, or doesn't exist, is dormant. Names are compared normalised: script
+    # files spell the NPC's name with "-" for "`" and with spaces or underscores. Player scripts and anything outside
+    # a zone folder's top level (global, encounters, plugins) count as live.
+    # NPCs that scripts spawn (quest::spawn2, eq.spawn2, unique_spawn) appear there too, without a spawn row.
+    qspawn = collections.defaultdict(set)
+    for zone in os.listdir(QUESTS) if os.path.isdir(QUESTS) else []:
+        zd = os.path.join(QUESTS, zone)
+        if zone not in era_zones or not os.path.isdir(zd):
+            continue
+        for root, _, files in os.walk(zd):
+            for fn_ in files:
+                if fn_.endswith((".pl", ".lua")):
+                    for m in QSPAWN.finditer(open(os.path.join(root, fn_), errors="replace").read()):
+                        qspawn[int(m.group(1))].add(zone)
+    where = collections.defaultdict(set)
+    for n, zs in list(zones.items()) + list(qspawn.items()):
+        where[n] |= zs
+    spawned = {(z, norm(npcs[n]["name"])) for n, zs in where.items() if n in npcs for z in zs}
+    spawned |= {(z, str(n)) for n, zs in where.items() for z in zs}
+
+    def script_live(rel):
+        parts = rel.split(os.sep)
+        if len(parts) != 2 or parts[0] in ("global", "plugins", "lua_modules"):
+            return True
+        zone, base = parts[0], os.path.splitext(parts[1])[0]
+        if base.lower().startswith("player"):
+            return True
+        return (zone, base if base.isdigit() else norm(base)) in spawned
+
+    # Item ids only count from scripts that run (their NPC spawns in an era zone, or player/global scripts).
+    qtokens = set().union(*[t for rel, t in qtokens.items() if script_live(rel)]) if qtokens else set()
+
 
     # where items come from
     lt, mer = collections.defaultdict(set), collections.defaultdict(set)
@@ -455,36 +494,6 @@ def main():
         if r["effect"] == "0":
             check(i(r["effectvalue"]), source="trap", kind="spell trap", ref=i(r["id"]), ref_name=r["zone"], live=r["zone"] in era_zones,
                   fix_sql="UPDATE traps SET effectvalue = {twin} WHERE id = %s;" % r["id"])
-
-    # A zone's NPC script (zone/<npc name>.pl or .lua, or zone/<npc id>.pl) runs only when that NPC spawns there,
-    # so a script for an NPC that doesn't spawn, or doesn't exist, is dormant. Names are compared normalised: script
-    # files spell the NPC's name with "-" for "`" and with spaces or underscores. Player scripts and anything outside
-    # a zone folder's top level (global, encounters, plugins) count as live.
-    # NPCs that scripts spawn (quest::spawn2, eq.spawn2, unique_spawn) appear there too, without a spawn row.
-    qspawn = collections.defaultdict(set)
-    for zone in os.listdir(QUESTS) if os.path.isdir(QUESTS) else []:
-        zd = os.path.join(QUESTS, zone)
-        if zone not in era_zones or not os.path.isdir(zd):
-            continue
-        for root, _, files in os.walk(zd):
-            for fn_ in files:
-                if fn_.endswith((".pl", ".lua")):
-                    for m in QSPAWN.finditer(open(os.path.join(root, fn_), errors="replace").read()):
-                        qspawn[int(m.group(1))].add(zone)
-    where = collections.defaultdict(set)
-    for n, zs in list(zones.items()) + list(qspawn.items()):
-        where[n] |= zs
-    spawned = {(z, norm(npcs[n]["name"])) for n, zs in where.items() if n in npcs for z in zs}
-    spawned |= {(z, str(n)) for n, zs in where.items() for z in zs}
-
-    def script_live(rel):
-        parts = rel.split(os.sep)
-        if len(parts) != 2 or parts[0] in ("global", "plugins", "lua_modules"):
-            return True
-        zone, base = parts[0], os.path.splitext(parts[1])[0]
-        if base.lower().startswith("player"):
-            return True
-        return (zone, base if base.isdigit() else norm(base)) in spawned
 
     for rel, ln, fn, s, line in calls:
         k = dict(source="quest", kind=fn, ref="%s:%d" % (rel, ln), ref_name=line, live=script_live(rel), fix_sql=None)
