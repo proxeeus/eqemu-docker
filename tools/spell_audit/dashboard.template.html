@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spell audit</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--edge:rgba(11,11,11,.1);--track:#ececec;
+--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--extra:#257de0;--none:#9a9a9a;--accent:#1b64be;--code:#f3f3f3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--edge:rgba(255,255,255,.1);
+--track:#303030;--extra:#338ced;--none:#757575;--accent:#84b9f3;--code:#242424}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink2);margin:2px 0 18px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:8px}
+.over{padding:16px 18px;margin-bottom:16px}
+.big{font-size:28px;font-weight:600;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;margin-bottom:14px}
+.row small{color:var(--ink2);display:block}
+.bar{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden;background:var(--track)}
+.bar i{display:block;min-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+.legend button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{position:sticky;top:0;z-index:2;background:var(--page);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+input[type=search]{flex:1 1 220px}
+.count{color:var(--ink2);margin-left:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--ink2);font-size:12px;white-space:nowrap}
+tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--code)}
+td.fix{white-space:nowrap}
+tr.det td{background:var(--code);padding:10px 14px 14px}
+.meta{color:var(--ink2);font-size:12px}
+code,pre{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:4px}
+pre{padding:8px 10px;margin:6px 0 0;white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line)}
+dl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;margin:0}
+dt{color:var(--ink2)}dd{margin:0}
+button.copy{font:inherit;font-size:12px;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;margin-top:6px}
+.more[hidden]{display:none}
+.more{display:block;margin:14px auto 0;font:inherit;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Spell audit</h1>
+<p class="sub">Spell ids the Trilogy client's <code>spdat.eff</code> has no record for, in items, NPC and bot spell lists, traps and quests.
+Read only: generated <span id="when"></span> by <code>tools/spell_audit/spell_audit.py</code>; the full report is <a href="README.md">README.md</a>.</p>
+<section class="card over">
+  <div class="row" id="totals"></div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+</section>
+<div class="bars">
+  <input type="search" id="q" placeholder="Search item, NPC, list, spell, script, zone…">
+  <select id="src"><option value="">All sources</option></select>
+  <select id="kind"><option value="">All kinds</option></select>
+  <select id="zone"><option value="">All zones</option></select>
+  <span class="count" id="count"></span>
+</div>
+<div class="card scroll">
+<table>
+<thead><tr><th>What to do</th><th>Source</th><th>Where it is</th><th>Spell the client lacks</th><th>Replacement</th><th>Reach</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<button class="more" id="more" hidden>Show more</button>
+</main>
+<script>
+const DATA = /*DATA*/;
+const B = DATA.buckets, F = DATA.findings;
+const rank = k => B.findIndex(b => b.key === k);
+F.sort((a, b) => rank(a.bucket) - rank(b.bucket) || a.source.localeCompare(b.source) || String(a.ref).localeCompare(String(b.ref), undefined, {numeric: true}));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const kindOf = f => f.kind.split(",")[0];
+const reach = f => (f.zones && f.zones.length) ? f.zones.join(", ")
+  : (f.playerbot_classes && f.playerbot_classes.length) ? "playerbots (classes " + f.playerbot_classes.join(", ") + ")"
+  : (f.sources && f.sources.length) ? f.sources.join(", ")
+  : f.source === "bot_spells" ? "bots" : "";
+const repl = f => f.twin ? `${f.twin} ${esc(f.twin_name)} <span class="meta">same name</span>`
+  : f.candidate ? `${f.candidate.id} ${esc(f.candidate.name)} <span class="meta">hint, distance ${f.candidate.distance}</span>` : '<span class="meta">none</span>';
+$("when").textContent = DATA.generated;
+
+const on = new Set(B.map(b => b.key));
+const count = k => F.filter(f => f.bucket === k).length;
+$("totals").innerHTML = `<div><small>Findings</small><span class="big">${F.length}</span></div>` +
+  B.filter(b => b.key !== "later_item").map(b => `<div><small>${esc(b.short)}</small><span class="big">${count(b.key)}</span></div>`).join("");
+$("bar").innerHTML = B.map(b => `<i title="${esc(b.label)}: ${count(b.key)}" style="flex:${count(b.key)};background:var(${b.color})"></i>`).join("");
+function legend() {
+  $("legend").innerHTML = B.map(b => `<button data-k="${b.key}" aria-pressed="${on.has(b.key)}"><span class="dot" style="background:var(${b.color})"></span>${esc(b.label)} (${count(b.key)})</button>`).join("");
+}
+legend();
+$("legend").onclick = e => {
+  const k = e.target.closest("button")?.dataset.k; if (!k) return;
+  if (on.size === B.length) { on.clear(); on.add(k); } else if (on.has(k)) { on.delete(k); if (!on.size) B.forEach(b => on.add(b.key)); } else on.add(k);
+  legend(); draw();
+};
+const fill = (sel, vals) => vals.sort().forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
+fill($("src"), [...new Set(F.map(f => f.source))]);
+fill($("kind"), [...new Set(F.map(kindOf))]);
+fill($("zone"), [...new Set(F.flatMap(f => f.zones || []))]);
+F.forEach(f => f._t = [f.ref, f.ref_name, f.spell, f.spell_name, f.via, f.twin_name, (f.zones||[]).join(" "), (f.npcs||[]).join(" "), f.kind].join(" ").toLowerCase());
+
+let shown = 300, open = new Set();
+function draw() {
+  const q = $("q").value.trim().toLowerCase(), s = $("src").value, k = $("kind").value, z = $("zone").value;
+  const rows = F.filter(f => on.has(f.bucket) && (!s || f.source === s) && (!k || kindOf(f) === k) && (!z || (f.zones||[]).includes(z)) && (!q || q.split(/\s+/).every(w => f._t.includes(w))));
+  $("count").textContent = rows.length + " shown";
+  $("rows").innerHTML = rows.slice(0, shown).map(f => {
+    const b = B.find(x => x.key === f.bucket);
+    let h = `<tr class="go" data-i="${f.i}"><td class="fix"><span class="dot" style="background:var(${b.color})"></span>${esc(b.short)}</td>` +
+      `<td>${esc(f.source)}<div class="meta">${esc(f.kind)}</div></td><td>${esc(f.ref)} ${esc(String(f.ref_name).slice(0, 70))}</td>` +
+      `<td>${f.spell} ${esc(f.spell_name)}${f.via ? `<div class="meta">${esc(f.via)}</div>` : ""}</td><td>${repl(f)}</td><td class="meta">${esc(reach(f).slice(0, 90))}</td></tr>`;
+    if (open.has(f.i)) h += `<tr class="det"><td colspan="6"><dl>` +
+      `<dt>What to do</dt><dd>${esc(b.label)}</dd>` +
+      (f.entry ? `<dt>List entry</dt><dd>${f.entry}</dd>` : "") +
+      (f.via ? `<dt>Reached via</dt><dd>${esc(f.via)}</dd>` : "") +
+      (f.npcs && f.npcs.length ? `<dt>NPCs</dt><dd>${esc(f.npcs.join(", "))}</dd>` : "") +
+      (f.zones && f.zones.length ? `<dt>Zones</dt><dd>${esc(f.zones.join(", "))}</dd>` : "") +
+      (f.sources && f.sources.length ? `<dt>Item comes from</dt><dd>${esc(f.sources.join(", "))}</dd>` : "") +
+      (f.era != null && f.source === "item" ? `<dt>P99 wiki page</dt><dd>${f.era ? "yes: an era item" : "no: later-era item"}</dd>` : "") +
+      (f.source === "quest" ? `<dt>Line</dt><dd><pre>${esc(f.ref_name)}</pre></dd>` : "") +
+      (f.sql ? `<dt>SQL</dt><dd><pre>${esc(f.sql)}</pre><button class="copy" data-sql="${esc(f.sql)}">Copy SQL</button></dd>` : "") +
+      `</dl></td></tr>`;
+    return h;
+  }).join("");
+  $("more").hidden = rows.length <= shown;
+}
+$("rows").onclick = e => {
+  const c = e.target.closest("button.copy");
+  if (c) { navigator.clipboard.writeText(c.dataset.sql); c.textContent = "Copied"; return; }
+  const r = e.target.closest("tr.go"); if (!r) return;
+  const i = +r.dataset.i; open.has(i) ? open.delete(i) : open.add(i); draw();
+};
+$("more").onclick = () => { shown += 300; draw(); };
+["q", "src", "kind", "zone"].forEach(id => $(id).addEventListener("input", () => { shown = 300; draw(); }));
+draw();
+</script>
+</body>
+</html>
