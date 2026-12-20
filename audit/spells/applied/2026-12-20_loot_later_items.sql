@@ -1,0 +1,5 @@
+-- Spell audit: later-era items removed from every loot table (2026-12-20). 95 items: later spell scrolls dropped
+-- by era mobs (Vulak`Aerr and Aaryonar's "Ancient:" scrolls, Transon's Elemental Infusion, Beastlord scrolls...)
+-- and the former merchant items in the merchants' own loot tables. 683 rows in 187 lootdrops.
+-- Backup: bak_lootdrop_entries_20261220_lateritems. Undo: INSERT INTO lootdrop_entries SELECT * FROM bak_lootdrop_entries_20261220_lateritems;
+DELETE FROM lootdrop_entries WHERE item_id IN (7607,7636,7698,7711,7712,7713,7714,7715,7716,7717,7718,7719,7720,7721,7724,7725,7728,7729,7730,7733,7734,7735,7736,7737,7738,7739,7740,7741,23480,23483,23484,26608,26609,26610,26611,26612,26613,26614,26615,26616,26617,26618,26619,26620,26621,26622,26623,27966,27968,27971,27972,27973,27974,27976,27977,27978,27981,28216,28720,59520,59521,59522,59523,59524,59529,59530,59531,59532,59533,59534,59535,59536,59537,59538,59539,59540,59541,59542,59543,59544,59545,59546,59547,59548,59549,59550,59551,59552,59553,59554,59555,59556,59557,59558,59559);
