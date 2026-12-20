@@ -18,24 +18,35 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 19 records, only into slots the 2001 file leaves empty:
+`PATCH_SPELLS` adds 26 records, only into slots the 2001 file leaves empty:
 
 - every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
   Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
   2012 Essence Drain, 2013 Kylie's Venom, 2018 Aegis of Bathezid, 2881 Everlasting Breath;
-- the era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era) whose spell fits a 2001 record as it
-  is: 2015 Conglaciation of Bone, 2016 Dementing Visions, 2020 Circle of Surefall Glade, 2021 Ring of Surefall
-  Glade, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt
-  Scar, 2575 Abduction of Strength.
+- the era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era): 1391 Dead Men Floating, 2015
+  Conglaciation of Bone, 2016 Dementing Visions, 2020 Circle and 2021 Ring of Surefall Glade, the Translocates
+  to Iceclad (2022), Great Divide (2023), Wakening Lands (2024) and Cobalt Scar (2025), the Great Divide (2026),
+  Wakening Lands (2027) and Cobalt Scar (2028) Gates, the Rings of Great Divide (2029), Wakening Lands (2030)
+  and Cobalt Scar (2031), and 2575 Abduction of Strength.
+
+`OVERRIDES` in `spdat.py` changes a few `spells_new` values in the record (never in the database):
+
+- target types later than the client: Dead Men Floating's group v2 (41) becomes the 2001 group type 3, and the
+  Translocates' 43 becomes 5, single target, as on the wiki and in the 2001 Translocates;
+- Dead Men Floating's gem icon 2072, which no 2001 spell uses, becomes Dead Man Floating's 2116;
+- the Velious ports keep only the destination's tooth (`NoexpendReagent1`, the old ground-spawn tooth that
+  unlocked Velious travel). The client requires every no-expend reagent of a record (`0x423edb`), so the extra
+  teeth `spells_new` lists would make a port ask for two or three.
 
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`fa4de844…17c2`. The first 10 alone gave `f93b78cb…54deb7`.
+`9982261d…4bbf`. Earlier lists gave `f93b78cb…` (10 records) and `fa4de844…` (19).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after
 checking it is the 2001 original, keeps that as `spdat.eff.original`, and refuses a file it doesn't
-recognise. A file it patched before with a shorter `PATCH_SPELLS` gets only the records it lacks, so after
-the list grows, players run the same command again. A client folder this user can't write to (another account, another computer) gets
+recognise. A file it patched before gets only what changed: the records it lacks, and any record it wrote that
+`PATCH_SPELLS` or `OVERRIDES` now builds differently. So after the list grows, players run the same
+command again. A client folder this user can't write to (another account, another computer) gets
 `backups/client/spdat.eff.patched` and the commands to put it in place instead. Either way the 2001
 original is also kept as `backups/client/spdat.eff.2001-08-22`, and a `.txt` next to each built file
 lists the records added, both checksums and the ids still empty. None of these are in git: the repo is

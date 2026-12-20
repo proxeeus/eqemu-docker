@@ -84,6 +84,7 @@ const reach = f => (f.zones && f.zones.length) ? f.zones.join(", ")
   : (f.sources && f.sources.length) ? f.sources.join(", ")
   : f.source === "bot_spells" ? "bots" : "";
 const repl = f => f.twin ? `${f.twin} ${esc(f.twin_name)} <span class="meta">same name</span>`
+  : f.era_spell ? `${f.era_spell.id} ${esc(f.era_spell.name)} <span class="meta">${esc(f.era_spell.from)}</span>`
   : f.candidate ? `${f.candidate.id} ${esc(f.candidate.name)} <span class="meta">hint, distance ${f.candidate.distance}</span>` : '<span class="meta">none</span>';
 $("when").textContent = DATA.generated;
 
@@ -124,6 +125,8 @@ function draw() {
       (f.npcs && f.npcs.length ? `<dt>NPCs</dt><dd>${esc(f.npcs.join(", "))}</dd>` : "") +
       (f.zones && f.zones.length ? `<dt>Zones</dt><dd>${esc(f.zones.join(", "))}</dd>` : "") +
       (f.sources && f.sources.length ? `<dt>Item comes from</dt><dd>${esc(f.sources.join(", "))}</dd>` : "") +
+      (f.era_spell ? `<dt>Era source</dt><dd>${f.era_spell.id} ${esc(f.era_spell.name)} (${esc(f.era_spell.from)})</dd>` : "") +
+      (f.era_hint && !f.era_spell ? `<dt>Era sources</dt><dd>${esc(f.era_hint)}</dd>` : "") +
       (f.era != null && f.source === "item" ? `<dt>P99 wiki</dt><dd>${f.era ? "era item (" + esc(f.era) + ")" : "no era tag: later-era item"}</dd>` : "") +
       (f.source === "quest" ? `<dt>Line</dt><dd><pre>${esc(f.ref_name)}</pre></dd>` : "") +
       (f.sql ? `<dt>SQL</dt><dd><pre>${esc(f.sql)}</pre><button class="copy" data-sql="${esc(f.sql)}">Copy SQL</button></dd>` : "") +

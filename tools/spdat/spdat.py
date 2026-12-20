@@ -45,7 +45,31 @@ CLIENT_SPELLS = ROOT / "tools/spell_audit/client_spells.json"
 # Order is history: a player's file patched with an earlier list gets only what it lacks.
 PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era)
-                2015, 2016, 2020, 2021, 2027, 2028, 2030, 2031, 2575]
+                2015, 2016, 2020, 2021, 2027, 2028, 2030, 2031, 2575,
+                # 2026-12-20, the same, once translated by OVERRIDES
+                1391, 2022, 2023, 2024, 2025, 2026, 2029]
+
+# spells_new values a patched record replaces, by spell id: later encodings the 2001 client doesn't have, and
+# data that would make the client refuse the cast. spells_new itself is not changed (the server reads it).
+_ONE_TOOTH = {"NoexpendReagent2": -1, "NoexpendReagent3": -1}
+OVERRIDES = {
+    # Group v2 (41, EQEmu ST_Group) is later than the client; its group type is 3 (Circle of Karana, Translocate:
+    # Group). Gem icon 2072 is used by no 2001 spell, so it may not exist: use Dead Man Floating's (457).
+    1391: {"targettype": 3, "memicon": 2116},
+    # The Translocates are single-target (P99 wiki; the 2001 Translocate: Fay and others are type 5), not 43
+    # (EQEmu ST_GroupClientAndPet).
+    2022: {"targettype": 5},
+    2023: {"targettype": 5, **_ONE_TOOTH},
+    2024: {"targettype": 5, **_ONE_TOOTH},
+    2025: {"targettype": 5},
+    # Velious travel needs the destination's tooth (the old ground spawns), which is NoexpendReagent1 in
+    # spells_new. The other slots list the farther teeth of a later rule, but the client requires every
+    # no-expend reagent of a record (0x423edb), so with them a port would ask for two or three teeth.
+    2026: dict(_ONE_TOOTH),
+    2027: dict(_ONE_TOOTH),
+    2029: dict(_ONE_TOOTH),
+    2030: dict(_ONE_TOOTH),
+}
 
 # (offset, struct format or sN for a zero-padded string of N bytes, spells_new column)
 LAYOUT = [
@@ -133,6 +157,8 @@ def encode(row, full_width=False):
     The 2001 file fills some texts to the field's full width with no terminating zero (spell 760's
     cast_on_you is 64 characters). full_width=True does the same, to rebuild that file; new records
     keep a terminating zero so no text runs into the next field."""
+    if row.get("id") and int(row["id"]) in OVERRIDES:
+        row = {**row, **{k: str(v) for k, v in OVERRIDES[int(row["id"])].items()}}
     rec = bytearray(RECORD)
     lost = []
     for off, fmt, col in LAYOUT:
@@ -321,10 +347,17 @@ def patch_client(path):
             sys.exit(f"{target} is neither the 22 August 2001 spdat.eff (sha256 {ORIGINAL_SHA256[:12]}...) nor one "
                      f"this tool patched (records past the 2001 ones: {earlier or 'none'}). "
                      "Restore the original (spdat.eff.original, if this tool made one) and run it again.")
-    missing = [i for i in PATCH_SPELLS if i not in recs]
+    # Records an earlier run wrote that this PATCH_SPELLS/OVERRIDES builds differently get rewritten.
+    stale = []
+    if earlier:
+        rows = query(f"SELECT * FROM spells_new WHERE id IN ({','.join(map(str, earlier))})")
+        stale = [i for i in earlier if encode(rows[i])[0] != recs[i]]
+    missing = [i for i in PATCH_SPELLS if i not in recs] + stale
     if not missing:
         print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added). Nothing to do.")
         return
+    if stale:
+        print(f"Rewriting {len(stale)} records built differently before: {stale}")
 
     if is_original:
         archive = ROOT / "backups/client/spdat.eff.2001-08-22"
@@ -334,9 +367,14 @@ def patch_client(path):
             archive.chmod(0o444)
             print(f"Archived the 2001 original as {archive.relative_to(ROOT)}")
     else:
-        print(f"{target} was patched before with {len(earlier)} records; adding the {len(missing)} it lacks.")
+        print(f"{target} was patched before with {len(earlier)} records; adding the "
+              f"{len(missing) - len(stale)} it lacks.")
 
-    data, added, before = patched(src, missing)
+    cleared = bytearray(src)
+    for i in stale:
+        cleared[i * RECORD:(i + 1) * RECORD] = bytes(RECORD)
+    data, added, before = patched(bytes(cleared), missing)
+    before = set(recs)
     after = records(data)
     changed = [i for i in range(SLOTS) if src[i * RECORD:(i + 1) * RECORD] != data[i * RECORD:(i + 1) * RECORD]]
     if set(after) != expected or sorted(changed) != sorted(missing):
