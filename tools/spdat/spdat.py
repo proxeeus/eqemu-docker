@@ -51,14 +51,19 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, Static Strike (6839) under a free id below 3000, see COPIES
                 2,
                 # 2026-12-20, NPC spells of the Velious dragons (P99 wiki: Velious Era): Call of the Zero, Gift of A'err
-                2080, 2106]
+                2080, 2106,
+                # 2026-12-20, Firebomb (6043, P99 wiki: Epic Quests Era) under id 2081, see COPIES
+                2081]
 
 # Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
 # goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under
 # the new id, so the spell audit writes the INSERT that copies the row (repoint.sql) and repoints its users.
 # 2: the only usable such slot; 1 is refused by the server's IsValidSpell, and 2714 is still the click of the
 # 14 Elixirs of the Beast. Static Strike is Veldrak's Shortblade's proc on the P99 wiki.
-COPIES = {2: 6839}
+# With no empty slot left, a copy replaces a later spell's spells_new row that nothing uses: no item, NPC or bot
+# list, proc, AA, trap, recourse or chained spell, nor any quest (not even the number). The audit's SQL replaces it.
+# 2081 was Lesser Grimling Leech (Luclin). Firebomb is cast by Kaesora's A Freed Soul (A_Freed_Soul.pl).
+COPIES = {2: 6839, 2081: 6043}
 
 # spells_new values a patched record replaces, by spell id: later encodings the 2001 client doesn't have, and
 # data that would make the client refuse the cast. spells_new itself is not changed (the server reads it).

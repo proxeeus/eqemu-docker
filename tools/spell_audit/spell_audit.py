@@ -234,7 +234,9 @@ def main():
     added = {s: SP[copies.get(s, s)]["name"] for s in patch if copies.get(s, s) in SP and s not in client}
     client.update(added)
     # COPIES the server doesn't have yet: repoint.sql starts with the INSERT that makes them.
-    pending_copies = {s: c for s, c in copies.items() if s not in SP and c in SP}
+    # A copy may replace a later spell's row (no empty slot left), so it is pending until the row holds the source.
+    pending_copies = {s: c for s, c in copies.items() if c in SP and (s not in SP or SP[s]["name"] != SP[c]["name"])}
+    replaced = {s: SP[s]["name"] for s in pending_copies if s in SP}
     wiki, wiki_effect = wiki_pages()
     p2002 = p2002_items(sys.argv[sys.argv.index("--p2002") + 1] if "--p2002" in sys.argv else P2002)
 
@@ -475,7 +477,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era")]
     json.dump(keep, open(os.path.join(OUT, "findings.json"), "w"), indent=1, ensure_ascii=False)
-    write_sql(F, pending_copies)
+    write_sql(F, pending_copies, replaced)
     write_report(F, client, SP, added)
     write_dashboard(keep)
     print(collections.Counter(f["bucket"] for f in F))
@@ -503,7 +505,7 @@ def bucket(f):
     return "choose"
 
 
-def write_sql(F, pending_copies=None):
+def write_sql(F, pending_copies=None, replaced=None):
     rows = [f for f in F if f["bucket"] == "repoint"]
     with open(os.path.join(OUT, "repoint.sql"), "w") as o:
         o.write("-- Spell audit: point these at the spell of the same name that the Trilogy client has.\n"
@@ -511,6 +513,9 @@ def write_sql(F, pending_copies=None):
         for new, src in sorted((pending_copies or {}).items()):
             o.write("-- The patched spdat.eff has spell %d under id %d (COPIES in tools/spdat/spdat.py); give the server the\n"
                     "-- same row first, then reload spells (./eqctl shared-memory).\n" % (src, new))
+            if new in (replaced or {}):
+                o.write("-- Row %d now holds %s, a later spell nothing uses; it is replaced.\n" % (new, replaced[new]))
+                o.write("DELETE FROM spells_new WHERE id = %d;\n" % new)
             o.write("CREATE TEMPORARY TABLE spell_copy AS SELECT * FROM spells_new WHERE id = %d;\n"
                     "UPDATE spell_copy SET id = %d;\n"
                     "INSERT INTO spells_new SELECT * FROM spell_copy;\n"

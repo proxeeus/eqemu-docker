@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 29 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2106 Gift of A'err, 2575 Abduction of Strength, 2881 Everlasting Breath).
-- 1812 records are filled: ids 2 to 2881, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 30 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2106 Gift of A'err, 2575 Abduction of Strength, 2881 Everlasting Breath).
+- 1813 records are filled: ids 2 to 2881, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -17,12 +17,12 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
-| Era content: choose a client spell or remove |  | 30 |  | 7 | 2 |
+| Era content: choose a client spell or remove |  | 30 |  |  | 2 |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision | 650 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 10 |  |
-| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 408 | 80 | 17 | 9 |
+| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 408 | 80 | 23 | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -51,18 +51,6 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
-
-## Quest scripts (7)
-
-| Script | Call | Spell | Via | Line |
-|---|---|---|---|---|
-| kaesora/A_Freed_Soul.pl:5 | selfcast | 6043 Firebomb |  | quest::selfcast(6043); |
-| sro/Magus_Jerira.lua:11 | CastSpell | 4180 Teleport: Everfrost |  | e.self:CastSpell(4180,e.other:GetID(),0,1); |
-| sro/Magus_Jerira.lua:13 | CastSpell | 4580 Teleport: Nedaria |  | e.self:CastSpell(4580,e.other:GetID(),0,1); |
-| sro/Magus_Jerira.lua:15 | CastSpell | 4177 Teleport: North Ro |  | e.self:CastSpell(4177,e.other:GetID(),0,1); |
-| sro/Magus_Jerira.lua:17 | CastSpell | 4179 Teleport: Butcherblock |  | e.self:CastSpell(4179,e.other:GetID(),0,1); |
-| sro/Magus_Jerira.lua:23 | CastSpell | 4580 Teleport: Nedaria |  | e.self:CastSpell(4580,e.other:GetID(),0,1); |
-| sro/Magus_Jerira.lua:9 | CastSpell | 4176 Teleport: East Commons |  | e.self:CastSpell(4176,e.other:GetID(),0,1); |
 
 ## Traps (2)
 
