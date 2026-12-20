@@ -2,10 +2,12 @@
 """Spell audit: every spell id the database and the quests use, checked against the Trilogy client's spdat.eff.
 
     python3 tools/spell_audit/spell_audit.py              read the live database, write audit/spells/
-    python3 tools/spell_audit/spell_audit.py --spdat FILE  re-read the client file into client_spells.json first
+    python3 tools/spell_audit/spell_audit.py --spdat FILE  re-read the 2001 client file into client_spells.json first
 
-Reads only. Needs the db container running (docker compose exec db). The client side is client_spells.json:
-the id and name of every filled record of spdat.eff (eqgame.exe 0x48760d reads record id at id * 0x260).
+Reads only. Needs the db container running (docker compose exec db). The client side is client_spells.json,
+the id and name of every filled record of the August 2001 spdat.eff (eqgame.exe 0x48760d reads record id at
+id * 0x260), plus the records ./eqctl patch-client adds (PATCH_SPELLS in tools/spdat/spdat.py): the audit checks
+against the patched file players are told to install.
 """
 import collections
 import csv
@@ -43,6 +45,15 @@ OUT_OF_ERA_SPELLS = {
     3681: "Aria of Innocence", 4074: "Guard of Alendar", 4159: "Sonic Blast",
     6897: "Bristlebane's Surprise", 7189: "Wave of Fire",
 }
+
+
+def patch_spells():
+    """PATCH_SPELLS from tools/spdat/spdat.py: the records ./eqctl patch-client adds to the 2001 file."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("spdat", os.path.join(ROOT, "tools", "spdat", "spdat.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return list(mod.PATCH_SPELLS)
 
 
 def read_spdat(path):
@@ -140,6 +151,8 @@ def main():
     client = {int(k): v for k, v in json.load(open(CLIENT)).items()}
     d = load()
     SP = {i(r["id"]): r for r in d["spells"]}
+    added = {s: SP[s]["name"] for s in patch_spells() if s in SP and s not in client}
+    client.update(added)
     wiki = wiki_names()
 
     def known(s):
@@ -321,7 +334,7 @@ def main():
     keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era")]
     json.dump(keep, open(os.path.join(OUT, "findings.json"), "w"), indent=1, ensure_ascii=False)
     write_sql(F)
-    write_report(F, client, SP)
+    write_report(F, client, SP, added)
     write_dashboard(keep)
     print(collections.Counter(f["bucket"] for f in F))
 
@@ -423,7 +436,7 @@ def md(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
 
 
-def write_report(F, client, SP):
+def write_report(F, client, SP, added):
     C = collections.Counter
     live = [f for f in F if f["live"] and f["in_spells_new"]]
     L = []
@@ -435,6 +448,9 @@ def write_report(F, client, SP):
       "To search and filter the findings, open [dashboard.html](dashboard.html).\n")
     w("## The client's limit\n")
     w("- `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).")
+    w("- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's %d "
+      "records plus %d it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: %s)." % (
+          len(client) - len(added), len(added), ", ".join("%d %s" % (k, v) for k, v in sorted(added.items()))))
     w("- %d records are filled: ids %d to %d, with **%d empty ids below 2010** (%s ...). An id is known only if its record "
       "is filled, so `id <= 2010` is not the test." % (len(client), min(client), max(client), len(holes), ", ".join(map(str, holes[:12]))))
     w("- Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is "
@@ -442,7 +458,7 @@ def write_report(F, client, SP):
     w("- With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, "
       "message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and "
       "bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` "
-      "(`zone/trilogy_client.cpp`), but only for ids above 2010, not for the empty ones below.\n")
+      "(`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).\n")
     w("## Summary\n")
     names = {"repoint": "Repoint to the same-name client spell (`repoint.sql`)",
              "delete_entry": "Delete the list entry: the list already covers those levels (`delete_entries.sql`)",
