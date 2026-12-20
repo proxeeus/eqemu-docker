@@ -2,6 +2,9 @@
 import re
 
 TRILOGY_MAX_EXPANSION = 2  # zone.expansion: 0 Classic, 1 Kunark, 2 Velious
+# Zones the 2001 client has no files for (no <zone>.s3d), so no player can enter them, whatever the database's
+# zone.expansion says (Jaggedpine's row says 0). They are left out of the manifests.
+NOT_IN_CLIENT = {"hateplaneb", "jaggedpine", "nedaria", "shadowrest", "soldungc", "tutoriala", "tutorialb"}
 
 
 def norm(name):
