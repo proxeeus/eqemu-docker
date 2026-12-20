@@ -430,7 +430,6 @@
 | 7679 Spell: Torrent of Fatigue | scroll | 2579 Torrent of Fatigue | merchant |
 | 7680 Spell: Cloak of the Akheva | scroll | 2580 Cloak of the Akheva | merchant |
 | 7681 Spell: Cease | scroll | 2581 Cease | merchant |
-| 7682 Spell: Desist | scroll | 2582 Desist | merchant |
 | 7683 Spell: Instrument of Nife | scroll | 2583 Instrument of Nife | merchant |
 | 7684 Spell: Divine Vigor | scroll | 2584 Divine Vigor | merchant |
 | 7685 Spell: Valor of Marr | scroll | 2585 Valor of Marr | merchant, quest script |

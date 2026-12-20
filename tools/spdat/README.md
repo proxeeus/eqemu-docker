@@ -18,7 +18,7 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 30 records, only into slots the 2001 file leaves empty:
+`PATCH_SPELLS` adds 35 records, only into slots the 2001 file leaves empty:
 
 - every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
   Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
@@ -31,7 +31,10 @@ record doesn't fit (see `fit`), writing nothing.
 - 6839 Static Strike, Veldrak's Shortblade's proc on the P99 wiki, under id 2;
 - the Velious dragons' NPC spells (P99 wiki: Velious Era): 2080 Call of the Zero (Velketor, Lendiniara,
   Dozekar, Aaryonar, Nevederia, Vyemm, Vulak`Aerr) and 2106 Gift of A'err (Vulak`Aerr);
-- 6043 Firebomb (P99 wiki: Epic Quests Era), A Freed Soul's death cast in Kaesora, under id 2081.
+- 6043 Firebomb (P99 wiki: Epic Quests Era), A Freed Soul's death cast in Kaesora, under id 2081;
+- spells of era NPCs and traps: 2098 Nulling Void (the Dragon Necropolis traps), 2130 Horrific Force (sarnak
+  caedosaur, Chardok), 2582 Desist (emerald watcher, Temple of Veeshan), 2830 Annul Self (Sontalak), 2903 Breath
+  of the Shissar (Wraith of a Shissar, Plane of Fear).
 
 `OVERRIDES` in `spdat.py` changes a few `spells_new` values in the record (never in the database):
 
@@ -52,8 +55,8 @@ starts with the SQL that copies the row (replacing the old one), then points the
 casts the spell needs its id changed by hand (Kaesora's `A_Freed_Soul.pl`).
 
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`f97dbbc1…0d45`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26),
-`0189bf08…` (27) and `580fbe4b…` (29).
+`128e764a…955e`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26),
+`0189bf08…` (27), `580fbe4b…` (29) and `f97dbbc1…` (30).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after

@@ -53,7 +53,11 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, NPC spells of the Velious dragons (P99 wiki: Velious Era): Call of the Zero, Gift of A'err
                 2080, 2106,
                 # 2026-12-20, Firebomb (6043, P99 wiki: Epic Quests Era) under id 2081, see COPIES
-                2081]
+                2081,
+                # 2026-12-20, era NPCs' spells (Chardok, Plane of Fear, Velious): Nulling Void (the Dragon Necropolis
+                # traps), Horrific Force (sarnak caedosaur), Desist (emerald watcher), Annul Self (Sontalak),
+                # Breath of the Shissar (Wraith of a Shissar)
+                2098, 2130, 2582, 2830, 2903]
 
 # Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
 # goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under
