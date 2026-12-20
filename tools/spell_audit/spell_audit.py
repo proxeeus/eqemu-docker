@@ -3,6 +3,8 @@
 
     python3 tools/spell_audit/spell_audit.py              read the live database, write audit/spells/
     python3 tools/spell_audit/spell_audit.py --spdat FILE  re-read the 2001 client file into client_spells.json first
+    python3 tools/spell_audit/spell_audit.py --p2002 FILE  read era item spells from this P2002 dump (default:
+                                                           ~/Downloads/P2002_quests_DB/P2002_Final.sql if there)
 
 Reads only. Needs the db container running (docker compose exec db). The client side is client_spells.json,
 the id and name of every filled record of the August 2001 spdat.eff (eqgame.exe 0x48760d reads record id at
@@ -26,6 +28,10 @@ OUT = os.path.join(ROOT, "audit", "spells")
 QUESTS = os.path.join(ROOT, "content", "quests")
 WIKI = os.path.join(ROOT, "tools", "quest_audit", ".cache")
 CLIENT = os.path.join(HERE, "client_spells.json")
+CACHE = os.path.join(HERE, ".cache")
+# Project 2002's database dump: a 2002-era item table, read for the spell each era item had then.
+P2002 = os.path.expanduser("~/Downloads/P2002_quests_DB/P2002_Final.sql")
+ITEM_SPELL_COLS = ("clickeffect", "proceffect", "worneffect", "focuseffect", "scrolleffect", "bardeffect")
 # The zones of this era: the quest audit's manifests (classic, Kunark, Velious). NPCs elsewhere can't be met.
 MANIFESTS = os.path.join(ROOT, "audit", "manifests")
 RECORD = 0x260
@@ -144,8 +150,55 @@ def wiki_pages():
             out = {norm(k): (p.get("cats") or []) if isinstance(p, dict) else [] for k, p in pages.items()}
             for a, t in alias.items():
                 out.setdefault(norm(a), out.get(norm(t), []))
-            return out
-    return None
+            effects = {}
+            for k, p in pages.items():
+                if isinstance(p, dict) and "Items" in (p.get("cats") or []):
+                    m = WIKI_EFFECT.search(re.sub(r"<[^>]+>", " ", p.get("body", "")))
+                    if m:
+                        effects[norm(k)] = re.sub(r"\s+", " ", m.group(1)).strip()
+            for a, t in alias.items():
+                if norm(t) in effects:
+                    effects.setdefault(norm(a), effects[norm(t)])
+            return out, effects
+    return None, {}
+
+
+# The item box on a P99 wiki item page: "Effect: Force Shock (Combat, Casting Time: Instant) at Level 40".
+WIKI_EFFECT = re.compile(r"Effect:\s*([^(<\n]+?)\s*\(")
+
+
+def p2002_items(path):
+    """item id -> {column: spell id} for the spell columns of P2002's items table, cached in .cache/."""
+    if not path or not os.path.isfile(path):
+        return None
+    st = os.stat(path)
+    cache = os.path.join(CACHE, "p2002_items_%d_%d.json" % (st.st_size, int(st.st_mtime)))
+    if os.path.isfile(cache):
+        return {int(k): v for k, v in json.load(open(cache)).items()}
+    cols, out, inside = [], {}, False
+    for line in open(path, encoding="latin1"):
+        if line.startswith("CREATE TABLE IF NOT EXISTS `items` ("):
+            inside, cols = True, []
+            continue
+        if not inside:
+            continue
+        if line.startswith("CREATE TABLE"):
+            break
+        m = re.match(r"\s*`(\w+)`", line)
+        if m and not line.lstrip().startswith("("):
+            cols.append(m.group(1))
+            continue
+        row = line.strip()
+        if row.startswith("("):
+            vals = next(csv.reader([row.strip("(),;")], quotechar="'", escapechar="\\", skipinitialspace=True))
+            d = dict(zip(cols, vals))
+            try:
+                out[int(d["id"])] = {c: int(d[c]) for c in ITEM_SPELL_COLS if c in d}
+            except (KeyError, ValueError):
+                pass
+    os.makedirs(CACHE, exist_ok=True)
+    json.dump(out, open(cache, "w"))
+    return out
 
 
 def era_tag(cats):
@@ -178,7 +231,28 @@ def main():
     SP = {i(r["id"]): r for r in d["spells"]}
     added = {s: SP[s]["name"] for s in patch_spells() if s in SP and s not in client}
     client.update(added)
-    wiki = wiki_pages()
+    wiki, wiki_effect = wiki_pages()
+    p2002 = p2002_items(sys.argv[sys.argv.index("--p2002") + 1] if "--p2002" in sys.argv else P2002)
+
+    def era_sources(iid, item, col, s):
+        """What the era sources say this item column should cast, when it isn't s: P2002's item table (a 2002-era
+        database, so evidence, not the truth) and the Effect line of the item's P99 wiki page. Returns
+        ({source: (id or None, name)}, agreed id or None); agreed only when both name the same client spell."""
+        out = {}
+        if p2002 and iid in p2002:
+            v = p2002[iid].get(col, 0)
+            if v > 0 and v != s:
+                out["P2002"] = (v if known(v) else None, name(v))
+        w = wiki_effect.get(norm(item)) if col != "focuseffect" else None
+        if w and norm(w) == norm(name(s)):
+            if out:
+                out["P99 wiki"] = (None, w + " (as now)")
+        elif w:
+            hit = byname.get(w.strip().lower())
+            out["P99 wiki"] = (min(hit) if hit else None, w)
+        ids = {v[0] for v in out.values()}
+        agreed = ids.pop() if len(out) == 2 and len(ids) == 1 and None not in ids else None
+        return out, agreed
 
     def known(s):
         return s in client
@@ -275,6 +349,7 @@ def main():
             check(i(r[col]), source="item", kind=kind, ref=iid, ref_name=r["Name"], sources=sorted(s_),
                   live=iid <= 65535 and bool(s_),
                   era=item_era(wiki, r["Name"], kind, name(i(r[col]))) if wiki else None,
+                  era_from=era_sources(iid, r["Name"], col, i(r[col])),
                   fix_sql="UPDATE items SET %s = {twin} WHERE id = %d;" % (col, iid))
 
     # NPC spell lists, with parents, and playerbot class lists
@@ -354,7 +429,13 @@ def main():
             check(s, **k)
 
     for f in F:
-        f["fix_sql"] = f["fix_sql"].format(twin=f["twin"]) if f.get("fix_sql") and f["twin"] else None
+        src, agreed = f.pop("era_from", ({}, None))
+        if src:
+            f["era_hint"] = "; ".join("%s: %s%s" % (k, "%d " % v[0] if v[0] else "", v[1]) for k, v in sorted(src.items()))
+        if agreed:
+            f["era_spell"] = {"id": agreed, "name": client[agreed], "from": " and ".join(sorted(src))}
+        to = f["twin"] or (f.get("era_spell") or {}).get("id")
+        f["fix_sql"] = f["fix_sql"].format(twin=to) if f.get("fix_sql") and to else None
         f["bucket"] = bucket(f)
     os.makedirs(OUT, exist_ok=True)
     keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era")]
@@ -376,6 +457,8 @@ def bucket(f):
         return "choose"
     if f["twin"]:
         return "repoint"
+    if f["source"] == "item" and f.get("era") and f.get("era_spell"):
+        return "era_repoint"
     if f["source"] == "item":
         if f["kind"] == "focus":
             return "cosmetic"
@@ -394,6 +477,14 @@ def write_sql(F):
             if f["fix_sql"]:
                 o.write("%s  -- %s %s: %s %d -> %d\n" % (f["fix_sql"], f["source"], f["ref_name"][:40].replace("\n", " "),
                                                          f["spell_name"], f["spell"], f["twin"]))
+    era = [f for f in F if f["bucket"] == "era_repoint"]
+    with open(os.path.join(OUT, "era_repoint.sql"), "w") as o:
+        o.write("-- Spell audit: era items whose spell the client lacks, where P2002's item table and the item's P99 wiki\n"
+                "-- page both name the same spell the client has. Not run.\n\n")
+        for f in sorted(era, key=lambda f: f["ref"]):
+            e = f["era_spell"]
+            o.write("%s  -- %s: %d %s -> %d %s (%s)\n" % (f["fix_sql"], f["ref_name"], f["spell"], f["spell_name"],
+                                                         e["id"], e["name"], e["from"]))
     dels = [f for f in F if f["bucket"] == "delete_entry"]
     with open(os.path.join(OUT, "delete_entries.sql"), "w") as o:
         o.write("-- Spell audit: list entries whose spell the client lacks, where the same list already has a client\n"
@@ -410,6 +501,7 @@ FIX_ORDER = """## How to fix, in order
 1. **`repoint.sql`.** The same spell under its 2001 id, so there is nothing to choose. The later copies (68xx and so on)
    sometimes carry different values; the client's own record is the 2001 one, so the repoint also restores the era
    numbers.
+   **`era_repoint.sql`.** Era items whose later spell P2002 and the P99 wiki both replace with the same client spell.
 2. **`delete_entries.sql`.** NPC and bot list entries whose levels the same list already covers with a client spell
    of the same type.
 3. **Quest scripts.** Teleports and binds don't need a spell: the Translocators and the two Magi can move the player
@@ -433,6 +525,7 @@ FIX_ORDER = """## How to fix, in order
 
 BUCKETS = [  # dashboard order: key, label, short label, colour variable
     ("repoint", "Repoint to the same-name client spell", "Repoint", "--good"),
+    ("era_repoint", "Era item: repoint to the spell P2002 and the P99 wiki both give", "Era repoint", "--good"),
     ("delete_entry", "Delete the list entry: the list already covers those levels", "Delete entry", "--extra"),
     ("choose", "Era content: choose a client spell or remove", "Choose", "--crit"),
     ("era_item_choose", "Era item (P99 wiki era tag): choose a client spell", "Era item", "--serious"),
@@ -446,9 +539,10 @@ def write_dashboard(F):
     rows = []
     for n, f in enumerate(F):
         r = {k: f.get(k) for k in ("bucket", "source", "kind", "ref", "ref_name", "spell", "spell_name", "via", "twin",
-                                   "twin_name", "candidate", "zones", "npcs", "sources", "playerbot_classes", "era", "entry")}
+                                   "twin_name", "candidate", "zones", "npcs", "sources", "playerbot_classes", "era", "entry",
+                                   "era_spell", "era_hint")}
         r["i"] = n
-        r["sql"] = f.get("fix_sql") if f["bucket"] == "repoint" else (
+        r["sql"] = f.get("fix_sql") if f["bucket"] in ("repoint", "era_repoint") else (
             "DELETE FROM %s WHERE id = %d;" % ("npc_spells_entries" if f["source"] == "npc_spells" else "bot_spells_entries", f["entry"])
             if f["bucket"] == "delete_entry" else None)
         rows.append({k: v for k, v in r.items() if v not in (None, [], "")})
@@ -488,6 +582,7 @@ def write_report(F, client, SP, added):
       "(`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).\n")
     w("## Summary\n")
     names = {"repoint": "Repoint to the same-name client spell (`repoint.sql`)",
+             "era_repoint": "Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`)",
              "delete_entry": "Delete the list entry: the list already covers those levels (`delete_entries.sql`)",
              "choose": "Era content: choose a client spell or remove",
              "era_item_choose": "Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell",
@@ -532,6 +627,12 @@ def write_report(F, client, SP, added):
           [("Source", lambda f: f["source"] + " " + f["kind"]), ref, sp, ("Client twin", lambda f: "%d %s" % (f["twin"], f["twin_name"])), via],
           "Repoint: the client has the same spell under its original id",
           "Mostly classic weapons whose proc was moved to a later copy (68xx) of the same spell. `repoint.sql` has one statement each.")
+    table(sorted([f for f in live if f["bucket"] == "era_repoint"], key=order),
+          [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp,
+           ("Era spell", lambda f: "%d %s" % (f["era_spell"]["id"], f["era_spell"]["name"])), ("Source", lambda f: f["era_spell"]["from"])],
+          "Era repoint: P2002 and the P99 wiki agree on a spell the client has",
+          "P2002 is a 2002-era database and the wiki shows P99's server, so neither alone is the truth; only their agreement "
+          "is proposed here. Where they disagree, the era item below shows both. `era_repoint.sql` has one statement each.")
     table(sorted([f for f in live if f["source"] == "quest" and f["bucket"] == "choose"], key=order),
           [("Script", lambda f: f["ref"]), ("Call", lambda f: f["kind"]), sp, via, ("Line", lambda f: f["ref_name"][:90])], "Quest scripts")
     table(sorted([f for f in live if f["source"] == "trap" and f["bucket"] == "choose"], key=order),
@@ -547,7 +648,7 @@ def write_report(F, client, SP, added):
           "Bots cast these at level 60 or below, unseen by the players next to them.")
     table(sorted([f for f in live if f["bucket"] == "era_item_choose"], key=order),
           [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp,
-           ("P99 wiki", lambda f: f["era"]), via, srcol, cand],
+           ("P99 wiki", lambda f: f["era"]), ("Era sources", lambda f: f.get("era_hint", "")), via, srcol, cand],
           "Era items (P99 wiki era tag) with a later spell",
           "The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched "
           "`spdat.eff` (`tools/spdat`).")
