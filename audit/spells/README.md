@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 26 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2575 Abduction of Strength, 2881 Everlasting Breath).
-- 1809 records are filled: ids 3 to 2881, with **221 empty ids below 2010** (1, 2, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 27 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2575 Abduction of Strength, 2881 Everlasting Breath).
+- 1810 records are filled: ids 2 to 2881, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -14,11 +14,11 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 
 | What to do | item | npc_spells | bot_spells | quest | trap |
 |---|--:|--:|--:|--:|--:|
-| Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
+| Repoint to the same-name client spell (`repoint.sql`) | 1 |  |  |  |  |
 | Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) | 1 |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
 | Era content: choose a client spell or remove |  | 38 | 10 | 22 | 2 |
-| Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell | 1 |  |  |  |  |
+| Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision | 650 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 12 |  |
@@ -51,6 +51,14 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
+
+## Repoint: the client has the same spell under its original id (1)
+
+Mostly classic weapons whose proc was moved to a later copy (68xx) of the same spell. `repoint.sql` has one statement each.
+
+| Source | Ref | Spell | Client twin | Via |
+|---|---|---|---|---|
+| item proc | 24613 Veldrak's Shortblade | 6839 Static Strike | 2 Static Strike |  |
 
 ## Era repoint: P2002 and the P99 wiki agree on a spell the client has (1)
 
@@ -155,14 +163,6 @@ Bots cast these at level 60 or below, unseen by the players next to them.
 | 3008 Bard Bot | 2477 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 | 711 bot list 711 | 2617 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 711 bot list 711 | 2609 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
-
-## Era items (P99 wiki era tag) with a later spell (1)
-
-The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched `spdat.eff` (`tools/spdat`).
-
-| Item | Effect | Spell | P99 wiki | Era sources | Via | From | Candidate (hint, check it) |
-|---|---|---|---|---|---|---|---|
-| 24613 Veldrak's Shortblade | proc | 6839 Static Strike | item page, Hole Era | P2002: 22 Force Shock; P99 wiki: Static Strike (as now) |  | loot | 1392 Lightning_Call (distance 0.0) |
 
 ## List entries to delete (1)
 

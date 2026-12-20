@@ -18,7 +18,7 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 26 records, only into slots the 2001 file leaves empty:
+`PATCH_SPELLS` adds 27 records, only into slots the 2001 file leaves empty:
 
 - every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
   Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
@@ -27,7 +27,8 @@ record doesn't fit (see `fit`), writing nothing.
   Conglaciation of Bone, 2016 Dementing Visions, 2020 Circle and 2021 Ring of Surefall Glade, the Translocates
   to Iceclad (2022), Great Divide (2023), Wakening Lands (2024) and Cobalt Scar (2025), the Great Divide (2026),
   Wakening Lands (2027) and Cobalt Scar (2028) Gates, the Rings of Great Divide (2029), Wakening Lands (2030)
-  and Cobalt Scar (2031), and 2575 Abduction of Strength.
+  and Cobalt Scar (2031), and 2575 Abduction of Strength;
+- 6839 Static Strike, Veldrak's Shortblade's proc on the P99 wiki, under id 2.
 
 `OVERRIDES` in `spdat.py` changes a few `spells_new` values in the record (never in the database):
 
@@ -38,8 +39,14 @@ record doesn't fit (see `fit`), writing nothing.
   unlocked Velious travel). The client requires every no-expend reagent of a record (`0x423edb`), so the extra
   teeth `spells_new` lists would make a port ask for two or three.
 
+`COPIES` builds a record from another spell's row, for a spell whose id is past the client's last record
+(2999): Static Strike's 6839 goes in as 2, the one slot empty in both the client file and `spells_new` that the
+server accepts (`IsValidSpell` refuses 1; 2714 is still the click of the Elixirs of the Beast). The server needs
+the same spell under the new id: the spell audit's `repoint.sql` starts with the `INSERT` that copies the row,
+then points Veldrak's Shortblade at it.
+
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`9982261d…4bbf`. Earlier lists gave `f93b78cb…` (10 records) and `fa4de844…` (19).
+`0189bf08…f262`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19) and `9982261d…` (26).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after
