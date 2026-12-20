@@ -47,7 +47,16 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era)
                 2015, 2016, 2020, 2021, 2027, 2028, 2030, 2031, 2575,
                 # 2026-12-20, the same, once translated by OVERRIDES
-                1391, 2022, 2023, 2024, 2025, 2026, 2029]
+                1391, 2022, 2023, 2024, 2025, 2026, 2029,
+                # 2026-12-20, Static Strike (6839) under a free id below 3000, see COPIES
+                2]
+
+# Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
+# goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under
+# the new id, so the spell audit writes the INSERT that copies the row (repoint.sql) and repoints its users.
+# 2: the only usable such slot; 1 is refused by the server's IsValidSpell, and 2714 is still the click of the
+# 14 Elixirs of the Beast. Static Strike is Veldrak's Shortblade's proc on the P99 wiki.
+COPIES = {2: 6839}
 
 # spells_new values a patched record replaces, by spell id: later encodings the 2001 client doesn't have, and
 # data that would make the client refuse the cast. spells_new itself is not changed (the server reads it).
@@ -228,6 +237,19 @@ def check(path):
         print(f"  {col}: {len(lst)}  e.g. {lst[:3]}")
 
 
+def spell_rows(ids):
+    """spells_new rows by id, COPIES built from their source row under the new id."""
+    if not ids:
+        return {}
+    src = query(f"SELECT * FROM spells_new WHERE id IN ({','.join(str(COPIES.get(i, i)) for i in ids)})")
+    out = {}
+    for i in ids:
+        r = src.get(COPIES.get(i, i))
+        if r:
+            out[i] = {**r, "id": str(i)} if i in COPIES else r
+    return out
+
+
 def assess(ids, recs):
     """For each id: (spells_new row or None, slot, record, problems). Empty problems = fits a record
     using only values some 2001 spell already uses."""
@@ -240,7 +262,7 @@ def assess(ids, recs):
                 known[k] |= {d[f"{k}{n}"] for n in range(1, 13)}
             else:
                 known[k].add(d[k])
-    rows = query(f"SELECT * FROM spells_new WHERE id IN ({','.join(map(str, ids))})")
+    rows = spell_rows(ids)
     out = []
     for i in ids:
         if i not in rows:
@@ -339,7 +361,7 @@ def patch_client(path):
     recs = records(src, target)
     earlier = sorted(set(recs) - original)          # records an earlier patch-client run added
     if not is_original:
-        rows = query(f"SELECT id, name FROM spells_new WHERE id IN ({','.join(map(str, earlier))})") if earlier else {}
+        rows = spell_rows(earlier)
         ours = (original <= set(recs) and set(earlier) <= set(PATCH_SPELLS)
                 and all(decode(recs[i])["name"] == names[i] for i in original)
                 and all(i in rows and decode(recs[i])["name"] == rows[i]["name"] for i in earlier))
@@ -350,7 +372,7 @@ def patch_client(path):
     # Records an earlier run wrote that this PATCH_SPELLS/OVERRIDES builds differently get rewritten.
     stale = []
     if earlier:
-        rows = query(f"SELECT * FROM spells_new WHERE id IN ({','.join(map(str, earlier))})")
+        rows = spell_rows(earlier)
         stale = [i for i in earlier if encode(rows[i])[0] != recs[i]]
     missing = [i for i in PATCH_SPELLS if i not in recs] + stale
     if not missing:
