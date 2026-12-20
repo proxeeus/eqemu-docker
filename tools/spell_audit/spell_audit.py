@@ -133,12 +133,37 @@ def scan_quests():
     return calls, tokens
 
 
-def wiki_names():
+def wiki_pages():
+    """norm(title) -> categories of every P99 wiki page (aliases included), or None without the wiki cache.
+
+    The wiki tags its pages by era: "Classic Era", "Velious Era", "Chardok Revamp Era" and so on, every one of
+    them P99 content, or "Non-P99 Content". The tag, not having a page, says whether something is in this era."""
     for f in sorted(os.listdir(WIKI)) if os.path.isdir(WIKI) else []:
         if f.startswith("wiki_") and f.endswith(".pickle"):
             pages, alias = pickle.load(open(os.path.join(WIKI, f), "rb"))
-            return {norm(k) for k in pages} | {norm(k) for k in alias}
+            out = {norm(k): (p.get("cats") or []) if isinstance(p, dict) else [] for k, p in pages.items()}
+            for a, t in alias.items():
+                out.setdefault(norm(a), out.get(norm(t), []))
+            return out
     return None
+
+
+def era_tag(cats):
+    return next((c for c in cats if c.endswith(" Era")), None)
+
+
+def item_era(wiki, item, kind, spell):
+    """Why an item is era content, or "" if it isn't: its own wiki page has an era tag, or, for a spell scroll
+    without a page, the spell's page has one (the wiki has one page per spell, not per scroll)."""
+    tag = era_tag(wiki.get(norm(item), []))
+    if tag:
+        return "item page, %s" % tag
+    if kind == "scroll":
+        cats = wiki.get(norm(spell), [])
+        tag = era_tag(cats) if "Spells" in cats else None
+        if tag:
+            return "spell page, %s" % tag
+    return ""
 
 
 def norm(s):
@@ -153,7 +178,7 @@ def main():
     SP = {i(r["id"]): r for r in d["spells"]}
     added = {s: SP[s]["name"] for s in patch_spells() if s in SP and s not in client}
     client.update(added)
-    wiki = wiki_names()
+    wiki = wiki_pages()
 
     def known(s):
         return s in client
@@ -248,7 +273,8 @@ def main():
         for col, kind in (("clickeffect", "click"), ("proceffect", "proc"), ("worneffect", "worn"),
                           ("focuseffect", "focus"), ("scrolleffect", "scroll"), ("bardeffect", "bard")):
             check(i(r[col]), source="item", kind=kind, ref=iid, ref_name=r["Name"], sources=sorted(s_),
-                  live=iid <= 65535 and bool(s_), era=(norm(r["Name"]) in wiki) if wiki else None,
+                  live=iid <= 65535 and bool(s_),
+                  era=item_era(wiki, r["Name"], kind, name(i(r[col]))) if wiki else None,
                   fix_sql="UPDATE items SET %s = {twin} WHERE id = %d;" % (col, iid))
 
     # NPC spell lists, with parents, and playerbot class lists
@@ -399,7 +425,8 @@ FIX_ORDER = """## How to fix, in order
 5. **NPC lists and procs left to choose.** The candidate column is the nearest client spell with the same effect
    types and target type: a hint to check, not a fix. The Velious dragons' 2080 Call of the Zero has an exact match
    in 1771 Call of the Hero.
-6. **Era items.** The P99 wiki page of the item gives its 2001 effect.
+6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
+   the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
 """
 
@@ -408,7 +435,7 @@ BUCKETS = [  # dashboard order: key, label, short label, colour variable
     ("repoint", "Repoint to the same-name client spell", "Repoint", "--good"),
     ("delete_entry", "Delete the list entry: the list already covers those levels", "Delete entry", "--extra"),
     ("choose", "Era content: choose a client spell or remove", "Choose", "--crit"),
-    ("era_item_choose", "Era item (P99 wiki page): choose a client spell", "Era item", "--serious"),
+    ("era_item_choose", "Era item (P99 wiki era tag): choose a client spell", "Era item", "--serious"),
     ("later_item", "Later-era item: part of the keep/remove decision", "Later-era item", "--warn"),
     ("cosmetic", "Focus effect: only the item text is missing", "Cosmetic", "--none"),
 ]
@@ -463,7 +490,7 @@ def write_report(F, client, SP, added):
     names = {"repoint": "Repoint to the same-name client spell (`repoint.sql`)",
              "delete_entry": "Delete the list entry: the list already covers those levels (`delete_entries.sql`)",
              "choose": "Era content: choose a client spell or remove",
-             "era_item_choose": "Era item (has a P99 wiki page): choose a client spell",
+             "era_item_choose": "Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell",
              "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
              "cosmetic": "Focus effect: the server applies it, only the item text is missing",
              "out_of_era": "Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script)",
@@ -519,15 +546,18 @@ def write_report(F, client, SP, added):
           "Bot spell lists: choose",
           "Bots cast these at level 60 or below, unseen by the players next to them.")
     table(sorted([f for f in live if f["bucket"] == "era_item_choose"], key=order),
-          [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp, via, srcol, cand],
-          "Era items (on the P99 wiki) with a later spell",
-          "The wiki item page shows the 2001 effect; use it to pick the replacement.")
+          [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp,
+           ("P99 wiki", lambda f: f["era"]), via, srcol, cand],
+          "Era items (P99 wiki era tag) with a later spell",
+          "The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched "
+          "`spdat.eff` (`tools/spdat`).")
     table(sorted([f for f in live if f["bucket"] == "delete_entry"], key=order),
           [("Source", lambda f: f["source"]), ("List", lambda f: "%s %s" % (f["ref"], f["ref_name"])), ("Entry", lambda f: f["entry"]), ("Kind", lambda f: f["kind"]), sp],
           "List entries to delete")
     later = [f for f in live if f["bucket"] == "later_item"]
     w("## Later-era items that can be obtained (%d)\n" % len(later))
-    w("Items without a P99 wiki page whose spell the client lacks. They are later-era content, so they go with the open "
+    w("Items whose spell the client lacks and that the P99 wiki doesn't tag with an era: no page, a page tagged "
+      "Non-P99 Content, or a page without an era tag (for a scroll, the same goes for its spell's page). They are later-era content, so they go with the open "
       "keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:\n")
     w("| Effect | " + " | ".join(["loot", "merchant", "tradeskill", "quest script", "other"]) + " |")
     w("|---|--:|--:|--:|--:|--:|")
