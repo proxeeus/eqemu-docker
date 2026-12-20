@@ -2,19 +2,55 @@
 
 Runs the complete [proxeeus/Server](https://github.com/proxeeus/Server) EQEmu server (with
 Trilogy client support) in Docker: it compiles the server from your local clone of the source
-and restores your database on first run. It also clones quests, plugins, lua_modules and maps
-from GitHub, then starts login, world, ucs, queryserv and the zones for the run mode you pick.
-Every one of those repos is a normal git clone on this Mac that you can edit, commit and push.
+and restores your database on first run, or a ready-made one with all the game content when you
+have none. It also clones quests, plugins, lua_modules and maps from GitHub, then starts login,
+world, ucs, queryserv and the zones for the run mode you pick. Every one of those repos is a
+normal git clone on this Mac that you can edit, commit and push.
 
 Built for Docker Desktop on Apple Silicon. Nothing in it is Mac-specific, so it should also work on
 other Docker hosts (untested there).
+
+## What you need
+
+- **Docker Desktop** (Apple Silicon or another Docker host), with the memory and disk given in
+  [First-time setup](#first-time-setup).
+- **The EverQuest Trilogy client**, your own copy. This is the 2001 client (`eqgame.exe` built
+  21 August 2001), and the server is made for it: its login, its protocol and its game mechanics.
+  No game files come with this stack or any of its repos. Play it on Windows, or as a native Apple
+  silicon app built from your copy with
+  [everquest-trilogy-mac](https://github.com/proxeeus/everquest-trilogy-mac). The same client folder
+  is what [VisualEQ](#visualeq) reads zones from.
+
+## The stack
+
+Every part is a public repo. This one clones the others where it needs them; you edit, commit and
+push those clones with your usual git setup.
+
+| Repo | What it is | Where it goes |
+|---|---|---|
+| [proxeeus/eqemu-docker](https://github.com/proxeeus/eqemu-docker) | This repo: Docker setup, `eqctl`, first-run helpers | here |
+| [proxeeus/Server](https://github.com/proxeeus/Server) | The EQEmu server with Trilogy client support (C++) | `server/`, by `./eqctl build` |
+| [proxeeus/eqemu_db](https://github.com/proxeeus/eqemu_db) | The [starter database](#the-starter-database): game content, no player data | downloaded by `db-init` when `import/` is empty |
+| [proxeeus/quests](https://github.com/proxeeus/quests) | Quest scripts (Perl and Lua) | `content/quests/` |
+| [proxeeus/plugins](https://github.com/proxeeus/plugins) | Perl quest plugins | `content/plugins/` |
+| [proxeeus/lua_modules](https://github.com/proxeeus/lua_modules) | Lua quest modules | `content/lua_modules/` |
+| [proxeeus/maps](https://github.com/proxeeus/maps) | Zone maps (base, nav, water, path) | `content/maps/` |
+| [proxeeus/botroster](https://github.com/proxeeus/botroster) | Web: bot roster and vault | `web/botroster/` |
+| [proxeeus/playtest](https://github.com/proxeeus/playtest) | Web: playtest control panel | `web/playtest/` |
+| [proxeeus/charbrowser](https://github.com/proxeeus/charbrowser) | Web: character browser | `web/charbrowser/` |
+| [proxeeus/EQEmuAllakhazamClone](https://github.com/proxeeus/EQEmuAllakhazamClone) | Web: items, spells, NPCs, zones | `web/EQEmuAllakhazamClone/` |
+| [proxeeus/peqphpeditor](https://github.com/proxeeus/peqphpeditor) | Web: database editor | `web/peqphpeditor/` |
+| [proxeeus/visualeq](https://github.com/proxeeus/visualeq) | 3D zone and spawn editor | `visualeq/`, by `./eqctl visualeq` |
+| [proxeeus/everquest-trilogy-mac](https://github.com/proxeeus/everquest-trilogy-mac) | The Trilogy client as a native Apple silicon app, built from your own copy | wherever you like; not cloned by this stack |
+
+Each `*_REPO` / `*_REF` pair in `.env` can point a clone at another fork or branch.
 
 ## What runs
 
 | Service | What it does |
 |---|---|
 | `db` | MariaDB 10.11, data in the `eqemu_eq-db` volume |
-| `db-init` | One-shot. Imports the newest dump from `import/` into an **empty** database. Never overwrites anything |
+| `db-init` | One-shot. Imports the newest dump from `import/`, or the [starter database](#the-starter-database) when there is none, into an **empty** database. Never overwrites anything |
 | `content-init` | One-shot. Clones or safely fast-forwards `content/{quests,plugins,lua_modules,maps}` |
 | `shared-memory` | One-shot. Loads items, spells and the rest into shared memory for the zones |
 | `login` | Loginserver (Trilogy login on UDP 5996) |
@@ -58,7 +94,9 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    open -e .env
    ```
    Change every value marked `CHANGE`. The important one is `EQ_PUBLIC_IP`, this Mac's LAN IP.
-4. **Database dump.** Copy your dump (`.sql`, `.sql.gz` or `.zip`) into `import/`.
+4. **Database dump (optional).** To start from your own database, copy its dump (`.sql`, `.sql.gz`
+   or `.zip`) into `import/`. Without one, the first start downloads the
+   [starter database](#the-starter-database): all the game content, no accounts or characters.
 5. **Build.** This clones proxeeus/Server (with its submodules) into `server/`, then compiles
    it. The first build compiles the whole server, which takes a while:
    ```sh
@@ -73,8 +111,23 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    `docker compose ps` should then show `login`, `world`, `ucs`, `queryserv`, `zones` and `web`
    running. The same first start clones and configures the web tools: open
    `http://<EQ_PUBLIC_IP>:8080/` (see [Web tools](#web-tools)).
-7. **Point the EQ client at `EQ_PUBLIC_IP`.** When macOS asks whether Docker may accept
+7. **Point your Trilogy client at `EQ_PUBLIC_IP`.** In the client folder, `eqhost.txt`:
+   ```
+   [Registration Servers]
+   {
+   "192.168.1.XX:9000"
+   }
+   [Login Servers]
+   {
+   "192.168.1.XX:5996"
+   }
+   ```
+   with your `EQ_PUBLIC_IP` in place of `192.168.1.XX`. When macOS asks whether Docker may accept
    incoming connections, allow it.
+8. **Log in.** With the starter database there are no accounts yet: log in with any new name and
+   password to create yours. To make it a GM, run
+   `UPDATE account SET status = 255 WHERE name = 'yourname';` in the database (port 3307, user
+   `DB_USER`), then log in again.
 
 ## Everyday commands
 
@@ -85,6 +138,7 @@ docker compose logs -f world zones  # follow logs (files are also in ./logs)
 ./eqctl mode kunark                 # switch zone set
 ./eqctl build                       # recompile the server from ./server
 ./eqctl backup                      # dump the database to ./backups
+./eqctl publish-db                  # update the starter database on GitHub (see below)
 ./eqctl shared-memory               # after editing items/spells in the DB
 ./eqctl status
 ```
@@ -241,7 +295,30 @@ contain values such as the database password, so look before you share one.
 All game ports are published 1:1, because the client is told to connect to `EQ_PUBLIC_IP` on the
 port the server picked.
 
+## The starter database
+
+[proxeeus/eqemu_db](https://github.com/proxeeus/eqemu_db) holds `master.zip`, a copy of this
+database that anyone can use: every table, view and function, with the game content and no player
+data. `db-init` downloads it when `import/` is empty (`DB_SHARE_REPO` / `DB_SHARE_REF` in `.env`;
+empty `DB_SHARE_REPO` turns that off).
+
+To update it with your current database:
+
+```sh
+./eqctl publish-db --dry-run   # build and check it only
+./eqctl publish-db             # build, check, show the changes, ask, then commit and push
+```
+
+[`tools/db_share/tables.conf`](tools/db_share/tables.conf) decides which tables keep their rows. Tables
+marked `strip` (accounts, logins, characters, the player's bots, guilds, logs, runtime state) are
+created empty. When a table matches no rule, nothing is published until you add one, so a new
+table can't leak by accident. Before pushing, the dump is imported into a scratch database and
+checked: every table is there, the stripped ones are empty, and none of your IP addresses,
+e-mails, password hashes or `.env` passwords appear in it. The dump stays in `backups/shareable/`,
+and the eqemu_db clone it commits to is `./eqemu_db`. The repo's `TABLES.md` lists every table with
+its row count, so its diff shows what changed between two versions.
+
 ## Starting over
 
 `docker compose down -v` deletes the database volume. Only do this when you mean to re-import from
-`import/` on the next `up`; take a backup first with `./eqctl backup`.
+`import/` (or the starter database) on the next `up`; take a backup first with `./eqctl backup`.

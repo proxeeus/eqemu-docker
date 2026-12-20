@@ -6,6 +6,9 @@
 #   ./eqctl mode <name>       switch zone set (light trilogy ships kunark velious velious-noships full)
 #   ./eqctl backup [--stop]   dump the database to ./backups (--stop: stop the game first for a fully
 #                             consistent copy of the MyISAM tables, then start it again)
+#   ./eqctl publish-db [--dry-run|--yes]
+#                             publish the database without player data to DB_SHARE_REPO (eqemu_db),
+#                             the one new installs download (see tools/db_share/tables.conf)
 #   ./eqctl shared-memory     reload items/spells into shared memory and restart the zones
 #   ./eqctl visualeq          build VisualEQ as a Mac app if its source changed, then open it
 #   ./eqctl status            show what's running
@@ -74,6 +77,11 @@ case "${1:-}" in
     echo "Done: ${out} ($(du -h "$out" | cut -f1))"
     ;;
 
+  publish-db)
+    shift
+    exec tools/db_share/publish.sh "$@"
+    ;;
+
   shared-memory)
     docker compose stop zones
     docker compose run --rm --no-deps shared-memory
@@ -89,7 +97,7 @@ case "${1:-}" in
     ;;
 
   *)
-    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac
