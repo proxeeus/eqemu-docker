@@ -42,7 +42,10 @@ CLIENT_SPELLS = ROOT / "tools/spell_audit/client_spells.json"
 # The records patch-client adds: era spells the 2001 file lacks, from the late-2001 patches (Chardok revamp etc.).
 # The server must know the same list: CLIENT_ADDED_SPELL_IDS (the ids past 2010) and CLIENT_EMPTY_SPELL_IDS (the
 # ones below it, taken out) in the Server repo's common/patches/trilogy_structs.h. Change both together.
-PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881]
+# Order is history: a player's file patched with an earlier list gets only what it lacks.
+PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
+                # 2026-12-20, era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era)
+                2015, 2016, 2020, 2021, 2027, 2028, 2030, 2031, 2575]
 
 # (offset, struct format or sN for a zero-padded string of N bytes, spells_new column)
 LAYOUT = [
@@ -292,9 +295,10 @@ def find_spdat(folder):
 def patch_client(path):
     """Give a player's client the records the server expects (PATCH_SPELLS), built from their own 2001 file.
 
-    PATH is the client folder or a spdat.eff file. A folder this user can write to is patched in place,
+    PATH is the client folder or a spdat.eff file: the 2001 original, or one this tool patched with an earlier
+    PATCH_SPELLS, which gets only the records it lacks. A folder this user can write to is patched in place,
     keeping the original as spdat.eff.original; otherwise the patched file goes to backups/client/ with
-    the commands to put it in place. Either way the 2001 original is also archived in backups/client/."""
+    the commands to put it in place. The 2001 original is also archived in backups/client/."""
     path = Path(path).expanduser()
     if not path.exists():
         sys.exit(f"{path} not found. Set EQ_CLIENT_DIR in .env to the Trilogy client folder, or give the path: "
@@ -305,37 +309,49 @@ def patch_client(path):
     original = set(names)
     expected = original | set(PATCH_SPELLS)
 
-    if hashlib.sha256(src).hexdigest() != ORIGINAL_SHA256:
-        recs = records(src, target)
-        if set(recs) == expected and all(decode(recs[i])["name"] == names[i] for i in original):
-            print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added). Nothing to do.")
-            return
-        added_ids = sorted(set(recs) - original)
-        sys.exit(f"{target} is neither the 22 August 2001 spdat.eff (sha256 {ORIGINAL_SHA256[:12]}...) nor this "
-                 f"stack's patched one (records past the 2001 ones: {added_ids or 'none'}). "
-                 "Restore the original (spdat.eff.original, if this tool made one) and run it again.")
+    is_original = hashlib.sha256(src).hexdigest() == ORIGINAL_SHA256
+    recs = records(src, target)
+    earlier = sorted(set(recs) - original)          # records an earlier patch-client run added
+    if not is_original:
+        rows = query(f"SELECT id, name FROM spells_new WHERE id IN ({','.join(map(str, earlier))})") if earlier else {}
+        ours = (original <= set(recs) and set(earlier) <= set(PATCH_SPELLS)
+                and all(decode(recs[i])["name"] == names[i] for i in original)
+                and all(i in rows and decode(recs[i])["name"] == rows[i]["name"] for i in earlier))
+        if not ours:
+            sys.exit(f"{target} is neither the 22 August 2001 spdat.eff (sha256 {ORIGINAL_SHA256[:12]}...) nor one "
+                     f"this tool patched (records past the 2001 ones: {earlier or 'none'}). "
+                     "Restore the original (spdat.eff.original, if this tool made one) and run it again.")
+    missing = [i for i in PATCH_SPELLS if i not in recs]
+    if not missing:
+        print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added). Nothing to do.")
+        return
 
-    archive = ROOT / "backups/client/spdat.eff.2001-08-22"
-    archive.parent.mkdir(parents=True, exist_ok=True)
-    if not archive.exists():
-        shutil.copy2(target, archive)
-        archive.chmod(0o444)
-        print(f"Archived the 2001 original as {archive.relative_to(ROOT)}")
+    if is_original:
+        archive = ROOT / "backups/client/spdat.eff.2001-08-22"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            shutil.copy2(target, archive)
+            archive.chmod(0o444)
+            print(f"Archived the 2001 original as {archive.relative_to(ROOT)}")
+    else:
+        print(f"{target} was patched before with {len(earlier)} records; adding the {len(missing)} it lacks.")
 
-    data, added, before = patched(src, PATCH_SPELLS)
+    data, added, before = patched(src, missing)
     after = records(data)
     changed = [i for i in range(SLOTS) if src[i * RECORD:(i + 1) * RECORD] != data[i * RECORD:(i + 1) * RECORD]]
-    if set(after) != expected or sorted(changed) != sorted(PATCH_SPELLS):
+    if set(after) != expected or sorted(changed) != sorted(missing):
         sys.exit("The patched file doesn't hold exactly the 2001 records plus PATCH_SPELLS. Nothing written.")
 
     if os.access(target.parent, os.W_OK) and os.access(target, os.W_OK):
         backup = target.with_name(target.name + ".original")
-        if not backup.exists():
+        if is_original and not backup.exists():
             shutil.copy2(target, backup)
         lines = write_with_manifest(target, data, src, target.name, added, before)
         Path(str(target) + ".txt").unlink()   # no extra file in the client folder
         print("\n".join(lines))
-        print(f"Patched {target}; the original is {backup.name}. To undo: cp -p \"{backup}\" \"{target}\"")
+        undo = (f" To undo: cp -p \"{backup}\" \"{target}\"" if backup.exists()
+                else " (the 2001 original is in backups/client/spdat.eff.2001-08-22)")
+        print(f"Patched {target}.{undo}")
         return
 
     out = ROOT / "backups/client/spdat.eff.patched"
@@ -344,7 +360,8 @@ def patch_client(path):
     print(f"\n{folder} isn't writable by this user, so the patched file is {out.relative_to(ROOT)}.")
     print("Put it in place as the user who owns the client folder (or copy it to the PC with the client):")
     print(f'  cd "{folder}"')
-    print(f"  cp -p {target.name} {target.name}.original")
+    if is_original:
+        print(f"  cp -p {target.name} {target.name}.original")
     print(f'  cp "{out}" {target.name}')
 
 

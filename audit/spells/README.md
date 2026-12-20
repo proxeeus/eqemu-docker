@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 10 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 1388 Boneshear, 1389 Knight's Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2018 Aegis of Bathezid, 2881 Everlasting Breath).
-- 1793 records are filled: ids 3 to 2881, with **222 empty ids below 2010** (1, 2, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 19 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 1388 Boneshear, 1389 Knight's Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2575 Abduction of Strength, 2881 Everlasting Breath).
+- 1802 records are filled: ids 3 to 2881, with **222 empty ids below 2010** (1, 2, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -16,12 +16,12 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 |---|--:|--:|--:|--:|--:|
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
-| Era content: choose a client spell or remove |  | 40 | 10 | 22 | 2 |
-| Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell | 18 |  |  |  |  |
+| Era content: choose a client spell or remove |  | 38 | 10 | 22 | 2 |
+| Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell | 9 |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision | 650 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 12 |  |
-| Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 418 | 80 |  | 9 |
+| Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 410 | 80 |  | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -84,7 +84,7 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 | 23 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
 | 25 | necropolis | 2098 Nulling Void | 839 Lightning Breath (distance 0.0) |
 
-## NPC spell lists and procs: choose (40)
+## NPC spell lists and procs: choose (38)
 
 No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.
 
@@ -102,7 +102,6 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 147 Sontalak | cast, type 2, levels 0-255 | 2830 Annul Self |  | westwastes | 120005 Sontalak | none |
 | 149 Lady Nevederia | cast, type 4, levels 0-255 | 2080 Call of the Zero |  | templeveeshan | 124076 #Lady_Nevederia | 1771 Call of the Hero (distance 0.0) |
 | 152 Lord Vyemm | cast, type 4, levels 1-255 | 2080 Call of the Zero |  | templeveeshan | 124017 Lord_Vyemm | 1771 Call of the Hero (distance 0.0) |
-| 215 Default  Pet  Necromancer List | cast, type 1, levels 55-255 | 2015 Conglaciation of Bone |  | hateplane, necropolis, qcat | 45064 Bruax_Grengar, 45065 Nulima_Opalis, 45066 Kurne_Rextula, 45090 Lyris_Moonbane, 76051 #Ashenbone_Broodmaster, 12314 | 2005 Natures Holy Wrath (distance 3.0) |
 | 215 Default  Pet  Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | charasis, nektulos, southkarana | 14145 #Zrithsadioun, 25099 Venenzi_Oberzendi, 105180 #The_Crypt_Keeper | none |
 | 215 Default  Pet  Necromancer List | cast, type 1, levels 54-255 | 3572 Torbas' Venom Blast |  | hateplane, necropolis, qcat | 45064 Bruax_Grengar, 45065 Nulima_Opalis, 45066 Kurne_Rextula, 45090 Lyris_Moonbane, 76051 #Ashenbone_Broodmaster, 12314 | none |
 | 216 Default  Pet  Magician List | cast, type 1, levels 60-63 | 1394 Maelstrom of Electricity |  | playerbots: classes 13 |  | none |
@@ -111,7 +110,6 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 220 Default  Pet  Paladin List | cast, type 2, levels 44-58 | 3683 Ethereal Cleansing |  | firiona, velketor | 84161 #Realla_Segoan, 112048 #Jelek_Icepaw, 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | 1283 Celestial Cleansing (distance 0.0) |
 | 220 Default  Pet  Paladin List | cast, type 2, levels 52-56 | 3684 Light of Life |  | velketor | 112066 #Venar_Icepaw, 112077 #Marlek_Icepaw | none |
 | 224 Default  Pet  Beastlord List | cast, type 256, levels 44-64 | 3689 Malaria |  | cabeast, oggok | 49052 #Bordag, 106084 #Prime_Patriarch_Vuzx | 96 Counteract Disease (distance 0.25) |
-| 3 Default Necromancer List | cast, type 1, levels 55-255 | 2015 Conglaciation of Bone |  | akanon, cabeast, cabwest, feerrott, freporte, hateplane, hole, lakerathe, mischiefplane, necropolis, neriakc, oggok, pai | 10091 Thuzin_Kaver, 10092 Mheno_Raveus, 10093 Xelha_Nevagon, 10094 Opal_Darkbriar, 10123 Miocaei_Herlsas, 10124 Marv_Ori | 2005 Natures Holy Wrath (distance 3.0) |
 | 3 Default Necromancer List | cast, type 1, levels 49-53 | 3571 Torbas' Poison Blast |  | cabwest, charasis, chardok, hateplane, highpass, hole, necropolis, overthere, rathemtn, sebilis, southkarana, trakanon | 5039 Vranol_Blackguard, 14121 Sir_Nandruar, 39149 Niltoth_the_Unholy, 39150 Initiate_Sirlis, 39162 Irslak_the_Wretched,  | none |
 | 3 Default Necromancer List | cast, type 1, levels 54-255 | 3572 Torbas' Venom Blast |  | akanon, cabeast, cabwest, feerrott, freporte, hateplane, hole, lakerathe, mischiefplane, necropolis, neriakc, oggok, pai | 10091 Thuzin_Kaver, 10092 Mheno_Raveus, 10093 Xelha_Nevagon, 10094 Opal_Darkbriar, 10123 Miocaei_Herlsas, 10124 Marv_Ori | none |
 | 3041 a_glare_lord | attack proc | 2098 Nulling Void |  | fearplane | 72020 a_glare_lord, 72024 a_glare_lord, 72026 a_glare_lord, 72027 a_glare_lord, 72076 a_glare_lord | 839 Lightning Breath (distance 0.0) |
@@ -148,30 +146,21 @@ Bots cast these at level 60 or below, unseen by the players next to them.
 | 711 bot list 711 | 2617 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 711 bot list 711 | 2609 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 
-## Era items (P99 wiki era tag) with a later spell (18)
+## Era items (P99 wiki era tag) with a later spell (9)
 
 The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched `spdat.eff` (`tools/spdat`).
 
 | Item | Effect | Spell | P99 wiki | Via | From | Candidate (hint, check it) |
 |---|---|---|---|---|---|---|
 | 10821 Veridix's Shortsword | proc | 6839 Static Strike | item page, Hole Era |  | loot | 1392 Lightning_Call (distance 0.0) |
-| 19480 Spell: Conglaciation of Bone | scroll | 2015 Conglaciation of Bone | spell page, Chardok Revamp Era |  | loot, tradeskill | 2005 Natures Holy Wrath (distance 3.0) |
-| 19481 Spell: Dementing Visions | scroll | 2016 Dementing Visions | spell page, Velious Era |  | loot, tradeskill | none |
-| 19482 Spell: Circle of Surefall Glade | scroll | 2020 Circle of Surefall Glade | spell page, Chardok Revamp Era |  | loot, merchant | 565 Cazic Portal (distance 0.17) |
-| 19483 Spell: Ring of Surefall Glade | scroll | 2021 Ring of Surefall Glade | spell page, Chardok Revamp Era |  | loot, merchant | 546 Cazic Gate (distance 0.21) |
 | 19495 Spell: Dead Men Floating | scroll | 1391 Dead Men Floating | spell page, Chardok Revamp Era |  | tradeskill | none |
 | 19509 Spell: Translocate: Iceclad | scroll | 2022 Translocate: Iceclad | spell page, Chardok Revamp Era |  | loot, merchant | none |
 | 19510 Spell: Translocate: Great Divide | scroll | 2023 Translocate: Great Divide | spell page, Chardok Revamp Era |  | loot, merchant | none |
 | 19511 Spell: Translocate: Wakening Lands | scroll | 2024 Translocate: Wakening Lands | spell page, Chardok Revamp Era |  | loot, merchant | none |
 | 19512 Spell: Translocate: Cobalt Scar | scroll | 2025 Translocate: Cobalt Scar | spell page, Chardok Revamp Era |  | loot, merchant | none |
 | 19513 Spell: Great Divide Gate | scroll | 2026 Great Divide Gate | spell page, Chardok Revamp Era |  | loot, merchant | 542 North Gate (distance 0.02) |
-| 19514 Spell: Wakening Lands Gate | scroll | 2027 Wakening Lands Gate | spell page, Chardok Revamp Era |  | loot, merchant | 1325 Combine Gate (distance 0.0) |
-| 19515 Spell: Cobalt Scar Gate | scroll | 2028 Cobalt Scar Gate | spell page, Chardok Revamp Era |  | loot, merchant | 533 Ring of Toxxulia (distance 0.03) |
 | 19516 Spell: Ring of Great Divide | scroll | 2029 Ring of Great Divide | spell page, Chardok Revamp Era |  | loot, merchant | 542 North Gate (distance 0.02) |
-| 19517 Spell: Ring of Wakening Lands | scroll | 2030 Ring of Wakening Lands | spell page, Chardok Revamp Era |  | merchant | 1325 Combine Gate (distance 0.0) |
-| 19518 Spell: Ring of Cobalt Scar | scroll | 2031 Ring of Cobalt Scar | spell page, Chardok Revamp Era |  | merchant | 533 Ring of Toxxulia (distance 0.03) |
 | 24613 Veldrak's Shortblade | proc | 6839 Static Strike | item page, Hole Era |  | loot | 1392 Lightning_Call (distance 0.0) |
-| 7675 Spell: Abduction of Strength | scroll | 2575 Abduction of Strength | spell page, Sky Era |  | merchant | 1546 Divine Intervention (distance 0.73) |
 
 ## List entries to delete (1)
 

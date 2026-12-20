@@ -18,16 +18,24 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 10 records: every era item click the spell audit found with a free slot below 3000.
-1388 Boneshear, 1389 Knight's Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul,
-1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2018 Aegis of Bathezid,
-2881 Everlasting Breath. Only those 10 slots differ from the 2001 original (sha256 `b5eb4cd8…6a233`);
-built from the starter database the result is sha256 `f93b78cb…54deb7`.
+`PATCH_SPELLS` adds 19 records, only into slots the 2001 file leaves empty:
+
+- every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
+  Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
+  2012 Essence Drain, 2013 Kylie's Venom, 2018 Aegis of Bathezid, 2881 Everlasting Breath;
+- the era spell scrolls (P99 wiki: Chardok Revamp, Velious and Sky Era) whose spell fits a 2001 record as it
+  is: 2015 Conglaciation of Bone, 2016 Dementing Visions, 2020 Circle of Surefall Glade, 2021 Ring of Surefall
+  Glade, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt
+  Scar, 2575 Abduction of Strength.
+
+From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
+`fa4de844…17c2`. The first 10 alone gave `f93b78cb…54deb7`.
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after
 checking it is the 2001 original, keeps that as `spdat.eff.original`, and refuses a file it doesn't
-recognise. A client folder this user can't write to (another account, another computer) gets
+recognise. A file it patched before with a shorter `PATCH_SPELLS` gets only the records it lacks, so after
+the list grows, players run the same command again. A client folder this user can't write to (another account, another computer) gets
 `backups/client/spdat.eff.patched` and the commands to put it in place instead. Either way the 2001
 original is also kept as `backups/client/spdat.eff.2001-08-22`, and a `.txt` next to each built file
 lists the records added, both checksums and the ids still empty. None of these are in git: the repo is
@@ -42,5 +50,5 @@ the added spells: `ClientLacksSpell` in the Server repo's `common/patches/trilog
 the patched file adds past 2010 (`CLIENT_ADDED_SPELL_IDS`) and the ids still empty below it
 (`CLIENT_EMPTY_SPELL_IDS`). They must match `PATCH_SPELLS` in `spdat.py`: change both together.
 
-The patched file (sha256 `f93b78cb…`) was tried in game on 2026-12-20: the Regal Band of Bathezid casts Aegis of
-Bathezid and keeps its charges. Players still on the 2001 file see those spells blank, as before.
+The first 10 records (sha256 `f93b78cb…`) were tried in game on 2026-12-20: the Regal Band of Bathezid casts
+Aegis of Bathezid and keeps its charges. Players still on the 2001 file see those spells blank, as before.
