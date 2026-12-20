@@ -111,6 +111,7 @@ def load():
     return d
 
 
+QSPAWN = re.compile(r"(?:quest::|eq\.)(?:spawn2|unique_spawn|spawn)\s*\(\s*(\d+)")
 CALL = re.compile(r"\b(CastSpell|SpellFinished|castspell|selfcast|self_cast|cast_spell|ScribeSpell|scribespell|"
                   r"ApplySpell\w*|AddBuff|BuffFadeBySpellID|FindBuff|MemSpell|CastToClient|SpellEffect)\s*\(\s*([^,)]+)(?:,\s*([^,)]+))?", re.I)
 
@@ -424,8 +425,38 @@ def main():
             check(i(r["effectvalue"]), source="trap", kind="spell trap", ref=i(r["id"]), ref_name=r["zone"], live=r["zone"] in era_zones,
                   fix_sql="UPDATE traps SET effectvalue = {twin} WHERE id = %s;" % r["id"])
 
+    # A zone's NPC script (zone/<npc name>.pl or .lua, or zone/<npc id>.pl) runs only when that NPC spawns there,
+    # so a script for an NPC that doesn't spawn, or doesn't exist, is dormant. Names are compared normalised: script
+    # files spell the NPC's name with "-" for "`" and with spaces or underscores. Player scripts and anything outside
+    # a zone folder's top level (global, encounters, plugins) count as live.
+    # NPCs that scripts spawn (quest::spawn2, eq.spawn2, unique_spawn) appear there too, without a spawn row.
+    qspawn = collections.defaultdict(set)
+    for zone in os.listdir(QUESTS) if os.path.isdir(QUESTS) else []:
+        zd = os.path.join(QUESTS, zone)
+        if zone not in era_zones or not os.path.isdir(zd):
+            continue
+        for root, _, files in os.walk(zd):
+            for fn_ in files:
+                if fn_.endswith((".pl", ".lua")):
+                    for m in QSPAWN.finditer(open(os.path.join(root, fn_), errors="replace").read()):
+                        qspawn[int(m.group(1))].add(zone)
+    where = collections.defaultdict(set)
+    for n, zs in list(zones.items()) + list(qspawn.items()):
+        where[n] |= zs
+    spawned = {(z, norm(npcs[n]["name"])) for n, zs in where.items() if n in npcs for z in zs}
+    spawned |= {(z, str(n)) for n, zs in where.items() for z in zs}
+
+    def script_live(rel):
+        parts = rel.split(os.sep)
+        if len(parts) != 2 or parts[0] in ("global", "plugins", "lua_modules"):
+            return True
+        zone, base = parts[0], os.path.splitext(parts[1])[0]
+        if base.lower().startswith("player"):
+            return True
+        return (zone, base if base.isdigit() else norm(base)) in spawned
+
     for rel, ln, fn, s, line in calls:
-        k = dict(source="quest", kind=fn, ref="%s:%d" % (rel, ln), ref_name=line, live=True, fix_sql=None)
+        k = dict(source="quest", kind=fn, ref="%s:%d" % (rel, ln), ref_name=line, live=script_live(rel), fix_sql=None)
         if "swapped" in fn:
             add(spell=s, **k)  # a bug whether or not the client knows the spell
         else:
@@ -600,7 +631,7 @@ def write_report(F, client, SP, added):
              "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
              "cosmetic": "Focus effect: the server applies it, only the item text is missing",
              "out_of_era": "Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script)",
-             "dormant": "Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60)",
+             "dormant": "Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60)",
              "not_a_spell": "Value is not a spell id (instrument modifiers and the like)"}
     cnt = C((f["bucket"], f["source"]) for f in F)
     srcs = ["item", "npc_spells", "bot_spells", "quest", "trap"]

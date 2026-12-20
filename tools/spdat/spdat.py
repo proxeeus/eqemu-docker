@@ -49,7 +49,9 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, the same, once translated by OVERRIDES
                 1391, 2022, 2023, 2024, 2025, 2026, 2029,
                 # 2026-12-20, Static Strike (6839) under a free id below 3000, see COPIES
-                2]
+                2,
+                # 2026-12-20, NPC spells of the Velious dragons (P99 wiki: Velious Era): Call of the Zero, Gift of A'err
+                2080, 2106]
 
 # Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
 # goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under

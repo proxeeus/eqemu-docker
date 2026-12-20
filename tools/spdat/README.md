@@ -18,7 +18,7 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 27 records, only into slots the 2001 file leaves empty:
+`PATCH_SPELLS` adds 29 records, only into slots the 2001 file leaves empty:
 
 - every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
   Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
@@ -28,7 +28,9 @@ record doesn't fit (see `fit`), writing nothing.
   to Iceclad (2022), Great Divide (2023), Wakening Lands (2024) and Cobalt Scar (2025), the Great Divide (2026),
   Wakening Lands (2027) and Cobalt Scar (2028) Gates, the Rings of Great Divide (2029), Wakening Lands (2030)
   and Cobalt Scar (2031), and 2575 Abduction of Strength;
-- 6839 Static Strike, Veldrak's Shortblade's proc on the P99 wiki, under id 2.
+- 6839 Static Strike, Veldrak's Shortblade's proc on the P99 wiki, under id 2;
+- the Velious dragons' NPC spells (P99 wiki: Velious Era): 2080 Call of the Zero (Velketor, Lendiniara,
+  Dozekar, Aaryonar, Nevederia, Vyemm, Vulak`Aerr) and 2106 Gift of A'err (Vulak`Aerr).
 
 `OVERRIDES` in `spdat.py` changes a few `spells_new` values in the record (never in the database):
 
@@ -46,7 +48,8 @@ the same spell under the new id: the spell audit's `repoint.sql` starts with the
 then points Veldrak's Shortblade at it.
 
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`0189bf08…f262`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19) and `9982261d…` (26).
+`580fbe4b…dc08`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26) and
+`0189bf08…` (27).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after
