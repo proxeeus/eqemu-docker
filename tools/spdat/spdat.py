@@ -4,9 +4,12 @@
     python3 tools/spdat/spdat.py fit ID[,ID...]     say whether those spells_new rows fit a client record
     python3 tools/spdat/spdat.py build ID[,ID...] OUT   write a copy of the client file with those records
                                                     filled from spells_new, and OUT.txt listing them
+    python3 tools/spdat/spdat.py patch-client PATH  patch a player's spdat.eff with PATCH_SPELLS (what
+                                                    ./eqctl patch-client runs; PATH is the client folder
+                                                    or the spdat.eff file itself)
 
-Each takes the client file to read as a last argument; the default is the 2001 original archived in
-backups/client/ (the install's copy may already be a patched one).
+check, fit and build take the client file to read as a last argument; the default is the 2001 original
+archived in backups/client/ (the install's copy may already be a patched one).
 
 spdat.eff is 3000 records of 608 (0x260) bytes. eqgame.exe 0x48760d seeks record id * 0x260 and reads it
 straight into the spell object, so every offset below is also the offset in the client's spell object.
@@ -19,6 +22,9 @@ Only SELECT queries are run against the database.
 """
 import csv
 import hashlib
+import json
+import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -30,6 +36,13 @@ RECORD = 0x260
 SLOTS = 3000
 CANT_USE = 61          # class level the client file uses for "this class can't use it"; spells_new has 255
 ENCODING = "cp1252"    # the client's text; spells_new turned one \x92 into U+FFFD (spell 1104)
+ORIGINAL_SHA256 = "b5eb4cd8115f1b8787e734b0d1d1527fc95ead7dd0c14160db3f33df697a6233"  # 22 Aug 2001 spdat.eff
+# The 2001 file's filled records (id -> name), also read by the spell audit.
+CLIENT_SPELLS = ROOT / "tools/spell_audit/client_spells.json"
+# The records patch-client adds: era spells the 2001 file lacks, from the late-2001 patches (Chardok revamp etc.).
+# The server must know the same list: CLIENT_ADDED_SPELL_IDS (the ids past 2010) and CLIENT_EMPTY_SPELL_IDS (the
+# ones below it, taken out) in the Server repo's common/patches/trilogy_structs.h. Change both together.
+PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881]
 
 # (offset, struct format or sN for a zero-padded string of N bytes, spells_new column)
 LAYOUT = [
@@ -82,10 +95,13 @@ LAYOUT = [
 
 
 def query(sql):
-    out = subprocess.run(
-        ["docker", "compose", "exec", "-T", "db", "sh", "-c",
-         'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" -B "$MARIADB_DATABASE"'],
-        input=sql, capture_output=True, text=True, cwd=ROOT, check=True).stdout
+    try:
+        out = subprocess.run(
+            ["docker", "compose", "exec", "-T", "db", "sh", "-c",
+             'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" -B "$MARIADB_DATABASE"'],
+            input=sql, capture_output=True, text=True, cwd=ROOT, check=True).stdout
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"Can't read the database (is the stack running? docker compose up -d):\n{e.stderr.strip()}")
     csv.field_size_limit(10 ** 9)
     rd = csv.reader(out.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE)
     hdr = next(rd)
@@ -152,10 +168,16 @@ def decode(rec):
     return out
 
 
-def read_spdat(path):
-    data = Path(path).read_bytes()
-    assert len(data) == RECORD * SLOTS, f"{path} is {len(data)} bytes, expected {RECORD * SLOTS}"
+def records(data, name="spdat.eff"):
+    if len(data) != RECORD * SLOTS:
+        sys.exit(f"{name} is {len(data)} bytes, not {RECORD * SLOTS}: not a Trilogy spdat.eff")
     return {i: data[i * RECORD:(i + 1) * RECORD] for i in range(SLOTS) if any(data[i * RECORD:(i + 1) * RECORD])}
+
+
+def read_spdat(path):
+    if not Path(path).is_file():
+        sys.exit(f"{path} not found")
+    return records(Path(path).read_bytes(), path)
 
 
 def check(path):
@@ -218,10 +240,10 @@ def fit(ids, path):
             print(f"    {x}")
 
 
-def build(ids, out, path):
-    """Copy the client file and fill the empty slots of ids, refusing any that doesn't fit."""
-    src = Path(path).read_bytes()
-    recs = read_spdat(path)
+def patched(src, ids):
+    """src with the empty slots of ids filled from spells_new, the (id, name) added, and the 2001 filled set.
+    Exits, writing nothing, if any id doesn't fit (see fit)."""
+    recs = records(src)
     data = bytearray(src)
     added, refused = [], []
     for i, row, slot, rec, problems in assess(ids, recs):
@@ -234,25 +256,107 @@ def build(ids, out, path):
         print(f"refused {i} {name} [{slot}] {'; '.join(problems)}")
     if refused:
         sys.exit("Nothing written.")
+    return bytes(data), added, set(recs)
+
+
+def write_with_manifest(out, data, src, src_name, added, filled_before):
     out = Path(out)
     out.write_bytes(data)
-    digest = hashlib.sha256(data).hexdigest()
-    filled = sorted(set(recs) | {i for i, _ in added})
-    lines = [f"{out.name}: {len(data)} bytes, sha256 {digest}",
-             f"Built from {Path(path).name}, sha256 {hashlib.sha256(src).hexdigest()}",
+    filled = sorted(filled_before | {i for i, _ in added})
+    lines = [f"{out.name}: {len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()}",
+             f"Built from {src_name}, sha256 {hashlib.sha256(src).hexdigest()}",
              f"Records added from spells_new: {len(added)}"]
     lines += [f"  {i} {name}" for i, name in added]
     lines += [f"Filled records: {len(filled)}", f"Empty ids below {filled[-1]}: "
               + ",".join(str(i) for i in range(1, filled[-1]) if i not in filled)]
     Path(str(out) + ".txt").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines[:3 + len(added)]))
+    return lines[:3 + len(added)]
+
+
+def build(ids, out, path):
+    """Copy the client file and fill the empty slots of ids, refusing any that doesn't fit."""
+    src = Path(path).read_bytes()
+    data, added, before = patched(src, ids)
+    print("\n".join(write_with_manifest(out, data, src, Path(path).name, added, before)))
     print(f"Wrote {out} and {out}.txt")
+
+
+def find_spdat(folder):
+    """spdat.eff in folder, whatever its case (Windows folders are often SPDAT.EFF)."""
+    for p in Path(folder).iterdir():
+        if p.name.lower() == "spdat.eff":
+            return p
+    sys.exit(f"No spdat.eff in {folder}: is that the Trilogy client folder (the one with eqgame.exe)?")
+
+
+def patch_client(path):
+    """Give a player's client the records the server expects (PATCH_SPELLS), built from their own 2001 file.
+
+    PATH is the client folder or a spdat.eff file. A folder this user can write to is patched in place,
+    keeping the original as spdat.eff.original; otherwise the patched file goes to backups/client/ with
+    the commands to put it in place. Either way the 2001 original is also archived in backups/client/."""
+    path = Path(path).expanduser()
+    if not path.exists():
+        sys.exit(f"{path} not found. Set EQ_CLIENT_DIR in .env to the Trilogy client folder, or give the path: "
+                 f"./eqctl patch-client <client folder or spdat.eff>")
+    target = find_spdat(path) if path.is_dir() else path
+    src = target.read_bytes()
+    names = {int(k): v for k, v in json.load(open(CLIENT_SPELLS)).items()}
+    original = set(names)
+    expected = original | set(PATCH_SPELLS)
+
+    if hashlib.sha256(src).hexdigest() != ORIGINAL_SHA256:
+        recs = records(src, target)
+        if set(recs) == expected and all(decode(recs[i])["name"] == names[i] for i in original):
+            print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added). Nothing to do.")
+            return
+        added_ids = sorted(set(recs) - original)
+        sys.exit(f"{target} is neither the 22 August 2001 spdat.eff (sha256 {ORIGINAL_SHA256[:12]}...) nor this "
+                 f"stack's patched one (records past the 2001 ones: {added_ids or 'none'}). "
+                 "Restore the original (spdat.eff.original, if this tool made one) and run it again.")
+
+    archive = ROOT / "backups/client/spdat.eff.2001-08-22"
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if not archive.exists():
+        shutil.copy2(target, archive)
+        archive.chmod(0o444)
+        print(f"Archived the 2001 original as {archive.relative_to(ROOT)}")
+
+    data, added, before = patched(src, PATCH_SPELLS)
+    after = records(data)
+    changed = [i for i in range(SLOTS) if src[i * RECORD:(i + 1) * RECORD] != data[i * RECORD:(i + 1) * RECORD]]
+    if set(after) != expected or sorted(changed) != sorted(PATCH_SPELLS):
+        sys.exit("The patched file doesn't hold exactly the 2001 records plus PATCH_SPELLS. Nothing written.")
+
+    if os.access(target.parent, os.W_OK) and os.access(target, os.W_OK):
+        backup = target.with_name(target.name + ".original")
+        if not backup.exists():
+            shutil.copy2(target, backup)
+        lines = write_with_manifest(target, data, src, target.name, added, before)
+        Path(str(target) + ".txt").unlink()   # no extra file in the client folder
+        print("\n".join(lines))
+        print(f"Patched {target}; the original is {backup.name}. To undo: cp -p \"{backup}\" \"{target}\"")
+        return
+
+    out = ROOT / "backups/client/spdat.eff.patched"
+    print("\n".join(write_with_manifest(out, data, src, target.name, added, before)))
+    folder = target.parent
+    print(f"\n{folder} isn't writable by this user, so the patched file is {out.relative_to(ROOT)}.")
+    print("Put it in place as the user who owns the client folder (or copy it to the PC with the client):")
+    print(f'  cd "{folder}"')
+    print(f"  cp -p {target.name} {target.name}.original")
+    print(f'  cp "{out}" {target.name}')
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if not args or args[0] not in ("check", "fit", "build"):
+    if not args or args[0] not in ("check", "fit", "build", "patch-client"):
         sys.exit(__doc__)
+    if args[0] == "patch-client":
+        if len(args) < 2 or not args[1]:
+            sys.exit("usage: spdat.py patch-client <client folder or spdat.eff>")
+        patch_client(args[1])
+        sys.exit(0)
     if args[0] == "check":
         check(args[1] if len(args) > 1 else DEFAULT_SPDAT)
     elif args[0] == "fit":

@@ -11,6 +11,9 @@
 #                             the one new installs download (see tools/db_share/tables.conf)
 #   ./eqctl shared-memory     reload items/spells into shared memory and restart the zones
 #   ./eqctl visualeq          build VisualEQ as a Mac app if its source changed, then open it
+#   ./eqctl patch-client [PATH]
+#                             add the spells the server expects to the client's spdat.eff, built from
+#                             your own copy (PATH: client folder or spdat.eff; default EQ_CLIENT_DIR)
 #   ./eqctl status            show what's running
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -92,12 +95,16 @@ case "${1:-}" in
     exec docker/visualeq/mac-app.sh
     ;;
 
+  patch-client)
+    exec python3 tools/spdat/spdat.py patch-client "${2:-$(envval EQ_CLIENT_DIR "")}"
+    ;;
+
   status)
     docker compose ps
     ;;
 
   *)
-    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac

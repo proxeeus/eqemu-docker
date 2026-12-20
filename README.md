@@ -124,7 +124,21 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    ```
    with your `EQ_PUBLIC_IP` in place of `192.168.1.XX`. When macOS asks whether Docker may accept
    incoming connections, allow it.
-8. **Log in.** With the starter database there are no accounts yet: log in with any new name and
+8. **Patch the client's spell file.** The client knows a spell only from its own `spdat.eff`, and
+   the August 2001 one lacks the spells of the late-2001 patches (the Chardok revamp's Regal Band of
+   Bathezid, the Essence weapons, Everlasting Breath and a few more). The server expects them, so
+   add them to your copy, with the stack running:
+   ```bash
+   ./eqctl patch-client
+   ```
+   It reads the client folder from `EQ_CLIENT_DIR` in `.env` (or give the folder or the `spdat.eff`
+   file as an argument), checks that the file is the 2001 original, keeps it as `spdat.eff.original`
+   next to it (and a copy in `backups/client/`), and writes the patched file in its place. Nothing
+   is downloaded: the new records are built from your file and the database. If the client is on
+   another computer, copy its `spdat.eff` here, run the command on that file, and copy
+   `backups/client/spdat.eff.patched` back as `spdat.eff`. Without the patch the game works, but
+   those spells show up blank. Details: [tools/spdat](tools/spdat/README.md).
+9. **Log in.** With the starter database there are no accounts yet: log in with any new name and
    password to create yours. To make it a GM, run
    `UPDATE account SET status = 255 WHERE name = 'yourname';` in the database (port 3307, user
    `DB_USER`), then log in again.
@@ -140,6 +154,7 @@ docker compose logs -f world zones  # follow logs (files are also in ./logs)
 ./eqctl backup                      # dump the database to ./backups
 ./eqctl publish-db                  # update the starter database on GitHub (see below)
 ./eqctl shared-memory               # after editing items/spells in the DB
+./eqctl patch-client                # add the server's extra spells to the client's spdat.eff
 ./eqctl status
 ```
 
