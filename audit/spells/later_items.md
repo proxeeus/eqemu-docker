@@ -122,112 +122,19 @@
 | 63050 Bonebite | proc | 3801 Miasma | quest script |
 | 7119 Spell: Ethereal Light | scroll | 2182 Ethereal Light | tradeskill |
 | 7121 Spell: Ethereal Remedy | scroll | 2462 Ethereal Remedy | tradeskill |
-| 7607 Spell: Mark of Retribution | scroll | 2507 Mark of Retribution | loot |
 | 7608 Spell: Judgment | scroll | 2508 Judgment | tradeskill |
 | 7618 Spell: Ro's Smoldering Disjunction | scroll | 2518 Ro's Smoldering Disjunction | tradeskill |
 | 7619 Spell: Circle of Seasons | scroll | 2519 Circle of Seasons | tradeskill |
 | 7620 Spell: Nature's Recovery | scroll | 2520 Nature's Recovery | tradeskill |
-| 7636 Spell: Transons Elemental Infusion | scroll | 2536 Transon's Elemental Infusion | loot |
 | 7656 Spell: Firetree's Familiar Augment | scroll | 2556 Firetree's Familiar Augment | tradeskill |
 | 7658 Spell: Decession | scroll | 2558 Decession | tradeskill |
 | 7668 Spell: Horrifying Visage | scroll | 2568 Horrifying Visage | tradeskill |
 | 7685 Spell: Valor of Marr | scroll | 2585 Valor of Marr | quest script |
-| 7698 Spell: Mark of the Predator | scroll | 2598 Mark of the Predator | loot |
-| 7711 Spell: Sharik's Replenishing | scroll | 2611 Sharik's Replenishing | loot |
-| 7712 Spell: Spirit of Sharik | scroll | 2612 Spirit of Sharik | loot |
-| 7713 Spell: Keshuval's Rejuvenation | scroll | 2613 Keshuval's Rejuvenation | loot, quest script |
-| 7714 Spell: Spirit of Keshuval | scroll | 2614 Spirit of Keshuval | loot |
-| 7715 Spell: Herikol's Soothing | scroll | 2615 Herikol's Soothing | loot |
-| 7716 Spell: Spirit of Herikol | scroll | 2616 Spirit of Herikol | loot |
-| 7717 Spell: Yekan's Recovery | scroll | 2617 Yekan's Recovery | loot |
-| 7718 Spell: Spirit of Yekan | scroll | 2618 Spirit of Yekan | loot |
-| 7719 Spell: Yekan's Quickening | scroll | 2619 Yekan's Quickening | loot |
-| 7720 Spell: Vigor of Zehkes | scroll | 2620 Vigor of Zehkes | loot |
-| 7721 Spell: Spirit of Kashek | scroll | 2621 Spirit of Kashek | loot |
-| 7724 Spell: Sha's Restoration | scroll | 2624 Sha's Restoration | loot |
-| 7725 Spell: Omakin's Alacrity | scroll | 2625 Omakin's Alacrity | loot |
-| 7728 Spell: Sha's Ferocity | scroll | 2628 Sha's Ferocity | loot |
-| 7729 Spell: Spiritual Purity | scroll | 2629 Spiritual Purity | loot |
-| 7730 Spell: Spiritual Strength | scroll | 2630 Spiritual Strength | loot |
-| 7733 Spell: Spirit of Khaliz | scroll | 2633 Spirit of Khaliz | loot |
-| 7734 Spell: Sha's Lethargy | scroll | 2634 Sha's Lethargy | loot |
-| 7735 Spell: Spirit of Lightning | scroll | 2635 Spirit of Lightning | loot |
-| 7736 Spell: Spirit of the Blizzard | scroll | 2636 Spirit of the Blizzard | loot |
-| 7737 Spell: Spirit of Inferno | scroll | 2637 Spirit of Inferno | loot |
-| 7738 Spell: Spirit of the Scorpion | scroll | 2638 Spirit of the Scorpion | loot |
-| 7739 Spell: Spirit of Vermin | scroll | 2639 Spirit of Vermin | loot |
-| 7740 Spell: Spirit of Wind | scroll | 2640 Spirit of Wind | loot |
-| 7741 Spell: Spirit of the Storm | scroll | 2641 Spirit of the Storm | loot |
+| 7713 Spell: Keshuval's Rejuvenation | scroll | 2613 Keshuval's Rejuvenation | quest script |
 | 19497 Spell: Maelstrom of Electricity | scroll | 1394 Maelstrom of Electricity | tradeskill |
-| 23480 Spell: Reanimation | scroll | 2168 Reanimation | loot |
-| 23483 Spell: Renewal | scroll | 2171 Renewal | loot |
-| 23484 Spell: Restoration | scroll | 2172 Restoration | loot |
-| 26608 Ancient: High Priest's Bulwark | scroll | 2109 Ancient: High Priest's Bulwark | loot |
-| 26609 Ancient: Legacy of Blades | scroll | 2125 Ancient: Legacy of Blades | loot |
-| 26610 Ancient: Starfire of Ro | scroll | 2126 Ancient: Starfire of Ro | loot |
-| 26611 Ancient: Feral Avatar | scroll | 2112 Ancient: Feral Avatar | loot |
-| 26612 Ancient: Scourge of Nife | scroll | 2113 Ancient: Scourge of Nife | loot |
-| 26613 Ancient: Master of Death | scroll | 2114 Ancient: Master of Death | loot |
-| 26614 Ancient: Lifebane | scroll | 2115 Ancient: Lifebane | loot |
-| 26615 Ancient: Destruction of Ice | scroll | 2116 Ancient: Destruction of Ice | loot |
-| 26616 Ancient: Greater Concussion | scroll | 2117 Ancient: Greater Concussion | loot |
-| 26617 Ancient: Shock of Sun | scroll | 2118 Ancient: Shock of Sun | loot |
-| 26618 Ancient: Burnout Blaze | scroll | 2119 Ancient: Burnout Blaze | loot |
-| 26619 Ancient: Eternal Rapture | scroll | 2120 Ancient: Eternal Rapture | loot |
-| 26620 Ancient: Chaotic Visions | scroll | 2121 Ancient: Chaotic Visions | loot |
-| 26621 Ancient: Gift of Aegolism | scroll | 2122 Ancient: Gift of Aegolism | loot |
-| 26622 Ancient: Lcea's Lament | scroll | 1196 Ancient: Lcea's Lament | loot |
-| 26623 Ancient: Lullaby of Shadow | scroll | 1197 Ancient: Lullaby of Shadow | loot |
-| 27966 Spell: Grimling Gate | scroll | 2418 Grimling Gate | loot |
-| 27968 Spell: Grimling Portal | scroll | 2420 Grimling Portal | loot |
-| 27971 Spell: Twilight Gate | scroll | 2423 Twilight Gate | loot |
-| 27972 Spell: Circle of Twilight | scroll | 2424 Circle of Twilight | loot |
-| 27973 Spell: Twilight Portal | scroll | 2425 Twilight Portal | loot |
-| 27974 Spell: Translocate:Twilight | scroll | 2426 Translocate: Twilight | loot |
-| 27976 Spell: Dawnshroud Gate | scroll | 2428 Dawnshroud Gate | loot |
-| 27977 Spell: Circle of Dawnshroud | scroll | 2429 Circle of Dawnshroud | loot |
-| 27978 Spell: Dawnshroud Portal | scroll | 2430 Dawnshroud Portal | loot |
-| 27981 Spell: Ring of the Nexus | scroll | 2433 Ring of the Nexus | loot |
-| 28216 Spell: Lesser Summon Corpse | scroll | 2213 Lesser Summon Corpse | loot, quest script |
-| 28720 Spell: Blast of Frost | scroll | 2068 Blast of Frost | loot |
+| 28216 Spell: Lesser Summon Corpse | scroll | 2213 Lesser Summon Corpse | quest script |
 | 59006 Spell: Blood of Pain | scroll | 3686 Blood of Pain | quest script |
 | 59008 Spell: Icewind | scroll | 3688 Icewind | quest script |
 | 59016 Spell: Scryer's Trespass | scroll | 3697 Scryer's Trespass | quest script |
 | 59019 Spell: Auspice | scroll | 3702 Auspice | quest script |
-| 59520 Spell: Circle of Stonebrunt | scroll | 3792 Circle of Stonebrunt | loot |
-| 59521 Spell: Stonebrunt Portal | scroll | 3793 Stonebrunt Portal | loot |
-| 59522 Spell: Ring of Stonebrunt | scroll | 3794 Ring of Stonebrunt | loot |
-| 59523 Spell: Stonebrunt Gate | scroll | 3795 Stonebrunt Gate | loot |
-| 59524 Spell: Translocate Stonebrunt | scroll | 3833 Translocate: Stonebrunt | loot |
-| 59529 Spell: Mass Clarify Mana | scroll | 3981 Mass Clarify Mana | loot |
-| 59530 Spell: Mass Crystallize Mana | scroll | 3982 Mass Crystallize Mana | loot |
-| 59531 Spell: Mass Distill Mana | scroll | 3983 Mass Distill Mana | loot |
-| 59532 Spell: Mass Enchant Adamantite | scroll | 3984 Mass Enchant Adamantite | loot |
-| 59533 Spell: Mass Enchant Brellium | scroll | 3985 Mass Enchant Brellium | loot |
-| 59534 Spell: Mass Enchant Clay | scroll | 3986 Mass Enchant Clay | loot |
-| 59535 Spell: Mass Enchant Electrum | scroll | 3987 Mass Enchant Electrum | loot |
-| 59536 Spell: Mass Enchant Gold | scroll | 3988 Mass Enchant Gold | loot |
-| 59537 Spell: Mass Enchant Mithril | scroll | 3989 Mass Enchant Mithril | loot |
-| 59538 Spell: Mass Enchant Platinum | scroll | 3990 Mass Enchant Platinum | loot |
-| 59539 Spell: Mass Enchant Silver | scroll | 3991 Mass Enchant Silver | loot |
-| 59540 Spell: Mass Enchant Steel | scroll | 3992 Mass Enchant Steel | loot |
-| 59541 Spell: Mass Enchant Velium | scroll | 3993 Mass Enchant Velium | loot |
-| 59542 Spell: Mass Imbue Amber | scroll | 3994 Mass Imbue Amber | loot |
-| 59543 Spell: Mass Imbue Black Pearl | scroll | 3995 Mass Imbue Black Pearl | loot |
-| 59544 Spell: Mass Imbue Black Sapphire | scroll | 3996 Mass Imbue Black Sapphire | loot |
-| 59545 Spell: Mass Imbue Diamond | scroll | 3997 Mass Imbue Diamond | loot |
-| 59546 Spell: Mass Imbue Emerald | scroll | 3998 Mass Imbue Emerald | loot |
-| 59547 Spell: Mass Imbue Fire Opal | scroll | 3999 Mass Imbue Fire Opal | loot |
-| 59548 Spell: Mass Imbue Ivory | scroll | 4000 Mass Imbue Ivory | loot |
-| 59549 Spell: Mass Imbue Jade | scroll | 4001 Mass Imbue Jade | loot |
-| 59550 Spell: Mass Imbue Opal | scroll | 4002 Mass Imbue Opal | loot |
-| 59551 Spell: Mass Imbue Peridot | scroll | 4003 Mass Imbue Peridot | loot |
-| 59552 Spell: Mass Imbue Plains Pebble | scroll | 4004 Mass Imbue Plains Pebble | loot |
-| 59553 Spell: Mass Imbue Rose Quartz | scroll | 4005 Mass Imbue Rose Quartz | loot |
-| 59554 Spell: Mass Imbue Ruby | scroll | 4006 Mass Imbue Ruby | loot |
-| 59555 Spell: Mass Imbue Sapphire | scroll | 4007 Mass Imbue Sapphire | loot |
-| 59556 Spell: Mass Imbue Topaz | scroll | 4008 Mass Imbue Topaz | loot |
-| 59557 Spell: Mass Purify Mana | scroll | 4009 Mass Purify Mana | loot |
-| 59558 Spell: Mass Thicken Mana | scroll | 4010 Mass Thicken Mana | loot |
-| 59559 Spell: Kindle | scroll | 4011 Kindle | loot |
 | 59892 Tome of Corroded Axe | scroll | 4937 Corroded Axe | start |
