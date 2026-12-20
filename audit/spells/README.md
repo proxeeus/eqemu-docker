@@ -19,10 +19,10 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  |  |  |  |  |
 | Era content: choose a client spell or remove |  | 1 |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision | 649 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 229 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
-| Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 7 | 20 | 10 |  |
-| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 412 | 80 | 23 | 9 |
+| Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 1 | 7 | 20 | 10 |  |
+| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 6236 | 412 | 80 | 23 | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -60,16 +60,16 @@ No client spell of that type covers those levels in the list, so deleting the en
 |---|---|---|---|---|---|---|
 | 254 ZonersLevitate | cast, type 8, levels 1-255 | 769 Levitate Test |  | airplane, butcher, freporte, oasis, oot, overthere, timorous | 10197 #_ZonerToOot, 37160 #Boat_Controller, 68264 #_#_2, 68315 #Boat_watcher, 68316 #Zoner_to_Oot, 68322 #Zoner_to_Timor | none |
 
-## Later-era items that can be obtained (649)
+## Later-era items that can be obtained (229)
 
 Items whose spell the client lacks and that the P99 wiki doesn't tag with an era: no page, a page tagged Non-P99 Content, or a page without an era tag (for a scroll, the same goes for its spell's page). They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 95 | 170 | 50 | 8 | 1 |
-| click | 0 | 0 | 279 | 41 | 0 |
-| proc | 1 | 0 | 35 | 39 | 0 |
-| worn | 0 | 0 | 19 | 1 | 0 |
+| scroll | 95 | 0 | 10 | 7 | 1 |
+| click | 0 | 0 | 56 | 25 | 0 |
+| proc | 0 | 0 | 0 | 37 | 0 |
+| worn | 0 | 0 | 0 | 0 | 0 |
 | bard | 0 | 0 | 0 | 0 | 0 |
 
 The full list is in `later_items.md`.

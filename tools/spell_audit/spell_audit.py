@@ -103,14 +103,16 @@ def load():
                     "ON lt.lootdrop_id=le.lootdrop_id WHERE le.chance>0 AND lt.probability>0"),
         "merchant": sql("SELECT DISTINCT item, merchantid FROM merchantlist"),
         "other": sql("SELECT item_id AS item, 'start' AS src FROM starting_items UNION SELECT item, 'ground' FROM ground_spawns "
-                     "UNION SELECT Itemid, 'forage' FROM forage UNION SELECT Itemid, 'fishing' FROM fishing "
-                     "UNION SELECT e.item_id, 'tradeskill' FROM tradeskill_recipe_entries e JOIN tradeskill_recipe r "
-                     "ON r.id=e.recipe_id WHERE e.successcount>0 AND r.enabled=1"),
+                     "UNION SELECT Itemid, 'forage' FROM forage UNION SELECT Itemid, 'fishing' FROM fishing"),
+        "recipes": sql("SELECT e.recipe_id, e.item_id, e.componentcount, e.successcount, e.iscontainer "
+                       "FROM tradeskill_recipe_entries e JOIN tradeskill_recipe r ON r.id=e.recipe_id WHERE r.enabled=1"),
         "traps": sql("SELECT id,zone,effect,effectvalue FROM traps"),
     }
     return d
 
 
+NPC_ID = re.compile(r"(?:spawn2|unique_spawn|spawn|signalwith|signal|depopall|isnpcspawned|GetMobByNpcTypeID|"
+                    r"GetNPCByNPCTypeID|CountByNPCTypeID|GetNPCTypeID\(\)\s*==)\s*\(?\s*(\d{4,6})")
 QSPAWN = re.compile(r"(?:quest::|eq\.)(?:spawn2|unique_spawn|spawn)\s*\(\s*(\d+)")
 CALL = re.compile(r"\b(CastSpell|SpellFinished|castspell|selfcast|self_cast|cast_spell|ScribeSpell|scribespell|"
                   r"ApplySpell\w*|AddBuff|BuffFadeBySpellID|FindBuff|MemSpell|CastToClient|SpellEffect)\s*\(\s*([^,)]+)(?:,\s*([^,)]+))?", re.I)
@@ -125,9 +127,12 @@ def scan_quests():
             path = os.path.join(d, f)
             rel = os.path.relpath(path, QUESTS)
             text = open(path, encoding="latin1").read()
-            tokens.update(int(n) for n in re.findall(r"(?<![\w.])(\d{4,6})(?![\w.])", text))
             for ln, line in enumerate(text.split("\n"), 1):
                 code = line.split("#")[0] if f.endswith(".pl") else line.split("--")[0]
+                # Item ids a script may give or take: numbers outside comments, minus the NPC ids it spawns,
+                # signals or looks up (those share the item ids' range and made Lake Rathetear look full of items).
+                npc_ids = {m.group(1) for m in NPC_ID.finditer(code)}
+                tokens.update(int(n) for n in re.findall(r"(?<![\w.])(\d{4,6})(?![\w.])", code) if n not in npc_ids)
                 for m in CALL.finditer(code):
                     a = m.group(2).strip().strip("\"'")
                     b = (m.group(3) or "").strip().strip("\"'")
@@ -321,6 +326,24 @@ def main():
             src[i(r["item"])].add("merchant")
     for r in d["other"]:
         src[i(r["item"])].add(r["src"])
+    # A recipe's product counts only if every ingredient can be had (looted, bought, found or crafted in turn);
+    # the container is not checked. Most recipes behind later items need later ingredients.
+    recipes = collections.defaultdict(lambda: (set(), set()))
+    for r in d["recipes"]:
+        if i(r["iscontainer"]) != 1:
+            if i(r["componentcount"]) > 0:
+                recipes[i(r["recipe_id"])][0].add(i(r["item_id"]))
+            if i(r["successcount"]) > 0:
+                recipes[i(r["recipe_id"])][1].add(i(r["item_id"]))
+    have, grew = set(src), True
+    while grew:
+        grew = False
+        for need, make in recipes.values():
+            if need and need <= have and not make <= have:
+                for it in make - have:
+                    src[it].add("tradeskill")
+                have |= make
+                grew = True
 
     F = []
 
