@@ -17,7 +17,7 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  |  |  |  |  |
-| Era content: choose a client spell or remove |  |  |  |  |  |
+| Era content: choose a client spell or remove |  | 1 |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision | 649 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
@@ -51,6 +51,14 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
+
+## NPC spell lists and procs: choose (1)
+
+No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.
+
+| List | Kind | Spell | Via | Where | NPCs | Candidate (hint, check it) |
+|---|---|---|---|---|---|---|
+| 254 ZonersLevitate | cast, type 8, levels 1-255 | 769 Levitate Test |  | airplane, butcher, freporte, oasis, oot, overthere, timorous | 10197 #_ZonerToOot, 37160 #Boat_Controller, 68264 #_#_2, 68315 #Boat_watcher, 68316 #Zoner_to_Oot, 68322 #Zoner_to_Timor | none |
 
 ## Later-era items that can be obtained (649)
 

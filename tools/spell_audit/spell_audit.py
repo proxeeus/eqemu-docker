@@ -383,11 +383,17 @@ def main():
     for e in d["entries"]:
         by_list[i(e["npc_spells_id"])].append(e)
 
+    def target(s):
+        return SP[s]["targettype"] if s in SP else None
+
     def covered(entries, e):
-        """A client-known spell of the same type in the same list overlapping the entry's levels."""
+        """Client-known spells of the same type and target type in the same list cover every level of the entry.
+        The target type matters: ZonersLevitate (the boat zoners) has 769 Levitate Test, an area levitate on the
+        players around the dock, and 970 Levitation, which only levitates the zoner itself."""
         lo, hi = i(e["minlevel"]), min(i(e["maxlevel"]), 65)
         spans = sorted((i(o["minlevel"]), i(o["maxlevel"])) for o in entries
-                       if o is not e and o["type"] == e["type"] and known(i(o["spellid"])))
+                       if o is not e and o["type"] == e["type"] and known(i(o["spellid"]))
+                       and target(i(o["spellid"])) == target(i(e["spellid"])))
         for a, b in spans:  # every level of the entry must be covered
             if a <= lo <= b:
                 lo = b + 1
