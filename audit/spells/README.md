@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 35 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2098 Nulling Void, 2106 Gift of A'err, 2130 Horrific Force, 2575 Abduction of Strength, 2582 Desist, 2830 Annul Self, 2881 Everlasting Breath, 2903 Breath of the Shissar).
-- 1818 records are filled: ids 2 to 2903, with **220 empty ids below 2010** (1, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773, 774 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 36 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 769 Levitate Test, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2098 Nulling Void, 2106 Gift of A'err, 2130 Horrific Force, 2575 Abduction of Strength, 2582 Desist, 2830 Annul Self, 2881 Everlasting Breath, 2903 Breath of the Shissar).
+- 1819 records are filled: ids 2 to 2903, with **219 empty ids below 2010** (1, 523, 637, 638, 639, 751, 770, 771, 772, 773, 774, 852 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -17,7 +17,7 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Era item: repoint to the spell P2002 and the P99 wiki both give (`era_repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  |  |  |  |  |
-| Era content: choose a client spell or remove |  | 1 |  |  |  |
+| Era content: choose a client spell or remove |  |  |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision |  |  |  |  |  |
 | Focus effect: left out. The Trilogy item (`ClassicItem_Struct`) has no focus field, so the client shows none; the server applies it. The 8 era items with one (the Temple Era pet-focus weapons, the Staves of Elemental Mastery) were checked against the P99 wiki on 2026-12-20: same focus names | 8 |  |  |  |  |
@@ -51,14 +51,6 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
-
-## NPC spell lists and procs: choose (1)
-
-No client spell of that type covers those levels in the list, so deleting the entry leaves a gap.
-
-| List | Kind | Spell | Via | Where | NPCs | Candidate (hint, check it) |
-|---|---|---|---|---|---|---|
-| 254 ZonersLevitate | cast, type 8, levels 1-255 | 769 Levitate Test |  | airplane, butcher, freporte, oasis, oot, overthere, timorous | 10197 #_ZonerToOot, 37160 #Boat_Controller, 68264 #_#_2, 68315 #Boat_watcher, 68316 #Zoner_to_Oot, 68322 #Zoner_to_Timor | none |
 
 ## Later-era items that can be obtained (0)
 

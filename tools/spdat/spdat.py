@@ -57,7 +57,9 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # 2026-12-20, era NPCs' spells (Chardok, Plane of Fear, Velious): Nulling Void (the Dragon Necropolis
                 # traps), Horrific Force (sarnak caedosaur), Desist (emerald watcher), Annul Self (Sontalak),
                 # Breath of the Shissar (Wraith of a Shissar)
-                2098, 2130, 2582, 2830, 2903]
+                2098, 2130, 2582, 2830, 2903,
+                # 2026-12-20, Levitate Test: the boat dock zoners' area levitate (ZonersLevitate), an empty 2001 slot
+                769]
 
 # Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
 # goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under
