@@ -17,8 +17,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
 | Era content: choose a client spell or remove |  | 40 | 10 | 22 | 2 |
-| Era item (has a P99 wiki page): choose a client spell | 4 |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision | 664 |  |  |  |  |
+| Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell | 18 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 650 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 12 |  |
 | Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 418 | 80 |  | 9 |
@@ -46,7 +46,8 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
 5. **NPC lists and procs left to choose.** The candidate column is the nearest client spell with the same effect
    types and target type: a hint to check, not a fix. The Velious dragons' 2080 Call of the Zero has an exact match
    in 1771 Call of the Hero.
-6. **Era items.** The P99 wiki page of the item gives its 2001 effect.
+6. **Era items.** The P99 wiki tags the item (or, for a spell scroll, its spell) with an era. The wiki page gives
+   the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
 
 ## Quest scripts (22)
@@ -147,16 +148,30 @@ Bots cast these at level 60 or below, unseen by the players next to them.
 | 711 bot list 711 | 2617 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 711 bot list 711 | 2609 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 
-## Era items (on the P99 wiki) with a later spell (4)
+## Era items (P99 wiki era tag) with a later spell (18)
 
-The wiki item page shows the 2001 effect; use it to pick the replacement.
+The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched `spdat.eff` (`tools/spdat`).
 
-| Item | Effect | Spell | Via | From | Candidate (hint, check it) |
-|---|---|---|---|---|---|
-| 10821 Veridix's Shortsword | proc | 6839 Static Strike |  | loot | 1392 Lightning_Call (distance 0.0) |
-| 24613 Veldrak's Shortblade | proc | 6839 Static Strike |  | loot | 1392 Lightning_Call (distance 0.0) |
-| 51141 Essence of Gukta | click | 4017 Illusion: Guktan |  | quest script, tradeskill | 243 Illusion: Iksar (distance 0.61) |
-| 5138 Pride of the Legion | proc | 5221 Rage of Xyzith |  | quest script | 1392 Lightning_Call (distance 0.0) |
+| Item | Effect | Spell | P99 wiki | Via | From | Candidate (hint, check it) |
+|---|---|---|---|---|---|---|
+| 10821 Veridix's Shortsword | proc | 6839 Static Strike | item page, Hole Era |  | loot | 1392 Lightning_Call (distance 0.0) |
+| 19480 Spell: Conglaciation of Bone | scroll | 2015 Conglaciation of Bone | spell page, Chardok Revamp Era |  | loot, tradeskill | 2005 Natures Holy Wrath (distance 3.0) |
+| 19481 Spell: Dementing Visions | scroll | 2016 Dementing Visions | spell page, Velious Era |  | loot, tradeskill | none |
+| 19482 Spell: Circle of Surefall Glade | scroll | 2020 Circle of Surefall Glade | spell page, Chardok Revamp Era |  | loot, merchant | 565 Cazic Portal (distance 0.17) |
+| 19483 Spell: Ring of Surefall Glade | scroll | 2021 Ring of Surefall Glade | spell page, Chardok Revamp Era |  | loot, merchant | 546 Cazic Gate (distance 0.21) |
+| 19495 Spell: Dead Men Floating | scroll | 1391 Dead Men Floating | spell page, Chardok Revamp Era |  | tradeskill | none |
+| 19509 Spell: Translocate: Iceclad | scroll | 2022 Translocate: Iceclad | spell page, Chardok Revamp Era |  | loot, merchant | none |
+| 19510 Spell: Translocate: Great Divide | scroll | 2023 Translocate: Great Divide | spell page, Chardok Revamp Era |  | loot, merchant | none |
+| 19511 Spell: Translocate: Wakening Lands | scroll | 2024 Translocate: Wakening Lands | spell page, Chardok Revamp Era |  | loot, merchant | none |
+| 19512 Spell: Translocate: Cobalt Scar | scroll | 2025 Translocate: Cobalt Scar | spell page, Chardok Revamp Era |  | loot, merchant | none |
+| 19513 Spell: Great Divide Gate | scroll | 2026 Great Divide Gate | spell page, Chardok Revamp Era |  | loot, merchant | 542 North Gate (distance 0.02) |
+| 19514 Spell: Wakening Lands Gate | scroll | 2027 Wakening Lands Gate | spell page, Chardok Revamp Era |  | loot, merchant | 1325 Combine Gate (distance 0.0) |
+| 19515 Spell: Cobalt Scar Gate | scroll | 2028 Cobalt Scar Gate | spell page, Chardok Revamp Era |  | loot, merchant | 533 Ring of Toxxulia (distance 0.03) |
+| 19516 Spell: Ring of Great Divide | scroll | 2029 Ring of Great Divide | spell page, Chardok Revamp Era |  | loot, merchant | 542 North Gate (distance 0.02) |
+| 19517 Spell: Ring of Wakening Lands | scroll | 2030 Ring of Wakening Lands | spell page, Chardok Revamp Era |  | merchant | 1325 Combine Gate (distance 0.0) |
+| 19518 Spell: Ring of Cobalt Scar | scroll | 2031 Ring of Cobalt Scar | spell page, Chardok Revamp Era |  | merchant | 533 Ring of Toxxulia (distance 0.03) |
+| 24613 Veldrak's Shortblade | proc | 6839 Static Strike | item page, Hole Era |  | loot | 1392 Lightning_Call (distance 0.0) |
+| 7675 Spell: Abduction of Strength | scroll | 2575 Abduction of Strength | spell page, Sky Era |  | merchant | 1546 Divine Intervention (distance 0.73) |
 
 ## List entries to delete (1)
 
@@ -164,15 +179,15 @@ The wiki item page shows the 2001 effect; use it to pick the replacement.
 |---|---|---|---|---|
 | npc_spells | 254 ZonersLevitate | 2787 | cast, type 8, levels 1-255 | 769 Levitate Test |
 
-## Later-era items that can be obtained (664)
+## Later-era items that can be obtained (650)
 
-Items without a P99 wiki page whose spell the client lacks. They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
+Items whose spell the client lacks and that the P99 wiki doesn't tag with an era: no page, a page tagged Non-P99 Content, or a page without an era tag (for a scroll, the same goes for its spell's page). They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 107 | 184 | 53 | 8 | 1 |
-| click | 0 | 0 | 278 | 40 | 0 |
-| proc | 1 | 0 | 35 | 38 | 0 |
+| scroll | 95 | 171 | 50 | 8 | 1 |
+| click | 0 | 0 | 279 | 41 | 0 |
+| proc | 1 | 0 | 35 | 39 | 0 |
 | worn | 0 | 0 | 19 | 1 | 0 |
 | bard | 0 | 0 | 0 | 0 | 0 |
 

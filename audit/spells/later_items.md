@@ -183,6 +183,7 @@
 | 51138 Weightless Mist | click | 4241 Weightless Mist | quest script, tradeskill |
 | 51139 5 Dose Weightless Mist | click | 4241 Weightless Mist | tradeskill |
 | 51140 10 Dose Weightless Mist | click | 4241 Weightless Mist | tradeskill |
+| 51141 Essence of Gukta | click | 4017 Illusion: Guktan | quest script, tradeskill |
 | 51142 5 Dose Essence of Gukta | click | 4017 Illusion: Guktan | tradeskill |
 | 51143 10 Dose Essence of Gukta | click | 4017 Illusion: Guktan | tradeskill |
 | 51144 Essence of Concealment | click | 4240 Essence of Concealment | quest script, tradeskill |
@@ -308,6 +309,7 @@
 | 65497 Anemone Feedback | click | 3835 Anemone Feedback | tradeskill |
 | 65498 Nematocyst Poison | click | 3836 Nematocyst Poison | tradeskill |
 | 65499 Paralyzing Neurotoxin | click | 3837 Paralyzing Neurotoxin | tradeskill |
+| 5138 Pride of the Legion | proc | 5221 Rage of Xyzith | quest script |
 | 8102 Mithril Knuckles | proc | 2997 Claw of the Beast | loot, quest script |
 | 11104 Bite of the Ikaav | proc | 6488 Bite of the Ikaav | tradeskill |
 | 29598 Featherwood Compound Bow | proc | 3589 Ethereal Strike | tradeskill |
@@ -422,7 +424,6 @@
 | 7670 Spell: Koadic's Endless Intellect | scroll | 2570 Koadic's Endless Intellect | tradeskill |
 | 7673 Spell: Scream of Pain | scroll | 2573 Scream of Pain | merchant |
 | 7674 Spell: Scream of Death | scroll | 2574 Scream of Death | merchant |
-| 7675 Spell: Abduction of Strength | scroll | 2575 Abduction of Strength | merchant |
 | 7676 Spell: Mental Corruption | scroll | 2576 Mental Corruption | merchant |
 | 7677 Spell: Torrent of Hate | scroll | 2577 Torrent of Hate | merchant |
 | 7678 Spell: Torrent of Pain | scroll | 2578 Torrent of Pain | merchant |
@@ -462,22 +463,7 @@
 | 9722 Spell: Protection of the Cabbage | scroll | 2188 Protection of the Cabbage | tradeskill |
 | 15995 Spell: Hammer of Souls | scroll | 3136 Hammer of Souls | tradeskill |
 | 15997 Spell: Hammer of Divinity | scroll | 3135 Hammer of Divinity | tradeskill |
-| 19480 Spell: Conglaciation of Bone | scroll | 2015 Conglaciation of Bone | loot, tradeskill |
-| 19481 Spell: Dementing Visions | scroll | 2016 Dementing Visions | loot, tradeskill |
-| 19482 Spell: Circle of Surefall Glade | scroll | 2020 Circle of Surefall Glade | loot, merchant |
-| 19483 Spell: Ring of Surefall Glade | scroll | 2021 Ring of Surefall Glade | loot, merchant |
-| 19495 Spell: Dead Men Floating | scroll | 1391 Dead Men Floating | tradeskill |
 | 19497 Spell: Maelstrom of Electricity | scroll | 1394 Maelstrom of Electricity | tradeskill |
-| 19509 Spell: Translocate: Iceclad | scroll | 2022 Translocate: Iceclad | loot, merchant |
-| 19510 Spell: Translocate: Great Divide | scroll | 2023 Translocate: Great Divide | loot, merchant |
-| 19511 Spell: Translocate: Wakening Lands | scroll | 2024 Translocate: Wakening Lands | loot, merchant |
-| 19512 Spell: Translocate: Cobalt Scar | scroll | 2025 Translocate: Cobalt Scar | loot, merchant |
-| 19513 Spell: Great Divide Gate | scroll | 2026 Great Divide Gate | loot, merchant |
-| 19514 Spell: Wakening Lands Gate | scroll | 2027 Wakening Lands Gate | loot, merchant |
-| 19515 Spell: Cobalt Scar Gate | scroll | 2028 Cobalt Scar Gate | loot, merchant |
-| 19516 Spell: Ring of Great Divide | scroll | 2029 Ring of Great Divide | loot, merchant |
-| 19517 Spell: Ring of Wakening Lands | scroll | 2030 Ring of Wakening Lands | merchant |
-| 19518 Spell: Ring of Cobalt Scar | scroll | 2031 Ring of Cobalt Scar | merchant |
 | 19519 Spell: Moonfire | scroll | 2877 Moonfire | tradeskill |
 | 19522 Spell: Remove Greater Curse | scroll | 2880 Remove Greater Curse | tradeskill |
 | 19525 Spell: Elnerick's Rending | scroll | 2883 Elnerick's Electrical Rending | tradeskill |

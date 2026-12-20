@@ -124,7 +124,7 @@ function draw() {
       (f.npcs && f.npcs.length ? `<dt>NPCs</dt><dd>${esc(f.npcs.join(", "))}</dd>` : "") +
       (f.zones && f.zones.length ? `<dt>Zones</dt><dd>${esc(f.zones.join(", "))}</dd>` : "") +
       (f.sources && f.sources.length ? `<dt>Item comes from</dt><dd>${esc(f.sources.join(", "))}</dd>` : "") +
-      (f.era != null && f.source === "item" ? `<dt>P99 wiki page</dt><dd>${f.era ? "yes: an era item" : "no: later-era item"}</dd>` : "") +
+      (f.era != null && f.source === "item" ? `<dt>P99 wiki</dt><dd>${f.era ? "era item (" + esc(f.era) + ")" : "no era tag: later-era item"}</dd>` : "") +
       (f.source === "quest" ? `<dt>Line</dt><dd><pre>${esc(f.ref_name)}</pre></dd>` : "") +
       (f.sql ? `<dt>SQL</dt><dd><pre>${esc(f.sql)}</pre><button class="copy" data-sql="${esc(f.sql)}">Copy SQL</button></dd>` : "") +
       `</dl></td></tr>`;
