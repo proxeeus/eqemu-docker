@@ -522,7 +522,7 @@ def main():
         f["fix_sql"] = f["fix_sql"].format(twin=to) if f.get("fix_sql") and to else None
         f["bucket"] = bucket(f)
     os.makedirs(OUT, exist_ok=True)
-    keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era")]
+    keep = [f for f in F if f["bucket"] not in ("dormant", "not_a_spell", "out_of_era", "focus")]
     json.dump(keep, open(os.path.join(OUT, "findings.json"), "w"), indent=1, ensure_ascii=False)
     write_sql(F, pending_copies, replaced)
     write_report(F, client, SP, added)
@@ -545,7 +545,7 @@ def bucket(f):
         return "repoint"
     if f["source"] == "item":
         if f["kind"] == "focus":
-            return "cosmetic"
+            return "focus"   # not a finding: the Trilogy item has no focus field (see names["focus"])
         return "era_item_choose" if f.get("era") else "later_item"
     if f["source"] in ("npc_spells", "bot_spells") and f.get("covered"):
         return "delete_entry"
@@ -624,7 +624,6 @@ BUCKETS = [  # dashboard order: key, label, short label, colour variable
     ("choose", "Era content: choose a client spell or remove", "Choose", "--crit"),
     ("era_item_choose", "Era item (P99 wiki era tag): choose a client spell", "Era item", "--serious"),
     ("later_item", "Later-era item: part of the keep/remove decision", "Later-era item", "--warn"),
-    ("cosmetic", "Focus effect: only the item text is missing", "Cosmetic", "--none"),
 ]
 
 
@@ -681,7 +680,9 @@ def write_report(F, client, SP, added):
              "choose": "Era content: choose a client spell or remove",
              "era_item_choose": "Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell",
              "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
-             "cosmetic": "Focus effect: the server applies it, only the item text is missing",
+             "focus": "Focus effect: left out. The Trilogy item (`ClassicItem_Struct`) has no focus field, so the client "
+                      "shows none; the server applies it. The 8 era items with one (the Temple Era pet-focus weapons, the "
+                      "Staves of Elemental Mastery) were checked against the P99 wiki on 2026-12-20: same focus names",
              "out_of_era": "Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script)",
              "dormant": "Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60)",
              "not_a_spell": "Value is not a spell id (instrument modifiers and the like)"}

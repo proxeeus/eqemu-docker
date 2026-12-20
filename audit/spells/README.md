@@ -20,7 +20,7 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Era content: choose a client spell or remove |  | 1 |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
 | Later-era item that can be obtained: part of the keep/remove decision |  |  |  |  |  |
-| Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
+| Focus effect: left out. The Trilogy item (`ClassicItem_Struct`) has no focus field, so the client shows none; the server applies it. The 8 era items with one (the Temple Era pet-focus weapons, the Staves of Elemental Mastery) were checked against the P99 wiki on 2026-12-20: same focus names | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 1 | 7 | 20 | 8 |  |
 | Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 6465 | 412 | 80 | 25 | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
