@@ -5,9 +5,10 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- 1783 records are filled: ids 3 to 2010, with **227 empty ids below 2010** (1, 2, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 10 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 1388 Boneshear, 1389 Knight's Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2018 Aegis of Bathezid, 2881 Everlasting Breath).
+- 1793 records are filled: ids 3 to 2881, with **222 empty ids below 2010** (1, 2, 523, 637, 638, 639, 751, 769, 770, 771, 772, 773 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
-- With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), but only for ids above 2010, not for the empty ones below.
+- With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
 ## Summary
 
@@ -15,12 +16,12 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 |---|--:|--:|--:|--:|--:|
 | Repoint to the same-name client spell (`repoint.sql`) |  |  |  |  |  |
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  | 1 |  |  |  |
-| Era content: choose a client spell or remove |  | 40 | 11 | 22 | 2 |
-| Era item (has a P99 wiki page): choose a client spell | 18 |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision | 666 |  |  |  |  |
+| Era content: choose a client spell or remove |  | 40 | 10 | 22 | 2 |
+| Era item (has a P99 wiki page): choose a client spell | 4 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 664 |  |  |  |  |
 | Focus effect: the server applies it, only the item text is missing | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 3 | 8 | 20 | 12 |  |
-| Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5837 | 422 | 80 |  | 9 |
+| Nothing uses it (item has no source, NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 5814 | 418 | 80 |  | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -120,7 +121,7 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4707 Cauldron Lance |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4708 Tempest |  | cauldron | 70000 Praklion_of_the_Cauldron | none |
 | 74 Praklion of the Cauldron | cast, type 1, levels 0-255 | 4709 Slumber |  | cauldron | 70000 Praklion_of_the_Cauldron | 724 Kelin`s Lucid Lullaby (distance 0.33) |
-| 8 Default Paladin List | cast, type 1, levels 9-14 | 2581 Cease |  | freportw, lavastorm, qeynos2, rathemtn, steamfont, timorous | 2035 Grennet_Stormhand, 9118 Raenna_Griff, 27050 Sir_Lindeal, 50099 Nancine, 56098 Donlix_Bonkle, 96018 Dolgin_Codslayer | 22 Force Shock (distance 1.0) |
+| 8 Default Paladin List | cast, type 1, levels 9-14 | 2581 Cease |  | freportw, lavastorm, qeynos2, rathemtn, steamfont, timorous | 2035 Grennet_Stormhand, 9118 Raenna_Griff, 27050 Sir_Lindeal, 50099 Nancine, 56098 Donlix_Bonkle, 96018 Dolgin_Codslayer | 1392 Lightning_Call (distance 0.0) |
 | 8 Default Paladin List | cast, type 1, levels 15-29 | 2582 Desist |  | erudnext, erudnint, firiona, freporte, freportn, oot, qey2hh1, rathemtn | 8001 Groflah_Steadirt, 8071 Sir_Mollin, 8080 Sir_Fosco, 10204 Groflah_Steadirt, 12081 Ryshon_Hunsti, 23022 Warden_Lius,  | 1439 Fury of Air (distance 0.0) |
 | 83 Velketor the Sorcerer | cast, type 4, levels 0-255 | 2080 Call of the Zero |  | velketor | 112025 Velketor_the_Sorcerer | 1771 Call of the Hero (distance 0.0) |
 | 84 Lendiniara the Keeper | cast, type 4, levels 0-255 | 2080 Call of the Zero |  | templeveeshan | 124020 #Lendiniara_the_Keeper | 1771 Call of the Hero (distance 0.0) |
@@ -129,7 +130,7 @@ No client spell of that type covers those levels in the list, so deleting the en
 | 91 The Chilling Terror | cast, type 1, levels 0-255 | 3590 Ethereal Stun |  | permafrost | 73092 The_Chilling_Terror | none |
 | 93 A Mature Chromadrac | cast, type 1, levels 0-255 | 2252 Incinerating Spirit |  | skyfire | 91004 a_chromadrac, 91010 a_mature_chromadrac, 91012 Faerie_of_Dismay, 91015 a_chromadrac, 91016 a_mature_chromadrac, 91 | 25 Pillage Enchantment (distance 0.0) |
 
-## Bot spell lists: choose (11)
+## Bot spell lists: choose (10)
 
 Bots cast these at level 60 or below, unseen by the players next to them.
 
@@ -143,34 +144,19 @@ Bots cast these at level 60 or below, unseen by the players next to them.
 | 3008 Bard Bot | 2213 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 | 3008 Bard Bot | 2345 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 | 3008 Bard Bot | 2477 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
-| 3011 Necromancer Bot | 218 | type 64, levels 60-60 | 1393 Gangrenous Touch of Zum`uul | none |
 | 711 bot list 711 | 2617 | type 32768, levels 45-85 | 3682 Aria of Asceticism | 948 Purge (distance 0.67) |
 | 711 bot list 711 | 2609 | type 256, levels 60-127 | 4210 Fufil`s Diminishing Dirge | 707 Fufil`s Curtailing Chant (distance 0.0) |
 
-## Era items (on the P99 wiki) with a later spell (18)
+## Era items (on the P99 wiki) with a later spell (4)
 
 The wiki item page shows the 2001 effect; use it to pick the replacement.
 
 | Item | Effect | Spell | Via | From | Candidate (hint, check it) |
 |---|---|---|---|---|---|
-| 10821 Veridix's Shortsword | proc | 6839 Static Strike |  | loot | 22 Force Shock (distance 1.0) |
-| 14289 5 Dose Potion of Aquatic Haunt | click | 2881 Everlasting Breath |  | tradeskill | 86 Enduring Breath (distance 0.0) |
-| 14446 Potion of Aquatic Haunt | click | 2881 Everlasting Breath |  | tradeskill | 86 Enduring Breath (distance 0.0) |
-| 14541 10 Dose Potion of Aquatic Haunt | click | 2881 Everlasting Breath |  | tradeskill | 86 Enduring Breath (distance 0.0) |
-| 1713 Enchanted Velium Mask | click | 2881 Everlasting Breath |  | quest script | 86 Enduring Breath (distance 0.0) |
-| 19496 Spell: Gangrenous Touch of Zum`uul | scroll | 1393 Gangrenous Touch of Zum`uul |  | tradeskill | none |
-| 24613 Veldrak's Shortblade | proc | 6839 Static Strike |  | loot | 22 Force Shock (distance 1.0) |
-| 2688 Small Manisi Plant | click | 1395 Harvest Leaves |  | loot | 1382 Summon Holy Ale of Brell (distance 0.09) |
-| 2699 Essence Mace | proc | 2011 Essence Tap |  | quest script | none |
-| 2700 Essence Blade | proc | 2012 Essence Drain |  | quest script | 1686 Theft of Thought (distance 0.49) |
-| 28516 Runed Shell Necklace | click | 2881 Everlasting Breath |  | loot | 86 Enduring Breath (distance 0.0) |
+| 10821 Veridix's Shortsword | proc | 6839 Static Strike |  | loot | 1392 Lightning_Call (distance 0.0) |
+| 24613 Veldrak's Shortblade | proc | 6839 Static Strike |  | loot | 1392 Lightning_Call (distance 0.0) |
 | 51141 Essence of Gukta | click | 4017 Illusion: Guktan |  | quest script, tradeskill | 243 Illusion: Iksar (distance 0.61) |
-| 5138 Pride of the Legion | proc | 5221 Rage of Xyzith |  | quest script | 22 Force Shock (distance 1.0) |
-| 5727 Regal Band of Bathezid | click | 2018 Aegis of Bathezid |  | quest script | 364 Banshee Aura (distance 0.73) |
-| 5745 Jeldorin | proc | 1389 Knight's Blessing |  | loot | none |
-| 5748 Sarnak Lightning Caller | proc | 1392 Lightning_Call |  | loot | 22 Force Shock (distance 1.0) |
-| 5774 Boneshear | proc | 1388 Boneshear |  | loot | 1293 GM Summon Bone Chips (distance 0.0) |
-| 5842 Dragonspine Rapier | proc | 2013 Kylie's Venom |  | loot | 452 Dooming Darkness (distance 0.0) |
+| 5138 Pride of the Legion | proc | 5221 Rage of Xyzith |  | quest script | 1392 Lightning_Call (distance 0.0) |
 
 ## List entries to delete (1)
 
@@ -178,14 +164,14 @@ The wiki item page shows the 2001 effect; use it to pick the replacement.
 |---|---|---|---|---|
 | npc_spells | 254 ZonersLevitate | 2787 | cast, type 8, levels 1-255 | 769 Levitate Test |
 
-## Later-era items that can be obtained (666)
+## Later-era items that can be obtained (664)
 
 Items without a P99 wiki page whose spell the client lacks. They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 107 | 184 | 54 | 8 | 1 |
-| click | 1 | 0 | 278 | 40 | 0 |
+| scroll | 107 | 184 | 53 | 8 | 1 |
+| click | 0 | 0 | 278 | 40 | 0 |
 | proc | 1 | 0 | 35 | 38 | 0 |
 | worn | 0 | 0 | 19 | 1 | 0 |
 | bard | 0 | 0 | 0 | 0 | 0 |

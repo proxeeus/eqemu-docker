@@ -214,7 +214,6 @@
 | 61017 Tasty Froglok Leg | click | 3063 Illusion: Froglok | quest script |
 | 61018 Claw of the Vah Shir | click | 2826 Illusion: Vah Shir | quest script |
 | 61025 Fistwraps of Celestial Discipline | click | 6238 Grace of the Order | quest script |
-| 62270 Waterlogged Cloak of the Sea | click | 2881 Everlasting Breath | loot |
 | 62835 Poor Goblin Disguise | click | 5574 Goblin Disguise | tradeskill |
 | 63049 Encased Mnemonic Vapor | click | 2202 Mana Shield | quest script |
 | 64044 Bristlebane's Bread | click | 6892 Bristlebane's Tasty Bread | quest script |
@@ -481,7 +480,6 @@
 | 19518 Spell: Ring of Cobalt Scar | scroll | 2031 Ring of Cobalt Scar | merchant |
 | 19519 Spell: Moonfire | scroll | 2877 Moonfire | tradeskill |
 | 19522 Spell: Remove Greater Curse | scroll | 2880 Remove Greater Curse | tradeskill |
-| 19523 Spell: Everlasting Breath | scroll | 2881 Everlasting Breath | tradeskill |
 | 19525 Spell: Elnerick's Rending | scroll | 2883 Elnerick's Electrical Rending | tradeskill |
 | 19526 Spell: Garrison's Superior Sunder | scroll | 2884 Garrison's Superior Sundering | tradeskill |
 | 19527 Spell: Funeral Pyre of Kelador | scroll | 2885 Funeral Pyre of Kelador | tradeskill |
