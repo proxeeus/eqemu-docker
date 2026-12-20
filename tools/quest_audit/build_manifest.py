@@ -28,7 +28,7 @@ import sys
 import db_source
 import script_index
 import wiki_source
-from common import ZoneMap, norm
+from common import NOT_IN_CLIENT, ZoneMap, norm
 from wiki_source import ERA_ORDER
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -454,7 +454,7 @@ class Builder:
         z = {s["folder"] for s in self.scripts}
         for q in self.wiki_quests:
             z.update(q["start_zones"])
-        return sorted(z)
+        return sorted(z - NOT_IN_CLIENT)
 
     def manifest(self, zone):
         here = [self.wiki_json(q) for q in self.wiki_quests if zone in q["start_zones"]]

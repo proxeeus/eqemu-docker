@@ -20,11 +20,10 @@ import sys
 import script_index
 import snapshot
 from build_manifest import CACHE, ROOT, Builder
-from common import norm
+from common import NOT_IN_CLIENT, norm
 
 QUESTS = os.path.join(ROOT, "content", "quests")
 # zone.expansion says Classic for these, but the 2001 client has no zone files for them.
-NOT_IN_CLIENT = {"hateplaneb", "jaggedpine", "nedaria", "shadowrest", "tutoriala", "tutorialb"}
 SPAWN_CALLS = {"spawn", "spawn2", "unique_spawn", "uniquespawn", "spawn_from_spawn2", "spawnfromspawn2"}
 GIVE_CALLS = {"summonitem": 0, "summoncursoritem": 0, "addloot": 0, "additem": 0, "creategroundobject": 0,
               "create_ground_object": 0, "createground_object": 0, "summonfixeditem": 0}

@@ -287,6 +287,8 @@ def collect():
         m = read(f)
         zones[m["zone"]] = {"manifest": m, "quests": [], "zone_issues": [], "parts": 0, "done": 0}
     for p in plan():
+        if p["zone"] not in zones:
+            continue  # a zone dropped from the manifests (NOT_IN_CLIENT) whose part is still in the local plan
         z, name = zones[p["zone"]], "%s.%d" % (p["zone"], p["part"])
         z["parts"] += 1
         if not os.path.exists(os.path.join(RESULTS, name + ".json")):
@@ -462,7 +464,8 @@ def render():
 
 
 def show_status(zones, problems):
-    left = [p for p in plan() if not os.path.exists(os.path.join(RESULTS, "%s.%d.json" % (p["zone"], p["part"])))]
+    left = [p for p in plan() if p["zone"] in zones
+            and not os.path.exists(os.path.join(RESULTS, "%s.%d.json" % (p["zone"], p["part"])))]
     print("%d of %d zones done, %d parts left, %d invalid" % (
         sum(z["done"] == z["parts"] for z in zones.values()), len(zones), len(left), len(problems)))
     print("  ".join("%s %d" % kv for kv in counts([q for z in zones.values() for q in z["quests"]]).items()))

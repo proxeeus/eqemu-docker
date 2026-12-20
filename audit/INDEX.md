@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 124 of 124 zones done, 1472 of 1472 quests.** COMPLETE 363, PARTIAL 442, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 408. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 363, PARTIAL 442, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -46,7 +46,6 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [highpass](manifests/highpass.json) | Highpass Hold | Classic | 2 | 0 | 2 | 0 | 13 | 56 | done | [report](reports/highpass.md): 4 audited, COMPLETE 2, PARTIAL 2 |
 | [hole](manifests/hole.json) | The Hole | Classic | 1 | 0 | 1 | 0 | 6 | 24 | done | [report](reports/hole.md): 2 audited, BROKEN 1, REPO_ONLY_EXTRA 1 |
 | [innothule](manifests/innothule.json) | Innothule Swamp | Classic | 1 | 0 | 3 | 0 | 20 | 30 | done | [report](reports/innothule.md): 4 audited, COMPLETE 1, PARTIAL 1, BROKEN 1, REPO_ONLY_EXTRA 1 |
-| [jaggedpine](manifests/jaggedpine.json) | The Jaggedpine Forest | Classic | 0 | 0 | 11 | 0 | 0 | 12 | done | [report](reports/jaggedpine.md): 11 audited, REPO_ONLY_EXTRA 11 |
 | [kaladima](manifests/kaladima.json) | South Kaladim | Classic | 19 | 0 | 2 | 10 | 7 | 39 | done | [report](reports/kaladima.md): 21 audited, COMPLETE 6, PARTIAL 8, BROKEN 2, MISSING 4, REPO_ONLY_EXTRA 1 |
 | [kaladimb](manifests/kaladimb.json) | North Kaladim | Classic | 18 | 0 | 8 | 4 | 18 | 37 | done | [report](reports/kaladimb.md): 26 audited, COMPLETE 5, PARTIAL 10, BROKEN 4, REPO_ONLY_EXTRA 7 |
 | [kedge](manifests/kedge.json) | Kedge Keep | Classic | 0 | 0 | 0 | 0 | 3 | 3 | done | [report](reports/kedge.md): 0 audited |
@@ -134,5 +133,4 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [wakening](manifests/wakening.json) | The Wakening Land | Velious | 7 | 2 | 1 | 1 | 14 | 34 | done | [report](reports/wakening.md): 10 audited, COMPLETE 1, PARTIAL 4, BROKEN 3, MISSING 2 |
 | [warrens](manifests/warrens.json) | The Warrens | Velious | 2 | 0 | 2 | 1 | 11 | 48 | done | [report](reports/warrens.md): 4 audited, COMPLETE 2, PARTIAL 1, REPO_ONLY_EXTRA 1 |
 | [westwastes](manifests/westwastes.json) | The Western Wastes | Velious | 6 | 0 | 2 | 1 | 9 | 58 | done | [report](reports/westwastes.md): 8 audited, COMPLETE 3, PARTIAL 2, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 1 |
-| [soldungc](manifests/soldungc.json) | The Caverns of Exile | Post-Velious | 0 | 0 | 4 | 0 | 0 | 18 | done | [report](reports/soldungc.md): 4 audited, REPO_ONLY_EXTRA 4 |
 | [global](manifests/global.json) |  |  | 0 | 0 | 4 | 0 | 9 | 92 | done | [report](reports/global.md): 4 audited, BROKEN 1, REPO_ONLY_EXTRA 3 |
