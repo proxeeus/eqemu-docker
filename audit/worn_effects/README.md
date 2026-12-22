@@ -20,17 +20,17 @@ Generated on 2026-12-22 by `python3 tools/worn_effects/worn_effects.py`, which r
 
 Of the 441, 283 have a spell that is in the 2001 `spdat.eff`, 0 one that `./eqctl patch-client` adds, 94 one below 3000 with an empty client record and 64 one of 3000 or above. 76 can be obtained in game (the spell audit's rules: loot of NPCs that spawn in an era zone, their merchants, recipes whose ingredients can be had, quest scripts that run).
 
-| SQL | Items | Can be obtained | What it does |
-|---|--:|--:|---|
-| Main transaction | 280 | 76 | Restores the spell where the client knows it and the columns match; takes the matching columns away |
-| Decision B | 156 | 0 | The same, for items whose spell the client lacks |
-| Decision C | 5 | 0 | Columns that don't match the spell |
-| Decision D | 3 | 2 | Items that already have the spell, and a column that repeats it |
-| Decision A | 4 spells | | Gives Flowing Thought III, IV, VI, VII P2002's mana regen in `spells_new` |
+| SQL | Items | Can be obtained | What it does | Status |
+|---|--:|--:|---|---|
+| Main transaction | 280 | 76 | Restores the spell where the client knows it and the columns match; takes the matching columns away | to apply |
+| Decision A | 4 spells | | Gives Flowing Thought III, IV, VI, VII P2002's mana regen in `spells_new` | in the main transaction (approved 2026-12-22) |
+| Decision B | 156 | 0 | The same, for items whose spell the client lacks | left out, commented (2026-12-22, out of era) |
+| Decision C | 5 | 0 | Columns that don't match the spell | left out, commented (2026-12-22, out of era) |
+| Decision D | 3 | 2 | Items that already have the spell, and a column that repeats it | in the main transaction (approved 2026-12-22) |
 
-The decision blocks are commented out at the end of the file. Apply with the command at the top of the SQL, then `./eqctl shared-memory`. Every item the file can touch is copied to `bak_items_20261222_worneffects` first.
+Apply with the command at the top of the SQL, then `./eqctl shared-memory`. Every row the file can touch is copied first, to `bak_items_20261222_worneffects` and `bak_spells_new_20261222_worneffects`. The checks after the transaction say what to expect.
 
-## What the main transaction changes in game
+## What the SQL changes in game
 
 For players and bots (the server's numbers; the client now also knows each effect, except where noted):
 
@@ -38,7 +38,8 @@ For players and bots (the server's numbers; the client now also knows each effec
 - **Mana regen, 75 items** (Flowing Thought I, II, V...): starts to count, the largest one only, as in the client.
 - **ATK, 18 items**: the server gives the spell's ATK once, half of today's: today it adds the `attack` column twice (below). The 2001 client, which had no ATK at all for these, now counts the same.
 - **Haste, 104 items**: unchanged; the higher value wins either way.
-- **Flowing Thought III, IV, VI, VII, 71 items**: nothing changes: the spell gives 0 and the column is ignored (decision A).
+- **Flowing Thought III, IV, VI, VII, 70 items** (decision A): mana regen starts to count, P2002's values, the largest one only. The client's own records still give 0, so its mana bar jumps on each server update; Fabled Lurid Dagger has a proc, so neither side counts it.
+- **Decision D, 3 items**: Blade of Tactics ATK 90 → 30; Ragebringer ATK 120 → 40, haste 40 → 40; Tolan's Longsword of the Glade haste 40 → 40.
 - **Gained, 3 items**: 34108 Fabled Wand of Cursed Souls: ATK +10, HP regen +2; 34113 Fabled Shard from Unfathomable Depths: haste +41%; 34114 Fabled Ring of the Depths: see invisible, ultravision.
 
 ## How the server and the client use a worn spell
@@ -65,9 +66,11 @@ For players and bots (the server's numbers; the client now also knows each effec
   server applies.
 - **Checked** against `backups/client/spdat.eff.2001-08-22`: for the 30 spells here that the client has, our `spells_new` gives what its record gives, and every record has a duration formula.
 
-## For you to decide
+## Decisions
 
 ### A. Flowing Thought III, IV, VI and VII give 0 mana regen
+
+**Status: in the main transaction (approved 2026-12-22).**
 
 | Spell | Ours | 2001 client | P2002 | Items |
 |---|---|---|---|--:|
@@ -76,9 +79,11 @@ For players and bots (the server's numbers; the client now also knows each effec
 | 1303 Flowing Thought VI | nothing | nothing | mana regen +6 | 7 |
 | 1304 Flowing Thought VII | nothing | nothing | mana regen +7 | 3 |
 
-Our `spells_new` and the August 2001 `spdat.eff` agree: these four have an empty mana regen slot, while Flowing Thought I gives mana regen +1, Flowing Thought II gives mana regen +2, Flowing Thought V gives mana regen +5. P2002 fills the gaps. The items' `manaregen` column holds P2002's number and does nothing in game today (`Character:TrilogyEraRegen` is true: mana regen counts only worn spells, like the client, `Mob::CalcEraManaRegen` in `zone/client_mods.cpp`). So the main transaction restores the spell and clears the column, and nothing changes in game. Block A would give the four spells P2002's values in `spells_new`: the server would then count them, but the client's own mana tick (0x42731c) reads its record and still sees 0, so the mana bar would jump on every server update. Following the client means leaving block A out.
+Our `spells_new` and the August 2001 `spdat.eff` agree: these four have an empty mana regen slot, while Flowing Thought I gives mana regen +1, Flowing Thought II gives mana regen +2, Flowing Thought V gives mana regen +5. P2002 fills the gaps. The items' `manaregen` column holds P2002's number and does nothing in game today (`Character:TrilogyEraRegen` is true: mana regen counts only worn spells, like the client, `Mob::CalcEraManaRegen` in `zone/client_mods.cpp`). Without block A, the main transaction restores the spell and clears the column, and nothing changes in game. Block A gives the four spells P2002's values in `spells_new`: the server then counts them, but the client's own mana tick (0x42731c) reads its record and still sees 0, so the mana bar jumps on every server update. Following the client would mean leaving block A out; making the client agree would mean rewriting those four records of its own file, which `./eqctl patch-client` doesn't do (it fills empty records).
 
 ### B. The client lacks the spell (156 items)
+
+**Status: left out, commented (2026-12-22, out of era).**
 
 | Spell | Client | Items | Can be obtained |
 |---|---|--:|--:|
@@ -113,6 +118,8 @@ Spells past the 2001 client: Vengeance, the Auras of Daring, Bravery and Valor a
 
 ### C. The columns don't match the spell (5 items)
 
+**Status: left out, commented (2026-12-22, out of era).** None can be obtained, none has a P99 wiki era tag, all need level 65 or more.
+
 | Item | Worn spell | Our spell gives | P2002's gives | Our columns | P2002 columns | Server today → after block C | Can be obtained |
 |---|---|---|---|---|---|---|---|
 | 8977 Collar of Catastrophe | 2194 Vengeance IV | ATK +20 | ATK +20 | attack 30 | attack 0 | ATK 60 → 40 | no |
@@ -124,6 +131,8 @@ Spells past the 2001 client: Vengeance, the Auras of Daring, Bravery and Valor a
 Block C restores the spell and takes from each column what our spell gives, at most the column. P2002 has none of these columns, so its items give only the spell; clearing the whole column instead would match P2002.
 
 ### D. Already doubled (3 items)
+
+**Status: in the main transaction (approved 2026-12-22).**
 
 | Item | Worn spell | Spell gives | Column that repeats it | Server today → after block D | Can be obtained |
 |---|---|---|---|---|---|
