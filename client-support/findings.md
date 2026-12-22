@@ -26,10 +26,10 @@ Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written
 | 9 | Tradeskill station window doesn't close when you walk away | `0x40c30a` closes on distance using the object id the server sent; `0x4176a0` echoes it on close | Sends object id 0 (`trilogy_client.cpp` ~1379) | Read |
 | 10 | 30th corpse item lands in the wrong place | The `0x5220` handler treats wire slot >= 30 as bag content | Hands out slots 1..30 (`kLootWireSlots`) | Read |
 | 11 | "Destroy one charge" deletes the whole item | `0x2c21` with to_slot -1 frees the item and never reads the count (`0x492102`) | Maps a one-charge decrement onto it (~1488) | Read |
-| 12 | Bags and books in a player trade arrive as plain items | `0xdf20` kind byte: 0 item, 1 container, 2 book | Always sends 0 | Read |
+| 12 | Bags and books in a player trade arrive as plain items | `0xdf20` kind byte: 0 item, 1 container, 2 book | Always sends 0 | Checked. **Fixed for the trade window** in Server#141; not yet tried in game |
 | 13 | Possible duplicate self-entity at zone-in | Client takes its own entity id from ServerZoneEntry +132 | Leaves it 0 | Read |
 | 14 | GM full rez not applied | Resurrect: value >= 100 is a full restore | Sends 0 | Read |
-| 15 | Summoned-item queue is server-side only | The client keeps its own 36-slot list (`0x494884`) and only rejects duplicates | Queues every item (`trilogy_client.cpp` ~6639) | Read |
+| 15 | Summoned-item queue is server-side only | The client keeps its own 36-slot list (`0x494884`) and only rejects duplicates | Still queues every item, on purpose: two of the same id can't be sent together. Its reading of the client's answers was wrong, see below | Checked |
 
 ## Network, login and world
 
@@ -42,6 +42,24 @@ Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written
 | 20 | The 40-byte DES login block goes to the login server, not world | `eqmain 0x100217e0`; world `0x5818` is 196 plaintext bytes (`0x4e013c`) | `world/client.cpp`'s DES path and the size-40 signature assume world | Read |
 | 21 | Packets the client never reads | EnterWorld ack `0x0180`, ClientError echo `0x4721`, SetAvatar `0x6f20`, GroupUpdate `0x2620` (the real one is `0x2640`): no handler in `0x496743` | Sent or defined anyway; harmless | Read |
 | 22 | World echoes opcodes that don't exist | No `0x80a9`, `0xab00`-`0xad00` anywhere in the client | Echo case in `world/trilogy_world.cpp` ~466 | Read |
+
+## Cursor, stacks and trade window
+
+Added 2026-12-22 after a character lost 10 Flawless Diamonds. All read in the client (*checked*); the server side is in
+[Server#141](https://github.com/proxeeus/Server/pull/141), with the rules in `zone/trilogy_cursor.h` and a test against a model of the client in
+`tests/trilogy_cursor_test.h`. Seen in game on 2026-12-22 (Skyshrine): an item stuck on
+the cursor came back to its bag at login, and a stack put back in its own slot and three splits kept every unit. **Not yet
+tried in game:** merges, swaps, two purchases in a row, a cancelled trade, a trade between players.
+
+| What the client does | What the server did |
+|---|---|
+| Lifting a stack and putting it back sends `{0, slot, 0}` for the slot it came from | Merged the row with itself, then deleted it. This destroyed 9 diamonds |
+| `{0, 0, 0}` means a listed item was just pulled **onto** the cursor (`0x4dd0c2`) | Read it as "cursor emptied" and sent the next item |
+| A second item of an id already held or listed is destroyed, answered `{0, -1, 0}` (`0x494884`) | Read it as the player destroying the held item. This lost 1 diamond |
+| A merge sends the units moved; the rest **stays on the cursor** (`0x4a1c7c`). A swap leaves the displaced item there (`0x463651`) | Treated the cursor as empty, so the next drop was ignored or moved another row |
+| Thrown weapons split straight from range to ammo, `{11, 21, n}` (`0x4b3a16`) | Moved the whole stack |
+| An item in the trade window frees its old slot, and can be stacked, swapped or taken back (`0x457cd6`) | Left the row in the old slot; a second item in a trade slot replaced the first in the record |
+| Any change to an offer clears both accept flags | Kept the earlier Give, and didn't show the partner what was taken back |
 
 ## Struct sizes that differ (mostly harmless)
 ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.

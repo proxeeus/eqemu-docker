@@ -72,13 +72,13 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 | Combat | Works | A player's own arrows, thrown weapons and spell bolts (`0x2045`) are not relayed to others. The environmental-damage relay goes out on an opcode the client ignores. |
 | Skills | Works | Apply Poison result: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)*. Sense Traps (`0x21f4`) doesn't turn you toward the trap. Disarm-trap and pick-lock success text (`0x214b`) is not sent. Disarm and Feign Death results come as substitute text. The active-discipline id (`0x21f2`) is never sent, so the client's own discipline checks don't apply. |
 | Spells, buffs | Works | Missing-reagent names (`0x212f`) are not answered; you only get the generic line. Corpse-targeted effect `0x2106` is unhandled. Other casters' interrupt text (`0x21d3` inbound) is ignored. |
-| Inventory, items | Works | **Bags and books arrive as plain items on the cursor** (`0x2179`, `0x217a`: the server always sends `0x7821`, *checked*). The same happens in corpse loot (`0x2053`, `0x2056`) and in trade deliveries. "Destroy one charge" deletes the whole item (finding 11). Item-action acks `0x205e`, `0x207e`, `0x207f` are never sent; how much that matters is not traced. |
+| Inventory, items | Works | Cursor, stacks and swaps now follow the client's own rules ([Server#141](https://github.com/proxeeus/Server/pull/141); stack splits and login recovery seen working in game, merges and swaps not tried; see "Cursor, stacks and trade window" in findings.md). **Bags and books arrive as plain items on the cursor** (`0x2179`, `0x217a`: the server always sends `0x7821`, *checked*). The same happens in corpse loot (`0x2053`, `0x2056`) and in trade deliveries. "Destroy one charge" deletes the whole item (finding 11). Item-action acks `0x205e`, `0x207e`, `0x207f` are never sent; how much that matters is not traced. |
 | Loot, corpses | Works | The 30th corpse item is filed as bag contents (finding 10). Bags and books: see the row above. |
-| Trade | Works | **Item gift by hand** (`0x203c`-`0x203f`) is missing, and an incoming gift `0x203e` is sent to the group-invite handler. **The partner-accepted flag** is relayed in a 0-byte `0x20da` (*checked*), so the client reads it past the end of the packet. Bags and books in trades are sent as kind 0 (plain item). |
+| Trade | Works | **Item gift by hand** (`0x203c`-`0x203f`) is missing, and an incoming gift `0x203e` is sent to the group-invite handler. In [Server#141](https://github.com/proxeeus/Server/pull/141), not yet tried in game: the partner-accepted flag `0x20da` carries its byte, bags and books in the window have their own kind, items and coin taken back are shown to the partner, and any change to an offer cancels an earlier Give. |
 | Merchant | Complete | The client has no bounds check on the list (`0x4937c3`), so the server's 30-item cap is what keeps it safe. |
 | Bank | Complete | Server-ordered removals (`0x21b4`, `0x21b5`) are unused; nothing needs them. |
 | Tradeskills | Works | The station window doesn't close when you walk away (`0xd720` object id 0). A book in a world container is sent as a plain item (`0x20fc`). |
-| Money | Works | Coin removals made by the server aren't shown until relog: the "set purse" packet `0x21f9` is never sent, only increases are. The split share `0x219a` and the coin gift `0x203f` are unused. |
+| Money | Works | Coin taken by the server now shows at once, with the purchase sound: signed `0x213d` amounts plus `0x2048` ([Server#141](https://github.com/proxeeus/Server/pull/141)). The "set purse" packet `0x21f9` stays unused: it doesn't redraw the purse. Coin looted from a corpse is no longer added to the display twice (same pull request). The split share `0x219a` and the coin gift `0x203f` are unused. |
 | Groups | Works | Leader change no longer drops the new leader from the window: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)* (text line instead; the client's own leader name can't be moved, so the new leader's client still treats itself as a member for `/invite` and `/disband`). Incoming item gifts are misrouted to the invite handler (see Trade). |
 | Guilds | Partial | Guild wars and peace (`0x216f`, `0x2191`, `0x2193`, `0x2194`) are refused as "not implemented". The guild MOTD packet `0x2204` is never sent (it goes out as guild chat). Player-guild creation result `0x212b`, member/officer/leader lookup `0x211e`, and single guild-table row `0x217b` are not sent. |
 | PvP | Works | The client's PK opt-in confirmation (`0x21cf`) is unused; the server's toggle only sends text. |
@@ -94,12 +94,12 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 |---|---|---|
 | 1 | ~~Group leader change removes the new leader from the group window~~ | fixed in Server#122 |
 | 2 | ~~Apply Poison never confirmed~~ | fixed in Server#122 |
-| 3 | Bags and books delivered as plain items (cursor, loot, trade) | `zone/trilogy_client.cpp` 8327, 8338, 8375 |
-| 4 | Trade accept flag sent in a 0-byte packet | `zone/trilogy_zone.cpp` ~11685 |
+| 3 | Bags and books delivered as plain items (cursor, loot; the trade window is fixed in Server#141) | `zone/trilogy_client.cpp` 8327, 8338, 8375 |
+| 4 | ~~Trade accept flag sent in a 0-byte packet~~ | fixed in Server#141 |
 | 5 | Give-by-hand item gift missing, and `0x3e20` misrouted to group invites | `zone/trilogy_zone.cpp` ~967, ~3116 |
 | 6 | Bind point written into the slot the client ignores; zone safe point X/Y | findings 3-4 |
 | 7 | Hair colour corrupting deity on spawns | findings 5 |
-| 8 | Coin taken by the server not shown until relog | send `0x21f9` |
+| 8 | ~~Coin taken by the server not shown until relog~~ | fixed in Server#141 |
 | 9 | No rescue on falling through the world | handle `0x2024` |
 | 10 | Projectiles not shown to others | relay `0x2045` |
 | 11 | Character select limited to 8 slots; locks after a refused delete | findings 6-7 |
