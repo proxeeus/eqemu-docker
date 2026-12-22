@@ -3,7 +3,8 @@
 The Trilogy client (eqgame.exe, August 2001) builds every spell from its own `spdat.eff`: 3000 records of
 608 (`0x260`) bytes, 1783 of them filled (ids 3 to 2010, with 225 gaps). Spells added after that build,
 like 2018 Aegis of Bathezid from the late-2001 Chardok revamp, have no record, so the client shows no name,
-cast or icon for them. This folder maps the record so that new records can be written into the empty slots.
+cast or icon for them. This folder maps the record so that new records can be written into the empty slots,
+and single values of filled records changed where the server's spell now does something else.
 
 ```
 python3 tools/spdat/spdat.py check                  rebuild every filled record from spells_new and compare
@@ -57,19 +58,35 @@ Grimling Leech (Luclin). The server needs the same spell under the new id: the s
 starts with the SQL that copies the row (replacing the old one), then points the users at it; a quest that
 casts the spell needs its id changed by hand (Kaesora's `A_Freed_Soul.pl`).
 
+`FIXES` names fields of records the 2001 file already fills that the patched file takes from `spells_new`,
+because the server's spell now does something else. Only those bytes change: the rest of the record, its
+name and its id stay the 2001 ones, so `client_spells.json` and the server's lists don't change. While
+`spells_new` still has the 2001 value the record is left as it is, so the client always computes what the
+server does:
+
+- 1300 Flowing Thought III, 1301 IV, 1303 VI and 1304 VII: worn mana regen (effect slot 2, SPA 15,
+  `effect_base_value2` at record offset `0x1cc`) is 0 in the 2001 file. Decision A of
+  `audit/worn_effects/restore_worn_effects.sql` (eqemu-docker PR #45) gives them P2002's 3, 4, 6 and 7 in
+  `spells_new`, which the server's era mana regen counts (`Mob::CalcEraManaRegen`). The client computes its own
+  mana tick from the largest worn SPA 15 (`0x42731c` → `0x425c48` → `0x42351a`: formula 100 is the base value,
+  and a max of 0 caps nothing, as for Flowing Thought V's 5), so without the fix its mana bar jumps back on
+  each server update.
+
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`076e5012…f2af`. Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26),
-`0189bf08…` (27), `580fbe4b…` (29), `f97dbbc1…` (30) and `128e764a…` (35).
+`076e5012…f2af`; with decision A applied, as on this server since 2026-12-22, it is `daed7eab…65d8`.
+Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26), `0189bf08…` (27),
+`580fbe4b…` (29), `f97dbbc1…` (30), `128e764a…` (35) and `076e5012…` (36, no `FIXES`).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
-in the main README). It builds `PATCH_SPELLS` (in `spdat.py`) into the client's `spdat.eff` after
+in the main README). It builds `PATCH_SPELLS` and `FIXES` (in `spdat.py`) into the client's `spdat.eff` after
 checking it is the 2001 original, keeps that as `spdat.eff.original`, and refuses a file it doesn't
-recognise. A file it patched before gets only what changed: the records it lacks, and any record it wrote that
-`PATCH_SPELLS` or `OVERRIDES` now builds differently. So after the list grows, players run the same
-command again. A client folder this user can't write to (another account, another computer) gets
+recognise. A file it patched before gets only what changed: the records it lacks, any record it wrote that
+`PATCH_SPELLS` or `OVERRIDES` now builds differently, and any `FIXES` field that differs from `spells_new`.
+So after the lists grow, or `spells_new` changes a `FIXES` field, players run the same command again; the
+2026-12-22 Flowing Thought fix needs that rerun. A client folder this user can't write to (another account, another computer) gets
 `backups/client/spdat.eff.patched` and the commands to put it in place instead. Either way the 2001
 original is also kept as `backups/client/spdat.eff.2001-08-22`, and a `.txt` next to each built file
-lists the records added, both checksums and the ids still empty. None of these are in git: the repo is
+lists the records added, the values set in 2001 records (old → new), both checksums and the ids still empty. None of these are in git: the repo is
 public and ships no game files.
 
 To undo it, copy `spdat.eff.original` back over `spdat.eff`.
@@ -79,7 +96,8 @@ To undo it, copy `spdat.eff.original` back over `spdat.eff`.
 The server must know which records the players' file has, or it drops the cast, buff and damage packets for
 the added spells: `ClientLacksSpell` in the Server repo's `common/patches/trilogy_structs.h` lists the ids
 the patched file adds past 2010 (`CLIENT_ADDED_SPELL_IDS`) and the ids still empty below it
-(`CLIENT_EMPTY_SPELL_IDS`). They must match `PATCH_SPELLS` in `spdat.py`: change both together.
+(`CLIENT_EMPTY_SPELL_IDS`). They must match `PATCH_SPELLS` in `spdat.py`: change both together. `FIXES`
+only changes records the 2001 file already has, so it needs nothing there.
 
 The first 10 records (sha256 `f93b78cb…`) were tried in game on 2026-12-20: the Regal Band of Bathezid casts
 Aegis of Bathezid and keeps its charges. Players still on the 2001 file see those spells blank, as before.
