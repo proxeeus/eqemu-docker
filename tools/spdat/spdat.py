@@ -4,9 +4,9 @@
     python3 tools/spdat/spdat.py fit ID[,ID...]     say whether those spells_new rows fit a client record
     python3 tools/spdat/spdat.py build ID[,ID...] OUT   write a copy of the client file with those records
                                                     filled from spells_new, and OUT.txt listing them
-    python3 tools/spdat/spdat.py patch-client PATH  patch a player's spdat.eff with PATCH_SPELLS (what
-                                                    ./eqctl patch-client runs; PATH is the client folder
-                                                    or the spdat.eff file itself)
+    python3 tools/spdat/spdat.py patch-client PATH  patch a player's spdat.eff with PATCH_SPELLS and FIXES
+                                                    (what ./eqctl patch-client runs; PATH is the client
+                                                    folder or the spdat.eff file itself)
 
 check, fit and build take the client file to read as a last argument; the default is the 2001 original
 archived in backups/client/ (the install's copy may already be a patched one).
@@ -92,6 +92,17 @@ OVERRIDES = {
     2029: dict(_ONE_TOOTH),
     2030: dict(_ONE_TOOTH),
 }
+
+# Fields of 2001 records that patch-client sets to spells_new's value, by spell id: the server changed what the
+# spell does. Only those bytes of the record change, so the id stays a 2001 record (client_spells.json, and nothing
+# for the server's lists). The value comes from spells_new so the client computes what the server does; while
+# spells_new still has the 2001 value, the record is left as it is.
+# 2026-12-22, Flowing Thought III, IV, VI and VII: worn mana regen (effect 2, SPA 15) is 0 in the 2001 file; P2002
+# gives 3, 4, 6 and 7, which decision A of audit/worn_effects/restore_worn_effects.sql puts in spells_new. The
+# client's mana tick takes the largest worn SPA 15 (eqgame.exe 0x42731c -> 0x425c48 -> 0x42351a: formula 100 is
+# the base value, and max 0 caps nothing, as for Flowing Thought V's 5).
+FIXES = {1300: ["effect_base_value2"], 1301: ["effect_base_value2"],
+         1303: ["effect_base_value2"], 1304: ["effect_base_value2"]}
 
 # (offset, struct format or sN for a zero-padded string of N bytes, spells_new column)
 LAYOUT = [
@@ -323,7 +334,36 @@ def patched(src, ids):
     return bytes(data), added, set(recs)
 
 
-def write_with_manifest(out, data, src, src_name, added, filled_before):
+def field_span(col):
+    """(offset, size) of a LAYOUT column in the record."""
+    for off, fmt, c in LAYOUT:
+        if c == col:
+            return off, int(fmt[1:]) if fmt[0] == "s" else struct.calcsize("<" + fmt)
+    raise KeyError(col)
+
+
+def fixed(data, rows):
+    """data with the FIXES fields set to spells_new's value, and (id, name, column, old, new) for each that changed.
+    Only those fields' bytes change. Exits, writing nothing, if a value doesn't fit its field."""
+    data = bytearray(data)
+    changes = []
+    for i, cols in FIXES.items():
+        if i not in rows:
+            sys.exit(f"{i} (FIXES) is not in spells_new. Nothing written.")
+        at = i * RECORD
+        built, lost = encode(rows[i], full_width=True)
+        old, new = decode(data[at:at + RECORD]), decode(built)
+        for col in cols:
+            if any(x.startswith(col + " ") for x in lost):
+                sys.exit(f"{i} {rows[i]['name']}: spells_new's {col} doesn't fit the client record. Nothing written.")
+            if old[col] != new[col]:
+                off, size = field_span(col)
+                data[at + off:at + off + size] = built[off:off + size]
+                changes.append((i, rows[i]["name"], col, old[col], new[col]))
+    return bytes(data), changes
+
+
+def write_with_manifest(out, data, src, src_name, added, filled_before, changes=()):
     out = Path(out)
     out.write_bytes(data)
     filled = sorted(filled_before | {i for i, _ in added})
@@ -331,10 +371,14 @@ def write_with_manifest(out, data, src, src_name, added, filled_before):
              f"Built from {src_name}, sha256 {hashlib.sha256(src).hexdigest()}",
              f"Records added from spells_new: {len(added)}"]
     lines += [f"  {i} {name}" for i, name in added]
+    if changes:
+        lines += [f"Values of 2001 records set from spells_new: {len(changes)}"]
+        lines += [f"  {i} {name}: {col} {old} -> {new}" for i, name, col, old, new in changes]
+    shown = len(lines)
     lines += [f"Filled records: {len(filled)}", f"Empty ids below {filled[-1]}: "
               + ",".join(str(i) for i in range(1, filled[-1]) if i not in filled)]
     Path(str(out) + ".txt").write_text("\n".join(lines) + "\n")
-    return lines[:3 + len(added)]
+    return lines[:shown]
 
 
 def build(ids, out, path):
@@ -354,10 +398,11 @@ def find_spdat(folder):
 
 
 def patch_client(path):
-    """Give a player's client the records the server expects (PATCH_SPELLS), built from their own 2001 file.
+    """Give a player's client the records the server expects (PATCH_SPELLS) and spells_new's values in the FIXES
+    fields of 2001 records, built from their own 2001 file.
 
     PATH is the client folder or a spdat.eff file: the 2001 original, or one this tool patched with an earlier
-    PATCH_SPELLS, which gets only the records it lacks. A folder this user can write to is patched in place,
+    PATCH_SPELLS or FIXES, which gets only what it lacks. A folder this user can write to is patched in place,
     keeping the original as spdat.eff.original; otherwise the patched file goes to backups/client/ with
     the commands to put it in place. The 2001 original is also archived in backups/client/."""
     path = Path(path).expanduser()
@@ -388,8 +433,13 @@ def patch_client(path):
         rows = spell_rows(earlier)
         stale = [i for i in earlier if encode(rows[i])[0] != recs[i]]
     missing = [i for i in PATCH_SPELLS if i not in recs] + stale
-    if not missing:
-        print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added). Nothing to do.")
+    if set(FIXES) - original:
+        sys.exit(f"FIXES names ids the 2001 file doesn't fill: {sorted(set(FIXES) - original)}")
+    fix_rows = spell_rows(list(FIXES))
+    _, changes = fixed(src, fix_rows)
+    if not missing and not changes:
+        print(f"{target} already has the patched records ({len(PATCH_SPELLS)} added, {len(FIXES)} with values "
+              "from spells_new). Nothing to do.")
         return
     if stale:
         print(f"Rewriting {len(stale)} records built differently before: {stale}")
@@ -402,24 +452,36 @@ def patch_client(path):
             archive.chmod(0o444)
             print(f"Archived the 2001 original as {archive.relative_to(ROOT)}")
     else:
-        print(f"{target} was patched before with {len(earlier)} records; adding the "
-              f"{len(missing) - len(stale)} it lacks.")
+        lacks = len(missing) - len(stale)
+        print(f"{target} was patched before with {len(earlier)} records"
+              + (f"; adding the {lacks} it lacks." if lacks else "."))
 
     cleared = bytearray(src)
     for i in stale:
         cleared[i * RECORD:(i + 1) * RECORD] = bytes(RECORD)
     data, added, before = patched(bytes(cleared), missing)
+    data, changes = fixed(data, fix_rows)
     before = set(recs)
     after = records(data)
     changed = [i for i in range(SLOTS) if src[i * RECORD:(i + 1) * RECORD] != data[i * RECORD:(i + 1) * RECORD]]
-    if set(after) != expected or sorted(changed) != sorted(missing):
-        sys.exit("The patched file doesn't hold exactly the 2001 records plus PATCH_SPELLS. Nothing written.")
+
+    def outside_fixes(b, i):
+        rec = bytearray(b[i * RECORD:(i + 1) * RECORD])
+        for col in FIXES[i]:
+            off, size = field_span(col)
+            rec[off:off + size] = bytes(size)
+        return rec
+    fixed_ids = sorted({i for i, *_ in changes})
+    if (set(after) != expected or sorted(changed) != sorted(missing + fixed_ids)
+            or any(outside_fixes(src, i) != outside_fixes(data, i) for i in fixed_ids)):
+        sys.exit("The patched file doesn't hold exactly the 2001 records plus PATCH_SPELLS, with only the FIXES "
+                 "fields changed in 2001 records. Nothing written.")
 
     if os.access(target.parent, os.W_OK) and os.access(target, os.W_OK):
         backup = target.with_name(target.name + ".original")
         if is_original and not backup.exists():
             shutil.copy2(target, backup)
-        lines = write_with_manifest(target, data, src, target.name, added, before)
+        lines = write_with_manifest(target, data, src, target.name, added, before, changes)
         Path(str(target) + ".txt").unlink()   # no extra file in the client folder
         print("\n".join(lines))
         undo = (f" To undo: cp -p \"{backup}\" \"{target}\"" if backup.exists()
@@ -428,7 +490,7 @@ def patch_client(path):
         return
 
     out = ROOT / "backups/client/spdat.eff.patched"
-    print("\n".join(write_with_manifest(out, data, src, target.name, added, before)))
+    print("\n".join(write_with_manifest(out, data, src, target.name, added, before, changes)))
     folder = target.parent
     print(f"\n{folder} isn't writable by this user, so the patched file is {out.relative_to(ROOT)}.")
     print("Put it in place as the user who owns the client folder (or copy it to the PC with the client):")

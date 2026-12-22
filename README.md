@@ -137,8 +137,9 @@ The launchers' zone lists and ports come from the `launcher` and `launcher_zones
    is downloaded: the new records are built from your file and the database. If the client is on
    another computer, copy its `spdat.eff` here, run the command on that file, and copy
    `backups/client/spdat.eff.patched` back as `spdat.eff`. Without the patch the game works, but
-   those spells show up blank. When the stack adds more spells, run it again: it adds only what your
-   file lacks. Details: [tools/spdat](tools/spdat/README.md).
+   those spells show up blank. When the stack adds more spells, or changes a value of one the client
+   already has (the Flowing Thought mana regen), run it again: it changes only what your file lacks.
+   Details: [tools/spdat](tools/spdat/README.md).
 9. **Log in.** With the starter database there are no accounts yet: log in with any new name and
    password to create yours. To make it a GM, run
    `UPDATE account SET status = 255 WHERE name = 'yourname';` in the database (port 3307, user
