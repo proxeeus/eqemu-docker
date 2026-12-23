@@ -1,6 +1,6 @@
 # Plan: epic contracts, how bots earn their epics
 
-Written 2026-12-23. **Status: stage 1 (warrior and rogue) is written, not yet played in game.** Stages 2 to 4 are not started. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
+Written 2026-12-23. **Status: stage 1 (warrior and rogue) is merged; both were finished in game the same day. Stage 2 (Shadow Knight, paladin, ranger, bard) is written and tested on a copy of the database, not yet played in game.** Stages 3 and 4 are not started. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
 
 ## Goal
 
@@ -163,6 +163,20 @@ Shadow Knight, paladin, ranger and bard. Mostly data and errand texts, plus two 
 | Paladin | 30134 | Everfrost |
 
 (The rogue's spawn from stage 1 is 20252, Kithicor Forest.)
+
+The data is in `utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts_stage_2.sql`. Run it after the one from stage 1, and restart the zones: they read these tables once.
+
+**What the scripts and the database showed:**
+
+- **All four turn-in NPCs spawn on their own**, so nobody has to be called. Irak Altil roams the Plane of Fear and takes 8 hours to come back when he is killed; the other three take 10 minutes.
+- **Lhranc** (90187) appears exactly where the quest puts him, which is also where his cursed form (90093) stands when that one is up. When he dies, his own script brings Marl Kastane, so the first Shadow Knight can finish on the spot. As in the real quest, Marl then stays until the zone shuts down.
+- **Miragul** (30134) appears where the Lich of Miragul spawns. Neither boss needs anything from the steps the contract skips.
+- **Later bosses**, each with a piece of the class's own chain:
+  - Shadow Knight: Fright, Dread, Terror (Soul Leech).
+  - Paladin: a thought destroyer (Tainted Darksteel Breastplate).
+  - Ranger: Magi P\`Tasa, Avatar of Abhorrence, Master of Spite, Mistress of Scorn (Shattered Emerald of Corruption).
+  - Bard: Talendor, Gorenaire, Phinigel Autropos (dragon scales, Kedge Backbone).
+- **Rangers get both swords**, Earthcaller (20488) and Swiftwind (20487).
 
 **Done when** all six classes finish once, each with its own item, and the proc or worn effect shows in a fight.
 
