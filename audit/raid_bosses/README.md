@@ -1,6 +1,6 @@
 # Raid audit: bosses and trash, Classic to Velious
 
-**Draft. Nothing has been applied.** 89 raid boss rows, and 1209 trash and minor named (level 45 and up) in 15 raid zones, compared with the P99 wiki (the offline copy) and P2002; boss AC from the TAKP / Torven guideline. Made on 2026-12-23 by `python3 tools/raid_bosses/raid_bosses.py`, which only reads. Bosses and mobs that only a script or a quest spawns (the Ring War, the Idol of Rallos Zek, Garzicor's Wraith, Bristlebane, Ragefire and others) are on a list by hand; there may be more of them.
+**Applied to the live database on 2026-12-23, all blocks (902 changes, 619 NPCs).** Regeneration was not touched. The values below are from before. 89 raid boss rows, and 1209 trash and minor named (level 45 and up) in 15 raid zones, compared with the P99 wiki (the offline copy) and P2002; boss AC from the TAKP / Torven guideline. Made on 2026-12-23 by `python3 tools/raid_bosses/raid_bosses.py`, which only reads. Bosses and mobs that only a script or a quest spawns (the Ring War, the Idol of Rallos Zek, Garzicor's Wraith, Bristlebane, Ragefire and others) are on a list by hand; there may be more of them.
 
 - [raid_bosses.sql](raid_bosses.sql): the changes. [undo.sql](undo.sql): puts the old values back from the backup table that raid_bosses.sql makes. [rollback.sql](rollback.sql): the same without that table, every old value is in the file.
 - Running the tool again after the SQL has been applied overwrites these files with the new values as the old ones: get them back from git.
