@@ -8,11 +8,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 3 | 1 | 2 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Screaming Mace Quest | PARTIAL | HIGH | The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step. |
+| Screaming Mace Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step. |
 | Slave Keys | PARTIAL | HIGH | Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts. |
 | Taskmaster Earring | PARTIAL | HIGH | Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts. |
 
@@ -20,9 +20,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Screaming Mace Quest
 
-**Screaming Mace Quest** | **PARTIAL** | **HIGH** | Classic
+**Screaming Mace Quest** | **COMPLETE** | **HIGH** | Classic
 
-The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step.
+(Repaired; at the audit PARTIAL:) The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step.
 
 `wiki:Screaming_Mace_Quest`
 
@@ -38,9 +38,9 @@ The mace can be earned from start to finish, but the smith doesn't answer when t
 
 **Missing / broken**
 
-- `[Script]` After the earring the smith asks 'Interested in helping me out?', but event_say only knows 'ringmail'. The wiki says 'I am interested' should get the request for the shiny brass shield. No quest script names the shield, so a player can't find this step. It is optional: ringmail can be handed in without it. (degrades; [crushbone/a_dwarven_smith.lua:2](<../../content/quests/crushbone/a_dwarven_smith.lua#L2>), [crushbone/a_dwarven_smith.lua:11](<../../content/quests/crushbone/a_dwarven_smith.lua#L11>), `wiki:Screaming_Mace_Quest`) `crushbone-97844f`
-- `[Script]` The dwarven slaves who hint at the taskmaster's earring before this quest switch their spawn point off when freed (quest::depop after a key or the earring). The mace doesn't need them: the smith takes the earring without the hint, elven slaves give the same hint, and the smith and priest have their own spawn points. (cosmetic; [crushbone/58020.pl:27](<../../content/quests/crushbone/58020.pl#L27>), [crushbone/58020.pl:36](<../../content/quests/crushbone/58020.pl#L36>), [crushbone/58021.pl:27](<../../content/quests/crushbone/58021.pl#L27>), [crushbone/58021.pl:36](<../../content/quests/crushbone/58021.pl#L36>), [crushbone/58048.pl:27](<../../content/quests/crushbone/58048.pl#L27>), [crushbone/58048.pl:36](<../../content/quests/crushbone/58048.pl#L36>), [crushbone/58050.pl:27](<../../content/quests/crushbone/58050.pl#L27>), [crushbone/58050.pl:36](<../../content/quests/crushbone/58050.pl#L36>), [crushbone/58051.pl:27](<../../content/quests/crushbone/58051.pl#L27>), [crushbone/58051.pl:36](<../../content/quests/crushbone/58051.pl#L36>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), [crushbone/a_dwarven_smith.lua:10](<../../content/quests/crushbone/a_dwarven_smith.lua#L10>)) `crushbone-914a50`
-- `[Wiki Discrepancy]` The priest has no line for only one of mace and cloth (wiki: 'Have you the other item I require?'). He returns the item, so nothing is lost. (cosmetic; [crushbone/an_elven_priest.lua:15](<../../content/quests/crushbone/an_elven_priest.lua#L15>), [crushbone/an_elven_priest.lua:21](<../../content/quests/crushbone/an_elven_priest.lua#L21>), `wiki:Screaming_Mace_Quest`) `crushbone-4e0748`
+- `[Script]` ~~After the earring the smith asks 'Interested in helping me out?', but event_say only knows 'ringmail'. The wiki says 'I am interested' should get the request for the shiny brass shield. No quest script names the shield, so a player can't find this step. It is optional: ringmail can be handed in without it.~~ **fixed** (degrades; [crushbone/a_dwarven_smith.lua:2](<../../content/quests/crushbone/a_dwarven_smith.lua#L2>), [crushbone/a_dwarven_smith.lua:11](<../../content/quests/crushbone/a_dwarven_smith.lua#L11>), `wiki:Screaming_Mace_Quest`) `crushbone-97844f`
+- `[Script]` ~~The dwarven slaves who hint at the taskmaster's earring before this quest switch their spawn point off when freed (quest::depop after a key or the earring). The mace doesn't need them: the smith takes the earring without the hint, elven slaves give the same hint, and the smith and priest have their own spawn points.~~ **fixed** (cosmetic; [crushbone/58020.pl:27](<../../content/quests/crushbone/58020.pl#L27>), [crushbone/58020.pl:36](<../../content/quests/crushbone/58020.pl#L36>), [crushbone/58021.pl:27](<../../content/quests/crushbone/58021.pl#L27>), [crushbone/58021.pl:36](<../../content/quests/crushbone/58021.pl#L36>), [crushbone/58048.pl:27](<../../content/quests/crushbone/58048.pl#L27>), [crushbone/58048.pl:36](<../../content/quests/crushbone/58048.pl#L36>), [crushbone/58050.pl:27](<../../content/quests/crushbone/58050.pl#L27>), [crushbone/58050.pl:36](<../../content/quests/crushbone/58050.pl#L36>), [crushbone/58051.pl:27](<../../content/quests/crushbone/58051.pl#L27>), [crushbone/58051.pl:36](<../../content/quests/crushbone/58051.pl#L36>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), [crushbone/a_dwarven_smith.lua:10](<../../content/quests/crushbone/a_dwarven_smith.lua#L10>)) `crushbone-914a50`
+- `[Wiki Discrepancy]` ~~The priest has no line for only one of mace and cloth (wiki: 'Have you the other item I require?'). He returns the item, so nothing is lost.~~ **fixed** (cosmetic; [crushbone/an_elven_priest.lua:15](<../../content/quests/crushbone/an_elven_priest.lua#L15>), [crushbone/an_elven_priest.lua:21](<../../content/quests/crushbone/an_elven_priest.lua#L21>), `wiki:Screaming_Mace_Quest`) `crushbone-4e0748`
 
 **Steps to full completion**
 
