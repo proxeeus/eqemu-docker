@@ -89,7 +89,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [cabwest](reports/cabwest.md): Keeper Rott's faction gate: the wiki only says 'high amiable'; the fix proposes 500 points (kindly), with 100 (amiable) as the alternative.
 - [ ] [cauldron](reports/cauldron.md): Poison Sales: choose the experience amount; no source gives it.
 - [ ] [commons](reports/commons.md): The wiki gives no exp or faction amounts for Master Whoopal's letter reward; someone must choose them (the fix holds placeholders).
-- [ ] [crushbone](reports/crushbone.md): The dwarven smith's original reply to 'I am interested' (Screaming Mace Quest) is unknown; someone must find the line or accept the stand-in text in the fix.
+- [x] [crushbone](reports/crushbone.md): The dwarven smith's original reply to 'I am interested' (Screaming Mace Quest) is unknown; someone must find the line or accept the stand-in text in the fix. *Done 2026-12-23: the line was in the P2002 quests and is in the script.*
 - [ ] [dreadlands](reports/dreadlands.md): The Index Flute (12429) hand-in to Brother Balatin has made-up text and no wiki source: confirm he should fight and drop the Flute of Zan-Fi (7971), or drop the branch.
 - [ ] [droga](reports/droga.md): Jeren Manri's book errand has no known start, end or era: research it on an old quest site, or remove the script.
 - [ ] [eastwastes](reports/eastwastes.md): Keep or remove Nelef and Melalafen: their Essence item quest works, but the wiki dates it to late 2001, after this client.
