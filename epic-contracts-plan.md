@@ -1,6 +1,6 @@
 # Plan: epic contracts, how bots earn their epics
 
-Written 2026-12-23. **Status: stage 1 (warrior and rogue) is merged; both were finished in game the same day. Stage 2 (Shadow Knight, paladin, ranger, bard) is written and tested on a copy of the database, not yet played in game.** Stages 3 and 4 are not started. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
+Written 2026-12-23. **Status: stage 1 (warrior and rogue) is merged; both were finished in game the same day. Stage 2 (Shadow Knight, paladin, ranger, bard) is merged; the Shadow Knight was finished in game the same day, the other three are not played yet. Stage 3 (the eight epics that need a click) and most of stage 4 are written and tested on a copy of the database, not yet played in game.** Two parts of stage 4 are open: helping, and the lucky find. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
 
 ## Goal
 
@@ -23,9 +23,9 @@ A bot earns its class epic without the player repeating the whole quest chain, a
 4. **The fight.** Your raid kills that boss with the bot present.
 5. **The turn-in.** You travel to the quest NPC together and tell the bot to go ahead. The epic goes into its vault, and `^vaultequip` puts it on. You make this trip once per class: later bots know the way and finish on their own.
 
-**Platinum is optional, and comes later (stage 4).** Paying 10,000 platinum skips step 2: the bot buys its pieces from other adventurers, as players used to do. It never replaces the fight.
+**Platinum is optional.** Paying 10,000 platinum skips step 2: the bot buys its pieces from other adventurers, as players used to do. It never replaces the fight.
 
-**Finished the real quest yourself?** Then bots of that class do not count toward the limit of three. Once paying exists, skipping is free for them too. The fight stays.
+**Finished the real quest yourself?** Then bots of that class do not count toward the limit of three. Skipping the errands is free for them too. The fight stays.
 
 **Limits:** three bots questing at once per player, one kill counts for one bot, and one epic per boss per day (the Chardok bosses are back after two hours).
 
@@ -122,6 +122,8 @@ The smallest version that shows whether this is fun. Two classes, both with an e
 | `^epic start` | starts the contract |
 | `^epic summon` | starts a triggered fight, at the right place |
 | `^epic finish` | the turn-in, near the right NPC; anywhere once you have done that class |
+| `^epic pay` | tells the price of skipping the errands; `^epic pay confirm` pays |
+| `^epic use on`, `^epic use off` | whether the bot clicks its epic by itself (on by default, saved with the bot) |
 | `^epic swap` | warriors only: two swords to two-hander, and back |
 | `^epic list` | all your bots with a contract or an epic |
 
@@ -194,15 +196,38 @@ One class at a time. First the bots learn to use the effect, then the contract o
 | Monk | 85211; his script then spawns Xenevorash 85208 | Lake of Ill Omen |
 | Shaman | 90174 | City of Mist |
 
+The data is in `utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts_stage_3.sql`, the clicks are in `zone/bot_epic_clicks.cpp`. Run the SQL after the ones from stages 1 and 2, and restart the zones.
+
+**What each bot does with its epic.** A click costs no mana and does not wait for the spell bar.
+
+| Class | By itself |
+|---|---|
+| Cleric | resurrects the player with the Sprinkler, after the fight, never in one |
+| Enchanter | the staff's haste (66%) is its only haste, before and in fights. It replaces 58% and 50% hastes; a 70% Wonderous Rapidity that is already there stays until it runs out |
+| Druid, shaman, necromancer | the damage over time spell, on a mob between 98% and 15% that lives long enough. Druid and shaman not while somebody needs a heal |
+| Monk | Celestial Tranquility, again whenever it runs out |
+| Wizard | Barrier of Force, between fights |
+| Magician | the orb's elemental between fights. Summon Orb gives the charge back: 500 mana, once in 5 minutes. `^petsettype` wins over it |
+
+**What building it showed:**
+
+- **Two forms.** Contracts count the second form (32085, 85208). The first one is called, and the server brings the second one itself, without loot. `Vorash.pl` must then use `quest::unique_spawn`, or a second Xenevorash with loot appears (branch in the quests repository). The normal quest fights are unchanged.
+- **The Master of Elements** is called by Kihun Solstin and stands 150 away from him: the bot says which way, and `^epic finish` is typed again there.
+- **Turn-ins:** Omat Vastsea, Xanuusus, Kaiaren, the Spirit Sentinel, Kazen Fecae, Solomen, the Master of Elements, and Jeb Lumsed (the sarnak imitator).
+
 **Done when**, per class, the bot uses its epic without being told, and the class finishes once.
 
 ## Stage 4: extras
 
-- **Paying** 10,000 platinum to skip the errands: `^epic pay` shows the price, `^epic pay confirm` pays. Free for classes the player finished.
-  Use `Client::HasMoney` and `Client::TakeMoneyFromPP`. Take the money and save the new state together, and check first that the errands are not already done.
-- **Helping.** Killing the current step's target with the bot in your group finishes that step at once.
-- **The lucky find.** A rare PlayerBot that already did its errands. Recruiting it skips step 2, but not the fight. Today `^invite` is free and has no conditions, so it needs a check for this.
-- Talking to the bot in plain words instead of `^epic`. Bots already receive what you say to them (`EVENT_SAY`, `zone/client.cpp:1778`), but not in combat.
+Written:
+
+- **Paying.** `^epic pay` tells the price (`Bots:EpicSkipCost`, 10,000 platinum), `^epic pay confirm` pays. Free for classes the player finished. The money and the new state are saved together, and nothing is taken once the errands are done.
+- **Plain words.** A bot listens for "your epic" in what its owner says to it: "How is your epic going?". It never pays by itself.
+
+Open:
+
+- **Helping.** Killing the current step's target with the bot in your group finishes that step at once. The errands as written have no targets, and a bot only tells of a step once it is done. So this needs a target per errand, and the bot has to name its next one.
+- **The lucky find.** A rare PlayerBot that already did its errands. Recruiting it skips step 2, but not the fight. To decide: how rare, and how you notice one. Today `^invite` is free and has no conditions, so it needs a check for this.
 
 ## Every stage
 
@@ -222,7 +247,7 @@ Made on 2026-12-23. Nothing is open before stage 1.
 | Free time needed | 48 hours by default, a server rule in seconds |
 | Warrior: which form | Two swords by default, `^epic swap` to switch |
 | Magician: where to finish | At the Master of Elements in the Plane of Sky |
-| The player finished that class's epic for real | Its bots do not count toward the limit of three; skipping is free once paying exists |
+| The player finished that class's epic for real | Its bots do not count toward the limit of three; skipping the errands is free for them |
 | Lowest level | 60, a server rule |
 | Resurrecting during combat | No. Clerics belong in the CH chain |
 | Bot dies during the fight | Still counts |
