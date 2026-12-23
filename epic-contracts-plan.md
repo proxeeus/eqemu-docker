@@ -1,6 +1,6 @@
 # Plan: epic contracts, how bots earn their epics
 
-Written 2026-12-23. **Status: designed and decided, not started.** Nothing below is built. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
+Written 2026-12-23. **Status: stage 1 (warrior and rogue) is written, not yet played in game.** Stages 2 to 4 are not started. Line numbers are from `server` at `f676f656a`; search for the function name if they have moved.
 
 ## Goal
 
@@ -39,6 +39,7 @@ A bot earns its class epic without the player repeating the whole quest chain, a
 | `Bots:EpicMaxContracts` | 3 | bots on errands at once, per player |
 | `Bots:EpicBossCooldownSeconds` | 86400 | time before the same boss counts again for the same player |
 | `Bots:EpicSummonCooldownSeconds` | 86400 | time before a triggered fight can be started again |
+| `Bots:EpicSummonedBossSeconds` | 1800 | a called boss leaves after this time, once nobody is fighting it; 0 = it stays |
 
 A contract stores the free time it has collected, not an end date. A changed rule then applies at once to contracts that are already running.
 
@@ -107,8 +108,8 @@ The smallest version that shows whether this is fun. Two classes, both with an e
 
 **Tables**, SQL in `utils/sql/git/bots/optional/`. The server must run without them.
 
-- `bot_epic_contracts`: one row per bot, with owner, state (errands, ready, killed, done), free time collected, time it was last camped, named boss, and times of start, kill and finish.
-- `bot_epic_classes`: per class the epic's item ids, the turn-in NPC and its zone.
+- `bot_epic_contracts`: one row per bot, with owner, state (errands, ready, killed, done), free time collected, time it was last counted, named boss, and times of start, kill, finish and last reminder.
+- `bot_epic_classes`: per class the epic's item ids, the turn-in NPC, where it stands and its zone.
 - `bot_epic_bosses`: per class the bosses, their order, the name of the missing piece, and for triggered fights what to spawn and where. The shared pool uses class 0.
 - `bot_epic_steps`: per class the errand messages, in order.
 - `bot_epic_finished`: the classes whose real epic a player character has finished.
@@ -124,17 +125,20 @@ The smallest version that shows whether this is fun. Two classes, both with an e
 | `^epic swap` | warriors only: two swords to two-hander, and back |
 | `^epic list` | all your bots with a contract or an epic |
 
+The code is in `zone/bot_epics.cpp`, the command in `zone/bot_commands/epic.cpp`, the tables in `utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts.sql`.
+
 **How:**
 
-- **Free time.** Store the time when the bot leaves the world and add the difference when it comes back. Nothing has to run while it is away. After a crash there is no leaving time, so fall back to `bot_data.last_spawn`.
+- **Free time.** When the bot comes back, add the time since `bot_data.last_spawn`. The server already writes that when the bot is camped, zones, or is autosaved (every five minutes), so nothing has to run while it is away, and a crash costs nothing.
 - **The kill.** Check it where `NPC::Death` raises `EVENT_DEATH_COMPLETE` (`zone/attack.cpp:3306`). It counts if the bot took part: it fought the boss, and is in the group or raid that made the kill. **A bot that died in the fight still counts**, so a tank who falls at 1% gets its due. Dead bots leave the zone, so note them when they engage, and forget them when the boss resets. If two bots named the same boss, the one that started first gets it.
 - **The reward goes into the vault**, through `BotDatabase::SaveVaultItem`. Do not use `Bot::AddBotItem`: it replaces what is in the slot and deletes the old weapon (`BotDatabase::SaveItemBySlot`).
 - **No second copy.** Refuse a contract if the bot already has the epic, worn or in the vault. For warriors, either form counts.
-- **`^epic swap`.** Out of combat only. The new form goes where the old one was, worn or in the vault. The old form must be gone before the new one is saved, so a crash can never leave both. If that fails halfway, the contract still says "done", and `^epic` gives the missing item back. It also works for bots that had both swords before this existed (Teenkvash), but not for swords the player gave as a gift.
+- **`^epic swap`.** Out of combat only. The new form goes where the old one was, worn or in the vault. Taking the old form and saving the new one is one database transaction, so a crash can never leave both or neither. Should the epic of a finished contract ever be missing, `^epic` gives it back. It also works for bots that had both swords before this existed (Teenkvash), but not for swords the player gave as a gift.
 - **The errands tell a story from day one.** Four or five steps per class from the real chain, as short messages when the bot is called, for example about the parchment from Renux. Text comes from the quest scripts and `EverQuest.chm`, never invented quest facts. The steps are equal shares of `Bots:EpicErrandSeconds`, so they also work when that is set to seconds.
-- **Triggered fights.** One summon per contract and per `Bots:EpicSummonCooldownSeconds`. The boss leaves after a limited time. **No free loot:** these NPCs drop real quest pieces, so clear their loot when a contract summons them, or they become a farm.
+- **Reminders.** A bot that waits for its boss or its turn-in sends one tell when it is called, at most once an hour, and one when it arrives in the zone where it can go on. Never on a timer, in a fight, or for merely zoning along (away for less than two minutes).
+- **Triggered fights.** One summon per contract and per `Bots:EpicSummonCooldownSeconds`. The boss leaves after a limited time. **No free loot:** these NPCs drop real quest pieces, so a boss called by a contract carries none, or they become a farm.
 - **The player's own epic.** When `^epic start` runs, look for the class epic on the player, in the bank, or on a bot the player gave it to. Remember it in `bot_epic_finished`, so it still counts if the item is lost later. For warriors any of the three weapons counts, for magicians the orb, its scroll (19436) or the scribed spell. No quest script has to change.
-- **Never to the player.** An item without the owner-gift tag already goes only to the bot's vault. Two gaps to close: `^botclone` copies worn epics (GM only), and `^botdelete` destroys the epic and must say so first.
+- **Never to the player.** An item without the owner-gift tag already goes only to the bot's vault. Two gaps closed: `^botclone` (GM only) no longer copies epics, and `^botdelete` warns first and wants `^botdelete confirm`.
 - **Turn-in.** The NPC within say range, the bot alive and out of combat. No item changes hands, so the existing quest scripts stay untouched.
 
 **Done when**
