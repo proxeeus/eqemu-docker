@@ -361,8 +361,9 @@ def main():
 
     # where items come from
     lt, mer = collections.defaultdict(set), collections.defaultdict(set)
+    # An NPC a script spawns drops its loot like any other: the Avatar of War (Blade of Carnage) has no spawn row.
     for n, r in npcs.items():
-        if n in zones:
+        if n in where:
             lt[i(r["loottable_id"])].add(n)
             mer[i(r["merchant_id"])].add(n)
     src = collections.defaultdict(set)
@@ -424,7 +425,7 @@ def main():
         for col, kind in (("clickeffect", "click"), ("proceffect", "proc"), ("worneffect", "worn"),
                           ("focuseffect", "focus"), ("scrolleffect", "scroll"), ("bardeffect", "bard")):
             check(i(r[col]), source="item", kind=kind, ref=iid, ref_name=r["Name"], sources=sorted(s_),
-                  live=iid <= 65535 and bool(s_),
+                  live=iid <= 65535 and bool(s_), in_p2002=not p2002 or iid in p2002,
                   era=item_era(wiki, r["Name"], kind, name(i(r[col]))) if wiki else None,
                   era_from=era_sources(iid, r["Name"], col, i(r[col])),
                   fix_sql="UPDATE items SET %s = {twin} WHERE id = %d;" % (col, iid))
@@ -534,6 +535,11 @@ def bucket(f):
     if not f["in_spells_new"]:
         return "not_a_spell"
     if not f["live"]:
+        # An item the wiki tags with an era is not hidden for lack of a source: the source may be one this script
+        # can't follow (an NPC id a quest script computes, a GM event). P2002 not having the item means a later
+        # item that only shares the era item's name.
+        if f["source"] == "item" and f.get("era") and f.get("in_p2002") and f["kind"] != "focus":
+            return "repoint" if f["twin"] else "era_no_source"
         return "dormant"
     if f["spell"] in OUT_OF_ERA_SPELLS:
         return "out_of_era"
@@ -623,6 +629,7 @@ BUCKETS = [  # dashboard order: key, label, short label, colour variable
     ("delete_entry", "Delete the list entry: the list already covers those levels", "Delete entry", "--extra"),
     ("choose", "Era content: choose a client spell or remove", "Choose", "--crit"),
     ("era_item_choose", "Era item (P99 wiki era tag): choose a client spell", "Era item", "--serious"),
+    ("era_no_source", "Era item (P99 wiki era tag) with no known source here: check it", "No source", "--warn"),
     ("later_item", "Later-era item: part of the keep/remove decision", "Later-era item", "--warn"),
 ]
 
@@ -652,7 +659,7 @@ def md(s):
 
 def write_report(F, client, SP, added):
     C = collections.Counter
-    live = [f for f in F if f["live"] and f["in_spells_new"]]
+    live = [f for f in F if f["bucket"] in ("repoint", "era_no_source") or f["live"] and f["in_spells_new"]]
     L = []
     w = L.append
     holes = [s for s in range(1, 2011) if s not in client]
@@ -679,6 +686,7 @@ def write_report(F, client, SP, added):
              "delete_entry": "Delete the list entry: the list already covers those levels (`delete_entries.sql`)",
              "choose": "Era content: choose a client spell or remove",
              "era_item_choose": "Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell",
+             "era_no_source": "Era item (the P99 wiki tags its name with an era) that nothing here seems to give: check it",
              "later_item": "Later-era item that can be obtained: part of the keep/remove decision",
              "focus": "Focus effect: left out. The Trilogy item (`ClassicItem_Struct`) has no focus field, so the client "
                       "shows none; the server applies it. The 8 era items with one (the Temple Era pet-focus weapons, the "
@@ -747,6 +755,12 @@ def write_report(F, client, SP, added):
           "Era items (P99 wiki era tag) with a later spell",
           "The wiki page shows the 2001 effect; use it to pick the replacement, or add the spell to the patched "
           "`spdat.eff` (`tools/spdat`).")
+    table(sorted([f for f in live if f["bucket"] == "era_no_source"], key=order),
+          [("Item", lambda f: "%d %s" % (f["ref"], f["ref_name"])), ("Effect", lambda f: f["kind"]), sp,
+           ("P99 wiki", lambda f: f["era"]), ("Era sources", lambda f: f.get("era_hint", ""))],
+          "Era items with a later spell and no known source here",
+          "No loot, merchant, recipe or script this audit can follow gives them. Check that the item is the era one and "
+          "not a later item of the same name.")
     table(sorted([f for f in live if f["bucket"] == "delete_entry"], key=order),
           [("Source", lambda f: f["source"]), ("List", lambda f: "%s %s" % (f["ref"], f["ref_name"])), ("Entry", lambda f: f["entry"]), ("Kind", lambda f: f["kind"]), sp],
           "List entries to delete")

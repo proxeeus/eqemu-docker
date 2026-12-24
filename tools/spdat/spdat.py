@@ -59,7 +59,10 @@ PATCH_SPELLS = [1388, 1389, 1392, 1393, 1395, 2011, 2012, 2013, 2018, 2881,
                 # Breath of the Shissar (Wraith of a Shissar)
                 2098, 2130, 2582, 2830, 2903,
                 # 2026-12-20, Levitate Test: the boat dock zoners' area levitate (ZonersLevitate), an empty 2001 slot
-                769]
+                769,
+                # 2026-12-24, Velious weapon effects: Nature's Melody (Tunare's dagger of that name) and Enraging Blow
+                # (Blade of Carnage, the Avatar of War)
+                2050, 2675]
 
 # Records built from another spell's spells_new row: a spell whose id is past the client's last record (2999)
 # goes into a slot that is empty in both the client file and spells_new. The server needs the same spell under
@@ -80,6 +83,8 @@ OVERRIDES = {
     1391: {"targettype": 3, "memicon": 2116},
     # The Translocates are single-target (P99 wiki; the 2001 Translocate: Fay and others are type 5), not 43
     # (EQEmu ST_GroupClientAndPet).
+    # Nature's Melody is a group song: 41 becomes 3 as well.
+    2050: {"targettype": 3},
     2022: {"targettype": 5},
     2023: {"targettype": 5, **_ONE_TOOTH},
     2024: {"targettype": 5, **_ONE_TOOTH},

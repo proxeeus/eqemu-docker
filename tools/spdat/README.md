@@ -19,7 +19,7 @@ record doesn't fit (see `fit`), writing nothing.
 
 ## The patched file
 
-`PATCH_SPELLS` adds 36 records, only into slots the 2001 file leaves empty:
+`PATCH_SPELLS` adds 38 records, only into slots the 2001 file leaves empty:
 
 - every era item click the spell audit found with a free slot below 3000: 1388 Boneshear, 1389 Knight's
   Blessing, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap,
@@ -38,11 +38,14 @@ record doesn't fit (see `fit`), writing nothing.
   of the Shissar (Wraith of a Shissar, Plane of Fear);
 - 769 Levitate Test, the area levitate the boat system's invisible dock NPCs (ZonersLevitate: the boat
   controllers and zoners of Freeport, Butcherblock, the Ocean of Tears, Timorous Deep, Oasis and the Overthere)
-  cast on the players around them.
+  cast on the players around them;
+- two Velious weapon effects: 2675 Enraging Blow, the proc of the Blade of Carnage (the Avatar of War), and 2050
+  Nature's Melody, the click of Tunare's dagger. The spell audit missed both until 2026-12-24, because it didn't
+  follow the loot of NPCs a quest script spawns.
 
 `OVERRIDES` in `spdat.py` changes a few `spells_new` values in the record (never in the database):
 
-- target types later than the client: Dead Men Floating's group v2 (41) becomes the 2001 group type 3, and the
+- target types later than the client: Dead Men Floating's and Nature's Melody's group v2 (41) becomes the 2001 group type 3, and the
   Translocates' 43 becomes 5, single target, as on the wiki and in the 2001 Translocates;
 - Dead Men Floating's gem icon 2072, which no 2001 spell uses, becomes Dead Man Floating's 2116;
 - the Velious ports keep only the destination's tooth (`NoexpendReagent1`, the old ground-spawn tooth that
@@ -73,9 +76,10 @@ server does:
   each server update.
 
 From the 2001 original (sha256 `b5eb4cd8…6a233`) and the starter database the result is sha256
-`076e5012…f2af`; with decision A applied, as on this server since 2026-12-22, it is `daed7eab…65d8`.
+`e296aeeb…88c1`; with decision A applied, as on this server since 2026-12-22, it is `e1d94cfb…e573`.
 Earlier lists gave `f93b78cb…` (10 records), `fa4de844…` (19), `9982261d…` (26), `0189bf08…` (27),
-`580fbe4b…` (29), `f97dbbc1…` (30), `128e764a…` (35) and `076e5012…` (36, no `FIXES`).
+`580fbe4b…` (29), `f97dbbc1…` (30), `128e764a…` (35) and `076e5012…` (36, no
+`FIXES`; `daed7eab…` with them).
 
 A player gets the same file from their own copy with `./eqctl patch-client` (first-time setup, step 8
 in the main README). It builds `PATCH_SPELLS` and `FIXES` (in `spdat.py`) into the client's `spdat.eff` after
