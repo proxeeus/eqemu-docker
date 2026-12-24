@@ -260,7 +260,7 @@ The step of the 10th Coldain Ring Quest where the Orders of engagement go to Zre
 | Captain Nalot's Triple Strength Rum | [iceclad](iceclad.md) | BROKEN |
 | Coldain Military Wristguard Quest | [kael](kael.md) | PARTIAL |
 | Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
-| Coldain Ring Quests | [eastwastes](eastwastes.md) | PARTIAL |
+| Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Coldain Skulls | [kael](kael.md) | PARTIAL |
 | Crystal Caverns' Ancient Artifacts | [thurgadina](thurgadina.md) | BROKEN |
 | Demise of Blizzent | [kael](kael.md) | PARTIAL |

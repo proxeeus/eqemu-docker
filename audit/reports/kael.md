@@ -2223,7 +2223,7 @@ A step of the wiki quest Crest of the Fauns: the hand-in works, but the target t
 | Bard Thurgadin Armor Quests | [thurgadina](thurgadina.md) | PARTIAL |
 | Cleric Thurgadin Armor Quests | [thurgadina](thurgadina.md) | PARTIAL |
 | Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
-| Coldain Ring Quests | [eastwastes](eastwastes.md) | PARTIAL |
+| Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Crest of the Faerie Dragons Quest | [wakening](wakening.md) | PARTIAL |
 | Crest of the Fauns Quest | [wakening](wakening.md) | PARTIAL |
 | Custom Plate Helms - Skyshrine | [skyshrine](skyshrine.md) | PARTIAL |
