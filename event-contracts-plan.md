@@ -1,6 +1,6 @@
 # Plan: event contracts, how bots earn the 10th Coldain ring and the last prayer shawl
 
-Written 2026-12-24. **Status: decided, nothing is built.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `3edc9254`.
+Written 2026-12-24. **Status: decided, nothing is built.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `54d2eefa`, which has the Ring War fixes of 2026-12-24.
 
 ## Goal
 
@@ -34,7 +34,7 @@ From `greatdivide/encounters/ring_war.lua` and the database:
 
 1. Sentry Badain (141, -1086 by `#loc`) takes the Declaration of War and the ninth ring, and gives the ring back.
 2. The council meets near Thurgadin. Seneschal Aldikar wants to see the ninth ring and hands out the Orders of Engagement.
-3. Zrelik takes the orders, from anybody, and follows that player. The war starts.
+3. Zrelik takes the orders, from anybody, and follows that player. The war starts. If nobody hands them over within 30 minutes of step 1, the zone goes back to normal, and Badain is gone for his three days.
 4. **13 waves, then Narandi.** 189 giants and Narandi, 5.3 million HP together. The next wave comes one minute after the wave's leader (captain, general or warlord) dies, five minutes after waves 6 and 10.
 5. **Lost** when Aldikar dies or one giant reaches the end of its path.
 6. **Won** when Narandi dies. Aldikar and the surviving officers stay for 30 minutes.
@@ -45,6 +45,7 @@ From `greatdivide/encounters/ring_war.lua` and the database:
 **What this means for a bot raid:**
 
 - **Kill the leader of a wave last.** His death starts the clock for the next wave.
+- **Called dwarves follow Zrelik**, and walk back to their posts once he stands still for 5 seconds.
 - **Keep the dwarves away from Narandi.** If one of them lands the killing blow, he leaves no corpse: no head, no Lance.
 - At the damage of the Dain kill (400,000 HP in 361 seconds), the giants alone take about 80 minutes.
 
@@ -117,7 +118,7 @@ Both numbers are server rules, so they can change after the first few shawls.
 - **Do not use `SpawnFor`.** It creates bosses without loot. Narandi comes from the war itself.
 - `^botdelete` warns about these rewards, and `^botclone` does not copy them.
 
-**The war script** needs one addition: `^ring summon` signals Sentry Badain, and the script then does what the hand-in does. The player who gets the orders is passed along as an entity variable. The existing hand-ins stay.
+**The war script** needs one addition: `^ring summon` signals Sentry Badain, and the script then does what the hand-in does. Both must run the same code, so that the 30-minute limit for the orders starts too. The player who gets the orders is passed along as an entity variable. The existing hand-ins stay.
 
 **Whose war it is.** The zone remembers the bot that started it, until the war is won, lost or reset. When Narandi dies, only that bot's contract is looked at. A war started by hand has no bot, so it counts for no contract. This differs from the epics, where the contract that started first gets the kill; the shawl keeps the epic way.
 
@@ -158,13 +159,19 @@ All from the quest chains on the wiki. The final texts are checked against our s
 
 ## Stages
 
-**Stage 0: the war itself.** Play it once as it is. No log or note says a bot raid has ever finished it, and the ring contract depends on it. Found while reading, all small:
+**Stage 0: the war itself.** Play it once as it is. No log or note says a bot raid has ever finished it, and the ring contract depends on it.
 
-- **A free head.** The Narandi who only shouts (118126, level 1) shares the real one's loot table and stands in the zone all the time. He cannot be targeted, but he should carry nothing.
-- **After a loss, one more wave can still come:** `Fail_Event` does not stop the `wave_cooldown` timer.
-- **"Garadain to my side!"** is in the orders, but Zrelik does not know it. Garadain only comes with "For the Dain, attack!".
-- **The Dain does not take the 10th ring.** On the wiki he answers with Protection of the Dain (1747). The Project 2002 script has his text.
-- **13 waves here, 21 on the wiki.** Left alone: as it is.
+The remarks made here at first, checked again on 2026-12-24:
+
+| Remark | Now |
+|---|---|
+| After a loss, one more wave could come | Fixed, quests PR 190 |
+| Zrelik did not know "Garadain to my side!" | Fixed, quests PR 189 |
+| The Dain did not take the 10th ring | Fixed, quests PR 189. An ally gets Protection of the Dain and the ring back; **below ally he keeps the ring**, on purpose |
+| The Narandi who only shouts (118126) shares the real one's loot | Not changed, and no problem: nobody can attack him |
+| 13 waves here, 21 on the wiki | Left alone: as it is |
+
+The fixes were tested outside the server only, so this first war is their test too.
 
 **Stage 1: the shared code and the shawl.** No trigger, no script, so it tests the new tables with the simplest fight.
 
