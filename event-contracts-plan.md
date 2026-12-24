@@ -1,6 +1,6 @@
 # Plan: event contracts, how bots earn the 10th Coldain ring and the last prayer shawl
 
-Written 2026-12-24. **Status: decided, nothing is built.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `54d2eefa`, which has the Ring War fixes of 2026-12-24.
+Written 2026-12-24. **Status: stage 1 (the shawl) is written and tested on a database copy, not yet played. The ring is not built.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `54d2eefa`, which has the Ring War fixes of 2026-12-24.
 
 ## Goal
 
@@ -84,7 +84,7 @@ The head is separate. It is normal loot, and works as in the real quest:
 1. **Start.** `^shawl start`.
 2. **Errands.** Shawls 1 to 6 and most of the seventh: **96 hours**, twice the ring's. See below.
 3. **The missing piece: Royal Kromrif Blood**, the ink for the rune. It comes from Iceshard Manor in Kael Drakkel. Your raid kills **Klaggan Iceshard** (1143, -840 by `#loc`) with the bot present.
-4. **The turn-in.** `^shawl finish` next to Loremaster Borannin in Thurgadin, who inspects the shawl in the real quest too. Later bots finish anywhere.
+4. **The turn-in.** `^shawl finish` next to Loremaster Borannin in Thurgadin, who inspects the shawl in the real quest too. Every bot makes this trip, not only the first.
 
 **"Same goes for the shawl" applies to the loot, not to an event.** Klaggan keeps his loot table. The blood he really drops is tradeable, so you can use it for your own shawl. The contract does not take it, and does not need it to drop: here he has it 22% of the time.
 
@@ -107,14 +107,14 @@ Both numbers are server rules, so they can change after the first few shawls.
 | Table | Holds |
 |---|---|
 | `bot_event_contracts` | bot, event, owner, state, free time, times |
-| `bot_event_defs` | reward, turn-in NPCs, texts |
+| `bot_event_defs` | reward, the fight and its place, turn-in NPC, texts |
 | `bot_event_bosses` | the NPCs that count. Klaggan has two ids (113019, 113251) |
 | `bot_event_steps` | the errand messages |
 | `bot_event_finished` | events the player finished for real |
 
 **Code.** `zone/bot_events.cpp`, with the commands `^ring` and `^shawl`. Both have `start`, `finish`, `pay`, `list`, and the status when used alone; `^ring` also has `summon`.
 
-- Reuse the parts of `bot_epics.cpp` that do not know about classes: free time, reminders, fallen bots (`NoteEpicFallen`), sides (`OwnersOnSideOf`), and the vault gift. Move them to a shared file. The epic contracts must behave exactly as before.
+- Reuse the parts of `bot_epics.cpp` that do not know about classes: free time, reminders, fallen bots (`NoteEpicFallen`), sides (`OwnersOnSideOf`), and the vault gift. They are now in `zone/bot_contracts.cpp`, moved word for word. The epic contracts must behave exactly as before.
 - **Do not use `SpawnFor`.** It creates bosses without loot. Narandi comes from the war itself.
 - `^botdelete` warns about these rewards, and `^botclone` does not copy them.
 
@@ -173,7 +173,22 @@ The remarks made here at first, checked again on 2026-12-24:
 
 The fixes were tested outside the server only, so this first war is their test too.
 
-**Stage 1: the shared code and the shawl.** No trigger, no script, so it tests the new tables with the simplest fight.
+**Stage 1: the shared code and the shawl.** No trigger, no script, so it tests the new tables with the simplest fight. **Written on 2026-12-24.** What the plan had left open:
+
+- Free time counts for all contracts of a bot at once. A bot on its epic errands loses nothing by working on a shawl too.
+- The Blessed shawl (1200) and the one approved by the Dain (8895) count like the last shawl: a bot with one needs no contract, and a player with one skips the errands for free.
+- Every bot finishes at Loremaster Borannin. The epics' shortcut, where later bots finish anywhere, does not exist here (decided 2026-12-24).
+- `^shawl` also understands plain words: "How is your shawl going?".
+
+To go live: run `utils/sql/git/bots/optional/2026_12_24_bots_event_contracts.sql` on the live database, build the image and restart the stack.
+
+For testing, the errands take 60 seconds with the rule `Bots:ShawlErrandSeconds`, as the epics do now. Set it just before the restart on the new image: the old server deletes rules it does not know. While the server runs, change it in `rule_values` and use `#reload rules`.
+
+```sql
+REPLACE INTO rule_values (ruleset_id, rule_name, rule_value) VALUES (1, 'Bots:ShawlErrandSeconds', '60');
+```
+
+For normal play, set it back to 345600.
 
 **Stage 2: the ring.** `^ring summon`, the bot that owns the war, and the head.
 
@@ -202,7 +217,8 @@ Made on 2026-12-24.
 | Who gets the 10th ring | The bot that starts the war. Narandi's head stays free for a player's own turn-in |
 | Coldain faction | Out of scope, the player repairs it |
 | Shawl fight | Klaggan Iceshard in Kael |
-| Shawl length | 96 hours and 20,000 platinum, both server rules |
+| Shawl length | 96 hours and 20,000 platinum, both server rules; 60 seconds while testing |
+| Shawl turn-in | Always at Loremaster Borannin, for every bot |
 | Shawl 8 | Left out, not from this era |
 | Order | The war as it is, then the shawl, then the ring, then the ring's click |
 
