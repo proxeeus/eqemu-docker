@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Velious. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 27 | 2 | 15 | 3 | 0 | 0 | 7 |
+| 27 | 3 | 14 | 3 | 0 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Bard Thurgadin Armor Quests | PARTIAL | HIGH | All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in. |
 | Cleric Thurgadin Armor Quests | PARTIAL | HIGH | All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in. |
-| Coldain Prayer Shawl Quests | PARTIAL | MED | All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeeper Brita lose a player's items on a wrong hand-in. |
+| Coldain Prayer Shawl Quests | COMPLETE | MED | (Repaired; at the audit PARTIAL:) All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeeper Brita lose a player's items on a wrong hand-in. |
 | Crystal Caverns' Ancient Artifacts | BROKEN | HIGH | Erdarf gives the gem, but the wolf that carries the Blood Wolf Harness never spawns, so Vores can never make the Harness of Control and the leggings can't be earned. |
 | Druid Thurgadin Armor Quests | COMPLETE | HIGH | All seven pieces can be earned at kindly with Coldain, and wrong or refused items come back. |
 | Enchanter Thurgadin Armor Quests | PARTIAL | HIGH | All seven pieces can be earned at kindly with Coldain, but a player below kindly loses the items he hands in. |
@@ -110,9 +110,9 @@ All seven pieces can be earned at kindly with Coldain, but a player below kindly
 
 ### Coldain Prayer Shawl Quests
 
-**Coldain Prayer Shawl Quests** | **PARTIAL** | **MED** | Velious, CROSS_ZONE:eastwastes, CROSS_ZONE:greatdivide, CROSS_ZONE:kael, CROSS_ZONE:sirens, CROSS_ZONE:velketor, CROSS_ZONE:crystal, CROSS_ZONE:iceclad, CROSS_ZONE:cabwest
+**Coldain Prayer Shawl Quests** | **COMPLETE** | **MED** | Velious, CROSS_ZONE:eastwastes, CROSS_ZONE:greatdivide, CROSS_ZONE:kael, CROSS_ZONE:sirens, CROSS_ZONE:velketor, CROSS_ZONE:crystal, CROSS_ZONE:iceclad, CROSS_ZONE:cabwest
 
-All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeeper Brita lose a player's items on a wrong hand-in.
+(Repaired; at the audit PARTIAL:) All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeeper Brita lose a player's items on a wrong hand-in.
 
 `wiki:Coldain_Prayer_Shawl_Quests`
 
@@ -129,11 +129,11 @@ All seven shawls can be made and handed in, but Trademaster Kroven and Lorekeepe
 
 **Missing / broken**
 
-- `[Script]` Kroven keeps everything that isn't a Blank Rune: his EVENT_ITEM has no return_items. An Unfired Rune or Etched Rune shown to him by mistake is lost, and both take hard combines to replace. (degrades; [thurgadina/Trademaster_Kroven.pl:14](<../../content/quests/thurgadina/Trademaster_Kroven.pl#L14>), `items:1851`, `items:1856`) `thurgadina-318e95`
-- `[Script]` Brita keeps wrong hand-ins from players below kindly. The shawl quest asks for no faction, so a pie given without the napkin, or the napkin alone, is lost. Borannin's chore and Mordin's chain must then be redone. (degrades; [thurgadina/Lorekeeper_Brita.pl:86](<../../content/quests/thurgadina/Lorekeeper_Brita.pl#L86>), `items:1417`, `items:1427`) `thurgadina-e7776d`
-- `[Script]` Betti and Gilthan have fight and death lines of undead NPCs from other zones ('melts silently into the dark marble', 'my suffering will end'). (cosmetic; [thurgadina/Betti_Frostweaver.pl:39](<../../content/quests/thurgadina/Betti_Frostweaver.pl#L39>), [thurgadina/Gilthan_Brittleblade.pl:12](<../../content/quests/thurgadina/Gilthan_Brittleblade.pl#L12>)) `thurgadina-9f7cc6`
-- `[NPC/Spawn]` The elder snow griffin (116539, 4.5% egg) is in no spawn group. The wiki calls it the better source. The normal griffin has 43 spawn points but drops the egg at 1.5%, and the souffle needs four. (cosmetic; `npc_types:116539`, `lootdrop_entries:1071/1429`, `wiki:Snow_Griffin_Egg`) `thurgadina-29c11b`
-- `[Wiki Discrepancy]` The wiki calls Manticore Mane a common drop; here it is about 0.54% per manticore. Two are needed per attempt at shawl 6. (cosmetic; `lootdrop_entries:18723/30091`, `wiki:Manticore_Mane`) `thurgadina-6b2564`
+- `[Script]` ~~Kroven keeps everything that isn't a Blank Rune: his EVENT_ITEM has no return_items. An Unfired Rune or Etched Rune shown to him by mistake is lost, and both take hard combines to replace.~~ **fixed** (degrades; [thurgadina/Trademaster_Kroven.pl:14](<../../content/quests/thurgadina/Trademaster_Kroven.pl#L14>), `items:1851`, `items:1856`) `thurgadina-318e95`
+- `[Script]` ~~Brita keeps wrong hand-ins from players below kindly. The shawl quest asks for no faction, so a pie given without the napkin, or the napkin alone, is lost. Borannin's chore and Mordin's chain must then be redone.~~ **fixed** (degrades; [thurgadina/Lorekeeper_Brita.pl:86](<../../content/quests/thurgadina/Lorekeeper_Brita.pl#L86>), `items:1417`, `items:1427`) `thurgadina-e7776d`
+- `[Script]` Betti and Gilthan have fight and death lines of undead NPCs from other zones ('melts silently into the dark marble', 'my suffering will end'). **kept as it is**: User's choice 2026-12-24: the lines come from the Alkabor emote dump and were added on purpose (content/quests/docs/emote-implementation/_emote_pollution_thurgadina.md) (cosmetic; [thurgadina/Betti_Frostweaver.pl:39](<../../content/quests/thurgadina/Betti_Frostweaver.pl#L39>), [thurgadina/Gilthan_Brittleblade.pl:12](<../../content/quests/thurgadina/Gilthan_Brittleblade.pl#L12>)) `thurgadina-9f7cc6`
+- `[NPC/Spawn]` ~~The elder snow griffin (116539, 4.5% egg) is in no spawn group. The wiki calls it the better source. The normal griffin has 43 spawn points but drops the egg at 1.5%, and the souffle needs four.~~ **fixed** (cosmetic; `npc_types:116539`, `lootdrop_entries:1071/1429`, `wiki:Snow_Griffin_Egg`) `thurgadina-29c11b`
+- `[Wiki Discrepancy]` ~~The wiki calls Manticore Mane a common drop; here it is about 0.54% per manticore. Two are needed per attempt at shawl 6.~~ **fixed** (cosmetic; `lootdrop_entries:18723/30091`, `wiki:Manticore_Mane`) `thurgadina-6b2564`
 
 **Steps to full completion**
 
