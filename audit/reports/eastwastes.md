@@ -249,7 +249,7 @@ Works: Nelef gives a Sleeper's Key for any Essence item or a Prismatic Dragon Sc
 
 | Quest | Audited in | Status |
 |---|---|---|
-| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | PARTIAL |
+| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | COMPLETE |
 | Bvellos' Bounty | [kael](kael.md) | PARTIAL |
 | Coldain Books of Tactics | [kael](kael.md) | PARTIAL |
 | Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
