@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 384, PARTIAL 421, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 385, PARTIAL 420, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -114,7 +114,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [warslikswood](manifests/warslikswood.json) | The Warsliks Woods | Kunark | 2 | 0 | 2 | 0 | 13 | 24 | done | [report](reports/warslikswood.md): 4 audited, COMPLETE 2, REPO_ONLY_EXTRA 2 |
 | [cobaltscar](manifests/cobaltscar.json) | Cobaltscar | Velious | 7 | 0 | 0 | 0 | 9 | 13 | done | [report](reports/cobaltscar.md): 7 audited, COMPLETE 7 |
 | [crystal](manifests/crystal.json) | The Crystal Caverns | Velious | 0 | 0 | 1 | 0 | 4 | 31 | done | [report](reports/crystal.md): 1 audited, BROKEN 1 |
-| [eastwastes](manifests/eastwastes.json) | Eastern Wastes | Velious | 2 | 2 | 1 | 2 | 16 | 88 | done | [report](reports/eastwastes.md): 5 audited, PARTIAL 2, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 1 |
+| [eastwastes](manifests/eastwastes.json) | Eastern Wastes | Velious | 2 | 2 | 1 | 2 | 16 | 88 | done | [report](reports/eastwastes.md): 5 audited, COMPLETE 1, PARTIAL 1, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 1 |
 | [frozenshadow](manifests/frozenshadow.json) | The Tower of Frozen Shadow | Velious | 0 | 0 | 0 | 0 | 5 | 58 | done | [report](reports/frozenshadow.md): 0 audited |
 | [greatdivide](manifests/greatdivide.json) | The Great Divide | Velious | 2 | 1 | 4 | 1 | 20 | 53 | done | [report](reports/greatdivide.md): 7 audited, COMPLETE 4, PARTIAL 2, WIKI_ONLY_UNVERIFIED 1 |
 | [growthplane](manifests/growthplane.json) | The Plane of Growth | Velious | 7 | 0 | 0 | 0 | 1 | 49 | done | [report](reports/growthplane.md): 7 audited, COMPLETE 3, PARTIAL 1, BROKEN 3 |

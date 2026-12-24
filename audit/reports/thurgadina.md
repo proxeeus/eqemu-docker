@@ -1005,7 +1005,7 @@ Scenery, not a quest: Grand Historian Thoridain's sermon, with Doriggan falling 
 |---|---|---|
 | 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | PARTIAL |
 | Coldain Military Wristguard Quest | [kael](kael.md) | PARTIAL |
-| Coldain Ring Quests | [eastwastes](eastwastes.md) | PARTIAL |
+| Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Coldain Skulls | [kael](kael.md) | PARTIAL |
 | Custom Plate Helms - Thurgadin | [thurgadinb](thurgadinb.md) | PARTIAL |
 | Reinforcements for The Tunarean Regiment | [kael](kael.md) | BROKEN |
