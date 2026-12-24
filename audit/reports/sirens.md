@@ -16,6 +16,6 @@ No quest starts in this zone.
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
+| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | COMPLETE |
 | Kelorek's Scales | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Porlos' Fury Quest | [westwastes](westwastes.md) | PARTIAL |

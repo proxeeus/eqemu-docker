@@ -242,7 +242,7 @@ Four Ulthork Tusks give a random gem or piece of jewellery, as on the wiki.
 |---|---|---|
 | Ancient Dragon Tome | [skyshrine](skyshrine.md) | BROKEN |
 | Captain Nalot's Triple Strength Rum | [iceclad](iceclad.md) | BROKEN |
-| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
+| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | COMPLETE |
 | Cougarskin Boots Quest | [iceclad](iceclad.md) | MISSING |
 | Crest of the Drixie Quest | [wakening](wakening.md) | BROKEN |
 | Mechanical Net Delivery | [kael](kael.md) | BROKEN |

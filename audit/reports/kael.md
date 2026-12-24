@@ -2222,7 +2222,7 @@ A step of the wiki quest Crest of the Fauns: the hand-in works, but the target t
 | Ancient Dragon Tome | [skyshrine](skyshrine.md) | BROKEN |
 | Bard Thurgadin Armor Quests | [thurgadina](thurgadina.md) | PARTIAL |
 | Cleric Thurgadin Armor Quests | [thurgadina](thurgadina.md) | PARTIAL |
-| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | PARTIAL |
+| Coldain Prayer Shawl Quests | [thurgadina](thurgadina.md) | COMPLETE |
 | Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Crest of the Faerie Dragons Quest | [wakening](wakening.md) | PARTIAL |
 | Crest of the Fauns Quest | [wakening](wakening.md) | PARTIAL |

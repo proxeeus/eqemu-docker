@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 386, PARTIAL 419, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 387, PARTIAL 418, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -127,7 +127,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [sleeper](manifests/sleeper.json) | The Sleeper's Tomb | Velious | 0 | 0 | 1 | 0 | 3 | 15 | done | [report](reports/sleeper.md): 1 audited, PARTIAL 1 |
 | [stonebrunt](manifests/stonebrunt.json) | The Stonebrunt Mountains | Velious | 7 | 0 | 2 | 0 | 3 | 23 | done | [report](reports/stonebrunt.md): 9 audited, COMPLETE 1, PARTIAL 3, BROKEN 3, REPO_ONLY_EXTRA 2 |
 | [templeveeshan](manifests/templeveeshan.json) | The Temple of Veeshan | Velious | 13 | 0 | 1 | 0 | 29 | 84 | done | [report](reports/templeveeshan.md): 14 audited, COMPLETE 5, PARTIAL 8, REPO_ONLY_EXTRA 1 |
-| [thurgadina](manifests/thurgadina.json) | The City of Thurgadin | Velious | 19 | 0 | 8 | 3 | 11 | 148 | done | [report](reports/thurgadina.md): 27 audited, COMPLETE 2, PARTIAL 15, BROKEN 3, REPO_ONLY_EXTRA 7 |
+| [thurgadina](manifests/thurgadina.json) | The City of Thurgadin | Velious | 19 | 0 | 8 | 3 | 11 | 148 | done | [report](reports/thurgadina.md): 27 audited, COMPLETE 3, PARTIAL 14, BROKEN 3, REPO_ONLY_EXTRA 7 |
 | [thurgadinb](manifests/thurgadinb.json) | Icewell Keep | Velious | 3 | 0 | 4 | 1 | 5 | 40 | done | [report](reports/thurgadinb.md): 7 audited, COMPLETE 2, PARTIAL 2, REPO_ONLY_EXTRA 3 |
 | [velketor](manifests/velketor.json) | Velketor's Labyrinth | Velious | 0 | 0 | 0 | 0 | 1 | 34 | done | [report](reports/velketor.md): 0 audited |
 | [wakening](manifests/wakening.json) | The Wakening Land | Velious | 7 | 2 | 1 | 1 | 14 | 34 | done | [report](reports/wakening.md): 10 audited, COMPLETE 1, PARTIAL 4, BROKEN 3, MISSING 2 |
