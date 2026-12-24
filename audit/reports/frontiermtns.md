@@ -95,7 +95,7 @@ Quest for the later Nurga revamp; it can't be done because its items have no wor
 | Handy Shillelagh | [firiona](firiona.md) | COMPLETE |
 | Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |
 | Protect the Shipyard | [overthere](overthere.md) | COMPLETE |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Regal Band of Bathezid Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |
 | Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |

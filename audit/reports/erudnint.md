@@ -487,7 +487,7 @@ Later era: Craft Keepers newbie armor and a dagger, built on a Ykesha item. The 
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Library Book | [erudnext](erudnext.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |
 | Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |
 | Vasty Deep Water | [erudnext](erudnext.md) | PARTIAL |

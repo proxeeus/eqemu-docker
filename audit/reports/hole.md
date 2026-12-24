@@ -97,7 +97,7 @@ A later-era page quest. Its items can't be seen by this client and both torn pag
 |---|---|---|
 | Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
 | Fusibility Research | [westwastes](westwastes.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | The Velium Focus | [thurgadina](thurgadina.md) | BROKEN |

@@ -577,5 +577,5 @@ Player-side half of two Halloween tasks (212 and 213); it never fires because th
 | Cleric Supplies | [rivervale](rivervale.md) | COMPLETE |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |

@@ -743,7 +743,7 @@ The high elf cleric's guild summons: the starting note gives the tunic, faction 
 | Feskr's Supplies | [kerraridge](kerraridge.md) | MISSING |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
 | Thex Dagger Quest | [highkeep](highkeep.md) | WIKI_ONLY_UNVERIFIED |
