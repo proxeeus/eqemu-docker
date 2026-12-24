@@ -1,6 +1,6 @@
 # Plan: event contracts, how bots earn the 10th Coldain ring and the last prayer shawl
 
-Written 2026-12-24. **Status: stage 1 (the shawl) is written and tested on a database copy, not yet played. The ring is not built.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `54d2eefa`, which has the Ring War fixes of 2026-12-24.
+Written 2026-12-24. **Status: stage 1 (the shawl) is live and was finished in game on 2026-12-24. Stage 2 (the ring) is written and tested on a database copy, not yet played.** It follows [epic-contracts-plan.md](epic-contracts-plan.md): errands while camped, one real fight, the reward bound to the bot. Function names refer to `server` at `fbe7c7347` and `content/quests` at `54d2eefa`, which has the Ring War fixes of 2026-12-24.
 
 ## Goal
 
@@ -55,7 +55,7 @@ From `greatdivide/encounters/ring_war.lua` and the database:
 2. **Errands.** Rings 1 to 9, while it is camped: 48 hours. Then it has the ninth ring and the Declaration of War, in its story only. No item exists.
 3. **The bot starts the war.** `^ring summon` next to Sentry Badain. The council meets as usual, and Aldikar gives **you** the orders, so you command the dwarves. From here on this is that bot's war.
 4. **Narandi dies** with that bot in the fight. It has its kill, even if it fell. The loot is on his corpse.
-5. **The turn-in.** `^ring finish` next to Aldikar, within the 30 minutes. If you miss it, the bot can finish with the Seneschal Aldikar of Icewell Keep.
+5. **The turn-in.** `^ring finish` next to Aldikar, within the 30 minutes. If you miss it, the bot can finish with the Seneschal Aldikar of Icewell Keep. Every bot makes this trip, as with the shawl.
 
 ### Who gets the 10th ring
 
@@ -118,9 +118,9 @@ Both numbers are server rules, so they can change after the first few shawls.
 - **Do not use `SpawnFor`.** It creates bosses without loot. Narandi comes from the war itself.
 - `^botdelete` warns about these rewards, and `^botclone` does not copy them.
 
-**The war script** needs one addition: `^ring summon` signals Sentry Badain, and the script then does what the hand-in does. Both must run the same code, so that the 30-minute limit for the orders starts too. The player who gets the orders is passed along as an entity variable. The existing hand-ins stay.
+**The war script** needs one addition: `^ring summon` signals Sentry Badain, and the script then does what the hand-in does. Both must run the same code, so that the 30-minute limit for the orders starts too. The bot and the player who gets the orders are passed along as entity variables. The existing hand-ins stay.
 
-**Whose war it is.** The zone remembers the bot that started it, until the war is won, lost or reset. When Narandi dies, only that bot's contract is looked at. A war started by hand has no bot, so it counts for no contract. This differs from the epics, where the contract that started first gets the kill; the shawl keeps the epic way.
+**Whose war it is.** The zone remembers the bot that started it, until the war is lost or the zone is reset, 30 minutes after a victory. When Narandi dies, only that bot's contract is looked at. A war started by hand has no bot, so it counts for no contract. This differs from the epics, where the contract that started first gets the kill; the shawl keeps the epic way.
 
 **Server rules**, in seconds like the epic ones:
 
@@ -159,7 +159,7 @@ All from the quest chains on the wiki. The final texts are checked against our s
 
 ## Stages
 
-**Stage 0: the war itself.** Play it once as it is. No log or note says a bot raid has ever finished it, and the ring contract depends on it.
+**Stage 0: the war itself.** Play it once as it is. No log or note says a bot raid has ever finished it, and the ring contract depends on it. Not done when stage 2 was written, so the first war of a bot tests both.
 
 The remarks made here at first, checked again on 2026-12-24:
 
@@ -190,7 +190,24 @@ REPLACE INTO rule_values (ruleset_id, rule_name, rule_value) VALUES (1, 'Bots:Sh
 
 For normal play, set it back to 345600.
 
-**Stage 2: the ring.** `^ring summon`, the bot that owns the war, and the head.
+**Stage 2: the ring.** `^ring summon`, the bot that owns the war, and the head. **Written on 2026-12-24.** What the plan had left open:
+
+- `ringtenmaster`, the hidden NPC that runs the war, keeps the bot and its owner (`war_bot`, `war_owner`). The script sets and clears them, and the server reads them when Narandi dies.
+- Aldikar gives you the orders when the council is over and you stand within 100 of him. If you lose them, hail him.
+- While the bot waits, `^ring` says when Sentry Badain is back.
+- The bot gets its ring even if dwarves did most of the damage to Narandi: it was its war. If it was not in the fight, you are told, and the contract stays open.
+- If you have a ninth ring, also in the bank or lent to a bot, `^ring finish` does not touch the head and tells you to hand in both. So it can never cost you your own 10th ring.
+- `^ring finish` can be said again while Aldikar stands there, if you loot the head later.
+- Found on the way and fixed: a second set of orders, handed to Zrelik during the war, started the whole war again. Now he hands them back.
+- Tested with 127 checks on a copy of the live database, and the 148 of the shawl and the epics again. The 13 waves themselves were not fought: that is for the first war in game.
+
+`utils/sql/git/bots/optional/2026_12_24_bots_event_ring.sql` was run on the live database on 2026-12-24. Still to do to go live: the merged quests and the new image together, and a restart of the stack. For testing with 60 seconds, set the rule just before the restart, as for the shawl:
+
+```sql
+REPLACE INTO rule_values (ruleset_id, rule_name, rule_value) VALUES (1, 'Bots:RingErrandSeconds', '60');
+```
+
+For normal play, set it back to 172800.
 
 **Stage 3: the ring's click.** Frostreaver's Blessing (1350): 10 HP every 6 seconds and a damage shield of 10, for an hour, on the wearer. A tank should keep it up by itself, like the epics that need a click.
 
@@ -224,4 +241,4 @@ Made on 2026-12-24.
 
 ## What this rests on
 
-The offline P99 wiki, the quest scripts, the live database (only read) and the server code, on 2026-12-24. **Nothing was tried in game.** The 80 minutes are an estimate from one Dain kill, and giants walking on three roads at once may take longer.
+The offline P99 wiki, the quest scripts, the live database (only read) and the server code, on 2026-12-24. **Only the shawl has been played in game.** The 80 minutes are an estimate from one Dain kill, and giants walking on three roads at once may take longer.
