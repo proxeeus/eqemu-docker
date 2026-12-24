@@ -219,7 +219,7 @@ Middle of the Luclin-era eighth shawl: both hand-ins work and give the two books
 
 | Quest | Audited in | Status |
 |---|---|---|
-| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | PARTIAL |
+| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | COMPLETE |
 | Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Custom Plate Helms - Skyshrine | [skyshrine](skyshrine.md) | PARTIAL |
 | Dain's Head | [kael](kael.md) | PARTIAL |

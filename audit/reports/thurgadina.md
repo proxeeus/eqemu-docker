@@ -1003,7 +1003,7 @@ Scenery, not a quest: Grand Historian Thoridain's sermon, with Doriggan falling 
 
 | Quest | Audited in | Status |
 |---|---|---|
-| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | PARTIAL |
+| 10th Coldain Ring Quest | [greatdivide](greatdivide.md) | COMPLETE |
 | Coldain Military Wristguard Quest | [kael](kael.md) | PARTIAL |
 | Coldain Ring Quests | [eastwastes](eastwastes.md) | COMPLETE |
 | Coldain Skulls | [kael](kael.md) | PARTIAL |
