@@ -137,6 +137,6 @@ A step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal
 | Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
 | Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |

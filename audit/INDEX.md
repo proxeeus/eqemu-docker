@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 387, PARTIAL 418, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 388, PARTIAL 417, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -84,7 +84,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [steamfont](manifests/steamfont.json) | Steamfont Mountains | Classic | 1 | 0 | 4 | 0 | 20 | 47 | done | [report](reports/steamfont.md): 5 audited, COMPLETE 1, PARTIAL 1, BROKEN 1, REPO_ONLY_EXTRA 2 |
 | [tox](manifests/tox.json) | Toxxulia Forest | Classic | 1 | 1 | 5 | 0 | 24 | 49 | done | [report](reports/tox.md): 7 audited, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 4 |
 | [unrest](manifests/unrest.json) | The Estate of Unrest | Classic | 0 | 0 | 0 | 0 | 13 | 5 | done | [report](reports/unrest.md): 0 audited |
-| [burningwood](manifests/burningwood.json) | The Burning Wood | Kunark | 4 | 0 | 2 | 2 | 6 | 11 | done | [report](reports/burningwood.md): 6 audited, COMPLETE 1, PARTIAL 1, BROKEN 2, REPO_ONLY_EXTRA 2 |
+| [burningwood](manifests/burningwood.json) | The Burning Wood | Kunark | 4 | 0 | 2 | 2 | 6 | 11 | done | [report](reports/burningwood.md): 6 audited, COMPLETE 2, BROKEN 2, REPO_ONLY_EXTRA 2 |
 | [cabeast](manifests/cabeast.json) | Cabilis East | Kunark | 21 | 1 | 15 | 9 | 4 | 79 | done | [report](reports/cabeast.md): 37 audited, COMPLETE 19, BROKEN 5, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
 | [cabwest](manifests/cabwest.json) | Cabilis West | Kunark | 7 | 1 | 7 | 1 | 4 | 37 | done | [report](reports/cabwest.md): 15 audited, COMPLETE 8, BROKEN 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [charasis](manifests/charasis.json) | The Howling Stones | Kunark | 0 | 0 | 2 | 0 | 3 | 4 | done | [report](reports/charasis.md): 2 audited, REPO_ONLY_EXTRA 2 |

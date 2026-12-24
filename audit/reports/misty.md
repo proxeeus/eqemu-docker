@@ -325,7 +325,7 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 | Honeybugger Assassin | [neriakc](neriakc.md) | MISSING |
 | Hungry Deputy | [rivervale](rivervale.md) | PARTIAL |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Runnyeye Warbeads (Rivervale) | [rivervale](rivervale.md) | PARTIAL |
 | The Bloody Shank | [highkeep](highkeep.md) | BROKEN |
 | The Cigar | [halas](halas.md) | COMPLETE |

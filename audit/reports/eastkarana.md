@@ -86,7 +86,7 @@ Five gold gives a random reward, the faction and exp, but one of the 20 rewards 
 | High Guard Battlestaff | [erudnext](erudnext.md) | MISSING |
 | Hopeless Love, Part 1 | [freportw](freportw.md) | BROKEN |
 | Lionskin Gloves Quest | [kithicor](kithicor.md) | BROKEN |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
 | The Clothspinner Sisters (good) | [qeynos2](qeynos2.md) | BROKEN |
 | Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |

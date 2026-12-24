@@ -27,6 +27,6 @@ No quest starts in this zone.
 | Cannibalize II (Good) | [firiona](firiona.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Medallion of the Kylong Quest | [lakeofillomen](lakeofillomen.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | The Lost Circle | [dreadlands](dreadlands.md) | PARTIAL |

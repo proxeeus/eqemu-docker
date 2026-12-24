@@ -902,7 +902,7 @@ Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments wor
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Emerald Warriors' Items | [gfaydark](gfaydark.md) | PARTIAL |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |

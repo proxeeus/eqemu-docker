@@ -370,7 +370,7 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | PARTIAL |
-| Ranger Epic Quest | [burningwood](burningwood.md) | PARTIAL |
+| Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | The Bind | [rivervale](rivervale.md) | PARTIAL |
 | The Summoning of Dread | [paineel](paineel.md) | BROKEN |
