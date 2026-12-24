@@ -5,8 +5,8 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 ## The client's limit
 
 - `spdat.eff` is 3000 records of 608 bytes; the client seeks record `id * 0x260` (eqgame.exe `0x48760d`).
-- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 36 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 769 Levitate Test, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2080 Call of the Zero, 2081 Firebomb, 2098 Nulling Void, 2106 Gift of A'err, 2130 Horrific Force, 2575 Abduction of Strength, 2582 Desist, 2830 Annul Self, 2881 Everlasting Breath, 2903 Breath of the Shissar).
-- 1819 records are filled: ids 2 to 2903, with **219 empty ids below 2010** (1, 523, 637, 638, 639, 751, 770, 771, 772, 773, 774, 852 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
+- The audit checks against the patched file that `./eqctl patch-client` installs: the August 2001 file's 1783 records plus 38 it adds (`PATCH_SPELLS` in `tools/spdat/spdat.py`: 2 Static Strike, 769 Levitate Test, 1388 Boneshear, 1389 Knight's Blessing, 1391 Dead Men Floating, 1392 Lightning_Call, 1393 Gangrenous Touch of Zum`uul, 1395 Harvest Leaves, 2011 Essence Tap, 2012 Essence Drain, 2013 Kylie's Venom, 2015 Conglaciation of Bone, 2016 Dementing Visions, 2018 Aegis of Bathezid, 2020 Circle of Surefall Glade, 2021 Ring of Surefall Glade, 2022 Translocate: Iceclad, 2023 Translocate: Great Divide, 2024 Translocate: Wakening Lands, 2025 Translocate: Cobalt Scar, 2026 Great Divide Gate, 2027 Wakening Lands Gate, 2028 Cobalt Scar Gate, 2029 Ring of Great Divide, 2030 Ring of Wakening Lands, 2031 Ring of Cobalt Scar, 2050 Nature's Melody, 2080 Call of the Zero, 2081 Firebomb, 2098 Nulling Void, 2106 Gift of A'err, 2130 Horrific Force, 2575 Abduction of Strength, 2582 Desist, 2675 Enraging Blow, 2830 Annul Self, 2881 Everlasting Breath, 2903 Breath of the Shissar).
+- 1821 records are filled: ids 2 to 2903, with **219 empty ids below 2010** (1, 523, 637, 638, 639, 751, 770, 771, 772, 773, 774, 852 ...). An id is known only if its record is filled, so `id <= 2010` is not the test.
 - Every filled record has the same name as `spells_new` at that id: Sony never renumbered, so the server's table is a superset and a spell with the same name in the client is the era original.
 - With an unknown id the server still applies damage, heals, stats and teleports, but the client shows no name, message, cast or buff icon, and skips what it applies itself from its own record (`0x420505`: knockback, gate and bind messages, illusions and others). The server logs each one once as `[TrilogyUnknownSpell]` (`zone/trilogy_client.cpp`), using the same list (`ClientLacksSpell` in `common/patches/trilogy_structs.h`).
 
@@ -19,10 +19,11 @@ Every spell id that items, NPC and bot spell lists, traps and quest scripts use,
 | Delete the list entry: the list already covers those levels (`delete_entries.sql`) |  |  |  |  |  |
 | Era content: choose a client spell or remove |  |  |  |  |  |
 | Era item (the P99 wiki tags it, or its spell, with an era): choose a client spell |  |  |  |  |  |
-| Later-era item that can be obtained: part of the keep/remove decision |  |  |  |  |  |
+| Era item (the P99 wiki tags its name with an era) that nothing here seems to give: check it | 2 |  |  |  |  |
+| Later-era item that can be obtained: part of the keep/remove decision | 1 |  |  |  |  |
 | Focus effect: left out. The Trilogy item (`ClassicItem_Struct`) has no focus field, so the client shows none; the server applies it. The 8 era items with one (the Temple Era pet-focus weapons, the Staves of Elemental Mastery) were checked against the P99 wiki on 2026-12-20: same focus names | 8 |  |  |  |  |
 | Later-expansion spell, left out (`OUT_OF_ERA_SPELLS` in the script) | 1 | 7 | 20 | 8 |  |
-| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 6465 | 412 | 80 | 25 | 9 |
+| Nothing uses it (item has no source, NPC or quest NPC never spawns in a classic, Kunark or Velious zone, bot level above 60) | 6445 | 412 | 80 | 25 | 9 |
 | Value is not a spell id (instrument modifiers and the like) | 1594 | 1 | 50 | 7 |  |
 
 Recourse spells (`RecourseLink`) are left out: the server already turns them back into the parent spell for this client (`FindParentSpellForRecourse`). The ids hard-coded in the server (`SPELL_*` in `common/spdat.h`) are only compared against, never cast, and AAs (`aa_ranks`) are Luclin content this client has no window for.
@@ -52,13 +53,22 @@ Recourse spells (`RecourseLink`) are left out: the server already turns them bac
    the 2001 effect; a spell of that era is a candidate for the patched `spdat.eff` (`tools/spdat`).
 7. **Later-era items.** Wait for the keep/remove decision.
 
-## Later-era items that can be obtained (0)
+## Era items with a later spell and no known source here (2)
+
+No loot, merchant, recipe or script this audit can follow gives them. Check that the item is the era one and not a later item of the same name.
+
+| Item | Effect | Spell | P99 wiki | Era sources |
+|---|---|---|---|---|
+| 19479 Spell: Incinerate Bones | scroll | 2014 Incinerate Bones | item page, Velious Era |  |
+| 28826 Goldenrod | proc | 2667 Spirit Leech | item page, Classic Era |  |
+
+## Later-era items that can be obtained (1)
 
 Items whose spell the client lacks and that the P99 wiki doesn't tag with an era: no page, a page tagged Non-P99 Content, or a page without an era tag (for a scroll, the same goes for its spell's page). They are later-era content, so they go with the open keep/remove decision in `audit/DECISIONS.md` rather than being fixed one by one. By effect and source:
 
 | Effect | loot | merchant | tradeskill | quest script | other |
 |---|--:|--:|--:|--:|--:|
-| scroll | 0 | 0 | 0 | 0 | 0 |
+| scroll | 0 | 0 | 1 | 0 | 0 |
 | click | 0 | 0 | 0 | 0 | 0 |
 | proc | 0 | 0 | 0 | 0 | 0 |
 | worn | 0 | 0 | 0 | 0 | 0 |
