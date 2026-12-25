@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 3 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 3 | 2 | 1 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Screaming Mace Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step. |
-| Slave Keys | PARTIAL | HIGH | Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts. |
+| Slave Keys | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts. |
 | Taskmaster Earring | PARTIAL | HIGH | Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts. |
 
 ## Quests
@@ -60,9 +60,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Slave Keys
 
-**Slave Keys** | **PARTIAL** | **HIGH** | Classic
+**Slave Keys** | **COMPLETE** | **HIGH** | Classic
 
-Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts.
+(Repaired; at the audit PARTIAL:) Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts.
 
 `wiki:Slave_Keys`
 
@@ -79,7 +79,7 @@ Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 an
 
 - `[Script]` ~~The slaves keep every wrong item: none of the eleven slave scripts returns items. They also only look at $item1, so a right key in another trade slot is lost too.~~ **fixed** (degrades; [crushbone/58021.pl:13](<../../content/quests/crushbone/58021.pl#L13>), [crushbone/58050.pl:13](<../../content/quests/crushbone/58050.pl#L13>), [crushbone/58051.pl:13](<../../content/quests/crushbone/58051.pl#L13>), [crushbone/58020.pl:13](<../../content/quests/crushbone/58020.pl#L13>), [crushbone/58048.pl:13](<../../content/quests/crushbone/58048.pl#L13>), [crushbone/58023.pl:13](<../../content/quests/crushbone/58023.pl#L13>), [crushbone/58044.pl:13](<../../content/quests/crushbone/58044.pl#L13>), [crushbone/58007.pl:13](<../../content/quests/crushbone/58007.pl#L13>), [crushbone/58049.pl:13](<../../content/quests/crushbone/58049.pl#L13>), [crushbone/58022.pl:13](<../../content/quests/crushbone/58022.pl#L13>), [crushbone/58014.pl:13](<../../content/quests/crushbone/58014.pl#L13>)) `crushbone-e7263a`
 - `[Script]` ~~All eleven slave scripts call quest::depop after a key, which switches the slave's spawn point off until the zone restarts (respawn should be 600 s). Each freed slave leaves fewer for other players. Key 18 at spawn2 8 also removes Retlon, whose only spawn point that is, and at spawn2 6 an orc slaver spawn.~~ **fixed** (degrades; [crushbone/58020.pl:27](<../../content/quests/crushbone/58020.pl#L27>), [crushbone/58021.pl:27](<../../content/quests/crushbone/58021.pl#L27>), [crushbone/58048.pl:27](<../../content/quests/crushbone/58048.pl#L27>), [crushbone/58050.pl:27](<../../content/quests/crushbone/58050.pl#L27>), [crushbone/58051.pl:27](<../../content/quests/crushbone/58051.pl#L27>), [crushbone/58007.pl:26](<../../content/quests/crushbone/58007.pl#L26>), [crushbone/58023.pl:26](<../../content/quests/crushbone/58023.pl#L26>), [crushbone/58044.pl:26](<../../content/quests/crushbone/58044.pl#L26>), [crushbone/58049.pl:26](<../../content/quests/crushbone/58049.pl#L26>), [crushbone/58014.pl:25](<../../content/quests/crushbone/58014.pl#L25>), [crushbone/58022.pl:25](<../../content/quests/crushbone/58022.pl#L25>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), `spawn2:8`, `spawn2:6`) `crushbone-0f0503`
-- `[Items/Obtainability]` Shackle Keys 17, 19 and 20 have no source. The orc slaver table has keys 15, 16, 18, 21, 22, 23 and 24 only; the wiki has all ten on the orc slaver. Three of the seven slaves can't be freed. (degrades; `lootdrop_entries:22660/20017 absent`, `lootdrop_entries:22660/20019 absent`, `lootdrop_entries:22660/20020 absent`, `wiki:Orc_Slaver`) `crushbone-7daf75`
+- `[Items/Obtainability]` ~~Shackle Keys 17, 19 and 20 have no source. The orc slaver table has keys 15, 16, 18, 21, 22, 23 and 24 only; the wiki has all ten on the orc slaver. Three of the seven slaves can't be freed.~~ **fixed** (degrades; `lootdrop_entries:22660/20017 absent`, `lootdrop_entries:22660/20019 absent`, `lootdrop_entries:22660/20020 absent`, `wiki:Orc_Slaver`) `crushbone-7daf75`
 - `[Faction]` ~~Dwarven slaves raise Miners Guild 628 (322). The wiki and the slaves' own faction use Miners Guild 249 (293).~~ **fixed** (degrades; [crushbone/58021.pl:25](<../../content/quests/crushbone/58021.pl#L25>), [crushbone/58020.pl:25](<../../content/quests/crushbone/58020.pl#L25>), `npc_faction_entries:384/293`, `wiki:Slave_Keys`) `crushbone-de93b7`
 - `[Faction]` ~~Faction changes from the wiki are missing. Male dwarf: Clerics of Underfoot (227) better, Craknek Warriors (232) worse. Female dwarf: 232 worse. Wood elves: Emerald Warriors (326) better, Indigo Brotherhood (270). High elves: Faydarks Champions (246) better, The Dead (239) worse. Retlon: Dark Reflection (238) worse.~~ **fixed** (degrades; [crushbone/58021.pl:23](<../../content/quests/crushbone/58021.pl#L23>), [crushbone/58020.pl:23](<../../content/quests/crushbone/58020.pl#L23>), [crushbone/58023.pl:23](<../../content/quests/crushbone/58023.pl#L23>), [crushbone/58007.pl:23](<../../content/quests/crushbone/58007.pl#L23>), [crushbone/58022.pl:23](<../../content/quests/crushbone/58022.pl#L23>), [crushbone/58014.pl:23](<../../content/quests/crushbone/58014.pl#L23>), [crushbone/Retlon_Brenclog.lua:15](<../../content/quests/crushbone/Retlon_Brenclog.lua#L15>), `wiki:Slave_Keys`) `crushbone-8fa962`
 - `[Faction]` ~~The wiki needs dubious or better; no script checks it. The slaves don't attack on sight (npc_aggro 0), so a hated player still gets the reward.~~ **fixed** (degrades; [crushbone/58023.pl:18](<../../content/quests/crushbone/58023.pl#L18>), [crushbone/Retlon_Brenclog.lua:12](<../../content/quests/crushbone/Retlon_Brenclog.lua#L12>), `npc_types:58023`, `wiki:Slave_Keys`) `crushbone-a10753`

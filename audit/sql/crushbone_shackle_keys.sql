@@ -1,4 +1,4 @@
--- Slave Keys (crushbone), finding crushbone-7daf75. NOT YET RUN: for review.
+-- Slave Keys (crushbone), finding crushbone-7daf75. Run on the live database on 2026-12-25.
 -- One transaction, to be run once: a second run stops at the insert (duplicate key) and changes nothing.
 --
 -- Shackle Keys 17, 19 and 20 have no source, so the female dwarf, the female wood elf and the male high elf can't be freed.
