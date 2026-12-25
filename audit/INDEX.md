@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 398, PARTIAL 407, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 399, PARTIAL 406, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -23,7 +23,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [commons](manifests/commons.json) | West Commonlands | Classic | 3 | 1 | 2 | 1 | 17 | 29 | done | [report](reports/commons.md): 6 audited, COMPLETE 5, BROKEN 1 |
 | [crushbone](manifests/crushbone.json) | Crushbone | Classic | 3 | 0 | 0 | 1 | 11 | 33 | done | [report](reports/crushbone.md): 3 audited, COMPLETE 3 |
 | [cshome](manifests/cshome.json) | Sunset Home | Classic | 0 | 0 | 0 | 0 | 0 | 3 | done | [report](reports/cshome.md): 0 audited |
-| [eastkarana](manifests/eastkarana.json) | Eastern Plains of Karana | Classic | 1 | 0 | 0 | 0 | 9 | 60 | done | [report](reports/eastkarana.md): 1 audited, PARTIAL 1 |
+| [eastkarana](manifests/eastkarana.json) | Eastern Plains of Karana | Classic | 1 | 0 | 0 | 0 | 9 | 60 | done | [report](reports/eastkarana.md): 1 audited, COMPLETE 1 |
 | [ecommons](manifests/ecommons.json) | East Commonlands | Classic | 0 | 3 | 4 | 0 | 15 | 34 | done | [report](reports/ecommons.md): 7 audited, PARTIAL 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 3 |
 | [erudnext](manifests/erudnext.json) | Erudin | Classic | 30 | 1 | 10 | 12 | 10 | 43 | done | [report](reports/erudnext.md): 41 audited, COMPLETE 11, PARTIAL 14, BROKEN 7, MISSING 2, REPO_ONLY_EXTRA 7 |
 | [erudnint](manifests/erudnint.json) | The Erudin Palace | Classic | 13 | 0 | 1 | 3 | 6 | 19 | done | [report](reports/erudnint.md): 14 audited, COMPLETE 7, PARTIAL 4, BROKEN 2, REPO_ONLY_EXTRA 1 |
