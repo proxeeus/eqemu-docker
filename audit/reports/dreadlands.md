@@ -8,14 +8,14 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 2 | 1 | 0 | 0 | 1 | 1 |
+| 5 | 3 | 0 | 0 | 0 | 1 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Bard Epic Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items. |
 | Emberfold Exchange | WIKI_ONLY_UNVERIFIED | HIGH | Part of a Project 1999 GM event of Christmas 2025; it doesn't belong on this server. |
 | The Lost Circle | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down. |
-| Brother Balatin (dreadlands) | PARTIAL | MED | Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again. |
+| Brother Balatin (dreadlands) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again. |
 | Veltar (dreadlands) | REPO_ONLY_EXTRA | HIGH | Last step of the monk Shackle of Tynnonium quest, which the wiki marks as post-Velious; it can't be done because two of the three marks have no source. |
 
 ## Quests
@@ -125,9 +125,9 @@ Part of a Project 1999 GM event of Christmas 2025; it doesn't belong on this ser
 
 ### Brother Balatin (dreadlands)
 
-**Brother Balatin (dreadlands)** | **PARTIAL** | **MED** | Kunark, WIKI_GAP, CROSS_ZONE:cabeast, CROSS_ZONE:fieldofbone, CROSS_ZONE:lakeofillomen, CROSS_ZONE:warslikswood
+**Brother Balatin (dreadlands)** | **COMPLETE** | **MED** | Kunark, WIKI_GAP, CROSS_ZONE:cabeast, CROSS_ZONE:fieldofbone, CROSS_ZONE:lakeofillomen, CROSS_ZONE:warslikswood
 
-Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again.
+(Repaired; at the audit PARTIAL:) Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again.
 
 `repo:dreadlands/Brother_Balatin`
 
@@ -141,8 +141,8 @@ Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, b
 
 **Missing / broken**
 
-- `[Script]` Balatin says the player must take the true Flute of Zan-Fi from him, but the script removes him and spawns #The_Fabled_Rotting_Skeleton, which has no flute. The player's flute 12429 is gone for nothing, and Balatin has to spawn again (80% every 10 minutes) before he can be killed for 7971, which he drops with or without this hand-in. (degrades; [dreadlands/Brother_Balatin.pl:34](<../../content/quests/dreadlands/Brother_Balatin.pl#L34>), [dreadlands/Brother_Balatin.pl:39](<../../content/quests/dreadlands/Brother_Balatin.pl#L39>), `npc_types:86155`, `loottable_entries:87652/87610`, `spawn2:17207`, `lootdrop_entries:11452/7971`) `dreadlands-fa2b57`
-- `[Items/Obtainability]` The skeleton always drops the Piece of a medallion 19957 of the Medallion of the Obulus quest, so this hand-in is an unintended second source for it. Its other drop, 82759, has an id the Trilogy client can't see. (cosmetic; `lootdrop_entries:80040/19957`, `lootdrop_entries:87610/82759`, `wiki:Rotting_skeleton`) `dreadlands-76cddd`
+- `[Script]` ~~Balatin says the player must take the true Flute of Zan-Fi from him, but the script removes him and spawns #The_Fabled_Rotting_Skeleton, which has no flute. The player's flute 12429 is gone for nothing, and Balatin has to spawn again (80% every 10 minutes) before he can be killed for 7971, which he drops with or without this hand-in.~~ **fixed** (degrades; [dreadlands/Brother_Balatin.pl:34](<../../content/quests/dreadlands/Brother_Balatin.pl#L34>), [dreadlands/Brother_Balatin.pl:39](<../../content/quests/dreadlands/Brother_Balatin.pl#L39>), `npc_types:86155`, `loottable_entries:87652/87610`, `spawn2:17207`, `lootdrop_entries:11452/7971`) `dreadlands-fa2b57`
+- `[Items/Obtainability]` ~~The skeleton always drops the Piece of a medallion 19957 of the Medallion of the Obulus quest, so this hand-in is an unintended second source for it. Its other drop, 82759, has an id the Trilogy client can't see.~~ **fixed** (cosmetic; `lootdrop_entries:80040/19957`, `lootdrop_entries:87610/82759`, `wiki:Rotting_skeleton`) `dreadlands-76cddd`
 
 **Steps to full completion**
 
