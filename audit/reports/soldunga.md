@@ -16,7 +16,7 @@ No quest starts in this zone.
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Emberfold Exchange | [dreadlands](dreadlands.md) | WIKI_ONLY_UNVERIFIED |
 | Old Dreams | [eastwastes](eastwastes.md) | WIKI_ONLY_UNVERIFIED |
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |

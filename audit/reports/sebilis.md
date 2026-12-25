@@ -46,6 +46,6 @@ A step of the post-Velious monk quest for the Whistling Fists: the script is sou
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | Spirit Wracked Cord Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |

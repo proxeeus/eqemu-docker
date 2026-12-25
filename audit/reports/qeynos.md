@@ -2842,7 +2842,7 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Fabian's Strings | [freporte](freporte.md) | PARTIAL |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |

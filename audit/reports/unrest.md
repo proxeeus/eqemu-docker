@@ -21,7 +21,7 @@ No quest starts in this zone.
 | Quest | Audited in | Status |
 |---|---|---|
 | Acumen Mask Quest | [soltemple](soltemple.md) | PARTIAL |
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Harvester Quest | [soltemple](soltemple.md) | BROKEN |

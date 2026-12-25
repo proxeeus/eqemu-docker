@@ -220,7 +220,7 @@ Later era: takes back Wayfarers Brotherhood stones for adventure points. None of
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Kilij's Plans | [gfaydark](gfaydark.md) | PARTIAL |
 | Research Aid | [northkarana](northkarana.md) | PARTIAL |

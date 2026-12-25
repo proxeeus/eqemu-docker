@@ -316,7 +316,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Quest | Audited in | Status |
 |---|---|---|
 | Aegis of Life Quest | [northkarana](northkarana.md) | COMPLETE |
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Blessed Oil | [qey2hh1](qey2hh1.md) | BROKEN |
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Broken Lute | [qeynos](qeynos.md) | PARTIAL |

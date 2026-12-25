@@ -8,11 +8,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 0 | 3 | 0 | 0 | 1 | 1 |
+| 5 | 1 | 2 | 0 | 0 | 1 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bard Epic Quest | PARTIAL | MED | Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items. |
+| Bard Epic Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items. |
 | Emberfold Exchange | WIKI_ONLY_UNVERIFIED | HIGH | Part of a Project 1999 GM event of Christmas 2025; it doesn't belong on this server. |
 | The Lost Circle | PARTIAL | HIGH | The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down. |
 | Brother Balatin (dreadlands) | PARTIAL | MED | Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again. |
@@ -22,9 +22,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 ### Bard Epic Quest
 
-**Bard Epic Quest** | **PARTIAL** | **MED** | Kunark, EPIC, CROSS_ZONE:qey2hh1, CROSS_ZONE:misty, CROSS_ZONE:sro, CROSS_ZONE:lakerathe, CROSS_ZONE:southkarana, CROSS_ZONE:soldunga, CROSS_ZONE:unrest, CROSS_ZONE:qeynos, CROSS_ZONE:rathemtn, CROSS_ZONE:burningwood, CROSS_ZONE:skyfire, CROSS_ZONE:oot, CROSS_ZONE:butcher, CROSS_ZONE:steamfont, CROSS_ZONE:kedge, CROSS_ZONE:fearplane, CROSS_ZONE:karnor, CROSS_ZONE:soldungb, CROSS_ZONE:permafrost, CROSS_ZONE:sebilis
+**Bard Epic Quest** | **COMPLETE** | **MED** | Kunark, EPIC, CROSS_ZONE:qey2hh1, CROSS_ZONE:misty, CROSS_ZONE:sro, CROSS_ZONE:lakerathe, CROSS_ZONE:southkarana, CROSS_ZONE:soldunga, CROSS_ZONE:unrest, CROSS_ZONE:qeynos, CROSS_ZONE:rathemtn, CROSS_ZONE:burningwood, CROSS_ZONE:skyfire, CROSS_ZONE:oot, CROSS_ZONE:butcher, CROSS_ZONE:steamfont, CROSS_ZONE:kedge, CROSS_ZONE:fearplane, CROSS_ZONE:karnor, CROSS_ZONE:soldungb, CROSS_ZONE:permafrost, CROSS_ZONE:sebilis
 
-Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items.
+(Repaired; at the audit PARTIAL:) Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items.
 
 `wiki:Bard_Epic_Quest`
 
@@ -41,13 +41,13 @@ Every step up to the Singing Short Sword is there, but Serra attacks the player 
 
 **Missing / broken**
 
-- `[Script]` An Undead Bard keeps every item that isn't the Mystical Lute Body: EVENT_ITEM has no return_items. The lute head handed over by mistake is lost. (degrades; [sebilis/An_Undead_Bard.pl:30](<../../content/quests/sebilis/An_Undead_Bard.pl#L30>)) `dreadlands-8d071b`
-- `[Script]` An Undead Bard: the replies to 'quest' and 'last request' are swapped compared with the wiki, and 'last request' also matches 'quest', so both lines are said. The links still lead to the hand-in. (cosmetic; [sebilis/An_Undead_Bard.pl:19](<../../content/quests/sebilis/An_Undead_Bard.pl#L19>), [sebilis/An_Undead_Bard.pl:22](<../../content/quests/sebilis/An_Undead_Bard.pl#L22>), `wiki:Bard_Epic_Quest`) `dreadlands-815e98`
-- `[NPC/Spawn]` Serra is on General KOS (base -1500) with INT 20, so she attacks any visible player within 35 units, whatever their level. In combat she refuses the Mechanical Doll and doesn't talk, so she must be charmed or lulled first. The wiki only calls the spelunker next to her hostile. (degrades; `npc_types:63029`, `npc_faction:4305`, `faction_list:5015`, [server/zone/aggro.cpp:544](<../../server/zone/aggro.cpp#L544>), [server/zone/client.cpp:1741](<../../server/zone/client.cpp#L1741>), [server/zone/trading.cpp:769](<../../server/zone/trading.cpp#L769>), `wiki:Bard_Epic_Quest`) `dreadlands-103df7`
-- `[Wiki Discrepancy]` Maligar doesn't leave when the Doppleganger appears: he attacks too, so the player fights both. On the wiki he despawns. (cosmetic; [qey2hh1/Maligar.pl:11](<../../content/quests/qey2hh1/Maligar.pl#L11>), [qey2hh1/Maligar.pl:15](<../../content/quests/qey2hh1/Maligar.pl#L15>), `wiki:Bard_Epic_Quest`) `dreadlands-fc9ec4`
-- `[Wiki Discrepancy]` The normal Trakanon also drops the Undead Dragongut Strings (100%), so the Undead Bard fight can be skipped. The wiki describes this bard fight as the only source after March 2001. The bard also respawns after 10 minutes instead of 18 hours. (cosmetic; `loottable_entries:331/81935`, `spawn2:22761`, `wiki:Bard_Epic_Quest`, `wiki:An_Undead_Bard`) `dreadlands-d18a08`
-- `[Wiki Discrepancy]` Forpar's Note to Himself only comes from Vedico's note, so the Alluring Horn step is required. On the wiki it is optional, because Forpar gives his note for 'what components'. (cosmetic; [steamfont/Forpar_Fizfla.pl:16](<../../content/quests/steamfont/Forpar_Fizfla.pl#L16>), [steamfont/Forpar_Fizfla.pl:28](<../../content/quests/steamfont/Forpar_Fizfla.pl#L28>), `wiki:Bard_Epic_Quest`) `dreadlands-d30984`
-- `[Wiki Discrepancy]` The sword has no required level (wiki: 46). Phurzikon doesn't drop the Red Wurm Gut, which the wiki lists for him with a question mark; Nezekezena always drops it. (cosmetic; `items:20542`, `npc_types:87148`, `wiki:Singing_Short_Sword`, `wiki:Red_Wurm_Gut`) `dreadlands-9b46b0`
+- `[Script]` ~~An Undead Bard keeps every item that isn't the Mystical Lute Body: EVENT_ITEM has no return_items. The lute head handed over by mistake is lost.~~ **fixed** (degrades; [sebilis/An_Undead_Bard.pl:30](<../../content/quests/sebilis/An_Undead_Bard.pl#L30>)) `dreadlands-8d071b`
+- `[Script]` ~~An Undead Bard: the replies to 'quest' and 'last request' are swapped compared with the wiki, and 'last request' also matches 'quest', so both lines are said. The links still lead to the hand-in.~~ **fixed** (cosmetic; [sebilis/An_Undead_Bard.pl:19](<../../content/quests/sebilis/An_Undead_Bard.pl#L19>), [sebilis/An_Undead_Bard.pl:22](<../../content/quests/sebilis/An_Undead_Bard.pl#L22>), `wiki:Bard_Epic_Quest`) `dreadlands-815e98`
+- `[NPC/Spawn]` ~~Serra is on General KOS (base -1500) with INT 20, so she attacks any visible player within 35 units, whatever their level. In combat she refuses the Mechanical Doll and doesn't talk, so she must be charmed or lulled first. The wiki only calls the spelunker next to her hostile.~~ **fixed** (degrades; `npc_types:63029`, `npc_faction:4305`, `faction_list:5015`, [server/zone/aggro.cpp:544](<../../server/zone/aggro.cpp#L544>), [server/zone/client.cpp:1741](<../../server/zone/client.cpp#L1741>), [server/zone/trading.cpp:769](<../../server/zone/trading.cpp#L769>), `wiki:Bard_Epic_Quest`) `dreadlands-103df7`
+- `[Wiki Discrepancy]` ~~Maligar doesn't leave when the Doppleganger appears: he attacks too, so the player fights both. On the wiki he despawns.~~ **fixed** (cosmetic; [qey2hh1/Maligar.pl:11](<../../content/quests/qey2hh1/Maligar.pl#L11>), [qey2hh1/Maligar.pl:15](<../../content/quests/qey2hh1/Maligar.pl#L15>), `wiki:Bard_Epic_Quest`) `dreadlands-fc9ec4`
+- `[Wiki Discrepancy]` ~~The normal Trakanon also drops the Undead Dragongut Strings (100%), so the Undead Bard fight can be skipped. The wiki describes this bard fight as the only source after March 2001. The bard also respawns after 10 minutes instead of 18 hours.~~ **fixed** (cosmetic; `loottable_entries:331/81935`, `spawn2:22761`, `wiki:Bard_Epic_Quest`, `wiki:An_Undead_Bard`) `dreadlands-d18a08`
+- `[Wiki Discrepancy]` ~~Forpar's Note to Himself only comes from Vedico's note, so the Alluring Horn step is required. On the wiki it is optional, because Forpar gives his note for 'what components'.~~ **fixed** (cosmetic; [steamfont/Forpar_Fizfla.pl:16](<../../content/quests/steamfont/Forpar_Fizfla.pl#L16>), [steamfont/Forpar_Fizfla.pl:28](<../../content/quests/steamfont/Forpar_Fizfla.pl#L28>), `wiki:Bard_Epic_Quest`) `dreadlands-d30984`
+- `[Wiki Discrepancy]` ~~The sword has no required level (wiki: 46). Phurzikon doesn't drop the Red Wurm Gut, which the wiki lists for him with a question mark; Nezekezena always drops it.~~ **fixed** (cosmetic; `items:20542`, `npc_types:87148`, `wiki:Singing_Short_Sword`, `wiki:Red_Wurm_Gut`) `dreadlands-9b46b0`
 
 **Steps to full completion**
 

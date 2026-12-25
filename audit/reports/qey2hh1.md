@@ -877,7 +877,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Quest | Audited in | Status |
 |---|---|---|
 | Bandit Sashes | [qeynos](qeynos.md) | PARTIAL |
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Brother Trintle (Quest) | [qeynos2](qeynos2.md) | COMPLETE |
 | Bug Collection | [misty](misty.md) | BROKEN |
 | Corrupt Guards | [northkarana](northkarana.md) | PARTIAL |
