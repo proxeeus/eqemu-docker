@@ -253,7 +253,8 @@ Pick a recorded or thinnable grid to see a clean route drawn over the old one. *
 under Pending Changes; nothing reaches the database until you commit. Then `#repop` the zone in game. The old
 waypoints are saved first, in `~/Library/Application Support/VisualEQ/undo/` (`visualeq-data/VisualEQ/undo/` for
 the browser version). **Clean the whole zone** does this for every safe grid at once and lists the ones to look at
-first: their new route strays from the old one or may cross a wall. To put the old waypoints back, run that file:
+first: their new route strays from the old one, may cross a wall or visits the places in another order. To put
+the old waypoints back, run that file:
 
 ```bash
 docker compose exec -T db sh -c 'exec mariadb -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' < "$HOME/Library/Application Support/VisualEQ/undo/<file>.sql"
