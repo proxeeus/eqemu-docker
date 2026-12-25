@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Sir Morgan's Armor | PARTIAL | HIGH | Five gold gives a random reward, the faction and exp, but one of the 20 rewards is a wrong, far too strong earring instead of Drom's Champagne. |
+| Sir Morgan's Armor | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Five gold gives a random reward, the faction and exp, but one of the 20 rewards is a wrong, far too strong earring instead of Drom's Champagne. |
 
 ## Quests
 
 ### Sir Morgan's Armor
 
-**Sir Morgan's Armor** | **PARTIAL** | **HIGH** | Classic
+**Sir Morgan's Armor** | **COMPLETE** | **HIGH** | Classic
 
-Five gold gives a random reward, the faction and exp, but one of the 20 rewards is a wrong, far too strong earring instead of Drom's Champagne.
+(Repaired; at the audit PARTIAL:) Five gold gives a random reward, the faction and exp, but one of the 20 rewards is a wrong, far too strong earring instead of Drom's Champagne.
 
 `wiki:Sir_Morgan's_Armor`
 
@@ -34,11 +34,11 @@ Five gold gives a random reward, the faction and exp, but one of the 20 rewards 
 
 **Missing / broken**
 
-- `[Script]` 'Almost there...' and 'Well, here we are!' come at waypoints 8 and 9, in the middle of the road. The grid has 28 waypoints, so the end at Highpass is number 27. (cosmetic; [eastkarana/Sir_Morgan.lua:11](<../../content/quests/eastkarana/Sir_Morgan.lua#L11>), [eastkarana/Sir_Morgan.lua:13](<../../content/quests/eastkarana/Sir_Morgan.lua#L13>), `grid_entries:15/115/28`) `eastkarana-99e8d7`
-- `[NPC/Spawn]` Squire Wimbley stands at 757, -36, about 550 units from Sir Morgan's start. The wiki has them side by side at the bridge (x 220, y -17), so his advice and Morgan's greeting don't fit. (cosmetic; `spawn2:26170`, `spawn2:13156`, `wiki:Squire_Wimbley`) `eastkarana-e13f82`
-- `[Grid]` Sir Morgan doesn't patrol the road. Grid 115 has type 2, which sends him to random waypoints. The wiki has him walk between the Qeynos side and the Highpass entrance. (cosmetic; `grid:15/115`, [server/zone/waypoints.cpp:306](<../../server/zone/waypoints.cpp#L306>), `wiki:Sir_Morgan's_Armor`) `eastkarana-5ec291`
-- `[Items/Obtainability]` The list has item 3829, the Sonic Wolf Claw Earring (AC 3, STR 2, STA 3, AGI 2, DEX 2), where the script's own comment says Drom's Champagne. That is 13829 with a digit missing. For 5 gold a player has a 5% chance of an earring that nothing else gives; its only other source never spawns. (degrades; [eastkarana/Sir_Morgan.lua:46](<../../content/quests/eastkarana/Sir_Morgan.lua#L46>), `items:3829`, `items:13829`, `npc_types:166268`) `eastkarana-0eaff5`
-- `[Wiki Discrepancy]` The wiki also lists a level 1 spell scroll as a reward. The script has none. (cosmetic; [eastkarana/Sir_Morgan.lua:46](<../../content/quests/eastkarana/Sir_Morgan.lua#L46>), `wiki:Sir_Morgan's_Armor`) `eastkarana-c3c5d9`
+- `[Script]` ~~'Almost there...' and 'Well, here we are!' come at waypoints 8 and 9, in the middle of the road. The grid has 28 waypoints, so the end at Highpass is number 27.~~ **fixed** (cosmetic; [eastkarana/Sir_Morgan.lua:11](<../../content/quests/eastkarana/Sir_Morgan.lua#L11>), [eastkarana/Sir_Morgan.lua:13](<../../content/quests/eastkarana/Sir_Morgan.lua#L13>), `grid_entries:15/115/28`) `eastkarana-99e8d7`
+- `[NPC/Spawn]` ~~Squire Wimbley stands at 757, -36, about 550 units from Sir Morgan's start. The wiki has them side by side at the bridge (x 220, y -17), so his advice and Morgan's greeting don't fit.~~ **fixed** (cosmetic; `spawn2:26170`, `spawn2:13156`, `wiki:Squire_Wimbley`) `eastkarana-e13f82`
+- `[Grid]` ~~Sir Morgan doesn't patrol the road. Grid 115 has type 2, which sends him to random waypoints. The wiki has him walk between the Qeynos side and the Highpass entrance.~~ **fixed** (cosmetic; `grid:15/115`, [server/zone/waypoints.cpp:306](<../../server/zone/waypoints.cpp#L306>), `wiki:Sir_Morgan's_Armor`) `eastkarana-5ec291`
+- `[Items/Obtainability]` ~~The list has item 3829, the Sonic Wolf Claw Earring (AC 3, STR 2, STA 3, AGI 2, DEX 2), where the script's own comment says Drom's Champagne. That is 13829 with a digit missing. For 5 gold a player has a 5% chance of an earring that nothing else gives; its only other source never spawns.~~ **fixed** (degrades; [eastkarana/Sir_Morgan.lua:46](<../../content/quests/eastkarana/Sir_Morgan.lua#L46>), `items:3829`, `items:13829`, `npc_types:166268`) `eastkarana-0eaff5`
+- `[Wiki Discrepancy]` ~~The wiki also lists a level 1 spell scroll as a reward. The script has none.~~ **fixed** (cosmetic; [eastkarana/Sir_Morgan.lua:46](<../../content/quests/eastkarana/Sir_Morgan.lua#L46>), `wiki:Sir_Morgan's_Armor`) `eastkarana-c3c5d9`
 
 **Steps to full completion**
 
