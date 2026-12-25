@@ -8,24 +8,24 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 6 | 0 | 5 | 1 | 0 | 0 | 0 |
+| 6 | 3 | 2 | 1 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Armor Size | PARTIAL | HIGH | Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent. |
+| Armor Size | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent. |
 | Cutthroat Rings | PARTIAL | HIGH | The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction. |
 | Letter to Master Whoopal | BROKEN | HIGH | Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply and no reward. |
 | Orc Picks | PARTIAL | HIGH | Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one. |
-| Ranvigoz Tonsmith (commons) | PARTIAL | HIGH | This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
-| Timtok Tonsmith (commons) | PARTIAL | HIGH | This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
+| Ranvigoz Tonsmith (commons) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
+| Timtok Tonsmith (commons) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
 
 ## Quests
 
 ### Armor Size
 
-**Armor Size** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana
+**Armor Size** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana
 
-Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent.
+(Repaired; at the audit PARTIAL:) Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent.
 
 `wiki:Armor_Size`
 
@@ -39,9 +39,9 @@ Both smiths resize all eight crafted pieces, but they keep the armor of a player
 
 **Missing / broken**
 
-- `[Script]` With faction worse than indifferent both smiths keep the armor and give nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop. (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `faction_list:291`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-669b6b`
-- `[Faction]` The wiki reports that the smiths talk to indifferent players but don't resize for them. The scripts resize at indifferent. (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-b65f70`
-- `[Wiki Discrepancy]` Each resize raises factions 229, 281, 291 and 5017 by 10. The wiki mentions no faction change. (cosmetic; [commons/Ranvigoz_Tonsmith.pl:40](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L40>), [commons/Timtok_Tonsmith.pl:40](<../../content/quests/commons/Timtok_Tonsmith.pl#L40>), `wiki:Armor_Size`) `commons-8e8a67`
+- `[Script]` ~~With faction worse than indifferent both smiths keep the armor and give nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.~~ **fixed** (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `faction_list:291`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-669b6b`
+- `[Faction]` ~~The wiki reports that the smiths talk to indifferent players but don't resize for them. The scripts resize at indifferent.~~ **fixed** (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-b65f70`
+- `[Wiki Discrepancy]` ~~Each resize raises factions 229, 281, 291 and 5017 by 10. The wiki mentions no faction change.~~ **fixed** (cosmetic; [commons/Ranvigoz_Tonsmith.pl:40](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L40>), [commons/Timtok_Tonsmith.pl:40](<../../content/quests/commons/Timtok_Tonsmith.pl#L40>), `wiki:Armor_Size`) `commons-8e8a67`
 
 **Steps to full completion**
 
@@ -189,9 +189,9 @@ Four picks give coin, exp and faction as they should, but one of the four factio
 
 ### Ranvigoz Tonsmith (commons)
 
-**Ranvigoz Tonsmith (commons)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana
+**Ranvigoz Tonsmith (commons)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana
 
-This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.
+(Repaired; at the audit PARTIAL:) This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.
 
 `repo:commons/Ranvigoz_Tonsmith`
 
@@ -205,8 +205,8 @@ This is half of the wiki quest Armor Size. All four resizes work, but the armor 
 
 **Missing / broken**
 
-- `[Script]` With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop. (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), `faction_list:291`, `npc_faction:219`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-86f497`
-- `[Faction]` The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent. (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-cb45ad`
+- `[Script]` ~~With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.~~ **fixed** (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), `faction_list:291`, `npc_faction:219`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-86f497`
+- `[Faction]` ~~The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent.~~ **fixed** (degrades; [commons/Ranvigoz_Tonsmith.pl:22](<../../content/quests/commons/Ranvigoz_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-cb45ad`
 
 **Steps to full completion**
 
@@ -226,9 +226,9 @@ This is half of the wiki quest Armor Size. All four resizes work, but the armor 
 
 ### Timtok Tonsmith (commons)
 
-**Timtok Tonsmith (commons)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana
+**Timtok Tonsmith (commons)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana
 
-This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.
+(Repaired; at the audit PARTIAL:) This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent.
 
 `repo:commons/Timtok_Tonsmith`
 
@@ -242,8 +242,8 @@ This is the other half of the wiki quest Armor Size. All four resizes work, but 
 
 **Missing / broken**
 
-- `[Script]` With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop. (degrades; [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `faction_list:291`, `npc_faction:218`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-ec950a`
-- `[Faction]` The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent. (degrades; [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-9c1f57`
+- `[Script]` ~~With faction worse than indifferent the smith keeps the armor and gives nothing: the 'if ($faction <= 5)' in EVENT_ITEM has no else. A dwarf with no earned faction is already at -50 (apprehensive), a halfling or gnome at -10, and crafted armor is not no-drop.~~ **fixed** (degrades; [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `faction_list:291`, `npc_faction:218`, [server/zone/trading.cpp:784](<../../server/zone/trading.cpp#L784>)) `commons-ec950a`
+- `[Faction]` ~~The wiki reports that the smiths talk to indifferent players but don't resize for them. The script resizes at indifferent.~~ **fixed** (degrades; [commons/Timtok_Tonsmith.pl:22](<../../content/quests/commons/Timtok_Tonsmith.pl#L22>), `wiki:Armor_Size`) `commons-9c1f57`
 
 **Steps to full completion**
 
