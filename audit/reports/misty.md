@@ -314,7 +314,7 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Blackburrow Stout Quest | [rivervale](rivervale.md) | PARTIAL |
 | Cleric Supplies | [rivervale](rivervale.md) | COMPLETE |
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | PARTIAL |

@@ -255,7 +255,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 |---|---|---|
 | Aviak Chicks | [kaladimb](kaladimb.md) | COMPLETE |
 | Aviak Talons | [kaladimb](kaladimb.md) | COMPLETE |
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Basilisk Tongues | [akanon](akanon.md) | COMPLETE |
 | Blyle Bundin's Head | [kaladima](kaladima.md) | MISSING |
 | Bone Chips (Kaladim) | [kaladimb](kaladimb.md) | COMPLETE |

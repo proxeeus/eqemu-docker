@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 395, PARTIAL 410, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 396, PARTIAL 409, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -91,7 +91,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [chardok](manifests/chardok.json) | Chardok | Kunark | 4 | 0 | 1 | 3 | 4 | 91 | done | [report](reports/chardok.md): 5 audited, COMPLETE 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 1 |
 | [citymist](manifests/citymist.json) | The City of Mist | Kunark | 0 | 0 | 0 | 0 | 9 | 11 | done | [report](reports/citymist.md): 0 audited |
 | [dalnir](manifests/dalnir.json) | The Crypt of Dalnir | Kunark | 0 | 2 | 1 | 1 | 6 | 11 | done | [report](reports/dalnir.md): 3 audited, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
-| [dreadlands](manifests/dreadlands.json) | The Dreadlands | Kunark | 2 | 1 | 2 | 1 | 7 | 6 | done | [report](reports/dreadlands.md): 5 audited, PARTIAL 3, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
+| [dreadlands](manifests/dreadlands.json) | The Dreadlands | Kunark | 2 | 1 | 2 | 1 | 7 | 6 | done | [report](reports/dreadlands.md): 5 audited, COMPLETE 1, PARTIAL 2, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
 | [droga](manifests/droga.json) | The Temple of Droga | Kunark | 0 | 0 | 2 | 0 | 3 | 32 | done | [report](reports/droga.md): 2 audited, COMPLETE 1, BROKEN 1 |
 | [emeraldjungle](manifests/emeraldjungle.json) | The Emerald Jungle | Kunark | 0 | 0 | 1 | 0 | 5 | 5 | done | [report](reports/emeraldjungle.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [fieldofbone](manifests/fieldofbone.json) | The Field of Bone | Kunark | 2 | 0 | 4 | 0 | 9 | 21 | done | [report](reports/fieldofbone.md): 6 audited, COMPLETE 2, REPO_ONLY_EXTRA 4 |

@@ -195,7 +195,7 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Quest | Audited in | Status |
 |---|---|---|
 | Air Tight Box Quest | [akanon](akanon.md) | COMPLETE |
-| Bard Epic Quest | [dreadlands](dreadlands.md) | PARTIAL |
+| Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Bertoxxulous Symbol Quests | [akanon](akanon.md) | COMPLETE |
 | Bugglegupp (Quest) | [akanon](akanon.md) | COMPLETE |
 | Darkforge Armor Quests | [soltemple](soltemple.md) | COMPLETE |
