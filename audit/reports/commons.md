@@ -8,14 +8,14 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 6 | 3 | 2 | 1 | 0 | 0 | 0 |
+| 6 | 5 | 0 | 1 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Armor Size | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both smiths resize all eight crafted pieces, but they keep the armor of a player below indifferent. |
-| Cutthroat Rings | PARTIAL | HIGH | The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction. |
+| Cutthroat Rings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction. |
 | Letter to Master Whoopal | BROKEN | HIGH | Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply and no reward. |
-| Orc Picks | PARTIAL | HIGH | Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one. |
+| Orc Picks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one. |
 | Ranvigoz Tonsmith (commons) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This is half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
 | Timtok Tonsmith (commons) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This is the other half of the wiki quest Armor Size. All four resizes work, but the armor is lost when faction is below indifferent. |
 
@@ -74,9 +74,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Cutthroat Rings
 
-**Cutthroat Rings** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw
+**Cutthroat Rings** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw
 
-The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction.
+(Repaired; at the audit PARTIAL:) The bag, the combine and the token all work, but there is no faction check and the hand-in raises the wrong Tradefolk faction.
 
 `wiki:Cutthroat_Rings`
 
@@ -91,9 +91,9 @@ The bag, the combine and the token all work, but there is no faction check and t
 
 **Missing / broken**
 
-- `[Faction]` The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336. (degrades; [commons/Guard_Valon.pl:40](<../../content/quests/commons/Guard_Valon.pl#L40>), `faction_list:229`, `faction_list:336`, `npc_faction_entries:20014/336`, [freportw/Armorer_Dellin.lua:15](<../../content/quests/freportw/Armorer_Dellin.lua#L15>), `wiki:Cutthroat_Rings`) `commons-c59e5c`
-- `[Faction]` The wiki requires at least indifferent with the Freeport Militia. The script gives the bag and takes the rings at any faction. (degrades; [commons/Guard_Valon.pl:15](<../../content/quests/commons/Guard_Valon.pl#L15>), [commons/Guard_Valon.pl:28](<../../content/quests/commons/Guard_Valon.pl#L28>), `wiki:Cutthroat_Rings`) `commons-f88fd9`
-- `[Wiki Discrepancy]` The wiki makes Orc Picks the prerequisite. Here anyone who says the phrase gets the bag, though only the reply to the picks reveals it. (cosmetic; [commons/Guard_Valon.pl:15](<../../content/quests/commons/Guard_Valon.pl#L15>), [commons/Guard_Valon.pl:23](<../../content/quests/commons/Guard_Valon.pl#L23>), `wiki:Cutthroat_Rings`) `commons-eb4da8`
+- `[Faction]` ~~The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336.~~ **fixed** (degrades; [commons/Guard_Valon.pl:40](<../../content/quests/commons/Guard_Valon.pl#L40>), `faction_list:229`, `faction_list:336`, `npc_faction_entries:20014/336`, [freportw/Armorer_Dellin.lua:15](<../../content/quests/freportw/Armorer_Dellin.lua#L15>), `wiki:Cutthroat_Rings`) `commons-c59e5c`
+- `[Faction]` ~~The wiki requires at least indifferent with the Freeport Militia. The script gives the bag and takes the rings at any faction.~~ **fixed** (degrades; [commons/Guard_Valon.pl:15](<../../content/quests/commons/Guard_Valon.pl#L15>), [commons/Guard_Valon.pl:28](<../../content/quests/commons/Guard_Valon.pl#L28>), `wiki:Cutthroat_Rings`) `commons-f88fd9`
+- `[Wiki Discrepancy]` The wiki makes Orc Picks the prerequisite. Here anyone who says the phrase gets the bag, though only the reply to the picks reveals it. **kept as it is**: User's choice 2026-12-25: the faction check is enough. wiki:Orc_Picks describes the link as faction, and the P2002 script has no check for the picks either (cosmetic; [commons/Guard_Valon.pl:15](<../../content/quests/commons/Guard_Valon.pl#L15>), [commons/Guard_Valon.pl:23](<../../content/quests/commons/Guard_Valon.pl#L23>), `wiki:Cutthroat_Rings`) `commons-eb4da8`
 
 **Steps to full completion**
 
@@ -159,9 +159,9 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 
 ### Orc Picks
 
-**Orc Picks** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:ecommons
+**Orc Picks** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:ecommons
 
-Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one.
+(Repaired; at the audit PARTIAL:) Four picks give coin, exp and faction as they should, but one of the four factions is the wrong one.
 
 `wiki:Orc_Picks`
 
@@ -174,7 +174,7 @@ Four picks give coin, exp and faction as they should, but one of the four factio
 
 **Missing / broken**
 
-- `[Faction]` The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336. (degrades; [commons/Guard_Valon.pl:40](<../../content/quests/commons/Guard_Valon.pl#L40>), `faction_list:229`, `faction_list:336`, `npc_faction_entries:20014/336`, [freportw/Armorer_Dellin.lua:15](<../../content/quests/freportw/Armorer_Dellin.lua#L15>), `wiki:Orc_Picks`) `commons-6ee082`
+- `[Faction]` ~~The hand-in raises faction 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, which is 336: Valon's own NPC faction and the next step (Armorer Dellin) both use 336.~~ **fixed** (degrades; [commons/Guard_Valon.pl:40](<../../content/quests/commons/Guard_Valon.pl#L40>), `faction_list:229`, `faction_list:336`, `npc_faction_entries:20014/336`, [freportw/Armorer_Dellin.lua:15](<../../content/quests/freportw/Armorer_Dellin.lua#L15>), `wiki:Orc_Picks`) `commons-6ee082`
 - `[Faction]` The wiki says dubious is sufficient; the script has no check. Valon attacks at scowls and sometimes at threatening, so little changes. (cosmetic; [commons/Guard_Valon.pl:22](<../../content/quests/commons/Guard_Valon.pl#L22>), [server/zone/aggro.cpp:526](<../../server/zone/aggro.cpp#L526>), `wiki:Orc_Picks`) `commons-7b08f7`
 - `[Wiki Discrepancy]` 68590 exp is a flat amount: 1% of level 19 by the script's comment, but enough to take a level 1 character to level 5 in one hand-in. The wiki measured about 11% of a level at levels 1 to 7. (cosmetic; [commons/Guard_Valon.pl:25](<../../content/quests/commons/Guard_Valon.pl#L25>), [server/zone/exp.cpp:1086](<../../server/zone/exp.cpp#L1086>), `wiki:Orc_Picks`) `commons-4caf56`
 
