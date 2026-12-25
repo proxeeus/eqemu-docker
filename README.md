@@ -247,7 +247,16 @@ files; nothing is converted or copied.
 
 **Grid Health**, in the sidebar of a loaded zone, lists every path grid worst first: broken ones whose NPCs
 never walk, recordings of an NPC walking the same route for hours, and grids locked because a quest script
-depends on their waypoints. It reads the scripts in `content/quests` and changes nothing.
+depends on their waypoints. It reads the scripts in `content/quests`.
+
+Pick a recorded or thinnable grid to see a clean route drawn over the old one. **Stage cleaned route** puts it
+under Pending Changes; nothing reaches the database until you commit. Then `#repop` the zone in game. The old
+waypoints are saved first, in `~/Library/Application Support/VisualEQ/undo/` (`visualeq-data/VisualEQ/undo/` for
+the browser version). To put them back, run that file:
+
+```bash
+docker compose exec -T db sh -c 'exec mariadb -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' < "$HOME/Library/Application Support/VisualEQ/undo/<file>.sql"
+```
 
 Good to know:
 
