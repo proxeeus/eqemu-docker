@@ -272,5 +272,5 @@ Later era: Art Keeper newbie armor and the Art Keepers Initiate Staff. Both work
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
+| Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | Thex Dagger Quest | [highkeep](highkeep.md) | WIKI_ONLY_UNVERIFIED |
