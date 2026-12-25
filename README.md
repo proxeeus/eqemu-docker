@@ -245,19 +245,31 @@ in a container, so you don't have to install it.
 In the app, pick a zone from the list. Zones and character models are read straight from your client's
 files; nothing is converted or copied.
 
-**Grid Health**, in the sidebar of a loaded zone, lists every path grid worst first: broken ones whose NPCs
-never walk, recordings of an NPC walking the same route for hours, and grids locked because a quest script
-depends on their waypoints. It reads the scripts in `content/quests`.
+With a zone open, the lists are on the left (**NPCs**, **Routes**, **Zone lines**) and what you click, there or in the
+zone, is on the right. To change things, turn on **Editing** at the top. Nothing is saved before you press **Save to
+database** at the bottom; **Undo** and **Review** take changes back. Copies of an NPC or its loot, and new empty loot
+tables, drops and faction sets, are the exception: their window says that they are written at once. **Help** (F1) has
+all keys and mouse actions.
 
-The lines of a grid show the way the server leads its NPCs, around walls, worked out from the server's own maps in
-`content/maps`. Red means the server finds no way there and the NPC goes straight through whatever is in between.
-Faint lines belong to grids whose NPCs pick their waypoints at random, or that no NPC walks.
+The **Routes** tab starts with the NPC routes that need fixing: NPCs that never move, that go through walls, or that
+follow a messy recording. To fix one:
 
-Pick a recorded or thinnable grid to see a clean route drawn over the old one. **Stage cleaned route** puts it
-under Pending Changes; nothing reaches the database until you commit. Then `#repop` the zone in game. The old
-waypoints are saved first, in `~/Library/Application Support/VisualEQ/undo/` (`visualeq-data/VisualEQ/undo/` for
-the browser version). **Clean the whole zone** does this for every safe grid at once and lists the ones to look at
-first: their new route strays from the old one, may cross a wall or visits the places in another order. To put
+1. Pick it, or press **Next >**. The green line is the new route, the yellow one the old, and red goes through walls.
+2. Press **Fix this**. **Undo this fix** takes it back.
+3. Press **Save to database**. Then `#repop` the zone in game.
+
+**Fix many...** does all the safe ones in one go and lists the ones to look at first. NPCs that never move have no
+button; the panel says why they don't. Routes that a quest or event uses, and all boat routes, are locked and never
+changed. **Details** shows the technical side.
+
+Routes not in the list are fine or best left alone: some NPCs take a shortcut through something, but don't get stuck.
+The lines show the way the server leads its NPCs, worked out from its own maps in `content/maps`.
+
+A zone line shown in red as **doesn't work as a wall** also catches people who are nowhere near it, or only people on the
+wrong side. Pick it and press the blue **Use ... instead** button: it puts a few small boxes in its place.
+
+Saving first keeps the old waypoints, in `~/Library/Application Support/VisualEQ/undo/`
+(`visualeq-data/VisualEQ/undo/` for the browser version). To put
 the old waypoints back, run that file:
 
 ```bash
@@ -271,8 +283,8 @@ Good to know:
   doesn't compile, you see the errors and the last working version opens.
 - Cmd works like Ctrl in every shortcut. Movement keys go by position: W A S D is Z Q S D on AZERTY.
 - The database connection and client folder are set from `.env` each time you start it with `./eqctl
-  visualeq`. Settings and uncommitted edits are in `~/Library/Application Support/VisualEQ`.
-- Commits made in VisualEQ change the live database. Zones pick up spawn changes on `#repop`.
+  visualeq`. Settings and unsaved changes are in `~/Library/Application Support/VisualEQ`.
+- Saving in VisualEQ changes the live database. Zones pick up spawn changes on `#repop`.
 - On an M2 Pro at full Retina resolution, East Freeport runs at 120 frames per second and Greater
   Faydark at about 75, with all their spawns.
 
