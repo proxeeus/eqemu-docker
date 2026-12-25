@@ -9,7 +9,7 @@ set -uo pipefail
 
 SRC=/visualeq            # the git clone
 BUILD=/build             # named volume: NuGet packages, build output, last good build
-DATA=/data/VisualEQ      # ./visualeq-data on the Mac: settings, decoded zones, pending edits
+DATA=/data/VisualEQ      # ./visualeq-data on the Mac: settings, pending edits
 APP=$BUILD/app
 PAUSE_AFTER=30           # seconds without a browser before pausing
 
@@ -58,20 +58,20 @@ if [[ ! -f "$APP/VisualEQ.dll" ]]; then
 fi
 
 # --- 3. settings ----------------------------------------------------------------
-# Database, client path and zones path always come from .env; your other settings are kept.
-mkdir -p "$DATA/zones"
+# Database and client path always come from .env; your other settings are kept.
+mkdir -p "$DATA"
 cp "$APP/flame.png" "$DATA/flame.png"   # the app opens it from its working folder
 cfg="$DATA/settings.json"
 jq -e . "$cfg" >/dev/null 2>&1 || echo '{}' > "$cfg"
 if jq '.Database = ((.Database // {ConnectionTimeout: 10}) + {
             Server: (env.DB_HOST // "db"), Port: 3306,
             Database: env.DB_NAME, Username: env.DB_USER, Password: env.DB_PASSWORD})
-        | .EqInstallPath = "/eq" | .ConvertedAssetsPath = "/data/VisualEQ/zones"' "$cfg" > "$cfg.tmp"; then
+        | .EqInstallPath = "/eq"' "$cfg" > "$cfg.tmp"; then
     mv "$cfg.tmp" "$cfg"
     chmod 600 "$cfg"
 fi
 ls /eq/*_obj.s3d >/dev/null 2>&1 \
-    || log "No EverQuest client files: set EQ_CLIENT_DIR in .env to your client's folder to decode zones."
+    || log "No EverQuest client files: set EQ_CLIENT_DIR in .env to your client's folder to see zones."
 
 # --- 4. display, viewer, app ----------------------------------------------------
 # VNC passwords are limited to 8 characters by the protocol; the viewer page cuts yours the same way.

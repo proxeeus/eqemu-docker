@@ -4,7 +4,6 @@
 #
 #   visualeq/                      the git clone, cloned or fast-forwarded under the usual rules
 #   visualeq-app/VisualEQ.app      the app; rebuilt here only when the source changed
-#   visualeq-data/zones            decoded zones
 #   ~/Library/Application Support/VisualEQ   settings, uncommitted edits, crash log
 #
 # .NET runs in a container, so the Mac needs nothing installed besides Docker and Apple's command
@@ -15,7 +14,6 @@ ROOT=$PWD
 SRC=$ROOT/visualeq
 OUT=$ROOT/visualeq-app
 APP=$OUT/VisualEQ.app
-ZONES=$ROOT/visualeq-data/zones
 SETTINGS="$HOME/Library/Application Support/VisualEQ/settings.json"
 DOTNET_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0
 # Same commit as in docker/visualeq/Dockerfile: Dear ImGui 1.53, which ImGui.NET 0.4.6 needs.
@@ -106,7 +104,7 @@ PLIST
 
 running() { pgrep -f "$APP/Contents/MacOS/VisualEQ" >/dev/null; }
 
-mkdir -p "$OUT" "$ZONES"
+mkdir -p "$OUT"
 id="$( (cd "$SRC" && find . \( -name .git -o -name bin -o -name obj \) -prune -o -type f ! -name '*.md' -print0 | sort -z | xargs -0 shasum;
         cat "$ROOT/docker/visualeq/mac-app.sh") | shasum | cut -d' ' -f1)"
 if [ "$(cat "$APP/Contents/Resources/source-id" 2>/dev/null)" = "$id" ]; then
@@ -125,16 +123,16 @@ if ! running; then
     client="$(envval EQ_CLIENT_DIR ./eq-client)"
     case "$client" in /*) ;; *) client="$ROOT/${client#./}" ;; esac
     ls "$client"/*_obj.s3d >/dev/null 2>&1 \
-        || say "No EverQuest client files in '$client'. Set EQ_CLIENT_DIR in .env to decode zones."
+        || say "No EverQuest client files in '$client'. Set EQ_CLIENT_DIR in .env to see zones."
     mkdir -p "$(dirname "$SETTINGS")"
     jq -e . "$SETTINGS" >/dev/null 2>&1 || echo '{}' > "$SETTINGS"
     (
         umask 077
         DB_NAME="$(envval DB_NAME '')" DB_USER="$(envval DB_USER '')" DB_PASSWORD="$(envval DB_PASSWORD '')" \
-        DB_PORT="$(envval DB_HOST_PORT 3307)" CLIENT="$client" ZONES="$ZONES" \
+        DB_PORT="$(envval DB_HOST_PORT 3307)" CLIENT="$client" \
         jq '.Database = ((.Database // {ConnectionTimeout: 10}) + {Server: "127.0.0.1", Port: (env.DB_PORT | tonumber),
                 Database: env.DB_NAME, Username: env.DB_USER, Password: env.DB_PASSWORD})
-            | .EqInstallPath = env.CLIENT | .ConvertedAssetsPath //= env.ZONES' "$SETTINGS" > "$SETTINGS.tmp"
+            | .EqInstallPath = env.CLIENT' "$SETTINGS" > "$SETTINGS.tmp"
     ) && mv "$SETTINGS.tmp" "$SETTINGS"
     [ -n "$(docker compose ps -q --status running db 2>/dev/null)" ] \
         || say "The database isn't running, so spawns won't load. Start it with: docker compose up -d"

@@ -242,8 +242,8 @@ first run takes a few minutes. Afterwards you can also open it from the VisualEQ
 page, or keep it in the Dock. It needs Apple's command line tools (`xcode-select --install`); .NET runs
 in a container, so you don't have to install it.
 
-In the app: open **Decode New Zone**, click **Decode common globals** once (shared character models),
-type a zone's short name, click **Decode**, and pick the zone from the list.
+In the app, pick a zone from the list. Zones and character models are read straight from your client's
+files; nothing is converted or copied.
 
 Good to know:
 
@@ -252,8 +252,7 @@ Good to know:
   doesn't compile, you see the errors and the last working version opens.
 - Cmd works like Ctrl in every shortcut. Movement keys go by position: W A S D is Z Q S D on AZERTY.
 - The database connection and client folder are set from `.env` each time you start it with `./eqctl
-  visualeq`. Decoded zones are in `visualeq-data/zones`; settings and uncommitted edits are in
-  `~/Library/Application Support/VisualEQ`.
+  visualeq`. Settings and uncommitted edits are in `~/Library/Application Support/VisualEQ`.
 - Commits made in VisualEQ change the live database. Zones pick up spawn changes on `#repop`.
 - On an M2 Pro at full Retina resolution, East Freeport runs at 120 frames per second and Greater
   Faydark at about 75, with all their spawns.
