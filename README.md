@@ -249,6 +249,10 @@ files; nothing is converted or copied.
 never walk, recordings of an NPC walking the same route for hours, and grids locked because a quest script
 depends on their waypoints. It reads the scripts in `content/quests`.
 
+The lines of a grid show the way the server leads its NPCs, around walls, worked out from the server's own maps in
+`content/maps`. Red means the server finds no way there and the NPC goes straight through whatever is in between.
+Faint lines belong to grids whose NPCs pick their waypoints at random, or that no NPC walks.
+
 Pick a recorded or thinnable grid to see a clean route drawn over the old one. **Stage cleaned route** puts it
 under Pending Changes; nothing reaches the database until you commit. Then `#repop` the zone in game. The old
 waypoints are saved first, in `~/Library/Application Support/VisualEQ/undo/` (`visualeq-data/VisualEQ/undo/` for
