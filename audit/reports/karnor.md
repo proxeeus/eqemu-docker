@@ -29,4 +29,4 @@ No quest starts in this zone.
 | Medallion of the Kylong Quest | [lakeofillomen](lakeofillomen.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
-| The Lost Circle | [dreadlands](dreadlands.md) | PARTIAL |
+| The Lost Circle | [dreadlands](dreadlands.md) | COMPLETE |
