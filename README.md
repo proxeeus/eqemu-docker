@@ -268,6 +268,8 @@ The lines show the way the server leads its NPCs, worked out from its own maps i
 A zone line shown in red as **doesn't work as a wall** also catches people who are nowhere near it, or only people on the
 wrong side. Pick it and press the blue **Use ... instead** button: it puts a few small boxes in its place.
 
+A box is as deep as it is wide. For a wide doorway, press **Duplicate** (Ctrl+D) to put more small ones next to it.
+
 Saving first keeps the old waypoints, in `~/Library/Application Support/VisualEQ/undo/`
 (`visualeq-data/VisualEQ/undo/` for the browser version). To put
 the old waypoints back, run that file:
