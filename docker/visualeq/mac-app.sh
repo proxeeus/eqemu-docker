@@ -118,7 +118,7 @@ elif ! build_app "$id"; then
 fi
 
 # --- settings -------------------------------------------------------------------
-# Database and client folder always come from .env; everything else is yours to change in the app.
+# Database, client and quests folders are always set here; everything else is yours to change in the app.
 if ! running; then
     client="$(envval EQ_CLIENT_DIR ./eq-client)"
     case "$client" in /*) ;; *) client="$ROOT/${client#./}" ;; esac
@@ -129,10 +129,10 @@ if ! running; then
     (
         umask 077
         DB_NAME="$(envval DB_NAME '')" DB_USER="$(envval DB_USER '')" DB_PASSWORD="$(envval DB_PASSWORD '')" \
-        DB_PORT="$(envval DB_HOST_PORT 3307)" CLIENT="$client" \
+        DB_PORT="$(envval DB_HOST_PORT 3307)" CLIENT="$client" QUESTS="$ROOT/content/quests" \
         jq '.Database = ((.Database // {ConnectionTimeout: 10}) + {Server: "127.0.0.1", Port: (env.DB_PORT | tonumber),
                 Database: env.DB_NAME, Username: env.DB_USER, Password: env.DB_PASSWORD})
-            | .EqInstallPath = env.CLIENT' "$SETTINGS" > "$SETTINGS.tmp"
+            | .EqInstallPath = env.CLIENT | .QuestsPath = env.QUESTS' "$SETTINGS" > "$SETTINGS.tmp"
     ) && mv "$SETTINGS.tmp" "$SETTINGS"
     [ -n "$(docker compose ps -q --status running db 2>/dev/null)" ] \
         || say "The database isn't running, so spawns won't load. Start it with: docker compose up -d"

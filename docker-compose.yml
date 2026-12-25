@@ -283,6 +283,7 @@ services:
       - ./visualeq-data:/data/VisualEQ
       - visualeq-build:/build
       - "${EQ_CLIENT_DIR:-./eq-client}:/eq:ro"
+      - ./content/quests:/quests:ro
     depends_on:
       db-init:
         condition: service_completed_successfully

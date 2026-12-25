@@ -66,7 +66,7 @@ jq -e . "$cfg" >/dev/null 2>&1 || echo '{}' > "$cfg"
 if jq '.Database = ((.Database // {ConnectionTimeout: 10}) + {
             Server: (env.DB_HOST // "db"), Port: 3306,
             Database: env.DB_NAME, Username: env.DB_USER, Password: env.DB_PASSWORD})
-        | .EqInstallPath = "/eq"' "$cfg" > "$cfg.tmp"; then
+        | .EqInstallPath = "/eq" | .QuestsPath = "/quests"' "$cfg" > "$cfg.tmp"; then
     mv "$cfg.tmp" "$cfg"
     chmod 600 "$cfg"
 fi

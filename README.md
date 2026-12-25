@@ -245,6 +245,10 @@ in a container, so you don't have to install it.
 In the app, pick a zone from the list. Zones and character models are read straight from your client's
 files; nothing is converted or copied.
 
+**Grid Health**, in the sidebar of a loaded zone, lists every path grid worst first: broken ones whose NPCs
+never walk, recordings of an NPC walking the same route for hours, and grids locked because a quest script
+depends on their waypoints. It reads the scripts in `content/quests` and changes nothing.
+
 Good to know:
 
 - `visualeq/` is a normal git clone, updated under the same rules as the web tools. After editing it,
