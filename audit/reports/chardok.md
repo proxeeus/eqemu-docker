@@ -261,4 +261,4 @@ Later era: the Chardok step of Pellillo Cogswin's 'Page 38' quest. It can't run,
 | Burnished Wooden Staff Quest | [warslikswood](warslikswood.md) | COMPLETE |
 | Medallion of the Kylong Quest | [lakeofillomen](lakeofillomen.md) | PARTIAL |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
-| The Lost Circle | [dreadlands](dreadlands.md) | PARTIAL |
+| The Lost Circle | [dreadlands](dreadlands.md) | COMPLETE |

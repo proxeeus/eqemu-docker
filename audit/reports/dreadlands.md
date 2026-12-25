@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 1 | 2 | 0 | 0 | 1 | 1 |
+| 5 | 2 | 1 | 0 | 0 | 1 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Bard Epic Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Every step up to the Singing Short Sword is there, but Serra attacks the player who has to hand her the doll, and An Undead Bard keeps wrong items. |
 | Emberfold Exchange | WIKI_ONLY_UNVERIFIED | HIGH | Part of a Project 1999 GM event of Christmas 2025; it doesn't belong on this server. |
-| The Lost Circle | PARTIAL | HIGH | The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down. |
+| The Lost Circle | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down. |
 | Brother Balatin (dreadlands) | PARTIAL | MED | Handing Balatin the Index Flute should make him fight for the Flute of Zan-Fi, but it spawns a Fabled skeleton from another quest. The flute can still be had by killing Balatin when he is up again. |
 | Veltar (dreadlands) | REPO_ONLY_EXTRA | HIGH | Last step of the monk Shackle of Tynnonium quest, which the wiki marks as post-Velious; it can't be done because two of the three marks have no source. |
 
@@ -92,9 +92,9 @@ Part of a Project 1999 GM event of Christmas 2025; it doesn't belong on this ser
 
 ### The Lost Circle
 
-**The Lost Circle** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:karnor, CROSS_ZONE:chardok, CROSS_ZONE:southkarana, CROSS_ZONE:rathemtn
+**The Lost Circle** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:karnor, CROSS_ZONE:chardok, CROSS_ZONE:southkarana, CROSS_ZONE:rathemtn
 
-The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down.
+(Repaired; at the audit PARTIAL:) The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fists, but Brother Balatin then doesn't respawn until the zone shuts down.
 
 `wiki:The_Lost_Circle`
 
@@ -110,9 +110,9 @@ The two pipes and the Robe of the Lost Circle give the Robe of the Whistling Fis
 
 **Missing / broken**
 
-- `[NPC/Spawn]` After the hand-in Balatin leaves with quest::depop(), which turns off the timer of his spawn point. Neither he nor the placeholder returns after 600 s; they come back only when the zone restarts. The next monk, or anyone on the monk epic, has to wait for that. (degrades; [dreadlands/Brother_Balatin.pl:31](<../../content/quests/dreadlands/Brother_Balatin.pl#L31>), [server/zone/npc.cpp:883](<../../server/zone/npc.cpp#L883>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), `spawn2:17207`) `dreadlands-fd8b50`
-- `[Faction]` No NPC has Combine Empire 268 as its faction, so that gain has no effect. It is the faction the wiki names. (cosmetic; [dreadlands/Brother_Balatin.pl:27](<../../content/quests/dreadlands/Brother_Balatin.pl#L27>), `faction_list:268`, `wiki:The_Lost_Circle`) `dreadlands-66611d`
-- `[Wiki Discrepancy]` The robe's click effect has no level limit. The wiki says level 30. (cosmetic; `items:12970`, `wiki:Robe_of_the_Whistling_Fists`) `dreadlands-068391`
+- `[NPC/Spawn]` ~~After the hand-in Balatin leaves with quest::depop(), which turns off the timer of his spawn point. Neither he nor the placeholder returns after 600 s; they come back only when the zone restarts. The next monk, or anyone on the monk epic, has to wait for that.~~ **fixed** (degrades; [dreadlands/Brother_Balatin.pl:31](<../../content/quests/dreadlands/Brother_Balatin.pl#L31>), [server/zone/npc.cpp:883](<../../server/zone/npc.cpp#L883>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), `spawn2:17207`) `dreadlands-fd8b50`
+- `[Faction]` No NPC has Combine Empire 268 as its faction, so that gain has no effect. It is the faction the wiki names. **kept as it is**: User's choice 2026-12-25: the gain stays, as on wiki:The_Lost_Circle; harmless though no NPC has faction 268 (cosmetic; [dreadlands/Brother_Balatin.pl:27](<../../content/quests/dreadlands/Brother_Balatin.pl#L27>), `faction_list:268`, `wiki:The_Lost_Circle`) `dreadlands-66611d`
+- `[Wiki Discrepancy]` The robe's click effect has no level limit. The wiki says level 30. **kept as it is**: The finding is wrong: item 12970 already has clicklevel2 30, the field the server checks and sends to the client; clicklevel 0 is only the casting level (cosmetic; `items:12970`, `wiki:Robe_of_the_Whistling_Fists`) `dreadlands-068391`
 
 **Steps to full completion**
 
