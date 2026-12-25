@@ -275,7 +275,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Scarab Armor Quests | [kaladima](kaladima.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Skunk Hunting | [kaladimb](kaladimb.md) | PARTIAL |
-| Taskmaster Earring | [crushbone](crushbone.md) | PARTIAL |
+| Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |
 | Wizard Epic Quest | [soltemple](soltemple.md) | PARTIAL |

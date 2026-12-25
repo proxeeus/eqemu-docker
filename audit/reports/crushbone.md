@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 3 | 2 | 1 | 0 | 0 | 0 | 0 |
+| 3 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Screaming Mace Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The mace can be earned from start to finish, but the smith doesn't answer when the player accepts his offer, so nothing tells the player about the shield step. |
 | Slave Keys | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Keys 15, 16, 18 and 21 free four of the seven slaves and pay, but keys 17, 19 and 20 don't exist in the game, so the female dwarf, female wood elf and male high elf can't be freed. Freeing a slave also switches its spawn point off until the zone restarts. |
-| Taskmaster Earring | PARTIAL | HIGH | Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts. |
+| Taskmaster Earring | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts. |
 
 ## Quests
 
@@ -150,9 +150,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Taskmaster Earring
 
-**Taskmaster Earring** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:butcher, CROSS_ZONE:kaladima, CROSS_ZONE:felwithea, CROSS_ZONE:felwitheb
+**Taskmaster Earring** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:butcher, CROSS_ZONE:kaladima, CROSS_ZONE:felwithea, CROSS_ZONE:felwitheb
 
-Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts.
+(Repaired; at the audit PARTIAL:) Five of the six branches work, but the male dwarf's Worn Rune can't be handed in: Guard Haldin has no hand-in script and keeps it. A slave given the earring doesn't respawn until the zone restarts.
 
 `wiki:Taskmaster_Earring`
 
@@ -169,13 +169,13 @@ Five of the six branches work, but the male dwarf's Worn Rune can't be handed in
 
 **Missing / broken**
 
-- `[Script]` Male dwarf branch: Guard Haldin's script has no trade event. He keeps the Worn Rune and gives no axe, exp or text. (degrades; [butcher/Guard_Haldin.lua:1](<../../content/quests/butcher/Guard_Haldin.lua#L1>), `items:18905`, `wiki:Taskmaster_Earring`) `crushbone-836f56`
-- `[Script]` Wrong items are kept by the slaves, Merchant Nildar, Merchant Iludarae, Kalameky Darkfoam and Guard Settine. All but Settine also only look at $item1, so the right item in another trade slot is lost. (degrades; [crushbone/58021.pl:31](<../../content/quests/crushbone/58021.pl#L31>), [gfaydark/Merchant_Nildar.pl:2](<../../content/quests/gfaydark/Merchant_Nildar.pl#L2>), [gfaydark/Merchant_Iludarae.pl:2](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L2>), [kaladima/Kalameky_Darkfoam.pl:2](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L2>), [felwithea/Guard_Settine.pl:2](<../../content/quests/felwithea/Guard_Settine.pl#L2>)) `crushbone-2f4798`
+- `[Script]` ~~Male dwarf branch: Guard Haldin's script has no trade event. He keeps the Worn Rune and gives no axe, exp or text.~~ **fixed** (degrades; [butcher/Guard_Haldin.lua:1](<../../content/quests/butcher/Guard_Haldin.lua#L1>), `items:18905`, `wiki:Taskmaster_Earring`) `crushbone-836f56`
+- `[Script]` ~~Wrong items are kept by the slaves, Merchant Nildar, Merchant Iludarae, Kalameky Darkfoam and Guard Settine. All but Settine also only look at $item1, so the right item in another trade slot is lost.~~ **fixed** (degrades; [crushbone/58021.pl:31](<../../content/quests/crushbone/58021.pl#L31>), [gfaydark/Merchant_Nildar.pl:2](<../../content/quests/gfaydark/Merchant_Nildar.pl#L2>), [gfaydark/Merchant_Iludarae.pl:2](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L2>), [kaladima/Kalameky_Darkfoam.pl:2](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L2>), [felwithea/Guard_Settine.pl:2](<../../content/quests/felwithea/Guard_Settine.pl#L2>)) `crushbone-2f4798`
 - `[Script]` ~~All eleven slave scripts call quest::depop after the earring, which switches the slave's spawn point off until the zone restarts. The female high elf (58014, spawn2 7) and male high elf (58022, spawn2 16) have one spawn point each, so one hand-in there ends that branch for everyone until then.~~ **fixed** (degrades; [crushbone/58020.pl:36](<../../content/quests/crushbone/58020.pl#L36>), [crushbone/58021.pl:36](<../../content/quests/crushbone/58021.pl#L36>), [crushbone/58048.pl:36](<../../content/quests/crushbone/58048.pl#L36>), [crushbone/58050.pl:36](<../../content/quests/crushbone/58050.pl#L36>), [crushbone/58051.pl:36](<../../content/quests/crushbone/58051.pl#L36>), [crushbone/58007.pl:35](<../../content/quests/crushbone/58007.pl#L35>), [crushbone/58023.pl:35](<../../content/quests/crushbone/58023.pl#L35>), [crushbone/58044.pl:35](<../../content/quests/crushbone/58044.pl#L35>), [crushbone/58049.pl:35](<../../content/quests/crushbone/58049.pl#L35>), [crushbone/58014.pl:34](<../../content/quests/crushbone/58014.pl#L34>), [crushbone/58022.pl:34](<../../content/quests/crushbone/58022.pl#L34>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>), `spawn2:7`, `spawn2:16`) `crushbone-b47dc3`
-- `[Script]` All slaves except the female wood elf first ask for their key when given the earring, then thank the player. All slaves also answer 'what bronze earring' but not plain 'bronze earring'. (cosmetic; [crushbone/58021.pl:15](<../../content/quests/crushbone/58021.pl#L15>), [crushbone/58021.pl:9](<../../content/quests/crushbone/58021.pl#L9>)) `crushbone-42a20d`
+- `[Script]` ~~All slaves except the female wood elf first ask for their key when given the earring, then thank the player. All slaves also answer 'what bronze earring' but not plain 'bronze earring'.~~ **fixed** (cosmetic; [crushbone/58021.pl:15](<../../content/quests/crushbone/58021.pl#L15>), [crushbone/58021.pl:9](<../../content/quests/crushbone/58021.pl#L9>)) `crushbone-42a20d`
 - `[Faction]` ~~The wiki needs dubious or better with the slave; no slave script checks it, and the slaves don't attack hated players on sight.~~ **fixed** (degrades; [crushbone/58021.pl:31](<../../content/quests/crushbone/58021.pl#L31>), [crushbone/58023.pl:30](<../../content/quests/crushbone/58023.pl#L30>), `npc_types:58021`, `wiki:Taskmaster_Earring`) `crushbone-4f0f4a`
-- `[Wiki Discrepancy]` Kalameky gives Targ Shield 23359 (AC 8); the wiki's is AC 7, which is item 9003. Nildar, Iludarae, Kalameky and Niola say other lines than on the wiki. The wiki lists no Leather Tunic for Iludarae. (cosmetic; [kaladima/Kalameky_Darkfoam.pl:4](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L4>), `items:23359`, `items:9003`, [gfaydark/Merchant_Iludarae.pl:10](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L10>), `wiki:Targ_Shield`) `crushbone-05e4c8`
-- `[Wiki Discrepancy]` Guard Settine gives 500 exp where the other four working notes give 30000, and raises five factions the wiki doesn't list. No NPC has one of them, Servants of Tunare (438), as its own faction. (cosmetic; [felwithea/Guard_Settine.pl:6](<../../content/quests/felwithea/Guard_Settine.pl#L6>), [felwithea/Guard_Settine.pl:9](<../../content/quests/felwithea/Guard_Settine.pl#L9>), `faction_list:438`, `wiki:Taskmaster_Earring`) `crushbone-1fb833`
+- `[Wiki Discrepancy]` ~~Kalameky gives Targ Shield 23359 (AC 8); the wiki's is AC 7, which is item 9003. Nildar, Iludarae, Kalameky and Niola say other lines than on the wiki. The wiki lists no Leather Tunic for Iludarae.~~ **fixed** (cosmetic; [kaladima/Kalameky_Darkfoam.pl:4](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L4>), `items:23359`, `items:9003`, [gfaydark/Merchant_Iludarae.pl:10](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L10>), `wiki:Targ_Shield`) `crushbone-05e4c8`
+- `[Wiki Discrepancy]` ~~Guard Settine gives 500 exp where the other four working notes give 30000, and raises five factions the wiki doesn't list. No NPC has one of them, Servants of Tunare (438), as its own faction.~~ **fixed** (cosmetic; [felwithea/Guard_Settine.pl:6](<../../content/quests/felwithea/Guard_Settine.pl#L6>), [felwithea/Guard_Settine.pl:9](<../../content/quests/felwithea/Guard_Settine.pl#L9>), `faction_list:438`, `wiki:Taskmaster_Earring`) `crushbone-1fb833`
 
 **Steps to full completion**
 

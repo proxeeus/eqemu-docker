@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 394, PARTIAL 411, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 395, PARTIAL 410, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -21,7 +21,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [cauldron](manifests/cauldron.json) | Dagnor's Cauldron | Classic | 1 | 0 | 0 | 0 | 10 | 17 | done | [report](reports/cauldron.md): 1 audited, COMPLETE 1 |
 | [cazicthule](manifests/cazicthule.json) | Accursed Temple of CazicThule | Classic | 0 | 0 | 3 | 0 | 5 | 5 | done | [report](reports/cazicthule.md): 3 audited, REPO_ONLY_EXTRA 3 |
 | [commons](manifests/commons.json) | West Commonlands | Classic | 3 | 1 | 2 | 1 | 17 | 29 | done | [report](reports/commons.md): 6 audited, COMPLETE 5, BROKEN 1 |
-| [crushbone](manifests/crushbone.json) | Crushbone | Classic | 3 | 0 | 0 | 1 | 11 | 33 | done | [report](reports/crushbone.md): 3 audited, COMPLETE 2, PARTIAL 1 |
+| [crushbone](manifests/crushbone.json) | Crushbone | Classic | 3 | 0 | 0 | 1 | 11 | 33 | done | [report](reports/crushbone.md): 3 audited, COMPLETE 3 |
 | [cshome](manifests/cshome.json) | Sunset Home | Classic | 0 | 0 | 0 | 0 | 0 | 3 | done | [report](reports/cshome.md): 0 audited |
 | [eastkarana](manifests/eastkarana.json) | Eastern Plains of Karana | Classic | 1 | 0 | 0 | 0 | 9 | 60 | done | [report](reports/eastkarana.md): 1 audited, PARTIAL 1 |
 | [ecommons](manifests/ecommons.json) | East Commonlands | Classic | 0 | 3 | 4 | 0 | 15 | 34 | done | [report](reports/ecommons.md): 7 audited, PARTIAL 1, WIKI_ONLY_UNVERIFIED 3, REPO_ONLY_EXTRA 3 |
