@@ -8,18 +8,18 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 13 | 12 | 7 | 2 | 0 | 7 |
+| 41 | 18 | 7 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Barnacle Breastplate Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused. |
 | Become PvP (Erudin) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
 | Catfish Tail | COMPLETE | HIGH | Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ring. |
-| Cleanse the Ocean | PARTIAL | HIGH | The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin. |
-| Collier's Weapon Treatment | PARTIAL | HIGH | The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing. |
+| Cleanse the Ocean | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin. |
+| Collier's Weapon Treatment | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing. |
 | Enchanter Epic Quest | BROKEN | HIGH | Everything works except the last master: Polzin Mrid takes the sack, then his script stops on a stray comment, so the 4th Piece of Staff and the Staff of the Serpent can't be obtained. |
 | Erud's Tonic Quest | COMPLETE | HIGH | Geoard and Phloatin give the hints, and Sinnkin trades the tonic for Innoruuk's Kiss of Death. |
-| Erudin Cures | PARTIAL | HIGH | The three paid spells work, but Cipse keeps any item he is given and any extra coin. |
+| Erudin Cures | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The three paid spells work, but Cipse keeps any item he is given and any extra coin. |
 | Fisherman Convert | COMPLETE | HIGH | Bait Masterson takes the guild tunic and gives the Snapped Pole, and Dleria rewards it. |
 | Guild Summons - Deepwater Cleric | COMPLETE | HIGH | A new cleric of Prexus gets the note and trades it for the guild tunic. |
 | Guild Summons - Deepwater Paladin | COMPLETE | HIGH | A new paladin of Prexus gets the note and trades it for the guild tunic. |
@@ -28,7 +28,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | High Guard Battlestaff | MISSING | MED | Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken. |
 | Kobold Molars (Good) | COMPLETE | HIGH | Each molar gives coin, faction, experience and a one in four chance of ringmail. |
 | Kobold Shaman Artifacts | COMPLETE | HIGH | Tiam sends the player to Breya, who takes the pouch and the bowl and gives the leggings. |
-| Kobold Shaman Paws | PARTIAL | HIGH | Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
+| Kobold Shaman Paws | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
 | Library Book | PARTIAL | HIGH | The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
 | Monk Epic Quest | PARTIAL | HIGH | The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
 | Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
@@ -47,7 +47,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Senina Jolik (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: start and end of The Light's Glory, a Legacy of Ykesha quest. It can't be finished, because the Crate of Supplies drops only in the Gulf of Gunthak. Remove it. |
 | Alimaja Shanthun (erudnext) | REPO_ONLY_EXTRA | MED | Later era: Divine Protector newbie armor for Erudite clerics, plus a staff. All of it works. Remove it if later newbie armor isn't wanted. |
 | Brianna Falsruinay (erudnext) | REPO_ONLY_EXTRA | HIGH | The search for Elisi Nasin is a Legacy of Ykesha quest. It can't be finished here and should be removed. |
-| Cipse Tospyr (erudnext) | PARTIAL | HIGH | These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept. |
+| Cipse Tospyr (erudnext) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept. |
 | Kordian Keshalian (erudnext) | PARTIAL | MED | Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give. |
 | Stofo Olan (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: Ofala's ring and note for the spell Scryer's Trespass. It can't be done, since neither item has a source. Remove the hand-in and keep the epic part. |
 | Ticar Lorestring (erudnext) | BROKEN | HIGH | This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward. |
@@ -176,9 +176,9 @@ Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ri
 
 ### Cleanse the Ocean
 
-**Cleanse the Ocean** | **PARTIAL** | **HIGH** | Classic
+**Cleanse the Ocean** | **COMPLETE** | **HIGH** | Classic
 
-The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin.
+(Repaired; at the audit PARTIAL:) The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin.
 
 `wiki:Cleanse_the_Ocean`
 
@@ -192,8 +192,8 @@ The coin can be found and handed in for faction and experience, but Laoni gives 
 
 **Missing / broken**
 
-- `[Script]` No reward item or coin: the wiki gives a random piece of Patchwork Armor and 9 copper for 'this small reward'. (degrades; [erudnext/Laoni_Reista.lua:15](<../../content/quests/erudnext/Laoni_Reista.lua#L15>), [erudnext/Laoni_Reista.lua:20](<../../content/quests/erudnext/Laoni_Reista.lua#L20>), `wiki:Cleanse_the_Ocean`) `erudnext-ff242f`
-- `[Wiki Discrepancy]` The swimmers always have the coin; the wiki calls it an uncommon drop. (cosmetic; `lootdrop_entries:89056/13881`, `wiki:Cleanse_the_Ocean`) `erudnext-1f46b4`
+- `[Script]` ~~No reward item or coin: the wiki gives a random piece of Patchwork Armor and 9 copper for 'this small reward'.~~ **fixed** (degrades; [erudnext/Laoni_Reista.lua:15](<../../content/quests/erudnext/Laoni_Reista.lua#L15>), [erudnext/Laoni_Reista.lua:20](<../../content/quests/erudnext/Laoni_Reista.lua#L20>), `wiki:Cleanse_the_Ocean`) `erudnext-ff242f`
+- `[Wiki Discrepancy]` ~~The swimmers always have the coin; the wiki calls it an uncommon drop.~~ **fixed** (cosmetic; `lootdrop_entries:89056/13881`, `wiki:Cleanse_the_Ocean`) `erudnext-1f46b4`
 
 **Steps to full completion**
 
@@ -207,9 +207,9 @@ The coin can be found and handed in for faction and experience, but Laoni gives 
 
 ### Collier's Weapon Treatment
 
-**Collier's Weapon Treatment** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:stonebrunt, CROSS_ZONE:kerraridge, CROSS_ZONE:befallen
+**Collier's Weapon Treatment** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:stonebrunt, CROSS_ZONE:kerraridge, CROSS_ZONE:befallen
 
-The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing.
+(Repaired; at the audit PARTIAL:) The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing.
 
 `wiki:Collier's_Weapon_Treatment`
 
@@ -225,11 +225,11 @@ The treatment can be earned and makes a long sword or a scimitar, but four of th
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Bloodclaw Battle Axe 2563, Dagger 2560, Mace 2566 and Rapier 2561 can't be made: they have no recipe. (degrades; `items:2563`, `items:2560`, `items:2566`, `items:2561`, `wiki:Collier's_Weapon_Treatment`) `erudnext-a2c4dd`
-- `[Items/Obtainability]` The two recipes that exist take a plain Long Sword 5002 and Scimitar 5009. The wiki uses the Forged Long Sword 21511 and Forged Scimitar 21505, and those don't combine here. Collier's text was changed to fit. (degrades; `tradeskill_recipe:9707`, `tradeskill_recipe:9708`, `items:21511`, `items:21505`, [erudnext/Collier.lua:15](<../../content/quests/erudnext/Collier.lua#L15>), `wiki:Bloodclaw_Long_Sword`) `erudnext-bb28b1`
-- `[Faction]` The hand-in changes no faction. The wiki has Circle of Unseen Hands +2, Corrupt Qeynos Guards +1, Kane Bayle +1, Merchants of Qeynos -1 and Guards of Qeynos -1. (degrades; [erudnext/Collier.lua:14](<../../content/quests/erudnext/Collier.lua#L14>), `wiki:Collier's_Weapon_Treatment`) `erudnext-5674ed`
-- `[Faction]` Collier tells everyone his proposition. The wiki asks for indifferent or better and gives a refusal line. (degrades; [erudnext/Collier.lua:4](<../../content/quests/erudnext/Collier.lua#L4>), `wiki:Collier's_Weapon_Treatment`) `erudnext-655bbe`
-- `[Wiki Discrepancy]` Collier doesn't leave after the hand-in. The venomous spikefish has no loot, so the sac comes from the level 5 Spikefish (also a source on the wiki), and the heretic invader doesn't drop Necromancer Blood, which Befallen does. (cosmetic; [erudnext/Collier.lua:19](<../../content/quests/erudnext/Collier.lua#L19>), `npc_types:74083`, `npc_types:100188`, `wiki:Venomous_Spikefish_Poison_Sac`) `erudnext-8e1471`
+- `[Items/Obtainability]` ~~Bloodclaw Battle Axe 2563, Dagger 2560, Mace 2566 and Rapier 2561 can't be made: they have no recipe.~~ **fixed** (degrades; `items:2563`, `items:2560`, `items:2566`, `items:2561`, `wiki:Collier's_Weapon_Treatment`) `erudnext-a2c4dd`
+- `[Items/Obtainability]` ~~The two recipes that exist take a plain Long Sword 5002 and Scimitar 5009. The wiki uses the Forged Long Sword 21511 and Forged Scimitar 21505, and those don't combine here. Collier's text was changed to fit.~~ **fixed** (degrades; `tradeskill_recipe:9707`, `tradeskill_recipe:9708`, `items:21511`, `items:21505`, [erudnext/Collier.lua:15](<../../content/quests/erudnext/Collier.lua#L15>), `wiki:Bloodclaw_Long_Sword`) `erudnext-bb28b1`
+- `[Faction]` ~~The hand-in changes no faction. The wiki has Circle of Unseen Hands +2, Corrupt Qeynos Guards +1, Kane Bayle +1, Merchants of Qeynos -1 and Guards of Qeynos -1.~~ **fixed** (degrades; [erudnext/Collier.lua:14](<../../content/quests/erudnext/Collier.lua#L14>), `wiki:Collier's_Weapon_Treatment`) `erudnext-5674ed`
+- `[Faction]` ~~Collier tells everyone his proposition. The wiki asks for indifferent or better and gives a refusal line.~~ **fixed** (degrades; [erudnext/Collier.lua:4](<../../content/quests/erudnext/Collier.lua#L4>), `wiki:Collier's_Weapon_Treatment`) `erudnext-655bbe`
+- `[Wiki Discrepancy]` ~~Collier doesn't leave after the hand-in. The venomous spikefish has no loot, so the sac comes from the level 5 Spikefish (also a source on the wiki), and the heretic invader doesn't drop Necromancer Blood, which Befallen does.~~ **fixed** (cosmetic; [erudnext/Collier.lua:19](<../../content/quests/erudnext/Collier.lua#L19>), `npc_types:74083`, `npc_types:100188`, `wiki:Venomous_Spikefish_Poison_Sac`) `erudnext-8e1471`
 
 **Steps to full completion**
 
@@ -343,9 +343,9 @@ Geoard and Phloatin give the hints, and Sinnkin trades the tonic for Innoruuk's 
 
 ### Erudin Cures
 
-**Erudin Cures** | **PARTIAL** | **HIGH** | Kunark
+**Erudin Cures** | **COMPLETE** | **HIGH** | Kunark
 
-The three paid spells work, but Cipse keeps any item he is given and any extra coin.
+(Repaired; at the audit PARTIAL:) The three paid spells work, but Cipse keeps any item he is given and any extra coin.
 
 `wiki:Erudin_Cures`
 
@@ -359,8 +359,8 @@ The three paid spells work, but Cipse keeps any item he is given and any extra c
 
 **Missing / broken**
 
-- `[Script]` Items handed to him are lost: EVENT_ITEM never calls return_items. (degrades; [erudnext/Cipse_Tospyr.pl:26](<../../content/quests/erudnext/Cipse_Tospyr.pl#L26>), [erudnext/Cipse_Tospyr.pl:39](<../../content/quests/erudnext/Cipse_Tospyr.pl#L39>)) `erudnext-9a05f9`
-- `[Script]` Only the gold is checked, so platinum, silver or copper given with 2, 3 or 4 gold is kept. (degrades; [erudnext/Cipse_Tospyr.pl:27](<../../content/quests/erudnext/Cipse_Tospyr.pl#L27>), [erudnext/Cipse_Tospyr.pl:31](<../../content/quests/erudnext/Cipse_Tospyr.pl#L31>), [erudnext/Cipse_Tospyr.pl:35](<../../content/quests/erudnext/Cipse_Tospyr.pl#L35>)) `erudnext-a85ece`
+- `[Script]` ~~Items handed to him are lost: EVENT_ITEM never calls return_items.~~ **fixed** (degrades; [erudnext/Cipse_Tospyr.pl:26](<../../content/quests/erudnext/Cipse_Tospyr.pl#L26>), [erudnext/Cipse_Tospyr.pl:39](<../../content/quests/erudnext/Cipse_Tospyr.pl#L39>)) `erudnext-9a05f9`
+- `[Script]` ~~Only the gold is checked, so platinum, silver or copper given with 2, 3 or 4 gold is kept.~~ **fixed** (degrades; [erudnext/Cipse_Tospyr.pl:27](<../../content/quests/erudnext/Cipse_Tospyr.pl#L27>), [erudnext/Cipse_Tospyr.pl:31](<../../content/quests/erudnext/Cipse_Tospyr.pl#L31>), [erudnext/Cipse_Tospyr.pl:35](<../../content/quests/erudnext/Cipse_Tospyr.pl#L35>)) `erudnext-a85ece`
 
 **Steps to full completion**
 
@@ -602,9 +602,9 @@ Tiam sends the player to Breya, who takes the pouch and the bowl and gives the l
 
 ### Kobold Shaman Paws
 
-**Kobold Shaman Paws** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:tox
+**Kobold Shaman Paws** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:tox
 
-Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing.
 
 `wiki:Kobold_Shaman_Paws`
 
@@ -617,9 +617,9 @@ Three paws give a spell and faction, but the line that explains the task can't b
 
 **Missing / broken**
 
-- `[Script]` 'I will [slay the kobold shaman]' never gets its answer. 'kobold shaman' is tested first, so she repeats the previous text. The answer with the place and the number of paws only comes if the player says 'slay' without those words. (degrades; [erudnext/Leraena_Shelyrak.lua:16](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L16>), [erudnext/Leraena_Shelyrak.lua:17](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L17>), [erudnext/Leraena_Shelyrak.lua:18](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L18>)) `erudnext-11df83`
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnext/Leraena_Shelyrak.lua:52](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L52>), `wiki:Kobold_Shaman_Paws`) `erudnext-fa8053`
-- `[Wiki Discrepancy]` The wiki also gives 17 silver; here there is no coin. (cosmetic; [erudnext/Leraena_Shelyrak.lua:54](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L54>), `wiki:Kobold_Shaman_Paws`) `erudnext-d9cb1c`
+- `[Script]` ~~'I will [slay the kobold shaman]' never gets its answer. 'kobold shaman' is tested first, so she repeats the previous text. The answer with the place and the number of paws only comes if the player says 'slay' without those words.~~ **fixed** (degrades; [erudnext/Leraena_Shelyrak.lua:16](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L16>), [erudnext/Leraena_Shelyrak.lua:17](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L17>), [erudnext/Leraena_Shelyrak.lua:18](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L18>)) `erudnext-11df83`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnext/Leraena_Shelyrak.lua:52](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L52>), `wiki:Kobold_Shaman_Paws`) `erudnext-fa8053`
+- `[Wiki Discrepancy]` ~~The wiki also gives 17 silver; here there is no coin.~~ **fixed** (cosmetic; [erudnext/Leraena_Shelyrak.lua:54](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L54>), `wiki:Kobold_Shaman_Paws`) `erudnext-d9cb1c`
 
 **Steps to full completion**
 
@@ -1463,9 +1463,9 @@ The search for Elisi Nasin is a Legacy of Ykesha quest. It can't be finished her
 
 ### Cipse Tospyr (erudnext)
 
-**Cipse Tospyr (erudnext)** | **PARTIAL** | **HIGH** | Classic
+**Cipse Tospyr (erudnext)** | **COMPLETE** | **HIGH** | Classic
 
-These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept.
+(Repaired; at the audit PARTIAL:) These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept.
 
 `repo:erudnext/Cipse_Tospyr`
 
@@ -1478,7 +1478,7 @@ These hand-ins are the three donations of the wiki quest Erudin Cures. They work
 
 **Missing / broken**
 
-- `[Script]` Same defect as wiki:Erudin_Cures: items are never returned, and platinum, silver or copper given with the right gold is kept. (degrades; [erudnext/Cipse_Tospyr.pl:26](<../../content/quests/erudnext/Cipse_Tospyr.pl#L26>), [erudnext/Cipse_Tospyr.pl:27](<../../content/quests/erudnext/Cipse_Tospyr.pl#L27>), [erudnext/Cipse_Tospyr.pl:39](<../../content/quests/erudnext/Cipse_Tospyr.pl#L39>)) `erudnext-dbd3f5`
+- `[Script]` ~~Same defect as wiki:Erudin_Cures: items are never returned, and platinum, silver or copper given with the right gold is kept.~~ **fixed** (degrades; [erudnext/Cipse_Tospyr.pl:26](<../../content/quests/erudnext/Cipse_Tospyr.pl#L26>), [erudnext/Cipse_Tospyr.pl:27](<../../content/quests/erudnext/Cipse_Tospyr.pl#L27>), [erudnext/Cipse_Tospyr.pl:39](<../../content/quests/erudnext/Cipse_Tospyr.pl#L39>)) `erudnext-dbd3f5`
 
 **Steps to full completion**
 

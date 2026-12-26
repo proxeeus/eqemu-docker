@@ -465,6 +465,6 @@ Luclin content: a spirit-totem errand for Shar Vahl. It can't be started or fini
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Collier's Weapon Treatment | [erudnext](erudnext.md) | PARTIAL |
+| Collier's Weapon Treatment | [erudnext](erudnext.md) | COMPLETE |
 | Titan Samples (evil) | [paineel](paineel.md) | BROKEN |
 | Titan Samples (good) | [erudnint](erudnint.md) | BROKEN |
