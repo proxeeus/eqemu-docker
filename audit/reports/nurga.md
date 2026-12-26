@@ -23,4 +23,4 @@ No quest starts in this zone.
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |

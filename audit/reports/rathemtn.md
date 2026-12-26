@@ -574,7 +574,7 @@ The other half of the Beastlord quest of Ankhefenmut; it can't run here and shou
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Monk Sash Quests | [freportw](freportw.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Noble Hunters | [oggok](oggok.md) | BROKEN |

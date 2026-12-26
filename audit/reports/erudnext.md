@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 18 | 7 | 7 | 2 | 0 | 7 |
+| 41 | 19 | 6 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Kobold Shaman Artifacts | COMPLETE | HIGH | Tiam sends the player to Breya, who takes the pouch and the bowl and gives the leggings. |
 | Kobold Shaman Paws | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
 | Library Book | PARTIAL | HIGH | The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
-| Monk Epic Quest | PARTIAL | HIGH | The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
+| Monk Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
 | Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
 | Peacekeeper Staff Quest | BROKEN | HIGH | Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
 | Poacher's Head Quest (Erudin) | PARTIAL | HIGH | The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
@@ -680,9 +680,9 @@ The book can be completed and handed in, but the faction changes are reversed, o
 
 ### Monk Epic Quest
 
-**Monk Epic Quest** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:airplane, CROSS_ZONE:dreadlands, CROSS_ZONE:lakeofillomen, CROSS_ZONE:lakerathe, CROSS_ZONE:lavastorm, CROSS_ZONE:nurga, CROSS_ZONE:overthere, CROSS_ZONE:rathemtn, CROSS_ZONE:southkarana, CROSS_ZONE:timorous, CROSS_ZONE:trakanon, CROSS_ZONE:skyfire, CROSS_ZONE:chardok, CROSS_ZONE:karnor, CROSS_ZONE:gukbottom, CROSS_ZONE:soldungb
+**Monk Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:airplane, CROSS_ZONE:dreadlands, CROSS_ZONE:lakeofillomen, CROSS_ZONE:lakerathe, CROSS_ZONE:lavastorm, CROSS_ZONE:nurga, CROSS_ZONE:overthere, CROSS_ZONE:rathemtn, CROSS_ZONE:southkarana, CROSS_ZONE:timorous, CROSS_ZONE:trakanon, CROSS_ZONE:skyfire, CROSS_ZONE:chardok, CROSS_ZONE:karnor, CROSS_ZONE:gukbottom, CROSS_ZONE:soldungb
 
-The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line.
+(Repaired; at the audit PARTIAL:) The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line.
 
 `wiki:Monk_Epic_Quest`
 
@@ -698,14 +698,14 @@ The Celestial Fists can be earned from start to finish, but four NPCs keep wrong
 
 **Missing / broken**
 
-- `[Script]` Wrong items are lost at four NPCs. Deep and both Astral Projections call quest::return_items, which doesn't exist, so the handler stops there. The sleeping ogre returns nothing at all. (degrades; [lakerathe/Deep.pl:18](<../../content/quests/lakerathe/Deep.pl#L18>), [overthere/Astral_Projection.pl:27](<../../content/quests/overthere/Astral_Projection.pl#L27>), [lakeofillomen/Astral_Projection.pl:22](<../../content/quests/lakeofillomen/Astral_Projection.pl#L22>), [nurga/a_sleeping_ogre.pl:7](<../../content/quests/nurga/a_sleeping_ogre.pl#L7>)) `erudnext-16ac08`
-- `[Script]` Brother Balatin, the sleeping ogre and both Astral Projections leave with quest::depop(), which disables their spawn timer. They come back only after the zone has shut down, not after 600 s, so a second monk is stuck. (degrades; [dreadlands/Brother_Balatin.pl:31](<../../content/quests/dreadlands/Brother_Balatin.pl#L31>), [nurga/a_sleeping_ogre.pl:11](<../../content/quests/nurga/a_sleeping_ogre.pl#L11>), [overthere/Astral_Projection.pl:11](<../../content/quests/overthere/Astral_Projection.pl#L11>), [lakeofillomen/Astral_Projection.pl:14](<../../content/quests/lakeofillomen/Astral_Projection.pl#L14>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `erudnext-393b4a`
-- `[Script]` The Overthere projection gives the Eye of Kaiaren to anyone who says 'I am the one'. It never checks that Trunt's Head was handed in, so Eejag, Gwan and Trunt can be skipped. (degrades; [overthere/Astral_Projection.pl:7](<../../content/quests/overthere/Astral_Projection.pl#L7>), [overthere/Astral_Projection.pl:10](<../../content/quests/overthere/Astral_Projection.pl#L10>), `wiki:Monk_Epic_Quest`) `erudnext-6ac9ba`
-- `[Script]` Danl tells the player to say he found the book Immortals, but Lheao only answers to 'found the book of immortals'. The wiki's line 'I have found the book Immortals' gets no reply, so the hint that the robe is needed is missed. The hand-in itself works. (degrades; [timorous/Lheao.pl:6](<../../content/quests/timorous/Lheao.pl#L6>), [erudnext/Tomekeeper_Danl.lua:8](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L8>), `wiki:Monk_Epic_Quest`) `erudnext-b15403`
-- `[Script]` Mad Kaiaren also takes the Demon Fangs and the Book and gives the epic. On the wiki he eats them. His bow never plays and timer 2 keeps running, because the handler only knows timer 1. (cosmetic; [trakanon/Kaiaren.pl:31](<../../content/quests/trakanon/Kaiaren.pl#L31>), [trakanon/Kaiaren.pl:34](<../../content/quests/trakanon/Kaiaren.pl#L34>), [trakanon/Kaiaren.pl:40](<../../content/quests/trakanon/Kaiaren.pl#L40>)) `erudnext-f553a9`
-- `[Script]` Danl's talk about the 'power of the Immortals' and Vortix leads nowhere: his Missing Book 48132 has no source. The wiki has nothing about it. (cosmetic; [erudnext/Tomekeeper_Danl.lua:9](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L9>), [erudnext/Tomekeeper_Danl.lua:27](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L27>), `items:48132`) `erudnext-f91ab1`
+- `[Script]` ~~Wrong items are lost at four NPCs. Deep and both Astral Projections call quest::return_items, which doesn't exist, so the handler stops there. The sleeping ogre returns nothing at all.~~ **fixed** (degrades; [lakerathe/Deep.pl:18](<../../content/quests/lakerathe/Deep.pl#L18>), [overthere/Astral_Projection.pl:27](<../../content/quests/overthere/Astral_Projection.pl#L27>), [lakeofillomen/Astral_Projection.pl:22](<../../content/quests/lakeofillomen/Astral_Projection.pl#L22>), [nurga/a_sleeping_ogre.pl:7](<../../content/quests/nurga/a_sleeping_ogre.pl#L7>)) `erudnext-16ac08`
+- `[Script]` ~~Brother Balatin, the sleeping ogre and both Astral Projections leave with quest::depop(), which disables their spawn timer. They come back only after the zone has shut down, not after 600 s, so a second monk is stuck.~~ **fixed** (degrades; [dreadlands/Brother_Balatin.pl:31](<../../content/quests/dreadlands/Brother_Balatin.pl#L31>), [nurga/a_sleeping_ogre.pl:11](<../../content/quests/nurga/a_sleeping_ogre.pl#L11>), [overthere/Astral_Projection.pl:11](<../../content/quests/overthere/Astral_Projection.pl#L11>), [lakeofillomen/Astral_Projection.pl:14](<../../content/quests/lakeofillomen/Astral_Projection.pl#L14>), [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `erudnext-393b4a`
+- `[Script]` ~~The Overthere projection gives the Eye of Kaiaren to anyone who says 'I am the one'. It never checks that Trunt's Head was handed in, so Eejag, Gwan and Trunt can be skipped.~~ **fixed** (degrades; [overthere/Astral_Projection.pl:7](<../../content/quests/overthere/Astral_Projection.pl#L7>), [overthere/Astral_Projection.pl:10](<../../content/quests/overthere/Astral_Projection.pl#L10>), `wiki:Monk_Epic_Quest`) `erudnext-6ac9ba`
+- `[Script]` ~~Danl tells the player to say he found the book Immortals, but Lheao only answers to 'found the book of immortals'. The wiki's line 'I have found the book Immortals' gets no reply, so the hint that the robe is needed is missed. The hand-in itself works.~~ **fixed** (degrades; [timorous/Lheao.pl:6](<../../content/quests/timorous/Lheao.pl#L6>), [erudnext/Tomekeeper_Danl.lua:8](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L8>), `wiki:Monk_Epic_Quest`) `erudnext-b15403`
+- `[Script]` ~~Mad Kaiaren also takes the Demon Fangs and the Book and gives the epic. On the wiki he eats them. His bow never plays and timer 2 keeps running, because the handler only knows timer 1.~~ **fixed** (cosmetic; [trakanon/Kaiaren.pl:31](<../../content/quests/trakanon/Kaiaren.pl#L31>), [trakanon/Kaiaren.pl:34](<../../content/quests/trakanon/Kaiaren.pl#L34>), [trakanon/Kaiaren.pl:40](<../../content/quests/trakanon/Kaiaren.pl#L40>)) `erudnext-f553a9`
+- `[Script]` ~~Danl's talk about the 'power of the Immortals' and Vortix leads nowhere: his Missing Book 48132 has no source. The wiki has nothing about it.~~ **fixed** (cosmetic; [erudnext/Tomekeeper_Danl.lua:9](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L9>), [erudnext/Tomekeeper_Danl.lua:27](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L27>), `items:48132`) `erudnext-f91ab1`
 - `[Faction]` Balatin raises Combine Empire (268), as on the wiki, but no NPC has that faction. **kept as it is**: User's choice 2026-12-25: the gain stays, as on wiki:The_Lost_Circle; harmless though no NPC has faction 268 (cosmetic; [dreadlands/Brother_Balatin.pl:27](<../../content/quests/dreadlands/Brother_Balatin.pl#L27>), `faction_list:268`) `erudnext-b0458d`
-- `[Wiki Discrepancy]` Danl gives no platinum with the reference. The Lake of Ill Omen projection stands at loc -807, -542, not on the shore at -1900, -950. The Fists have no required level (wiki: 46). (cosmetic; [erudnext/Tomekeeper_Danl.lua:25](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L25>), `spawn2:21725`, `items:10652`, `wiki:Monk_Epic_Quest`) `erudnext-d845b1`
+- `[Wiki Discrepancy]` ~~Danl gives no platinum with the reference. The Lake of Ill Omen projection stands at loc -807, -542, not on the shore at -1900, -950. The Fists have no required level (wiki: 46).~~ **fixed** (cosmetic; [erudnext/Tomekeeper_Danl.lua:25](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L25>), `spawn2:21725`, `items:10652`, `wiki:Monk_Epic_Quest`) `erudnext-d845b1`
 
 **Steps to full completion**
 
@@ -1603,7 +1603,7 @@ Later era: the missing pages that lead to Vortix and Kaiaren's diary, part of th
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Danl's Missing Book 48132 can't be obtained, and the Vortix he sends players to doesn't exist. The keywords for it still answer. (cosmetic; [erudnext/Tomekeeper_Danl.lua:27](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L27>), [erudnext/Tomekeeper_Danl.lua:12](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L12>), `items:48132`, [oot/Kaiaren.pl:60](<../../content/quests/oot/Kaiaren.pl#L60>)) `erudnext-1b4962`
+- `[Items/Obtainability]` ~~Danl's Missing Book 48132 can't be obtained, and the Vortix he sends players to doesn't exist. The keywords for it still answer.~~ **fixed** (cosmetic; [erudnext/Tomekeeper_Danl.lua:27](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L27>), [erudnext/Tomekeeper_Danl.lua:12](<../../content/quests/erudnext/Tomekeeper_Danl.lua#L12>), `items:48132`, [oot/Kaiaren.pl:60](<../../content/quests/oot/Kaiaren.pl#L60>)) `erudnext-1b4962`
 
 **Steps to full completion**
 

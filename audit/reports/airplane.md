@@ -1282,5 +1282,5 @@ Kendrick's three tests of the wiki quest Rogue Plane of Sky Tests work from hand
 | Quest | Audited in | Status |
 |---|---|---|
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |

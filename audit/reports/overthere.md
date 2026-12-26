@@ -786,7 +786,7 @@ Quest for the later level 60 version of the Temple of Droga, whose goblins don't
 | Illusion: Iksar Quest | [firiona](firiona.md) | COMPLETE |
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |
 | Mirgon Dower's Head | [kurn](kurn.md) | PARTIAL |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |
 | Necromancer Skullcap Quests | [cabwest](cabwest.md) | COMPLETE |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |

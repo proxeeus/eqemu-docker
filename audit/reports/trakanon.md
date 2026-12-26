@@ -126,4 +126,4 @@ A step of the monk quest for the Whistling Fists, which needs the post-Velious S
 | Cannibalize II (Good) | [firiona](firiona.md) | PARTIAL |
 | Illusion: Iksar Quest | [firiona](firiona.md) | COMPLETE |
 | Medallion of the Obulus Quest | [burningwood](burningwood.md) | COMPLETE |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |

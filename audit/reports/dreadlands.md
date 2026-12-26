@@ -188,6 +188,6 @@ Last step of the monk Shackle of Tynnonium quest, which the wiki marks as post-V
 | Cannibalize II (Good) | [firiona](firiona.md) | PARTIAL |
 | Drolvarg Teeth | [firiona](firiona.md) | PARTIAL |
 | Medallion of the Obulus Quest | [burningwood](burningwood.md) | COMPLETE |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | The Icestar Dims | [everfrost](everfrost.md) | WIKI_ONLY_UNVERIFIED |

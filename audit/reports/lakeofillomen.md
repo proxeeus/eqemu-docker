@@ -559,7 +559,7 @@ Post-2001 Nurga revamp quest: its drops don't exist in the Nurga population used
 | Illweed Parchment Quest | [cabeast](cabeast.md) | MISSING |
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |
 | Medallion of the Jarsath Quest | [timorous](timorous.md) | PARTIAL |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Necro Spells | [cabwest](cabwest.md) | COMPLETE |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |

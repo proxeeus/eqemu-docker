@@ -313,7 +313,7 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
-| Monk Epic Quest | [erudnext](erudnext.md) | PARTIAL |
+| Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
