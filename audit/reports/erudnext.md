@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 20 | 5 | 7 | 2 | 0 | 7 |
+| 41 | 21 | 4 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Monk Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
 | Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
 | Peacekeeper Staff Quest | BROKEN | HIGH | Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
-| Poacher's Head Quest (Erudin) | PARTIAL | HIGH | The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
+| Poacher's Head Quest (Erudin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
 | Poacher Leader | COMPLETE | HIGH | Talym Shoontar's head can be found in several zones and Jras rewards it. |
 | Quellious Symbol Quests | BROKEN | HIGH | None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work. |
 | Skeleton Killing | PARTIAL | HIGH | The box, the combine and the hand-in all work, but the faction requirement is missing. |
@@ -861,9 +861,9 @@ Every step works up to the last combine: the Peacekeeper Staff has no recipe, so
 
 ### Poacher's Head Quest (Erudin)
 
-**Poacher's Head Quest (Erudin)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:qrg
+**Poacher's Head Quest (Erudin)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:qrg
 
-The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band.
+(Repaired; at the audit PARTIAL:) The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band.
 
 `wiki:Poacher's_Head_Quest_(Erudin)`
 
@@ -876,9 +876,9 @@ The heads can be found and handed in, but the faction requirement is missing and
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable and says the quest can't be done at indifferent; the script has no check. (degrades; [erudnext/Jras_Solsier.lua:14](<../../content/quests/erudnext/Jras_Solsier.lua#L14>), `wiki:Poacher's_Head_Quest_(Erudin)`) `erudnext-28a6e2`
-- `[Faction]` Jras's own faction is Deepwater Knights (242), the Prexus temple, though he speaks for the Peacekeepers of Quellious and raises Peace Keepers (298). So his quest doesn't improve how he sees the player. (cosmetic; `npc_faction:2367`, [erudnext/Jras_Solsier.lua:3](<../../content/quests/erudnext/Jras_Solsier.lua#L3>), [erudnext/Jras_Solsier.lua:18](<../../content/quests/erudnext/Jras_Solsier.lua#L18>)) `erudnext-8e93ef`
-- `[Wiki Discrepancy]` The wiki gives one of Copper Band, Malachite, Fishing Spear, Rusty Rapier or Small Lantern, and a little coin. Here it is always the band, without coin. (cosmetic; [erudnext/Jras_Solsier.lua:16](<../../content/quests/erudnext/Jras_Solsier.lua#L16>), `wiki:Poacher's_Head_Quest_(Erudin)`) `erudnext-f37ea4`
+- `[Faction]` ~~The wiki requires amiable and says the quest can't be done at indifferent; the script has no check.~~ **fixed** (degrades; [erudnext/Jras_Solsier.lua:14](<../../content/quests/erudnext/Jras_Solsier.lua#L14>), `wiki:Poacher's_Head_Quest_(Erudin)`) `erudnext-28a6e2`
+- `[Faction]` ~~Jras's own faction is Deepwater Knights (242), the Prexus temple, though he speaks for the Peacekeepers of Quellious and raises Peace Keepers (298). So his quest doesn't improve how he sees the player.~~ **fixed** (cosmetic; `npc_faction:2367`, [erudnext/Jras_Solsier.lua:3](<../../content/quests/erudnext/Jras_Solsier.lua#L3>), [erudnext/Jras_Solsier.lua:18](<../../content/quests/erudnext/Jras_Solsier.lua#L18>)) `erudnext-8e93ef`
+- `[Wiki Discrepancy]` ~~The wiki gives one of Copper Band, Malachite, Fishing Spear, Rusty Rapier or Small Lantern, and a little coin. Here it is always the band, without coin.~~ **fixed** (cosmetic; [erudnext/Jras_Solsier.lua:16](<../../content/quests/erudnext/Jras_Solsier.lua#L16>), `wiki:Poacher's_Head_Quest_(Erudin)`) `erudnext-f37ea4`
 
 **Steps to full completion**
 

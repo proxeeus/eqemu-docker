@@ -282,7 +282,7 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Kobold Killing | [qeynos](qeynos.md) | PARTIAL |
 | Kobold Shaman Paws | [erudnext](erudnext.md) | COMPLETE |
 | Peacekeeper Staff Quest | [erudnext](erudnext.md) | BROKEN |
-| Poacher's Head Quest (Erudin) | [erudnext](erudnext.md) | PARTIAL |
+| Poacher's Head Quest (Erudin) | [erudnext](erudnext.md) | COMPLETE |
 | Poacher's Head Quest (Surefall Glade) | [qrg](qrg.md) | COMPLETE |
 | Poacher Leader | [erudnext](erudnext.md) | COMPLETE |
 | Rat Teeth | [kerraridge](kerraridge.md) | MISSING |
