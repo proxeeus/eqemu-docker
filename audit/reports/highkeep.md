@@ -198,7 +198,7 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | High Guard Battlestaff | [erudnext](erudnext.md) | MISSING |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
-| Library Book | [erudnext](erudnext.md) | PARTIAL |
+| Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | Scout Blade | [gfaydark](gfaydark.md) | PARTIAL |

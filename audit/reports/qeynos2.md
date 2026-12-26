@@ -1879,7 +1879,7 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | Find Lucie Elron | [qeynos](qeynos.md) | COMPLETE |
 | Gindlin's Poison | [qey2hh1](qey2hh1.md) | PARTIAL |
 | Hero Bracers Quest | [qeynos](qeynos.md) | COMPLETE |
-| Library Book | [erudnext](erudnext.md) | PARTIAL |
+| Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Merona's Brother | [qrg](qrg.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Peacekeeper Staff Quest | [erudnext](erudnext.md) | BROKEN |

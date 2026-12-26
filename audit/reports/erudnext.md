@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 19 | 6 | 7 | 2 | 0 | 7 |
+| 41 | 20 | 5 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Kobold Molars (Good) | COMPLETE | HIGH | Each molar gives coin, faction, experience and a one in four chance of ringmail. |
 | Kobold Shaman Artifacts | COMPLETE | HIGH | Tiam sends the player to Breya, who takes the pouch and the bowl and gives the leggings. |
 | Kobold Shaman Paws | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
-| Library Book | PARTIAL | HIGH | The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
+| Library Book | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
 | Monk Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
 | Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
 | Peacekeeper Staff Quest | BROKEN | HIGH | Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
@@ -642,9 +642,9 @@ Tiam sends the player to Breya, who takes the pouch and the bowl and gives the l
 
 ### Library Book
 
-**Library Book** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:highkeep, CROSS_ZONE:highpass
+**Library Book** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:highkeep, CROSS_ZONE:highpass
 
-The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low.
+(Repaired; at the audit PARTIAL:) The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low.
 
 `wiki:Library_Book`
 
@@ -658,11 +658,11 @@ The book can be completed and handed in, but the faction changes are reversed, o
 
 **Missing / broken**
 
-- `[Script]` Rarnan's greeting prints '$name' literally: that is Perl syntax in a Lua file. (cosmetic; [erudnext/Rarnan_Lapice.lua:3](<../../content/quests/erudnext/Rarnan_Lapice.lua#L3>)) `erudnext-7a7b1d`
-- `[Faction]` The hand-in lowers High Council of Erudin (266) by 10 and raises Heretics (265) by 5. The wiki has it the other way round. (degrades; [erudnext/Rarnan_Lapice.lua:20](<../../content/quests/erudnext/Rarnan_Lapice.lua#L20>), [erudnext/Rarnan_Lapice.lua:22](<../../content/quests/erudnext/Rarnan_Lapice.lua#L22>), `wiki:Library_Book`) `erudnext-5f95f5`
-- `[Faction]` The wiki says the hand-in can't be done at indifferent. The script gives the task at indifferent (<= 5) and takes the book at any faction. (degrades; [erudnext/Rarnan_Lapice.lua:5](<../../content/quests/erudnext/Rarnan_Lapice.lua#L5>), [erudnext/Rarnan_Lapice.lua:16](<../../content/quests/erudnext/Rarnan_Lapice.lua#L16>), `wiki:Library_Book`) `erudnext-9ebefa`
-- `[Server C++ / Client]` One of the four random rewards, Cracked Eye Stone 89036, has an id above 65535. The Trilogy client never sees it, so one in four players gets nothing usable. (degrades; [erudnext/Rarnan_Lapice.lua:17](<../../content/quests/erudnext/Rarnan_Lapice.lua#L17>), `items:89036`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `erudnext-f6468c`
-- `[Wiki Discrepancy]` The wiki only lists Languid Pace as the reward. Fine Steel Morning Star 6351 and Aged Platinum Bloodstone Earring 16647 are extra; no other source gives the earring. (cosmetic; [erudnext/Rarnan_Lapice.lua:17](<../../content/quests/erudnext/Rarnan_Lapice.lua#L17>), `items:16647`, `wiki:Library_Book`) `erudnext-b28a38`
+- `[Script]` ~~Rarnan's greeting prints '$name' literally: that is Perl syntax in a Lua file.~~ **fixed** (cosmetic; [erudnext/Rarnan_Lapice.lua:3](<../../content/quests/erudnext/Rarnan_Lapice.lua#L3>)) `erudnext-7a7b1d`
+- `[Faction]` ~~The hand-in lowers High Council of Erudin (266) by 10 and raises Heretics (265) by 5. The wiki has it the other way round.~~ **fixed** (degrades; [erudnext/Rarnan_Lapice.lua:20](<../../content/quests/erudnext/Rarnan_Lapice.lua#L20>), [erudnext/Rarnan_Lapice.lua:22](<../../content/quests/erudnext/Rarnan_Lapice.lua#L22>), `wiki:Library_Book`) `erudnext-5f95f5`
+- `[Faction]` ~~The wiki says the hand-in can't be done at indifferent. The script gives the task at indifferent (<= 5) and takes the book at any faction.~~ **fixed** (degrades; [erudnext/Rarnan_Lapice.lua:5](<../../content/quests/erudnext/Rarnan_Lapice.lua#L5>), [erudnext/Rarnan_Lapice.lua:16](<../../content/quests/erudnext/Rarnan_Lapice.lua#L16>), `wiki:Library_Book`) `erudnext-9ebefa`
+- `[Server C++ / Client]` ~~One of the four random rewards, Cracked Eye Stone 89036, has an id above 65535. The Trilogy client never sees it, so one in four players gets nothing usable.~~ **fixed** (degrades; [erudnext/Rarnan_Lapice.lua:17](<../../content/quests/erudnext/Rarnan_Lapice.lua#L17>), `items:89036`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `erudnext-f6468c`
+- `[Wiki Discrepancy]` ~~The wiki only lists Languid Pace as the reward. Fine Steel Morning Star 6351 and Aged Platinum Bloodstone Earring 16647 are extra; no other source gives the earring.~~ **fixed** (cosmetic; [erudnext/Rarnan_Lapice.lua:17](<../../content/quests/erudnext/Rarnan_Lapice.lua#L17>), `items:16647`, `wiki:Library_Book`) `erudnext-b28a38`
 
 **Steps to full completion**
 

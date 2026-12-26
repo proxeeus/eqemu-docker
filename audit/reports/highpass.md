@@ -147,7 +147,7 @@ Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.
 |---|---|---|
 | Blackburrow Stout Delivery | [qcat](qcat.md) | PARTIAL |
 | High Guard Battlestaff | [erudnext](erudnext.md) | MISSING |
-| Library Book | [erudnext](erudnext.md) | PARTIAL |
+| Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Messages For Neriak | [neriakc](neriakc.md) | MISSING |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
