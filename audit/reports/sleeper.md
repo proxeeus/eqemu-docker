@@ -95,5 +95,5 @@ Killing the four warders wakes Kerafyrm, who leaves the tomb and appears in Skys
 | Quest | Audited in | Status |
 |---|---|---|
 | Essence Lens Quest | [westwastes](westwastes.md) | WIKI_ONLY_UNVERIFIED |
-| Garath's Weapons to Trade | [eastwastes](eastwastes.md) | PARTIAL |
+| Garath's Weapons to Trade | [eastwastes](eastwastes.md) | COMPLETE |
 | Key to Sleeper's Tomb | [necropolis](necropolis.md) | PARTIAL |

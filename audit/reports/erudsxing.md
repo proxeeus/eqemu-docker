@@ -59,7 +59,7 @@ The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Barnacle Breastplate Quest | [erudnext](erudnext.md) | PARTIAL |
+| Barnacle Breastplate Quest | [erudnext](erudnext.md) | COMPLETE |
 | Blurred Map Quest | [qeynos](qeynos.md) | PARTIAL |
 | Holy Armor Buff Quest | [qeynos](qeynos.md) | BROKEN |
 | Holy Armor Scroll | [qeynos](qeynos.md) | BROKEN |
