@@ -8,14 +8,14 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 0 | 1 | 0 | 0 | 3 | 3 |
+| 7 | 1 | 0 | 0 | 0 | 3 | 3 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | How the Goblins Stole Frostmas | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: a side quest of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed. |
 | Scholar Darnath's Help | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: the main quest of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed. |
 | The Cracking of the Icestar | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: the overview page of P99's Christmas 2025 GM event, not a quest of its own. Nothing is needed here. |
-| Altunic Jartin (ecommons) | PARTIAL | HIGH | The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth errand) work from Merko's note to the Token of Generosity, but Altunic keeps any wrong item. |
+| Altunic Jartin (ecommons) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth errand) work from Merko's note to the Token of Generosity, but Altunic keeps any wrong item. |
 | Kayci Strahtin (ecommons) | REPO_ONLY_EXTRA | HIGH | Later era: the second step of the Reinforced Satchel of Abu-Kar upgrade from the Lost Dungeons camps. It can't run, because Kayci never spawns. Remove the chain. |
 | Loric Weaver (ecommons) | REPO_ONLY_EXTRA | HIGH | Later era: offers the task 'Clearing The Mines' to levels 35-56. The Trilogy client has no task window, so nothing happens. Remove the dialogue; he stays a merchant. |
 | Merra Clayfinger (ecommons) | REPO_ONLY_EXTRA | HIGH | Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client has no task window, so nothing happens. Remove the dialogue; she stays a merchant. |
@@ -82,9 +82,9 @@ P99-only: the overview page of P99's Christmas 2025 GM event, not a quest of its
 
 ### Altunic Jartin (ecommons)
 
-**Altunic Jartin (ecommons)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn
+**Altunic Jartin (ecommons)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn
 
-The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth errand) work from Merko's note to the Token of Generosity, but Altunic keeps any wrong item.
+(Repaired; at the audit PARTIAL:) The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth errand) work from Merko's note to the Token of Generosity, but Altunic keeps any wrong item.
 
 `repo:ecommons/Altunic_Jartin`
 
@@ -100,8 +100,8 @@ The note, Narl's head and Cloth Shirt steps of Zimel's Blades (the Test of Truth
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM has no return_items: Altunic keeps every item that isn't one of the three he wants, no-drop items too. (degrades; [ecommons/Altunic_Jartin.pl:17](<../../content/quests/ecommons/Altunic_Jartin.pl#L17>), [ecommons/Altunic_Jartin.pl:64](<../../content/quests/ecommons/Altunic_Jartin.pl#L64>)) `ecommons-ebea9c`
-- `[Wiki Discrepancy]` The wiki tells this errand inside the Zimel's Blades (SoulFire) page. The note and the head are optional there too: the shirt alone gives the token. (cosmetic; `wiki:Zimel's_Blades_(SoulFire)`, [ecommons/Altunic_Jartin.pl:49](<../../content/quests/ecommons/Altunic_Jartin.pl#L49>)) `ecommons-2a119a`
+- `[Script]` ~~EVENT_ITEM has no return_items: Altunic keeps every item that isn't one of the three he wants, no-drop items too.~~ **fixed** (degrades; [ecommons/Altunic_Jartin.pl:17](<../../content/quests/ecommons/Altunic_Jartin.pl#L17>), [ecommons/Altunic_Jartin.pl:64](<../../content/quests/ecommons/Altunic_Jartin.pl#L64>)) `ecommons-ebea9c`
+- `[Wiki Discrepancy]` The wiki tells this errand inside the Zimel's Blades (SoulFire) page. The note and the head are optional there too: the shirt alone gives the token. **kept as it is**: The script already matches the wiki: the shirt alone gives the token, and the note and Narl's head are optional steps before it (decided 2026-12-26) (cosmetic; `wiki:Zimel's_Blades_(SoulFire)`, [ecommons/Altunic_Jartin.pl:49](<../../content/quests/ecommons/Altunic_Jartin.pl#L49>)) `ecommons-2a119a`
 
 **Steps to full completion**
 

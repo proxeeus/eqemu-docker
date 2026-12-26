@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Velious. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 1 | 1 | 0 | 0 | 2 | 1 |
+| 5 | 2 | 0 | 0 | 0 | 2 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Coldain Ring Quests | COMPLETE | MED | (Repaired; at the audit PARTIAL:) All ten rings can be earned, but the Dain destroys the Dirk needed for ring 10 if you show it to him below ally, the final Protection of the Dain is missing, and several NPCs eat items or don't reset. |
-| Garath's Weapons to Trade | PARTIAL | HIGH | All four weapon swaps work one at a time, but Garath offers to take one of each hammer together and then keeps one for nothing. |
+| Garath's Weapons to Trade | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All four weapon swaps work one at a time, but Garath offers to take one of each hammer together and then keeps one for nothing. |
 | Old Dreams | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: part of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed. |
 | The Icestar Remembers | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: part of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed. |
 | Nelef the Trader (eastwastes) | REPO_ONLY_EXTRA | MED | Works: Nelef gives a Sleeper's Key for any Essence item or a Prismatic Dragon Scale. It belongs to Melalafen's Essence quest, which the wiki dates to late 2001, after this client. |
@@ -145,9 +145,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Velious. [Index
 
 ### Garath's Weapons to Trade
 
-**Garath's Weapons to Trade** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:sleeper
+**Garath's Weapons to Trade** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:sleeper
 
-All four weapon swaps work one at a time, but Garath offers to take one of each hammer together and then keeps one for nothing.
+(Repaired; at the audit PARTIAL:) All four weapon swaps work one at a time, but Garath offers to take one of each hammer together and then keeps one for nothing.
 
 `wiki:Garath's_Weapons_to_Trade`
 
@@ -162,8 +162,8 @@ All four weapon swaps work one at a time, but Garath offers to take one of each 
 
 **Missing / broken**
 
-- `[Script]` Garath says 'I'd take one of each and give you both these hand wraps'. Handing in both hammers, or a hammer and a sword, swaps only the first match of the elsif chain; the second weapon is lost. (degrades; [eastwastes/Garath_the_Trader.pl:9](<../../content/quests/eastwastes/Garath_the_Trader.pl#L9>), [eastwastes/Garath_the_Trader.pl:24](<../../content/quests/eastwastes/Garath_the_Trader.pl#L24>), `wiki:Garath's_Weapons_to_Trade`) `eastwastes-9b38ef`
-- `[Server C++ / Client]` The primal weapons proc Avatar (spell 2434). The client's spells end at 2010, so it doesn't show the cast. (cosmetic; `items:27320`, `items:5835`) `eastwastes-0c44bb`
+- `[Script]` ~~Garath says 'I'd take one of each and give you both these hand wraps'. Handing in both hammers, or a hammer and a sword, swaps only the first match of the elsif chain; the second weapon is lost.~~ **fixed** (degrades; [eastwastes/Garath_the_Trader.pl:9](<../../content/quests/eastwastes/Garath_the_Trader.pl#L9>), [eastwastes/Garath_the_Trader.pl:24](<../../content/quests/eastwastes/Garath_the_Trader.pl#L24>), `wiki:Garath's_Weapons_to_Trade`) `eastwastes-9b38ef`
+- `[Server C++ / Client]` ~~The primal weapons proc Avatar (spell 2434). The client's spells end at 2010, so it doesn't show the cast.~~ **fixed** (cosmetic; `items:27320`, `items:5835`) `eastwastes-0c44bb`
 
 **Steps to full completion**
 

@@ -8,11 +8,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 11 | 14 | 7 | 2 | 0 | 7 |
+| 41 | 13 | 12 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Barnacle Breastplate Quest | PARTIAL | HIGH | Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused. |
+| Barnacle Breastplate Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused. |
 | Become PvP (Erudin) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
 | Catfish Tail | COMPLETE | HIGH | Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ring. |
 | Cleanse the Ocean | PARTIAL | HIGH | The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin. |
@@ -31,7 +31,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Kobold Shaman Paws | PARTIAL | HIGH | Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
 | Library Book | PARTIAL | HIGH | The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
 | Monk Epic Quest | PARTIAL | HIGH | The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
-| Odus Pearls | PARTIAL | HIGH | The pearl collection works, but players of amiable faction are refused the text that leads to it. |
+| Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
 | Peacekeeper Staff Quest | BROKEN | HIGH | Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
 | Poacher's Head Quest (Erudin) | PARTIAL | HIGH | The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
 | Poacher Leader | COMPLETE | HIGH | Talym Shoontar's head can be found in several zones and Jras rewards it. |
@@ -58,9 +58,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Barnacle Breastplate Quest
 
-**Barnacle Breastplate Quest** | **PARTIAL** | **HIGH** | Classic
+**Barnacle Breastplate Quest** | **COMPLETE** | **HIGH** | Classic
 
-Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused.
+(Repaired; at the audit PARTIAL:) Can be finished with one young shark that spawns every 10 minutes, but the diseased shark is missing, its skin doesn't combine, and amiable players are refused.
 
 `wiki:Barnacle_Breastplate_Quest`
 
@@ -76,9 +76,9 @@ Can be finished with one young shark that spawns every 10 minutes, but the disea
 
 **Missing / broken**
 
-- `[NPC/Spawn]` The diseased shark doesn't exist. A single young shark stands at her spot, so the three remains take about two hours of 10-minute respawns, where killing her should release up to eight young. (degrades; `npc_types:24110`, `spawn2:25680`, `spawnentry:129103/24110`, `wiki:A_diseased_shark`) `erudnext-f360b5`
-- `[Items/Obtainability]` The recipe takes the ordinary, stackable Shark Skin 13075. The quest's own lore Shark Skin 13875, which also drops from the young shark, doesn't combine. (degrades; `tradeskill_recipe_entries:124041`, `items:13875`, `lootdrop_entries:10580/13875`, `wiki:Heretic_Shark_Skin`) `erudnext-c250f5`
-- `[Faction]` The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served. (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-b8cbd0`
+- `[NPC/Spawn]` ~~The diseased shark doesn't exist. A single young shark stands at her spot, so the three remains take about two hours of 10-minute respawns, where killing her should release up to eight young.~~ **fixed** (degrades; `npc_types:24110`, `spawn2:25680`, `spawnentry:129103/24110`, `wiki:A_diseased_shark`) `erudnext-f360b5`
+- `[Items/Obtainability]` ~~The recipe takes the ordinary, stackable Shark Skin 13075. The quest's own lore Shark Skin 13875, which also drops from the young shark, doesn't combine.~~ **fixed** (degrades; `tradeskill_recipe_entries:124041`, `items:13875`, `lootdrop_entries:10580/13875`, `wiki:Heretic_Shark_Skin`) `erudnext-c250f5`
+- `[Faction]` ~~The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.~~ **fixed** (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-b8cbd0`
 
 **Steps to full completion**
 
@@ -753,9 +753,9 @@ The Celestial Fists can be earned from start to finish, but four NPCs keep wrong
 
 ### Odus Pearls
 
-**Odus Pearls** | **PARTIAL** | **HIGH** | Classic
+**Odus Pearls** | **COMPLETE** | **HIGH** | Classic
 
-The pearl collection works, but players of amiable faction are refused the text that leads to it.
+(Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it.
 
 `wiki:Odus_Pearls`
 
@@ -771,7 +771,7 @@ The pearl collection works, but players of amiable faction are refused the text 
 **Missing / broken**
 
 - `[Items/Obtainability]` The wiki's fourth pearl at +955, -620 is missing. The other three respawn, so four can still be gathered. (cosmetic; `ground_spawns:88`, `ground_spawns:89`, `ground_spawns:90`, `wiki:Odus_Pearls`) `erudnext-82b871`
-- `[Faction]` The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served. (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-7707d2`
+- `[Faction]` ~~The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.~~ **fixed** (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-7707d2`
 - `[Wiki Discrepancy]` The wiki pays 14 silver as well and also lists a Small Bag, Tattered Skullcap and Worn Great Staff. The script gives only a Patchwork item. (cosmetic; [erudnext/Weligon_Steelherder.lua:56](<../../content/quests/erudnext/Weligon_Steelherder.lua#L56>), `wiki:Odus_Pearls`) `erudnext-82133c`
 
 **Steps to full completion**
@@ -1120,7 +1120,7 @@ Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head do
 
 - `[Script]` The bracketed text [harpoon is no more] doesn't trigger its own reply. The script looks for 'harpoon no more'. (cosmetic; [erudnext/Weligon_Steelherder.lua:38](<../../content/quests/erudnext/Weligon_Steelherder.lua#L38>), [erudnext/Weligon_Steelherder.lua:63](<../../content/quests/erudnext/Weligon_Steelherder.lua#L63>)) `erudnext-3d4943`
 - `[Items/Obtainability]` The Dwarf Decapitated Head 13839 has no source: Trantor Everhot, who should always drop it, has no loot table. (blocks; `npc_types:67033`, `items:13839`, [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), `wiki:Trantor_Everhot`) `erudnext-3bd314`
-- `[Faction]` The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served. (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-bfbe09`
+- `[Faction]` ~~The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.~~ **fixed** (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-bfbe09`
 - `[Faction]` Killing Trantor lowers only Merchants of Kaladim. The wiki also lowers Storm Guard, Kazon Stormhammer and Miners Guild 249 and raises Craknek Warriors. (cosmetic; `npc_types:67033`, `npc_faction:20078`, `wiki:The_Bridge`) `erudnext-f156b8`
 
 **Steps to full completion**
