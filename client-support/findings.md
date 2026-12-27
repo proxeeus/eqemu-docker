@@ -16,7 +16,7 @@ Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written
 | # | What | Client evidence | Server code | How sure |
 |---|---|---|---|---|
 | 1 | Making someone group leader removes them from the client's group window | Group update `0x2640` action 1 removes a name (`0x4a3050` -> `0x4a2f7c`). There is no "new leader" action; 0 add, 3 replace, 4 load all, 5 full | Sends 1 as "new leader" (`zone/trilogy_client.cpp` ~7595) | Checked. **Fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)** |
-| 2 | Incoming `0x3e20` goes to the group-invite handler, but it is the player-to-player item gift ("You received a %s from %s", sent from `0x4cf46a`); the invite is `0x4020` | dispatcher case `0x203e`; invite `0x4caf5e` / `0x4cb248` | `zone/trilogy_zone.cpp` ~967 | Two agents |
+| 2 | Incoming `0x3e20` went to the group-invite handler, but it is an item gift ("You received a %s from %s", sent from `0x4cf46a`); the invite is `0x4020` | `0x4cf46a` runs only for spell effect 60 (`0x42131a`) or as the answer to a server packet. No spell has effect 60, in `spells_new` or in the client's `spdat.eff` | Route removed 2026-12-27. Nothing to build: players hand items over in the trade window | Checked |
 | 3 | Bind point written into a slot the client doesn't use | The array starts at PP 3832, not 3828: character creation fills all 15 floats from there (`0x47f019`), and gate, death and translocate use the first slot | Wrote every slot 4 bytes too early, so the client gated to the second bind. **Fix written 2026-12-27, not yet tried in game** | Checked |
 | 4 | Zone safe point has X and Y swapped | NewZone offset 344 is Y, 348 is X (`0x414e9b`, `/loc` `0x4a93b9`) | Wrote `safe_x` at 344. The DB is right as stored: in 84 of 99 zones the safe point is nearer a spawn that way round than swapped. The client goes there when it falls under the world (`0x415083`). **Fix written 2026-12-27, not yet tried in game** | Checked |
 | 5 | Hair colour corrupts deity on other players' spawns | Spawn byte 153 is the high byte of the int16 deity at 152 (`0x4a39e3`) | Wrote hair colour there. **Fixed in [Server#161](https://github.com/proxeeus/Server/pull/161)** | Read |
@@ -76,6 +76,29 @@ kind byte at 129. What didn't work was a bag with something in it:
 | Answers `{10000 + key, 0, 0}` for such a bag, not `{0, 0, 0}` | Now read as the same "item is on the cursor" |
 
 `0x2178` also refuses ids below 1000 or above 32767 ("Got a bogus item"); `0x2179` and `0x217a` don't check the id.
+
+## Disciplines
+
+Added 2026-12-27, all read in the client (*checked*). The server sends the number of the running discipline (`0x21f2`,
+the same number `/discipline` sends) and 0 when it ends. **Not yet tried in game.** The client uses it for:
+
+| Discipline | What the client does | Server |
+|---|---|---|
+| Resistant (30) | Adds 3 to each resist, 4 from level 35, 5 from 41, up to 10 at 50 (`0x41a7a0` and four like it) | Spell 4585 gives up to 20. **Differs, not changed** |
+| Puretone (29) | A bard needs no instrument (`0x423edb`); Denon's Desperate Dirge does 1.2 times the damage | Asked for the instrument anyway; now it doesn't |
+| Unholy Aura (26) | The next Harm Touch does 1.5 times the damage (`0x420505`) | Same: spell 4520, 50%, one use |
+
+## Bolt spells
+
+Added 2026-12-27, all read in the client (*checked*), **not yet tried in game**. The client has a real bolt: projectile
+type 9 with the spell id in the packet (`0x2045` -> `0x4ac67c`). The server sent an arrow with spell id 0.
+
+- **Trail:** the flight stage of the spell's record in `spells.eff` (`0x4ad1a4`). Record 0 (fire) for Lightning Bolt and
+  every fire bolt, 23 (ice) for Frost Bolt. Lightning Bolt with a fire trail is how the 2001 files have it.
+- **Model:** `PLAYER_1`, in all 121 zone files, with nothing to see. Without it the client draws `IT63` instead.
+- **Flight:** speed 1.5, the server's own default, from half the caster's height, homing like an arrow (`0x4ad574`).
+- **Gesture:** the client makes the caster's gesture (44) from this packet, so the server's own one is not sent as well.
+- **Not in the 2001 client:** Ball of Lava (3005) and Firebolt of Tallon (3318). They borrow Lava Bolt's look.
 
 ## Struct sizes that differ (mostly harmless)
 ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.
