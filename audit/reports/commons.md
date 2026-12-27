@@ -271,7 +271,7 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
-| Message Intercept | [freporte](freporte.md) | PARTIAL |
+| Message Intercept | [freporte](freporte.md) | COMPLETE |
 | Messages For Neriak | [neriakc](neriakc.md) | MISSING |
 | More Help for Innoruuk | [grobb](grobb.md) | PARTIAL |
 | Orc Belts | [misty](misty.md) | BROKEN |

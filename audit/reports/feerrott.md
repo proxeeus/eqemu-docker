@@ -42,7 +42,7 @@ Nothing of this quest exists except the bread: Innkeep Morpa has no script and t
 
 - `[Script]` Innkeep Morpa has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:47145`, `spawn2:9133`, `items:1838`, `wiki:The_Bread_Shipment_(Feerrott)`) `feerrott-25b2e8`
 - `[Script]` The other quest she offers, [muffins], is missing too: on the wiki she and Innkeep Gub take a Full Muffin Crate (1839) for 8 gold and faction. No script takes it. That quest is wiki:Muffin_Quests; here it only matters for her dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`, [feerrott/Innkeep_Gub.lua:1](<../../content/quests/feerrott/Innkeep_Gub.lua#L1>)) `feerrott-cfe356`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `feerrott-e589f8`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `feerrott-e589f8`
 
 **Steps to full completion**
 
@@ -267,7 +267,7 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 | Rallos Zek Symbol Quests | [oggok](oggok.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
-| The Bread Shipment (East Freeport) | [freporte](freporte.md) | MISSING |
+| The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
 | Urako's Big Mistake | [grobb](grobb.md) | BROKEN |
-| Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |
+| Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

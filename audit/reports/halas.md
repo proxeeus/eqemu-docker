@@ -708,7 +708,7 @@ Nothing of this quest exists except the bread: Hetie only greets, and the baker 
 
 - `[Script]` Hetie's script has only a greeting: no offer and no hand-in. The no-drop bread comes back without a reward. (blocks; [halas/Hetie_McDonald.lua:1](<../../content/quests/halas/Hetie_McDonald.lua#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Halas)`) `halas-35327a`
 - `[Script]` Her other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for her dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `halas-d1ccf2`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `halas-363bb0`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `halas-363bb0`
 
 **Steps to full completion**
 

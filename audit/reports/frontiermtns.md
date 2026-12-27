@@ -98,4 +98,4 @@ Quest for the later Nurga revamp; it can't be done because its items have no wor
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Regal Band of Bathezid Quest | [chardok](chardok.md) | WIKI_ONLY_UNVERIFIED |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |
-| Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |
+| Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

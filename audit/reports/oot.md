@@ -396,6 +396,6 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | Toko's Head | [akanon](akanon.md) | COMPLETE |
-| Tonics for Groflah | [freporte](freporte.md) | PARTIAL |
+| Tonics for Groflah | [freporte](freporte.md) | COMPLETE |
 | Tumpy Tonics | [kaladimb](kaladimb.md) | PARTIAL |
-| Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |
+| Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

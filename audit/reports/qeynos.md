@@ -1983,7 +1983,7 @@ Nothing of this quest exists except the bread: Karn and Voleen never ask for it,
 **Missing / broken**
 
 - `[Script]` Karn and Voleen don't offer the job and have no hand-in. The bread comes back without a reward. (blocks; [qeynos/Karn_Tassen.lua:6](<../../content/quests/qeynos/Karn_Tassen.lua#L6>), [qeynos/Karn_Tassen.lua:14](<../../content/quests/qeynos/Karn_Tassen.lua#L14>), [qeynos/Voleen_Tassen.lua:18](<../../content/quests/qeynos/Voleen_Tassen.lua#L18>), `items:1838`, `wiki:The_Bread_Shipment_(Qeynos)`) `qeynos-22b2f4`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qeynos-bd2bce`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qeynos-bd2bce`
 
 **Steps to full completion**
 
@@ -2844,7 +2844,7 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 |---|---|---|
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
-| Fabian's Strings | [freporte](freporte.md) | PARTIAL |
+| Fabian's Strings | [freporte](freporte.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |

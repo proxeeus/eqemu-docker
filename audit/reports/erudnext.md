@@ -1037,7 +1037,7 @@ Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, 
 **Missing / broken**
 
 - `[Script]` Beth never offers the job and doesn't take the bread. A bag given to her comes back, because it is no drop and she has no hand-in. (blocks; [erudnext/Beth_Breadmaker.lua:3](<../../content/quests/erudnext/Beth_Breadmaker.lua#L3>), `items:1838`, `wiki:The_Bread_Shipment_(Erudin)`) `erudnext-23d591`
-- `[NPC/Spawn]` Jarlen Meadowgreen is missing from South Karana, so the bag can only come from Runnyeye drops. The other Bread Shipment quests need him too. (degrades; `npc_types:14073`, `npc_types:14075`, `wiki:The_Bread_Shipment`) `erudnext-2e940b`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen is missing from South Karana, so the bag can only come from Runnyeye drops. The other Bread Shipment quests need him too.~~ **fixed** (degrades; `npc_types:14073`, `npc_types:14075`, `wiki:The_Bread_Shipment`) `erudnext-2e940b`
 
 **Steps to full completion**
 

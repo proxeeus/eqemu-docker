@@ -301,7 +301,7 @@ Nothing of this quest exists except the bread: Innkeep Danin has no script and t
 
 - `[Script]` Innkeep Danin has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:12102`, `spawn2:7996`, `items:1838`, `wiki:The_Bread_Shipment_(W_Karana_Danin)`) `qey2hh1-9fec2a`
 - `[Script]` His other offer, [muffin supply], is missing too. The Full Muffin Crate (1839) it needs can't be made here; that is wiki:Muffin_Quests. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `qey2hh1-8d9fcf`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qey2hh1-4815f0`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qey2hh1-4815f0`
 
 **Steps to full completion**
 
@@ -384,7 +384,7 @@ Nothing of this quest exists except the bread: Innkeep Rislarn only has a greeti
 
 - `[Script]` Innkeep Rislarn's script only answers a hail, and says that he is fully stocked and the plague is over. No quest text and no hand-in: the no-drop bread comes back without a reward. (blocks; [qey2hh1/Innkeep_Rislarn.lua:3](<../../content/quests/qey2hh1/Innkeep_Rislarn.lua#L3>), `items:1838`, `wiki:The_Bread_Shipment_(W_Karana_Rislarn)`) `qey2hh1-0fc512`
 - `[Script]` His other offer, [muffin supply], is missing too. The Full Muffin Crate (1839) it needs can't be made here; that is wiki:Muffin_Quests. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `qey2hh1-bb9460`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qey2hh1-0bb42f`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qey2hh1-0bb42f`
 
 **Steps to full completion**
 

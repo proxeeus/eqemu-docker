@@ -207,7 +207,7 @@ Nothing of this quest exists except the bread: Innkeep James has no script and t
 
 - `[Script]` Innkeep James has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:13074`, `spawn2:9848`, `items:1838`, `wiki:The_Bread_Shipment_(N_Karana)`) `northkarana-70e1c3`
 - `[Script]` His other offer, [muffin supply], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 8 gold and faction. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `northkarana-c7921e`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `northkarana-3af2c0`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `northkarana-3af2c0`
 
 **Steps to full completion**
 
@@ -365,7 +365,7 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 |---|---|---|
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Evil Research | [sro](sro.md) | PARTIAL |
-| Fabian's Strings | [freporte](freporte.md) | PARTIAL |
+| Fabian's Strings | [freporte](freporte.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
