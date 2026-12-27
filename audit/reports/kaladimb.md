@@ -906,7 +906,7 @@ Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments wor
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
-| Skeleton Killing | [erudnext](erudnext.md) | PARTIAL |
+| Skeleton Killing | [erudnext](erudnext.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | BROKEN |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |

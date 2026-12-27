@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 21 | 4 | 7 | 2 | 0 | 7 |
+| 41 | 22 | 3 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Poacher's Head Quest (Erudin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
 | Poacher Leader | COMPLETE | HIGH | Talym Shoontar's head can be found in several zones and Jras rewards it. |
 | Quellious Symbol Quests | BROKEN | HIGH | None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work. |
-| Skeleton Killing | PARTIAL | HIGH | The box, the combine and the hand-in all work, but the faction requirement is missing. |
+| Skeleton Killing | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The box, the combine and the hand-in all work, but the faction requirement is missing. |
 | The Bread Shipment (Erudin) | MISSING | HIGH | Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist. |
 | The Bridge | BROKEN | HIGH | Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game. |
 | The Geologist's Purloined Tools | BROKEN | HIGH | Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned. |
@@ -818,7 +818,7 @@ Every step works up to the last combine: the Peacekeeper Staff has no recipe, so
 **Missing / broken**
 
 - `[Script]` Emil keeps every wrong item, and all the shards if more than one is given: EVENT_ITEM never returns items. (degrades; [tox/Emil_Parsini.pl:9](<../../content/quests/tox/Emil_Parsini.pl#L9>), [tox/Emil_Parsini.pl:27](<../../content/quests/tox/Emil_Parsini.pl#L27>), [tox/Emil_Parsini.pl:43](<../../content/quests/tox/Emil_Parsini.pl#L43>)) `erudnext-cff912`
-- `[Script]` Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file. (cosmetic; [erudnext/Lumi_Stergnon.lua:5](<../../content/quests/erudnext/Lumi_Stergnon.lua#L5>)) `erudnext-8c2966`
+- `[Script]` ~~Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file.~~ **fixed** (cosmetic; [erudnext/Lumi_Stergnon.lua:5](<../../content/quests/erudnext/Lumi_Stergnon.lua#L5>)) `erudnext-8c2966`
 - `[Items/Obtainability]` Peacekeeper Staff 13816 can't be made: there is no recipe for Treant Resin and a Pearl of Odus in container 17917, and it has no other source. (blocks; `items:13816`, `items:17917`, `items:13822`, `wiki:Peacekeeper_Staff_Quest`) `erudnext-2510c6`
 - `[Faction]` Rodgar raises Circle of Unseen Hands (223) by 10. The wiki and the script's own comment say it should drop. (degrades; [qeynos2/Rodgar_the_Tall.lua:19](<../../content/quests/qeynos2/Rodgar_the_Tall.lua#L19>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-64a308`
 - `[Faction]` The wiki requires amiable for the staff errand; Lumi gives the letter to anyone. (degrades; [erudnext/Lumi_Stergnon.lua:8](<../../content/quests/erudnext/Lumi_Stergnon.lua#L8>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-09b071`
@@ -983,9 +983,9 @@ None of the three symbols can be obtained: the Small Embroidered Sack has no rec
 
 ### Skeleton Killing
 
-**Skeleton Killing** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Skeleton Killing** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-The box, the combine and the hand-in all work, but the faction requirement is missing.
+(Repaired; at the audit PARTIAL:) The box, the combine and the hand-in all work, but the faction requirement is missing.
 
 `wiki:Skeleton_Killing`
 
@@ -999,9 +999,9 @@ The box, the combine and the hand-in all work, but the faction requirement is mi
 
 **Missing / broken**
 
-- `[Script]` Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file. (cosmetic; [erudnext/Lumi_Stergnon.lua:5](<../../content/quests/erudnext/Lumi_Stergnon.lua#L5>)) `erudnext-feecd6`
-- `[Faction]` The wiki requires better than indifferent; the script gives the box and takes the bones at any faction. (degrades; [erudnext/Lumi_Stergnon.lua:11](<../../content/quests/erudnext/Lumi_Stergnon.lua#L11>), [erudnext/Lumi_Stergnon.lua:29](<../../content/quests/erudnext/Lumi_Stergnon.lua#L29>), `wiki:Skeleton_Killing`) `erudnext-6ce396`
-- `[Wiki Discrepancy]` The kaladimb script in the dossier is another bone chip quest and has no part in this one. (cosmetic; [kaladimb/Gunlok_Jure.pl:19](<../../content/quests/kaladimb/Gunlok_Jure.pl#L19>)) `erudnext-1b64f1`
+- `[Script]` ~~Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file.~~ **fixed** (cosmetic; [erudnext/Lumi_Stergnon.lua:5](<../../content/quests/erudnext/Lumi_Stergnon.lua#L5>)) `erudnext-feecd6`
+- `[Faction]` ~~The wiki requires better than indifferent; the script gives the box and takes the bones at any faction.~~ **fixed** (degrades; [erudnext/Lumi_Stergnon.lua:11](<../../content/quests/erudnext/Lumi_Stergnon.lua#L11>), [erudnext/Lumi_Stergnon.lua:29](<../../content/quests/erudnext/Lumi_Stergnon.lua#L29>), `wiki:Skeleton_Killing`) `erudnext-6ce396`
+- `[Wiki Discrepancy]` The kaladimb script in the dossier is another bone chip quest and has no part in this one. **kept as it is**: Separate quest, nothing to fix: Gunlok Jure's bone chips are for the Clerics of Underfoot (cosmetic; [kaladimb/Gunlok_Jure.pl:19](<../../content/quests/kaladimb/Gunlok_Jure.pl#L19>)) `erudnext-1b64f1`
 
 **Steps to full completion**
 

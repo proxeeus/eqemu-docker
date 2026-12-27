@@ -289,7 +289,7 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Rungupp (Quest) | [erudnint](erudnint.md) | PARTIAL |
 | Second Test of Kejaar | [kerraridge](kerraridge.md) | MISSING |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
-| Skeleton Killing | [erudnext](erudnext.md) | PARTIAL |
+| Skeleton Killing | [erudnext](erudnext.md) | COMPLETE |
 | The Fisherman | [paineel](paineel.md) | PARTIAL |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
 | Wizard's First Assignment | [erudnint](erudnint.md) | COMPLETE |
