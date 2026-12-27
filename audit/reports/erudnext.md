@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 22 | 3 | 7 | 2 | 0 | 7 |
+| 41 | 23 | 2 | 7 | 2 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | The Bridge | BROKEN | HIGH | Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game. |
 | The Geologist's Purloined Tools | BROKEN | HIGH | Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned. |
 | The Lorekeeper's Scrolls | BROKEN | HIGH | Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants. |
-| Vasty Deep Water | PARTIAL | HIGH | All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label. |
+| Vasty Deep Water | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label. |
 | Zombie Flesh Quest | PARTIAL | HIGH | The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing. |
 | Jordin Sretin (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: a step of The Light's Glory, a Legacy of Ykesha quest. He sends the player to Nifta, who has no script. Remove it. |
 | Senina Jolik (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: start and end of The Light's Glory, a Legacy of Ykesha quest. It can't be finished, because the Crate of Supplies drops only in the Gulf of Gunthak. Remove it. |
@@ -1274,9 +1274,9 @@ Can't be finished: only one of the seven scrolls drops, and no recipe makes the 
 
 ### Vasty Deep Water
 
-**Vasty Deep Water** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:erudnint
+**Vasty Deep Water** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:erudnint
 
-All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label.
+(Repaired; at the audit PARTIAL:) All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label.
 
 `wiki:Vasty_Deep_Water`
 
@@ -1292,11 +1292,11 @@ All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, w
 
 **Missing / broken**
 
-- `[Script]` The Nolusia of Erudin Palace (npc 23000) has no script. Tol sends the player to the palace, and on the wiki she says there that she answers questions at the Vasty Inn. Here she is silent, and she keeps the label 13123 or the tonic 13122, since both can be dropped. (degrades; [erudnext/Tol_Nicelot.lua:7](<../../content/quests/erudnext/Tol_Nicelot.lua#L7>), `npc_types:23000`, `spawn2:6247`, `items:13123`, [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `erudnext-ea3234`
-- `[Script]` Geoard explains the tonic only if the player says 'about a Erud's Tonic'. (cosmetic; [erudnext/Geoard_BlueHawk.lua:4](<../../content/quests/erudnext/Geoard_BlueHawk.lua#L4>)) `erudnext-daec1b`
-- `[Script]` Moodoro never moans for tonic after Flynn's joke: his signal handler tests e.wp, which a signal doesn't have. (cosmetic; [qeynos2/Moodoro_Finharn.lua:25](<../../content/quests/qeynos2/Moodoro_Finharn.lua#L25>)) `erudnext-b29fa8`
-- `[Wiki Discrepancy]` On the wiki Nolusia is in the palace by day and at the inn by night, with a different greeting. Here both stand there all day, and the one at the inn uses the palace greeting. (cosmetic; [erudnext/Nolusia_Finharn.lua:3](<../../content/quests/erudnext/Nolusia_Finharn.lua#L3>), `spawn2:6319`, `spawn2:6247`, `wiki:Vasty_Deep_Water`) `erudnext-0047fc`
-- `[Wiki Discrepancy]` The label also pays 11 copper on the wiki; here there is no coin. (cosmetic; [erudnext/Nolusia_Finharn.lua:41](<../../content/quests/erudnext/Nolusia_Finharn.lua#L41>), `wiki:Vasty_Deep_Water`) `erudnext-6a693e`
+- `[Script]` ~~The Nolusia of Erudin Palace (npc 23000) has no script. Tol sends the player to the palace, and on the wiki she says there that she answers questions at the Vasty Inn. Here she is silent, and she keeps the label 13123 or the tonic 13122, since both can be dropped.~~ **fixed** (degrades; [erudnext/Tol_Nicelot.lua:7](<../../content/quests/erudnext/Tol_Nicelot.lua#L7>), `npc_types:23000`, `spawn2:6247`, `items:13123`, [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `erudnext-ea3234`
+- `[Script]` ~~Geoard explains the tonic only if the player says 'about a Erud's Tonic'.~~ **fixed** (cosmetic; [erudnext/Geoard_BlueHawk.lua:4](<../../content/quests/erudnext/Geoard_BlueHawk.lua#L4>)) `erudnext-daec1b`
+- `[Script]` ~~Moodoro never moans for tonic after Flynn's joke: his signal handler tests e.wp, which a signal doesn't have.~~ **fixed** (cosmetic; [qeynos2/Moodoro_Finharn.lua:25](<../../content/quests/qeynos2/Moodoro_Finharn.lua#L25>)) `erudnext-b29fa8`
+- `[Wiki Discrepancy]` ~~On the wiki Nolusia is in the palace by day and at the inn by night, with a different greeting. Here both stand there all day, and the one at the inn uses the palace greeting.~~ **fixed** (cosmetic; [erudnext/Nolusia_Finharn.lua:3](<../../content/quests/erudnext/Nolusia_Finharn.lua#L3>), `spawn2:6319`, `spawn2:6247`, `wiki:Vasty_Deep_Water`) `erudnext-0047fc`
+- `[Wiki Discrepancy]` ~~The label also pays 11 copper on the wiki; here there is no coin.~~ **fixed** (cosmetic; [erudnext/Nolusia_Finharn.lua:41](<../../content/quests/erudnext/Nolusia_Finharn.lua#L41>), `wiki:Vasty_Deep_Water`) `erudnext-6a693e`
 
 **Steps to full completion**
 

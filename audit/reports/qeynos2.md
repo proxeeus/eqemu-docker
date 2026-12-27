@@ -1895,4 +1895,4 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | Tribunal Initiate | [halas](halas.md) | PARTIAL |
 | Unsar's Glory | [qeynos](qeynos.md) | COMPLETE |
 | Unser's Call | [qeynos](qeynos.md) | COMPLETE |
-| Vasty Deep Water | [erudnext](erudnext.md) | PARTIAL |
+| Vasty Deep Water | [erudnext](erudnext.md) | COMPLETE |
