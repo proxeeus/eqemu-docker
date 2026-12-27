@@ -17,15 +17,15 @@ Addresses are in `eqgame.exe` unless marked `eqmain`. Server opcodes are written
 |---|---|---|---|---|
 | 1 | Making someone group leader removes them from the client's group window | Group update `0x2640` action 1 removes a name (`0x4a3050` -> `0x4a2f7c`). There is no "new leader" action; 0 add, 3 replace, 4 load all, 5 full | Sends 1 as "new leader" (`zone/trilogy_client.cpp` ~7595) | Checked. **Fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)** |
 | 2 | Incoming `0x3e20` goes to the group-invite handler, but it is the player-to-player item gift ("You received a %s from %s", sent from `0x4cf46a`); the invite is `0x4020` | dispatcher case `0x203e`; invite `0x4caf5e` / `0x4cb248` | `zone/trilogy_zone.cpp` ~967 | Two agents |
-| 3 | Bind point written into a slot the client doesn't use | PP 3828 is `[coord][slot]`, the client reads slot 1 | Writes the bind into slot 0 (`trilogy_zone.cpp` ~6950) | Read |
-| 4 | Zone safe point may have X and Y swapped | NewZone offset 344 is Y, 348 is X (`0x414e9b`, `/loc` `0x4a93b9`) | Writes `safe_x` at 344 (~7312). DB not checked: it may store them swapped already | Read |
-| 5 | Hair colour corrupts deity on other players' spawns | Spawn byte 153 is the high byte of the int16 deity at 152 (`0x4a39e3`) | Writes hair colour there (`trilogy_zone.cpp` ~14484, 3 repeats) | Read |
-| 6 | Character select can only pick slots 0-7 | `0x4310f2`, `0x4c22ba`; last selection clamped below 8 | A 9th/10th character can be listed but not chosen | Read |
-| 7 | A refused character delete leaves character select locked | `0x4d2f41` sets the lock `0x6b6490`; only a new character list (`0x4923c8`) or zone-unavailable clears it | Rejection paths only ACK | Read |
-| 8 | Guild MOTD never shown as a MOTD | Inbound MOTD is `0x0422` (prints +0x24, colour 15); `0x0322` is client-to-server only (`0x4a54c8`) | Never sends `0x0422`; uses guild chat | Read |
-| 9 | Tradeskill station window doesn't close when you walk away | `0x40c30a` closes on distance using the object id the server sent; `0x4176a0` echoes it on close | Sends object id 0 (`trilogy_client.cpp` ~1379) | Read |
-| 10 | 30th corpse item lands in the wrong place | The `0x5220` handler treats wire slot >= 30 as bag content | Hands out slots 1..30 (`kLootWireSlots`) | Read |
-| 11 | "Destroy one charge" deletes the whole item | `0x2c21` with to_slot -1 frees the item and never reads the count (`0x492102`) | Maps a one-charge decrement onto it (~1488) | Read |
+| 3 | Bind point written into a slot the client doesn't use | The array starts at PP 3832, not 3828: character creation fills all 15 floats from there (`0x47f019`), and gate, death and translocate use the first slot | Wrote every slot 4 bytes too early, so the client gated to the second bind. **Fix written 2026-12-27, not yet tried in game** | Checked |
+| 4 | Zone safe point has X and Y swapped | NewZone offset 344 is Y, 348 is X (`0x414e9b`, `/loc` `0x4a93b9`) | Wrote `safe_x` at 344. The DB is right as stored: in 84 of 99 zones the safe point is nearer a spawn that way round than swapped. The client goes there when it falls under the world (`0x415083`). **Fix written 2026-12-27, not yet tried in game** | Checked |
+| 5 | Hair colour corrupts deity on other players' spawns | Spawn byte 153 is the high byte of the int16 deity at 152 (`0x4a39e3`) | Wrote hair colour there. **Fixed in [Server#161](https://github.com/proxeeus/Server/pull/161)** | Read |
+| 6 | Character select can only pick slots 0-7 | `0x4310f2`, `0x4c22ba`; last selection clamped below 8 | Lists up to 10. The down arrow reaches the 9th and 10th, the buttons don't. Left as is: it is the client's limit, and an account can't create past it | Checked |
+| 7 | A refused character delete leaves character select locked | `0x4d2f41` sets the lock `0x6b6490`; only a new character list (`0x4923c8`) or zone-unavailable clears it | A refused delete only got an ACK; now the list is sent again. **Fix written 2026-12-27, not yet tried in game** | Checked |
+| 8 | Guild MOTD never shown as a MOTD | Inbound MOTD is `0x0422` (prints +0x24, colour 15); `0x0322` is client-to-server only (`0x4a54c8`) | Never sends `0x0422`; uses guild chat. Left as is: the packet does nothing but print the text | Checked |
+| 9 | Tradeskill station window doesn't close when you walk away | `0x40c30a` closes on distance using the object id the server sent; `0x4176a0` echoes it on close | Sent object id 0. It closes past 20 units, the same distance you can click from (`0x4cba05`). **Fix written 2026-12-27, not yet tried in game** | Checked |
+| 10 | 30th corpse item lands in the wrong place | The `0x5220` handler treats wire slot >= 30 as bag content | Handed out 1..30, now 0..29 (`zone/trilogy_loot.h`, test in `tests/trilogy_loot_test.h`). **Fix written 2026-12-27, not yet tried in game** | Checked |
+| 11 | "Destroy one charge" deletes the whole item | `0x2c21` with to_slot -1 frees the item and never reads the count (`0x492102`) | Mapped a one-charge decrement onto it. **Fixed in [Server#126](https://github.com/proxeeus/Server/pull/126)** | Read |
 | 12 | Bags and books in a player trade arrive as plain items | `0xdf20` kind byte: 0 item, 1 container, 2 book | Always sends 0 | Checked. **Fixed for the trade window** in Server#141; not yet tried in game |
 | 13 | Possible duplicate self-entity at zone-in | Client takes its own entity id from ServerZoneEntry +132 | Leaves it 0 | Read |
 | 14 | GM full rez not applied | Resurrect: value >= 100 is a full restore | Sends 0 | Read |
@@ -60,6 +60,22 @@ tried in game:** merges, swaps, two purchases in a row, a cancelled trade, a tra
 | Thrown weapons split straight from range to ammo, `{11, 21, n}` (`0x4b3a16`) | Moved the whole stack |
 | An item in the trade window frees its old slot, and can be stacked, swapped or taken back (`0x457cd6`) | Left the row in the old slot; a second item in a trade slot replaced the first in the record |
 | Any change to an offer clears both accept flags | Kept the earlier Give, and didn't show the partner what was taken back |
+
+## A full bag on the cursor
+
+Added 2026-12-27, all read in the client (*checked*). The server side is written, with a test against a model of the
+client in `tests/trilogy_cursor_test.h`. **Not yet tried in game.**
+
+An empty bag or a book sent as a plain item (`0x2178`) mostly worked: the client copies the same bytes and goes by the
+kind byte at 129. What didn't work was a bag with something in it:
+
+| What the client does (`0x4dd0c2`) | What the server did |
+|---|---|
+| Keeps a new item on a list until its next tick, then puts it on the cursor | Sent the contents right after the bag, for slots 330-339. With no bag on the cursor yet, `0x496213` refuses them |
+| Empties a bag as it puts it on the cursor, then fills it from the same list: the bag has slot 10000 + key, each content 30000 + index * 100 + key | Sent the bag with slot 0, so nothing on the list could match. Now the contents go first, then the bag |
+| Answers `{10000 + key, 0, 0}` for such a bag, not `{0, 0, 0}` | Now read as the same "item is on the cursor" |
+
+`0x2178` also refuses ids below 1000 or above 32767 ("Got a bogus item"); `0x2179` and `0x217a` don't check the id.
 
 ## Struct sizes that differ (mostly harmless)
 ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.
