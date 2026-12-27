@@ -60,7 +60,7 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 
 | Feature | Status | Gaps (client opcode) |
 |---|---|---|
-| Login, server select | Works | Session id only parses when exactly 9 characters long. Server list fields `showusercount`, `kunark` and `velious` are never read by the client (findings 18-19). The long-name world login variant `0x20fd` is not handled. |
+| Login, server select | Works | The session id packet is read correctly for any account number: *written 2026-12-27, not yet tried in game* (finding 18). Server list fields `showusercount`, `kunark` and `velious` are never read by the client (finding 19). The long-name world login variant `0x20fd` is not handled. |
 | Character select | Works | Eight buttons, the client's own limit (finding 6). A refused delete leaving the screen locked: *fix written 2026-12-27, not yet tried in game* (finding 7). |
 | Zone-in, session | Works | Ferries cross zones through scripts that teleport the passengers; the client's own way (`0x20a2`, `0x400e`), which keeps your place on deck, is not used (see [boats-plan.md](../boats-plan.md)). The client's own despawn notice `0x202b` is unhandled. |
 | Movement | Works | A player who falls under the world is put back on the zone's safe point by the client itself; the server only logs the report (`0x2024`). That safe point had X and Y swapped: *fix written 2026-12-27, not yet tried in game* (finding 4). |
@@ -83,7 +83,7 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 | Weather, sky | Works | `#set zone sky` changes the sky at once (`0x21e2`): *written 2026-12-27, not yet tried in game*. The client has no `/rain` or `/snow` command, so `0x218a` is never sent; a GM uses `#set weather`. Its snow showed as rain, and clearing it left the snow on: *written 2026-12-27, not yet tried in game*. |
 | Petitions | Complete | Soulmarks (`0x21d0`-`0x21d2`), a GM's praises and warnings about a player: *written 2026-12-27, not yet tried in game*. |
 | GM tools | Works | Handled: /goto, /summon, /zone, /find, /kill, /kick, /becomenpc, /name, /emotezone, /delcorpse, /toggletell, /hideme, corpse search. The victim's own message for kill and kick, and /kill on a player in another zone: *written 2026-12-27, not yet tried in game*. `#set mute`, `#set no_attack`, `#snoop`, and `#show skills` through the client's own list: *written 2026-12-27, not yet tried in game*. Freeze, set level, inventory view and the result lines are covered by `#` commands; the client's own level dialog can never open. Name approval isn't needed. See "GM tools" in findings.md. |
-| Network layer | Works | Fragmentation threshold is off by two bytes; the `0x08` ack flag is not skipped (findings 16-17). |
+| Network layer | Works | Packets are cut at the same size as the client's, and its second ack form (`0x08`) is skipped properly: *written 2026-12-27, not yet tried in game* (findings 16-17). |
 
 ## What would matter most to a player
 
