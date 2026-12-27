@@ -4,6 +4,7 @@
 #   ./eqctl build [args]      clone proxeeus/Server into ./server if it isn't there, check out any
 #                             missing submodules, then docker compose build [args]
 #   ./eqctl mode <name>       switch zone set (light trilogy ships kunark velious velious-noships full)
+#                             and restart the zones, or start the whole server if it's down
 #   ./eqctl backup [--stop]   dump the database to ./backups (--stop: stop the game first for a fully
 #                             consistent copy of the MyISAM tables, then start it again)
 #   ./eqctl publish-db [--dry-run|--yes]
@@ -59,8 +60,14 @@ case "${1:-}" in
       cat .env > "$tmp"; echo "EQ_MODE=$m" >> "$tmp"
     fi
     cat "$tmp" > .env && rm -f "$tmp"
-    echo "EQ_MODE=$m. Restarting the zones..."
-    docker compose up -d --force-recreate --no-deps zones
+    # The zones live in eq-net's network, so they can only be recreated alone while it runs.
+    if [ -n "$(docker compose ps -q --status running eq-net 2>/dev/null || true)" ]; then
+      echo "EQ_MODE=$m. Restarting the zones..."
+      docker compose up -d --force-recreate --no-deps zones
+    else
+      echo "EQ_MODE=$m. The server is down, starting all of it..."
+      docker compose up -d
+    fi
     ;;
 
   backup)
@@ -104,7 +111,7 @@ case "${1:-}" in
     ;;
 
   *)
-    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac
