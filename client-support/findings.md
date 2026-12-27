@@ -145,8 +145,28 @@ Added 2026-12-27, read in the client (*checked*). Written, not yet tried in game
 - **`#show inventory` and `#emptyinventory` (server fault):** they read the server's own copy of the bags, which goes stale
   as you move things. It is now read again first. A wipe also left the range and ammo items on screen.
 - **Bank deletes (server fault):** the client can only delete worn and carried slots (`0x492102`, `0x491dd7`). For a bank
-  slot it follows a pointer from an unrelated part of the profile and could crash. Those are no longer sent, so after a
-  wipe the bank shows its old items until the next zone.
+  slot it follows a pointer from an unrelated part of the profile and could crash. Those are no longer sent. A wipe
+  uses the client's own bank packet instead (`0x21b4`: every item with a given number; 0 for bags and for whatever was in
+  the bank at zone-in).
+- **Soulmarks:** praises and warnings a GM keeps about a player. `/praise <name> <PID> <text>`, `/warn <name> <PID> <text>`,
+  and `/inquire <name> <PID>` opens them in the guide screen, where a type set to NULL deletes one. The name is enough; the
+  PID can be anything. They belong to the account, 12 at most, and are kept in a data bucket. GM status as for petitions.
+
+## Guild wars
+
+Added 2026-12-27, read in the client (*checked*). Written, not yet tried in game.
+
+- **How it goes:** a guild leader types `/guildwar <name> <days>` or targets the other leader. A box opens on the other
+  side for ten seconds. On Yes both guilds are at war for that many days, 14 at most, and it ends by itself. `/guildpeace`
+  works the same way and ends it early. Both leaders have to be in the same zone.
+- **The rule for fighting:** for a weapon swing, `0x4b2561` allows any two players who are both in a guild, and leaves it to
+  the server to refuse. For a harmful spell it still wants PvP on both sides, or a duel. So a war is fought with weapons and
+  pets only, and the server refuses spells too, or the two sides would disagree about what landed.
+- **No war list:** the client keeps none. Typing `/guildwar` with no name and no target lists your guild's wars, which is
+  our own addition.
+- **Bots** never attack players, war or not.
+- **Kept in:** a data bucket per war, `guild_war_<id>_<id>`, that expires by itself. Every zone hears of a change.
+- **Guild 512 and up** can't ask: the box looks the guild's name up in a table of 512 without checking.
 
 ## Struct sizes that differ (mostly harmless)
 ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.
