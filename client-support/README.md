@@ -27,12 +27,12 @@ was tried in game.
 |---|---|
 | Opcodes in the client (handled by its dispatcher `0x496743`, or sent through `0x4e1c45`) | 325 |
 | Opcodes the client **sends** | 197 |
-| ... handled by the server | 152 (77%; was 150 on 2026-12-19) |
+| ... handled by the server | 151 (77%; was 150 on 2026-12-19) |
 | ... deliberately ignored (acked or logged) | 10 |
-| ... not handled (fall to the UNHANDLED logger) | 35 |
+| ... not handled (fall to the UNHANDLED logger) | 36 |
 | Opcodes the client **can receive** | 225 |
-| ... sent by the server | 134 (60%; was 124 on 2026-12-19) |
-| ... never sent | 91 |
+| ... sent by the server | 135 (60%; was 124 on 2026-12-19) |
+| ... never sent | 90 |
 
 The raw percentages undersell it. Of the 138 gaps on 2026-12-19 (37 unhandled + 101 never sent):
 
@@ -50,7 +50,7 @@ tradeskills, groups, petitions, duels and corpses all have handlers on both side
 
 - **A handful of skill and trade replies.**
 - **Guild wars and some guild messages.**
-- **Boats across zone lines.**
+- **Keeping your place on deck when a boat crosses zones.** The crossing itself works by script.
 - **Most GM tools.**
 
 Fidelity issues, where both sides handle a packet but disagree on it, are tracked in [findings.md](findings.md).
@@ -64,25 +64,25 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 |---|---|---|
 | Login, server select | Works | Session id only parses when exactly 9 characters long. Server list fields `showusercount`, `kunark` and `velious` are never read by the client (findings 18-19). The long-name world login variant `0x20fd` is not handled. |
 | Character select | Works | Eight buttons, the client's own limit (finding 6). A refused delete leaving the screen locked: *fix written 2026-12-27, not yet tried in game* (finding 7). |
-| Zone-in, session | Works | Boat transfer across zones (`0x20a2`, `0x400e`) is not supported. The client's own despawn notice `0x202b` is unhandled. |
+| Zone-in, session | Works | Ferries cross zones through scripts that teleport the passengers; the client's own way (`0x20a2`, `0x400e`), which keeps your place on deck, is not used (see [boats-plan.md](../boats-plan.md)). The client's own despawn notice `0x202b` is unhandled. |
 | Movement | Works | A player who falls under the world is put back on the zone's safe point by the client itself; the server only logs the report (`0x2024`). That safe point had X and Y swapped: *fix written 2026-12-27, not yet tried in game* (finding 4). |
 | Spawns, appearance | Works | Hair colour in the deity on other players' spawns: *fixed in [Server#161](https://github.com/proxeeus/Server/pull/161)* (finding 5). |
 | Chat, socials, /who, LFG | Complete | The party-tell form `0x2017` and multi-line text `0x2014` are unused; the server sends ordinary channel messages instead. |
-| Combat | Works | A player's own arrows, thrown weapons and spell bolts (`0x2045`) are not relayed to others. The environmental-damage relay goes out on an opcode the client ignores. |
-| Skills | Works | Apply Poison result: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)*. Sense Traps uses the client's own packet (`0x21f4`) instead of a teleport on the spot: *written 2026-12-27, not yet tried in game*. Disarm-trap and pick-lock success are sent as text, so `0x214b` isn't needed. Disarm and Feign Death results come as substitute text. The active-discipline id (`0x21f2`) is never sent, so the client's own discipline checks don't apply. |
-| Spells, buffs | Works | Missing-reagent names (`0x212f`) are answered: *written 2026-12-27, not yet tried in game*. Corpse-targeted effect `0x2106` is unhandled. Other casters' interrupt text (`0x21d3` inbound) is ignored. |
+| Combat | Works | Others see the server's own arrow for each shot; the client never sends one online, so there is nothing to relay. Thrown weapons flew like arrows with a bow shot: *written 2026-12-27, not yet tried in game*. Bolt spells flew as an item or an arrow instead of the client's own fire or ice bolt: *written 2026-12-27, not yet tried in game*. The environmental-damage relay goes out on an opcode the client ignores. |
+| Skills | Works | Apply Poison result: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)*. Sense Traps uses the client's own packet (`0x21f4`) instead of a teleport on the spot: *written 2026-12-27, not yet tried in game*. Disarm-trap and pick-lock success are sent as text, so `0x214b` isn't needed. Disarm and Feign Death results come as substitute text. The active discipline (`0x21f2`) is sent, so the client shows Resistant's resists and lets a bard sing without the instrument during Puretone: *written 2026-12-27, not yet tried in game* (see "Disciplines" in findings.md). |
+| Spells, buffs | Works | Missing-reagent names (`0x212f`) are answered: *written 2026-12-27, not yet tried in game*. Corpse-targeted effect `0x2106` is unhandled. The client's own interrupt text (`0x21d3` inbound) isn't needed: the server sends those lines itself. The one it missed, "X's song ends." when a bard stops a song: *written 2026-12-27, not yet tried in game*. |
 | Inventory, items | Works | Cursor, stacks and swaps now follow the client's own rules ([Server#141](https://github.com/proxeeus/Server/pull/141); stack splits and login recovery seen working in game, merges and swaps not tried; see "Cursor, stacks and trade window" in findings.md). Bags and books have their own packets on the cursor (`0x2179`, `0x217a`) and in corpse loot (`0x2053`, `0x2056`), and a full bag keeps its contents on the cursor: *written 2026-12-27, not yet tried in game* (see "A full bag on the cursor" in findings.md). Into an inventory slot they still go as `0x3120`, which copies the same bytes. "Destroy one charge" deleting the whole item: *fixed in [Server#126](https://github.com/proxeeus/Server/pull/126)* (finding 11). Item-action acks `0x205e`, `0x207e`, `0x207f` are never sent; how much that matters is not traced. |
 | Loot, corpses | Works | The 30th corpse item filed as bag contents: *fix written 2026-12-27, not yet tried in game* (finding 10). Bags and books: see the row above. A full bag is always looted straight into the inventory, even when the player asked for the cursor; that workaround can go once the cursor is confirmed in game. |
-| Trade | Works | **Item gift by hand** (`0x203c`-`0x203f`) is missing, and an incoming gift `0x203e` is sent to the group-invite handler. In [Server#141](https://github.com/proxeeus/Server/pull/141), not yet tried in game: the partner-accepted flag `0x20da` carries its byte, bags and books in the window have their own kind, items and coin taken back are shown to the partner, and any change to an offer cancels an earlier Give. |
+| Trade | Works | The client's item gift (`0x203c`-`0x203f`) isn't needed: no player action starts it, only a spell effect no spell has (finding 2). In [Server#141](https://github.com/proxeeus/Server/pull/141), not yet tried in game: the partner-accepted flag `0x20da` carries its byte, bags and books in the window have their own kind, items and coin taken back are shown to the partner, and any change to an offer cancels an earlier Give. |
 | Merchant | Complete | The client has no bounds check on the list (`0x4937c3`), so the server's 30-item cap is what keeps it safe. |
 | Bank | Complete | Server-ordered removals (`0x21b4`, `0x21b5`) are unused; nothing needs them. |
 | Tradeskills | Works | The station window not closing when you walk away: *fix written 2026-12-27, not yet tried in game* (finding 9). A book in a world container has its own packet (`0x20fc`) since 2026-12-27, not yet tried in game. |
 | Money | Works | Coin taken by the server now shows at once, with the purchase sound: signed `0x213d` amounts plus `0x2048` ([Server#141](https://github.com/proxeeus/Server/pull/141)). The "set purse" packet `0x21f9` stays unused: it doesn't redraw the purse. Coin looted from a corpse is no longer added to the display twice (same pull request). The split share `0x219a` and the coin gift `0x203f` are unused. |
-| Groups | Works | Leader change no longer drops the new leader from the window: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)* (text line instead; the client's own leader name can't be moved, so the new leader's client still treats itself as a member for `/invite` and `/disband`). Incoming item gifts are misrouted to the invite handler (see Trade). |
+| Groups | Works | Leader change no longer drops the new leader from the window: *fixed in [Server#122](https://github.com/proxeeus/Server/pull/122)* (text line instead; the client's own leader name can't be moved, so the new leader's client still treats itself as a member for `/invite` and `/disband`). |
 | Guilds | Partial | Guild wars and peace (`0x216f`, `0x2191`, `0x2193`, `0x2194`) are refused as "not implemented". The guild MOTD goes out as guild chat; its own packet `0x2204` only prints the same text in another colour, so it isn't needed. Player-guild creation result `0x212b`, member/officer/leader lookup `0x211e`, and single guild-table row `0x217b` are not sent. |
 | PvP | Works | The client's PK opt-in confirmation (`0x21cf`) is unused; the server's toggle only sends text. |
 | Doors, world objects | Works | Static world actors (`0x20f6`: ladders, grass, named models) are never placed. "The door says" text `0x2116` is never sent. A key click on an opentype-56 door (`0x210f`) is unhandled. |
-| Weather, sky | Works | Mid-zone sky change `0x21e2` is never sent. GM /rain and /snow (`0x218a`) do nothing. |
+| Weather, sky | Works | Mid-zone sky change `0x21e2` is never sent. The client has no `/rain` or `/snow` command, so `0x218a` is never sent; a GM uses `#set weather`. Its snow showed as rain, and clearing it left the snow on: *written 2026-12-27, not yet tried in game*. |
 | Petitions | Works | Soulmarks (`0x21d0`-`0x21d2`) have no server side. |
 | GM tools | Partial | Handled: /goto, /summon, /zone, /find, /kill, /kick, /becomenpc, /name, /emotezone, /delcorpse, /toggletell, /hideme, corpse search. Missing: the victim's message for kill and kick; freeze and unfreeze; mute and block melee; chat snoop; inventory view and wipe; set level; skill, ability, quest-reward and exp-give results; stats dump; name approval. |
 | Network layer | Works | Fragmentation threshold is off by two bytes; the `0x08` ack flag is not skipped (findings 16-17). |
@@ -95,15 +95,15 @@ Legend: **Complete**: everything the client does has a server side. **Works**: p
 | 2 | ~~Apply Poison never confirmed~~ | fixed in Server#122 |
 | 3 | ~~Bags and books delivered as plain items, full bags empty on the cursor~~ | trade window fixed in Server#141; cursor and loot written 2026-12-27, not yet tried in game |
 | 4 | ~~Trade accept flag sent in a 0-byte packet~~ | fixed in Server#141 |
-| 5 | Give-by-hand item gift missing, and `0x3e20` misrouted to group invites | `zone/trilogy_zone.cpp` ~967, ~3116 |
+| 5 | ~~Give-by-hand item gift missing~~ | not a gap: nothing a player does starts it (finding 2) |
 | 6 | ~~Bind point written into the slot the client ignores; zone safe point X/Y~~ | written 2026-12-27, not yet tried in game (findings 3-4) |
 | 7 | ~~Hair colour corrupting deity on spawns~~ | fixed in Server#161 |
 | 8 | ~~Coin taken by the server not shown until relog~~ | fixed in Server#141 |
 | 9 | ~~Falling through the world lands in the wrong place~~ | same fix as the safe point, written 2026-12-27, not yet tried in game |
-| 10 | Projectiles not shown to others | relay `0x2045` |
+| 10 | ~~Projectiles not shown to others~~ | not a gap, the server draws them; the look of thrown weapons written 2026-12-27, not yet tried in game |
 | 11 | ~~Character select locks after a refused delete~~ | written 2026-12-27, not yet tried in game (finding 7); the 8 buttons are the client's |
 | 12 | Guild war/peace | `0x216f`/`0x2191`/`0x2193`/`0x2194` |
-| 13 | Boats across zone lines | `0x20a2`, `0x400e` |
+| 13 | Keeping your place on deck when a boat crosses zones | `0x20a2`, `0x400e`; the crossing itself works by script, not yet ridden with this client. Plan in [boats-plan.md](../boats-plan.md) |
 | 14 | ~~Sense Traps direction, missing-reagent names, station window on walk-away~~ | written 2026-12-27, not yet tried in game |
 
 ## Confidence
