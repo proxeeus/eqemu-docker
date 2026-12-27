@@ -65,7 +65,7 @@ Each `*_REPO` / `*_REF` pair in `.env` can point a clone at another fork or bran
 
 ## Run modes
 
-Set `EQ_MODE` in `.env`, or run `./eqctl mode <name>` while the server is up.
+Set `EQ_MODE` in `.env`, or run `./eqctl mode <name>`. It restarts the zones, or starts the whole server if it is down.
 
 | `EQ_MODE` | Same as | eqlaunch launchers | Dynamic zones | Static zones |
 |---|---|---|---|---|
