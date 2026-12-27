@@ -89,4 +89,4 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
 | The Clothspinner Sisters (good) | [qeynos2](qeynos2.md) | BROKEN |
-| Warrior Epic Quest | [freporte](freporte.md) | PARTIAL |
+| Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

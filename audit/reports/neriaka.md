@@ -155,7 +155,7 @@ Nothing of this quest exists except the bread: Sal Drana only greets, and the ba
 
 - `[Script]` Sal never offers the job and doesn't take the bread. The no-drop bag comes back without a reward. (blocks; [neriaka/Sal_Drana.pl:1](<../../content/quests/neriaka/Sal_Drana.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Neriak)`) `neriaka-44a6a1`
 - `[Script]` His other offer, [baker], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 7 gold. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `neriaka-ba874e`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `neriaka-bc722c`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `neriaka-bc722c`
 
 **Steps to full completion**
 

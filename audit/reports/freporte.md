@@ -8,15 +8,15 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 47 | 16 | 15 | 0 | 1 | 1 | 14 |
+| 47 | 32 | 0 | 0 | 0 | 1 | 14 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Ale for Beur | COMPLETE | HIGH | Works: a Dwarven Ale gives Beur's reply and experience, and Harkin then offers the next quest. |
-| Assist the Great Xelha | PARTIAL | HIGH | All three hand-ins work and give their rewards, but Xelha ignores faction, and the beetle eyes always give the same spell. |
+| Assist the Great Xelha | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three hand-ins work and give their rewards, but Xelha ignores faction, and the beetle eyes always give the same spell. |
 | Become PvP (Freeport) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
-| Fabian's Strings | PARTIAL | HIGH | The gold, the dialogue and the strings work, but Sansa only takes the troll guts together with 1 platinum, which nobody mentions. |
-| Groflah Steadirt's Death | PARTIAL | HIGH | Netuk takes the flier and pays, but Groflah has no loot at all, so killing him never gives it; the flier can only be had from Guard Alayle, through the Knights of Truth. |
+| Fabian's Strings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The gold, the dialogue and the strings work, but Sansa only takes the troll guts together with 1 platinum, which nobody mentions. |
+| Groflah Steadirt's Death | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Netuk takes the flier and pays, but Groflah has no loot at all, so killing him never gives it; the flier can only be had from Guard Alayle, through the Knights of Truth. |
 | Guild Summons - Coalition of Tradefolk Underground | COMPLETE | HIGH | Works: human and half elf rogues start with the note, and Elisi gives the tunic, faction and experience. |
 | Guild Summons - Dismal Rage Cleric | COMPLETE | HIGH | Works: human clerics of Innoruuk start with the note, and Venox gives the tunic, faction and experience. |
 | Guild Summons - Dismal Rage Enchanter | COMPLETE | HIGH | Works: the starting note gives a robe, the three faction changes and experience. |
@@ -25,18 +25,18 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Dismal Rage Shadowknight | COMPLETE | HIGH | Works: human shadowknights start with the note, and Pietro gives the tunic, faction and experience. |
 | Guild Summons - Dismal Rage Warrior | COMPLETE | HIGH | Works: human and half elf warriors of Innoruuk start with the note, and Brutol gives the tunic, faction and experience. |
 | Guild Summons - Dismal Rage Wizard | COMPLETE | HIGH | Works: the starting note gives a robe, the three faction changes and experience. |
-| Healing (Dismal Rage) | PARTIAL | HIGH | Healing works for amiable or better and is free; the paid healing for indifferent players is missing, and coin given to him is lost. |
-| Message Intercept | PARTIAL | HIGH | Both hand-ins work, but killing the messenger, which is what the quest asks for, gives no note; only a bottle of milk and Duggin Scumber do. |
+| Healing (Dismal Rage) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Healing works for amiable or better and is free; the paid healing for indifferent players is missing, and coin given to him is lost. |
+| Message Intercept | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but killing the messenger, which is what the quest asks for, gives no note; only a bottle of milk and Duggin Scumber do. |
 | Note for Janam | COMPLETE | HIGH | Works from start to finish: both notes, the gloves, 6 copper, experience and all five factions. |
 | Note for Rebby | COMPLETE | HIGH | Works: note to Rebby, whiskers back to Nestral, with the wiki's factions, coin and experience. |
-| The Bread Shipment (East Freeport) | MISSING | HIGH | Nothing of this quest exists except the bread: Innkeep Nasumi has no script and the baker Jarlen Meadowgreen isn't in the database. |
+| The Bread Shipment (East Freeport) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Nasumi has no script and the baker Jarlen Meadowgreen isn't in the database. |
 | The Burning Dead | WIKI_ONLY_UNVERIFIED | HIGH | The wiki calls this quest unsolved or broken and knows no hand-in for the wand; nothing of it exists here beyond the two parts, which belong to the Red Sash of Order quest. |
 | The Frikniller Family | COMPLETE | HIGH | Works: letter to Falia, necklace back to Gren, then coin, experience and the five faction gains. |
 | The Lottery Ticket | COMPLETE | HIGH | Four orc pawn picks give a random lottery ticket; the runner-up ticket pays coin and the winning one gives the royal suite key. |
-| Tonics for Groflah | PARTIAL | HIGH | Groflah takes one to four tonics and gives faction and experience, but never the coin. |
-| Warrior Epic Quest | PARTIAL | HIGH | Every hand-in, drop and combine works up to the three epic blades, but Wenden never answers when a player names either hilt. |
-| Xelha's Cyclops Eye | PARTIAL | HIGH | The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim Energy instead of one of the wiki's six spells, with no coin and no faction check. |
-| Orc Centurion (freporte) | PARTIAL | MED | Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for the Rough Blue Gem, but he attacks the player on sight and keeps wrong items. |
+| Tonics for Groflah | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Groflah takes one to four tonics and gives faction and experience, but never the coin. |
+| Warrior Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Every hand-in, drop and combine works up to the three epic blades, but Wenden never answers when a player names either hilt. |
+| Xelha's Cyclops Eye | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim Energy instead of one of the wiki's six spells, with no coin and no faction check. |
+| Orc Centurion (freporte) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for the Rough Blue Gem, but he attacks the player on sight and keeps wrong items. |
 | a maid (freporte) | REPO_ONLY_EXTRA | HIGH | Not a quest of its own: an unused older copy of Tovan Tenlah's dialogue. The version that runs is Tovan_Tenlah.lua, so this file can be deleted. |
 | Brutol Rhaksen (freporte) | REPO_ONLY_EXTRA | HIGH | Dismal Rage Battle Axe for warriors: works from Brutol's orders to the finished axe, and the wiki has no page for it. |
 | Cartographer Piri (freporte) | REPO_ONLY_EXTRA | HIGH | Later era: a map quest for the Gulf of Gunthak (Legacy of Ykesha). It can't be finished; remove it. |
@@ -46,17 +46,17 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guard Bribbely (freporte) | REPO_ONLY_EXTRA | HIGH | Later era: the middle step of Jasmine Yiur's lost mail, about Broken Skull Rock and the Crypt of Nadox. It only gives text. Remove it. |
 | Gunex Eklar (freporte) | REPO_ONLY_EXTRA | MED | Dismal Knight armor errand and the Dismal Rage Long Sword for human shadowknights: works to the finished sword, and the wiki has no page for it. |
 | Jasmine Yiur (freporte) | REPO_ONLY_EXTRA | HIGH | Later era: lost mail from the Crypt of Nadox. It can't be finished, since the Bundle of Mail only drops in zones this client doesn't have. Remove it. |
-| Jerra Renlock (freporte) | PARTIAL | MED | Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pieces work as described, but the helm instructions fail and only a shaman can make the flail head. |
+| Jerra Renlock (freporte) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pieces work as described, but the helm instructions fail and only a shaman can make the flail head. |
 | Kargek Redblade (freporte) | REPO_ONLY_EXTRA | HIGH | Later era: one step of the warrior epic 1.5 line. It can't run, since the Redblade Family Sword has no source. Remove the hand-in. |
-| Marv Orilis (freporte) | PARTIAL | MED | Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff and four of seven pieces work, but his instructions for sleeves, pantaloons and robe fail. |
+| Marv Orilis (freporte) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff and four of seven pieces work, but his instructions for sleeves, pantaloons and robe fail. |
 | Quan Nektogo (freporte) | REPO_ONLY_EXTRA | HIGH | Dismal Knight armor and the Dismal Rage Long Sword for human shadowknights: both work in full; the wiki has no page for them. |
 | Raltur Caliskon (freporte) | COMPLETE | HIGH | This hand-in is the last step of the wiki quest Message Intercept, and it works. |
-| Rigg Nostra (freporte) | PARTIAL | MED | Second part of the Coalition rogue quest: the goods can be traded for the blue gem, but the orc who takes the crate attacks the player, and one of Rigg's two keywords doesn't work. |
-| Rolfic Gohar (freporte) | PARTIAL | HIGH | Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands back the note Brutol sends him, so the player gets no kit and no list of pieces. The armor can still be made with a kit meant for another set. |
+| Rigg Nostra (freporte) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Second part of the Coalition rogue quest: the goods can be traded for the blue gem, but the orc who takes the crate attacks the player, and one of Rigg's two keywords doesn't work. |
+| Rolfic Gohar (freporte) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands back the note Brutol sends him, so the player gets no kit and no list of pieces. The armor can still be made with a kit meant for another set. |
 | Sir Artanis (freporte) | REPO_ONLY_EXTRA | HIGH | A dead copy of a later-era quest script: Sir Artanis stands in North Freeport, where his own script runs. Remove this file. |
-| Ton Twostring (freporte) | PARTIAL | HIGH | A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This file never runs, and the Ton who exists in North Freeport takes the pouch only together with a second one from another bard. |
+| Ton Twostring (freporte) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This file never runs, and the Ton who exists in North Freeport takes the pouch only together with a second one from another bard. |
 | Tovan Tenlah (freporte) | REPO_ONLY_EXTRA | HIGH | Start and third step of the Coalition of Tradefolk rogue quest: his part works; the wiki has no page for it. |
-| Verona Rankin (freporte) | PARTIAL | HIGH | Coalition Trader armor and dirk for rogues: the dirk works, but Verona never hands over the Curing Kit that the armor is made in. |
+| Verona Rankin (freporte) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Coalition Trader armor and dirk for rogues: the dirk works, but Verona never hands over the Curing Kit that the armor is made in. |
 | Zenita D-Rin (freporte) | COMPLETE | HIGH | The losing cards of Zenita's game, a step of wiki:Telescope_Lenses: a loss costs the player only the bottle. Four of the six losing cards get no reply of their own. |
 | Zhem Xecia (freporte) | REPO_ONLY_EXTRA | MED | Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head hand-in works, but the flail can't be finished, since its forge recipe is set to alchemy. Remove it. |
 
@@ -83,9 +83,9 @@ Works: a Dwarven Ale gives Beur's reply and experience, and Harkin then offers t
 
 ### Assist the Great Xelha
 
-**Assist the Great Xelha** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:ecommons, CROSS_ZONE:freportw
+**Assist the Great Xelha** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:ecommons, CROSS_ZONE:freportw
 
-All three hand-ins work and give their rewards, but Xelha ignores faction, and the beetle eyes always give the same spell.
+(Repaired; at the audit PARTIAL:) All three hand-ins work and give their rewards, but Xelha ignores faction, and the beetle eyes always give the same spell.
 
 `wiki:Assist_the_Great_Xelha`
 
@@ -100,7 +100,7 @@ All three hand-ins work and give their rewards, but Xelha ignores faction, and t
 
 **Missing / broken**
 
-- `[Faction]` No faction check. On the wiki she insults players below indifferent and takes beetle eyes and silk only at amiable or better; bone chips are taken at any level. (degrades; [freporte/Xelha_Nevagon.lua:4](<../../content/quests/freporte/Xelha_Nevagon.lua#L4>), [freporte/Xelha_Nevagon.lua:12](<../../content/quests/freporte/Xelha_Nevagon.lua#L12>), [freporte/Xelha_Nevagon.lua:21](<../../content/quests/freporte/Xelha_Nevagon.lua#L21>), `wiki:Assist_the_Great_Xelha`) `freporte-b21b23`
+- `[Faction]` ~~No faction check. On the wiki she insults players below indifferent and takes beetle eyes and silk only at amiable or better; bone chips are taken at any level.~~ **fixed** (degrades; [freporte/Xelha_Nevagon.lua:4](<../../content/quests/freporte/Xelha_Nevagon.lua#L4>), [freporte/Xelha_Nevagon.lua:12](<../../content/quests/freporte/Xelha_Nevagon.lua#L12>), [freporte/Xelha_Nevagon.lua:21](<../../content/quests/freporte/Xelha_Nevagon.lua#L21>), `wiki:Assist_the_Great_Xelha`) `freporte-b21b23`
 - `[Wiki Discrepancy]` The beetle eyes always give Cavorting Bones; the wiki says Cavorting Bones or Reclaim Energy. Here Reclaim Energy is the reward for a Cyclops Eye. Coin for bone chips is 4 silver, not 1 gold. (cosmetic; [freporte/Xelha_Nevagon.lua:23](<../../content/quests/freporte/Xelha_Nevagon.lua#L23>), [freporte/Xelha_Nevagon.lua:37](<../../content/quests/freporte/Xelha_Nevagon.lua#L37>), [freporte/Xelha_Nevagon.lua:40](<../../content/quests/freporte/Xelha_Nevagon.lua#L40>), `wiki:Assist_the_Great_Xelha`) `freporte-c92de2`
 
 **Steps to full completion**
@@ -160,9 +160,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Fabian's Strings
 
-**Fabian's Strings** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:northkarana
+**Fabian's Strings** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:northkarana
 
-The gold, the dialogue and the strings work, but Sansa only takes the troll guts together with 1 platinum, which nobody mentions.
+(Repaired; at the audit PARTIAL:) The gold, the dialogue and the strings work, but Sansa only takes the troll guts together with 1 platinum, which nobody mentions.
 
 `wiki:Fabian's_Strings`
 
@@ -177,7 +177,7 @@ The gold, the dialogue and the strings work, but Sansa only takes the troll guts
 
 **Missing / broken**
 
-- `[Script]` Sansa's hand-in needs 1 platinum besides the guts. Neither her text nor the wiki says so: a player who gives only the guts gets them back with 'I have no need for this'. (degrades; [qeynos/Sansa_Nusk.lua:15](<../../content/quests/qeynos/Sansa_Nusk.lua#L15>), [qeynos/Sansa_Nusk.lua:9](<../../content/quests/qeynos/Sansa_Nusk.lua#L9>), `wiki:Fabian's_Strings`) `freporte-446594`
+- `[Script]` ~~Sansa's hand-in needs 1 platinum besides the guts. Neither her text nor the wiki says so: a player who gives only the guts gets them back with 'I have no need for this'.~~ **fixed** (degrades; [qeynos/Sansa_Nusk.lua:15](<../../content/quests/qeynos/Sansa_Nusk.lua#L15>), [qeynos/Sansa_Nusk.lua:9](<../../content/quests/qeynos/Sansa_Nusk.lua#L9>), `wiki:Fabian's_Strings`) `freporte-446594`
 - `[Wiki Discrepancy]` The first strings also bring an Etched Silver Coin, the start of a post-classic addition. See repo:freporte/Fabian. (cosmetic; [freporte/Fabian.lua:24](<../../content/quests/freporte/Fabian.lua#L24>), `wiki:Cloak_of_Hazy_Memories`) `freporte-35ddd7`
 
 **Steps to full completion**
@@ -191,9 +191,9 @@ The gold, the dialogue and the strings work, but Sansa only takes the troll guts
 
 ### Groflah Steadirt's Death
 
-**Groflah Steadirt's Death** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:freportw
+**Groflah Steadirt's Death** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:freportw
 
-Netuk takes the flier and pays, but Groflah has no loot at all, so killing him never gives it; the flier can only be had from Guard Alayle, through the Knights of Truth.
+(Repaired; at the audit PARTIAL:) Netuk takes the flier and pays, but Groflah has no loot at all, so killing him never gives it; the flier can only be had from Guard Alayle, through the Knights of Truth.
 
 `wiki:Groflah_Steadirt's_Death`
 
@@ -207,7 +207,7 @@ Netuk takes the flier and pays, but Groflah has no loot at all, so killing him n
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The Tattered Flier isn't on Groflah. Neither version has a loot table. The no-drop flier only comes from Guard Alayle in the Knights of Truth's Soulfire errand, which needs amiable faction with the side this quest works against, and nothing in this quest points there. So the quest can be finished, but not in the way Netuk asks. (degrades; `npc_types:10204`, `npc_types:8001`, `items:18818`, [freportw/Guard_Alayle.lua:12](<../../content/quests/freportw/Guard_Alayle.lua#L12>), [freportn/Kalatrina_Plossen.lua:10](<../../content/quests/freportn/Kalatrina_Plossen.lua#L10>)) `freporte-8cfced`
+- `[Items/Obtainability]` ~~The Tattered Flier isn't on Groflah. Neither version has a loot table. The no-drop flier only comes from Guard Alayle in the Knights of Truth's Soulfire errand, which needs amiable faction with the side this quest works against, and nothing in this quest points there. So the quest can be finished, but not in the way Netuk asks.~~ **fixed** (degrades; `npc_types:10204`, `npc_types:8001`, `items:18818`, [freportw/Guard_Alayle.lua:12](<../../content/quests/freportw/Guard_Alayle.lua#L12>), [freportn/Kalatrina_Plossen.lua:10](<../../content/quests/freportn/Kalatrina_Plossen.lua#L10>)) `freporte-8cfced`
 - `[Wiki Discrepancy]` Netuk says Groflah visits a bar in the early evening; the wiki text names his shop. The reward also has 12 silver more than the wiki. (cosmetic; [freporte/Netuk_Phenzon.lua:5](<../../content/quests/freporte/Netuk_Phenzon.lua#L5>), [freporte/Netuk_Phenzon.lua:20](<../../content/quests/freporte/Netuk_Phenzon.lua#L20>), `wiki:Groflah_Steadirt's_Death`) `freporte-9c0181`
 
 **Steps to full completion**
@@ -377,9 +377,9 @@ Works: the starting note gives a robe, the three faction changes and experience.
 
 ### Healing (Dismal Rage)
 
-**Healing (Dismal Rage)** | **PARTIAL** | **HIGH** | Classic
+**Healing (Dismal Rage)** | **COMPLETE** | **HIGH** | Classic
 
-Healing works for amiable or better and is free; the paid healing for indifferent players is missing, and coin given to him is lost.
+(Repaired; at the audit PARTIAL:) Healing works for amiable or better and is free; the paid healing for indifferent players is missing, and coin given to him is lost.
 
 `wiki:Healing_(Dismal_Rage)`
 
@@ -392,8 +392,8 @@ Healing works for amiable or better and is free; the paid healing for indifferen
 
 **Missing / broken**
 
-- `[Script]` The wiki has him ask indifferent players for 10 gold and then cast Light Healing. Here indifferent players are turned away. (degrades; [freporte/Vesagar_Nekio.lua:15](<../../content/quests/freporte/Vesagar_Nekio.lua#L15>), `wiki:Healing_(Dismal_Rage)`) `freporte-05c8a5`
-- `[Script]` He keeps the 10 gold: there is no event_trade to take or return it. (degrades; [freporte/Vesagar_Nekio.lua:1](<../../content/quests/freporte/Vesagar_Nekio.lua#L1>)) `freporte-5c75bf`
+- `[Script]` ~~The wiki has him ask indifferent players for 10 gold and then cast Light Healing. Here indifferent players are turned away.~~ **fixed** (degrades; [freporte/Vesagar_Nekio.lua:15](<../../content/quests/freporte/Vesagar_Nekio.lua#L15>), `wiki:Healing_(Dismal_Rage)`) `freporte-05c8a5`
+- `[Script]` ~~He keeps the 10 gold: there is no event_trade to take or return it.~~ **fixed** (degrades; [freporte/Vesagar_Nekio.lua:1](<../../content/quests/freporte/Vesagar_Nekio.lua#L1>)) `freporte-5c75bf`
 - `[Wiki Discrepancy]` At amiable or better he heals for free with Complete Healing; the wiki shows the 10 gold price there too. (cosmetic; [freporte/Vesagar_Nekio.lua:12](<../../content/quests/freporte/Vesagar_Nekio.lua#L12>), `wiki:Healing_(Dismal_Rage)`) `freporte-7cb62e`
 
 **Steps to full completion**
@@ -421,9 +421,9 @@ Healing works for amiable or better and is free; the paid healing for indifferen
 
 ### Message Intercept
 
-**Message Intercept** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:commons
+**Message Intercept** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:commons
 
-Both hand-ins work, but killing the messenger, which is what the quest asks for, gives no note; only a bottle of milk and Duggin Scumber do.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but killing the messenger, which is what the quest asks for, gives no note; only a bottle of milk and Duggin Scumber do.
 
 `wiki:Message_Intercept`
 
@@ -438,7 +438,7 @@ Both hand-ins work, but killing the messenger, which is what the quest asks for,
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Mojax drops nothing. The wiki has him always drop the Note, and Lucan only tells the player to stop him. The milk route belongs to the good quest Paladin Message and nothing in this quest mentions it. Trolls, ogres and iksar also start at -750 or worse with his faction, so he may attack instead of talking. (degrades; `npc_types:21050`, `npc_types:21120`, `wiki:Mojax_Hikspin`, [freportw/Sir_Lucan_D-Lere.lua:5](<../../content/quests/freportw/Sir_Lucan_D-Lere.lua#L5>), [commons/Mojax_Hikspin.pl:20](<../../content/quests/commons/Mojax_Hikspin.pl#L20>), `faction_list:281`) `freporte-75f967`
+- `[Items/Obtainability]` ~~Mojax drops nothing. The wiki has him always drop the Note, and Lucan only tells the player to stop him. The milk route belongs to the good quest Paladin Message and nothing in this quest mentions it. Trolls, ogres and iksar also start at -750 or worse with his faction, so he may attack instead of talking.~~ **fixed** (degrades; `npc_types:21050`, `npc_types:21120`, `wiki:Mojax_Hikspin`, [freportw/Sir_Lucan_D-Lere.lua:5](<../../content/quests/freportw/Sir_Lucan_D-Lere.lua#L5>), [commons/Mojax_Hikspin.pl:20](<../../content/quests/commons/Mojax_Hikspin.pl#L20>), `faction_list:281`) `freporte-75f967`
 - `[Wiki Discrepancy]` Lucan pays no coin for the note; the wiki says 10 silver. Raltur pays 2 silver; the wiki lists none. (cosmetic; [freportw/Sir_Lucan_D-Lere.lua:49](<../../content/quests/freportw/Sir_Lucan_D-Lere.lua#L49>), [freporte/Raltur_Caliskon.lua:19](<../../content/quests/freporte/Raltur_Caliskon.lua#L19>), `wiki:Message_Intercept`) `freporte-13687e`
 
 **Steps to full completion**
@@ -499,9 +499,9 @@ Works: note to Rebby, whiskers back to Nestral, with the wiki's factions, coin a
 
 ### The Bread Shipment (East Freeport)
 
-**The Bread Shipment (East Freeport)** | **MISSING** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (East Freeport)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Innkeep Nasumi has no script and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Nasumi has no script and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(East_Freeport)`
 
@@ -516,9 +516,9 @@ Nothing of this quest exists except the bread: Innkeep Nasumi has no script and 
 
 **Missing / broken**
 
-- `[Script]` Innkeep Nasumi has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:10058`, `spawn2:6913`, `items:1838`, `wiki:The_Bread_Shipment_(East_Freeport)`) `freporte-86e1a6`
+- `[Script]` ~~Innkeep Nasumi has no script: no dialogue, and the no-drop bread comes back without a reward.~~ **fixed** (blocks; `npc_types:10058`, `spawn2:6913`, `items:1838`, `wiki:The_Bread_Shipment_(East_Freeport)`) `freporte-86e1a6`
 - `[Script]` Her other offer, [can bake], is missing too: nothing gives the Muffin Crate (17881) and nobody takes the Full Muffin Crate (1839). That quest is wiki:Muffin_Quests; here it only matters for her dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:17881`, `items:1839`) `freporte-ccf574`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `freporte-c574a9`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `freporte-c574a9`
 
 **Steps to full completion**
 
@@ -644,9 +644,9 @@ Four orc pawn picks give a random lottery ticket; the runner-up ticket pays coin
 
 ### Tonics for Groflah
 
-**Tonics for Groflah** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:kaladima
+**Tonics for Groflah** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:kaladima
 
-Groflah takes one to four tonics and gives faction and experience, but never the coin.
+(Repaired; at the audit PARTIAL:) Groflah takes one to four tonics and gives faction and experience, but never the coin.
 
 `wiki:Tonics_for_Groflah`
 
@@ -660,7 +660,7 @@ Groflah takes one to four tonics and gives faction and experience, but never the
 
 **Missing / broken**
 
-- `[Script]` No money is given. The wiki reward is 1 to 3 gold per hand-in. (degrades; [freporte/Groflah_Steadirt.lua:33](<../../content/quests/freporte/Groflah_Steadirt.lua#L33>), `wiki:Tonics_for_Groflah`) `freporte-d48653`
+- `[Script]` ~~No money is given. The wiki reward is 1 to 3 gold per hand-in.~~ **fixed** (degrades; [freporte/Groflah_Steadirt.lua:33](<../../content/quests/freporte/Groflah_Steadirt.lua#L33>), `wiki:Tonics_for_Groflah`) `freporte-d48653`
 - `[Script]` He greets with [celebration] but has no answer to it. His tonic replies also differ from the wiki, and he doesn't walk off to the docks after drinking. (cosmetic; [freporte/Groflah_Steadirt.lua:3](<../../content/quests/freporte/Groflah_Steadirt.lua#L3>), [freporte/Groflah_Steadirt.lua:8](<../../content/quests/freporte/Groflah_Steadirt.lua#L8>), `wiki:Tonics_for_Groflah`) `freporte-834bbd`
 
 **Steps to full completion**
@@ -681,9 +681,9 @@ Groflah takes one to four tonics and gives faction and experience, but never the
 
 ### Warrior Epic Quest
 
-**Warrior Epic Quest** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:feerrott, CROSS_ZONE:eastkarana, CROSS_ZONE:frontiermtns, CROSS_ZONE:oot, CROSS_ZONE:dreadlands, CROSS_ZONE:timorous, CROSS_ZONE:lakerathe, CROSS_ZONE:permafrost, CROSS_ZONE:chardok, CROSS_ZONE:fearplane, CROSS_ZONE:hateplane, CROSS_ZONE:airplane, CROSS_ZONE:soldungb, CROSS_ZONE:emeraldjungle
+**Warrior Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:feerrott, CROSS_ZONE:eastkarana, CROSS_ZONE:frontiermtns, CROSS_ZONE:oot, CROSS_ZONE:dreadlands, CROSS_ZONE:timorous, CROSS_ZONE:lakerathe, CROSS_ZONE:permafrost, CROSS_ZONE:chardok, CROSS_ZONE:fearplane, CROSS_ZONE:hateplane, CROSS_ZONE:airplane, CROSS_ZONE:soldungb, CROSS_ZONE:emeraldjungle
 
-Every hand-in, drop and combine works up to the three epic blades, but Wenden never answers when a player names either hilt.
+(Repaired; at the audit PARTIAL:) Every hand-in, drop and combine works up to the three epic blades, but Wenden never answers when a player names either hilt.
 
 `wiki:Warrior_Epic_Quest`
 
@@ -699,7 +699,7 @@ Every hand-in, drop and combine works up to the three epic blades, but Wenden ne
 
 **Missing / broken**
 
-- `[Script]` Wenden asks for the name of the hilt, but the test for 'hilt' comes first and catches every name, so the answers for the Unjeweled and the Severely Damaged hilt are dead code. The player only learns what is needed by handing in the hilt alone. (degrades; [freporte/Wenden_Blackhammer.lua:5](<../../content/quests/freporte/Wenden_Blackhammer.lua#L5>), [freporte/Wenden_Blackhammer.lua:9](<../../content/quests/freporte/Wenden_Blackhammer.lua#L9>), [freporte/Wenden_Blackhammer.lua:11](<../../content/quests/freporte/Wenden_Blackhammer.lua#L11>)) `freporte-6053a9`
+- `[Script]` ~~Wenden asks for the name of the hilt, but the test for 'hilt' comes first and catches every name, so the answers for the Unjeweled and the Severely Damaged hilt are dead code. The player only learns what is needed by handing in the hilt alone.~~ **fixed** (degrades; [freporte/Wenden_Blackhammer.lua:5](<../../content/quests/freporte/Wenden_Blackhammer.lua#L5>), [freporte/Wenden_Blackhammer.lua:9](<../../content/quests/freporte/Wenden_Blackhammer.lua#L9>), [freporte/Wenden_Blackhammer.lua:11](<../../content/quests/freporte/Wenden_Blackhammer.lua#L11>)) `freporte-6053a9`
 - `[Script]` Gartrog, next to Kargek, trades the finished sword and scabbard for Jagged Blade of War 66175, which this client never sees. A warrior who accepts loses the epic. Judged under repo:freporte/Gartrog_Smitehammer. (cosmetic; [freporte/Gartrog_Smitehammer.lua:12](<../../content/quests/freporte/Gartrog_Smitehammer.lua#L12>), [freporte/Gartrog_Smitehammer.lua:14](<../../content/quests/freporte/Gartrog_Smitehammer.lua#L14>), `items:66175`) `freporte-be4018`
 - `[Wiki Discrepancy]` The wiki also splits the sword by combining a Summoned: Sword of Runes in the scabbard. No recipe here uses item 5319. (cosmetic; `wiki:Warrior_Epic_Quest`, `items:5319`) `freporte-d806db`
 - `[Wiki Discrepancy]` Spiroc Wingblade has a clickable Serpent Sight; the wiki has the combat effect Invigor. (cosmetic; `items:20679`, `wiki:Spiroc_Wingblade`) `freporte-3ba706`
@@ -722,9 +722,9 @@ Every hand-in, drop and combine works up to the three epic blades, but Wenden ne
 
 ### Xelha's Cyclops Eye
 
-**Xelha's Cyclops Eye** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:southkarana, CROSS_ZONE:qey2hh1, CROSS_ZONE:oot
+**Xelha's Cyclops Eye** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:southkarana, CROSS_ZONE:qey2hh1, CROSS_ZONE:oot
 
-The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim Energy instead of one of the wiki's six spells, with no coin and no faction check.
+(Repaired; at the audit PARTIAL:) The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim Energy instead of one of the wiki's six spells, with no coin and no faction check.
 
 `wiki:Xelha's_Cyclops_Eye`
 
@@ -739,9 +739,9 @@ The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim 
 
 **Missing / broken**
 
-- `[Script]` Wrong reward: the eye always gives Spell: Reclaim Energy (15331), which the wiki lists for the fire beetle eyes. For the eye it lists Beguile Undead, Call of Bones, Invoke Shadow, Greater Shielding, Resist Disease and Venom of the Snake. (degrades; [freporte/Xelha_Nevagon.lua:40](<../../content/quests/freporte/Xelha_Nevagon.lua#L40>), `items:15331`, `wiki:Xelha's_Cyclops_Eye`, `wiki:Assist_the_Great_Xelha`) `freporte-adc502`
-- `[Script]` No coin is given; the wiki shows 7 gold 12 silver. (cosmetic; [freporte/Xelha_Nevagon.lua:38-45](<../../content/quests/freporte/Xelha_Nevagon.lua#L38>), `wiki:Xelha's_Cyclops_Eye`) `freporte-b48304`
-- `[Faction]` The wiki requires kindly or better; the script has no check. (degrades; [freporte/Xelha_Nevagon.lua:38](<../../content/quests/freporte/Xelha_Nevagon.lua#L38>), `wiki:Xelha's_Cyclops_Eye`) `freporte-266901`
+- `[Script]` ~~Wrong reward: the eye always gives Spell: Reclaim Energy (15331), which the wiki lists for the fire beetle eyes. For the eye it lists Beguile Undead, Call of Bones, Invoke Shadow, Greater Shielding, Resist Disease and Venom of the Snake.~~ **fixed** (degrades; [freporte/Xelha_Nevagon.lua:40](<../../content/quests/freporte/Xelha_Nevagon.lua#L40>), `items:15331`, `wiki:Xelha's_Cyclops_Eye`, `wiki:Assist_the_Great_Xelha`) `freporte-adc502`
+- `[Script]` ~~No coin is given; the wiki shows 7 gold 12 silver.~~ **fixed** (cosmetic; [freporte/Xelha_Nevagon.lua:38-45](<../../content/quests/freporte/Xelha_Nevagon.lua#L38>), `wiki:Xelha's_Cyclops_Eye`) `freporte-b48304`
+- `[Faction]` ~~The wiki requires kindly or better; the script has no check.~~ **fixed** (degrades; [freporte/Xelha_Nevagon.lua:38](<../../content/quests/freporte/Xelha_Nevagon.lua#L38>), `wiki:Xelha's_Cyclops_Eye`) `freporte-266901`
 - `[Wiki Discrepancy]` The wiki says the eyes never drop on P99 and were bugged on live until 2003. Here they drop, so the quest can be done. (cosmetic; `wiki:Xelha's_Cyclops_Eye`, `wiki:Cyclops_Eye`, `lootdrop_entries:17663/13927`) `freporte-999fd7`
 
 **Steps to full completion**
@@ -763,9 +763,9 @@ The cyclops eye drops here and Xelha takes it, but the reward is always Reclaim 
 
 ### Orc Centurion (freporte)
 
-**Orc Centurion (freporte)** | **PARTIAL** | **MED** | Classic, WIKI_GAP
+**Orc Centurion (freporte)** | **COMPLETE** | **MED** | Classic, WIKI_GAP
 
-Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for the Rough Blue Gem, but he attacks the player on sight and keeps wrong items.
+(Repaired; at the audit PARTIAL:) Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for the Rough Blue Gem, but he attacks the player on sight and keeps wrong items.
 
 `repo:freporte/10202`
 
@@ -779,9 +779,9 @@ Step of the Coalition of Tradefolk rogue errands: the orc trades the crate for t
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: EVENT_ITEM has no return_items. (degrades; [freporte/10202.pl:3](<../../content/quests/freporte/10202.pl#L3>)) `freporte-c5423d`
+- `[Script]` ~~Wrong items are kept: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [freporte/10202.pl:3](<../../content/quests/freporte/10202.pl#L3>)) `freporte-c5423d`
 - `[Script]` After the trade Rigg should speak, but his event_signal calls string.Format, which doesn't exist, and a signal has no player for e.other. He stays silent; the orc has already said where to go. (cosmetic; [freporte/Rigg_Nostra.lua:24](<../../content/quests/freporte/Rigg_Nostra.lua#L24>), [freporte/10202.pl:6](<../../content/quests/freporte/10202.pl#L6>)) `freporte-c62749`
-- `[Faction]` The orc is hostile to every race, so he attacks before a visible player can reach him and then can't take the crate. Only hiding, invisibility or feign death gets the hand-in done. (degrades; `npc_types:10202`, `npc_faction:17143`, `faction_list:375`, [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), [freporte/Rigg_Nostra.lua:18](<../../content/quests/freporte/Rigg_Nostra.lua#L18>)) `freporte-94f6ce`
+- `[Faction]` ~~The orc is hostile to every race, so he attacks before a visible player can reach him and then can't take the crate. Only hiding, invisibility or feign death gets the hand-in done.~~ **fixed** (degrades; `npc_types:10202`, `npc_faction:17143`, `faction_list:375`, [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), [freporte/Rigg_Nostra.lua:18](<../../content/quests/freporte/Rigg_Nostra.lua#L18>)) `freporte-94f6ce`
 
 **Steps to full completion**
 
@@ -1053,9 +1053,9 @@ Later era: lost mail from the Crypt of Nadox. It can't be finished, since the Bu
 
 ### Jerra Renlock (freporte)
 
-**Jerra Renlock (freporte)** | **PARTIAL** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:freportw
+**Jerra Renlock (freporte)** | **COMPLETE** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:freportw
 
-Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pieces work as described, but the helm instructions fail and only a shaman can make the flail head.
+(Repaired; at the audit PARTIAL:) Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pieces work as described, but the helm instructions fail and only a shaman can make the flail head.
 
 `repo:freporte/Jerra_Renlock`
 
@@ -1071,8 +1071,8 @@ Dismal Priest armor and the Dismal Rage Flail for human clerics: six of seven pi
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Refined Dismal Flail (recipe 10038) is set to skill 59, Alchemy, though it is a forge combine. The server refuses it for everyone but shamans of the alchemy level, so a cleric needs a shaman's help. The sword version (recipe 10074) uses 63, Blacksmithing. (degrades; `tradeskill_recipe:10038`, `tradeskill_recipe:10074`, [server/zone/tradeskills.cpp:451](<../../server/zone/tradeskills.cpp#L451>)) `freporte-03e5d0`
-- `[Items/Obtainability]` She asks for two Sand Scarab Hatchling Eyes for the helm, but recipe 10039 takes one. Counts must match, so the combine she describes is refused. (degrades; [freporte/Jerra_Renlock.lua:20](<../../content/quests/freporte/Jerra_Renlock.lua#L20>), `tradeskill_recipe:10039`) `freporte-74f73d`
+- `[Items/Obtainability]` ~~Refined Dismal Flail (recipe 10038) is set to skill 59, Alchemy, though it is a forge combine. The server refuses it for everyone but shamans of the alchemy level, so a cleric needs a shaman's help. The sword version (recipe 10074) uses 63, Blacksmithing.~~ **fixed** (degrades; `tradeskill_recipe:10038`, `tradeskill_recipe:10074`, [server/zone/tradeskills.cpp:451](<../../server/zone/tradeskills.cpp#L451>)) `freporte-03e5d0`
+- `[Items/Obtainability]` ~~She asks for two Sand Scarab Hatchling Eyes for the helm, but recipe 10039 takes one. Counts must match, so the combine she describes is refused.~~ **fixed** (degrades; [freporte/Jerra_Renlock.lua:20](<../../content/quests/freporte/Jerra_Renlock.lua#L20>), `tradeskill_recipe:10039`) `freporte-74f73d`
 
 **Steps to full completion**
 
@@ -1115,9 +1115,9 @@ Later era: one step of the warrior epic 1.5 line. It can't run, since the Redbla
 
 ### Marv Orilis (freporte)
 
-**Marv Orilis (freporte)** | **PARTIAL** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:freportw, CROSS_ZONE:ecommons, CROSS_ZONE:nro
+**Marv Orilis (freporte)** | **COMPLETE** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:freportw, CROSS_ZONE:ecommons, CROSS_ZONE:nro
 
-Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff and four of seven pieces work, but his instructions for sleeves, pantaloons and robe fail.
+(Repaired; at the audit PARTIAL:) Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff and four of seven pieces work, but his instructions for sleeves, pantaloons and robe fail.
 
 `repo:freporte/Marv_Orilis`
 
@@ -1134,7 +1134,7 @@ Rage Sorcerer clothing and the Staff of Dismal Rage for human casters: the staff
 **Missing / broken**
 
 - `[Script]` He has no answer to [silk thread], which he offers as a keyword in every recipe. (cosmetic; [freporte/Marv_Orilis.lua:10](<../../content/quests/freporte/Marv_Orilis.lua#L10>)) `freporte-e7fa83`
-- `[Items/Obtainability]` For sleeves and pantaloons he asks for young gila monster bile (19876), and for the robe gila monster bile (19877). Recipes 10063, 10064 and 10066 all want Gila Monster Hatchling Bile (19875), so the combines he describes are refused. 19876 and 19877 exist and drop in nro. (degrades; [freporte/Marv_Orilis.lua:22](<../../content/quests/freporte/Marv_Orilis.lua#L22>), [freporte/Marv_Orilis.lua:25](<../../content/quests/freporte/Marv_Orilis.lua#L25>), [freporte/Marv_Orilis.lua:28](<../../content/quests/freporte/Marv_Orilis.lua#L28>), `tradeskill_recipe:10063`, `tradeskill_recipe:10064`, `tradeskill_recipe:10066`, `items:19876`, `items:19877`) `freporte-d02ecf`
+- `[Items/Obtainability]` ~~For sleeves and pantaloons he asks for young gila monster bile (19876), and for the robe gila monster bile (19877). Recipes 10063, 10064 and 10066 all want Gila Monster Hatchling Bile (19875), so the combines he describes are refused. 19876 and 19877 exist and drop in nro.~~ **fixed** (degrades; [freporte/Marv_Orilis.lua:22](<../../content/quests/freporte/Marv_Orilis.lua#L22>), [freporte/Marv_Orilis.lua:25](<../../content/quests/freporte/Marv_Orilis.lua#L25>), [freporte/Marv_Orilis.lua:28](<../../content/quests/freporte/Marv_Orilis.lua#L28>), `tradeskill_recipe:10063`, `tradeskill_recipe:10064`, `tradeskill_recipe:10066`, `items:19876`, `items:19877`) `freporte-d02ecf`
 
 **Steps to full completion**
 
@@ -1190,9 +1190,9 @@ This hand-in is the last step of the wiki quest Message Intercept, and it works.
 
 ### Rigg Nostra (freporte)
 
-**Rigg Nostra (freporte)** | **PARTIAL** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:ecommons
+**Rigg Nostra (freporte)** | **COMPLETE** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:ecommons
 
-Second part of the Coalition rogue quest: the goods can be traded for the blue gem, but the orc who takes the crate attacks the player, and one of Rigg's two keywords doesn't work.
+(Repaired; at the audit PARTIAL:) Second part of the Coalition rogue quest: the goods can be traded for the blue gem, but the orc who takes the crate attacks the player, and one of Rigg's two keywords doesn't work.
 
 `repo:freporte/Rigg_Nostra`
 
@@ -1208,10 +1208,10 @@ Second part of the Coalition rogue quest: the goods can be traded for the blue g
 
 **Missing / broken**
 
-- `[Script]` Rigg says [crate of pick heads] but the script tests 'crate of pickhead', so he never tells the player about Grendig at the Freeport Inn. (degrades; [freporte/Rigg_Nostra.lua:2](<../../content/quests/freporte/Rigg_Nostra.lua#L2>), [freporte/Rigg_Nostra.lua:13](<../../content/quests/freporte/Rigg_Nostra.lua#L13>)) `freporte-071a43`
-- `[Script]` The orc keeps every wrong item: no return_items in EVENT_ITEM. (degrades; [freporte/10202.pl:3](<../../content/quests/freporte/10202.pl#L3>)) `freporte-e15928`
+- `[Script]` ~~Rigg says [crate of pick heads] but the script tests 'crate of pickhead', so he never tells the player about Grendig at the Freeport Inn.~~ **fixed** (degrades; [freporte/Rigg_Nostra.lua:2](<../../content/quests/freporte/Rigg_Nostra.lua#L2>), [freporte/Rigg_Nostra.lua:13](<../../content/quests/freporte/Rigg_Nostra.lua#L13>)) `freporte-071a43`
+- `[Script]` ~~The orc keeps every wrong item: no return_items in EVENT_ITEM.~~ **fixed** (degrades; [freporte/10202.pl:3](<../../content/quests/freporte/10202.pl#L3>)) `freporte-e15928`
 - `[Script]` Rigg's closing line never shows: event_signal calls string.Format, which doesn't exist, and a signal carries no e.other. The orc's own text already sends the player to Tovan. (cosmetic; [freporte/Rigg_Nostra.lua:24](<../../content/quests/freporte/Rigg_Nostra.lua#L24>), [server/zone/lua_parser_events.cpp:239](<../../server/zone/lua_parser_events.cpp#L239>)) `freporte-eac574`
-- `[Faction]` The orc who should take the crate is on the Deathfist Orcs faction and attacks any player he sees within 70 units. Once he fights, the trade is refused. Only a quick hand-in, or one started while hidden, gets through; killing him gives nothing. (degrades; `npc_types:10202`, `npc_faction_entries:17143/375`, `faction_list:375`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>)) `freporte-42bc78`
+- `[Faction]` ~~The orc who should take the crate is on the Deathfist Orcs faction and attacks any player he sees within 70 units. Once he fights, the trade is refused. Only a quick hand-in, or one started while hidden, gets through; killing him gives nothing.~~ **fixed** (degrades; `npc_types:10202`, `npc_faction_entries:17143/375`, `faction_list:375`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>)) `freporte-42bc78`
 
 **Steps to full completion**
 
@@ -1242,9 +1242,9 @@ Second part of the Coalition rogue quest: the goods can be traded for the blue g
 
 ### Rolfic Gohar (freporte)
 
-**Rolfic Gohar (freporte)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Rolfic Gohar (freporte)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands back the note Brutol sends him, so the player gets no kit and no list of pieces. The armor can still be made with a kit meant for another set.
+(Repaired; at the audit PARTIAL:) Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands back the note Brutol sends him, so the player gets no kit and no list of pieces. The armor can still be made with a kit meant for another set.
 
 `repo:freporte/Rolfic_Gohar`
 
@@ -1260,8 +1260,8 @@ Dismal Warrior armor: Rolfic waits for a Sealed Letter nobody gives and hands ba
 
 **Missing / broken**
 
-- `[Script]` The hand-in tests item 26644 instead of 19843, so the player never gets the Mail Assembly Kit or the list of armor pieces from him. The armor can only be made with a kit from another quest, which nothing suggests. (degrades; [freporte/Rolfic_Gohar.lua:33](<../../content/quests/freporte/Rolfic_Gohar.lua#L33>), [freporte/Brutol_Rhaksen.lua:6](<../../content/quests/freporte/Brutol_Rhaksen.lua#L6>), `items:19843`, `items:26644`, [freporte/Jerra_Renlock.lua:31](<../../content/quests/freporte/Jerra_Renlock.lua#L31>), [freporte/Zhem_Xecia.lua:12](<../../content/quests/freporte/Zhem_Xecia.lua#L12>)) `freporte-eabd68`
-- `[Script]` For the boots he gives the Crude Bracer Mold 19632 instead of the Crude Boot Mold 19634, so the boots can't be made from his mold. (degrades; [freporte/Rolfic_Gohar.lua:20](<../../content/quests/freporte/Rolfic_Gohar.lua#L20>), `tradeskill_recipe:8615`, `items:19634`) `freporte-e29d6b`
+- `[Script]` ~~The hand-in tests item 26644 instead of 19843, so the player never gets the Mail Assembly Kit or the list of armor pieces from him. The armor can only be made with a kit from another quest, which nothing suggests.~~ **fixed** (degrades; [freporte/Rolfic_Gohar.lua:33](<../../content/quests/freporte/Rolfic_Gohar.lua#L33>), [freporte/Brutol_Rhaksen.lua:6](<../../content/quests/freporte/Brutol_Rhaksen.lua#L6>), `items:19843`, `items:26644`, [freporte/Jerra_Renlock.lua:31](<../../content/quests/freporte/Jerra_Renlock.lua#L31>), [freporte/Zhem_Xecia.lua:12](<../../content/quests/freporte/Zhem_Xecia.lua#L12>)) `freporte-eabd68`
+- `[Script]` ~~For the boots he gives the Crude Bracer Mold 19632 instead of the Crude Boot Mold 19634, so the boots can't be made from his mold.~~ **fixed** (degrades; [freporte/Rolfic_Gohar.lua:20](<../../content/quests/freporte/Rolfic_Gohar.lua#L20>), `tradeskill_recipe:8615`, `items:19634`) `freporte-e29d6b`
 
 **Steps to full completion**
 
@@ -1309,9 +1309,9 @@ A dead copy of a later-era quest script: Sir Artanis stands in North Freeport, w
 
 ### Ton Twostring (freporte)
 
-**Ton Twostring (freporte)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:gfaydark, CROSS_ZONE:highkeep, CROSS_ZONE:rivervale
+**Ton Twostring (freporte)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:gfaydark, CROSS_ZONE:highkeep, CROSS_ZONE:rivervale
 
-A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This file never runs, and the Ton who exists in North Freeport takes the pouch only together with a second one from another bard.
+(Repaired; at the audit PARTIAL:) A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This file never runs, and the Ton who exists in North Freeport takes the pouch only together with a second one from another bard.
 
 `repo:freporte/Ton_Twostring`
 
@@ -1325,7 +1325,7 @@ A step of the wiki quest Going Postal (mail from Kelethin to Freeport). This fil
 
 **Missing / broken**
 
-- `[Script]` The only script that takes pouch 18166 alone is this one, and it never loads. In North Freeport the delivery is handed back unless the player also has pouch 18164 from another city, which nothing tells him. (degrades; [freporte/Ton_Twostring.pl:47](<../../content/quests/freporte/Ton_Twostring.pl#L47>), [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>), `npc_types:8101`, [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>)) `freporte-0eaad5`
+- `[Script]` ~~The only script that takes pouch 18166 alone is this one, and it never loads. In North Freeport the delivery is handed back unless the player also has pouch 18164 from another city, which nothing tells him.~~ **fixed** (degrades; `content/quests/freporte/Ton_Twostring.pl:47`, [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>), `npc_types:8101`, [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>)) `freporte-0eaad5`
 
 **Steps to full completion**
 
@@ -1375,9 +1375,9 @@ Start and third step of the Coalition of Tradefolk rogue quest: his part works; 
 
 ### Verona Rankin (freporte)
 
-**Verona Rankin (freporte)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nro, CROSS_ZONE:sro
+**Verona Rankin (freporte)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nro, CROSS_ZONE:sro
 
-Coalition Trader armor and dirk for rogues: the dirk works, but Verona never hands over the Curing Kit that the armor is made in.
+(Repaired; at the audit PARTIAL:) Coalition Trader armor and dirk for rogues: the dirk works, but Verona never hands over the Curing Kit that the armor is made in.
 
 `repo:freporte/Verona_Rankin`
 
@@ -1392,7 +1392,7 @@ Coalition Trader armor and dirk for rogues: the dirk works, but Verona never han
 
 **Missing / broken**
 
-- `[Script]` She takes the note and says 'Use this Curing Kit', but gives nothing. The armor can only be made with a kit meant for another quest. (degrades; [freporte/Verona_Rankin.lua:40](<../../content/quests/freporte/Verona_Rankin.lua#L40>), [freporte/Verona_Rankin.lua:41](<../../content/quests/freporte/Verona_Rankin.lua#L41>), `items:17125`) `freporte-1dd51e`
+- `[Script]` ~~She takes the note and says 'Use this Curing Kit', but gives nothing. The armor can only be made with a kit meant for another quest.~~ **fixed** (degrades; [freporte/Verona_Rankin.lua:40](<../../content/quests/freporte/Verona_Rankin.lua#L40>), [freporte/Verona_Rankin.lua:41](<../../content/quests/freporte/Verona_Rankin.lua#L41>), `items:17125`) `freporte-1dd51e`
 - `[Faction]` The dirk hand-in raises Coalition of TradeFolk III (5017), while she is on Coalition of Tradefolk Underground (336). (cosmetic; [freporte/Verona_Rankin.lua:46](<../../content/quests/freporte/Verona_Rankin.lua#L46>), `npc_faction_entries:18261/336`) `freporte-c4dc71`
 
 **Steps to full completion**

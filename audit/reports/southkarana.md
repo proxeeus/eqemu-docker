@@ -332,7 +332,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Tesch Val Scrolls | [qeynos](qeynos.md) | PARTIAL |
-| The Bread Shipment (East Freeport) | [freporte](freporte.md) | MISSING |
+| The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
 | The Bread Shipment (Erudin) | [erudnext](erudnext.md) | MISSING |
 | The Bread Shipment (Feerrott) | [feerrott](feerrott.md) | MISSING |
 | The Bread Shipment (Halas) | [halas](halas.md) | MISSING |

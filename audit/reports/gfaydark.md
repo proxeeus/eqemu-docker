@@ -757,7 +757,7 @@ Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and 
 
 - `[Script]` Wuleran never offers the job and doesn't take the bread; the no-drop bag comes back without a reward. (blocks; [gfaydark/Innkeep_Wuleran.pl:1](<../../content/quests/gfaydark/Innkeep_Wuleran.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Kelethin)`) `gfaydark-0e65a7`
 - `[Script]` His other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, [gfaydark/Innkeep_Wuleran.pl:1](<../../content/quests/gfaydark/Innkeep_Wuleran.pl#L1>)) `gfaydark-c3759b`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `gfaydark-8e9372`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `gfaydark-8e9372`
 
 **Steps to full completion**
 

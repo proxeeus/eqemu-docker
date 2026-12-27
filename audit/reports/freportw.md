@@ -1243,7 +1243,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Assist the Great Xelha | [freporte](freporte.md) | PARTIAL |
+| Assist the Great Xelha | [freporte](freporte.md) | COMPLETE |
 | Behead the Freeport Militia | [freportn](freportn.md) | PARTIAL |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Corrupt Guards (Cleric version) | [freportn](freportn.md) | PARTIAL |
@@ -1252,7 +1252,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Fleshy Orbs | [qeynos2](qeynos2.md) | PARTIAL |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |
-| Message Intercept | [freporte](freporte.md) | PARTIAL |
+| Message Intercept | [freporte](freporte.md) | COMPLETE |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Note for Janam | [freporte](freporte.md) | COMPLETE |
 | Note for Rebby | [freporte](freporte.md) | COMPLETE |

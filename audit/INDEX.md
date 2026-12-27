@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 413, PARTIAL 392, BROKEN 164, MISSING 59, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 429, PARTIAL 377, BROKEN 164, MISSING 58, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -33,7 +33,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [feerrott](manifests/feerrott.json) | The Feerrott | Classic | 0 | 1 | 5 | 0 | 19 | 39 | done | [report](reports/feerrott.md): 6 audited, PARTIAL 1, MISSING 1, REPO_ONLY_EXTRA 4 |
 | [felwithea](manifests/felwithea.json) | Northern Felwithe | Classic | 11 | 1 | 7 | 5 | 10 | 24 | done | [report](reports/felwithea.md): 19 audited, COMPLETE 2, PARTIAL 7, BROKEN 4, REPO_ONLY_EXTRA 6 |
 | [felwitheb](manifests/felwitheb.json) | Southern Felwithe | Classic | 3 | 1 | 4 | 0 | 8 | 7 | done | [report](reports/felwitheb.md): 8 audited, COMPLETE 1, PARTIAL 3, REPO_ONLY_EXTRA 4 |
-| [freporte](manifests/freporte.json) | East Freeport | Classic | 23 | 1 | 23 | 11 | 22 | 92 | done | [report](reports/freporte.md): 47 audited, COMPLETE 16, PARTIAL 15, MISSING 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 14 |
+| [freporte](manifests/freporte.json) | East Freeport | Classic | 23 | 1 | 23 | 11 | 22 | 92 | done | [report](reports/freporte.md): 47 audited, COMPLETE 32, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 14 |
 | [freportn](manifests/freportn.json) | North Freeport | Classic | 12 | 0 | 19 | 2 | 12 | 66 | done | [report](reports/freportn.md): 31 audited, COMPLETE 16, PARTIAL 5, BROKEN 2, REPO_ONLY_EXTRA 8 |
 | [freportw](manifests/freportw.json) | West Freeport | Classic | 19 | 0 | 15 | 6 | 25 | 87 | done | [report](reports/freportw.md): 34 audited, COMPLETE 6, PARTIAL 9, BROKEN 5, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 13 |
 | [gfaydark](manifests/gfaydark.json) | The Greater Faydark | Classic | 23 | 1 | 14 | 7 | 19 | 80 | done | [report](reports/gfaydark.md): 38 audited, COMPLETE 9, PARTIAL 16, MISSING 1, REPO_ONLY_EXTRA 12 |

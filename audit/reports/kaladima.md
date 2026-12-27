@@ -801,7 +801,7 @@ Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and sh
 
 - `[Script]` Gretta has no hand-in. The no-drop bread comes back without a reward. (blocks; [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>), `items:1838`, `wiki:The_Bread_Shipment_(Kaladim)`) `kaladima-af8736`
 - `[Script]` Gretta only answers with 'what' in front: 'what help to bake', 'what fetch some bread'. The bracketed words alone get no reply. (degrades; [kaladima/Gretta_Mottle.pl:5](<../../content/quests/kaladima/Gretta_Mottle.pl#L5>), [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>)) `kaladima-d854ba`
-- `[NPC/Spawn]` Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him. (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `kaladima-1efeaf`
+- `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `kaladima-1efeaf`
 
 **Steps to full completion**
 

@@ -850,7 +850,7 @@ Freeport end of the wiki quest Going Postal: his own three pouches can be delive
 | Errand for Tonmerk | [qeynos2](qeynos2.md) | PARTIAL |
 | Errand for Wolten | [qeynos](qeynos.md) | PARTIAL |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
-| Groflah Steadirt's Death | [freporte](freporte.md) | PARTIAL |
+| Groflah Steadirt's Death | [freporte](freporte.md) | COMPLETE |
 | Marr Minnows for Palon | [freportw](freportw.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
