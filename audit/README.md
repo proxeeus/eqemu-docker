@@ -20,6 +20,7 @@ To only read, open [dashboard.html](dashboard.html) itself or [INDEX.md](INDEX.m
 | `spells/` | Spell audit: every spell id in items, NPC and bot lists, traps and quests that the client's `spdat.eff` lacks, with the SQL for the safe fixes; open `spells/dashboard.html` to browse it. Rerun with `python3 tools/spell_audit/spell_audit.py` |
 | `worn_effects/` | Worn effects: items whose classic worn spell (P2002) our item table lost or flattened into stat columns, with the SQL that puts the spell back and takes the matching columns away. Rerun with `python3 tools/worn_effects/worn_effects.py` |
 | `missing_drops/` | Three era weapons that dropped from nothing (Icy Blade, Deadwood Stave, Runebladed Sword of Night): the cause, the source of each value, and the SQL that restores them with its rollback |
+| `ambient_effects/` | Ambient effects (smoke, fire, sparkles) whose number is blank: 53 restored from Project 2002 for Stonebrunt and the Plane of Growth (applied 2026-12-27), with the SQL and its rollback; 669 more have no known number |
 
 The same from the command line, in the `eqemu-docker` folder:
 

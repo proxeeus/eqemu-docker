@@ -90,7 +90,7 @@ the same number `/discipline` sends) and 0 when it ends. **Not yet tried in game
 
 ## Bolt spells
 
-Added 2026-12-27, all read in the client (*checked*), **not yet tried in game**. The client has a real bolt: projectile
+Added 2026-12-27, all read in the client (*checked*), and the fire bolt was seen in game the same day; the ice one is **not yet tried**. The client has a real bolt: projectile
 type 9 with the spell id in the packet (`0x2045` -> `0x4ac67c`). The server sent an arrow with spell id 0.
 
 - **Trail:** the flight stage of the spell's record in `spells.eff` (`0x4ad1a4`). Record 0 (fire) for Lightning Bolt and
@@ -99,6 +99,74 @@ type 9 with the spell id in the packet (`0x2045` -> `0x4ac67c`). The server sent
 - **Flight:** speed 1.5, the server's own default, from half the caster's height, homing like an arrow (`0x4ad574`).
 - **Gesture:** the client makes the caster's gesture (44) from this packet, so the server's own one is not sent as well.
 - **Not in the 2001 client:** Ball of Lava (3005) and Firebolt of Tallon (3318). They borrow Lava Bolt's look.
+
+## Small leftovers
+
+Added 2026-12-27, all read in the client (*checked*), **not yet tried in game**.
+
+| What | Client | Before, and now |
+|---|---|---|
+| Burning, drowning, falling, traps, seen by others | Text for types 250 to 253 in the damage packet `0x2058` (`0x4c5e50`): "X was injured by falling.", "X was skewered by a spear." It reads no `0x201e` | The server passed on `0x201e`. Now it sends `0x2058` to those nearby |
+| What killed them | "X has burned / choked / fallen to death" goes by the type byte in the death packet `0x204a` (`0x4c555f`) | The type was lost, so others read "X died." or "X has been slain". Now it is kept |
+| /kick | `0x206d`: "Thou hast been expelled by the gods", then it closes the connection | Never sent. Now it is, for /kick, `#kick` and kicks from another zone |
+| /kill on a player | `0x206c`: "X HAS BEEN STRUCK DOWN BY THE GODS". Only the death packet really kills | Never sent, and a player in another zone wasn't killed at all. Now both work |
+| PvP question | `0x21cf`, empty: opens the question for 20 seconds; Yes sends `0x21cf` back, No sends nothing | A quest switched PvP on without asking. Now the client asks first. `#set pvp` doesn't ask |
+| Sky | `0x21e2` {u32 sky type, 8 at most} | `#set zone sky` showed nothing. Now it does, also for players who zone in later |
+
+Not needed:
+
+- **Corpse "freshening" (`0x2106`):** spell effect 72. No spell has it, in the client's `spdat.eff` or in `spells_new`.
+- **Weapon lost to a disarm (`0x21b2`):** only follows `0x20aa`, which the server never sends.
+- **"The door says" (`0x2116`):** nothing on the server speaks as a door.
+
+## World objects
+
+Added 2026-12-27, read in the client, its zone files and the live database (*checked*). No code was needed.
+
+- **Placed objects (`0x20f6`, `0x4b00af`):** a model at a spot, with a size from 0.1 to 10. A door packet does the same
+  without the size. The zone files place 94 ladders and all the grass themselves. The only props with a size of their own
+  that the client has are five crates in Kerra Isle, next to a door to `tutorialb`, a zone from years after 2001.
+- **Numbered keys (`0x210f`, `0x2115`):** the server can stamp a number on a key (item type 39), and the client sends it
+  when that key is used on a door of type 56. No door or item of ours works that way.
+- **Changing a door's number (`0x2122`):** a respawned door (`0x2095`) carries it already.
+- **All doors in one packet (`0x21f7`):** the same as one packet per door.
+- **Ambient effects (door type 53):** the packets were right, the data isn't. 726 of 733 had no effect number; 53 were restored
+  for Stonebrunt and the Plane of Growth, 690 are still blank (see `audit/ambient_effects/`).
+
+## GM tools
+
+Added 2026-12-27, read in the client (*checked*). Written, not yet tried in game.
+
+- **Mute, no attack, snoop:** the client has a switch for each (`0x2079`, `0x2078`, `0x207a`) but no command to start one.
+  New: `#set mute`, `#set no_attack` (kept across zones and logins, and enforced by the server as well) and `#snoop`
+  (until one of the two leaves the zone).
+- **Popups (server fault):** `#show stats`, `#show skills` and about 35 other places, some bot commands among them, answer
+  in a popup window. This client has none, so nothing showed. They now come as chat lines.
+- **`#show inventory` and `#emptyinventory` (server fault):** they read the server's own copy of the bags, which goes stale
+  as you move things. It is now read again first. A wipe also left the range and ammo items on screen.
+- **Bank deletes (server fault):** the client can only delete worn and carried slots (`0x492102`, `0x491dd7`). For a bank
+  slot it follows a pointer from an unrelated part of the profile and could crash. Those are no longer sent. A wipe
+  uses the client's own bank packet instead (`0x21b4`: every item with a given number; 0 for bags and for whatever was in
+  the bank at zone-in).
+- **Soulmarks:** praises and warnings a GM keeps about a player. `/praise <name> <PID> <text>`, `/warn <name> <PID> <text>`,
+  and `/inquire <name> <PID>` opens them in the guide screen, where a type set to NULL deletes one. The name is enough; the
+  PID can be anything. They belong to the account, 12 at most, and are kept in a data bucket. GM status as for petitions.
+
+## Guild wars
+
+Added 2026-12-27, read in the client (*checked*). Written, not yet tried in game.
+
+- **How it goes:** a guild leader types `/guildwar <name> <days>` or targets the other leader. A box opens on the other
+  side for ten seconds. On Yes both guilds are at war for that many days, 14 at most, and it ends by itself. `/guildpeace`
+  works the same way and ends it early. Both leaders have to be in the same zone.
+- **The rule for fighting:** for a weapon swing, `0x4b2561` allows any two players who are both in a guild, and leaves it to
+  the server to refuse. For a harmful spell it still wants PvP on both sides, or a duel. So a war is fought with weapons and
+  pets only, and the server refuses spells too, or the two sides would disagree about what landed.
+- **No war list:** the client keeps none. Typing `/guildwar` with no name and no target lists your guild's wars, which is
+  our own addition.
+- **Bots** never attack players, war or not.
+- **Kept in:** a data bucket per war, `guild_war_<id>_<id>`, that expires by itself. Every zone hears of a change.
+- **Guild 512 and up** can't ask: the box looks the guild's name up in a table of 512 without checking.
 
 ## Struct sizes that differ (mostly harmless)
 ClientZoneEntry: the client sends 36 bytes, the struct is 34. NameApproval: 40 vs 38. ClickObjectAck: 20 vs 22.
