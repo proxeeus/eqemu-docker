@@ -1153,7 +1153,7 @@ Berserker newbie armor plus a bandit sash hand-in for the Axe of the Strongbear.
 | Quest | Audited in | Status |
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | HEHE Meat Quest | [grobb](grobb.md) | PARTIAL |
 | Teir`Dal Courier | [neriakb](neriakb.md) | BROKEN |
 | Urako's Big Mistake | [grobb](grobb.md) | BROKEN |

@@ -196,14 +196,14 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
-| High Guard Battlestaff | [erudnext](erudnext.md) | MISSING |
+| High Guard Battlestaff | [erudnext](erudnext.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
 | Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | Scout Blade | [gfaydark](gfaydark.md) | PARTIAL |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
-| The Bridge | [erudnext](erudnext.md) | BROKEN |
+| The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Lottery Ticket | [freporte](freporte.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |

@@ -74,7 +74,7 @@ Dom K`Perl trades the emerald for Before Green, but the other book never drops a
 | Beguile Plants Quest | [firiona](firiona.md) | COMPLETE |
 | Cannibalize II (Evil) | [timorous](timorous.md) | COMPLETE |
 | Cannibalize II (Good) | [firiona](firiona.md) | PARTIAL |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Handy Shillelagh | [firiona](firiona.md) | COMPLETE |
 | Key to Charasis Quest | [swampofnohope](swampofnohope.md) | COMPLETE |
 | Medallion of the Kylong Quest | [lakeofillomen](lakeofillomen.md) | PARTIAL |

@@ -2860,7 +2860,7 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
 | Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
-| The Bridge | [erudnext](erudnext.md) | BROKEN |
+| The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Crate (evil) | [qeynos2](qeynos2.md) | PARTIAL |
 | The Crate (good) | [qeynos2](qeynos2.md) | PARTIAL |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |

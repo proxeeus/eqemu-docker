@@ -95,7 +95,7 @@ A later-era page quest. Its items can't be seen by this client and both torn pag
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Fusibility Research | [westwastes](westwastes.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |

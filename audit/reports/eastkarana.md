@@ -83,7 +83,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 |---|---|---|
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| High Guard Battlestaff | [erudnext](erudnext.md) | MISSING |
+| High Guard Battlestaff | [erudnext](erudnext.md) | COMPLETE |
 | Hopeless Love, Part 1 | [freportw](freportw.md) | BROKEN |
 | Lionskin Gloves Quest | [kithicor](kithicor.md) | BROKEN |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |

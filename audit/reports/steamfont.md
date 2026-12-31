@@ -203,7 +203,7 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Hero Bracers Quest | [qeynos](qeynos.md) | COMPLETE |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | BROKEN |
 | Minotaur Horns | [akanon](akanon.md) | COMPLETE |
-| Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
+| Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Rusted Black Boxes | [akanon](akanon.md) | COMPLETE |
@@ -212,5 +212,5 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
 | Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
-| The Bridge | [erudnext](erudnext.md) | BROKEN |
+| The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |

@@ -1257,7 +1257,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Note for Janam | [freporte](freporte.md) | COMPLETE |
 | Note for Rebby | [freporte](freporte.md) | COMPLETE |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
-| Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
+| Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |

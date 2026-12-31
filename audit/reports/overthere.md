@@ -781,7 +781,7 @@ Quest for the later level 60 version of the Temple of Droga, whose goblins don't
 | Crusader's Tests | [cabeast](cabeast.md) | COMPLETE |
 | Dragon Scales Quest | [firiona](firiona.md) | BROKEN |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Iksar Prisoner Quest | [cabeast](cabeast.md) | BROKEN |
 | Illusion: Iksar Quest | [firiona](firiona.md) | COMPLETE |
 | Kwinn's Quest | [firiona](firiona.md) | COMPLETE |

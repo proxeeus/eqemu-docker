@@ -67,5 +67,5 @@ The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
-| The Geologist's Purloined Tools | [erudnext](erudnext.md) | BROKEN |
-| Zombie Flesh Quest | [erudnext](erudnext.md) | PARTIAL |
+| The Geologist's Purloined Tools | [erudnext](erudnext.md) | COMPLETE |
+| Zombie Flesh Quest | [erudnext](erudnext.md) | COMPLETE |

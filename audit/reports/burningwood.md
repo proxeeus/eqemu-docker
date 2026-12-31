@@ -314,7 +314,7 @@ A working step of Shaman Skull Quest No. 6 (wiki: Shaman_Skull_Quests), which th
 |---|---|---|
 | Cleric Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
 | Dragon Scales Quest | [firiona](firiona.md) | BROKEN |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |
 | The Velium Focus | [thurgadina](thurgadina.md) | BROKEN |

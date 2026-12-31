@@ -920,7 +920,7 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 | Quest | Audited in | Status |
 |---|---|---|
 | Drosco the Zombie (good) | [qeynos](qeynos.md) | BROKEN |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Find Lucie Elron | [qeynos](qeynos.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
 | Hurrieta's Tunic Quest | [qeynos](qeynos.md) | PARTIAL |

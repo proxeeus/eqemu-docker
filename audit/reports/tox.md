@@ -281,7 +281,7 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Ilanic's Scroll | [erudnint](erudnint.md) | BROKEN |
 | Kobold Killing | [qeynos](qeynos.md) | PARTIAL |
 | Kobold Shaman Paws | [erudnext](erudnext.md) | COMPLETE |
-| Peacekeeper Staff Quest | [erudnext](erudnext.md) | BROKEN |
+| Peacekeeper Staff Quest | [erudnext](erudnext.md) | COMPLETE |
 | Poacher's Head Quest (Erudin) | [erudnext](erudnext.md) | COMPLETE |
 | Poacher's Head Quest (Surefall Glade) | [qrg](qrg.md) | COMPLETE |
 | Poacher Leader | [erudnext](erudnext.md) | COMPLETE |
