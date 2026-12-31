@@ -268,7 +268,7 @@ Later era: Art Keeper newbie armor and the Art Keepers Initiate Staff. Both work
 |---|---|---|
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
-| Feskr's Supplies | [kerraridge](kerraridge.md) | MISSING |
+| Feskr's Supplies | [kerraridge](kerraridge.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |

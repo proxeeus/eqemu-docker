@@ -324,7 +324,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Cromil's Remains | [kaladimb](kaladimb.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
-| Health Potion | [kerraridge](kerraridge.md) | MISSING |
+| Health Potion | [kerraridge](kerraridge.md) | COMPLETE |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |

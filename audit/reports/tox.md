@@ -276,7 +276,7 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Cazic Thule Symbol Quests | [paineel](paineel.md) | BROKEN |
 | Collier's Weapon Treatment | [erudnext](erudnext.md) | COMPLETE |
 | Experienced Courier | [paineel](paineel.md) | PARTIAL |
-| First Test of Kejaar | [kerraridge](kerraridge.md) | MISSING |
+| First Test of Kejaar | [kerraridge](kerraridge.md) | COMPLETE |
 | Heretic Battle | [erudnint](erudnint.md) | PARTIAL |
 | Ilanic's Scroll | [erudnint](erudnint.md) | BROKEN |
 | Kobold Killing | [qeynos](qeynos.md) | PARTIAL |
@@ -285,9 +285,9 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Poacher's Head Quest (Erudin) | [erudnext](erudnext.md) | COMPLETE |
 | Poacher's Head Quest (Surefall Glade) | [qrg](qrg.md) | COMPLETE |
 | Poacher Leader | [erudnext](erudnext.md) | COMPLETE |
-| Rat Teeth | [kerraridge](kerraridge.md) | MISSING |
+| Rat Teeth | [kerraridge](kerraridge.md) | COMPLETE |
 | Rungupp (Quest) | [erudnint](erudnint.md) | PARTIAL |
-| Second Test of Kejaar | [kerraridge](kerraridge.md) | MISSING |
+| Second Test of Kejaar | [kerraridge](kerraridge.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Skeleton Killing | [erudnext](erudnext.md) | COMPLETE |
 | The Fisherman | [paineel](paineel.md) | PARTIAL |

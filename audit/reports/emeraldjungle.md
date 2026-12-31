@@ -50,7 +50,7 @@ Luclin content: the gorilla totem step of a Shar Vahl quest. It can't run here, 
 | Quest | Audited in | Status |
 |---|---|---|
 | Handy Shillelagh | [firiona](firiona.md) | COMPLETE |
-| Health Potion | [kerraridge](kerraridge.md) | MISSING |
+| Health Potion | [kerraridge](kerraridge.md) | COMPLETE |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | The Tome Raider | [kaesora](kaesora.md) | BROKEN |

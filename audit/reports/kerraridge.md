@@ -8,29 +8,29 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 11 | 0 | 1 | 1 | 9 | 0 | 0 |
+| 11 | 11 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Feskr's Supplies | MISSING | HIGH | Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be found. |
-| First Test of Kejaar | MISSING | HIGH | The emissary and his head exist, but Shazda Asad has only a combat line. |
-| Fish Dinner | MISSING | HIGH | Roary has only a combat line, and the darkwater piranha drops nothing. |
-| Gnomish Toy | MISSING | HIGH | Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit's contraption drops nothing. |
-| Health Potion | MISSING | HIGH | All three ingredients can be obtained, but Errrak Thickshank has only a combat line. |
-| Rat Teeth | MISSING | HIGH | The Sharp Tooth drops, but Thalith Mamluk has only a combat line. |
-| Razortooth | BROKEN | HIGH | Feren's dialogue and hand-in work, but the fish that should carry the Razor Tooth has the wrong loot table, so nothing drops it. |
-| Second Test of Kejaar | MISSING | HIGH | Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head. |
-| Shiny Rings | MISSING | HIGH | The three fungi drop and the rings exist, but Melixis has no script. |
-| Sylvani Leaf Quest | MISSING | HIGH | The Sylvani Leaf drops, but Urkath Greyface has only a combat line. |
-| Wislen Mamluk's Catfish | PARTIAL | HIGH | A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can lose items. |
+| Feskr's Supplies | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be found. |
+| First Test of Kejaar | COMPLETE | HIGH | (Repaired; at the audit MISSING:) The emissary and his head exist, but Shazda Asad has only a combat line. |
+| Fish Dinner | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Roary has only a combat line, and the darkwater piranha drops nothing. |
+| Gnomish Toy | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit's contraption drops nothing. |
+| Health Potion | COMPLETE | HIGH | (Repaired; at the audit MISSING:) All three ingredients can be obtained, but Errrak Thickshank has only a combat line. |
+| Rat Teeth | COMPLETE | HIGH | (Repaired; at the audit MISSING:) The Sharp Tooth drops, but Thalith Mamluk has only a combat line. |
+| Razortooth | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Feren's dialogue and hand-in work, but the fish that should carry the Razor Tooth has the wrong loot table, so nothing drops it. |
+| Second Test of Kejaar | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head. |
+| Shiny Rings | COMPLETE | HIGH | (Repaired; at the audit MISSING:) The three fungi drop and the rings exist, but Melixis has no script. |
+| Sylvani Leaf Quest | COMPLETE | HIGH | (Repaired; at the audit MISSING:) The Sylvani Leaf drops, but Urkath Greyface has only a combat line. |
+| Wislen Mamluk's Catfish | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can lose items. |
 
 ## Quests
 
 ### Feskr's Supplies
 
-**Feskr's Supplies** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:felwithea, CROSS_ZONE:southkarana, CROSS_ZONE:eastkarana
+**Feskr's Supplies** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:felwithea, CROSS_ZONE:southkarana, CROSS_ZONE:eastkarana
 
-Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be found.
+(Repaired; at the audit MISSING:) Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be found.
 
 `wiki:Feskr's_Supplies`
 
@@ -46,8 +46,8 @@ Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be fou
 
 **Missing / broken**
 
-- `[Script]` Feskr doesn't talk and has no hand-in; he keeps the four items and gives nothing. (blocks; [kerraridge/Feskr_Drinkmaker.lua:1](<../../content/quests/kerraridge/Feskr_Drinkmaker.lua#L1>), `npc_types:74058`) `kerraridge-40dc0b`
-- `[Items/Obtainability]` Thunderhoof Mushroom (14914) has no source. The wiki has it foraged in South Karana. (blocks; `items:14914`, `forage:401`, `wiki:Thunderhoof_Mushroom`) `kerraridge-79202b`
+- `[Script]` ~~Feskr doesn't talk and has no hand-in; he keeps the four items and gives nothing.~~ **fixed** (blocks; [kerraridge/Feskr_Drinkmaker.lua:1](<../../content/quests/kerraridge/Feskr_Drinkmaker.lua#L1>), `npc_types:74058`) `kerraridge-40dc0b`
+- `[Items/Obtainability]` ~~Thunderhoof Mushroom (14914) has no source. The wiki has it foraged in South Karana.~~ **fixed** (blocks; `items:14914`, `forage:401`, `wiki:Thunderhoof_Mushroom`) `kerraridge-79202b`
 
 **Steps to full completion**
 
@@ -85,9 +85,9 @@ Feskr has only a combat line, and the Thunderhoof Mushroom he needs can't be fou
 
 ### First Test of Kejaar
 
-**First Test of Kejaar** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:tox
+**First Test of Kejaar** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-The emissary and his head exist, but Shazda Asad has only a combat line.
+(Repaired; at the audit MISSING:) The emissary and his head exist, but Shazda Asad has only a combat line.
 
 `wiki:First_Test_of_Kejaar`
 
@@ -101,8 +101,8 @@ The emissary and his head exist, but Shazda Asad has only a combat line.
 
 **Missing / broken**
 
-- `[Script]` Shazda Asad doesn't talk and has no hand-in, so the Kejaar Totem can't be obtained. The no-drop head comes back. (blocks; [kerraridge/Shazda_Asad.lua:1](<../../content/quests/kerraridge/Shazda_Asad.lua#L1>), `npc_types:74032`, `items:10343`) `kerraridge-e5bfe7`
-- `[Faction]` Killing an emissary changes no faction. The wiki lists Heretics and Kerra Isle better, and High Council, High Guard and Merchants of Erudin worse. (degrades; `npc_faction:17118`, `npc_faction_entries:17118/1003`, `wiki:First_Test_of_Kejaar`) `kerraridge-79433b`
+- `[Script]` ~~Shazda Asad doesn't talk and has no hand-in, so the Kejaar Totem can't be obtained. The no-drop head comes back.~~ **fixed** (blocks; [kerraridge/Shazda_Asad.lua:1](<../../content/quests/kerraridge/Shazda_Asad.lua#L1>), `npc_types:74032`, `items:10343`) `kerraridge-e5bfe7`
+- `[Faction]` ~~Killing an emissary changes no faction. The wiki lists Heretics and Kerra Isle better, and High Council, High Guard and Merchants of Erudin worse.~~ **fixed** (degrades; `npc_faction:17118`, `npc_faction_entries:17118/1003`, `wiki:First_Test_of_Kejaar`) `kerraridge-79433b`
 
 **Steps to full completion**
 
@@ -147,9 +147,9 @@ The emissary and his head exist, but Shazda Asad has only a combat line.
 
 ### Fish Dinner
 
-**Fish Dinner** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:nektulos
+**Fish Dinner** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nektulos
 
-Roary has only a combat line, and the darkwater piranha drops nothing.
+(Repaired; at the audit MISSING:) Roary has only a combat line, and the darkwater piranha drops nothing.
 
 `wiki:Fish_Dinner`
 
@@ -164,8 +164,8 @@ Roary has only a combat line, and the darkwater piranha drops nothing.
 
 **Missing / broken**
 
-- `[Script]` Roary doesn't talk and has no hand-in. (blocks; [kerraridge/Roary_Fishpouncer.lua:1](<../../content/quests/kerraridge/Roary_Fishpouncer.lua#L1>), `npc_types:74069`) `kerraridge-9ff8e9`
-- `[Items/Obtainability]` The darkwater piranha has no loot table, so the Raw Darkwater Piranha can't be obtained. The wiki has it as a 100% drop. (blocks; `npc_types:25159`, `items:12318`, `wiki:A_darkwater_piranha`) `kerraridge-c3a865`
+- `[Script]` ~~Roary doesn't talk and has no hand-in.~~ **fixed** (blocks; [kerraridge/Roary_Fishpouncer.lua:1](<../../content/quests/kerraridge/Roary_Fishpouncer.lua#L1>), `npc_types:74069`) `kerraridge-9ff8e9`
+- `[Items/Obtainability]` ~~The darkwater piranha has no loot table, so the Raw Darkwater Piranha can't be obtained. The wiki has it as a 100% drop.~~ **fixed** (blocks; `npc_types:25159`, `items:12318`, `wiki:A_darkwater_piranha`) `kerraridge-c3a865`
 - `[Wiki Discrepancy]` The piranha is level 10 and always up at one spot; on the wiki it is level 14 and a rare spawn in place of the large piranhas. (cosmetic; `npc_types:25159`, `spawnentry:24330/25159`, `wiki:Fish_Dinner`) `kerraridge-646b56`
 
 **Steps to full completion**
@@ -211,9 +211,9 @@ Roary has only a combat line, and the darkwater piranha drops nothing.
 
 ### Gnomish Toy
 
-**Gnomish Toy** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:steamfont
+**Gnomish Toy** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:steamfont
 
-Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit's contraption drops nothing.
+(Repaired; at the audit MISSING:) Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit's contraption drops nothing.
 
 `wiki:Gnomish_Toy`
 
@@ -227,9 +227,9 @@ Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit'
 
 **Missing / broken**
 
-- `[Script]` The kerran tseq have no script: no dialogue, and a hand-in does nothing. (blocks; `npc_types:74003`, `npc_types:74004`, `wiki:Gnomish_Toy`) `kerraridge-3150a1`
+- `[Script]` ~~The kerran tseq have no script: no dialogue, and a hand-in does nothing.~~ **fixed** (blocks; `npc_types:74003`, `npc_types:74004`, `wiki:Gnomish_Toy`) `kerraridge-3150a1`
 - `[Script]` Nilit only answers text that contains 'what creation'; the bracketed word 'creation' alone gets no reply. This step is optional. (cosmetic; [steamfont/Nilit_Druzlit.pl:5](<../../content/quests/steamfont/Nilit_Druzlit.pl#L5>)) `kerraridge-c7fef4`
-- `[Items/Obtainability]` Nilit's contraption has loottable_id 0, so the Gnome Tinkered Toy can't be obtained. Its loot table 2273 (toy at 19%) exists, but no NPC uses it. (blocks; `npc_types:56050`, `lootdrop_entries:9092/6344`, `loottable:2273`, `items:6344`, `wiki:Nilit's_contraption`) `kerraridge-060ed0`
+- `[Items/Obtainability]` ~~Nilit's contraption has loottable_id 0, so the Gnome Tinkered Toy can't be obtained. Its loot table 2273 (toy at 19%) exists, but no NPC uses it.~~ **fixed** (blocks; `npc_types:56050`, `lootdrop_entries:9092/6344`, `loottable:2273`, `items:6344`, `wiki:Nilit's_contraption`) `kerraridge-060ed0`
 
 **Steps to full completion**
 
@@ -266,9 +266,9 @@ Only Nilit's optional dialogue exists: the kerran tseq have no script and Nilit'
 
 ### Health Potion
 
-**Health Potion** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:eastkarana, CROSS_ZONE:akanon
+**Health Potion** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:eastkarana, CROSS_ZONE:akanon
 
-All three ingredients can be obtained, but Errrak Thickshank has only a combat line.
+(Repaired; at the audit MISSING:) All three ingredients can be obtained, but Errrak Thickshank has only a combat line.
 
 `wiki:Health_Potion`
 
@@ -283,7 +283,7 @@ All three ingredients can be obtained, but Errrak Thickshank has only a combat l
 
 **Missing / broken**
 
-- `[Script]` Errrak doesn't talk and has no hand-in. She keeps the fang and the skin and gives nothing. (blocks; [kerraridge/Errrak_Thickshank.lua:1](<../../content/quests/kerraridge/Errrak_Thickshank.lua#L1>), `npc_types:74055`, `items:10139`) `kerraridge-d4117c`
+- `[Script]` ~~Errrak doesn't talk and has no hand-in. She keeps the fang and the skin and gives nothing.~~ **fixed** (blocks; [kerraridge/Errrak_Thickshank.lua:1](<../../content/quests/kerraridge/Errrak_Thickshank.lua#L1>), `npc_types:74055`, `items:10139`) `kerraridge-d4117c`
 
 **Steps to full completion**
 
@@ -317,9 +317,9 @@ All three ingredients can be obtained, but Errrak Thickshank has only a combat l
 
 ### Rat Teeth
 
-**Rat Teeth** | **MISSING** | **HIGH** | Classic
+**Rat Teeth** | **COMPLETE** | **HIGH** | Classic
 
-The Sharp Tooth drops, but Thalith Mamluk has only a combat line.
+(Repaired; at the audit MISSING:) The Sharp Tooth drops, but Thalith Mamluk has only a combat line.
 
 `wiki:Rat_Teeth`
 
@@ -332,7 +332,7 @@ The Sharp Tooth drops, but Thalith Mamluk has only a combat line.
 
 **Missing / broken**
 
-- `[Script]` Thalith doesn't talk and has no hand-in. The no-drop tooth comes back. (blocks; [kerraridge/Thalith_Mamluk.lua:1](<../../content/quests/kerraridge/Thalith_Mamluk.lua#L1>), `npc_types:74074`) `kerraridge-36cb40`
+- `[Script]` ~~Thalith doesn't talk and has no hand-in. The no-drop tooth comes back.~~ **fixed** (blocks; [kerraridge/Thalith_Mamluk.lua:1](<../../content/quests/kerraridge/Thalith_Mamluk.lua#L1>), `npc_types:74074`) `kerraridge-36cb40`
 - `[Wiki Discrepancy]` Fang Tooth is level 4 and the wharf rats are level 1 and 2; the wiki has 15 and 11 to 15, and the tooth always on Fang Tooth. (cosmetic; `npc_types:74551`, `npc_types:74068`, `lootdrop_entries:87472/6347`, `wiki:Fang_Tooth`) `kerraridge-600721`
 - `[Wiki Discrepancy]` The Fishbone Necklace also drops from a_kerran_awrat (13%). The wiki says no mob drops it. (cosmetic; `lootdrop_entries:381/1061`, `wiki:Fishbone_Necklace`) `kerraridge-94a274`
 
@@ -365,9 +365,9 @@ The Sharp Tooth drops, but Thalith Mamluk has only a combat line.
 
 ### Razortooth
 
-**Razortooth** | **BROKEN** | **HIGH** | Classic
+**Razortooth** | **COMPLETE** | **HIGH** | Classic
 
-Feren's dialogue and hand-in work, but the fish that should carry the Razor Tooth has the wrong loot table, so nothing drops it.
+(Repaired; at the audit BROKEN:) Feren's dialogue and hand-in work, but the fish that should carry the Razor Tooth has the wrong loot table, so nothing drops it.
 
 `wiki:Razortooth`
 
@@ -382,9 +382,9 @@ Feren's dialogue and hand-in work, but the fish that should carry the Razor Toot
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Razor Tooth (6348) has no source. It is only in loot table 87537 '#Razorfish', which no NPC uses: #Razorfish (74543) has Spikefish's table 7770 instead. (blocks; `items:6348`, `loottable:87537`, `lootdrop_entries:87463/6348`, `npc_types:74543`, [kerraridge/Feren.pl:17](<../../content/quests/kerraridge/Feren.pl#L17>)) `kerraridge-2d7603`
+- `[Items/Obtainability]` ~~Razor Tooth (6348) has no source. It is only in loot table 87537 '#Razorfish', which no NPC uses: #Razorfish (74543) has Spikefish's table 7770 instead.~~ **fixed** (blocks; `items:6348`, `loottable:87537`, `lootdrop_entries:87463/6348`, `npc_types:74543`, [kerraridge/Feren.pl:17](<../../content/quests/kerraridge/Feren.pl#L17>)) `kerraridge-2d7603`
 - `[Faction]` The hand-in also raises Guardians of Shar Vahl (1513), which the wiki doesn't list. (cosmetic; [kerraridge/Feren.pl:19](<../../content/quests/kerraridge/Feren.pl#L19>), `faction_list:1513`) `kerraridge-b3907d`
-- `[Wiki Discrepancy]` The fish is called Razorfish here, level 7, and takes half of the spawns. The wiki has Razortooth, level 25, as a very rare spawn. (cosmetic; `npc_types:74543`, `spawnentry:73050/74543`, `wiki:Razortooth_(NPC)`) `kerraridge-0f935f`
+- `[Wiki Discrepancy]` ~~The fish is called Razorfish here, level 7, and takes half of the spawns. The wiki has Razortooth, level 25, as a very rare spawn.~~ **fixed** (cosmetic; `npc_types:74543`, `spawnentry:73050/74543`, `wiki:Razortooth_(NPC)`) `kerraridge-0f935f`
 
 **Steps to full completion**
 
@@ -405,9 +405,9 @@ Feren's dialogue and hand-in work, but the fish that should carry the Razor Toot
 
 ### Second Test of Kejaar
 
-**Second Test of Kejaar** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:tox
+**Second Test of Kejaar** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head.
+(Repaired; at the audit MISSING:) Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head.
 
 `wiki:Second_Test_of_Kejaar`
 
@@ -422,9 +422,9 @@ Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head.
 
 **Missing / broken**
 
-- `[Script]` Shazda Asad doesn't talk and has no hand-in, so the bracer can't be obtained. (blocks; [kerraridge/Shazda_Asad.lua:1](<../../content/quests/kerraridge/Shazda_Asad.lua#L1>), `items:3147`) `kerraridge-94b85f`
-- `[Items/Obtainability]` Sentinel Creot's Head (12438) has no source. The wiki has it as a 100% drop from Creot. (blocks; `items:12438`, `npc_types:38053`, `loottable:88281`, `wiki:Sentinel_Creot`) `kerraridge-5bbd03`
-- `[Faction]` Killing Creot doesn't raise Kerra Isle: his faction group 20166 has only the other four hits. (degrades; `npc_faction:20166`, `npc_faction_entries:2935/382`, `wiki:Second_Test_of_Kejaar`) `kerraridge-82a868`
+- `[Script]` ~~Shazda Asad doesn't talk and has no hand-in, so the bracer can't be obtained.~~ **fixed** (blocks; [kerraridge/Shazda_Asad.lua:1](<../../content/quests/kerraridge/Shazda_Asad.lua#L1>), `items:3147`) `kerraridge-94b85f`
+- `[Items/Obtainability]` ~~Sentinel Creot's Head (12438) has no source. The wiki has it as a 100% drop from Creot.~~ **fixed** (blocks; `items:12438`, `npc_types:38053`, `loottable:88281`, `wiki:Sentinel_Creot`) `kerraridge-5bbd03`
+- `[Faction]` ~~Killing Creot doesn't raise Kerra Isle: his faction group 20166 has only the other four hits.~~ **fixed** (degrades; `npc_faction:20166`, `npc_faction_entries:2935/382`, `wiki:Second_Test_of_Kejaar`) `kerraridge-82a868`
 
 **Steps to full completion**
 
@@ -455,9 +455,9 @@ Shazda Asad has only a combat line, and Sentinel Creot doesn't drop his head.
 
 ### Shiny Rings
 
-**Shiny Rings** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:guktop
+**Shiny Rings** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:guktop
 
-The three fungi drop and the rings exist, but Melixis has no script.
+(Repaired; at the audit MISSING:) The three fungi drop and the rings exist, but Melixis has no script.
 
 `wiki:Shiny_Rings`
 
@@ -471,7 +471,7 @@ The three fungi drop and the rings exist, but Melixis has no script.
 
 **Missing / broken**
 
-- `[Script]` Melixis has no script: no dialogue, and the fungi can't be traded for rings. The Paw of Opolla quest uses these rings. (blocks; `npc_types:74076`, `wiki:Shiny_Rings`, `wiki:Paw_of_Opolla_Quest`) `kerraridge-13fb1f`
+- `[Script]` ~~Melixis has no script: no dialogue, and the fungi can't be traded for rings. The Paw of Opolla quest uses these rings.~~ **fixed** (blocks; `npc_types:74076`, `wiki:Shiny_Rings`, `wiki:Paw_of_Opolla_Quest`) `kerraridge-13fb1f`
 
 **Steps to full completion**
 
@@ -515,9 +515,9 @@ The three fungi drop and the rings exist, but Melixis has no script.
 
 ### Sylvani Leaf Quest
 
-**Sylvani Leaf Quest** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:lfaydark
+**Sylvani Leaf Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lfaydark
 
-The Sylvani Leaf drops, but Urkath Greyface has only a combat line.
+(Repaired; at the audit MISSING:) The Sylvani Leaf drops, but Urkath Greyface has only a combat line.
 
 `wiki:Sylvani_Leaf_Quest`
 
@@ -531,7 +531,7 @@ The Sylvani Leaf drops, but Urkath Greyface has only a combat line.
 
 **Missing / broken**
 
-- `[Script]` Urkath doesn't talk and has no hand-in. The no-drop leaf comes back. (blocks; [kerraridge/Urkath_Greyface.lua:1](<../../content/quests/kerraridge/Urkath_Greyface.lua#L1>), `npc_types:74022`, `items:2045`) `kerraridge-190973`
+- `[Script]` ~~Urkath doesn't talk and has no hand-in. The no-drop leaf comes back.~~ **fixed** (blocks; [kerraridge/Urkath_Greyface.lua:1](<../../content/quests/kerraridge/Urkath_Greyface.lua#L1>), `npc_types:74022`, `items:2045`) `kerraridge-190973`
 - `[Wiki Discrepancy]` Ivie drops the leaf 22% of the time; the wiki says every time. (cosmetic; `loottable_entries:155/620`, `wiki:Sylvani_Leaf_Quest`) `kerraridge-335218`
 
 **Steps to full completion**
@@ -570,9 +570,9 @@ The Sylvani Leaf drops, but Urkath Greyface has only a combat line.
 
 ### Wislen Mamluk's Catfish
 
-**Wislen Mamluk's Catfish** | **PARTIAL** | **HIGH** | Classic
+**Wislen Mamluk's Catfish** | **COMPLETE** | **HIGH** | Classic
 
-A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can lose items.
+(Repaired; at the audit PARTIAL:) A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can lose items.
 
 `wiki:Wislen_Mamluk's_Catfish`
 
@@ -587,7 +587,7 @@ A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can los
 
 **Missing / broken**
 
-- `[Script]` The Fresh Fish branch gives back one new Fresh Fish and nothing else. Fresh Fish stacks to 20, so the rest of a stack is lost, and so is any other item handed in with it. (degrades; [kerraridge/Wislen_Mamluk.pl:20](<../../content/quests/kerraridge/Wislen_Mamluk.pl#L20>), [kerraridge/Wislen_Mamluk.pl:22](<../../content/quests/kerraridge/Wislen_Mamluk.pl#L22>), `items:13019`) `kerraridge-e0e5d1`
+- `[Script]` ~~The Fresh Fish branch gives back one new Fresh Fish and nothing else. Fresh Fish stacks to 20, so the rest of a stack is lost, and so is any other item handed in with it.~~ **fixed** (degrades; [kerraridge/Wislen_Mamluk.pl:20](<../../content/quests/kerraridge/Wislen_Mamluk.pl#L20>), [kerraridge/Wislen_Mamluk.pl:22](<../../content/quests/kerraridge/Wislen_Mamluk.pl#L22>), `items:13019`) `kerraridge-e0e5d1`
 - `[Faction]` The hand-in also raises Guardians of Shar Vahl (1513), which the wiki doesn't list. (cosmetic; [kerraridge/Wislen_Mamluk.pl:17](<../../content/quests/kerraridge/Wislen_Mamluk.pl#L17>), `faction_list:1513`) `kerraridge-c581f3`
 - `[Wiki Discrepancy]` The Kerran Fishing Pole is no-drop on the wiki and tradeable here. The wiki also says the catfish can be fished in Toxxulia Forest; here only in Kerra Isle. (cosmetic; `items:46996`, `wiki:Kerran_Fishing_Pole`, `fishing:110`) `kerraridge-323bee`
 
@@ -620,7 +620,7 @@ A Kerra Catfish gives the Kerran Fishing Pole, but handing in Fresh Fish can los
 
 ## Other defects in this zone
 
-- `[NPC/Spawn]` Khonza_Mitty_of_Kerra (74116), a level 23 cleric, is in no spawn group and has no loot, so her script never runs. The wiki has a High Priestess Mitty at 50% with a kerran amira priestess as placeholder; that spot is spawn2 12679 (group 73084), which holds only two amira priestesses. She should drop the Copper, Silver and Gold Ring of Opolla (13733, 13731, 13732). That the two Mittys are the same NPC is inferred from name, class and race. (degrades; `npc_types:74116`, `spawn2:12679`, `spawnentry:73084/74052`, `wiki:High_Priestess_Mitty`) `kerraridge-29fbf6`
+- `[NPC/Spawn]` Khonza_Mitty_of_Kerra (74116), a level 23 cleric, is in no spawn group and has no loot, so her script never runs. The wiki has a High Priestess Mitty at 50% with a kerran amira priestess as placeholder; that spot is spawn2 12679 (group 73084), which holds only two amira priestesses. She should drop the Copper, Silver and Gold Ring of Opolla (13733, 13731, 13732). That the two Mittys are the same NPC is inferred from name, class and race. (degrades; `npc_types:74116`, `spawn2:12679`, `spawnentry:73084/74052`, `wiki:High_Priestess_Mitty`) `kerraridge-29fbf6` **fixed**
 - `[NPC/Spawn]` Levels of the fish and rats are far below the wiki: Spikefish is 5 (wiki 13), Fang Tooth 4 (wiki 15). (cosmetic; `npc_types:74029`, `npc_types:74551`, `wiki:Spikefish`, `wiki:Fang_Tooth`) `kerraridge-8d6851`
 
 ## Quests from other zones that pass through
