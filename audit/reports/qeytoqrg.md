@@ -316,21 +316,21 @@ Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being 
 | Blackburrow Stout Shipment | [qeynos](qeynos.md) | PARTIAL |
 | Cheslin's Illusion Cards | [qeynos](qeynos.md) | BROKEN |
 | Cold Iron | [paineel](paineel.md) | BROKEN |
-| Fleshy Orbs | [qeynos2](qeynos2.md) | PARTIAL |
+| Fleshy Orbs | [qeynos2](qeynos2.md) | COMPLETE |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
 | Gnoll Paws | [qrg](qrg.md) | PARTIAL |
 | Jagged Pine Crook Staff | [qrg](qrg.md) | PARTIAL |
-| Note for Konem | [qeynos2](qeynos2.md) | PARTIAL |
+| Note for Konem | [qeynos2](qeynos2.md) | COMPLETE |
 | Note to Neclo Quest | [qeynos](qeynos.md) | COMPLETE |
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
-| Plaguebringer Proof | [qeynos2](qeynos2.md) | MISSING |
-| Putrid Skeletons | [qeynos2](qeynos2.md) | MISSING |
-| Rabid Grizzlies | [qeynos2](qeynos2.md) | PARTIAL |
-| Rabid Wolves | [qeynos2](qeynos2.md) | PARTIAL |
+| Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
+| Putrid Skeletons | [qeynos2](qeynos2.md) | COMPLETE |
+| Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
+| Rabid Wolves | [qeynos2](qeynos2.md) | COMPLETE |
 | Rat's Foot Necklace Quest | [qeynos](qeynos.md) | PARTIAL |
-| Sneed's Rat Infestation | [qeynos2](qeynos2.md) | PARTIAL |
+| Sneed's Rat Infestation | [qeynos2](qeynos2.md) | COMPLETE |
 | Steel Warrior Initiation | [qeynos](qeynos.md) | BROKEN |
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
 | Taxes | [qeynos](qeynos.md) | BROKEN |

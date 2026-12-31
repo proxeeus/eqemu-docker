@@ -56,7 +56,7 @@ The oil delivery works, but Priestess Jahnda doesn't take the prayer beads, so t
 
 - `[Script]` Jahnda hands the PrayerBeads 13911 back. She should take them and give the Temple Summons 18927, which has no other source. (blocks; [qeynos2/Priestess_Jahnda.lua:25-39](<../../content/quests/qeynos2/Priestess_Jahnda.lua#L25>), `items:13911`, `items:18927`, `wiki:Blessed_Oil`) `qey2hh1-73bb36`
 - `[Script]` Hayle doesn't take the summons. The hand-in is only in southkarana/#Brother_Hayle.lua, which no NPC uses; he stands in paw, where another script runs. So the strongbox key 13306 can't be earned. (blocks; [southkarana/#Brother_Hayle.lua:15](<../../content/quests/southkarana/%23Brother_Hayle.lua#L15>), [paw/Brother_Hayle.pl:17-78](<../../content/quests/paw/Brother_Hayle.pl#L17>), `spawn2:13012`, `items:13306`) `qey2hh1-bc2748`
-- `[NPC/Spawn]` Tyokan and Whysia share one spot by a 50% roll, and the winner stays until killed. Both say that he works by day and she by night. Only he takes the key, so he can be missing for days. (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, `spawn2:15103`, [qeynos2/Whysia_Flock.lua:7](<../../content/quests/qeynos2/Whysia_Flock.lua#L7>)) `qey2hh1-fcda31`
+- `[NPC/Spawn]` ~~Tyokan and Whysia share one spot by a 50% roll, and the winner stays until killed. Both say that he works by day and she by night. Only he takes the key, so he can be missing for days.~~ **fixed** (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, `spawn2:15103`, [qeynos2/Whysia_Flock.lua:7](<../../content/quests/qeynos2/Whysia_Flock.lua#L7>)) `qey2hh1-fcda31`
 - `[Grid]` Estle says his waiting line at waypoint 1, which he walks past, and not at his stop by the road, which is waypoint 0. (cosmetic; [qey2hh1/Brother_Estle.lua:7](<../../content/quests/qey2hh1/Brother_Estle.lua#L7>), `grid_entries:12/35/1`, `grid_entries:12/35/2`) `qey2hh1-395aca`
 - `[Wiki Discrepancy]` This wiki page also lists Greater Healing as a possible reward; Tyokan never gives it. (cosmetic; [qeynos2/Tyokan_Mekase.lua:14](<../../content/quests/qeynos2/Tyokan_Mekase.lua#L14>), `items:15015`, `wiki:Blessed_Oil`) `qey2hh1-566ff1`
 
@@ -121,7 +121,7 @@ Second wiki page of the Blessed Oil quest, with the same breaks: Jahnda refuses 
 
 - `[Script]` Jahnda hands the PrayerBeads 13911 back, so the Temple Summons 18927 never reaches the player. (blocks; [qeynos2/Priestess_Jahnda.lua:25-39](<../../content/quests/qeynos2/Priestess_Jahnda.lua#L25>), `items:13911`, `items:18927`) `qey2hh1-f40338`
 - `[Script]` Hayle in paw has no hand-in for the summons. It is only in a southkarana file that no NPC uses. (blocks; [southkarana/#Brother_Hayle.lua:15](<../../content/quests/southkarana/%23Brother_Hayle.lua#L15>), [paw/Brother_Hayle.pl:17-78](<../../content/quests/paw/Brother_Hayle.pl#L17>), `spawn2:13012`) `qey2hh1-5a2045`
-- `[NPC/Spawn]` Tyokan, the only one who takes the key, shares his spot with Whysia by a 50% roll instead of by day and night. (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, `spawn2:15103`) `qey2hh1-bfe5e3`
+- `[NPC/Spawn]` ~~Tyokan, the only one who takes the key, shares his spot with Whysia by a 50% roll instead of by day and night.~~ **fixed** (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, `spawn2:15103`) `qey2hh1-bfe5e3`
 - `[Faction]` The wiki asks for amiable faction or better. Nomsoe and Estle have no check. (degrades; `wiki:Blessed_Oil_Quest`, [qeynos2/Nomsoe_Jusagta.lua:6](<../../content/quests/qeynos2/Nomsoe_Jusagta.lua#L6>), [qey2hh1/Brother_Estle.lua:41](<../../content/quests/qey2hh1/Brother_Estle.lua#L41>)) `qey2hh1-c5a25f`
 
 **Steps to full completion**
@@ -881,10 +881,10 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Brother Trintle (Quest) | [qeynos2](qeynos2.md) | COMPLETE |
 | Bug Collection | [misty](misty.md) | COMPLETE |
 | Corrupt Guards | [northkarana](northkarana.md) | PARTIAL |
-| Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | PARTIAL |
+| Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
-| Frostbite's Fish | [qeynos2](qeynos2.md) | PARTIAL |
+| Frostbite's Fish | [qeynos2](qeynos2.md) | COMPLETE |
 | Karana's Blessing | [qeynos](qeynos.md) | PARTIAL |
 | Karana Clovers | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |
@@ -894,7 +894,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | Paladin Hunting | [qcat](qcat.md) | MISSING |
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
-| Rabid Grizzlies | [qeynos2](qeynos2.md) | PARTIAL |
+| Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |

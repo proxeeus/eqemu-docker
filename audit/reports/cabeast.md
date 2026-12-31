@@ -1286,5 +1286,5 @@ A step of the Beastlord claw quests (Luclin); the hand-in works but leads nowher
 |---|---|---|
 | Catfish Croak Sandwich Quest | [lakeofillomen](lakeofillomen.md) | BROKEN |
 | Spirit of Golin | [dalnir](dalnir.md) | WIKI_ONLY_UNVERIFIED |
-| Tayla Ironforge | [qeynos2](qeynos2.md) | BROKEN |
+| Tayla Ironforge | [qeynos2](qeynos2.md) | COMPLETE |
 | Trooper Scale Armor | [overthere](overthere.md) | COMPLETE |

@@ -43,6 +43,6 @@ Orb hand-in from a later elemental version of Splitpaw. Nothing of it works here
 |---|---|---|
 | Blessed Oil | [qey2hh1](qey2hh1.md) | BROKEN |
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
-| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
+| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | The Summoning of Dread | [paineel](paineel.md) | BROKEN |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

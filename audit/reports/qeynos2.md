@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 46 | 13 | 14 | 9 | 3 | 0 | 7 |
+| 46 | 39 | 0 | 0 | 0 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -17,47 +17,47 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Brother Trintle (Quest) | COMPLETE | HIGH | Works: Trintle drops the Busted Prayer Beads and Suuspa rewards them with coin, experience and all five faction changes. |
 | Cure Disease (Qeynos) | COMPLETE | HIGH | Works: bandages and Bog Juice make Tonmerk cast a disease cure. |
 | Cure Poison (Qeynos) | COMPLETE | HIGH | Works: a Snake Fang makes Tonmerk cast a poison cure. |
-| Cure for Lempeck Hargrin | PARTIAL | HIGH | Works from the honey jum to the Shining Star of Light, but Astaed takes the honey jum at any faction, where the wiki requires amiable. |
-| Errand for Tonmerk | PARTIAL | HIGH | The whole chain works and gives Smite, but Tonmerk sends the player to the wrong building in the wrong zone, and Serna doesn't check faction. |
-| Fleshy Orbs | PARTIAL | HIGH | Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme gives no faction or coin. |
-| Frostbite's Fish | PARTIAL | HIGH | Enic's hand-in works and the fish can be had through the Regurgitonic or a Koalindl, but Frostbite has no loot, so the main way on the wiki doesn't work. |
-| Gem Inlaid Gauntlets Quest | BROKEN | HIGH | The scrolls, the binding and the note work, but Durkis Battlemore has no script, so nobody takes the note and the gauntlets can't be earned. |
+| Cure for Lempeck Hargrin | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from the honey jum to the Shining Star of Light, but Astaed takes the honey jum at any faction, where the wiki requires amiable. |
+| Errand for Tonmerk | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The whole chain works and gives Smite, but Tonmerk sends the player to the wrong building in the wrong zone, and Serna doesn't check faction. |
+| Fleshy Orbs | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme gives no faction or coin. |
+| Frostbite's Fish | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Enic's hand-in works and the fish can be had through the Regurgitonic or a Koalindl, but Frostbite has no loot, so the main way on the wiki doesn't work. |
+| Gem Inlaid Gauntlets Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The scrolls, the binding and the note work, but Durkis Battlemore has no script, so nobody takes the note and the gauntlets can't be earned. |
 | Guild Summons - Circle of Unseen Hands | COMPLETE | HIGH | The starting napkin gives the Second Hand Tunic, faction and experience. |
 | Guild Summons - Order of the Silent Fist | COMPLETE | HIGH | The note for the guild tunic works. |
 | Guild Summons - Temple of Life Cleric | COMPLETE | HIGH | The starting note gives the Faded Tunic, faction and experience. |
 | Guild Summons - Temple of Life Paladin | COMPLETE | HIGH | The starting note gives the Faded Tunic, faction and experience. |
 | Heal Yourself | COMPLETE | HIGH | Works: Tonmerk heals for 5 gold, though with a weaker spell than on the wiki. |
-| Monk Headband Quests | PARTIAL | HIGH | All five headbands can be earned. At worse than indifferent faction Phin keeps the four gnoll pup scalps and gives nothing. |
-| Note for Konem | PARTIAL | HIGH | Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, and neither he nor Konem says it. |
-| Package from Lomarc | BROKEN | HIGH | It can't be started: Renux's answer about Lomarc stops on a function that doesn't exist. Lomarc doesn't take the payment or carry the doll, and Renux has no hand-in for it. |
-| Plaguebringer Proof | MISSING | HIGH | The quest's own steps don't exist: Tovax never drops the letter to Opal, and neither Roesager nor Sragg takes it. Only the optional errand for Gharin works. |
-| Putrid Skeletons | MISSING | HIGH | No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and three of the items aren't in the database. The NPCs and the rib bone are there. |
-| Qeynos Badge Quests | BROKEN | HIGH | None of the four badges can be earned: Donally drops no head, the South Karana escort never starts, and badges 3 and 4 have no script. |
-| Rabid Grizzlies | PARTIAL | HIGH | Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience or coin. |
-| Rabid Wolves | PARTIAL | HIGH | Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience. |
+| Monk Headband Quests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All five headbands can be earned. At worse than indifferent faction Phin keeps the four gnoll pup scalps and gives nothing. |
+| Note for Konem | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, and neither he nor Konem says it. |
+| Package from Lomarc | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) It can't be started: Renux's answer about Lomarc stops on a function that doesn't exist. Lomarc doesn't take the payment or carry the doll, and Renux has no hand-in for it. |
+| Plaguebringer Proof | COMPLETE | HIGH | (Repaired; at the audit MISSING:) The quest's own steps don't exist: Tovax never drops the letter to Opal, and neither Roesager nor Sragg takes it. Only the optional errand for Gharin works. |
+| Putrid Skeletons | COMPLETE | HIGH | (Repaired; at the audit MISSING:) No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and three of the items aren't in the database. The NPCs and the rib bone are there. |
+| Qeynos Badge Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) None of the four badges can be earned: Donally drops no head, the South Karana escort never starts, and badges 3 and 4 have no script. |
+| Rabid Grizzlies | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience or coin. |
+| Rabid Wolves | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience. |
 | Rat Shaped Rings | COMPLETE | HIGH | Works: the dialogue leads to the rings, Trintle drops one, and Suuspa rewards it. |
-| Recharge Prayer Beads | MISSING | HIGH | Tyokan has no hand-in for the beads or the 100 gold and gives both back. The beads themselves can be had. |
-| Rogue Errands | PARTIAL | HIGH | The cloak can be earned, but only by a player who knows what to tell Hanns or Zannsin: the first half stops at Jracol, who never takes the Bent Playing Card. |
-| Sneed's Rat Infestation | PARTIAL | HIGH | The rat, its head, the coin, the factions and the experience work, but Sneed doesn't give the minor item. |
-| Tayla Ironforge | BROKEN | HIGH | Everything works up to the last hand-in, where Brohan calls a function that doesn't exist: he takes the letter and gives no weapon, faction or experience. |
-| Testament of Vanear Quest | PARTIAL | HIGH | The book can be bought, completed and handed in, but Rarnan's faction changes are reversed and one of his four rewards is invisible to the client. |
-| The Clothspinner Sisters (good) | BROKEN | HIGH | The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to Astaed stops on a wrong function name and gives nothing. |
-| The Crate (evil) | PARTIAL | HIGH | It can be finished with Lieutenant Dagarok, but the natural request for the crate doesn't work and the faction check is missing. |
-| The Crate (good) | PARTIAL | HIGH | It can be finished with Weleth, but the natural request for the crate doesn't work and the faction check is missing. |
-| The Package | BROKEN | HIGH | Ghil gives the package and Den takes it, but Den doesn't accept the four skins he asks for, and Ghil doesn't take the note, so the gloves can't be had. |
-| Tomer's Rescue | BROKEN | HIGH | Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, but both NPCs have them switched off in the database. |
+| Recharge Prayer Beads | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Tyokan has no hand-in for the beads or the 100 gold and gives both back. The beads themselves can be had. |
+| Rogue Errands | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The cloak can be earned, but only by a player who knows what to tell Hanns or Zannsin: the first half stops at Jracol, who never takes the Bent Playing Card. |
+| Sneed's Rat Infestation | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The rat, its head, the coin, the factions and the experience work, but Sneed doesn't give the minor item. |
+| Tayla Ironforge | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Everything works up to the last hand-in, where Brohan calls a function that doesn't exist: he takes the letter and gives no weapon, faction or experience. |
+| Testament of Vanear Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The book can be bought, completed and handed in, but Rarnan's faction changes are reversed and one of his four rewards is invisible to the client. |
+| The Clothspinner Sisters (good) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to Astaed stops on a wrong function name and gives nothing. |
+| The Crate (evil) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) It can be finished with Lieutenant Dagarok, but the natural request for the crate doesn't work and the faction check is missing. |
+| The Crate (good) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) It can be finished with Weleth, but the natural request for the crate doesn't work and the faction check is missing. |
+| The Package | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Ghil gives the package and Den takes it, but Den doesn't accept the four skins he asks for, and Ghil doesn't take the note, so the gloves can't be had. |
+| Tomer's Rescue | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, but both NPCs have them switched off in the database. |
 | Davloran Girionlis (qeynos2) | REPO_ONLY_EXTRA | HIGH | Later era: Lightbringer newbie armor and a blade for paladins. The blade and six of seven pieces work; the armguards can't be made. Remove it. |
 | Exterminator Wintloag (qeynos2) | REPO_ONLY_EXTRA | HIGH | Four Rat Whiskers give coin, faction and experience. It works; the wiki has no quest for it. |
 | Filian Weagleross (qeynos2) | REPO_ONLY_EXTRA | HIGH | Later era: Prime Healer newbie armor and a mace for clerics. The armor can be made, but this client never sees the mace and the script is faulty. Remove it. |
-| Ghil Starn (qeynos2) | PARTIAL | HIGH | First step of the wiki quest The Package: Ghil gives the package and Den takes it, but Ghil doesn't check faction. |
+| Ghil Starn (qeynos2) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) First step of the wiki quest The Package: Ghil gives the package and Den takes it, but Ghil doesn't check faction. |
 | Gibson Galliway (qeynos2) | REPO_ONLY_EXTRA | HIGH | Later era: Gibson's lost ring, set in the Legacy of Ykesha zones. It can't be done, because the ring's owner is in Hate's Fury. Remove it. |
 | Hanns Krieghor (qeynos2) | REPO_ONLY_EXTRA | HIGH | Head of Stanos for the Fanged Skull Stiletto: works. The wiki only knows the head as the hand-in for General V`ghera. |
 | Kane Bayle (qeynos2) | COMPLETE | HIGH | Kane's part of wiki:The_Donations works: he gives his donation. The quest itself is broken elsewhere (see wiki:The_Donations, South Qeynos). |
-| Knargon Lanenda (qeynos2) | BROKEN | HIGH | The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get the note, because Jracol never takes the card. |
+| Knargon Lanenda (qeynos2) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get the note, because Jracol never takes the card. |
 | Moodoro Finharn (qeynos2) | COMPLETE | HIGH | The card game of wiki:Testament_of_Vanear_Quest works: 4 gold for one of four cards. |
 | Reldin Harkolis (qeynos2) | REPO_ONLY_EXTRA | HIGH | Later era (June 2002): the Sturdy Workmans newbie armor and Dagger of Unseen Hands for Qeynos rogues. All of it works. |
 | Seta Bakindo (qeynos2) | REPO_ONLY_EXTRA | HIGH | Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human monks. Both work, apart from a wrong sandal in one recipe. Remove this part of the script if later newbie armor isn't wanted. |
-| Tomer Instogle (qeynos2) | BROKEN | HIGH | The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits for, so he says nothing and never accepts his pack. |
+| Tomer Instogle (qeynos2) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits for, so he says nothing and never accepts his pack. |
 
 ## Quests
 
@@ -181,9 +181,9 @@ Works: a Snake Fang makes Tonmerk cast a poison cure.
 
 ### Cure for Lempeck Hargrin
 
-**Cure for Lempeck Hargrin** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:rivervale, CROSS_ZONE:misty, CROSS_ZONE:qey2hh1
+**Cure for Lempeck Hargrin** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:rivervale, CROSS_ZONE:misty, CROSS_ZONE:qey2hh1
 
-Works from the honey jum to the Shining Star of Light, but Astaed takes the honey jum at any faction, where the wiki requires amiable.
+(Repaired; at the audit PARTIAL:) Works from the honey jum to the Shining Star of Light, but Astaed takes the honey jum at any faction, where the wiki requires amiable.
 
 `wiki:Cure_for_Lempeck_Hargrin`
 
@@ -199,7 +199,7 @@ Works from the honey jum to the Shining Star of Light, but Astaed takes the hone
 **Missing / broken**
 
 - `[Script]` Astaed says to ask Whysia to [recharge the Shining Star of Life]; she doesn't react to that. The weapon's effect is a proc without charges, so nothing needs recharging. (cosmetic; [qeynos2/Astaed_Wemor.lua:54](<../../content/quests/qeynos2/Astaed_Wemor.lua#L54>), [qeynos2/Whysia_Flock.lua:1](<../../content/quests/qeynos2/Whysia_Flock.lua#L1>), `items:6356`) `qeynos2-3614c4`
-- `[Faction]` The wiki requires amiable for the honey jum. The script has no check on that hand-in. (degrades; [qeynos2/Astaed_Wemor.lua:42](<../../content/quests/qeynos2/Astaed_Wemor.lua#L42>), `wiki:Cure_for_Lempeck_Hargrin`) `qeynos2-2b28c0`
+- `[Faction]` ~~The wiki requires amiable for the honey jum. The script has no check on that hand-in.~~ **fixed** (degrades; [qeynos2/Astaed_Wemor.lua:42](<../../content/quests/qeynos2/Astaed_Wemor.lua#L42>), `wiki:Cure_for_Lempeck_Hargrin`) `qeynos2-2b28c0`
 - `[Wiki Discrepancy]` Astaed only tells players at kindly or better about Kizzie. On the wiki he tells everyone down to apprehensive. The hand-ins don't depend on it. (cosmetic; [qeynos2/Astaed_Wemor.lua:11](<../../content/quests/qeynos2/Astaed_Wemor.lua#L11>), `wiki:Cure_for_Lempeck_Hargrin`) `qeynos2-8177af`
 - `[Wiki Discrepancy]` Lempeck doesn't answer a hail, and the bad potion (13955) that makes him attack is never given. (cosmetic; [qey2hh1/Lempeck_Hargrin.lua:11](<../../content/quests/qey2hh1/Lempeck_Hargrin.lua#L11>), `items:13955`, `wiki:Prime_Healer_Potion`) `qeynos2-b5d746`
 
@@ -220,9 +220,9 @@ Works from the honey jum to the Shining Star of Light, but Astaed takes the hone
 
 ### Errand for Tonmerk
 
-**Errand for Tonmerk** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn
+**Errand for Tonmerk** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn
 
-The whole chain works and gives Smite, but Tonmerk sends the player to the wrong building in the wrong zone, and Serna doesn't check faction.
+(Repaired; at the audit PARTIAL:) The whole chain works and gives Smite, but Tonmerk sends the player to the wrong building in the wrong zone, and Serna doesn't check faction.
 
 `wiki:Errand_for_Tonmerk`
 
@@ -238,9 +238,9 @@ The whole chain works and gives Smite, but Tonmerk sends the player to the wrong
 
 **Missing / broken**
 
-- `[Script]` Tonmerk says Serna is in The Academy of Arcane Science, which is in West Freeport. She stands in the Temple of Marr in North Freeport, which the wiki's line names. He also doesn't mention the shark powder or answer questions about Serna. (degrades; [qeynos2/Tonmerk_Plorsin.lua:15](<../../content/quests/qeynos2/Tonmerk_Plorsin.lua#L15>), `spawn2:13387`, `wiki:Errand_for_Tonmerk`) `qeynos2-019421`
-- `[Script]` On success Serna first says 'The arangement was for three shark bones and 10 gold coins' three times, which is the refusal text. (cosmetic; [freportn/Serna_Tasknon.lua:22](<../../content/quests/freportn/Serna_Tasknon.lua#L22>)) `qeynos2-b45cce`
-- `[Faction]` The wiki says Serna's shark bone hand-in doesn't work at indifferent. The script has no faction check. (degrades; [freportn/Serna_Tasknon.lua:21](<../../content/quests/freportn/Serna_Tasknon.lua#L21>), `wiki:Errand_for_Tonmerk`) `qeynos2-47b96e`
+- `[Script]` ~~Tonmerk says Serna is in The Academy of Arcane Science, which is in West Freeport. She stands in the Temple of Marr in North Freeport, which the wiki's line names. He also doesn't mention the shark powder or answer questions about Serna.~~ **fixed** (degrades; [qeynos2/Tonmerk_Plorsin.lua:15](<../../content/quests/qeynos2/Tonmerk_Plorsin.lua#L15>), `spawn2:13387`, `wiki:Errand_for_Tonmerk`) `qeynos2-019421`
+- `[Script]` ~~On success Serna first says 'The arangement was for three shark bones and 10 gold coins' three times, which is the refusal text.~~ **fixed** (cosmetic; [freportn/Serna_Tasknon.lua:22](<../../content/quests/freportn/Serna_Tasknon.lua#L22>)) `qeynos2-b45cce`
+- `[Faction]` ~~The wiki says Serna's shark bone hand-in doesn't work at indifferent. The script has no faction check.~~ **fixed** (degrades; [freportn/Serna_Tasknon.lua:21](<../../content/quests/freportn/Serna_Tasknon.lua#L21>), `wiki:Errand_for_Tonmerk`) `qeynos2-47b96e`
 - `[Wiki Discrepancy]` The last hand-in gives 0 experience; the wiki shows some, without an amount. (cosmetic; [qeynos2/Tonmerk_Plorsin.lua:32](<../../content/quests/qeynos2/Tonmerk_Plorsin.lua#L32>), `wiki:Errand_for_Tonmerk`) `qeynos2-eb671c`
 
 **Steps to full completion**
@@ -265,9 +265,9 @@ The whole chain works and gives Smite, but Tonmerk sends the player to the wrong
 
 ### Fleshy Orbs
 
-**Fleshy Orbs** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:freportw
+**Fleshy Orbs** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:freportw
 
-Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme gives no faction or coin.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme gives no faction or coin.
 
 `wiki:Fleshy_Orbs`
 
@@ -281,9 +281,9 @@ Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme give
 
 **Missing / broken**
 
-- `[Script]` Lorme gives no coin; the wiki shows 5 gold and 12 silver. (degrades; [freportw/Lorme_Tredore.lua:15](<../../content/quests/freportw/Lorme_Tredore.lua#L15>), `wiki:Fleshy_Orbs`) `qeynos2-58ed12`
-- `[Faction]` The wiki requires amiable for Caulria's orb hand-in. The script checks it for the pelts but not for the orb. (degrades; [qeynos2/Priestess_Caulria.lua:52](<../../content/quests/qeynos2/Priestess_Caulria.lua#L52>), `wiki:Fleshy_Orbs`) `qeynos2-a88293`
-- `[Faction]` Lorme's hand-in changes no faction. The wiki shows Priests of Life 341, Knights of Thunder 280, Guards of Qeynos 262 and Antonius Bayle 219 getting better. (degrades; [freportw/Lorme_Tredore.lua:13](<../../content/quests/freportw/Lorme_Tredore.lua#L13>), `wiki:Fleshy_Orbs`) `qeynos2-6b09c2`
+- `[Script]` ~~Lorme gives no coin; the wiki shows 5 gold and 12 silver.~~ **fixed** (degrades; [freportw/Lorme_Tredore.lua:15](<../../content/quests/freportw/Lorme_Tredore.lua#L15>), `wiki:Fleshy_Orbs`) `qeynos2-58ed12`
+- `[Faction]` ~~The wiki requires amiable for Caulria's orb hand-in. The script checks it for the pelts but not for the orb.~~ **fixed** (degrades; [qeynos2/Priestess_Caulria.lua:52](<../../content/quests/qeynos2/Priestess_Caulria.lua#L52>), `wiki:Fleshy_Orbs`) `qeynos2-a88293`
+- `[Faction]` ~~Lorme's hand-in changes no faction. The wiki shows Priests of Life 341, Knights of Thunder 280, Guards of Qeynos 262 and Antonius Bayle 219 getting better.~~ **fixed** (degrades; [freportw/Lorme_Tredore.lua:13](<../../content/quests/freportw/Lorme_Tredore.lua#L13>), `wiki:Fleshy_Orbs`) `qeynos2-6b09c2`
 - `[Wiki Discrepancy]` The wiki lists 'a fine steel weapon'; the script always gives the scimitar. The wiki's text also has rabid bears drop the orb, its item page and the database only wolves. (cosmetic; [freportw/Lorme_Tredore.lua:15](<../../content/quests/freportw/Lorme_Tredore.lua#L15>), `lootdrop_entries:22880/13950`, `wiki:Fleshy_Orb`) `qeynos2-5d4103`
 
 **Steps to full completion**
@@ -307,9 +307,9 @@ Both hand-ins work, but Caulria doesn't check faction for the orb and Lorme give
 
 ### Frostbite's Fish
 
-**Frostbite's Fish** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1, CROSS_ZONE:akanon
+**Frostbite's Fish** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1, CROSS_ZONE:akanon
 
-Enic's hand-in works and the fish can be had through the Regurgitonic or a Koalindl, but Frostbite has no loot, so the main way on the wiki doesn't work.
+(Repaired; at the audit PARTIAL:) Enic's hand-in works and the fish can be had through the Regurgitonic or a Koalindl, but Frostbite has no loot, so the main way on the wiki doesn't work.
 
 `wiki:Frostbite's_Fish`
 
@@ -324,8 +324,8 @@ Enic's hand-in works and the fish can be had through the Regurgitonic or a Koali
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Enic says Frostbite ate the fish, but killing him never gives it: both Frostbites have no loot table. The wiki says he drops it about 25% of the time. (degrades; `npc_types:12082`, `npc_types:12154`, [qeynos2/Enic_Ruklin.lua:5](<../../content/quests/qeynos2/Enic_Ruklin.lua#L5>), `wiki:Frostbite`) `qeynos2-1e3763`
-- `[Faction]` Giving Frostbite the Regurgitonic changes no faction and gives no experience. The wiki shows Wolves of the North 320, Shamen of Justice 327, Merchants of Halas 328 and Steel Warriors 311 getting better. (degrades; [qey2hh1/Frostbite.lua:4](<../../content/quests/qey2hh1/Frostbite.lua#L4>), `wiki:Frostbite's_Fish`) `qeynos2-14f50b`
+- `[Items/Obtainability]` ~~Enic says Frostbite ate the fish, but killing him never gives it: both Frostbites have no loot table. The wiki says he drops it about 25% of the time.~~ **fixed** (degrades; `npc_types:12082`, `npc_types:12154`, [qeynos2/Enic_Ruklin.lua:5](<../../content/quests/qeynos2/Enic_Ruklin.lua#L5>), `wiki:Frostbite`) `qeynos2-1e3763`
+- `[Faction]` ~~Giving Frostbite the Regurgitonic changes no faction and gives no experience. The wiki shows Wolves of the North 320, Shamen of Justice 327, Merchants of Halas 328 and Steel Warriors 311 getting better.~~ **fixed** (degrades; [qey2hh1/Frostbite.lua:4](<../../content/quests/qey2hh1/Frostbite.lua#L4>), `wiki:Frostbite's_Fish`) `qeynos2-14f50b`
 - `[Wiki Discrepancy]` The wiki has a bad Regurgitonic that doesn't work; here nothing gives one. (cosmetic; [akanon/Kimble_Nogflop.lua:15](<../../content/quests/akanon/Kimble_Nogflop.lua#L15>), `wiki:Frostbite's_Fish`) `qeynos2-497bba`
 
 **Steps to full completion**
@@ -350,9 +350,9 @@ Enic's hand-in works and the fish can be had through the Regurgitonic or a Koali
 
 ### Gem Inlaid Gauntlets Quest
 
-**Gem Inlaid Gauntlets Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:southkarana, CROSS_ZONE:paw, CROSS_ZONE:freporte, CROSS_ZONE:butcher
+**Gem Inlaid Gauntlets Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:southkarana, CROSS_ZONE:paw, CROSS_ZONE:freporte, CROSS_ZONE:butcher
 
-The scrolls, the binding and the note work, but Durkis Battlemore has no script, so nobody takes the note and the gauntlets can't be earned.
+(Repaired; at the audit BROKEN:) The scrolls, the binding and the note work, but Durkis Battlemore has no script, so nobody takes the note and the gauntlets can't be earned.
 
 `wiki:Gem_Inlaid_Gauntlets_Quest`
 
@@ -367,8 +367,8 @@ The scrolls, the binding and the note work, but Durkis Battlemore has no script,
 
 **Missing / broken**
 
-- `[Script]` Durkis Battlemore has no script. He hands back the no-drop note and never gives the gauntlets. (blocks; `npc_types:68113`, `items:8910`, `items:8909`, [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `qeynos2-86c13b`
-- `[Script]` The Umvera in North Qeynos (2155), where the wiki starts the quest, has no script: he is silent and keeps the scrolls or the Pawbook. Only his double in South Qeynos (1143) works. (degrades; `npc_types:2155`, `spawn2:224195`, [qeynos/Umvera_Dekash.lua:19](<../../content/quests/qeynos/Umvera_Dekash.lua#L19>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `qeynos2-e2d3d6`
+- `[Script]` ~~Durkis Battlemore has no script. He hands back the no-drop note and never gives the gauntlets.~~ **fixed** (blocks; `npc_types:68113`, `items:8910`, `items:8909`, [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `qeynos2-86c13b`
+- `[Script]` ~~The Umvera in North Qeynos (2155), where the wiki starts the quest, has no script: he is silent and keeps the scrolls or the Pawbook. Only his double in South Qeynos (1143) works.~~ **fixed** (degrades; `npc_types:2155`, `spawn2:224195`, [qeynos/Umvera_Dekash.lua:19](<../../content/quests/qeynos/Umvera_Dekash.lua#L19>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `qeynos2-e2d3d6`
 - `[Wiki Discrepancy]` Jheron's lines differ from the wiki's, which says they were changed on P99; his route to the next step is the same. (cosmetic; [freporte/Jheron_Felkis.lua:13](<../../content/quests/freporte/Jheron_Felkis.lua#L13>), `wiki:Gem_Inlaid_Gauntlets_Quest`) `qeynos2-ac3d9a`
 
 **Steps to full completion**
@@ -506,9 +506,9 @@ Works: Tonmerk heals for 5 gold, though with a weaker spell than on the wiki.
 
 ### Monk Headband Quests
 
-**Monk Headband Quests** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:blackburrow, CROSS_ZONE:southkarana, CROSS_ZONE:lakerathe, CROSS_ZONE:befallen, CROSS_ZONE:permafrost
+**Monk Headband Quests** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:blackburrow, CROSS_ZONE:southkarana, CROSS_ZONE:lakerathe, CROSS_ZONE:befallen, CROSS_ZONE:permafrost
 
-All five headbands can be earned. At worse than indifferent faction Phin keeps the four gnoll pup scalps and gives nothing.
+(Repaired; at the audit PARTIAL:) All five headbands can be earned. At worse than indifferent faction Phin keeps the four gnoll pup scalps and gives nothing.
 
 `wiki:Monk_Headband_Quests`
 
@@ -524,7 +524,7 @@ All five headbands can be earned. At worse than indifferent faction Phin keeps t
 
 **Missing / broken**
 
-- `[Script]` Phin takes the four scalps out of the trade before he looks at faction. At apprehensive or worse they are gone, with no reward and no word. Non-monks of most races start at -25 or lower with Silent Fist Clan (309), and the wiki says this quest is open to them. (degrades; [qeynos2/Phin_Esrinap.lua:36](<../../content/quests/qeynos2/Phin_Esrinap.lua#L36>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>), `faction_list_mod:9909`) `qeynos2-9fbee6`
+- `[Script]` ~~Phin takes the four scalps out of the trade before he looks at faction. At apprehensive or worse they are gone, with no reward and no word. Non-monks of most races start at -25 or lower with Silent Fist Clan (309), and the wiki says this quest is open to them.~~ **fixed** (degrades; [qeynos2/Phin_Esrinap.lua:36](<../../content/quests/qeynos2/Phin_Esrinap.lua#L36>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>), `faction_list_mod:9909`) `qeynos2-9fbee6`
 - `[Wiki Discrepancy]` The yellow, orange, red and purple hand-ins work at any faction. The wiki wants amiable or better. (cosmetic; [qeynos2/Phin_Esrinap.lua:48](<../../content/quests/qeynos2/Phin_Esrinap.lua#L48>), [qeynos2/Togahn_Sorast.lua:50](<../../content/quests/qeynos2/Togahn_Sorast.lua#L50>), `wiki:Monk_Headband_Quests`) `qeynos2-ece81c`
 
 **Steps to full completion**
@@ -538,9 +538,9 @@ All five headbands can be earned. At worse than indifferent faction Phin keeps t
 
 ### Note for Konem
 
-**Note for Konem** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Note for Konem** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, and neither he nor Konem says it.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, and neither he nor Konem says it.
 
 `wiki:Note_for_Konem`
 
@@ -554,7 +554,7 @@ Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, 
 
 **Missing / broken**
 
-- `[Script]` Phin only reacts to 'Konem Matse'. The wiki's question 'Where is Konem?' gets no answer. The full name is only in Seta Bakindo's talk about another quest. (degrades; [qeynos2/Phin_Esrinap.lua:10](<../../content/quests/qeynos2/Phin_Esrinap.lua#L10>), [qeynos2/Seta_Bakindo.pl:100](<../../content/quests/qeynos2/Seta_Bakindo.pl#L100>), `wiki:Note_for_Konem`) `qeynos2-9ae4f8`
+- `[Script]` ~~Phin only reacts to 'Konem Matse'. The wiki's question 'Where is Konem?' gets no answer. The full name is only in Seta Bakindo's talk about another quest.~~ **fixed** (degrades; [qeynos2/Phin_Esrinap.lua:10](<../../content/quests/qeynos2/Phin_Esrinap.lua#L10>), [qeynos2/Seta_Bakindo.pl:100](<../../content/quests/qeynos2/Seta_Bakindo.pl#L100>), `wiki:Note_for_Konem`) `qeynos2-9ae4f8`
 
 **Steps to full completion**
 
@@ -567,9 +567,9 @@ Both hand-ins work, but Phin ignores 'Where is Konem?'. He needs the full name, 
 
 ### Package from Lomarc
 
-**Package from Lomarc** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Package from Lomarc** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-It can't be started: Renux's answer about Lomarc stops on a function that doesn't exist. Lomarc doesn't take the payment or carry the doll, and Renux has no hand-in for it.
+(Repaired; at the audit BROKEN:) It can't be started: Renux's answer about Lomarc stops on a function that doesn't exist. Lomarc doesn't take the payment or carry the doll, and Renux has no hand-in for it.
 
 `wiki:Package_from_Lomarc`
 
@@ -583,11 +583,11 @@ It can't be started: Renux's answer about Lomarc stops on a function that doesn'
 
 **Missing / broken**
 
-- `[Script]` The 'Lomarc' and 'meet him behind the Mermaid's Lure' answers call GetFactionValue, and the payment is given with SummonCursorItem. Neither exists, so Renux says nothing and gives nothing. (blocks; [qeynos2/Renux_Herkanor.lua:27](<../../content/quests/qeynos2/Renux_Herkanor.lua#L27>), [qeynos2/Renux_Herkanor.lua:35](<../../content/quests/qeynos2/Renux_Herkanor.lua#L35>), [qeynos2/Renux_Herkanor.lua:37](<../../content/quests/qeynos2/Renux_Herkanor.lua#L37>)) `qeynos2-82477e`
-- `[Script]` Renux has no hand-in for the Kerran Doll. She gives everything back. (blocks; [qeynos2/Renux_Herkanor.lua:1](<../../content/quests/qeynos2/Renux_Herkanor.lua#L1>), `items:13716`, `wiki:Package_from_Lomarc`) `qeynos2-0f18e2`
-- `[Script]` Lomarc hands the payment back. On the wiki he gets angry and attacks. (degrades; [qeynos/Lomarc.lua:17](<../../content/quests/qeynos/Lomarc.lua#L17>), `items:18793`) `qeynos2-fceb48`
+- `[Script]` ~~The 'Lomarc' and 'meet him behind the Mermaid's Lure' answers call GetFactionValue, and the payment is given with SummonCursorItem. Neither exists, so Renux says nothing and gives nothing.~~ **fixed** (blocks; [qeynos2/Renux_Herkanor.lua:27](<../../content/quests/qeynos2/Renux_Herkanor.lua#L27>), [qeynos2/Renux_Herkanor.lua:35](<../../content/quests/qeynos2/Renux_Herkanor.lua#L35>), [qeynos2/Renux_Herkanor.lua:37](<../../content/quests/qeynos2/Renux_Herkanor.lua#L37>)) `qeynos2-82477e`
+- `[Script]` ~~Renux has no hand-in for the Kerran Doll. She gives everything back.~~ **fixed** (blocks; [qeynos2/Renux_Herkanor.lua:1](<../../content/quests/qeynos2/Renux_Herkanor.lua#L1>), `items:13716`, `wiki:Package_from_Lomarc`) `qeynos2-0f18e2`
+- `[Script]` ~~Lomarc hands the payment back. On the wiki he gets angry and attacks.~~ **fixed** (degrades; [qeynos/Lomarc.lua:17](<../../content/quests/qeynos/Lomarc.lua#L17>), `items:18793`) `qeynos2-fceb48`
 - `[NPC/Spawn]` Lomarc stands at one spot day and night. The wiki has him at night only, walking Den Magason's route. (cosmetic; `spawn2:25605`, `spawn2:223974`, `wiki:Lomarc`) `qeynos2-8ac02c`
-- `[Items/Obtainability]` Lomarc has no loot table, so he never drops the Kerran Doll. Today it only drops in Kerra Ridge. (degrades; `npc_types:1190`, `wiki:Kerran_Doll`) `qeynos2-4a6fc0`
+- `[Items/Obtainability]` ~~Lomarc has no loot table, so he never drops the Kerran Doll. Today it only drops in Kerra Ridge.~~ **fixed** (degrades; `npc_types:1190`, `wiki:Kerran_Doll`) `qeynos2-4a6fc0`
 
 **Steps to full completion**
 
@@ -649,9 +649,9 @@ It can't be started: Renux's answer about Lomarc stops on a function that doesn'
 
 ### Plaguebringer Proof
 
-**Plaguebringer Proof** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:qcat, CROSS_ZONE:qeynos, CROSS_ZONE:qrg
+**Plaguebringer Proof** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:qcat, CROSS_ZONE:qeynos, CROSS_ZONE:qrg
 
-The quest's own steps don't exist: Tovax never drops the letter to Opal, and neither Roesager nor Sragg takes it. Only the optional errand for Gharin works.
+(Repaired; at the audit MISSING:) The quest's own steps don't exist: Tovax never drops the letter to Opal, and neither Roesager nor Sragg takes it. Only the optional errand for Gharin works.
 
 `wiki:Plaguebringer_Proof`
 
@@ -665,9 +665,9 @@ The quest's own steps don't exist: Tovax never drops the letter to Opal, and nei
 
 **Missing / broken**
 
-- `[Script]` Roesager has no text after the hail and no hand-in for the letter. (blocks; [qeynos2/Roesager_Thusten.lua:2](<../../content/quests/qeynos2/Roesager_Thusten.lua#L2>), [qeynos2/Roesager_Thusten.lua:9](<../../content/quests/qeynos2/Roesager_Thusten.lua#L9>)) `qeynos2-511812`
-- `[Script]` The evil endings are missing too: neither Sragg Bloodheart nor Tovax takes the letter. (blocks; [qcat/Sragg_Bloodheart.pl:14](<../../content/quests/qcat/Sragg_Bloodheart.pl#L14>), [qeytoqrg/Tovax_Vmar.lua:1](<../../content/quests/qeytoqrg/Tovax_Vmar.lua#L1>), `wiki:Plaguebringer_Proof`) `qeynos2-0d4558`
-- `[Items/Obtainability]` The letter to Opal (18802) can't be obtained. Tovax Vmar has no waypoint event and drops nothing on the ground. (blocks; [qeytoqrg/Tovax_Vmar.lua:1](<../../content/quests/qeytoqrg/Tovax_Vmar.lua#L1>), `items:18802`) `qeynos2-aaaecb`
+- `[Script]` ~~Roesager has no text after the hail and no hand-in for the letter.~~ **fixed** (blocks; [qeynos2/Roesager_Thusten.lua:2](<../../content/quests/qeynos2/Roesager_Thusten.lua#L2>), [qeynos2/Roesager_Thusten.lua:9](<../../content/quests/qeynos2/Roesager_Thusten.lua#L9>)) `qeynos2-511812`
+- `[Script]` ~~The evil endings are missing too: neither Sragg Bloodheart nor Tovax takes the letter.~~ **fixed** (blocks; [qcat/Sragg_Bloodheart.pl:14](<../../content/quests/qcat/Sragg_Bloodheart.pl#L14>), [qeytoqrg/Tovax_Vmar.lua:1](<../../content/quests/qeytoqrg/Tovax_Vmar.lua#L1>), `wiki:Plaguebringer_Proof`) `qeynos2-0d4558`
+- `[Items/Obtainability]` ~~The letter to Opal (18802) can't be obtained. Tovax Vmar has no waypoint event and drops nothing on the ground.~~ **fixed** (blocks; [qeytoqrg/Tovax_Vmar.lua:1](<../../content/quests/qeytoqrg/Tovax_Vmar.lua#L1>), `items:18802`) `qeynos2-aaaecb`
 
 **Steps to full completion**
 
@@ -741,9 +741,9 @@ The quest's own steps don't exist: Tovax never drops the letter to Opal, and nei
 
 ### Putrid Skeletons
 
-**Putrid Skeletons** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Putrid Skeletons** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and three of the items aren't in the database. The NPCs and the rib bone are there.
+(Repaired; at the audit MISSING:) No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and three of the items aren't in the database. The NPCs and the rib bone are there.
 
 `wiki:Putrid_Skeletons`
 
@@ -757,10 +757,10 @@ No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and thr
 
 **Missing / broken**
 
-- `[Script]` Roesager doesn't answer 'Niclaus Ressinn', so the note can't be had. (blocks; [qeynos2/Roesager_Thusten.lua:1-5](<../../content/quests/qeynos2/Roesager_Thusten.lua#L1>), `items:18970`, `wiki:Putrid_Skeletons`) `qeynos2-21b92d`
-- `[Script]` Niclaus has no hand-in. He keeps a rib bone that a player gives him. (blocks; [qeytoqrg/Niclaus_Ressinn.lua:1-35](<../../content/quests/qeytoqrg/Niclaus_Ressinn.lua#L1>), `items:13722`) `qeynos2-19705f`
-- `[Script]` Jahnda has no hand-in for the Pouch of Evidence, so there is no reward. (blocks; [qeynos2/Priestess_Jahnda.lua:25-39](<../../content/quests/qeynos2/Priestess_Jahnda.lua#L25>)) `qeynos2-22fd51`
-- `[Items/Obtainability]` The Pouch of Evidence, the Shield of Nife and the Skullcap of Rodcet Nife are not in the items table. (blocks; `wiki:Pouch_of_Evidence`, `wiki:Shield_of_Nife`, `wiki:Skullcap_of_Rodcet_Nife`) `qeynos2-7be48d`
+- `[Script]` ~~Roesager doesn't answer 'Niclaus Ressinn', so the note can't be had.~~ **fixed** (blocks; [qeynos2/Roesager_Thusten.lua:1-5](<../../content/quests/qeynos2/Roesager_Thusten.lua#L1>), `items:18970`, `wiki:Putrid_Skeletons`) `qeynos2-21b92d`
+- `[Script]` ~~Niclaus has no hand-in. He keeps a rib bone that a player gives him.~~ **fixed** (blocks; [qeytoqrg/Niclaus_Ressinn.lua:1-35](<../../content/quests/qeytoqrg/Niclaus_Ressinn.lua#L1>), `items:13722`) `qeynos2-19705f`
+- `[Script]` ~~Jahnda has no hand-in for the Pouch of Evidence, so there is no reward.~~ **fixed** (blocks; [qeynos2/Priestess_Jahnda.lua:25-39](<../../content/quests/qeynos2/Priestess_Jahnda.lua#L25>)) `qeynos2-22fd51`
+- `[Items/Obtainability]` ~~The Pouch of Evidence, the Shield of Nife and the Skullcap of Rodcet Nife are not in the items table.~~ **fixed** (blocks; `wiki:Pouch_of_Evidence`, `wiki:Shield_of_Nife`, `wiki:Skullcap_of_Rodcet_Nife`) `qeynos2-7be48d`
 
 **Steps to full completion**
 
@@ -835,9 +835,9 @@ No step exists: Roesager gives no note, Niclaus and Jahnda take nothing, and thr
 
 ### Qeynos Badge Quests
 
-**Qeynos Badge Quests** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:qeynos, CROSS_ZONE:northkarana, CROSS_ZONE:southkarana, CROSS_ZONE:qey2hh1, CROSS_ZONE:qcat
+**Qeynos Badge Quests** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:qeynos, CROSS_ZONE:northkarana, CROSS_ZONE:southkarana, CROSS_ZONE:qey2hh1, CROSS_ZONE:qcat
 
-None of the four badges can be earned: Donally drops no head, the South Karana escort never starts, and badges 3 and 4 have no script.
+(Repaired; at the audit BROKEN:) None of the four badges can be earned: Donally drops no head, the South Karana escort never starts, and badges 3 and 4 have no script.
 
 `wiki:Qeynos_Badge_Quests`
 
@@ -854,16 +854,16 @@ None of the four badges can be earned: Donally drops no head, the South Karana e
 
 **Missing / broken**
 
-- `[Script]` Badge 2: Theodore's script is named for #Theodore_Exanthem, but npc 14146 is called Theodore_Exanthem. It never runs, so there is no talk and no Theodore's Confession. (blocks; [southkarana/#Theodore_Exanthem.lua:46](<../../content/quests/southkarana/%23Theodore_Exanthem.lua#L46>), `npc_types:14146`) `qeynos2-a7666d`
-- `[Script]` Badge 3: Velarte Selire has no script. The Interrogator's Badge, the briefing and the jars do nothing, and the tiles and rats of the test don't exist. (blocks; `npc_types:2052`, `items:18295`, `items:2583`, `wiki:Qeynos_Badge_Quests`) `qeynos2-865552`
-- `[Script]` Badge 4: Vegalys asks for the Researcher's Badge but has no hand-in for it, nor for Azibelle's head. The investigator in the sewers (npc 45093) has no script. (blocks; [qeynos2/Vegalys_Keldrane.lua:30](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L30>), [qeynos2/Vegalys_Keldrane.lua:62](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L62>), `npc_types:45093`) `qeynos2-ba96e4`
-- `[Script]` Theodore's script takes the Confession Document before it tests his exact position, so a document handed in too early is lost. (degrades; [southkarana/#Theodore_Exanthem.lua:51](<../../content/quests/southkarana/%23Theodore_Exanthem.lua#L51>), [content/lua_modules/items.lua:77](<../../content/lua_modules/items.lua#L77>)) `qeynos2-0a57fa`
-- `[Script]` The investigator's keyword is [advancing further], but Vegalys only knows 'advance further'. (cosmetic; [qeynos/an_investigator.lua:39](<../../content/quests/qeynos/an_investigator.lua#L39>), [qeynos2/Vegalys_Keldrane.lua:37](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L37>)) `qeynos2-372a22`
-- `[NPC/Spawn]` Badge 4: Guard Helminth, Corrupt Guard Helminth, a rotting sentry and Azibelle Spavin don't exist in npc_types. Only Azibelle's loot table 596 is there, unused, so her head 2392 can't be had. (blocks; `wiki:Qeynos_Badge_Quests`, `loottable:596`, `lootdrop_entries:2384/2392`) `qeynos2-636ea0`
-- `[NPC/Spawn]` The guard for Willie is npc 1314, which doesn't exist, and grids 64 to 67 have no waypoints in South Qeynos. Guards and suspects don't walk off; the hand-ins don't need it. (cosmetic; [qeynos/an_investigator.lua:16](<../../content/quests/qeynos/an_investigator.lua#L16>), [qeynos/an_investigator.lua:19](<../../content/quests/qeynos/an_investigator.lua#L19>), [qeynos/#Riley_Shplots.lua:23](<../../content/quests/qeynos/%23Riley_Shplots.lua#L23>), [qeynos/#Willie_Garrote.lua:43](<../../content/quests/qeynos/%23Willie_Garrote.lua#L43>)) `qeynos2-dbf9b7`
-- `[Grid]` Badge 2: the interrogator starts grid 110, which doesn't exist in South Karana. He never moves, so Theodore, Morley and Markus are never spawned by the quest. (blocks; [southkarana/an_interrogator.lua:44](<../../content/quests/southkarana/an_interrogator.lua#L44>), [southkarana/an_interrogator.lua:49](<../../content/quests/southkarana/an_interrogator.lua#L49>), `grid:14/110 absent`) `qeynos2-1efdd0`
-- `[Items/Obtainability]` Badge 1: the Head of Donally Stultz has no source. #Donally_Stultz has loottable 0, and loottable 516, made for him, is unused and would drop the head only 19% of the time. (blocks; `npc_types:1197`, `loottable_entries:516/2064`, `lootdrop_entries:2064/2279`) `qeynos2-144753`
-- `[Items/Obtainability]` Oobnopterbevny Biddilets drops one of the three enchanted rat jars half of the time. The wiki says she always has all three. (degrades; `loottable_entries:654/2616`, `wiki:Oobnopterbevny_Biddilets`) `qeynos2-026c11`
+- `[Script]` ~~Badge 2: Theodore's script is named for #Theodore_Exanthem, but npc 14146 is called Theodore_Exanthem. It never runs, so there is no talk and no Theodore's Confession.~~ **fixed** (blocks; `content/quests/southkarana/#Theodore_Exanthem.lua:46`, `npc_types:14146`) `qeynos2-a7666d`
+- `[Script]` ~~Badge 3: Velarte Selire has no script. The Interrogator's Badge, the briefing and the jars do nothing, and the tiles and rats of the test don't exist.~~ **fixed** (blocks; `npc_types:2052`, `items:18295`, `items:2583`, `wiki:Qeynos_Badge_Quests`) `qeynos2-865552`
+- `[Script]` ~~Badge 4: Vegalys asks for the Researcher's Badge but has no hand-in for it, nor for Azibelle's head. The investigator in the sewers (npc 45093) has no script.~~ **fixed** (blocks; [qeynos2/Vegalys_Keldrane.lua:30](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L30>), [qeynos2/Vegalys_Keldrane.lua:62](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L62>), `npc_types:45093`) `qeynos2-ba96e4`
+- `[Script]` ~~Theodore's script takes the Confession Document before it tests his exact position, so a document handed in too early is lost.~~ **fixed** (degrades; `content/quests/southkarana/#Theodore_Exanthem.lua:51`, [content/lua_modules/items.lua:77](<../../content/lua_modules/items.lua#L77>)) `qeynos2-0a57fa`
+- `[Script]` ~~The investigator's keyword is [advancing further], but Vegalys only knows 'advance further'.~~ **fixed** (cosmetic; [qeynos/an_investigator.lua:39](<../../content/quests/qeynos/an_investigator.lua#L39>), [qeynos2/Vegalys_Keldrane.lua:37](<../../content/quests/qeynos2/Vegalys_Keldrane.lua#L37>)) `qeynos2-372a22`
+- `[NPC/Spawn]` ~~Badge 4: Guard Helminth, Corrupt Guard Helminth, a rotting sentry and Azibelle Spavin don't exist in npc_types. Only Azibelle's loot table 596 is there, unused, so her head 2392 can't be had.~~ **fixed** (blocks; `wiki:Qeynos_Badge_Quests`, `loottable:596`, `lootdrop_entries:2384/2392`) `qeynos2-636ea0`
+- `[NPC/Spawn]` ~~The guard for Willie is npc 1314, which doesn't exist, and grids 64 to 67 have no waypoints in South Qeynos. Guards and suspects don't walk off; the hand-ins don't need it.~~ **fixed** (cosmetic; [qeynos/an_investigator.lua:16](<../../content/quests/qeynos/an_investigator.lua#L16>), [qeynos/an_investigator.lua:19](<../../content/quests/qeynos/an_investigator.lua#L19>), [qeynos/#Riley_Shplots.lua:23](<../../content/quests/qeynos/%23Riley_Shplots.lua#L23>), [qeynos/#Willie_Garrote.lua:43](<../../content/quests/qeynos/%23Willie_Garrote.lua#L43>)) `qeynos2-dbf9b7`
+- `[Grid]` ~~Badge 2: the interrogator starts grid 110, which doesn't exist in South Karana. He never moves, so Theodore, Morley and Markus are never spawned by the quest.~~ **fixed** (blocks; [southkarana/an_interrogator.lua:44](<../../content/quests/southkarana/an_interrogator.lua#L44>), [southkarana/an_interrogator.lua:49](<../../content/quests/southkarana/an_interrogator.lua#L49>), `grid:14/110 absent`) `qeynos2-1efdd0`
+- `[Items/Obtainability]` ~~Badge 1: the Head of Donally Stultz has no source. #Donally_Stultz has loottable 0, and loottable 516, made for him, is unused and would drop the head only 19% of the time.~~ **fixed** (blocks; `npc_types:1197`, `loottable_entries:516/2064`, `lootdrop_entries:2064/2279`) `qeynos2-144753`
+- `[Items/Obtainability]` ~~Oobnopterbevny Biddilets drops one of the three enchanted rat jars half of the time. The wiki says she always has all three.~~ **fixed** (degrades; `loottable_entries:654/2616`, `wiki:Oobnopterbevny_Biddilets`) `qeynos2-026c11`
 
 **Steps to full completion**
 
@@ -992,9 +992,9 @@ None of the four badges can be earned: Donally drops no head, the South Karana e
 
 ### Rabid Grizzlies
 
-**Rabid Grizzlies** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Rabid Grizzlies** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience or coin.
+(Repaired; at the audit PARTIAL:) Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience or coin.
 
 `wiki:Rabid_Grizzlies`
 
@@ -1008,8 +1008,8 @@ Works at amiable or better only, so most new players are turned away, and the ha
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience and no coin. The wiki has experience and 2 platinum, 1 gold, 1 copper. (degrades; [qeynos2/Priestess_Caulria.lua:42](<../../content/quests/qeynos2/Priestess_Caulria.lua#L42>), `wiki:Rabid_Grizzlies`) `qeynos2-3c78cc`
-- `[Faction]` The hide is refused at indifferent or worse. The wiki confirms that it works at dubious. Priests of Life starts at 0, and most races get less, so only followers of Rodcet Nife (+100) reach amiable from the start. (degrades; [qeynos2/Priestess_Caulria.lua:38](<../../content/quests/qeynos2/Priestess_Caulria.lua#L38>), `faction_list:341`, `faction_list_mod:4314`, `faction_list_mod:11101`, `wiki:Rabid_Grizzlies`) `qeynos2-bc97b1`
+- `[Script]` ~~The hand-in gives no experience and no coin. The wiki has experience and 2 platinum, 1 gold, 1 copper.~~ **fixed** (degrades; [qeynos2/Priestess_Caulria.lua:42](<../../content/quests/qeynos2/Priestess_Caulria.lua#L42>), `wiki:Rabid_Grizzlies`) `qeynos2-3c78cc`
+- `[Faction]` ~~The hide is refused at indifferent or worse. The wiki confirms that it works at dubious. Priests of Life starts at 0, and most races get less, so only followers of Rodcet Nife (+100) reach amiable from the start.~~ **fixed** (degrades; [qeynos2/Priestess_Caulria.lua:38](<../../content/quests/qeynos2/Priestess_Caulria.lua#L38>), `faction_list:341`, `faction_list_mod:4314`, `faction_list_mod:11101`, `wiki:Rabid_Grizzlies`) `qeynos2-bc97b1`
 - `[Wiki Discrepancy]` Rabid grizzlies spawn only in Qeynos Hills, at one spot. The wiki also has them in West and North Karana. (cosmetic; `spawn2:8392`, `wiki:A_Rabid_Grizzly`) `qeynos2-e1f5e1`
 
 **Steps to full completion**
@@ -1030,9 +1030,9 @@ Works at amiable or better only, so most new players are turned away, and the ha
 
 ### Rabid Wolves
 
-**Rabid Wolves** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Rabid Wolves** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience.
+(Repaired; at the audit PARTIAL:) Works at amiable or better only, so most new players are turned away, and the hand-in gives no experience.
 
 `wiki:Rabid_Wolves`
 
@@ -1045,8 +1045,8 @@ Works at amiable or better only, so most new players are turned away, and the ha
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience, which is its main reward on the wiki. (degrades; [qeynos2/Priestess_Caulria.lua:27](<../../content/quests/qeynos2/Priestess_Caulria.lua#L27>), `wiki:Rabid_Wolves`) `qeynos2-3c1dda`
-- `[Faction]` The pelt is refused at indifferent or worse. The wiki says it works at apprehensive and dubious. Astaed Wemor also sends players he doesn't trust yet to Caulria, who 'will accept all pelts'. (degrades; [qeynos2/Priestess_Caulria.lua:24](<../../content/quests/qeynos2/Priestess_Caulria.lua#L24>), [qeynos2/Astaed_Wemor.lua:14](<../../content/quests/qeynos2/Astaed_Wemor.lua#L14>), `wiki:Rabid_Wolves`) `qeynos2-bd49d6`
+- `[Script]` ~~The hand-in gives no experience, which is its main reward on the wiki.~~ **fixed** (degrades; [qeynos2/Priestess_Caulria.lua:27](<../../content/quests/qeynos2/Priestess_Caulria.lua#L27>), `wiki:Rabid_Wolves`) `qeynos2-3c1dda`
+- `[Faction]` ~~The pelt is refused at indifferent or worse. The wiki says it works at apprehensive and dubious. Astaed Wemor also sends players he doesn't trust yet to Caulria, who 'will accept all pelts'.~~ **fixed** (degrades; [qeynos2/Priestess_Caulria.lua:24](<../../content/quests/qeynos2/Priestess_Caulria.lua#L24>), [qeynos2/Astaed_Wemor.lua:14](<../../content/quests/qeynos2/Astaed_Wemor.lua#L14>), `wiki:Rabid_Wolves`) `qeynos2-bd49d6`
 - `[Wiki Discrepancy]` No coin. The wiki has a small amount early on and none by the end of Velious. (cosmetic; [qeynos2/Priestess_Caulria.lua:23](<../../content/quests/qeynos2/Priestess_Caulria.lua#L23>), `wiki:Rabid_Wolves`) `qeynos2-4257ea`
 
 **Steps to full completion**
@@ -1094,9 +1094,9 @@ Works: the dialogue leads to the rings, Trintle drops one, and Suuspa rewards it
 
 ### Recharge Prayer Beads
 
-**Recharge Prayer Beads** | **MISSING** | **HIGH** | Classic
+**Recharge Prayer Beads** | **COMPLETE** | **HIGH** | Classic
 
-Tyokan has no hand-in for the beads or the 100 gold and gives both back. The beads themselves can be had.
+(Repaired; at the audit MISSING:) Tyokan has no hand-in for the beads or the 100 gold and gives both back. The beads themselves can be had.
 
 `wiki:Recharge_Prayer_Beads`
 
@@ -1110,8 +1110,8 @@ Tyokan has no hand-in for the beads or the 100 gold and gives both back. The bea
 
 **Missing / broken**
 
-- `[Script]` The recharge doesn't exist: no text and no hand-in for Prayer Beads 13296 and 100 gold. (blocks; [qeynos2/Tyokan_Mekase.lua:9-18](<../../content/quests/qeynos2/Tyokan_Mekase.lua#L9>), `items:13296`, `wiki:Recharge_Prayer_Beads`) `qeynos2-69ef44`
-- `[NPC/Spawn]` Tyokan should be there by day and Whysia by night. They share the spot by a 50% roll instead, and the winner stays until killed. (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, [qeynos2/Whysia_Flock.lua:7](<../../content/quests/qeynos2/Whysia_Flock.lua#L7>)) `qeynos2-3701c4`
+- `[Script]` ~~The recharge doesn't exist: no text and no hand-in for Prayer Beads 13296 and 100 gold.~~ **fixed** (blocks; [qeynos2/Tyokan_Mekase.lua:9-18](<../../content/quests/qeynos2/Tyokan_Mekase.lua#L9>), `items:13296`, `wiki:Recharge_Prayer_Beads`) `qeynos2-69ef44`
+- `[NPC/Spawn]` ~~Tyokan should be there by day and Whysia by night. They share the spot by a 50% roll instead, and the winner stays until killed.~~ **fixed** (degrades; `spawnentry:1015/2004`, `spawnentry:1015/2111`, [qeynos2/Whysia_Flock.lua:7](<../../content/quests/qeynos2/Whysia_Flock.lua#L7>)) `qeynos2-3701c4`
 - `[Wiki Discrepancy]` The beads hold 2 charges here and 1 on the wiki. (cosmetic; `items:13296`, `wiki:Prayer_Beads`) `qeynos2-3d0aab`
 
 **Steps to full completion**
@@ -1135,9 +1135,9 @@ Tyokan has no hand-in for the beads or the 100 gold and gives both back. The bea
 
 ### Rogue Errands
 
-**Rogue Errands** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:highpass
+**Rogue Errands** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:highpass
 
-The cloak can be earned, but only by a player who knows what to tell Hanns or Zannsin: the first half stops at Jracol, who never takes the Bent Playing Card.
+(Repaired; at the audit PARTIAL:) The cloak can be earned, but only by a player who knows what to tell Hanns or Zannsin: the first half stops at Jracol, who never takes the Bent Playing Card.
 
 `wiki:Rogue_Errands`
 
@@ -1152,8 +1152,8 @@ The cloak can be earned, but only by a player who knows what to tell Hanns or Za
 
 **Missing / broken**
 
-- `[Script]` Jracol's hand-in asks for proof == 2, a value that is never set. He gives the card back and the Sealed Note For Knargon 18722 can't be had, so no NPC tells the player what to say to Hanns. (degrades; [qeynos2/Jracol_Brestiage.lua:18](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L18>), [qeynos2/Jracol_Brestiage.lua:11](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L11>), `items:18722`) `qeynos2-cac495`
-- `[Script]` Jracol's line for the card is empty. (cosmetic; [qeynos2/Jracol_Brestiage.lua:19](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L19>)) `qeynos2-a254de`
+- `[Script]` ~~Jracol's hand-in asks for proof == 2, a value that is never set. He gives the card back and the Sealed Note For Knargon 18722 can't be had, so no NPC tells the player what to say to Hanns.~~ **fixed** (degrades; [qeynos2/Jracol_Brestiage.lua:18](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L18>), [qeynos2/Jracol_Brestiage.lua:11](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L11>), `items:18722`) `qeynos2-cac495`
+- `[Script]` ~~Jracol's line for the card is empty.~~ **fixed** (cosmetic; [qeynos2/Jracol_Brestiage.lua:19](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L19>)) `qeynos2-a254de`
 - `[Grid]` Zannsin has no path, so his waypoint 10 line never comes and he never talks with Hanns about the spy. (cosmetic; [qeynos2/Zannsin_Resdinet.lua:2](<../../content/quests/qeynos2/Zannsin_Resdinet.lua#L2>), `spawn2:15213`) `qeynos2-bd0a5a`
 - `[Items/Obtainability]` Message to Zannsin opens blank: there is no books row Note18028. Prak says where to take it. (cosmetic; `items:18028`, [highpass/Prak.lua:23](<../../content/quests/highpass/Prak.lua#L23>)) `qeynos2-cbb143`
 - `[Wiki Discrepancy]` Jracol is there day and night. The wiki has him from 8 PM to 5 AM only. (cosmetic; `spawn2:15158`, `wiki:Jracol_Brestiage`) `qeynos2-65d8ff`
@@ -1170,9 +1170,9 @@ The cloak can be earned, but only by a player who knows what to tell Hanns or Za
 
 ### Sneed's Rat Infestation
 
-**Sneed's Rat Infestation** | **PARTIAL** | **HIGH** | Classic
+**Sneed's Rat Infestation** | **COMPLETE** | **HIGH** | Classic
 
-The rat, its head, the coin, the factions and the experience work, but Sneed doesn't give the minor item.
+(Repaired; at the audit PARTIAL:) The rat, its head, the coin, the factions and the experience work, but Sneed doesn't give the minor item.
 
 `wiki:Sneed's_Rat_Infestation`
 
@@ -1186,7 +1186,7 @@ The rat, its head, the coin, the factions and the experience work, but Sneed doe
 
 **Missing / broken**
 
-- `[Script]` The wiki also gives a minor item (Dagger, Water Flask or Torch). The script gives none. (degrades; [qeynos2/Sneed_Galliway.lua:23-33](<../../content/quests/qeynos2/Sneed_Galliway.lua#L23>), `wiki:Sneed's_Rat_Infestation`) `qeynos2-a6c424`
+- `[Script]` ~~The wiki also gives a minor item (Dagger, Water Flask or Torch). The script gives none.~~ **fixed** (degrades; [qeynos2/Sneed_Galliway.lua:23-33](<../../content/quests/qeynos2/Sneed_Galliway.lua#L23>), `wiki:Sneed's_Rat_Infestation`) `qeynos2-a6c424`
 
 **Steps to full completion**
 
@@ -1199,9 +1199,9 @@ The rat, its head, the coin, the factions and the experience work, but Sneed doe
 
 ### Tayla Ironforge
 
-**Tayla Ironforge** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:neriakc, CROSS_ZONE:cabeast
+**Tayla Ironforge** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:neriakc, CROSS_ZONE:cabeast
 
-Everything works up to the last hand-in, where Brohan calls a function that doesn't exist: he takes the letter and gives no weapon, faction or experience.
+(Repaired; at the audit BROKEN:) Everything works up to the last hand-in, where Brohan calls a function that doesn't exist: he takes the letter and gives no weapon, faction or experience.
 
 `wiki:Tayla_Ironforge`
 
@@ -1216,7 +1216,7 @@ Everything works up to the last hand-in, where Brohan calls a function that does
 
 **Missing / broken**
 
-- `[Script]` Brohan's reward uses eq.RandomNumber, which doesn't exist. The handler stops there, after the letter is taken: no weapon, faction or experience. (blocks; [qeynos2/Brohan_Ironforge.lua:34](<../../content/quests/qeynos2/Brohan_Ironforge.lua#L34>), [content/lua_modules/general_ext.lua:1](<../../content/lua_modules/general_ext.lua#L1>)) `qeynos2-82b58c`
+- `[Script]` ~~Brohan's reward uses eq.RandomNumber, which doesn't exist. The handler stops there, after the letter is taken: no weapon, faction or experience.~~ **fixed** (blocks; [qeynos2/Brohan_Ironforge.lua:34](<../../content/quests/qeynos2/Brohan_Ironforge.lua#L34>), [content/lua_modules/general_ext.lua:1](<../../content/lua_modules/general_ext.lua#L1>)) `qeynos2-82b58c`
 - `[Wiki Discrepancy]` The wiki has a locked room opened with a ground-spawned Key. Here the door is open and the Key (12988, 'Foreigner Room Key') has no source; it isn't needed. (cosmetic; `items:12988`, `doors:2167`, `wiki:Tayla_Ironforge`) `qeynos2-4c0966`
 - `[Wiki Discrepancy]` The wiki reward is a Combine Short Sword; the script means to give a random combine weapon. (cosmetic; [qeynos2/Brohan_Ironforge.lua:34](<../../content/quests/qeynos2/Brohan_Ironforge.lua#L34>), `wiki:Tayla_Ironforge`) `qeynos2-74a676`
 
@@ -1231,9 +1231,9 @@ Everything works up to the last hand-in, where Brohan calls a function that does
 
 ### Testament of Vanear Quest
 
-**Testament of Vanear Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:erudnext, CROSS_ZONE:highkeep, CROSS_ZONE:highpass
+**Testament of Vanear Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:erudnext, CROSS_ZONE:highkeep, CROSS_ZONE:highpass
 
-The book can be bought, completed and handed in, but Rarnan's faction changes are reversed and one of his four rewards is invisible to the client.
+(Repaired; at the audit PARTIAL:) The book can be bought, completed and handed in, but Rarnan's faction changes are reversed and one of his four rewards is invisible to the client.
 
 `wiki:Testament_of_Vanear_Quest`
 
@@ -1249,8 +1249,8 @@ The book can be bought, completed and handed in, but Rarnan's faction changes ar
 **Missing / broken**
 
 - `[Script]` Rarnan's greeting prints '$name' literally: Perl syntax in a Lua file. (cosmetic; [erudnext/Rarnan_Lapice.lua:3](<../../content/quests/erudnext/Rarnan_Lapice.lua#L3>)) `qeynos2-441a0e`
-- `[Faction]` Rarnan's hand-in lowers High Council of Erudin (266) and raises Heretics (265). The wiki has both the other way round. (degrades; [erudnext/Rarnan_Lapice.lua:20](<../../content/quests/erudnext/Rarnan_Lapice.lua#L20>), [erudnext/Rarnan_Lapice.lua:22](<../../content/quests/erudnext/Rarnan_Lapice.lua#L22>), `wiki:Testament_of_Vanear_Quest`) `qeynos2-3ee570`
-- `[Server C++ / Client]` One of Rarnan's four random rewards, Cracked Eye Stone 89036, has an id above 65535. The Trilogy client never sees it. (degrades; [erudnext/Rarnan_Lapice.lua:18](<../../content/quests/erudnext/Rarnan_Lapice.lua#L18>), `items:89036`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `qeynos2-9f2717`
+- `[Faction]` ~~Rarnan's hand-in lowers High Council of Erudin (266) and raises Heretics (265). The wiki has both the other way round.~~ **fixed** (degrades; [erudnext/Rarnan_Lapice.lua:20](<../../content/quests/erudnext/Rarnan_Lapice.lua#L20>), [erudnext/Rarnan_Lapice.lua:22](<../../content/quests/erudnext/Rarnan_Lapice.lua#L22>), `wiki:Testament_of_Vanear_Quest`) `qeynos2-3ee570`
+- `[Server C++ / Client]` ~~One of Rarnan's four random rewards, Cracked Eye Stone 89036, has an id above 65535. The Trilogy client never sees it.~~ **fixed** (degrades; [erudnext/Rarnan_Lapice.lua:18](<../../content/quests/erudnext/Rarnan_Lapice.lua#L18>), `items:89036`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `qeynos2-9f2717`
 - `[Wiki Discrepancy]` The wiki only lists Languid Pace as Rarnan's reward; the script may give Fine Steel Morning Star 6351 or Aged Platinum Bloodstone Earring 16647 instead. (cosmetic; [erudnext/Rarnan_Lapice.lua:18](<../../content/quests/erudnext/Rarnan_Lapice.lua#L18>), `wiki:Testament_of_Vanear_Quest`) `qeynos2-3f2ea9`
 
 **Steps to full completion**
@@ -1267,9 +1267,9 @@ The book can be bought, completed and handed in, but Rarnan's faction changes ar
 
 ### The Clothspinner Sisters (good)
 
-**The Clothspinner Sisters (good)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:eastkarana
+**The Clothspinner Sisters (good)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:eastkarana
 
-The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to Astaed stops on a wrong function name and gives nothing.
+(Repaired; at the audit BROKEN:) The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to Astaed stops on a wrong function name and gives nothing.
 
 `wiki:The_Clothspinner_Sisters_(good)`
 
@@ -1284,9 +1284,9 @@ The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to 
 
 **Missing / broken**
 
-- `[Script]` Astaed calls ChooseRandom without 'eq.'. That global doesn't exist, so the handler stops after the note is taken: no item, coin, faction or experience. (blocks; [qeynos2/Astaed_Wemor.lua:32](<../../content/quests/qeynos2/Astaed_Wemor.lua#L32>), [content/lua_modules/general_ext.lua:1](<../../content/lua_modules/general_ext.lua#L1>)) `qeynos2-9938b9`
-- `[Script]` A player below kindly loses the no-drop note 18862 without a word: the faction is tested after the item is taken. (degrades; [qeynos2/Astaed_Wemor.lua:29](<../../content/quests/qeynos2/Astaed_Wemor.lua#L29>), [qeynos2/Astaed_Wemor.lua:30](<../../content/quests/qeynos2/Astaed_Wemor.lua#L30>), `items:18862`) `qeynos2-1b3f78`
-- `[Items/Obtainability]` The reward list is Velious loot, far too good for a level 8 errand: Cowl of Mortality 26025 (36% haste, else from Zlandicar, level 70), Spirit Talker's Headdress 26022, Paebala Warbone 26023, Chelaki Tail 26024. Correcting only the function name would hand these out. The wiki gives the reward as unknown ('a decent item'). (degrades; [qeynos2/Astaed_Wemor.lua:32](<../../content/quests/qeynos2/Astaed_Wemor.lua#L32>), `items:26022`, `items:26023`, `items:26024`, `items:26025`, `wiki:The_Clothspinner_Sisters_(good)`) `qeynos2-fb3428`
+- `[Script]` ~~Astaed calls ChooseRandom without 'eq.'. That global doesn't exist, so the handler stops after the note is taken: no item, coin, faction or experience.~~ **fixed** (blocks; [qeynos2/Astaed_Wemor.lua:32](<../../content/quests/qeynos2/Astaed_Wemor.lua#L32>), [content/lua_modules/general_ext.lua:1](<../../content/lua_modules/general_ext.lua#L1>)) `qeynos2-9938b9`
+- `[Script]` ~~A player below kindly loses the no-drop note 18862 without a word: the faction is tested after the item is taken.~~ **fixed** (degrades; [qeynos2/Astaed_Wemor.lua:29](<../../content/quests/qeynos2/Astaed_Wemor.lua#L29>), [qeynos2/Astaed_Wemor.lua:30](<../../content/quests/qeynos2/Astaed_Wemor.lua#L30>), `items:18862`) `qeynos2-1b3f78`
+- `[Items/Obtainability]` ~~The reward list is Velious loot, far too good for a level 8 errand: Cowl of Mortality 26025 (36% haste, else from Zlandicar, level 70), Spirit Talker's Headdress 26022, Paebala Warbone 26023, Chelaki Tail 26024. Correcting only the function name would hand these out. The wiki gives the reward as unknown ('a decent item').~~ **fixed** (degrades; [qeynos2/Astaed_Wemor.lua:32](<../../content/quests/qeynos2/Astaed_Wemor.lua#L32>), `items:26022`, `items:26023`, `items:26024`, `items:26025`, `wiki:The_Clothspinner_Sisters_(good)`) `qeynos2-fb3428`
 - `[Wiki Discrepancy]` The wiki notes that P99's Milea requires amiable, a limit marked there for removal. The script has none. (cosmetic; [eastkarana/Milea_Clothspinner.lua:10](<../../content/quests/eastkarana/Milea_Clothspinner.lua#L10>), `wiki:The_Clothspinner_Sisters_(good)`) `qeynos2-5ebade`
 
 **Steps to full completion**
@@ -1310,9 +1310,9 @@ The note, Milea, Guard Elias and the handkerchief work, but the last hand-in to 
 
 ### The Crate (evil)
 
-**The Crate (evil)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**The Crate (evil)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-It can be finished with Lieutenant Dagarok, but the natural request for the crate doesn't work and the faction check is missing.
+(Repaired; at the audit PARTIAL:) It can be finished with Lieutenant Dagarok, but the natural request for the crate doesn't work and the faction check is missing.
 
 `wiki:The_Crate_(evil)`
 
@@ -1327,8 +1327,8 @@ It can be finished with Lieutenant Dagarok, but the natural request for the crat
 
 **Missing / broken**
 
-- `[Script]` 'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word. (degrades; [qeynos2/Guard_Weleth.lua:4](<../../content/quests/qeynos2/Guard_Weleth.lua#L4>), [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(good)`) `qeynos2-884b86`
-- `[Faction]` The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check. (degrades; [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(evil)`) `qeynos2-ef0be9`
+- `[Script]` ~~'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word.~~ **fixed** (degrades; [qeynos2/Guard_Weleth.lua:4](<../../content/quests/qeynos2/Guard_Weleth.lua#L4>), [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(good)`) `qeynos2-884b86`
+- `[Faction]` ~~The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check.~~ **fixed** (degrades; [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(evil)`) `qeynos2-ef0be9`
 
 **Steps to full completion**
 
@@ -1352,9 +1352,9 @@ It can be finished with Lieutenant Dagarok, but the natural request for the crat
 
 ### The Crate (good)
 
-**The Crate (good)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**The Crate (good)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-It can be finished with Weleth, but the natural request for the crate doesn't work and the faction check is missing.
+(Repaired; at the audit PARTIAL:) It can be finished with Weleth, but the natural request for the crate doesn't work and the faction check is missing.
 
 `wiki:The_Crate_(good)`
 
@@ -1368,8 +1368,8 @@ It can be finished with Weleth, but the natural request for the crate doesn't wo
 
 **Missing / broken**
 
-- `[Script]` 'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word. (degrades; [qeynos2/Guard_Weleth.lua:4](<../../content/quests/qeynos2/Guard_Weleth.lua#L4>), [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(good)`) `qeynos2-37434a`
-- `[Faction]` The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check. (degrades; [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(evil)`) `qeynos2-ca4d81`
+- `[Script]` ~~'crate' is tested before 'arrows', so 'I will take the crate of arrows' only repeats the first text. The crate is given only for a sentence with 'arrows' and without 'crate' or 'Nesiff', and no bracket shows that word.~~ **fixed** (degrades; [qeynos2/Guard_Weleth.lua:4](<../../content/quests/qeynos2/Guard_Weleth.lua#L4>), [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(good)`) `qeynos2-37434a`
+- `[Faction]` ~~The wiki asks for Amiable with the Qeynos Guards before Weleth gives the crate. The script has no check.~~ **fixed** (degrades; [qeynos2/Guard_Weleth.lua:8](<../../content/quests/qeynos2/Guard_Weleth.lua#L8>), `wiki:The_Crate_(evil)`) `qeynos2-ca4d81`
 
 **Steps to full completion**
 
@@ -1393,9 +1393,9 @@ It can be finished with Weleth, but the natural request for the crate doesn't wo
 
 ### The Package
 
-**The Package** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qeytoqrg
+**The Package** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qeytoqrg
 
-Ghil gives the package and Den takes it, but Den doesn't accept the four skins he asks for, and Ghil doesn't take the note, so the gloves can't be had.
+(Repaired; at the audit BROKEN:) Ghil gives the package and Den takes it, but Den doesn't accept the four skins he asks for, and Ghil doesn't take the note, so the gloves can't be had.
 
 `wiki:The_Package`
 
@@ -1409,9 +1409,9 @@ Ghil gives the package and Den takes it, but Den doesn't accept the four skins h
 
 **Missing / broken**
 
-- `[Script]` Den asks for four skins but has no hand-in for them, and returns them. The Note for Ghil can't be had. (blocks; [qeynos/Den_Magason.lua:34](<../../content/quests/qeynos/Den_Magason.lua#L34>), [qeynos/Den_Magason.lua:43](<../../content/quests/qeynos/Den_Magason.lua#L43>), `items:18796`) `qeynos2-c63682`
-- `[Script]` Ghil has no event_trade, so nothing takes the note or gives the gloves. He also keeps tradable items that a player hands him. (blocks; [qeynos2/Ghil_Starn.lua:1-12](<../../content/quests/qeynos2/Ghil_Starn.lua#L1>), `items:1049`) `qeynos2-d3c8ae`
-- `[Faction]` The wiki requires amiable faction. Ghil gives the package to anyone he talks to. (degrades; [qeynos2/Ghil_Starn.lua:8](<../../content/quests/qeynos2/Ghil_Starn.lua#L8>), `wiki:The_Package`) `qeynos2-4fca44`
+- `[Script]` ~~Den asks for four skins but has no hand-in for them, and returns them. The Note for Ghil can't be had.~~ **fixed** (blocks; [qeynos/Den_Magason.lua:34](<../../content/quests/qeynos/Den_Magason.lua#L34>), [qeynos/Den_Magason.lua:43](<../../content/quests/qeynos/Den_Magason.lua#L43>), `items:18796`) `qeynos2-c63682`
+- `[Script]` ~~Ghil has no event_trade, so nothing takes the note or gives the gloves. He also keeps tradable items that a player hands him.~~ **fixed** (blocks; [qeynos2/Ghil_Starn.lua:1-12](<../../content/quests/qeynos2/Ghil_Starn.lua#L1>), `items:1049`) `qeynos2-d3c8ae`
+- `[Faction]` ~~The wiki requires amiable faction. Ghil gives the package to anyone he talks to.~~ **fixed** (degrades; [qeynos2/Ghil_Starn.lua:8](<../../content/quests/qeynos2/Ghil_Starn.lua#L8>), `wiki:The_Package`) `qeynos2-4fca44`
 
 **Steps to full completion**
 
@@ -1463,9 +1463,9 @@ Ghil gives the package and Den takes it, but Den doesn't accept the four skins h
 
 ### Tomer's Rescue
 
-**Tomer's Rescue** | **BROKEN** | **HIGH** | Classic
+**Tomer's Rescue** | **COMPLETE** | **HIGH** | Classic
 
-Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, but both NPCs have them switched off in the database.
+(Repaired; at the audit BROKEN:) Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, but both NPCs have them switched off in the database.
 
 `wiki:Tomer's_Rescue`
 
@@ -1479,10 +1479,10 @@ Tomer never speaks and takes nothing: his and Seta's scripts use quest globals, 
 
 **Missing / broken**
 
-- `[Script]` qglobal is 0 on Tomer and Seta, so $FindTomer and $SetaTomer are always empty. Tomer ignores everything, and Seta never confirms the rescue. (blocks; `npc_types:2030`, `npc_types:2086`, [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), [qeynos2/Seta_Bakindo.pl:112](<../../content/quests/qeynos2/Seta_Bakindo.pl#L112>), [server/zone/embparser.cpp:1337](<../../server/zone/embparser.cpp#L1337>)) `qeynos2-403578`
-- `[Script]` Tomer's EVENT_ITEM has no return_items, so he keeps everything given to him, also the bag itself if the player hasn't talked to Seta yet. (degrades; [qeynos2/Tomer_Instogle.pl:67](<../../content/quests/qeynos2/Tomer_Instogle.pl#L67>)) `qeynos2-5bd030`
-- `[Items/Obtainability]` He gives Bag of Provisions 20459, a lore item of a Felwithe quest. A player can't hold both, and the bag also works for that quest. The right item, Ruined Backpack 13769, exists but nothing gives it. (degrades; [qeynos2/Tomer_Instogle.pl:49](<../../content/quests/qeynos2/Tomer_Instogle.pl#L49>), [felwitheb/Farios_Elianos.lua:12](<../../content/quests/felwitheb/Farios_Elianos.lua#L12>), `items:13769`, `wiki:Ruined_Backpack`) `qeynos2-2e1362`
-- `[Wiki Discrepancy]` Tomer is silent until Seta has sent the player, and there is no faction gate. On the wiki he talks to anyone and refuses the job at indifferent. (cosmetic; [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), `wiki:Tomer's_Rescue`) `qeynos2-629f87`
+- `[Script]` ~~qglobal is 0 on Tomer and Seta, so $FindTomer and $SetaTomer are always empty. Tomer ignores everything, and Seta never confirms the rescue.~~ **fixed** (blocks; `npc_types:2030`, `npc_types:2086`, [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), [qeynos2/Seta_Bakindo.pl:112](<../../content/quests/qeynos2/Seta_Bakindo.pl#L112>), [server/zone/embparser.cpp:1337](<../../server/zone/embparser.cpp#L1337>)) `qeynos2-403578`
+- `[Script]` ~~Tomer's EVENT_ITEM has no return_items, so he keeps everything given to him, also the bag itself if the player hasn't talked to Seta yet.~~ **fixed** (degrades; [qeynos2/Tomer_Instogle.pl:67](<../../content/quests/qeynos2/Tomer_Instogle.pl#L67>)) `qeynos2-5bd030`
+- `[Items/Obtainability]` ~~He gives Bag of Provisions 20459, a lore item of a Felwithe quest. A player can't hold both, and the bag also works for that quest. The right item, Ruined Backpack 13769, exists but nothing gives it.~~ **fixed** (degrades; [qeynos2/Tomer_Instogle.pl:49](<../../content/quests/qeynos2/Tomer_Instogle.pl#L49>), [felwitheb/Farios_Elianos.lua:12](<../../content/quests/felwitheb/Farios_Elianos.lua#L12>), `items:13769`, `wiki:Ruined_Backpack`) `qeynos2-2e1362`
+- `[Wiki Discrepancy]` ~~Tomer is silent until Seta has sent the player, and there is no faction gate. On the wiki he talks to anyone and refuses the job at indifferent.~~ **fixed** (cosmetic; [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), `wiki:Tomer's_Rescue`) `qeynos2-629f87`
 
 **Steps to full completion**
 
@@ -1599,9 +1599,9 @@ Later era: Prime Healer newbie armor and a mace for clerics. The armor can be ma
 
 ### Ghil Starn (qeynos2)
 
-**Ghil Starn (qeynos2)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Ghil Starn (qeynos2)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-First step of the wiki quest The Package: Ghil gives the package and Den takes it, but Ghil doesn't check faction.
+(Repaired; at the audit PARTIAL:) First step of the wiki quest The Package: Ghil gives the package and Den takes it, but Ghil doesn't check faction.
 
 `repo:qeynos2/Ghil_Starn`
 
@@ -1614,7 +1614,7 @@ First step of the wiki quest The Package: Ghil gives the package and Den takes i
 
 **Missing / broken**
 
-- `[Faction]` The wiki asks for Amiable or better. Ghil gives the package to anyone. (degrades; [qeynos2/Ghil_Starn.lua:8](<../../content/quests/qeynos2/Ghil_Starn.lua#L8>), `wiki:The_Package`) `qeynos2-af6e03`
+- `[Faction]` ~~The wiki asks for Amiable or better. Ghil gives the package to anyone.~~ **fixed** (degrades; [qeynos2/Ghil_Starn.lua:8](<../../content/quests/qeynos2/Ghil_Starn.lua#L8>), `wiki:The_Package`) `qeynos2-af6e03`
 - `[Wiki Discrepancy]` The wiki lists the quest for rogues; the script has no class check. (cosmetic; [qeynos2/Ghil_Starn.lua:8](<../../content/quests/qeynos2/Ghil_Starn.lua#L8>), `wiki:The_Package`) `qeynos2-754f76`
 
 **Steps to full completion**
@@ -1706,9 +1706,9 @@ Kane's part of wiki:The_Donations works: he gives his donation. The quest itself
 
 ### Knargon Lanenda (qeynos2)
 
-**Knargon Lanenda (qeynos2)** | **BROKEN** | **HIGH** | Classic
+**Knargon Lanenda (qeynos2)** | **COMPLETE** | **HIGH** | Classic
 
-The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get the note, because Jracol never takes the card.
+(Repaired; at the audit BROKEN:) The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get the note, because Jracol never takes the card.
 
 `repo:qeynos2/Knargon_Lanenda`
 
@@ -1720,7 +1720,7 @@ The note hand-in of wiki:Rogue_Errands: Knargon's side works, but nobody can get
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Sealed Note For Knargon 18722 can't be had: Jracol's hand-in needs proof == 2 and the script only sets 1. (blocks; [qeynos2/Jracol_Brestiage.lua:18](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L18>), `items:18722`) `qeynos2-d52f67`
+- `[Items/Obtainability]` ~~Sealed Note For Knargon 18722 can't be had: Jracol's hand-in needs proof == 2 and the script only sets 1.~~ **fixed** (blocks; [qeynos2/Jracol_Brestiage.lua:18](<../../content/quests/qeynos2/Jracol_Brestiage.lua#L18>), `items:18722`) `qeynos2-d52f67`
 
 **Steps to full completion**
 
@@ -1806,9 +1806,9 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 
 ### Tomer Instogle (qeynos2)
 
-**Tomer Instogle (qeynos2)** | **BROKEN** | **HIGH** | Classic
+**Tomer Instogle (qeynos2)** | **COMPLETE** | **HIGH** | Classic
 
-The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits for, so he says nothing and never accepts his pack.
+(Repaired; at the audit BROKEN:) The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits for, so he says nothing and never accepts his pack.
 
 `repo:qeynos2/Tomer_Instogle`
 
@@ -1822,11 +1822,11 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept, and so is the pack if he isn't ready for it: EVENT_ITEM has no return_items. (degrades; [qeynos2/Tomer_Instogle.pl:67-84](<../../content/quests/qeynos2/Tomer_Instogle.pl#L67>)) `qeynos2-64ba68`
-- `[Script]` Nothing leads a player into the quest. Tomer should tell his story to anyone who hails him, but is silent until Seta is asked about 'Tomer Instogle', and no text says to do that. (degrades; [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), [qeynos2/Seta_Bakindo.pl:102](<../../content/quests/qeynos2/Seta_Bakindo.pl#L102>), `wiki:Tomer's_Rescue`) `qeynos2-e09947`
-- `[NPC/Spawn]` Tomer and Seta have qglobal 0, so $FindTomer and $SetaTomer are never set. Tomer stays silent, and the hand-in on line 69 always fails. (blocks; `npc_types:2030`, `npc_types:2086`, [server/zone/embparser.cpp:1337](<../../server/zone/embparser.cpp#L1337>), [qeynos2/Tomer_Instogle.pl:69](<../../content/quests/qeynos2/Tomer_Instogle.pl#L69>)) `qeynos2-1bd5ec`
-- `[Faction]` The wiki says the quest isn't available at indifferent faction. The script has no faction check. (degrades; [qeynos2/Tomer_Instogle.pl:45](<../../content/quests/qeynos2/Tomer_Instogle.pl#L45>), `wiki:Tomer's_Rescue`) `qeynos2-3dc133`
-- `[Wiki Discrepancy]` The pack is a Bag of Provisions here. On the wiki it is the Ruined Backpack, which exists but has no source. (cosmetic; [qeynos2/Tomer_Instogle.pl:49](<../../content/quests/qeynos2/Tomer_Instogle.pl#L49>), `items:13769`, `items:20459`) `qeynos2-9f10a9`
+- `[Script]` ~~Wrong items are kept, and so is the pack if he isn't ready for it: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [qeynos2/Tomer_Instogle.pl:67-84](<../../content/quests/qeynos2/Tomer_Instogle.pl#L67>)) `qeynos2-64ba68`
+- `[Script]` ~~Nothing leads a player into the quest. Tomer should tell his story to anyone who hails him, but is silent until Seta is asked about 'Tomer Instogle', and no text says to do that.~~ **fixed** (degrades; [qeynos2/Tomer_Instogle.pl:32](<../../content/quests/qeynos2/Tomer_Instogle.pl#L32>), [qeynos2/Seta_Bakindo.pl:102](<../../content/quests/qeynos2/Seta_Bakindo.pl#L102>), `wiki:Tomer's_Rescue`) `qeynos2-e09947`
+- `[NPC/Spawn]` ~~Tomer and Seta have qglobal 0, so $FindTomer and $SetaTomer are never set. Tomer stays silent, and the hand-in on line 69 always fails.~~ **fixed** (blocks; `npc_types:2030`, `npc_types:2086`, [server/zone/embparser.cpp:1337](<../../server/zone/embparser.cpp#L1337>), [qeynos2/Tomer_Instogle.pl:69](<../../content/quests/qeynos2/Tomer_Instogle.pl#L69>)) `qeynos2-1bd5ec`
+- `[Faction]` ~~The wiki says the quest isn't available at indifferent faction. The script has no faction check.~~ **fixed** (degrades; [qeynos2/Tomer_Instogle.pl:45](<../../content/quests/qeynos2/Tomer_Instogle.pl#L45>), `wiki:Tomer's_Rescue`) `qeynos2-3dc133`
+- `[Wiki Discrepancy]` ~~The pack is a Bag of Provisions here. On the wiki it is the Ruined Backpack, which exists but has no source.~~ **fixed** (cosmetic; [qeynos2/Tomer_Instogle.pl:49](<../../content/quests/qeynos2/Tomer_Instogle.pl#L49>), `items:13769`, `items:20459`) `qeynos2-9f10a9`
 
 **Steps to full completion**
 

@@ -847,9 +847,9 @@ Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven 
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Errand for Tonmerk | [qeynos2](qeynos2.md) | PARTIAL |
+| Errand for Tonmerk | [qeynos2](qeynos2.md) | COMPLETE |
 | Errand for Wolten | [qeynos](qeynos.md) | PARTIAL |
-| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
+| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Groflah Steadirt's Death | [freporte](freporte.md) | COMPLETE |
 | Marr Minnows for Palon | [freportw](freportw.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |

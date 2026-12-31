@@ -1298,7 +1298,7 @@ Later era: Stoutdeacon newbie armor and mace for halfling clerics. All of it wor
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | PARTIAL |
+| Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
