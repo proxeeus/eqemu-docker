@@ -1485,7 +1485,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 |---|---|---|
 | Corrupt Guards (Paladin Version) | [freportn](freportn.md) | COMPLETE |
 | Death of Lyda Nasin | [neriakc](neriakc.md) | COMPLETE |
-| Exotic Drinks | [oggok](oggok.md) | PARTIAL |
+| Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Hopeless Love, Part 2 | [freportw](freportw.md) | COMPLETE |

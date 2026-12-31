@@ -1640,7 +1640,7 @@ Valani gives Erudites the pattern for the Legacy of Ykesha cultural robes. The p
 | Catman Alliance | [warrens](warrens.md) | COMPLETE |
 | Clear Water Quest | [erudnint](erudnint.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Exotic Drinks | [oggok](oggok.md) | PARTIAL |
+| Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Indaria's Doll | [qeynos](qeynos.md) | PARTIAL |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |

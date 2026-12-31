@@ -260,7 +260,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Blyle Bundin's Head | [kaladima](kaladima.md) | MISSING |
 | Bone Chips (Kaladim) | [kaladimb](kaladimb.md) | COMPLETE |
 | Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
-| Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
+| Crude Stein Quest | [oggok](oggok.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Gretta's Baking Supplies Quest | [kaladima](kaladima.md) | MISSING |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | COMPLETE |

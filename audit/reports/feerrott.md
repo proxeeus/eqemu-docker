@@ -254,13 +254,13 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 |---|---|---|
 | Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
-| Froglock Tadpole Fleshies | [oggok](oggok.md) | PARTIAL |
-| Greenblood Shadowknight Tunic | [oggok](oggok.md) | PARTIAL |
-| Lizard Dolls | [oggok](oggok.md) | PARTIAL |
-| Lizard Meat No 2 | [oggok](oggok.md) | PARTIAL |
-| Lizard Meat Quest | [oggok](oggok.md) | PARTIAL |
-| Lizard Tails | [oggok](oggok.md) | PARTIAL |
-| Lizard Tails No 2 | [oggok](oggok.md) | PARTIAL |
+| Froglock Tadpole Fleshies | [oggok](oggok.md) | COMPLETE |
+| Greenblood Shadowknight Tunic | [oggok](oggok.md) | COMPLETE |
+| Lizard Dolls | [oggok](oggok.md) | COMPLETE |
+| Lizard Meat No 2 | [oggok](oggok.md) | COMPLETE |
+| Lizard Meat Quest | [oggok](oggok.md) | COMPLETE |
+| Lizard Tails | [oggok](oggok.md) | COMPLETE |
+| Lizard Tails No 2 | [oggok](oggok.md) | COMPLETE |
 | Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |

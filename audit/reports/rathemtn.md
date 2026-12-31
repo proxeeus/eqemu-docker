@@ -577,7 +577,7 @@ The other half of the Beastlord quest of Ankhefenmut; it can't run here and shou
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Monk Sash Quests | [freportw](freportw.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
-| Noble Hunters | [oggok](oggok.md) | BROKEN |
+| Noble Hunters | [oggok](oggok.md) | COMPLETE |
 | Rallos Zek Symbol Quests | [oggok](oggok.md) | COMPLETE |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |

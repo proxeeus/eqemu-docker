@@ -230,7 +230,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
+| Crude Stein Quest | [oggok](oggok.md) | COMPLETE |
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Crushbone Shoulderpads Quest | [kaladima](kaladima.md) | PARTIAL |
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
