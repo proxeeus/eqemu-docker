@@ -269,13 +269,13 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
-| Bat Fur and Beetle Legs | [paineel](paineel.md) | PARTIAL |
-| Bat Wings and Snake Fangs | [paineel](paineel.md) | PARTIAL |
+| Azraxs' Legacy | [paineel](paineel.md) | COMPLETE |
+| Bat Fur and Beetle Legs | [paineel](paineel.md) | COMPLETE |
+| Bat Wings and Snake Fangs | [paineel](paineel.md) | COMPLETE |
 | Catfish Tail | [erudnext](erudnext.md) | COMPLETE |
-| Cazic Thule Symbol Quests | [paineel](paineel.md) | BROKEN |
+| Cazic Thule Symbol Quests | [paineel](paineel.md) | COMPLETE |
 | Collier's Weapon Treatment | [erudnext](erudnext.md) | COMPLETE |
-| Experienced Courier | [paineel](paineel.md) | PARTIAL |
+| Experienced Courier | [paineel](paineel.md) | COMPLETE |
 | First Test of Kejaar | [kerraridge](kerraridge.md) | COMPLETE |
 | Heretic Battle | [erudnint](erudnint.md) | PARTIAL |
 | Ilanic's Scroll | [erudnint](erudnint.md) | BROKEN |
@@ -290,6 +290,6 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | Second Test of Kejaar | [kerraridge](kerraridge.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Skeleton Killing | [erudnext](erudnext.md) | COMPLETE |
-| The Fisherman | [paineel](paineel.md) | PARTIAL |
+| The Fisherman | [paineel](paineel.md) | COMPLETE |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
 | Wizard's First Assignment | [erudnint](erudnint.md) | COMPLETE |

@@ -163,11 +163,11 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
-| Cazic Thule Symbol Quests | [paineel](paineel.md) | BROKEN |
+| Azraxs' Legacy | [paineel](paineel.md) | COMPLETE |
+| Cazic Thule Symbol Quests | [paineel](paineel.md) | COMPLETE |
 | Cindl's Polar Bear Collection | [halas](halas.md) | COMPLETE |
 | Cindl's Wristband Collection | [halas](halas.md) | COMPLETE |
-| Cold Iron | [paineel](paineel.md) | BROKEN |
+| Cold Iron | [paineel](paineel.md) | COMPLETE |
 | Emberfold Exchange | [dreadlands](dreadlands.md) | WIKI_ONLY_UNVERIFIED |
 | Gnoll Bounty | [halas](halas.md) | COMPLETE |
 | Gnoll Fur | [halas](halas.md) | COMPLETE |

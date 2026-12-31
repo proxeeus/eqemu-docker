@@ -8,34 +8,34 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 60 | 8 | 7 | 11 | 0 | 0 | 34 |
+| 60 | 26 | 0 | 0 | 0 | 0 | 34 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Azraxs' Legacy | BROKEN | HIGH | Only the start works: Ernax gives the book and the Soul Trap bag. The potion, the crystal, the combine and the Mantle of Souls turn-in don't exist. |
-| Azzar's Dreadful Hat, Part 2 | PARTIAL | HIGH | The pelt, gold thread and imbued amber give the Dreadful Cap, but without faction or exp, and wrong or incomplete hand-ins are lost. |
-| Azzar's Dreadful Hat Quest | PARTIAL | HIGH | The hat gives the Black Lace Sash and faction, but no exp, and anything else handed in is lost. |
-| Bat Fur and Beetle Legs | PARTIAL | HIGH | The hand-in works and gives exp and faction, but never the cleric spell: that line is commented out and empty. |
-| Bat Wings and Snake Fangs | PARTIAL | HIGH | Two bat wings and two snake fangs give Cavorting Bones and faction, but never Locate Corpse, and no exp. |
+| Azraxs' Legacy | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only the start works: Ernax gives the book and the Soul Trap bag. The potion, the crystal, the combine and the Mantle of Souls turn-in don't exist. |
+| Azzar's Dreadful Hat, Part 2 | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pelt, gold thread and imbued amber give the Dreadful Cap, but without faction or exp, and wrong or incomplete hand-ins are lost. |
+| Azzar's Dreadful Hat Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hat gives the Black Lace Sash and faction, but no exp, and anything else handed in is lost. |
+| Bat Fur and Beetle Legs | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works and gives exp and faction, but never the cleric spell: that line is commented out and empty. |
+| Bat Wings and Snake Fangs | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Two bat wings and two snake fangs give Cavorting Bones and faction, but never Locate Corpse, and no exp. |
 | Become PvP (Paineel) | COMPLETE | HIGH | The Priest of Discord gives the tome on request and turns the player PvP when it is returned. |
-| Cat Courier | BROKEN | HIGH | Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist, so Karran's Head can't be had. |
-| Cazic Thule Symbol Quests | BROKEN | HIGH | The four livers give no symbol. The Initiate symbol is tied to the Summoning of Fright items, one of which has no source, so the Disciple symbol can't be had either. |
-| Cold Iron | BROKEN | HIGH | Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Leggings of Ridossan can't be earned. |
-| Experienced Courier | PARTIAL | HIGH | Every step works up to the Battle Worn Halberd, but Davorre doesn't check faction. |
+| Cat Courier | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist, so Karran's Head can't be had. |
+| Cazic Thule Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The four livers give no symbol. The Initiate symbol is tied to the Summoning of Fright items, one of which has no source, so the Disciple symbol can't be had either. |
+| Cold Iron | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Leggings of Ridossan can't be earned. |
+| Experienced Courier | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Every step works up to the Battle Worn Halberd, but Davorre doesn't check faction. |
 | Guild Summons - Tabernacle of Terror | COMPLETE | HIGH | Works: new Erudite clerics of Cazic-Thule start with the note, and Sern gives the tunic for it. |
 | Guild Summons - The Abbatoir | COMPLETE | HIGH | The starting note gives the robe, faction and exp. |
 | Guild Summons - The Fell Blade | COMPLETE | HIGH | Works: new Erudite shadowknights of Cazic-Thule start with the note, and Mandaril gives the tunic for it. |
 | Herb Shop | COMPLETE | HIGH | A story told in dialogue, without hand-in or reward on the wiki. All three lines work. |
-| Kobold Molars (Evil) | PARTIAL | HIGH | Works: each molar gives coin, experience, faction and sometimes ringmail. The faction requirement is missing. |
+| Kobold Molars (Evil) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works: each molar gives coin, experience, faction and sometimes ringmail. The faction requirement is missing. |
 | Neonate Cowardice | COMPLETE | HIGH | Works from the note to the sealed bag and its reward; only Auhrik's last line is wrong. |
-| The Fisherman | PARTIAL | HIGH | Works up to the staff, but the hand-in gives no exp or coin, and the kill costs more Heretics faction than the hand-in gives back. |
+| The Fisherman | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works up to the staff, but the hand-in gives no exp or coin, and the kill costs more Heretics faction than the hand-in gives back. |
 | The Lost Pet | COMPLETE | HIGH | Works from start to finish: Noclin's Pet drops the femur, and Noclin Saah trades it for Noclin's Femur. |
-| The Summoning of Dread | BROKEN | HIGH | Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the database, so the powder and the Dread Forged Shield can't be had. |
-| The Summoning of Fright | BROKEN | HIGH | Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar of Fright) doesn't exist, so the Fright Forged Helm has no source. |
-| The Summoning of Terror | BROKEN | HIGH | The Eye of Urd has no source, Miadera takes the four items and gives nothing, and the Avatar of Terror never appears. |
+| The Summoning of Dread | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the database, so the powder and the Dread Forged Shield can't be had. |
+| The Summoning of Fright | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar of Fright) doesn't exist, so the Fright Forged Helm has no source. |
+| The Summoning of Terror | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The Eye of Urd has no source, Miadera takes the four items and gives nothing, and the Avatar of Terror never appears. |
 | The Waylaid Courier | COMPLETE | HIGH | Works: Malik Zaren always drops the letter, and Shevra gives a random piece of Blackened Iron armor for it. |
-| Titan Samples (evil) | BROKEN | HIGH | Can't be done: two of the four titans never spawn, so their fangs can't be had. Sejako also never answers a hail. |
-| Tunic of Ridossan Quest | BROKEN | HIGH | Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin, Lyris, the jar recipe, the river sludge and the kobold water supply do nothing, so the tunic can't be had. |
+| Titan Samples (evil) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be done: two of the four titans never spawn, so their fangs can't be had. Sejako also never answers a hail. |
+| Tunic of Ridossan Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin, Lyris, the jar recipe, the river sludge and the kobold water supply do nothing, so the tunic can't be had. |
 | Erandi Natasu (paineel) | REPO_ONLY_EXTRA | HIGH | Pirate Trouble, from a later expansion: it needs ships of Broken Skull Rock, a place this client doesn't have. It can't be finished; remove it. |
 | Faratain (paineel) | REPO_ONLY_EXTRA | HIGH | Later era: the Fell Blade Cutlass, last step of the Fell Blade newbie armor for Erudite shadowknights. It works, but wrong items are lost. Remove it. |
 | Guard Abbilash (paineel) | REPO_ONLY_EXTRA | HIGH | Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver. |
@@ -70,16 +70,16 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guard Yerlash (paineel) | REPO_ONLY_EXTRA | HIGH | Works: says [keyz] and hands out the Bone Crafted Key for the Paineel lift. The wiki doesn't list this guard as a key giver. |
 | Sadorno Chomosh (paineel) | REPO_ONLY_EXTRA | HIGH | Later era: the cudgel quest that ends the Templar of Fright newbie armor for Erudite clerics. The last hand-in takes three items and gives no cudgel. Remove it. |
 | Shwara Volerno (paineel) | REPO_ONLY_EXTRA | MED | Later era: Abattoir Initiate newbie armor and staff for Erudite necromancers. Both work in full, but the set is of the kind the wiki calls "not classic". |
-| Translocator Suroc (paineel) | BROKEN | HIGH | Unused script: the translocator was to send key holders into the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed. |
-| Translocator Zil (paineel) | BROKEN | HIGH | Unused script: the translocator was to send key holders out of the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed. |
+| Translocator Suroc (paineel) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Unused script: the translocator was to send key holders into the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed. |
+| Translocator Zil (paineel) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Unused script: the translocator was to send key holders out of the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed. |
 
 ## Quests
 
 ### Azraxs' Legacy
 
-**Azraxs' Legacy** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:halas, CROSS_ZONE:feerrott, CROSS_ZONE:gfaydark
+**Azraxs' Legacy** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:halas, CROSS_ZONE:feerrott, CROSS_ZONE:gfaydark
 
-Only the start works: Ernax gives the book and the Soul Trap bag. The potion, the crystal, the combine and the Mantle of Souls turn-in don't exist.
+(Repaired; at the audit BROKEN:) Only the start works: Ernax gives the book and the Soul Trap bag. The potion, the crystal, the combine and the Mantle of Souls turn-in don't exist.
 
 `wiki:Azraxs'_Legacy`
 
@@ -95,14 +95,14 @@ Only the start works: Ernax gives the book and the Soul Trap bag. The potion, th
 
 **Missing / broken**
 
-- `[Script]` Gorth Bearsoul only answers a hail. He has no text about the Potion of Sorrow and no hand-in for 500 gold, so potion 7113 can't be had. (blocks; [halas/Gorth_Bearsoul.lua:1](<../../content/quests/halas/Gorth_Bearsoul.lua#L1>), `items:7113`) `paineel-1514f5`
-- `[Script]` Jalen Goldsinger has no script in tox. She should give the Empty Crystal Sphere for the Potion of Sorrow and 1000 gold. (blocks; `npc_types:38066`, `items:7112`, `wiki:Azraxs'_Legacy`) `paineel-823298`
-- `[Script]` The Tormented Soul has only a combat line. It doesn't take the Completed Soul Trap, so the Mantle of Souls is never given. (blocks; [paineel/Tormented_Soul.pl:1](<../../content/quests/paineel/Tormented_Soul.pl#L1>), `items:7105`) `paineel-4a22d8`
-- `[Script]` Ernax doesn't answer "crystal of capturing". That is the only line that sends the player to Jalen Goldsinger. (degrades; [paineel/Ernax_the_Scholar.pl:7](<../../content/quests/paineel/Ernax_the_Scholar.pl#L7>), `wiki:Azraxs'_Legacy`) `paineel-79e4ce`
-- `[Script]` Ernax keeps wrong items: the else branch says he doesn't need them but calls check_handin, which returns nothing. (degrades; [paineel/Ernax_the_Scholar.pl:24](<../../content/quests/paineel/Ernax_the_Scholar.pl#L24>)) `paineel-5a6ff8`
-- `[Items/Obtainability]` The Completed Soul Trap isn't in the items table, and no recipe uses the Soul Trap bag (17803), so the final combine does nothing. (blocks; `items:7114 absent`, `items:17803`, `wiki:Completed_Soul_Trap`) `paineel-df4aca`
-- `[Faction]` The wiki asks for kindly or better with Heretics; Ernax's script has no faction check. (degrades; [paineel/Ernax_the_Scholar.pl:11](<../../content/quests/paineel/Ernax_the_Scholar.pl#L11>), `wiki:Azraxs'_Legacy`) `paineel-8c065c`
-- `[Faction]` Jalen has no faction, so she always cons indifferent. The wiki asks for dubious or better with Gate Callers. (degrades; `npc_faction:17524`, `npc_types:38066`, `wiki:Azraxs'_Legacy`) `paineel-92c6a6`
+- `[Script]` ~~Gorth Bearsoul only answers a hail. He has no text about the Potion of Sorrow and no hand-in for 500 gold, so potion 7113 can't be had.~~ **fixed** (blocks; [halas/Gorth_Bearsoul.lua:1](<../../content/quests/halas/Gorth_Bearsoul.lua#L1>), `items:7113`) `paineel-1514f5`
+- `[Script]` ~~Jalen Goldsinger has no script in tox. She should give the Empty Crystal Sphere for the Potion of Sorrow and 1000 gold.~~ **fixed** (blocks; `npc_types:38066`, `items:7112`, `wiki:Azraxs'_Legacy`) `paineel-823298`
+- `[Script]` ~~The Tormented Soul has only a combat line. It doesn't take the Completed Soul Trap, so the Mantle of Souls is never given.~~ **fixed** (blocks; [paineel/Tormented_Soul.pl:1](<../../content/quests/paineel/Tormented_Soul.pl#L1>), `items:7105`) `paineel-4a22d8`
+- `[Script]` ~~Ernax doesn't answer "crystal of capturing". That is the only line that sends the player to Jalen Goldsinger.~~ **fixed** (degrades; [paineel/Ernax_the_Scholar.pl:7](<../../content/quests/paineel/Ernax_the_Scholar.pl#L7>), `wiki:Azraxs'_Legacy`) `paineel-79e4ce`
+- `[Script]` ~~Ernax keeps wrong items: the else branch says he doesn't need them but calls check_handin, which returns nothing.~~ **fixed** (degrades; [paineel/Ernax_the_Scholar.pl:24](<../../content/quests/paineel/Ernax_the_Scholar.pl#L24>)) `paineel-5a6ff8`
+- `[Items/Obtainability]` ~~The Completed Soul Trap isn't in the items table, and no recipe uses the Soul Trap bag (17803), so the final combine does nothing.~~ **fixed** (blocks; `items:7114 absent`, `items:17803`, `wiki:Completed_Soul_Trap`) `paineel-df4aca`
+- `[Faction]` ~~The wiki asks for kindly or better with Heretics; Ernax's script has no faction check.~~ **fixed** (degrades; [paineel/Ernax_the_Scholar.pl:11](<../../content/quests/paineel/Ernax_the_Scholar.pl#L11>), `wiki:Azraxs'_Legacy`) `paineel-8c065c`
+- `[Faction]` ~~Jalen has no faction, so she always cons indifferent. The wiki asks for dubious or better with Gate Callers.~~ **fixed** (degrades; `npc_faction:17524`, `npc_types:38066`, `wiki:Azraxs'_Legacy`) `paineel-92c6a6`
 - `[Wiki Discrepancy]` The Dark Assassin spawns only in feerrott; the wiki also lists Everfrost Peaks. (cosmetic; `spawnentry:46444/47172`, `wiki:Dark_Assassin`) `paineel-7d2948`
 
 **Steps to full completion**
@@ -222,9 +222,9 @@ Only the start works: Ernax gives the book and the Soul Trap bag. The potion, th
 
 ### Azzar's Dreadful Hat, Part 2
 
-**Azzar's Dreadful Hat, Part 2** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:warrens
+**Azzar's Dreadful Hat, Part 2** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:warrens
 
-The pelt, gold thread and imbued amber give the Dreadful Cap, but without faction or exp, and wrong or incomplete hand-ins are lost.
+(Repaired; at the audit PARTIAL:) The pelt, gold thread and imbued amber give the Dreadful Cap, but without faction or exp, and wrong or incomplete hand-ins are lost.
 
 `wiki:Azzar's_Dreadful_Hat,_Part_2`
 
@@ -238,11 +238,11 @@ The pelt, gold thread and imbued amber give the Dreadful Cap, but without factio
 
 **Missing / broken**
 
-- `[Script]` There is no return_items. If one of the three items is missing or wrong, he keeps the rest, including the no-drop pelt. (degrades; [paineel/Azzar_Habbib.pl:37](<../../content/quests/paineel/Azzar_Habbib.pl#L37>), [paineel/Azzar_Habbib.pl:44](<../../content/quests/paineel/Azzar_Habbib.pl#L44>)) `paineel-3a7e0b`
-- `[Script]` He offers [other tasks], but only 'what other tasks' gets the answer. (cosmetic; [paineel/Azzar_Habbib.pl:14](<../../content/quests/paineel/Azzar_Habbib.pl#L14>), [paineel/Azzar_Habbib.pl:27](<../../content/quests/paineel/Azzar_Habbib.pl#L27>)) `paineel-0e2ac3`
-- `[Faction]` The cap hand-in gives no faction and no experience. The wiki has Heretics better, the four Erudin guilds worse, and experience. (degrades; [paineel/Azzar_Habbib.pl:39](<../../content/quests/paineel/Azzar_Habbib.pl#L39>), `wiki:Azzar's_Dreadful_Hat,_Part_2`) `paineel-85c5b8`
-- `[Faction]` The wiki requires indifferent or better; the script has no check. (degrades; [paineel/Azzar_Habbib.pl:37](<../../content/quests/paineel/Azzar_Habbib.pl#L37>)) `paineel-ad6406`
-- `[Wiki Discrepancy]` The hand-in text is made up. The wiki has 'Here is your dreadful cap as I have promised.' (cosmetic; [paineel/Azzar_Habbib.pl:38](<../../content/quests/paineel/Azzar_Habbib.pl#L38>)) `paineel-22c175`
+- `[Script]` ~~There is no return_items. If one of the three items is missing or wrong, he keeps the rest, including the no-drop pelt.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:37](<../../content/quests/paineel/Azzar_Habbib.pl#L37>), [paineel/Azzar_Habbib.pl:44](<../../content/quests/paineel/Azzar_Habbib.pl#L44>)) `paineel-3a7e0b`
+- `[Script]` ~~He offers [other tasks], but only 'what other tasks' gets the answer.~~ **fixed** (cosmetic; [paineel/Azzar_Habbib.pl:14](<../../content/quests/paineel/Azzar_Habbib.pl#L14>), [paineel/Azzar_Habbib.pl:27](<../../content/quests/paineel/Azzar_Habbib.pl#L27>)) `paineel-0e2ac3`
+- `[Faction]` ~~The cap hand-in gives no faction and no experience. The wiki has Heretics better, the four Erudin guilds worse, and experience.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:39](<../../content/quests/paineel/Azzar_Habbib.pl#L39>), `wiki:Azzar's_Dreadful_Hat,_Part_2`) `paineel-85c5b8`
+- `[Faction]` ~~The wiki requires indifferent or better; the script has no check.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:37](<../../content/quests/paineel/Azzar_Habbib.pl#L37>)) `paineel-ad6406`
+- `[Wiki Discrepancy]` ~~The hand-in text is made up. The wiki has 'Here is your dreadful cap as I have promised.'~~ **fixed** (cosmetic; [paineel/Azzar_Habbib.pl:38](<../../content/quests/paineel/Azzar_Habbib.pl#L38>)) `paineel-22c175`
 
 **Steps to full completion**
 
@@ -262,9 +262,9 @@ The pelt, gold thread and imbued amber give the Dreadful Cap, but without factio
 
 ### Azzar's Dreadful Hat Quest
 
-**Azzar's Dreadful Hat Quest** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:warrens
+**Azzar's Dreadful Hat Quest** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:warrens
 
-The hat gives the Black Lace Sash and faction, but no exp, and anything else handed in is lost.
+(Repaired; at the audit PARTIAL:) The hat gives the Black Lace Sash and faction, but no exp, and anything else handed in is lost.
 
 `wiki:Azzar's_Dreadful_Hat_Quest`
 
@@ -277,9 +277,9 @@ The hat gives the Black Lace Sash and faction, but no exp, and anything else han
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: there is no return_items in EVENT_ITEM. (degrades; [paineel/Azzar_Habbib.pl:24](<../../content/quests/paineel/Azzar_Habbib.pl#L24>), [paineel/Azzar_Habbib.pl:44](<../../content/quests/paineel/Azzar_Habbib.pl#L44>)) `paineel-1b9a18`
-- `[Script]` The hand-in gives no experience; the wiki says it does. (degrades; [paineel/Azzar_Habbib.pl:28](<../../content/quests/paineel/Azzar_Habbib.pl#L28>), `wiki:Azzar's_Dreadful_Hat_Quest`) `paineel-6cf167`
-- `[Faction]` The wiki requires indifferent or better; the script has no check. (degrades; [paineel/Azzar_Habbib.pl:25](<../../content/quests/paineel/Azzar_Habbib.pl#L25>)) `paineel-9f658d`
+- `[Script]` ~~Wrong items are kept: there is no return_items in EVENT_ITEM.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:24](<../../content/quests/paineel/Azzar_Habbib.pl#L24>), [paineel/Azzar_Habbib.pl:44](<../../content/quests/paineel/Azzar_Habbib.pl#L44>)) `paineel-1b9a18`
+- `[Script]` ~~The hand-in gives no experience; the wiki says it does.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:28](<../../content/quests/paineel/Azzar_Habbib.pl#L28>), `wiki:Azzar's_Dreadful_Hat_Quest`) `paineel-6cf167`
+- `[Faction]` ~~The wiki requires indifferent or better; the script has no check.~~ **fixed** (degrades; [paineel/Azzar_Habbib.pl:25](<../../content/quests/paineel/Azzar_Habbib.pl#L25>)) `paineel-9f658d`
 
 **Steps to full completion**
 
@@ -300,9 +300,9 @@ The hat gives the Black Lace Sash and faction, but no exp, and anything else han
 
 ### Bat Fur and Beetle Legs
 
-**Bat Fur and Beetle Legs** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Bat Fur and Beetle Legs** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-The hand-in works and gives exp and faction, but never the cleric spell: that line is commented out and empty.
+(Repaired; at the audit PARTIAL:) The hand-in works and gives exp and faction, but never the cleric spell: that line is commented out and empty.
 
 `wiki:Bat_Fur_and_Beetle_Legs`
 
@@ -316,7 +316,7 @@ The hand-in works and gives exp and faction, but never the cleric spell: that li
 
 **Missing / broken**
 
-- `[Script]` The reward is missing. Dzan says 'Here is something to assist in your studies', but the summonitem line is commented out without an id. The wiki gives one of eight cleric spells. (degrades; [paineel/Dzan_Amo.pl:19](<../../content/quests/paineel/Dzan_Amo.pl#L19>), `wiki:Bat_Fur_and_Beetle_Legs`) `paineel-60af53`
+- `[Script]` ~~The reward is missing. Dzan says 'Here is something to assist in your studies', but the summonitem line is commented out without an id. The wiki gives one of eight cleric spells.~~ **fixed** (degrades; [paineel/Dzan_Amo.pl:19](<../../content/quests/paineel/Dzan_Amo.pl#L19>), `wiki:Bat_Fur_and_Beetle_Legs`) `paineel-60af53`
 
 **Steps to full completion**
 
@@ -329,9 +329,9 @@ The hand-in works and gives exp and faction, but never the cleric spell: that li
 
 ### Bat Wings and Snake Fangs
 
-**Bat Wings and Snake Fangs** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Bat Wings and Snake Fangs** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Two bat wings and two snake fangs give Cavorting Bones and faction, but never Locate Corpse, and no exp.
+(Repaired; at the audit PARTIAL:) Two bat wings and two snake fangs give Cavorting Bones and faction, but never Locate Corpse, and no exp.
 
 `wiki:Bat_Wings_and_Snake_Fangs`
 
@@ -345,8 +345,8 @@ Two bat wings and two snake fangs give Cavorting Bones and faction, but never Lo
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience; the wiki says it does. (degrades; [paineel/Coriante_Verisue.pl:42](<../../content/quests/paineel/Coriante_Verisue.pl#L42>), `wiki:Bat_Wings_and_Snake_Fangs`) `paineel-0c0b35`
-- `[Script]` The reward is always Cavorting Bones. The wiki gives one of two spells, the other being Locate Corpse 15342. (degrades; [paineel/Coriante_Verisue.pl:44](<../../content/quests/paineel/Coriante_Verisue.pl#L44>), `items:15342`) `paineel-d276d5`
+- `[Script]` ~~The hand-in gives no experience; the wiki says it does.~~ **fixed** (degrades; [paineel/Coriante_Verisue.pl:42](<../../content/quests/paineel/Coriante_Verisue.pl#L42>), `wiki:Bat_Wings_and_Snake_Fangs`) `paineel-0c0b35`
+- `[Script]` ~~The reward is always Cavorting Bones. The wiki gives one of two spells, the other being Locate Corpse 15342.~~ **fixed** (degrades; [paineel/Coriante_Verisue.pl:44](<../../content/quests/paineel/Coriante_Verisue.pl#L44>), `items:15342`) `paineel-d276d5`
 
 **Steps to full completion**
 
@@ -381,9 +381,9 @@ The Priest of Discord gives the tome on request and turns the player PvP when it
 
 ### Cat Courier
 
-**Cat Courier** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:kerraridge
+**Cat Courier** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kerraridge
 
-Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist, so Karran's Head can't be had.
+(Repaired; at the audit BROKEN:) Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist, so Karran's Head can't be had.
 
 `wiki:Cat_Courier`
 
@@ -397,7 +397,7 @@ Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist,
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Kirran Mirrah is not in the database: nobody takes the bag 9968 and nothing gives Karran's Head 9967. (blocks; `items:9967`, `spawn2:12616`, `wiki:Kirran_Mirrah`) `paineel-01a324`
+- `[NPC/Spawn]` ~~Kirran Mirrah is not in the database: nobody takes the bag 9968 and nothing gives Karran's Head 9967.~~ **fixed** (blocks; `items:9967`, `spawn2:12616`, `wiki:Kirran_Mirrah`) `paineel-01a324`
 - `[Wiki Discrepancy]` Coin differs: the wiki pays 2pp 8sp 2cp. (cosmetic; [paineel/Antus_Shelbra.pl:31](<../../content/quests/paineel/Antus_Shelbra.pl#L31>), `wiki:Cat_Courier`) `paineel-971781`
 
 **Steps to full completion**
@@ -423,9 +423,9 @@ Antus gives the bag and would pay for the head, but Kirran Mirrah doesn't exist,
 
 ### Cazic Thule Symbol Quests
 
-**Cazic Thule Symbol Quests** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:tox, CROSS_ZONE:kerraridge, CROSS_ZONE:everfrost
+**Cazic Thule Symbol Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:tox, CROSS_ZONE:kerraridge, CROSS_ZONE:everfrost
 
-The four livers give no symbol. The Initiate symbol is tied to the Summoning of Fright items, one of which has no source, so the Disciple symbol can't be had either.
+(Repaired; at the audit BROKEN:) The four livers give no symbol. The Initiate symbol is tied to the Summoning of Fright items, one of which has no source, so the Disciple symbol can't be had either.
 
 `wiki:Cazic_Thule_Symbol_Quests`
 
@@ -440,11 +440,11 @@ The four livers give no symbol. The Initiate symbol is tied to the Summoning of 
 
 **Missing / broken**
 
-- `[Script]` Initiate: the livers give no symbol and no coin. The symbol 1437 is the reward for the Fright items instead, and the Vial of Tunare's Breath 14103 among them has no source. (blocks; [paineel/Sern_Adolia.pl:54](<../../content/quests/paineel/Sern_Adolia.pl#L54>), [paineel/Sern_Adolia.pl:65](<../../content/quests/paineel/Sern_Adolia.pl#L65>), `items:14103`) `paineel-b57f94`
-- `[Script]` Sern offers [seek the knowledge] but only reacts to 'I seek knowledge', so the natural 'I seek the knowledge' gets no answer. (degrades; [paineel/Sern_Adolia.pl:15](<../../content/quests/paineel/Sern_Adolia.pl#L15>), [paineel/Sern_Adolia.pl:17](<../../content/quests/paineel/Sern_Adolia.pl#L17>)) `paineel-6f2b87`
-- `[Items/Obtainability]` Disciple: Atdehim needs the Initiate Symbol 1437, which can't be obtained. (blocks; [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>), `items:1437`) `paineel-245513`
-- `[Faction]` Atdehim's hand-in changes no faction. The wiki has Heretics better and the four Erudin guilds worse. (degrades; [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>), `wiki:Cazic_Thule_Symbol_Quests`) `paineel-a0d6a1`
-- `[Faction]` The wiki requires indifferent or better; neither script checks. (degrades; [paineel/Sern_Adolia.pl:54](<../../content/quests/paineel/Sern_Adolia.pl#L54>), [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>)) `paineel-09a218`
+- `[Script]` ~~Initiate: the livers give no symbol and no coin. The symbol 1437 is the reward for the Fright items instead, and the Vial of Tunare's Breath 14103 among them has no source.~~ **fixed** (blocks; [paineel/Sern_Adolia.pl:54](<../../content/quests/paineel/Sern_Adolia.pl#L54>), [paineel/Sern_Adolia.pl:65](<../../content/quests/paineel/Sern_Adolia.pl#L65>), `items:14103`) `paineel-b57f94`
+- `[Script]` ~~Sern offers [seek the knowledge] but only reacts to 'I seek knowledge', so the natural 'I seek the knowledge' gets no answer.~~ **fixed** (degrades; [paineel/Sern_Adolia.pl:15](<../../content/quests/paineel/Sern_Adolia.pl#L15>), [paineel/Sern_Adolia.pl:17](<../../content/quests/paineel/Sern_Adolia.pl#L17>)) `paineel-6f2b87`
+- `[Items/Obtainability]` ~~Disciple: Atdehim needs the Initiate Symbol 1437, which can't be obtained.~~ **fixed** (blocks; [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>), `items:1437`) `paineel-245513`
+- `[Faction]` ~~Atdehim's hand-in changes no faction. The wiki has Heretics better and the four Erudin guilds worse.~~ **fixed** (degrades; [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>), `wiki:Cazic_Thule_Symbol_Quests`) `paineel-a0d6a1`
+- `[Faction]` ~~The wiki requires indifferent or better; neither script checks.~~ **fixed** (degrades; [paineel/Sern_Adolia.pl:54](<../../content/quests/paineel/Sern_Adolia.pl#L54>), [paineel/Atdehim_Sqonci.pl:17](<../../content/quests/paineel/Atdehim_Sqonci.pl#L17>)) `paineel-09a218`
 
 **Steps to full completion**
 
@@ -476,9 +476,9 @@ The four livers give no symbol. The Initiate symbol is tied to the Summoning of 
 
 ### Cold Iron
 
-**Cold Iron** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:everfrost, CROSS_ZONE:qeytoqrg, CROSS_ZONE:warrens
+**Cold Iron** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:everfrost, CROSS_ZONE:qeytoqrg, CROSS_ZONE:warrens
 
-Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Leggings of Ridossan can't be earned.
+(Repaired; at the audit BROKEN:) Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Leggings of Ridossan can't be earned.
 
 `wiki:Cold_Iron`
 
@@ -495,9 +495,9 @@ Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Legg
 **Missing / broken**
 
 - `[Script]` The start needs the exact sentence "I wish an audience with the Overlord". Lilkus only hints at it and calls the guard Sheltian. (cosmetic; [paineel/Royal_Guard_Sheltuin.pl:7](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L7>), [paineel/Royal_Guard_Lilkus.pl:34](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L34>)) `paineel-a838f2`
-- `[Items/Obtainability]` The last hand-in needs Sealed Letter 18174 ("Note from House X`Lottl"), which has no source. Eichvul drops Sealed Letter 1717 ("Sealed Letter to Wenglawks") instead, an item of the Kael and Oggok quests. (blocks; [paineel/Royal_Guard_Sheltuin.pl:35](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L35>), `items:18174`, `lootdrop_entries:1516/1717`) `paineel-f758d7`
-- `[Items/Obtainability]` Eichvul drops either the head or the letter, and only in 22% of kills. On the wiki he always has both. (degrades; `loottable_entries:379/1516`, `lootdrop_entries:1516/1778`, `wiki:Eichvul`) `paineel-7dd0db`
-- `[Faction]` The last hand-in changes no faction. The wiki has Heretics better and Deepwater Knights, Gate Callers, Craftkeepers and Crimson Hands worse. (degrades; [paineel/Royal_Guard_Sheltuin.pl:35](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L35>), [paineel/Royal_Guard_Sheltuin.pl:39](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L39>), `wiki:Cold_Iron`) `paineel-aeaa6b`
+- `[Items/Obtainability]` ~~The last hand-in needs Sealed Letter 18174 ("Note from House X`Lottl"), which has no source. Eichvul drops Sealed Letter 1717 ("Sealed Letter to Wenglawks") instead, an item of the Kael and Oggok quests.~~ **fixed** (blocks; [paineel/Royal_Guard_Sheltuin.pl:35](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L35>), `items:18174`, `lootdrop_entries:1516/1717`) `paineel-f758d7`
+- `[Items/Obtainability]` ~~Eichvul drops either the head or the letter, and only in 22% of kills. On the wiki he always has both.~~ **fixed** (degrades; `loottable_entries:379/1516`, `lootdrop_entries:1516/1778`, `wiki:Eichvul`) `paineel-7dd0db`
+- `[Faction]` ~~The last hand-in changes no faction. The wiki has Heretics better and Deepwater Knights, Gate Callers, Craftkeepers and Crimson Hands worse.~~ **fixed** (degrades; [paineel/Royal_Guard_Sheltuin.pl:35](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L35>), [paineel/Royal_Guard_Sheltuin.pl:39](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L39>), `wiki:Cold_Iron`) `paineel-aeaa6b`
 
 **Steps to full completion**
 
@@ -520,9 +520,9 @@ Works up to the last hand-in. Eichvul drops the wrong Sealed Letter, so the Legg
 
 ### Experienced Courier
 
-**Experienced Courier** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Experienced Courier** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Every step works up to the Battle Worn Halberd, but Davorre doesn't check faction.
+(Repaired; at the audit PARTIAL:) Every step works up to the Battle Worn Halberd, but Davorre doesn't check faction.
 
 `wiki:Experienced_Courier`
 
@@ -537,7 +537,7 @@ Every step works up to the Battle Worn Halberd, but Davorre doesn't check factio
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [paineel/Davorre_Bloodthorn.pl:24](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L24>), [paineel/Davorre_Bloodthorn.pl:41](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L41>), `wiki:Experienced_Courier`) `paineel-c47e05`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [paineel/Davorre_Bloodthorn.pl:24](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L24>), [paineel/Davorre_Bloodthorn.pl:41](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L41>), `wiki:Experienced_Courier`) `paineel-c47e05`
 - `[Wiki Discrepancy]` The hours are the other way round: Phaeril is up from 7:00 to 21:00 and Veisha from 21:00 to 7:00. On the wiki she has the day. Davorre's text asks to travel at night, which fits this server. (cosmetic; `spawn_events:16`, `spawn_events:18`, `spawn2:7358`, `spawn2:7664`) `paineel-d15b86`
 - `[Wiki Discrepancy]` Davorre gives no experience for the ring and for Phaeril's head; the wiki log shows some. (cosmetic; [paineel/Davorre_Bloodthorn.pl:26](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L26>), [paineel/Davorre_Bloodthorn.pl:34](<../../content/quests/paineel/Davorre_Bloodthorn.pl#L34>)) `paineel-c55372`
 
@@ -657,9 +657,9 @@ A story told in dialogue, without hand-in or reward on the wiki. All three lines
 
 ### Kobold Molars (Evil)
 
-**Kobold Molars (Evil)** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:warrens
+**Kobold Molars (Evil)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:warrens
 
-Works: each molar gives coin, experience, faction and sometimes ringmail. The faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Works: each molar gives coin, experience, faction and sometimes ringmail. The faction requirement is missing.
 
 `wiki:Kobold_Molars_(Evil)`
 
@@ -674,7 +674,7 @@ Works: each molar gives coin, experience, faction and sometimes ringmail. The fa
 **Missing / broken**
 
 - `[Script]` He sends players to "Sheltian"; the guard is called Sheltuin. The wiki has the same slip. (cosmetic; [paineel/Royal_Guard_Lilkus.pl:34](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L34>)) `paineel-381511`
-- `[Faction]` The wiki wants indifferent or better. The script takes molars at any standing, so apprehensive and dubious players can earn Heretics faction here. (degrades; [paineel/Royal_Guard_Lilkus.pl:41](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L41>), `wiki:Kobold_Molars_(Evil)`, `wiki:Kobold_Molar`) `paineel-4a2b1e`
+- `[Faction]` ~~The wiki wants indifferent or better. The script takes molars at any standing, so apprehensive and dubious players can earn Heretics faction here.~~ **fixed** (degrades; [paineel/Royal_Guard_Lilkus.pl:41](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L41>), `wiki:Kobold_Molars_(Evil)`, `wiki:Kobold_Molar`) `paineel-4a2b1e`
 - `[Wiki Discrepancy]` The wiki reports about 1 gold per molar, +10 Heretics and ringmail in 34 of 51 hand-ins. The script gives 2 silver 8 copper, +1 and 10%. (cosmetic; [paineel/Royal_Guard_Lilkus.pl:43](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L43>), [paineel/Royal_Guard_Lilkus.pl:48](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L48>), [paineel/Royal_Guard_Lilkus.pl:51](<../../content/quests/paineel/Royal_Guard_Lilkus.pl#L51>), `wiki:Kobold_Molars_(Evil)`) `paineel-0b4a65`
 
 **Steps to full completion**
@@ -718,9 +718,9 @@ Works from the note to the sealed bag and its reward; only Auhrik's last line is
 
 ### The Fisherman
 
-**The Fisherman** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**The Fisherman** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Works up to the staff, but the hand-in gives no exp or coin, and the kill costs more Heretics faction than the hand-in gives back.
+(Repaired; at the audit PARTIAL:) Works up to the staff, but the hand-in gives no exp or coin, and the kill costs more Heretics faction than the hand-in gives back.
 
 `wiki:The_Fisherman`
 
@@ -733,8 +733,8 @@ Works up to the staff, but the hand-in gives no exp or coin, and the kill costs 
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience and no coin. The wiki has both (4 gold, 9 copper). (degrades; [paineel/Antus_Shelbra.pl:15](<../../content/quests/paineel/Antus_Shelbra.pl#L15>), `wiki:The_Fisherman`) `paineel-076d60`
-- `[Faction]` Killing Aglthin costs 30 Heretics and the hand-in gives 10, so a heretic ends 20 lower. The wiki says the kill changes no faction. (degrades; `npc_faction_entries:17662/265`, [paineel/Antus_Shelbra.pl:18](<../../content/quests/paineel/Antus_Shelbra.pl#L18>), `wiki:The_Fisherman`) `paineel-be30e1`
+- `[Script]` ~~The hand-in gives no experience and no coin. The wiki has both (4 gold, 9 copper).~~ **fixed** (degrades; [paineel/Antus_Shelbra.pl:15](<../../content/quests/paineel/Antus_Shelbra.pl#L15>), `wiki:The_Fisherman`) `paineel-076d60`
+- `[Faction]` ~~Killing Aglthin costs 30 Heretics and the hand-in gives 10, so a heretic ends 20 lower. The wiki says the kill changes no faction.~~ **fixed** (degrades; `npc_faction_entries:17662/265`, [paineel/Antus_Shelbra.pl:18](<../../content/quests/paineel/Antus_Shelbra.pl#L18>), `wiki:The_Fisherman`) `paineel-be30e1`
 - `[Wiki Discrepancy]` Aglthin stands at loc 473, -461; the wiki has 370, -1670. (cosmetic; `spawn2:7461`, `wiki:The_Fisherman`) `paineel-72e779`
 
 **Steps to full completion**
@@ -776,9 +776,9 @@ Works from start to finish: Noclin's Pet drops the femur, and Noclin Saah trades
 
 ### The Summoning of Dread
 
-**The Summoning of Dread** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:northkarana, CROSS_ZONE:paw, CROSS_ZONE:permafrost
+**The Summoning of Dread** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:northkarana, CROSS_ZONE:paw, CROSS_ZONE:permafrost
 
-Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the database, so the powder and the Dread Forged Shield can't be had.
+(Repaired; at the audit BROKEN:) Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the database, so the powder and the Dread Forged Shield can't be had.
 
 `wiki:The_Summoning_of_Dread`
 
@@ -793,10 +793,10 @@ Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the da
 
 **Missing / broken**
 
-- `[Script]` Khrix answers everything with the same line and never mentions the lightstone, so a player can't learn what he wants. (degrades; [unrest/Khrix_Fritchoff.lua:2](<../../content/quests/unrest/Khrix_Fritchoff.lua#L2>), [unrest/Khrix_Fritchoff.lua:8](<../../content/quests/unrest/Khrix_Fritchoff.lua#L8>), `wiki:The_Summoning_of_Dread`) `paineel-3f5a76`
-- `[Script]` The avatar's shout counter is set only when the script loads. After one avatar has timed out, the next never leaves and keeps shouting. (degrades; [paineel/avatar_of_dread.lua:1](<../../content/quests/paineel/avatar_of_dread.lua#L1>), [paineel/avatar_of_dread.lua:16](<../../content/quests/paineel/avatar_of_dread.lua#L16>)) `paineel-337cfe`
-- `[NPC/Spawn]` Khrix spawns npc 63111, which is not in npc_types. Nothing appears and the lightstone is gone. The abomination's loot table 5740 with the Powder of Reanimation 14112 exists, but no NPC uses it, and the powder has no other source. (blocks; [unrest/Khrix_Fritchoff.lua:15](<../../content/quests/unrest/Khrix_Fritchoff.lua#L15>), `npc_types:63111 absent`, `loottable:5740`, `lootdrop_entries:22960/14112`) `paineel-2009a0`
-- `[NPC/Spawn]` Nivold spawns npc 75164 as the avatar, but that is the level 4 Noclin's Pet. It has no script, so nobody takes the Mundane Shield. (blocks; [paineel/Nivold_Predd.lua:25](<../../content/quests/paineel/Nivold_Predd.lua#L25>), `npc_types:75164`, [paineel/avatar_of_dread.lua:24](<../../content/quests/paineel/avatar_of_dread.lua#L24>)) `paineel-053d9b`
+- `[Script]` ~~Khrix answers everything with the same line and never mentions the lightstone, so a player can't learn what he wants.~~ **fixed** (degrades; [unrest/Khrix_Fritchoff.lua:2](<../../content/quests/unrest/Khrix_Fritchoff.lua#L2>), [unrest/Khrix_Fritchoff.lua:8](<../../content/quests/unrest/Khrix_Fritchoff.lua#L8>), `wiki:The_Summoning_of_Dread`) `paineel-3f5a76`
+- `[Script]` ~~The avatar's shout counter is set only when the script loads. After one avatar has timed out, the next never leaves and keeps shouting.~~ **fixed** (degrades; [paineel/avatar_of_dread.lua:1](<../../content/quests/paineel/avatar_of_dread.lua#L1>), [paineel/avatar_of_dread.lua:16](<../../content/quests/paineel/avatar_of_dread.lua#L16>)) `paineel-337cfe`
+- `[NPC/Spawn]` ~~Khrix spawns npc 63111, which is not in npc_types. Nothing appears and the lightstone is gone. The abomination's loot table 5740 with the Powder of Reanimation 14112 exists, but no NPC uses it, and the powder has no other source.~~ **fixed** (blocks; [unrest/Khrix_Fritchoff.lua:15](<../../content/quests/unrest/Khrix_Fritchoff.lua#L15>), `npc_types:63111 absent`, `loottable:5740`, `lootdrop_entries:22960/14112`) `paineel-2009a0`
+- `[NPC/Spawn]` ~~Nivold spawns npc 75164 as the avatar, but that is the level 4 Noclin's Pet. It has no script, so nobody takes the Mundane Shield.~~ **fixed** (blocks; [paineel/Nivold_Predd.lua:25](<../../content/quests/paineel/Nivold_Predd.lua#L25>), `npc_types:75164`, [paineel/avatar_of_dread.lua:24](<../../content/quests/paineel/avatar_of_dread.lua#L24>)) `paineel-053d9b`
 
 **Steps to full completion**
 
@@ -842,9 +842,9 @@ Can't be done: Khrix's abomination and the Avatar of Dread don't exist in the da
 
 ### The Summoning of Fright
 
-**The Summoning of Fright** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:lfaydark, CROSS_ZONE:sro
+**The Summoning of Fright** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lfaydark, CROSS_ZONE:sro
 
-Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar of Fright) doesn't exist, so the Fright Forged Helm has no source.
+(Repaired; at the audit BROKEN:) Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar of Fright) doesn't exist, so the Fright Forged Helm has no source.
 
 `wiki:The_Summoning_of_Fright`
 
@@ -859,10 +859,10 @@ Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar o
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives Initiate Symbol of Cazic Thule 1437, the reward of the rat liver quest, instead of a Mundane Helm, and summons no avatar. (blocks; [paineel/Sern_Adolia.pl:65](<../../content/quests/paineel/Sern_Adolia.pl#L65>), `wiki:Cazic_Thule_Symbol_Quests`) `paineel-3cee93`
-- `[NPC/Spawn]` Kalayia Woodwhisper (57109) is in no spawn group, and her loot table has no Vial of Tunare's Breath. Nothing else gives the vial. (blocks; `npc_types:57109`, `loottable_entries:490/1957`, `items:14103`) `paineel-050402`
-- `[Items/Obtainability]` The Mundane Helm doesn't exist as an item, paineel has no Avatar of Fright, and no script gives the Fright Forged Helm 14100. (blocks; `items:14101 absent`, `npc_types:75169 absent`, `items:14100`) `paineel-343eaa`
-- `[Faction]` The wiki wants amiable or better. The hand-in has no check. (degrades; [paineel/Sern_Adolia.pl:63](<../../content/quests/paineel/Sern_Adolia.pl#L63>), `wiki:The_Summoning_of_Fright`) `paineel-177bdc`
+- `[Script]` ~~The hand-in gives Initiate Symbol of Cazic Thule 1437, the reward of the rat liver quest, instead of a Mundane Helm, and summons no avatar.~~ **fixed** (blocks; [paineel/Sern_Adolia.pl:65](<../../content/quests/paineel/Sern_Adolia.pl#L65>), `wiki:Cazic_Thule_Symbol_Quests`) `paineel-3cee93`
+- `[NPC/Spawn]` ~~Kalayia Woodwhisper (57109) is in no spawn group, and her loot table has no Vial of Tunare's Breath. Nothing else gives the vial.~~ **fixed** (blocks; `npc_types:57109`, `loottable_entries:490/1957`, `items:14103`) `paineel-050402`
+- `[Items/Obtainability]` ~~The Mundane Helm doesn't exist as an item, paineel has no Avatar of Fright, and no script gives the Fright Forged Helm 14100.~~ **fixed** (blocks; `items:14101 absent`, `npc_types:75169 absent`, `items:14100`) `paineel-343eaa`
+- `[Faction]` ~~The wiki wants amiable or better. The hand-in has no check.~~ **fixed** (degrades; [paineel/Sern_Adolia.pl:63](<../../content/quests/paineel/Sern_Adolia.pl#L63>), `wiki:The_Summoning_of_Fright`) `paineel-177bdc`
 
 **Steps to full completion**
 
@@ -931,9 +931,9 @@ Can't be done: Kalayia never spawns, and the second half (Mundane Helm, Avatar o
 
 ### The Summoning of Terror
 
-**The Summoning of Terror** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:gukbottom, CROSS_ZONE:rathemtn, CROSS_ZONE:beholder, CROSS_ZONE:najena
+**The Summoning of Terror** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gukbottom, CROSS_ZONE:rathemtn, CROSS_ZONE:beholder, CROSS_ZONE:najena
 
-The Eye of Urd has no source, Miadera takes the four items and gives nothing, and the Avatar of Terror never appears.
+(Repaired; at the audit BROKEN:) The Eye of Urd has no source, Miadera takes the four items and gives nothing, and the Avatar of Terror never appears.
 
 `wiki:The_Summoning_of_Terror`
 
@@ -947,11 +947,11 @@ The Eye of Urd has no source, Miadera takes the four items and gives nothing, an
 
 **Missing / broken**
 
-- `[Script]` Miadera takes the four items, but the lines for the Mundane Mask and the avatar are commented out. There is no faction or exp either. (blocks; [paineel/Miadera_Shadowfyre.pl:22](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L22>), [paineel/Miadera_Shadowfyre.pl:23](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L23>)) `paineel-f2ddff`
-- `[Script]` The avatar's script can't work: its file name starts with # while the NPC is Avatar_of_Terror, it asks for item 0, and '$timer=' assigns instead of compares, so it would leave after 5 seconds. (blocks; [paineel/#Avatar_of_Terror.pl:16](<../../content/quests/paineel/%23Avatar_of_Terror.pl#L16>), [paineel/#Avatar_of_Terror.pl:32](<../../content/quests/paineel/%23Avatar_of_Terror.pl#L32>), `npc_types:48421`) `paineel-d489b0`
-- `[Script]` Wrong items are lost: plugin::returnitems doesn't exist. (degrades; [paineel/Miadera_Shadowfyre.pl:27](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L27>), [paineel/#Avatar_of_Terror.pl:27](<../../content/quests/paineel/%23Avatar_of_Terror.pl#L27>)) `paineel-7691e4`
+- `[Script]` ~~Miadera takes the four items, but the lines for the Mundane Mask and the avatar are commented out. There is no faction or exp either.~~ **fixed** (blocks; [paineel/Miadera_Shadowfyre.pl:22](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L22>), [paineel/Miadera_Shadowfyre.pl:23](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L23>)) `paineel-f2ddff`
+- `[Script]` ~~The avatar's script can't work: its file name starts with # while the NPC is Avatar_of_Terror, it asks for item 0, and '$timer=' assigns instead of compares, so it would leave after 5 seconds.~~ **fixed** (blocks; `content/quests/paineel/#Avatar_of_Terror.pl:16`, `content/quests/paineel/#Avatar_of_Terror.pl:32`, `npc_types:48421`) `paineel-d489b0`
+- `[Script]` ~~Wrong items are lost: plugin::returnitems doesn't exist.~~ **fixed** (degrades; [paineel/Miadera_Shadowfyre.pl:27](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L27>), `content/quests/paineel/#Avatar_of_Terror.pl:27`) `paineel-7691e4`
 - `[Items/Obtainability]` ~~Eye of Urd 10523 has no source. On the wiki an urd ghoul wizard in Lower Guk drops it.~~ **fixed** (blocks; `items:10523`, `loottable_entries:3580/14319`, `wiki:Eye_of_Urd`) `paineel-0a6d7c`
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [paineel/Miadera_Shadowfyre.pl:19](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L19>), `wiki:The_Summoning_of_Terror`) `paineel-66235e`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [paineel/Miadera_Shadowfyre.pl:19](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L19>), `wiki:The_Summoning_of_Terror`) `paineel-66235e`
 
 **Steps to full completion**
 
@@ -1026,9 +1026,9 @@ Works: Malik Zaren always drops the letter, and Shevra gives a random piece of B
 
 ### Titan Samples (evil)
 
-**Titan Samples (evil)** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:stonebrunt
+**Titan Samples (evil)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:stonebrunt
 
-Can't be done: two of the four titans never spawn, so their fangs can't be had. Sejako also never answers a hail.
+(Repaired; at the audit BROKEN:) Can't be done: two of the four titans never spawn, so their fangs can't be had. Sejako also never answers a hail.
 
 `wiki:Titan_Samples_(evil)`
 
@@ -1043,10 +1043,10 @@ Can't be done: two of the four titans never spawn, so their fangs can't be had. 
 
 **Missing / broken**
 
-- `[Script]` Every reply needs an exact position. He stands at 923.88, 957.88, not 924, 958, so he never answers a hail and a player can't learn what he wants. (degrades; [paineel/Sejako_Mujan.pl:2](<../../content/quests/paineel/Sejako_Mujan.pl#L2>), [paineel/Sejako_Mujan.pl:5](<../../content/quests/paineel/Sejako_Mujan.pl#L5>), `spawn2:22510`) `paineel-27c73c`
-- `[NPC/Spawn]` Old Ghostback (100209) and Prowler of the Jungle (100205) are in no spawn group and no script spawns them. (blocks; `npc_types:100209`, `npc_types:100205`) `paineel-f7de98`
-- `[Grid]` If he did walk, grid 16 would take him to the newbie yard near (-404, 1049). It never reaches (820, 930), where the rest of his text is said. (degrades; [paineel/Sejako_Mujan.pl:7](<../../content/quests/paineel/Sejako_Mujan.pl#L7>), [paineel/Sejako_Mujan.pl:9](<../../content/quests/paineel/Sejako_Mujan.pl#L9>), `grid:75/16`, `grid_entries:75/16/1`) `paineel-2a2a86`
-- `[Items/Obtainability]` Both have loottable_id 0. Their loot tables 2469 and 651 exist but no NPC uses them, and nothing else gives Gigantic Gorilla Fang 6957 or Giant Leopard Fang 6959. (blocks; `lootdrop_entries:9876/6957`, `lootdrop_entries:2604/6959`, `loottable:2469`, `loottable:651`, [paineel/Sejako_Mujan.pl:18](<../../content/quests/paineel/Sejako_Mujan.pl#L18>)) `paineel-a47682`
+- `[Script]` ~~Every reply needs an exact position. He stands at 923.88, 957.88, not 924, 958, so he never answers a hail and a player can't learn what he wants.~~ **fixed** (degrades; [paineel/Sejako_Mujan.pl:2](<../../content/quests/paineel/Sejako_Mujan.pl#L2>), [paineel/Sejako_Mujan.pl:5](<../../content/quests/paineel/Sejako_Mujan.pl#L5>), `spawn2:22510`) `paineel-27c73c`
+- `[NPC/Spawn]` ~~Old Ghostback (100209) and Prowler of the Jungle (100205) are in no spawn group and no script spawns them.~~ **fixed** (blocks; `npc_types:100209`, `npc_types:100205`) `paineel-f7de98`
+- `[Grid]` ~~If he did walk, grid 16 would take him to the newbie yard near (-404, 1049). It never reaches (820, 930), where the rest of his text is said.~~ **fixed** (degrades; [paineel/Sejako_Mujan.pl:7](<../../content/quests/paineel/Sejako_Mujan.pl#L7>), [paineel/Sejako_Mujan.pl:9](<../../content/quests/paineel/Sejako_Mujan.pl#L9>), `grid:75/16`, `grid_entries:75/16/1`) `paineel-2a2a86`
+- `[Items/Obtainability]` ~~Both have loottable_id 0. Their loot tables 2469 and 651 exist but no NPC uses them, and nothing else gives Gigantic Gorilla Fang 6957 or Giant Leopard Fang 6959.~~ **fixed** (blocks; `lootdrop_entries:9876/6957`, `lootdrop_entries:2604/6959`, `loottable:2469`, `loottable:651`, [paineel/Sejako_Mujan.pl:18](<../../content/quests/paineel/Sejako_Mujan.pl#L18>)) `paineel-a47682`
 
 **Steps to full completion**
 
@@ -1074,9 +1074,9 @@ Can't be done: two of the four titans never spawn, so their fangs can't be had. 
 
 ### Tunic of Ridossan Quest
 
-**Tunic of Ridossan Quest** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:qcat, CROSS_ZONE:freportw, CROSS_ZONE:najena, CROSS_ZONE:runnyeye, CROSS_ZONE:feerrott, CROSS_ZONE:warrens
+**Tunic of Ridossan Quest** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:qcat, CROSS_ZONE:freportw, CROSS_ZONE:najena, CROSS_ZONE:runnyeye, CROSS_ZONE:feerrott, CROSS_ZONE:warrens
 
-Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin, Lyris, the jar recipe, the river sludge and the kobold water supply do nothing, so the tunic can't be had.
+(Repaired; at the audit BROKEN:) Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin, Lyris, the jar recipe, the river sludge and the kobold water supply do nothing, so the tunic can't be had.
 
 `wiki:Tunic_of_Ridossan_Quest`
 
@@ -1090,12 +1090,12 @@ Only Driana's step (3 reagent pouches for the putrid substance) works. Sheltuin,
 
 **Missing / broken**
 
-- `[Script]` Sheltuin offers an [important task] after the leggings, but has no reply to it, never gives the Heavy Locked Chest 1792 and doesn't take the Empty Jar 1892 for the tunic 1765. (blocks; [paineel/Royal_Guard_Sheltuin.pl:37](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L37>), [paineel/Royal_Guard_Sheltuin.pl:41](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L41>), `items:1765`) `paineel-b2e3bd`
-- `[Script]` Lyris Moonbane only handles the newbie note 18721. No dialogue, and no hand-in for the chest 1792 or the Sealed Jar 1795. (blocks; [qcat/Lyris_Moonbane.pl:2](<../../content/quests/qcat/Lyris_Moonbane.pl#L2>), [qcat/Lyris_Moonbane.pl:14](<../../content/quests/qcat/Lyris_Moonbane.pl#L14>)) `paineel-7efb0c`
+- `[Script]` ~~Sheltuin offers an [important task] after the leggings, but has no reply to it, never gives the Heavy Locked Chest 1792 and doesn't take the Empty Jar 1892 for the tunic 1765.~~ **fixed** (blocks; [paineel/Royal_Guard_Sheltuin.pl:37](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L37>), [paineel/Royal_Guard_Sheltuin.pl:41](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L41>), `items:1765`) `paineel-b2e3bd`
+- `[Script]` ~~Lyris Moonbane only handles the newbie note 18721. No dialogue, and no hand-in for the chest 1792 or the Sealed Jar 1795.~~ **fixed** (blocks; [qcat/Lyris_Moonbane.pl:2](<../../content/quests/qcat/Lyris_Moonbane.pl#L2>), [qcat/Lyris_Moonbane.pl:14](<../../content/quests/qcat/Lyris_Moonbane.pl#L14>)) `paineel-7efb0c`
 - `[Script]` The wiki calls it a follow-up to Cold Iron, and its leggings can't be had either: the Sealed Letter 18174 has no source. (cosmetic; [paineel/Royal_Guard_Sheltuin.pl:35](<../../content/quests/paineel/Royal_Guard_Sheltuin.pl#L35>), `items:18174`) `paineel-6bc603`
-- `[NPC/Spawn]` river_source, the water supply that takes the Harbinger 1799, is set untargetable and has no script. (blocks; `npc_types:101136`, `spawn2:26148`) `paineel-8c3b93`
-- `[Items/Obtainability]` No recipe uses the Thick Glass Jar 17060, so the Sealed Jar 1795 can't be made. (blocks; `items:17060`, `items:1795`, `wiki:Tunic_of_Ridossan_Quest`) `paineel-f910c5`
-- `[Items/Obtainability]` Green river sludge 1796 has no source. The wiki has it as a ground spawn in the feerrott river; the zone has no ground spawns at all. (blocks; `items:1796`, `wiki:Green_river_sludge`) `paineel-5921b3`
+- `[NPC/Spawn]` ~~river_source, the water supply that takes the Harbinger 1799, is set untargetable and has no script.~~ **fixed** (blocks; `npc_types:101136`, `spawn2:26148`) `paineel-8c3b93`
+- `[Items/Obtainability]` ~~No recipe uses the Thick Glass Jar 17060, so the Sealed Jar 1795 can't be made.~~ **fixed** (blocks; `items:17060`, `items:1795`, `wiki:Tunic_of_Ridossan_Quest`) `paineel-f910c5`
+- `[Items/Obtainability]` ~~Green river sludge 1796 has no source. The wiki has it as a ground spawn in the feerrott river; the zone has no ground spawns at all.~~ **fixed** (blocks; `items:1796`, `wiki:Green_river_sludge`) `paineel-5921b3`
 
 **Steps to full completion**
 
@@ -1883,9 +1883,9 @@ Later era: Abattoir Initiate newbie armor and staff for Erudite necromancers. Bo
 
 ### Translocator Suroc (paineel)
 
-**Translocator Suroc (paineel)** | **BROKEN** | **HIGH** | Classic, WIKI_GAP, CUSTOM
+**Translocator Suroc (paineel)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CUSTOM
 
-Unused script: the translocator was to send key holders into the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.
+(Repaired; at the audit BROKEN:) Unused script: the translocator was to send key holders into the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.
 
 `repo:paineel/Translocator_Suroc`
 
@@ -1899,8 +1899,8 @@ Unused script: the translocator was to send key holders into the city while the 
 
 **Missing / broken**
 
-- `[Script]` Any item other than the key would be kept: there is no return_items. (cosmetic; [paineel/Translocator_Suroc.pl:7](<../../content/quests/paineel/Translocator_Suroc.pl#L7>)) `paineel-fa5eeb`
-- `[NPC/Spawn]` Translocator Suroc has no npc_types row, so he can't be met. (blocks; [paineel/Translocator_Suroc.pl:8](<../../content/quests/paineel/Translocator_Suroc.pl#L8>), `doors:2973`, `doors:2974`, `doors:2946`) `paineel-3a40d3`
+- `[Script]` ~~Any item other than the key would be kept: there is no return_items.~~ **fixed** (cosmetic; `content/quests/paineel/Translocator_Suroc.pl:7`) `paineel-fa5eeb`
+- `[NPC/Spawn]` ~~Translocator Suroc has no npc_types row, so he can't be met.~~ **fixed** (blocks; `content/quests/paineel/Translocator_Suroc.pl:8`, `doors:2973`, `doors:2974`, `doors:2946`) `paineel-3a40d3`
 
 **Steps to full completion**
 
@@ -1908,9 +1908,9 @@ Unused script: the translocator was to send key holders into the city while the 
 
 ### Translocator Zil (paineel)
 
-**Translocator Zil (paineel)** | **BROKEN** | **HIGH** | Classic, WIKI_GAP, CUSTOM
+**Translocator Zil (paineel)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CUSTOM
 
-Unused script: the translocator was to send key holders out of the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.
+(Repaired; at the audit BROKEN:) Unused script: the translocator was to send key holders out of the city while the lift was out of order. He doesn't exist in the database, and the lift has working doors, so he isn't needed.
 
 `repo:paineel/Translocator_Zil`
 
@@ -1924,8 +1924,8 @@ Unused script: the translocator was to send key holders out of the city while th
 
 **Missing / broken**
 
-- `[Script]` Any item other than the key would be kept: there is no return_items. (cosmetic; [paineel/Translocator_Zil.pl:7](<../../content/quests/paineel/Translocator_Zil.pl#L7>)) `paineel-9926d6`
-- `[NPC/Spawn]` Translocator Zil has no npc_types row, so he can't be met. (blocks; [paineel/Translocator_Zil.pl:8](<../../content/quests/paineel/Translocator_Zil.pl#L8>), `doors:2973`, `doors:2974`, `doors:2946`) `paineel-5edb97`
+- `[Script]` ~~Any item other than the key would be kept: there is no return_items.~~ **fixed** (cosmetic; `content/quests/paineel/Translocator_Zil.pl:7`) `paineel-9926d6`
+- `[NPC/Spawn]` ~~Translocator Zil has no npc_types row, so he can't be met.~~ **fixed** (blocks; `content/quests/paineel/Translocator_Zil.pl:8`, `doors:2973`, `doors:2974`, `doors:2946`) `paineel-5edb97`
 
 **Steps to full completion**
 
@@ -1933,7 +1933,7 @@ Unused script: the translocator was to send key holders out of the city while th
 
 ## Other defects in this zone
 
-- `[Script]` Librarian Kesler says he hands over books, but gives none. The books exist and have text, and nothing else gives them: History of the Hole 18091, Old Paineel 18092, History of Paineel 18093, Underfoot Musings 18094. Add quest::summonitem with those ids to the matching replies. (degrades; [paineel/Librarian_Kesler.pl:9](<../../content/quests/paineel/Librarian_Kesler.pl#L9>), `items:18091`, `items:18092`, `items:18093`, `items:18094`, `wiki:Librarian_Kesler`) `paineel-b1db04`
+- `[Script]` Librarian Kesler says he hands over books, but gives none. The books exist and have text, and nothing else gives them: History of the Hole 18091, Old Paineel 18092, History of Paineel 18093, Underfoot Musings 18094. Add quest::summonitem with those ids to the matching replies. (degrades; [paineel/Librarian_Kesler.pl:9](<../../content/quests/paineel/Librarian_Kesler.pl#L9>), `items:18091`, `items:18092`, `items:18093`, `items:18094`, `wiki:Librarian_Kesler`) `paineel-b1db04` **fixed**
 - `[Grid]` Derena Leflor's script waits for waypoint 52, but her grid 15 ends at 45, so that pose never happens. (cosmetic; [paineel/Derena_Leflor.pl:9](<../../content/quests/paineel/Derena_Leflor.pl#L9>), `grid:15/75`) `paineel-9b8b47`
 - `[Script]` #Jerith speaks of Dulak and Broken Skull Rock, which are from a later expansion. (cosmetic; [paineel/#Jerith.pl:6](<../../content/quests/paineel/%23Jerith.pl#L6>)) `paineel-efb616`
 

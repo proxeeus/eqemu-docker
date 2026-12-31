@@ -135,6 +135,6 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |
-| The Summoning of Terror | [paineel](paineel.md) | BROKEN |
+| The Summoning of Terror | [paineel](paineel.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |

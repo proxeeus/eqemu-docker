@@ -54,6 +54,6 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Quest | Audited in | Status |
 |---|---|---|
-| The Summoning of Terror | [paineel](paineel.md) | BROKEN |
+| The Summoning of Terror | [paineel](paineel.md) | COMPLETE |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
 | Tibrinn's Quest | [rathemtn](rathemtn.md) | BROKEN |

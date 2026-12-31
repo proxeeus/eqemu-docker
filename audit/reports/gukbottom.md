@@ -29,4 +29,4 @@ No quest starts in this zone.
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Shiny Robe of the Underfoot Quest | [hole](hole.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
-| The Summoning of Terror | [paineel](paineel.md) | BROKEN |
+| The Summoning of Terror | [paineel](paineel.md) | COMPLETE |

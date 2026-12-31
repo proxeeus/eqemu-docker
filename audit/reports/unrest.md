@@ -31,5 +31,5 @@ No quest starts in this zone.
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |
-| The Summoning of Dread | [paineel](paineel.md) | BROKEN |
+| The Summoning of Dread | [paineel](paineel.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |

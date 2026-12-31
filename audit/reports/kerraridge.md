@@ -627,8 +627,8 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Cat Courier | [paineel](paineel.md) | BROKEN |
-| Cazic Thule Symbol Quests | [paineel](paineel.md) | BROKEN |
+| Cat Courier | [paineel](paineel.md) | COMPLETE |
+| Cazic Thule Symbol Quests | [paineel](paineel.md) | COMPLETE |
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
