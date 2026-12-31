@@ -369,7 +369,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 
 ## Other defects in this zone
 
-- `[NPC/Spawn]` Wiltin Windwalker (69143) is in no spawn group and no script. The wiki puts him at the pirate camp on Seafury Island, 10%, with a buccaneer as placeholder (spawn2 12163). His open Quiver of Kithicor is needed for the Ivy Etched leggings; the fix is in kithicor.1. (degrades; `npc_types:69143`, `spawn2:12163`, `lootdrop_entries:88956/17978`, `wiki:Wiltin_Windwalker`) `oot-b09586`
+- `[NPC/Spawn]` Wiltin Windwalker (69143) is in no spawn group and no script. The wiki puts him at the pirate camp on Seafury Island, 10%, with a buccaneer as placeholder (spawn2 12163). His open Quiver of Kithicor is needed for the Ivy Etched leggings; the fix is in kithicor.1. (degrades; `npc_types:69143`, `spawn2:12163`, `lootdrop_entries:88956/17978`, `wiki:Wiltin_Windwalker`) `oot-b09586` **fixed**
 
 ## Quests from other zones that pass through
 

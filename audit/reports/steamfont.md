@@ -201,7 +201,7 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Darkforge Armor Quests | [soltemple](soltemple.md) | COMPLETE |
 | Gnomish Toy | [kerraridge](kerraridge.md) | COMPLETE |
 | Hero Bracers Quest | [qeynos](qeynos.md) | COMPLETE |
-| Ivy Etched Armor Quests | [kithicor](kithicor.md) | BROKEN |
+| Ivy Etched Armor Quests | [kithicor](kithicor.md) | COMPLETE |
 | Minotaur Horns | [akanon](akanon.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
@@ -210,7 +210,7 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Scrap Metal Quest | [akanon](akanon.md) | COMPLETE |
 | Series C Black Boxes | [akanon](akanon.md) | COMPLETE |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
-| Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
+| Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |

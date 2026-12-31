@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 488, PARTIAL 348, BROKEN 150, MISSING 42, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 496, PARTIAL 346, BROKEN 145, MISSING 41, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -50,7 +50,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [kaladimb](manifests/kaladimb.json) | North Kaladim | Classic | 18 | 0 | 8 | 4 | 18 | 37 | done | [report](reports/kaladimb.md): 26 audited, COMPLETE 5, PARTIAL 10, BROKEN 4, REPO_ONLY_EXTRA 7 |
 | [kedge](manifests/kedge.json) | Kedge Keep | Classic | 0 | 0 | 0 | 0 | 3 | 3 | done | [report](reports/kedge.md): 0 audited |
 | [kerraridge](manifests/kerraridge.json) | Kerra Isle | Classic | 3 | 8 | 0 | 3 | 5 | 18 | done | [report](reports/kerraridge.md): 11 audited, COMPLETE 11 |
-| [kithicor](manifests/kithicor.json) | Kithicor Forest | Classic | 8 | 1 | 7 | 3 | 8 | 32 | done | [report](reports/kithicor.md): 16 audited, COMPLETE 6, PARTIAL 2, BROKEN 5, MISSING 1, REPO_ONLY_EXTRA 2 |
+| [kithicor](manifests/kithicor.json) | Kithicor Forest | Classic | 8 | 1 | 7 | 3 | 8 | 32 | done | [report](reports/kithicor.md): 16 audited, COMPLETE 14, REPO_ONLY_EXTRA 2 |
 | [lakerathe](manifests/lakerathe.json) | Lake Rathetear | Classic | 3 | 0 | 7 | 2 | 11 | 59 | done | [report](reports/lakerathe.md): 10 audited, COMPLETE 3, PARTIAL 3, REPO_ONLY_EXTRA 4 |
 | [lavastorm](manifests/lavastorm.json) | The Lavastorm Mountains | Classic | 0 | 0 | 2 | 0 | 7 | 34 | done | [report](reports/lavastorm.md): 2 audited, REPO_ONLY_EXTRA 2 |
 | [lfaydark](manifests/lfaydark.json) | The Lesser Faydark | Classic | 0 | 3 | 0 | 0 | 21 | 33 | done | [report](reports/lfaydark.md): 3 audited, MISSING 3 |

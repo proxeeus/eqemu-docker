@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 16 | 6 | 2 | 5 | 1 | 0 | 2 |
+| 16 | 14 | 0 | 0 | 0 | 0 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bearskin Gloves Quest | BROKEN | HIGH | The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
-| Grim's Tiger Revenge | PARTIAL | HIGH | The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist. |
-| Ivy Etched Armor Quests | BROKEN | HIGH | Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns. |
-| Lionskin Gloves Quest | BROKEN | HIGH | The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
+| Bearskin Gloves Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
+| Grim's Tiger Revenge | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist. |
+| Ivy Etched Armor Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns. |
+| Lionskin Gloves Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
 | Morin's Sword | COMPLETE | HIGH | Both ways to the Short Sword of Morin work: the Strategic Map from the Ghoul Messenger and the Ebony Bladed Sword from the minotaur patriarch. |
-| Ratskin Gloves Quest | BROKEN | HIGH | The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold. |
-| Stanos' Head | PARTIAL | HIGH | The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux. |
-| The Orc Impaler | MISSING | HIGH | Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained. |
-| Wolfskin Gloves Quest | BROKEN | HIGH | The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
+| Ratskin Gloves Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold. |
+| Stanos' Head | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux. |
+| The Orc Impaler | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained. |
+| Wolfskin Gloves Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold. |
 | Adjuntant D-kan (kithicor) | REPO_ONLY_EXTRA | HIGH | An older copy with a misspelled name that never loads. The Sealed Box step of wiki:Rogue_Epic_Quest at this NPC runs from #Adjutant_D-kan.pl and works, so this file can be deleted. |
 | Advisor C-zatl (kithicor) | COMPLETE | HIGH | The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works. |
 | Brigadier G-tav (kithicor) | COMPLETE | HIGH | The Sealed Box step of wiki:Rogue_Epic_Quest (also used by wiki:Stanos'_Head): the hand-in spawns General V`ghera and works. |
@@ -33,9 +33,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Bearskin Gloves Quest
 
-**Bearskin Gloves Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Bearskin Gloves Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
+(Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
 
 `wiki:Bearskin_Gloves_Quest`
 
@@ -48,8 +48,8 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 **Missing / broken**
 
-- `[Script]` '$gold >= 25' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given. (blocks; [kithicor/Ged_Twigborn.pl:26](<../../content/quests/kithicor/Ged_Twigborn.pl#L26>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-567ec6`
-- `[Script]` Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost. (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-0ea9ec`
+- `[Script]` ~~'$gold >= 25' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.~~ **fixed** (blocks; [kithicor/Ged_Twigborn.pl:26](<../../content/quests/kithicor/Ged_Twigborn.pl#L26>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-567ec6`
+- `[Script]` ~~Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.~~ **fixed** (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-0ea9ec`
 - `[Wiki Discrepancy]` The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one. (cosmetic; [kithicor/Ged_Twigborn.pl:2](<../../content/quests/kithicor/Ged_Twigborn.pl#L2>), [kithicor/Ged_Twigborn.pl:9](<../../content/quests/kithicor/Ged_Twigborn.pl#L9>)) `kithicor-1ddb8e`
 
 **Steps to full completion**
@@ -74,9 +74,9 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 ### Grim's Tiger Revenge
 
-**Grim's Tiger Revenge** | **PARTIAL** | **HIGH** | Classic
+**Grim's Tiger Revenge** | **COMPLETE** | **HIGH** | Classic
 
-The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist.
+(Repaired; at the audit PARTIAL:) The quest can be finished from start to finish. The faction check is missing and the three tigers stand still because their grids don't exist.
 
 `wiki:Grim's_Tiger_Revenge`
 
@@ -92,7 +92,7 @@ The quest can be finished from start to finish. The faction check is missing and
 **Missing / broken**
 
 - `[Grid]` Grids 137, 138 and 139 don't exist in Kithicor, so the tigers stay where they spawn instead of roaming. (cosmetic; [kithicor/Grim_Oakfist.pl:44](<../../content/quests/kithicor/Grim_Oakfist.pl#L44>), `grid:20/137 absent`, `grid:20/138 absent`, `grid:20/139 absent`) `kithicor-e6ccd1`
-- `[Faction]` No faction check. The wiki wants amiable or better with the Ashen Order. (degrades; [kithicor/Grim_Oakfist.pl:41](<../../content/quests/kithicor/Grim_Oakfist.pl#L41>), [kithicor/Grim_Oakfist.pl:58](<../../content/quests/kithicor/Grim_Oakfist.pl#L58>), `wiki:Grim's_Tiger_Revenge`) `kithicor-0613c2`
+- `[Faction]` ~~No faction check. The wiki wants amiable or better with the Ashen Order.~~ **fixed** (degrades; [kithicor/Grim_Oakfist.pl:41](<../../content/quests/kithicor/Grim_Oakfist.pl#L41>), [kithicor/Grim_Oakfist.pl:58](<../../content/quests/kithicor/Grim_Oakfist.pl#L58>), `wiki:Grim's_Tiger_Revenge`) `kithicor-0613c2`
 - `[Wiki Discrepancy]` The tigers spawn in other places than the wiki reports (Eenot -586, 877; Reggit -812, 1008; Kobb 1016, -618). (cosmetic; [kithicor/Grim_Oakfist.pl:44](<../../content/quests/kithicor/Grim_Oakfist.pl#L44>), `wiki:Eenot`, `wiki:Reggit`, `wiki:Kobb`) `kithicor-fe39a8`
 
 **Steps to full completion**
@@ -109,9 +109,9 @@ The quest can be finished from start to finish. The faction check is missing and
 
 ### Ivy Etched Armor Quests
 
-**Ivy Etched Armor Quests** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark, CROSS_ZONE:oot, CROSS_ZONE:erudnint, CROSS_ZONE:steamfont, CROSS_ZONE:soltemple, CROSS_ZONE:soldunga, CROSS_ZONE:kaladimb, CROSS_ZONE:nro, CROSS_ZONE:mistmoore, CROSS_ZONE:rathemtn, CROSS_ZONE:everfrost, CROSS_ZONE:cauldron, CROSS_ZONE:northkarana, CROSS_ZONE:gukbottom
+**Ivy Etched Armor Quests** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark, CROSS_ZONE:oot, CROSS_ZONE:erudnint, CROSS_ZONE:steamfont, CROSS_ZONE:soltemple, CROSS_ZONE:soldunga, CROSS_ZONE:kaladimb, CROSS_ZONE:nro, CROSS_ZONE:mistmoore, CROSS_ZONE:rathemtn, CROSS_ZONE:everfrost, CROSS_ZONE:cauldron, CROSS_ZONE:northkarana, CROSS_ZONE:gukbottom
 
-Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns.
+(Repaired; at the audit BROKEN:) Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, because nothing makes the Bar of Ronium, nor the leggings, because the owner of the open quiver never spawns.
 
 `wiki:Ivy_Etched_Armor_Quests`
 
@@ -129,9 +129,9 @@ Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, becau
 **Missing / broken**
 
 - `[Script]` Lord Searfire answers only lower-case 'ronium'. The wiki's 'What Ronium' gets no reply. (cosmetic; [soltemple/Lord_Searfire.pl:11](<../../content/quests/soltemple/Lord_Searfire.pl#L11>)) `kithicor-2f5907`
-- `[NPC/Spawn]` Leggings: the open quiver 17978 drops only from Wiltin Windwalker (npc 69143), who is in no spawn group and no script. (blocks; `npc_types:69143`, `lootdrop_entries:88956/17978`, `items:17978`) `kithicor-0af601`
-- `[Items/Obtainability]` Boots: the Bar of Ronium 12305 has no source. No tradeskill_recipe uses the Sol Cauldron 17977, so the ingredients can't be combined. (blocks; `items:12305`, [kithicor/Leaf_Falldim.pl:38](<../../content/quests/kithicor/Leaf_Falldim.pl#L38>), `items:17977`, [soltemple/Lord_Searfire.pl:18](<../../content/quests/soltemple/Lord_Searfire.pl#L18>)) `kithicor-f169d2`
-- `[Faction]` Gandari has no faction check. The wiki wants at least indifferent. For Leaf Falldim it contradicts itself: an edit says apprehensive was enough. (degrades; [kithicor/Gandari.pl:26](<../../content/quests/kithicor/Gandari.pl#L26>), `wiki:Ivy_Etched_Armor_Quests`) `kithicor-617994`
+- `[NPC/Spawn]` ~~Leggings: the open quiver 17978 drops only from Wiltin Windwalker (npc 69143), who is in no spawn group and no script.~~ **fixed** (blocks; `npc_types:69143`, `lootdrop_entries:88956/17978`, `items:17978`) `kithicor-0af601`
+- `[Items/Obtainability]` ~~Boots: the Bar of Ronium 12305 has no source. No tradeskill_recipe uses the Sol Cauldron 17977, so the ingredients can't be combined.~~ **fixed** (blocks; `items:12305`, [kithicor/Leaf_Falldim.pl:38](<../../content/quests/kithicor/Leaf_Falldim.pl#L38>), `items:17977`, [soltemple/Lord_Searfire.pl:18](<../../content/quests/soltemple/Lord_Searfire.pl#L18>)) `kithicor-f169d2`
+- `[Faction]` ~~Gandari has no faction check. The wiki wants at least indifferent. For Leaf Falldim it contradicts itself: an edit says apprehensive was enough.~~ **fixed** (degrades; [kithicor/Gandari.pl:26](<../../content/quests/kithicor/Gandari.pl#L26>), `wiki:Ivy_Etched_Armor_Quests`) `kithicor-617994`
 
 **Steps to full completion**
 
@@ -168,9 +168,9 @@ Tunic, helm, bracer, sleeves and gauntlets can be earned. The boots can't, becau
 
 ### Lionskin Gloves Quest
 
-**Lionskin Gloves Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:northkarana
+**Lionskin Gloves Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:northkarana
 
-The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
+(Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
 
 `wiki:Lionskin_Gloves_Quest`
 
@@ -183,8 +183,8 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 **Missing / broken**
 
-- `[Script]` '$gold >= 96' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given. (blocks; [kithicor/Ged_Twigborn.pl:23](<../../content/quests/kithicor/Ged_Twigborn.pl#L23>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-7e31bd`
-- `[Script]` Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost. (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-6de3e1`
+- `[Script]` ~~'$gold >= 96' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.~~ **fixed** (blocks; [kithicor/Ged_Twigborn.pl:23](<../../content/quests/kithicor/Ged_Twigborn.pl#L23>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-7e31bd`
+- `[Script]` ~~Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.~~ **fixed** (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-6de3e1`
 - `[Faction]` The wiki says this pair needs high faction with Ged, but names no level. The script has no check. (cosmetic; [kithicor/Ged_Twigborn.pl:23](<../../content/quests/kithicor/Ged_Twigborn.pl#L23>), `wiki:Lionskin_Gloves_Quest`) `kithicor-dd47a0`
 - `[Wiki Discrepancy]` The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one. (cosmetic; [kithicor/Ged_Twigborn.pl:2](<../../content/quests/kithicor/Ged_Twigborn.pl#L2>), [kithicor/Ged_Twigborn.pl:9](<../../content/quests/kithicor/Ged_Twigborn.pl#L9>)) `kithicor-cd9781`
 - `[Wiki Discrepancy]` The wiki places the highland lions in East Karana; here the ones with the skin live in North Karana. (cosmetic; `lootdrop_entries:22643/13766`, `wiki:Lionskin_Gloves_Quest`) `kithicor-888c88`
@@ -231,9 +231,9 @@ Both ways to the Short Sword of Morin work: the Strategic Map from the Ghoul Mes
 
 ### Ratskin Gloves Quest
 
-**Ratskin Gloves Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:kaladimb
+**Ratskin Gloves Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kaladimb
 
-The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold.
+(Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the pelt and the gold.
 
 `wiki:Ratskin_Gloves_Quest`
 
@@ -246,10 +246,10 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 **Missing / broken**
 
-- `[Script]` '$gold >= 6' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given. (blocks; [kithicor/Ged_Twigborn.pl:29](<../../content/quests/kithicor/Ged_Twigborn.pl#L29>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-0ac561`
-- `[Script]` The rat branch says '2312' aloud instead of giving item 2312, so the Ratskin Gloves have no source at all. (blocks; [kithicor/Ged_Twigborn.pl:30](<../../content/quests/kithicor/Ged_Twigborn.pl#L30>), `items:2312`) `kithicor-6cd2a7`
-- `[Script]` Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost. (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-85498e`
-- `[Faction]` No faction change or experience. The wiki has Kithicor Residents, Protectors of Pine and Jaggedpine Treefolk better, Unkempt Druids worse, and experience. (degrades; [kithicor/Ged_Twigborn.pl:29](<../../content/quests/kithicor/Ged_Twigborn.pl#L29>), `wiki:Ratskin_Gloves_Quest`) `kithicor-813798`
+- `[Script]` ~~'$gold >= 6' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.~~ **fixed** (blocks; [kithicor/Ged_Twigborn.pl:29](<../../content/quests/kithicor/Ged_Twigborn.pl#L29>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-0ac561`
+- `[Script]` ~~The rat branch says '2312' aloud instead of giving item 2312, so the Ratskin Gloves have no source at all.~~ **fixed** (blocks; [kithicor/Ged_Twigborn.pl:30](<../../content/quests/kithicor/Ged_Twigborn.pl#L30>), `items:2312`) `kithicor-6cd2a7`
+- `[Script]` ~~Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.~~ **fixed** (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-85498e`
+- `[Faction]` ~~No faction change or experience. The wiki has Kithicor Residents, Protectors of Pine and Jaggedpine Treefolk better, Unkempt Druids worse, and experience.~~ **fixed** (degrades; [kithicor/Ged_Twigborn.pl:29](<../../content/quests/kithicor/Ged_Twigborn.pl#L29>), `wiki:Ratskin_Gloves_Quest`) `kithicor-813798`
 - `[Wiki Discrepancy]` The dialogue is not the original; the wiki has the full text for the rat gloves. (cosmetic; [kithicor/Ged_Twigborn.pl:2](<../../content/quests/kithicor/Ged_Twigborn.pl#L2>), `wiki:Ratskin_Gloves_Quest`) `kithicor-fad1e2`
 
 **Steps to full completion**
@@ -284,9 +284,9 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 ### Stanos' Head
 
-**Stanos' Head** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:highpass, CROSS_ZONE:qcat, CROSS_ZONE:kaladimb, CROSS_ZONE:neriakc, CROSS_ZONE:lakerathe, CROSS_ZONE:steamfont, CROSS_ZONE:hateplane
+**Stanos' Head** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:highpass, CROSS_ZONE:qcat, CROSS_ZONE:kaladimb, CROSS_ZONE:neriakc, CROSS_ZONE:lakerathe, CROSS_ZONE:steamfont, CROSS_ZONE:hateplane
 
-The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux.
+(Repaired; at the audit PARTIAL:) The whole chain from the parchments to the Guise of the Coercer works, but Yendar Starpyre disappears until the zone restarts after he calls Renux.
 
 `wiki:Stanos'_Head`
 
@@ -303,10 +303,10 @@ The whole chain from the parchments to the Guise of the Coercer works, but Yenda
 
 **Missing / broken**
 
-- `[Script]` Yendar returns nothing when a right item comes with extra ones. Giving the Scribbled Parchment and the Book of Souls together loses the book, which is no-drop. (degrades; [steamfont/Yendar_Starpyre.pl:24](<../../content/quests/steamfont/Yendar_Starpyre.pl#L24>), `items:28016`) `kithicor-b1f67d`
+- `[Script]` ~~Yendar returns nothing when a right item comes with extra ones. Giving the Scribbled Parchment and the Book of Souls together loses the book, which is no-drop.~~ **fixed** (degrades; [steamfont/Yendar_Starpyre.pl:24](<../../content/quests/steamfont/Yendar_Starpyre.pl#L24>), `items:28016`) `kithicor-b1f67d`
 - `[Script]` Eldreth asks 'Did you forget the milk?' after a correct hand-in. The line belongs to a hand-in without milk. (cosmetic; [lakerathe/Eldreth.pl:23](<../../content/quests/lakerathe/Eldreth.pl#L23>)) `kithicor-1c1e69`
 - `[Script]` Every 'see Stanos' to Anson spawns one more Stanos, because spawn2 is used and not unique_spawn. (cosmetic; [highpass/Anson_McBale.lua:11](<../../content/quests/highpass/Anson_McBale.lua#L11>)) `kithicor-6ebf69`
-- `[NPC/Spawn]` Yendar leaves with quest::depop() when he spawns Renux. He is placed by spawn2 7017, so he stays away until Steamfont shuts down and the next rogue can't go on. (degrades; [steamfont/Yendar_Starpyre.pl:42](<../../content/quests/steamfont/Yendar_Starpyre.pl#L42>), `spawn2:7017`) `kithicor-24a889`
+- `[NPC/Spawn]` ~~Yendar leaves with quest::depop() when he spawns Renux. He is placed by spawn2 7017, so he stays away until Steamfont shuts down and the next rogue can't go on.~~ **fixed** (degrades; [steamfont/Yendar_Starpyre.pl:42](<../../content/quests/steamfont/Yendar_Starpyre.pl#L42>), `spawn2:7017`) `kithicor-24a889`
 
 **Steps to full completion**
 
@@ -327,9 +327,9 @@ The whole chain from the parchments to the Guise of the Coercer works, but Yenda
 
 ### The Orc Impaler
 
-**The Orc Impaler** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:lfaydark
+**The Orc Impaler** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lfaydark
 
-Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained.
+(Repaired; at the audit MISSING:) Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Morin's last hand-in is commented out, and the Orc Impaler can't be obtained.
 
 `wiki:The_Orc_Impaler`
 
@@ -344,10 +344,10 @@ Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Mori
 
 **Missing / broken**
 
-- `[Script]` Bryn Fynndel has only combat and death lines. He doesn't answer 'Morin sent me', and takes neither the code book 20636 nor the orders 20639, so the Warning to Glidara 20635 and the Orc Impaler 7330 are never given. (blocks; [lfaydark/Bryn_Fynndel.lua:1](<../../content/quests/lfaydark/Bryn_Fynndel.lua#L1>), [lfaydark/Bryn_Fynndel.lua:7](<../../content/quests/lfaydark/Bryn_Fynndel.lua#L7>), `items:20635`, `items:7330`, `wiki:The_Orc_Impaler`) `kithicor-fed903`
-- `[Script]` Glidara Myllar has no script at all. She should trade the warning 20635 for her ring 20640, and the ring with the log book 20637 for the sealed log book 20638. (blocks; `npc_types:57058`, `items:20640`, `items:20638`, `wiki:The_Orc_Impaler`) `kithicor-61babd`
-- `[Script]` Morin's hand-in of the sealed log book 20638 is commented out, with 0000 as the id of the orders. The item is 20639, Orders for Bryn. (blocks; [kithicor/Morin_Shadowbane.pl:31](<../../content/quests/kithicor/Morin_Shadowbane.pl#L31>), [kithicor/Morin_Shadowbane.pl:33](<../../content/quests/kithicor/Morin_Shadowbane.pl#L33>), `items:20639`) `kithicor-f3c8b0`
-- `[Script]` Morin sends the player to Bryn only on the words 'another service', and none of his lines mention them. (degrades; [kithicor/Morin_Shadowbane.pl:14](<../../content/quests/kithicor/Morin_Shadowbane.pl#L14>), [kithicor/Morin_Shadowbane.pl:22](<../../content/quests/kithicor/Morin_Shadowbane.pl#L22>), [kithicor/Morin_Shadowbane.pl:27](<../../content/quests/kithicor/Morin_Shadowbane.pl#L27>)) `kithicor-8e63ca`
+- `[Script]` ~~Bryn Fynndel has only combat and death lines. He doesn't answer 'Morin sent me', and takes neither the code book 20636 nor the orders 20639, so the Warning to Glidara 20635 and the Orc Impaler 7330 are never given.~~ **fixed** (blocks; [lfaydark/Bryn_Fynndel.lua:1](<../../content/quests/lfaydark/Bryn_Fynndel.lua#L1>), [lfaydark/Bryn_Fynndel.lua:7](<../../content/quests/lfaydark/Bryn_Fynndel.lua#L7>), `items:20635`, `items:7330`, `wiki:The_Orc_Impaler`) `kithicor-fed903`
+- `[Script]` ~~Glidara Myllar has no script at all. She should trade the warning 20635 for her ring 20640, and the ring with the log book 20637 for the sealed log book 20638.~~ **fixed** (blocks; `npc_types:57058`, `items:20640`, `items:20638`, `wiki:The_Orc_Impaler`) `kithicor-61babd`
+- `[Script]` ~~Morin's hand-in of the sealed log book 20638 is commented out, with 0000 as the id of the orders. The item is 20639, Orders for Bryn.~~ **fixed** (blocks; [kithicor/Morin_Shadowbane.pl:31](<../../content/quests/kithicor/Morin_Shadowbane.pl#L31>), [kithicor/Morin_Shadowbane.pl:33](<../../content/quests/kithicor/Morin_Shadowbane.pl#L33>), `items:20639`) `kithicor-f3c8b0`
+- `[Script]` ~~Morin sends the player to Bryn only on the words 'another service', and none of his lines mention them.~~ **fixed** (degrades; [kithicor/Morin_Shadowbane.pl:14](<../../content/quests/kithicor/Morin_Shadowbane.pl#L14>), [kithicor/Morin_Shadowbane.pl:22](<../../content/quests/kithicor/Morin_Shadowbane.pl#L22>), [kithicor/Morin_Shadowbane.pl:27](<../../content/quests/kithicor/Morin_Shadowbane.pl#L27>)) `kithicor-8e63ca`
 - `[Wiki Discrepancy]` The quest page says Glidara appears when Bryn gets the code book. Here she is always up, as the wiki's own page for her suggests (6:40 respawn). (cosmetic; `spawn2:10351`, `wiki:The_Orc_Impaler`, `wiki:Glidara_Myllar`) `kithicor-0ccae2`
 
 **Steps to full completion**
@@ -410,9 +410,9 @@ Only Morin's pointer to Bryn exists: Bryn and Glidara have no quest script, Mori
 
 ### Wolfskin Gloves Quest
 
-**Wolfskin Gloves Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Wolfskin Gloves Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
+(Repaired; at the audit BROKEN:) The hand-in can never succeed because the gold test is written inside the item list, and Ged keeps the skin and the gold.
 
 `wiki:Wolfskin_Gloves_Quest`
 
@@ -425,8 +425,8 @@ The hand-in can never succeed because the gold test is written inside the item l
 
 **Missing / broken**
 
-- `[Script]` '$gold >= 13' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given. (blocks; [kithicor/Ged_Twigborn.pl:32](<../../content/quests/kithicor/Ged_Twigborn.pl#L32>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-34d14f`
-- `[Script]` Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost. (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-489336`
+- `[Script]` ~~'$gold >= 13' stands inside check_handin's list, so the plugin looks for an item with id 1 (or an empty id) and always returns 0. No gloves are given.~~ **fixed** (blocks; [kithicor/Ged_Twigborn.pl:32](<../../content/quests/kithicor/Ged_Twigborn.pl#L32>), [content/plugins/check_handin.pl:6](<../../content/plugins/check_handin.pl#L6>)) `kithicor-34d14f`
+- `[Script]` ~~Nothing is returned: EVENT_ITEM has no return_items, so every item and coin given to Ged is lost.~~ **fixed** (degrades; [kithicor/Ged_Twigborn.pl:22](<../../content/quests/kithicor/Ged_Twigborn.pl#L22>)) `kithicor-489336`
 - `[Wiki Discrepancy]` The dialogue is made up (the script says so) and asks for a plain skin, while the hand-in needs the high quality one. (cosmetic; [kithicor/Ged_Twigborn.pl:2](<../../content/quests/kithicor/Ged_Twigborn.pl#L2>), [kithicor/Ged_Twigborn.pl:9](<../../content/quests/kithicor/Ged_Twigborn.pl#L9>)) `kithicor-121a43`
 
 **Steps to full completion**
