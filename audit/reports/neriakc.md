@@ -1231,10 +1231,10 @@ Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridl
 | Quest | Audited in | Status |
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Hukulk's Love | [grobb](grobb.md) | PARTIAL |
+| Hukulk's Love | [grobb](grobb.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
 | Incandescent Mask quest | [soltemple](soltemple.md) | BROKEN |
-| Innoruuk Recommendation | [grobb](grobb.md) | BROKEN |
+| Innoruuk Recommendation | [grobb](grobb.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Tayla Ironforge | [qeynos2](qeynos2.md) | BROKEN |

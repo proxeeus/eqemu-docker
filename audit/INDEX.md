@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 441, PARTIAL 374, BROKEN 157, MISSING 56, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 455, PARTIAL 366, BROKEN 155, MISSING 52, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -37,7 +37,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [freportn](manifests/freportn.json) | North Freeport | Classic | 12 | 0 | 19 | 2 | 12 | 66 | done | [report](reports/freportn.md): 31 audited, COMPLETE 16, PARTIAL 5, BROKEN 2, REPO_ONLY_EXTRA 8 |
 | [freportw](manifests/freportw.json) | West Freeport | Classic | 19 | 0 | 15 | 6 | 25 | 87 | done | [report](reports/freportw.md): 34 audited, COMPLETE 6, PARTIAL 9, BROKEN 5, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 13 |
 | [gfaydark](manifests/gfaydark.json) | The Greater Faydark | Classic | 23 | 1 | 14 | 7 | 19 | 80 | done | [report](reports/gfaydark.md): 38 audited, COMPLETE 9, PARTIAL 16, MISSING 1, REPO_ONLY_EXTRA 12 |
-| [grobb](manifests/grobb.json) | Grobb | Classic | 18 | 0 | 11 | 5 | 12 | 42 | done | [report](reports/grobb.md): 29 audited, COMPLETE 7, PARTIAL 8, BROKEN 2, MISSING 4, REPO_ONLY_EXTRA 8 |
+| [grobb](manifests/grobb.json) | Grobb | Classic | 18 | 0 | 11 | 5 | 12 | 42 | done | [report](reports/grobb.md): 29 audited, COMPLETE 21, REPO_ONLY_EXTRA 8 |
 | [gukbottom](manifests/gukbottom.json) | The Ruins of Old Guk | Classic | 0 | 0 | 0 | 0 | 10 | 25 | done | [report](reports/gukbottom.md): 0 audited |
 | [guktop](manifests/guktop.json) | The City of Guk | Classic | 0 | 0 | 1 | 0 | 10 | 42 | done | [report](reports/guktop.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [halas](manifests/halas.json) | Halas | Classic | 25 | 1 | 12 | 7 | 5 | 48 | done | [report](reports/halas.md): 38 audited, COMPLETE 13, PARTIAL 13, BROKEN 2, MISSING 1, REPO_ONLY_EXTRA 9 |

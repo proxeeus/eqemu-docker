@@ -894,7 +894,7 @@ Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments wor
 | Quest | Audited in | Status |
 |---|---|---|
 | Armor of Ro Quests | [soltemple](soltemple.md) | BROKEN |
-| Bone Chips Grobb | [grobb](grobb.md) | PARTIAL |
+| Bone Chips Grobb | [grobb](grobb.md) | COMPLETE |
 | Bozinite Pestle Quest | [akanon](akanon.md) | COMPLETE |
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |

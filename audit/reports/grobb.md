@@ -8,38 +8,38 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 29 | 7 | 8 | 2 | 4 | 0 | 8 |
+| 29 | 21 | 0 | 0 | 0 | 0 | 8 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | A Job for Nanrum | COMPLETE | HIGH | Three fire beetle eyes give a random gem, earring or ore, faction and experience, as on the wiki. |
-| Bone Chips Grobb | PARTIAL | HIGH | Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing. |
-| Froglok Skin Mask Quest | PARTIAL | HIGH | Works from start to finish, but one faction change goes to the wrong faction. |
-| Greenblood Tunics | MISSING | HIGH | Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them. |
+| Bone Chips Grobb | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing. |
+| Froglok Skin Mask Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but one faction change goes to the wrong faction. |
+| Greenblood Tunics | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them. |
 | Guild Summons - Da Bashers | COMPLETE | HIGH | Works: the starting note gives the Mud Covered Tunic, faction and experience. |
 | Guild Summons - Dark Ones | COMPLETE | HIGH | Works: the starting note gives the Muck Stained Tunic, faction and experience. |
 | Guild Summons - Night Keep | COMPLETE | HIGH | A troll shadowknight starts with the note, and Hukulk takes it for the tunic, faction and experience. |
-| HEHE Meat Quest | PARTIAL | HIGH | The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults. |
-| Help Hergor Get Fatter | MISSING | HIGH | Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing. |
-| Hukulk's Love | PARTIAL | HIGH | The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing. |
-| Innoruuk Recommendation | BROKEN | HIGH | Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script. |
-| Majik Power | PARTIAL | HIGH | Works from start to finish, but Kaglari doesn't check for amiable faction. |
-| More Help for Innoruuk | PARTIAL | HIGH | Works from start to finish, but Kaglari doesn't check for apprehensive faction. |
+| HEHE Meat Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults. |
+| Help Hergor Get Fatter | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing. |
+| Hukulk's Love | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing. |
+| Innoruuk Recommendation | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script. |
+| Majik Power | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but Kaglari doesn't check for amiable faction. |
+| More Help for Innoruuk | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but Kaglari doesn't check for apprehensive faction. |
 | Newbie Quest: Troll Warrior | COMPLETE | HIGH | Works. It is the same quest as Guild Summons - Da Bashers. |
-| Oven Mittens | MISSING | HIGH | Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them. |
-| Ranjor's Test | MISSING | HIGH | Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back. |
-| Urako's Big Mistake | BROKEN | HIGH | Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist. |
+| Oven Mittens | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them. |
+| Ranjor's Test | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back. |
+| Urako's Big Mistake | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist. |
 | Wolf Meat for Wista | COMPLETE | MED | Works from the greeting to the Large Bag, but the wiki marks the quest as not classic, without a reason or date, so its era is not established. |
 | Bregna (grobb) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Bregna's lost potions can be finished, but three of the four clues open blank and the second Bregna in Neriak swallows the crate. The Aid Garuuk hand-in is from a later era. |
 | Carver Cagrek (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: four Halfling Foot Bones for a Fine Antique Poniard. It works. Remove it if later content isn't wanted. |
-| Exterminator Filrog (grobb) | PARTIAL | HIGH | Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items. |
+| Exterminator Filrog (grobb) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items. |
 | Gardunk (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: the Beastlord guild summons. The hand-in works, but Beastlord is not a class of this client. Remove it. |
 | Gargh (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: five Beastlord newbie tasks for the Dark One's set. All of them work, but Beastlord is not a class of this client. Remove it. |
 | Goldush (grobb) | REPO_ONLY_EXTRA | MED | Later era: Da Basher newbie armor and sword for troll warriors. The sword and five pieces work; the helm can't be made and the gauntlets keyword has a typo. Remove it. |
 | Grigdor (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: Bloodwolf newbie armor and axe for Berserkers. The axe hand-in works and the recipes exist, but no class of this client can use the rewards. Remove it. |
 | Kugaran (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: Dark Basher newbie armor and two-handed sword for troll shadowknights. The sword hand-in works, but his text doesn't lead to the armor kit and two recipes are described wrong. Remove it. |
 | Prashnak (grobb) | REPO_ONLY_EXTRA | HIGH | Later era: Spiritcharmer newbie armor and staff for troll shamans. Both work in full, but the wiki marks the quest "not classic". Remove it. |
-| Ranjor (grobb) | PARTIAL | HIGH | An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client. |
+| Ranjor (grobb) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client. |
 | Treskar (grobb) | REPO_ONLY_EXTRA | HIGH | Four small errands in a row (wolf pelts, snake eggs, slashed belts, wolf meat) for starter armor and weapons: all work, and the wiki has no page for them. |
 
 ## Quests
@@ -63,9 +63,9 @@ Three fire beetle eyes give a random gem, earring or ore, faction and experience
 
 ### Bone Chips Grobb
 
-**Bone Chips Grobb** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Bone Chips Grobb** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Four bone chips give the sword and the right factions, but no experience, and the faction requirement is missing.
 
 `wiki:Bone_Chips_Grobb`
 
@@ -80,8 +80,8 @@ Four bone chips give the sword and the right factions, but no experience, and th
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience. On the wiki it gives 8% of level 1. (degrades; [grobb/Hukulk.lua:41](<../../content/quests/grobb/Hukulk.lua#L41>), [grobb/Hukulk.lua:48](<../../content/quests/grobb/Hukulk.lua#L48>), `wiki:Bone_Chips_Grobb`) `grobb-3658d9`
-- `[Faction]` The wiki says indifferent is too low for this quest. The script has no faction check. (degrades; [grobb/Hukulk.lua:41](<../../content/quests/grobb/Hukulk.lua#L41>), `wiki:Bone_Chips_Grobb`) `grobb-58f8f7`
+- `[Script]` ~~The hand-in gives no experience. On the wiki it gives 8% of level 1.~~ **fixed** (degrades; [grobb/Hukulk.lua:41](<../../content/quests/grobb/Hukulk.lua#L41>), [grobb/Hukulk.lua:48](<../../content/quests/grobb/Hukulk.lua#L48>), `wiki:Bone_Chips_Grobb`) `grobb-3658d9`
+- `[Faction]` ~~The wiki says indifferent is too low for this quest. The script has no faction check.~~ **fixed** (degrades; [grobb/Hukulk.lua:41](<../../content/quests/grobb/Hukulk.lua#L41>), `wiki:Bone_Chips_Grobb`) `grobb-58f8f7`
 
 **Steps to full completion**
 
@@ -96,9 +96,9 @@ Four bone chips give the sword and the right factions, but no experience, and th
 
 ### Froglok Skin Mask Quest
 
-**Froglok Skin Mask Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Froglok Skin Mask Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Works from start to finish, but one faction change goes to the wrong faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but one faction change goes to the wrong faction.
 
 `wiki:Froglok_Skin_Mask_Quest`
 
@@ -113,7 +113,7 @@ Works from start to finish, but one faction change goes to the wrong faction.
 
 **Missing / broken**
 
-- `[Faction]` The line meant for Green Blood Knights uses 222, so Broken Skull Clan drops twice (-30) and Green Blood Knights (261) never change. (degrades; [grobb/Treskar.lua:31](<../../content/quests/grobb/Treskar.lua#L31>), [grobb/Treskar.lua:33](<../../content/quests/grobb/Treskar.lua#L33>), `faction_list:261`, `wiki:Froglok_Skin_Mask_Quest`) `grobb-ff1b44`
+- `[Faction]` ~~The line meant for Green Blood Knights uses 222, so Broken Skull Clan drops twice (-30) and Green Blood Knights (261) never change.~~ **fixed** (degrades; [grobb/Treskar.lua:31](<../../content/quests/grobb/Treskar.lua#L31>), [grobb/Treskar.lua:33](<../../content/quests/grobb/Treskar.lua#L33>), `faction_list:261`, `wiki:Froglok_Skin_Mask_Quest`) `grobb-ff1b44`
 - `[Wiki Discrepancy]` The wiki says the quest has a faction requirement but not which; the script has no check and says so. (cosmetic; [grobb/Treskar.lua:11](<../../content/quests/grobb/Treskar.lua#L11>), `wiki:Froglok_Skin_Mask_Quest`) `grobb-491cd6`
 - `[Wiki Discrepancy]` The wiki also gives 2 gold, 1 silver and 3 copper. (cosmetic; [grobb/Treskar.lua:26-34](<../../content/quests/grobb/Treskar.lua#L26>), `wiki:Froglok_Skin_Mask_Quest`) `grobb-57cef1`
 
@@ -134,9 +134,9 @@ Works from start to finish, but one faction change goes to the wrong faction.
 
 ### Greenblood Tunics
 
-**Greenblood Tunics** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:oggok
+**Greenblood Tunics** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oggok
 
-Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them.
+(Repaired; at the audit MISSING:) Treskar mentions the ogre shadowknights but never asks for their tunics, and there is no hand-in for them.
 
 `wiki:Greenblood_Tunics`
 
@@ -149,8 +149,8 @@ Treskar mentions the ogre shadowknights but never asks for their tunics, and the
 
 **Missing / broken**
 
-- `[Script]` No hand-in for three Black Shadow Tunics: they come back without reward. (blocks; [grobb/Treskar.lua:24-57](<../../content/quests/grobb/Treskar.lua#L24>), `items:12199`, `wiki:Greenblood_Tunics`) `grobb-2a03b9`
-- `[Script]` The reply to "other weak shadowknights" leaves out the task: bring the black shadow tunic for a share of the vault. (degrades; [grobb/Treskar.lua:10](<../../content/quests/grobb/Treskar.lua#L10>), `wiki:Greenblood_Tunics`) `grobb-595a72`
+- `[Script]` ~~No hand-in for three Black Shadow Tunics: they come back without reward.~~ **fixed** (blocks; [grobb/Treskar.lua:24-57](<../../content/quests/grobb/Treskar.lua#L24>), `items:12199`, `wiki:Greenblood_Tunics`) `grobb-2a03b9`
+- `[Script]` ~~The reply to "other weak shadowknights" leaves out the task: bring the black shadow tunic for a share of the vault.~~ **fixed** (degrades; [grobb/Treskar.lua:10](<../../content/quests/grobb/Treskar.lua#L10>), `wiki:Greenblood_Tunics`) `grobb-595a72`
 
 **Steps to full completion**
 
@@ -245,9 +245,9 @@ A troll shadowknight starts with the note, and Hukulk takes it for the tunic, fa
 
 ### HEHE Meat Quest
 
-**HEHE Meat Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:oggok, CROSS_ZONE:oot, CROSS_ZONE:neriaka
+**HEHE Meat Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oggok, CROSS_ZONE:oot, CROSS_ZONE:neriaka
 
-The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults.
+(Repaired; at the audit PARTIAL:) The Grobb Cleaver can be earned, but without faction, experience or coin, and the side errands of Chef Dooga, the Gobbler and Nerbilik have faults.
 
 `wiki:HEHE_Meat_Quest`
 
@@ -263,10 +263,10 @@ The Grobb Cleaver can be earned, but without faction, experience or coin, and th
 
 **Missing / broken**
 
-- `[Script]` Cagrek gives only the cleaver. DaBashers better, Broken Skull Clan worse, experience and 3 platinum are missing. (degrades; [grobb/Carver_Cagrek.lua:21](<../../content/quests/grobb/Carver_Cagrek.lua#L21>), [grobb/Carver_Cagrek.lua:24](<../../content/quests/grobb/Carver_Cagrek.lua#L24>), `wiki:HEHE_Meat_Quest`) `grobb-522095`
-- `[Script]` Nerbilik tells the player to say [deliver grub locker] to the Gobbler, who doesn't know it. His own 'yes' needs amiable or better ($faction < 5), so a new player gets no locker until he has delivered ten Preserved Legs. (degrades; [oot/Nerbilik.pl:16](<../../content/quests/oot/Nerbilik.pl#L16>), [neriaka/The_Gobbler.pl:14](<../../content/quests/neriaka/The_Gobbler.pl#L14>), `faction_list:353`, [server/common/faction.cpp:72](<../../server/common/faction.cpp#L72>)) `grobb-4edb3c`
-- `[Script]` Chef Dooga says she pays for any of the meats, but Human Flesh or High Elf Flesh alone is kept without pay: there is no such hand-in and no return_items. (degrades; [oggok/Chef_Dooga.pl:6](<../../content/quests/oggok/Chef_Dooga.pl#L6>), [oggok/Chef_Dooga.pl:24](<../../content/quests/oggok/Chef_Dooga.pl#L24>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `grobb-5a0f75`
-- `[Faction]` Nerbilik raises Broken Skull Clan (222) for the grub locker. The wiki has it worse. (degrades; [oot/Nerbilik.pl:24](<../../content/quests/oot/Nerbilik.pl#L24>), `wiki:HEHE_Meat_Quest`) `grobb-250129`
+- `[Script]` ~~Cagrek gives only the cleaver. DaBashers better, Broken Skull Clan worse, experience and 3 platinum are missing.~~ **fixed** (degrades; [grobb/Carver_Cagrek.lua:21](<../../content/quests/grobb/Carver_Cagrek.lua#L21>), [grobb/Carver_Cagrek.lua:24](<../../content/quests/grobb/Carver_Cagrek.lua#L24>), `wiki:HEHE_Meat_Quest`) `grobb-522095`
+- `[Script]` ~~Nerbilik tells the player to say [deliver grub locker] to the Gobbler, who doesn't know it. His own 'yes' needs amiable or better ($faction < 5), so a new player gets no locker until he has delivered ten Preserved Legs.~~ **fixed** (degrades; [oot/Nerbilik.pl:16](<../../content/quests/oot/Nerbilik.pl#L16>), [neriaka/The_Gobbler.pl:14](<../../content/quests/neriaka/The_Gobbler.pl#L14>), `faction_list:353`, [server/common/faction.cpp:72](<../../server/common/faction.cpp#L72>)) `grobb-4edb3c`
+- `[Script]` ~~Chef Dooga says she pays for any of the meats, but Human Flesh or High Elf Flesh alone is kept without pay: there is no such hand-in and no return_items.~~ **fixed** (degrades; [oggok/Chef_Dooga.pl:6](<../../content/quests/oggok/Chef_Dooga.pl#L6>), [oggok/Chef_Dooga.pl:24](<../../content/quests/oggok/Chef_Dooga.pl#L24>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `grobb-5a0f75`
+- `[Faction]` ~~Nerbilik raises Broken Skull Clan (222) for the grub locker. The wiki has it worse.~~ **fixed** (degrades; [oot/Nerbilik.pl:24](<../../content/quests/oot/Nerbilik.pl#L24>), `wiki:HEHE_Meat_Quest`) `grobb-250129`
 - `[Faction]` Trolls start at -1000 with Clurg's faction, so Chef Dooga refuses to sell HEHE Meat to a new troll. Ogres are fine. Whether this value is right for 2001 could not be established. (cosmetic; `faction_list_mod:3061`, [server/zone/client_packet.cpp:14759](<../../server/zone/client_packet.cpp#L14759>)) `grobb-2afecf`
 - `[Wiki Discrepancy]` The Gobbler's talk differs: he has no [froggy legs], [Chef Dooga] or [Nerbilik], and gives the Ogre Butcher Gloves in only 1 of 10 deliveries. (cosmetic; [neriaka/The_Gobbler.pl:9](<../../content/quests/neriaka/The_Gobbler.pl#L9>), [neriaka/The_Gobbler.pl:25](<../../content/quests/neriaka/The_Gobbler.pl#L25>), `wiki:HEHE_Meat_Quest`) `grobb-8629d8`
 
@@ -314,9 +314,9 @@ The Grobb Cleaver can be earned, but without faction, experience or coin, and th
 
 ### Help Hergor Get Fatter
 
-**Help Hergor Get Fatter** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Help Hergor Get Fatter** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing.
+(Repaired; at the audit MISSING:) Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no mushrooms, and Hergor takes nothing.
 
 `wiki:Help_Hergor_Get_Fatter`
 
@@ -330,9 +330,9 @@ Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no m
 
 **Missing / broken**
 
-- `[Script]` Cagrek doesn't answer 'Hergor wants his fungus dung pie' and has no hand-in for 4 Spore Mushrooms. (blocks; [grobb/Carver_Cagrek.lua:9](<../../content/quests/grobb/Carver_Cagrek.lua#L9>), [grobb/Carver_Cagrek.lua:16](<../../content/quests/grobb/Carver_Cagrek.lua#L16>), `wiki:Help_Hergor_Get_Fatter`) `grobb-54b665`
-- `[Script]` Hergor's trade handler only returns items. He takes no pie and gives no armor. (blocks; [grobb/Hergor.lua:9](<../../content/quests/grobb/Hergor.lua#L9>), [grobb/Hergor.lua:11](<../../content/quests/grobb/Hergor.lua#L11>)) `grobb-5128aa`
-- `[Items/Obtainability]` The pie can't be obtained. No item is called Fungus Dung Pie; 12210 'Fungus Spore Pie' fits it and is unused. (blocks; `items:12210`, `wiki:Fungus_Dung_Pie`) `grobb-2bdfae`
+- `[Script]` ~~Cagrek doesn't answer 'Hergor wants his fungus dung pie' and has no hand-in for 4 Spore Mushrooms.~~ **fixed** (blocks; [grobb/Carver_Cagrek.lua:9](<../../content/quests/grobb/Carver_Cagrek.lua#L9>), [grobb/Carver_Cagrek.lua:16](<../../content/quests/grobb/Carver_Cagrek.lua#L16>), `wiki:Help_Hergor_Get_Fatter`) `grobb-54b665`
+- `[Script]` ~~Hergor's trade handler only returns items. He takes no pie and gives no armor.~~ **fixed** (blocks; [grobb/Hergor.lua:9](<../../content/quests/grobb/Hergor.lua#L9>), [grobb/Hergor.lua:11](<../../content/quests/grobb/Hergor.lua#L11>)) `grobb-5128aa`
+- `[Items/Obtainability]` ~~The pie can't be obtained. No item is called Fungus Dung Pie; 12210 'Fungus Spore Pie' fits it and is unused.~~ **fixed** (blocks; `items:12210`, `wiki:Fungus_Dung_Pie`) `grobb-2bdfae`
 
 **Steps to full completion**
 
@@ -381,9 +381,9 @@ Only Hergor's talk exists: Carver Cagrek doesn't react to the pie and takes no m
 
 ### Hukulk's Love
 
-**Hukulk's Love** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:neriaka, CROSS_ZONE:neriakc, CROSS_ZONE:tox
+**Hukulk's Love** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:neriaka, CROSS_ZONE:neriakc, CROSS_ZONE:tox
 
-The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing.
+(Repaired; at the audit PARTIAL:) The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in Toxxulia instead of Guard Lumpin, and the NPCs that should point to Lumpin say nothing.
 
 `wiki:Hukulk's_Love`
 
@@ -399,10 +399,10 @@ The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in
 
 **Missing / broken**
 
-- `[Script]` The trail to Lumpin is missing. Hukulk sends the player to Lynuga, but she has no answer about the love bracers, and Guard Lumpin has no dialogue at all. (degrades; [innothule/Lynuga.lua:11-17](<../../content/quests/innothule/Lynuga.lua#L11>), [neriaka/Guard_Lumpin.lua:1-9](<../../content/quests/neriaka/Guard_Lumpin.lua#L1>), `wiki:Hukulk's_Love`) `grobb-1bb9ac`
-- `[Items/Obtainability]` Guard Lumpin doesn't drop his head: his loot table has weapons only. Lumpin's head 12201 and Ratraz's head 12200 are both on Rungupp in Toxxulia Forest (33% and 34%), where no text sends the player. (degrades; `loottable_entries:88277/88961`, `loottable_entries:88277/89052`, `lootdrop_entries:19568/12201`, `lootdrop_entries:19568/12200`, `wiki:Guard_Lumpin`) `grobb-a11640`
-- `[Faction]` The wiki gives amiable as the minimum faction; the script has no check. (degrades; [grobb/Hukulk.lua:49](<../../content/quests/grobb/Hukulk.lua#L49>), `wiki:Hukulk's_Love`) `grobb-2d3a74`
-- `[Wiki Discrepancy]` Ratraz drops the bracers at 13%; the wiki says always. He also has no head and no Warclub. (cosmetic; `loottable_entries:4893/19569`, `wiki:Ratraz`) `grobb-b6fe8e`
+- `[Script]` ~~The trail to Lumpin is missing. Hukulk sends the player to Lynuga, but she has no answer about the love bracers, and Guard Lumpin has no dialogue at all.~~ **fixed** (degrades; [innothule/Lynuga.lua:11-17](<../../content/quests/innothule/Lynuga.lua#L11>), [neriaka/Guard_Lumpin.lua:1-9](<../../content/quests/neriaka/Guard_Lumpin.lua#L1>), `wiki:Hukulk's_Love`) `grobb-1bb9ac`
+- `[Items/Obtainability]` ~~Guard Lumpin doesn't drop his head: his loot table has weapons only. Lumpin's head 12201 and Ratraz's head 12200 are both on Rungupp in Toxxulia Forest (33% and 34%), where no text sends the player.~~ **fixed** (degrades; `loottable_entries:88277/88961`, `loottable_entries:88277/89052`, `lootdrop_entries:19568/12201`, `lootdrop_entries:19568/12200`, `wiki:Guard_Lumpin`) `grobb-a11640`
+- `[Faction]` ~~The wiki gives amiable as the minimum faction; the script has no check.~~ **fixed** (degrades; [grobb/Hukulk.lua:49](<../../content/quests/grobb/Hukulk.lua#L49>), `wiki:Hukulk's_Love`) `grobb-2d3a74`
+- `[Wiki Discrepancy]` ~~Ratraz drops the bracers at 13%; the wiki says always. He also has no head and no Warclub.~~ **fixed** (cosmetic; `loottable_entries:4893/19569`, `wiki:Ratraz`) `grobb-b6fe8e`
 - `[Wiki Discrepancy]` The wiki also has some coin as reward, of unknown amount, and a special reply to a wrong hand-in. (cosmetic; [grobb/Hukulk.lua:49-58](<../../content/quests/grobb/Hukulk.lua#L49>), `wiki:Hukulk's_Love`) `grobb-4f719a`
 
 **Steps to full completion**
@@ -454,9 +454,9 @@ The hand-in and the Helm of Hukulk work, but Lumpin's head drops from Rungupp in
 
 ### Innoruuk Recommendation
 
-**Innoruuk Recommendation** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:neriakc, CROSS_ZONE:freporte, CROSS_ZONE:nektulos
+**Innoruuk Recommendation** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:neriakc, CROSS_ZONE:freporte, CROSS_ZONE:nektulos
 
-Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script.
+(Repaired; at the audit BROKEN:) Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. The second giver in East Freeport has no script.
 
 `wiki:Innoruuk_Recommendation`
 
@@ -471,9 +471,9 @@ Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. 
 
 **Missing / broken**
 
-- `[Script]` Perrir Zexus has no hand-in for the note 18148: he returns it, so there is no reply, faction or experience. (blocks; [neriakc/Perrir_Zexus.pl:30-57](<../../content/quests/neriakc/Perrir_Zexus.pl#L30>), [grobb/Savarixsa_Zexus.lua:6](<../../content/quests/grobb/Savarixsa_Zexus.lua#L6>), `items:18148`) `grobb-94a350`
-- `[Script]` Perrir has no hand-in for the Leatherfoot Raider Skullcap, the second half of the quest. (blocks; [neriakc/Perrir_Zexus.pl:30-57](<../../content/quests/neriakc/Perrir_Zexus.pl#L30>), `items:13113`, `wiki:Innoruuk_Recommendation`) `grobb-b53994`
-- `[Script]` Saxarivza Zaxun, the wiki's other giver in East Freeport, has no script. (degrades; `npc_types:10040`, `spawn2:6895`, `wiki:Innoruuk_Recommendation`) `grobb-3c79b4`
+- `[Script]` ~~Perrir Zexus has no hand-in for the note 18148: he returns it, so there is no reply, faction or experience.~~ **fixed** (blocks; [neriakc/Perrir_Zexus.pl:30-57](<../../content/quests/neriakc/Perrir_Zexus.pl#L30>), [grobb/Savarixsa_Zexus.lua:6](<../../content/quests/grobb/Savarixsa_Zexus.lua#L6>), `items:18148`) `grobb-94a350`
+- `[Script]` ~~Perrir has no hand-in for the Leatherfoot Raider Skullcap, the second half of the quest.~~ **fixed** (blocks; [neriakc/Perrir_Zexus.pl:30-57](<../../content/quests/neriakc/Perrir_Zexus.pl#L30>), `items:13113`, `wiki:Innoruuk_Recommendation`) `grobb-b53994`
+- `[Script]` ~~Saxarivza Zaxun, the wiki's other giver in East Freeport, has no script.~~ **fixed** (degrades; `npc_types:10040`, `spawn2:6895`, `wiki:Innoruuk_Recommendation`) `grobb-3c79b4`
 - `[Faction]` The wiki asks for dubious or better. Players below that are attacked by these NPCs, so a check would change little. (cosmetic; [grobb/Savarixsa_Zexus.lua:4](<../../content/quests/grobb/Savarixsa_Zexus.lua#L4>), [server/zone/aggro.cpp:526-534](<../../server/zone/aggro.cpp#L526>)) `grobb-44a6ec`
 
 **Steps to full completion**
@@ -521,9 +521,9 @@ Savarixsa gives the note, but Perrir Zexus hands it back and takes no skullcap. 
 
 ### Majik Power
 
-**Majik Power** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Majik Power** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Works from start to finish, but Kaglari doesn't check for amiable faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but Kaglari doesn't check for amiable faction.
 
 `wiki:Majik_Power`
 
@@ -537,7 +537,7 @@ Works from start to finish, but Kaglari doesn't check for amiable faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable or better (indifferent was refused); the script has no check. (degrades; [grobb/Kaglari.lua:28](<../../content/quests/grobb/Kaglari.lua#L28>), `wiki:Majik_Power`) `grobb-924e0a`
+- `[Faction]` ~~The wiki requires amiable or better (indifferent was refused); the script has no check.~~ **fixed** (degrades; [grobb/Kaglari.lua:28](<../../content/quests/grobb/Kaglari.lua#L28>), `wiki:Majik_Power`) `grobb-924e0a`
 - `[Wiki Discrepancy]` The wiki's hand-in line says two Froglok Tadpole Flesh, but its own dialogue and the script say two snake scales. (cosmetic; [grobb/Kaglari.lua:20](<../../content/quests/grobb/Kaglari.lua#L20>), [grobb/Kaglari.lua:28](<../../content/quests/grobb/Kaglari.lua#L28>), `wiki:Majik_Power`) `grobb-df80b1`
 
 **Steps to full completion**
@@ -551,9 +551,9 @@ Works from start to finish, but Kaglari doesn't check for amiable faction.
 
 ### More Help for Innoruuk
 
-**More Help for Innoruuk** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:commons
+**More Help for Innoruuk** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:commons
 
-Works from start to finish, but Kaglari doesn't check for apprehensive faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but Kaglari doesn't check for apprehensive faction.
 
 `wiki:More_Help_for_Innoruuk`
 
@@ -566,7 +566,7 @@ Works from start to finish, but Kaglari doesn't check for apprehensive faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires apprehensive or better; the script has no check, so a dubious player gets the reward. (degrades; [grobb/Kaglari.lua:36](<../../content/quests/grobb/Kaglari.lua#L36>), `wiki:More_Help_for_Innoruuk`) `grobb-edff66`
+- `[Faction]` ~~The wiki requires apprehensive or better; the script has no check, so a dubious player gets the reward.~~ **fixed** (degrades; [grobb/Kaglari.lua:36](<../../content/quests/grobb/Kaglari.lua#L36>), `wiki:More_Help_for_Innoruuk`) `grobb-edff66`
 
 **Steps to full completion**
 
@@ -596,9 +596,9 @@ Works. It is the same quest as Guild Summons - Da Bashers.
 
 ### Oven Mittens
 
-**Oven Mittens** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Oven Mittens** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them.
+(Repaired; at the audit MISSING:) Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and nothing else gives them.
 
 `wiki:Oven_Mittens`
 
@@ -611,7 +611,7 @@ Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and noth
 
 **Missing / broken**
 
-- `[Script]` No reaction to 'oven mittens' and no hand-in for 3 Froglok Meat and 10 gold. The items and the gold come back. (blocks; [grobb/Carver_Cagrek.lua:9](<../../content/quests/grobb/Carver_Cagrek.lua#L9>), [grobb/Carver_Cagrek.lua:26](<../../content/quests/grobb/Carver_Cagrek.lua#L26>), `items:12211`, `wiki:Oven_Mittens`) `grobb-48ebc9`
+- `[Script]` ~~No reaction to 'oven mittens' and no hand-in for 3 Froglok Meat and 10 gold. The items and the gold come back.~~ **fixed** (blocks; [grobb/Carver_Cagrek.lua:9](<../../content/quests/grobb/Carver_Cagrek.lua#L9>), [grobb/Carver_Cagrek.lua:26](<../../content/quests/grobb/Carver_Cagrek.lua#L26>), `items:12211`, `wiki:Oven_Mittens`) `grobb-48ebc9`
 
 **Steps to full completion**
 
@@ -635,9 +635,9 @@ Carver Cagrek knows nothing about oven mittens: no keyword, no hand-in, and noth
 
 ### Ranjor's Test
 
-**Ranjor's Test** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Ranjor's Test** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back.
+(Repaired; at the audit MISSING:) Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but hands them back.
 
 `wiki:Ranjor's_Test`
 
@@ -651,7 +651,7 @@ Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but ha
 
 **Missing / broken**
 
-- `[Script]` No hand-in for one Froglok Meat and two Froglok Tadpole Flesh. The items come back and there is no axe, faction or experience. (blocks; [grobb/Ranjor.lua:17](<../../content/quests/grobb/Ranjor.lua#L17>), [grobb/Ranjor.lua:30](<../../content/quests/grobb/Ranjor.lua#L30>), [grobb/Ranjor.lua:35](<../../content/quests/grobb/Ranjor.lua#L35>), `wiki:Ranjor's_Test`) `grobb-015cae`
+- `[Script]` ~~No hand-in for one Froglok Meat and two Froglok Tadpole Flesh. The items come back and there is no axe, faction or experience.~~ **fixed** (blocks; [grobb/Ranjor.lua:17](<../../content/quests/grobb/Ranjor.lua#L17>), [grobb/Ranjor.lua:30](<../../content/quests/grobb/Ranjor.lua#L30>), [grobb/Ranjor.lua:35](<../../content/quests/grobb/Ranjor.lua#L35>), `wiki:Ranjor's_Test`) `grobb-015cae`
 - `[Script]` The quest's reply is on another hand-in, two Rusty Axes and 2 gold, that nothing mentions (judged as repo:grobb/Ranjor). (cosmetic; [grobb/Ranjor.lua:30-31](<../../content/quests/grobb/Ranjor.lua#L30>)) `grobb-9fcd10`
 
 **Steps to full completion**
@@ -671,9 +671,9 @@ Only the dialogue exists: Ranjor asks for froglok meat and tadpole flesh, but ha
 
 ### Urako's Big Mistake
 
-**Urako's Big Mistake** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:oggok, CROSS_ZONE:feerrott
+**Urako's Big Mistake** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:oggok, CROSS_ZONE:feerrott
 
-Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist.
+(Repaired; at the audit BROKEN:) Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four skulls and Urako's hand-in don't exist.
 
 `wiki:Urako's_Big_Mistake`
 
@@ -690,11 +690,11 @@ Only Urako's talk and Chef Dooga's apron step work: the four skeletons, the four
 
 **Missing / broken**
 
-- `[Script]` Urako has no trade handler. He can't take the four skulls or give the doll, and his talk spawns no skeleton. (blocks; [grobb/Urako.lua:11](<../../content/quests/grobb/Urako.lua#L11>), [grobb/Urako.lua:16](<../../content/quests/grobb/Urako.lua#L16>), `wiki:Urako's_Big_Mistake`) `grobb-1bedd0`
-- `[Script]` The three Bashers who show the way don't react: Nanrum not to 'wheres the skeleton', Sklama not to 'seen the captain', and Avisk has no EVENT_SAY at all. (blocks; [grobb/Basher_Nanrum.lua:22](<../../content/quests/grobb/Basher_Nanrum.lua#L22>), [innothule/Basher_Sklama.lua:16](<../../content/quests/innothule/Basher_Sklama.lua#L16>), [grobb/Basher_Avisk.pl:1](<../../content/quests/grobb/Basher_Avisk.pl#L1>)) `grobb-77e8a0`
-- `[Script]` Chef Dooga keeps wrong items: EVENT_ITEM has no return_items. (degrades; [oggok/Chef_Dooga.pl:40](<../../content/quests/oggok/Chef_Dooga.pl#L40>)) `grobb-e63f00`
-- `[NPC/Spawn]` The four skeletons that trade the skulls don't exist. The a_skeleton in Grobb (52056) has no script, and two of its three spawns are disabled, one of them in the bar where the wiki puts the Baker. (blocks; `npc_types:52056`, `spawn2_disabled:6012`, `spawn2_disabled:6013`, `items:12213`, `items:12214`, `items:12215`, `items:12216`) `grobb-1228f0`
-- `[Items/Obtainability]` The Baker wants Grobb Oven Mittens 12211, which nothing gives. See the quest Oven Mittens. (blocks; `items:12211`, [grobb/Carver_Cagrek.lua:14](<../../content/quests/grobb/Carver_Cagrek.lua#L14>)) `grobb-92e87d`
+- `[Script]` ~~Urako has no trade handler. He can't take the four skulls or give the doll, and his talk spawns no skeleton.~~ **fixed** (blocks; [grobb/Urako.lua:11](<../../content/quests/grobb/Urako.lua#L11>), [grobb/Urako.lua:16](<../../content/quests/grobb/Urako.lua#L16>), `wiki:Urako's_Big_Mistake`) `grobb-1bedd0`
+- `[Script]` ~~The three Bashers who show the way don't react: Nanrum not to 'wheres the skeleton', Sklama not to 'seen the captain', and Avisk has no EVENT_SAY at all.~~ **fixed** (blocks; [grobb/Basher_Nanrum.lua:22](<../../content/quests/grobb/Basher_Nanrum.lua#L22>), [innothule/Basher_Sklama.lua:16](<../../content/quests/innothule/Basher_Sklama.lua#L16>), [grobb/Basher_Avisk.pl:1](<../../content/quests/grobb/Basher_Avisk.pl#L1>)) `grobb-77e8a0`
+- `[Script]` ~~Chef Dooga keeps wrong items: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [oggok/Chef_Dooga.pl:40](<../../content/quests/oggok/Chef_Dooga.pl#L40>)) `grobb-e63f00`
+- `[NPC/Spawn]` ~~The four skeletons that trade the skulls don't exist. The a_skeleton in Grobb (52056) has no script, and two of its three spawns are disabled, one of them in the bar where the wiki puts the Baker.~~ **fixed** (blocks; `npc_types:52056`, `spawn2_disabled:6012`, `spawn2_disabled:6013`, `items:12213`, `items:12214`, `items:12215`, `items:12216`) `grobb-1228f0`
+- `[Items/Obtainability]` ~~The Baker wants Grobb Oven Mittens 12211, which nothing gives. See the quest Oven Mittens.~~ **fixed** (blocks; `items:12211`, [grobb/Carver_Cagrek.lua:14](<../../content/quests/grobb/Carver_Cagrek.lua#L14>)) `grobb-92e87d`
 - `[Faction]` Trolls start at -1000 with Clurg's faction, so Clurg and Chef Dooga refuse a new troll shaman until he has earned 900. Ogres are fine. Whether this value is right for 2001 could not be established. (cosmetic; `faction_list_mod:3061`, `npc_faction:141`, [server/zone/client_packet.cpp:14759](<../../server/zone/client_packet.cpp#L14759>)) `grobb-247042`
 - `[Wiki Discrepancy]` The wiki apron costs 3 Pickled Froglok and 10 gold. Dooga asks for no gold. (cosmetic; [oggok/Chef_Dooga.pl:30](<../../content/quests/oggok/Chef_Dooga.pl#L30>), `wiki:Urako's_Big_Mistake`) `grobb-410830`
 
@@ -965,9 +965,9 @@ Later era: four Halfling Foot Bones for a Fine Antique Poniard. It works. Remove
 
 ### Exterminator Filrog (grobb)
 
-**Exterminator Filrog (grobb)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Exterminator Filrog (grobb)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items.
+(Repaired; at the audit PARTIAL:) Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items.
 
 `repo:grobb/Exterminator_Filrog`
 
@@ -980,7 +980,7 @@ Four Spiderling Eyes give coins and faction, but Filrog keeps wrong items.
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four eyes are lost too. (degrades; [grobb/Exterminator_Filrog.pl:7](<../../content/quests/grobb/Exterminator_Filrog.pl#L7>), [grobb/Exterminator_Filrog.pl:14](<../../content/quests/grobb/Exterminator_Filrog.pl#L14>)) `grobb-aa546c`
+- `[Script]` ~~Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four eyes are lost too.~~ **fixed** (degrades; [grobb/Exterminator_Filrog.pl:7](<../../content/quests/grobb/Exterminator_Filrog.pl#L7>), [grobb/Exterminator_Filrog.pl:14](<../../content/quests/grobb/Exterminator_Filrog.pl#L14>)) `grobb-aa546c`
 - `[Wiki Discrepancy]` The wiki knows the NPC but no quest of his. (cosmetic; `wiki:Exterminator_Filrog`) `grobb-d8fb8c`
 
 **Steps to full completion**
@@ -1173,9 +1173,9 @@ Later era: Spiritcharmer newbie armor and staff for troll shamans. Both work in 
 
 ### Ranjor (grobb)
 
-**Ranjor (grobb)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Ranjor (grobb)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client.
+(Repaired; at the audit PARTIAL:) An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon works, but one of the five rewards can't be seen by the client.
 
 `repo:grobb/Ranjor`
 
@@ -1189,7 +1189,7 @@ An undocumented trade of two Rusty Axes and 2 gold for a random bronze weapon wo
 **Missing / broken**
 
 - `[Script]` Nothing in Ranjor's text mentions the axes or the gold, and the script's own comment says the text is unknown. (cosmetic; [grobb/Ranjor.lua:17](<../../content/quests/grobb/Ranjor.lua#L17>), [grobb/Ranjor.lua:30](<../../content/quests/grobb/Ranjor.lua#L30>)) `grobb-06e4f3`
-- `[Server C++ / Client]` One reward in five is item 94201, above the client's limit of 65535, so the player pays and sees nothing. It is also an NPC weapon: no drop, no playable race. The normal Bronze Warhammer 6022 is already in the list. (degrades; [grobb/Ranjor.lua:33](<../../content/quests/grobb/Ranjor.lua#L33>), `items:94201`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `grobb-0d78ec`
+- `[Server C++ / Client]` ~~One reward in five is item 94201, above the client's limit of 65535, so the player pays and sees nothing. It is also an NPC weapon: no drop, no playable race. The normal Bronze Warhammer 6022 is already in the list.~~ **fixed** (degrades; [grobb/Ranjor.lua:33](<../../content/quests/grobb/Ranjor.lua#L33>), `items:94201`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `grobb-0d78ec`
 
 **Steps to full completion**
 

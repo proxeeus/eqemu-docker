@@ -269,5 +269,5 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
 | The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
-| Urako's Big Mistake | [grobb](grobb.md) | BROKEN |
+| Urako's Big Mistake | [grobb](grobb.md) | COMPLETE |
 | Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |
