@@ -584,7 +584,7 @@ Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and 
 
 **Missing / broken**
 
-- `[Script]` The file Forager_Grik.lua doesn't match the NPC's name Forager_Grikk, so he keeps the vial. Ochre Liquid and the note 18884 can't be obtained. (blocks; [innothule/Forager_Grik.lua:10](<../../content/quests/innothule/Forager_Grik.lua#L10>), `npc_types:46011`) `oggok-4fe494`
+- `[Script]` ~~The file Forager_Grik.lua doesn't match the NPC's name Forager_Grikk, so he keeps the vial. Ochre Liquid and the note 18884 can't be obtained.~~ **fixed** (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`) `oggok-4fe494`
 - `[Script]` For the Zimbittle note Marda speaks the text of the other note and sends the player to North Ro. She never asks for the pouch. (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `items:18884`, `wiki:Marda's_Secret_Mission`) `oggok-7d2980`
 - `[Script]` The other half of the quest can't happen: the prisoner never gives the Tattered Cloth Note 18885, the only place that tells the password 'Mukk', and Marda doesn't take it. (degrades; [grobb/a_prisoner.lua:20](<../../content/quests/grobb/a_prisoner.lua#L20>), `items:18885`, [nro/Dorn_B-Dynn.pl:37](<../../content/quests/nro/Dorn_B-Dynn.pl#L37>)) `oggok-33d0d2`
 - `[Script]` After taking the note she also says 'I can't use this right now': the else belongs to the second if only. (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-8ddff7`
@@ -1042,7 +1042,7 @@ The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Ma
 
 **Missing / broken**
 
-- `[Script]` The note 18884 can't be obtained: the script of the step before it has a misspelt file name and never loads. (blocks; [innothule/Forager_Grik.lua:10](<../../content/quests/innothule/Forager_Grik.lua#L10>), `npc_types:46011`, [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>)) `oggok-43a0a8`
+- `[Script]` The note 18884 can't be obtained: the script of the step before it has a misspelt file name and never loads. (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`, [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>)) `oggok-43a0a8`
 - `[Script]` For the Zimbittle note Marda speaks the lines for the other note and sends the player to North Ro. She never asks for Zimbittle's Pouch, the item she takes next. (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `books:458`, `items:18885`, `wiki:Marda's_Secret_Mission`) `oggok-33ee40`
 - `[Script]` After the note is accepted she also says 'I can't use this right now', because the else belongs to the second if only. (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-dafb17`
 - `[Wiki Discrepancy]` The wiki gives a low level spell here and no jar (it lists Drowsy, Endure Disease, Spirit of Bear, Summon Drink). The Empty Jar has no use in any script. (cosmetic; [oggok/Marda.pl:30](<../../content/quests/oggok/Marda.pl#L30>), [oggok/Marda.pl:34](<../../content/quests/oggok/Marda.pl#L34>), `items:1892`, `wiki:Marda's_Secret_Mission`) `oggok-8bb02e`
