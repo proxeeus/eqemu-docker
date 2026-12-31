@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 2 | 1 | 1 | 0 | 1 | 0 |
+| 5 | 4 | 0 | 0 | 0 | 1 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Illegible Scrolls | PARTIAL | HIGH | Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything. |
+| Illegible Scrolls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything. |
 | Left Goblin Ears | COMPLETE | HIGH | Captain Bosec takes one to four ears at once and pays coin, experience and the five factions for each. |
-| The Bloody Shank | BROKEN | HIGH | The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head. |
+| The Bloody Shank | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head. |
 | Thex Dagger Quest | WIKI_ONLY_UNVERIFIED | HIGH | Not implemented. The wiki says this quest was removed in October 1999, before this server's 2001 era; the later Princess Lenya quest uses the same NPCs. |
 | Lislia Goldtune (highkeep) | COMPLETE | HIGH | The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos and from Freeport and pays for it. |
 
@@ -22,9 +22,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Illegible Scrolls
 
-**Illegible Scrolls** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:commons, CROSS_ZONE:ecommons, CROSS_ZONE:freporte
+**Illegible Scrolls** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:commons, CROSS_ZONE:ecommons, CROSS_ZONE:freporte
 
-Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything.
+(Repaired; at the audit PARTIAL:) Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spell, but the Lozani in East Freeport makes the same offer and keeps everything.
 
 `wiki:Illegible_Scrolls`
 
@@ -39,8 +39,8 @@ Lozani in High Keep takes the scroll with 4 gold or two cantrips and gives a spe
 
 **Missing / broken**
 
-- `[Script]` The Lozani in East Freeport asks for the scroll with four gold or for two cantrips, but his script has no hand-in event. He keeps the items and the gold and gives nothing. (degrades; [freporte/Lozani.lua:7](<../../content/quests/freporte/Lozani.lua#L7>), [freporte/Lozani.lua:9](<../../content/quests/freporte/Lozani.lua#L9>), `npc_types:10156`, `wiki:Illegible_Scrolls`) `highkeep-e63a84`
-- `[Faction]` The wiki requires Amiable or better. The script has no faction check, so any player he doesn't attack gets the reward. (degrades; [highkeep/Lozani.lua:13](<../../content/quests/highkeep/Lozani.lua#L13>), `wiki:Illegible_Scrolls`) `highkeep-c147c3`
+- `[Script]` ~~The Lozani in East Freeport asks for the scroll with four gold or for two cantrips, but his script has no hand-in event. He keeps the items and the gold and gives nothing.~~ **fixed** (degrades; [freporte/Lozani.lua:7](<../../content/quests/freporte/Lozani.lua#L7>), [freporte/Lozani.lua:9](<../../content/quests/freporte/Lozani.lua#L9>), `npc_types:10156`, `wiki:Illegible_Scrolls`) `highkeep-e63a84`
+- `[Faction]` ~~The wiki requires Amiable or better. The script has no faction check, so any player he doesn't attack gets the reward.~~ **fixed** (degrades; [highkeep/Lozani.lua:13](<../../content/quests/highkeep/Lozani.lua#L13>), `wiki:Illegible_Scrolls`) `highkeep-c147c3`
 - `[Wiki Discrepancy]` None of the wiki's example spells (Bone Walk 15351, Cure Blindness 15212, Spirit Sight 15079, Tainted Breath 15277) is in the list. The six rewards are the same as General Jyleel's, and one of them is a Rotted Illegible Scroll, which the wiki only lists for Rathmana Allin. (cosmetic; [highkeep/Lozani.lua:25](<../../content/quests/highkeep/Lozani.lua#L25>), [felwithea/General_Jyleel.lua:20](<../../content/quests/felwithea/General_Jyleel.lua#L20>), `wiki:Illegible_Scrolls`, `wiki:Rotted_Illegible_Scroll`) `highkeep-f185cb`
 - `[Wiki Discrepancy]` His lines at the hand-in differ from the wiki, and an incomplete hand-in gets no reminder about the four gold or the second cantrip. The faction changes are not on the wiki page. (cosmetic; [highkeep/Lozani.lua:18](<../../content/quests/highkeep/Lozani.lua#L18>), [highkeep/Lozani.lua:27](<../../content/quests/highkeep/Lozani.lua#L27>), `wiki:Illegible_Scrolls`) `highkeep-8b05fe`
 
@@ -101,9 +101,9 @@ Captain Bosec takes one to four ears at once and pays coin, experience and the f
 
 ### The Bloody Shank
 
-**The Bloody Shank** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:misty
+**The Bloody Shank** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head.
+(Repaired; at the audit BROKEN:) The captain gives the shank and would pay for the head, but Bronin doesn't react to the shank and never drops his head.
 
 `wiki:The_Bloody_Shank`
 
@@ -119,10 +119,10 @@ The captain gives the shank and would pay for the head, but Bronin doesn't react
 
 **Missing / broken**
 
-- `[Script]` Bronin's script only takes the Froglok Leg. He hands the Bloody Shank back, doesn't attack and gets no head. (blocks; [misty/Bronin_Higginsbot.pl:30](<../../content/quests/misty/Bronin_Higginsbot.pl#L30>), [misty/Bronin_Higginsbot.pl:48](<../../content/quests/misty/Bronin_Higginsbot.pl#L48>), `wiki:The_Bloody_Shank`) `highkeep-5c7486`
+- `[Script]` ~~Bronin's script only takes the Froglok Leg. He hands the Bloody Shank back, doesn't attack and gets no head.~~ **fixed** (blocks; [misty/Bronin_Higginsbot.pl:30](<../../content/quests/misty/Bronin_Higginsbot.pl#L30>), [misty/Bronin_Higginsbot.pl:48](<../../content/quests/misty/Bronin_Higginsbot.pl#L48>), `wiki:The_Bloody_Shank`) `highkeep-5c7486`
 - `[Script]` The captain's text offers [bounty hunter I requested], but only 'bounty hunter you requested' gets an answer. That is the wording on the wiki. (cosmetic; [highkeep/Captain_Boshinko.lua:5](<../../content/quests/highkeep/Captain_Boshinko.lua#L5>), [highkeep/Captain_Boshinko.lua:6](<../../content/quests/highkeep/Captain_Boshinko.lua#L6>)) `highkeep-9837c1`
 - `[Script]` Shayde Higginsbot in Rivervale has no hand-in event and keeps the shank if a player tries him. The captain gives a new one. (cosmetic; [rivervale/Shayde_Higginsbot.lua:1](<../../content/quests/rivervale/Shayde_Higginsbot.lua#L1>), `npc_types:19048`, `wiki:The_Bloody_Shank`) `highkeep-ac1c35`
-- `[Items/Obtainability]` Bronin's Head (13111) can't be obtained: no NPC drops it and no script gives it, so the captain's reward is out of reach. (blocks; `items:13111`, `npc_types:33079`, [highkeep/Captain_Boshinko.lua:27](<../../content/quests/highkeep/Captain_Boshinko.lua#L27>)) `highkeep-839b47`
+- `[Items/Obtainability]` ~~Bronin's Head (13111) can't be obtained: no NPC drops it and no script gives it, so the captain's reward is out of reach.~~ **fixed** (blocks; `items:13111`, `npc_types:33079`, [highkeep/Captain_Boshinko.lua:27](<../../content/quests/highkeep/Captain_Boshinko.lua#L27>)) `highkeep-839b47`
 - `[Wiki Discrepancy]` The captain pays 4 platinum and always an item (Bearskin Gloves or Scouts Blade) with other words; the wiki has about 20 copper and sometimes the blade. The wiki also mentions a bodyguard who sometimes appears and a second place for Bronin in Rivervale; neither exists here. (cosmetic; [highkeep/Captain_Boshinko.lua:28](<../../content/quests/highkeep/Captain_Boshinko.lua#L28>), [highkeep/Captain_Boshinko.lua:37](<../../content/quests/highkeep/Captain_Boshinko.lua#L37>), `wiki:The_Bloody_Shank`, `wiki:Bronin_Higginsbot`) `highkeep-9acdc5`
 
 **Steps to full completion**
@@ -186,7 +186,7 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 
 ## Other defects in this zone
 
-- `[Script]` Xentil_Herkanon.lua has a syntax error ('self::Say' on lines 14 and 32), so none of it runs. He says nothing, keeps items that are handed to him, never leaves after 30 minutes, and never sends his bodyguards Lartin and Grex away. He is the target of wiki:Scout_Blade. Write e.self:Say and put the combat line inside if(e.joined). (degrades; [highkeep/Xentil_Herkanon.lua:14](<../../content/quests/highkeep/Xentil_Herkanon.lua#L14>), [highkeep/Xentil_Herkanon.lua:32](<../../content/quests/highkeep/Xentil_Herkanon.lua#L32>), [highkeep/Lartin.lua:12](<../../content/quests/highkeep/Lartin.lua#L12>)) `highkeep-24f6f1`
+- `[Script]` Xentil_Herkanon.lua has a syntax error ('self::Say' on lines 14 and 32), so none of it runs. He says nothing, keeps items that are handed to him, never leaves after 30 minutes, and never sends his bodyguards Lartin and Grex away. He is the target of wiki:Scout_Blade. Write e.self:Say and put the combat line inside if(e.joined). (degrades; [highkeep/Xentil_Herkanon.lua:14](<../../content/quests/highkeep/Xentil_Herkanon.lua#L14>), [highkeep/Xentil_Herkanon.lua:32](<../../content/quests/highkeep/Xentil_Herkanon.lua#L32>), [highkeep/Lartin.lua:12](<../../content/quests/highkeep/Lartin.lua#L12>)) `highkeep-24f6f1` **fixed**
 - `[Script]` Lady_McCabe.lua has a syntax error (a missing ')' at the end of line 3), so she has no dialogue at all, including her answer about the battle staff. (cosmetic; [highkeep/Lady_McCabe.lua:3](<../../content/quests/highkeep/Lady_McCabe.lua#L3>), `npc_types:6067`) `highkeep-15fcb9`
 - `[Script]` The guards and both captains shout a battle line when a fight ends too, sometimes with an empty name, because event_combat doesn't test e.joined. (cosmetic; [highkeep/Captain_Bosec.lua:42](<../../content/quests/highkeep/Captain_Bosec.lua#L42>), [highkeep/Guard_Anleal.lua:12](<../../content/quests/highkeep/Guard_Anleal.lua#L12>), [server/zone/mob_ai.cpp:2102](<../../server/zone/mob_ai.cpp#L2102>)) `highkeep-9e022f`
 
