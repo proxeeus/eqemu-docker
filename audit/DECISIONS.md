@@ -133,7 +133,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [x] [misty](reports/misty.md): Should the giant yellowjackets drop the Giant Wasp Wing in place of the wiki's 'a giant wasp', which doesn't exist here? *Done 2026-12-31: yes, at about 10% as in P2002.*
 - [x] [najena](reports/najena.md): The neriak audit wants to turn npc 41104 (vengeful_spirit) into the Leatherfoot spy, but The Visiting Priestess needs that NPC: make the spy a new NPC, or copy 41104 first. *Done 2026-12-31: the spirit is the new NPC 41106, as in P2002; 41104 is free for the spy.*
 - [ ] [nektulos](reports/nektulos.md): Lovar N`Mare sends anyone to Hate or Sky for a soulstone, but his script is in nektulos while he stands in neriakb: delete it (the wiki says only the wizard spells lead there) or move it to neriakb?
-- [ ] [neriaka](reports/neriaka.md): Keep the Grobb trolls Bregna and Filrog in Neriak, or delete their spawns? The wiki lists them only in Grobb, and no era evidence was found.
+- [ ] [neriaka](reports/neriaka.md): Keep the Grobb troll Filrog in Neriak, or delete his spawn? The wiki lists him only in Grobb, and no era evidence was found. *Bregna: out of era for Neriak, his spawn and script were removed on 2026-12-20.*
 - [x] [neriakb](reports/neriakb.md): Choose the coin Ambassador K`Ryn gives for the letter; the wiki only says 'some change'. *Done 2026-12-31: 4 silver.*
 - [ ] [neriakc](reports/neriakc.md): Honeybugger Assassin: the start dialogue, reward items and faction changes are not recorded in the wiki, scripts or database, so someone must find an old source or choose them.
 - [ ] [neriakc](reports/neriakc.md): Divine Duty: the wiki doesn't name the heal or the minimum faction; the fix uses Healing (spell 12) and indifferent or better.
@@ -144,7 +144,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [northkarana](reports/northkarana.md): Mrysila needs a faction that no source names: is Guards of Qeynos, inferred from the faction modifiers, acceptable?
 - [ ] [nro](reports/nro.md): The Broodling: the wiki only has one player's account without NPC names, but an unused tome with matching text (item 18042) exists; decide whether to build the event.
 - [ ] [overthere](reports/overthere.md): Trooper Scale breastplate: Commander Streaven does not exist in the database, so someone must choose his stats and a spawn spot on the Firiona Vie bridge (the wiki gives no coordinates).
-- [ ] [paineel](reports/paineel.md): The wiki gives no drop rate for the Eye of Urd (10523) or spawn chance for Kirran Mirrah: choose values for both (the fixes propose 10% and 50/150).
+- [ ] [paineel](reports/paineel.md): The wiki gives no spawn chance for Kirran Mirrah: choose one (the fix proposes 50/150). *Eye of Urd: done 2026-12-31, 20% as on the wiki's NPC page and in P2002.*
 - [ ] [paineel](reports/paineel.md): The height of the Green river sludge ground spawn in the Feerrott river (x 705, y 135) must be read in game before that fix is used.
 - [ ] [qeynos](reports/qeynos.md): Bandit Spectacles: the wiki gives no drop rate for the Spectacle, so the 20% in the fix is a choice to confirm.
 - [ ] [qeynos](reports/qeynos.md): Blurred Map: the wiki lists both the Cast-Iron Long Sword and the Cast-Iron Mace without saying whether the player gets both or one; the proposed fix gives both.

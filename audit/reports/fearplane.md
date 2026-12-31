@@ -98,6 +98,6 @@ Last step of the monk quest for the Whistling Fists, which needs the post-Veliou
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |
+| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | Wizard Epic Quest | [soltemple](soltemple.md) | PARTIAL |

@@ -25,9 +25,9 @@ No quest starts in this zone.
 | Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Harvester Quest | [soltemple](soltemple.md) | BROKEN |
-| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |
+| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |
