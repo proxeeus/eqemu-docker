@@ -202,7 +202,7 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | Scout Blade | [gfaydark](gfaydark.md) | PARTIAL |
-| Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
+| Testament of Vanear Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Lottery Ticket | [freporte](freporte.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |

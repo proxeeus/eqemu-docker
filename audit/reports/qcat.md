@@ -927,12 +927,12 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 | Indaria's Doll | [qeynos](qeynos.md) | PARTIAL |
 | Merona's Brother | [qrg](qrg.md) | PARTIAL |
 | Order of Thunder (from Drosco) | [qeynos](qeynos.md) | MISSING |
-| Plaguebringer Proof | [qeynos2](qeynos2.md) | MISSING |
-| Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
+| Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
+| Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
-| The Package | [qeynos2](qeynos2.md) | BROKEN |
+| The Package | [qeynos2](qeynos2.md) | COMPLETE |
 | The Rat King | [qeynos](qeynos.md) | PARTIAL |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
 | Varsoon the Undying Quest | [qeytoqrg](qeytoqrg.md) | WIKI_ONLY_UNVERIFIED |

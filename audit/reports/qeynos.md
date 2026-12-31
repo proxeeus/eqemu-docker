@@ -2846,23 +2846,23 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Fabian's Strings | [freporte](freporte.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
-| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
+| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Nesiff's Statue | [qrg](qrg.md) | COMPLETE |
-| Package from Lomarc | [qeynos2](qeynos2.md) | BROKEN |
+| Package from Lomarc | [qeynos2](qeynos2.md) | COMPLETE |
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
-| Plaguebringer Proof | [qeynos2](qeynos2.md) | MISSING |
+| Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
-| Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
+| Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
-| Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
+| Testament of Vanear Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
-| The Crate (evil) | [qeynos2](qeynos2.md) | PARTIAL |
-| The Crate (good) | [qeynos2](qeynos2.md) | PARTIAL |
+| The Crate (evil) | [qeynos2](qeynos2.md) | COMPLETE |
+| The Crate (good) | [qeynos2](qeynos2.md) | COMPLETE |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |
 | Tribunal Initiate | [halas](halas.md) | COMPLETE |
 | Trumpy's Head | [qcat](qcat.md) | PARTIAL |

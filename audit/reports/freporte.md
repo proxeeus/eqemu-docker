@@ -1487,7 +1487,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Death of Lyda Nasin | [neriakc](neriakc.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
-| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
+| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Hopeless Love, Part 2 | [freportw](freportw.md) | COMPLETE |
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |

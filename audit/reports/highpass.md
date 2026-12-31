@@ -151,10 +151,10 @@ Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.
 | Messages For Neriak | [neriakc](neriakc.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
-| Rogue Errands | [qeynos2](qeynos2.md) | PARTIAL |
+| Rogue Errands | [qeynos2](qeynos2.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
-| Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
+| Testament of Vanear Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Waylaid Courier | [paineel](paineel.md) | COMPLETE |

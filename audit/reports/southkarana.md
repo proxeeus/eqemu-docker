@@ -307,7 +307,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 
 ## Other defects in this zone
 
-- `[Script]` Theodore's script is named #Theodore_Exanthem.lua, but the interrogator spawns npc 14146, called Theodore_Exanthem, so it never loads. Rename the file. Part of wiki:Qeynos_Badge_Quests, judged in qeynos2.2. (blocks; [southkarana/#Theodore_Exanthem.lua:1](<../../content/quests/southkarana/%23Theodore_Exanthem.lua#L1>), [southkarana/an_interrogator.lua:53](<../../content/quests/southkarana/an_interrogator.lua#L53>), `npc_types:14146`) `southkarana-100eb5`
+- `[Script]` Theodore's script is named #Theodore_Exanthem.lua, but the interrogator spawns npc 14146, called Theodore_Exanthem, so it never loads. Rename the file. Part of wiki:Qeynos_Badge_Quests, judged in qeynos2.2. (blocks; `content/quests/southkarana/#Theodore_Exanthem.lua:1`, [southkarana/an_interrogator.lua:53](<../../content/quests/southkarana/an_interrogator.lua#L53>), `npc_types:14146`) `southkarana-100eb5`
 - `[Grid]` The interrogator starts grid 110, which doesn't exist in this zone, so his escort for the same quest never moves. (blocks; [southkarana/an_interrogator.lua:44](<../../content/quests/southkarana/an_interrogator.lua#L44>), `grid:14/110 absent`) `southkarana-4eee63`
 - `[Script]` High_Shaman_Grisok.pl never loads, because the NPC is called #High_Shaman_Grisok (14011). His fight and death lines are missing. Rename the file. (cosmetic; [southkarana/High_Shaman_Grisok.pl:1](<../../content/quests/southkarana/High_Shaman_Grisok.pl#L1>), `npc_types:14011`) `southkarana-4cba29`
 
@@ -323,13 +323,13 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Cromil's Remains | [kaladimb](kaladimb.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
+| Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Health Potion | [kerraridge](kerraridge.md) | COMPLETE |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
-| Monk Headband Quests | [qeynos2](qeynos2.md) | PARTIAL |
-| Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
+| Monk Headband Quests | [qeynos2](qeynos2.md) | COMPLETE |
+| Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Tesch Val Scrolls | [qeynos](qeynos.md) | PARTIAL |
 | The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
