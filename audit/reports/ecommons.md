@@ -198,7 +198,7 @@ Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client ha
 | Orc Pawn Picks | [neriakb](neriakb.md) | PARTIAL |
 | Orc Picks | [commons](commons.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | The Painting | [qeynos](qeynos.md) | BROKEN |
 | Toxdil's Poison | [freportw](freportw.md) | COMPLETE |

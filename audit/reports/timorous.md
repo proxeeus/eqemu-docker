@@ -132,7 +132,7 @@ A step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Cleric Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Cleric Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Monk Shackle Quests | [cabeast](cabeast.md) | COMPLETE |

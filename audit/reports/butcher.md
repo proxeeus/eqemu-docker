@@ -264,7 +264,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
 | Gretta's Baking Supplies Quest | [kaladima](kaladima.md) | MISSING |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | PARTIAL |
-| Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Miners Pick | [kaladimb](kaladimb.md) | BROKEN |
 | Ogre Heads | [kaladima](kaladima.md) | COMPLETE |
 | Orc Runner (Felwithe) | [felwithea](felwithea.md) | PARTIAL |

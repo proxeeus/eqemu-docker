@@ -71,7 +71,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
-| Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |

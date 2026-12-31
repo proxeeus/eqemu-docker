@@ -1494,7 +1494,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Lenka's Pouch | [freportw](freportw.md) | BROKEN |
 | Lydl Mastat | [freportw](freportw.md) | BROKEN |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
 | Shark Hunting | [freportn](freportn.md) | BROKEN |

@@ -8,18 +8,18 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 10 | 3 | 3 | 0 | 0 | 0 | 4 |
+| 10 | 6 | 0 | 0 | 0 | 0 | 4 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Cleric Epic Quest | PARTIAL | HIGH | Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is switched off by the first pearl, so the next cleric waits for a zone restart. |
-| Magician Epic Quest | PARTIAL | HIGH | The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, who makes the Broom and the Shovel, keeps any wrong hand-in. |
+| Cleric Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is switched off by the first pearl, so the next cleric waits for a zone restart. |
+| Magician Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, who makes the Broom and the Shovel, keeps any wrong hand-in. |
 | Totemic Armor Quests | COMPLETE | HIGH | All eight pieces can be made; every component has a working source and wrong items come back. |
 | Egonis (lakerathe) | REPO_ONLY_EXTRA | HIGH | Pre-quest of the Necromancer Epic 1.5, after this client; it can't start because Egonis isn't in the database. |
 | Guja Master Therik (lakerathe) | REPO_ONLY_EXTRA | HIGH | Froglok warrior quest of a later era that can't be finished; Therik himself stands in the lake with a race this client doesn't know. |
 | Kazen Fecae (lakerathe) | COMPLETE | HIGH | Steps of wiki:Necromancer_Epic_Quest: the head and the reagent box hand-ins work; two further hand-ins belong to the Epic 1.5 and can't be reached. |
 | Kimm McShannel (lakerathe) | REPO_ONLY_EXTRA | HIGH | Step of the Shaman Epic 1.5, after this client; it can't run because Kimm McShannel isn't in the database. |
-| Turgan (lakerathe) | PARTIAL | HIGH | The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest Quests) works, but Turgan keeps wrong items. |
+| Turgan (lakerathe) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest Quests) works, but Turgan keeps wrong items. |
 | a fallen student (lakerathe) | REPO_ONLY_EXTRA | HIGH | Later era: steps of the monk epic 1.5/2.0. It can't run, since neither the NPC nor its items exist in the game world. Remove it. |
 | a gnoll embalmerORG (lakerathe) | COMPLETE | HIGH | The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) works as a normal drop. This script is an unused leftover that can be deleted. |
 
@@ -27,9 +27,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Cleric Epic Quest
 
-**Cleric Epic Quest** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:timorous, CROSS_ZONE:soltemple, CROSS_ZONE:soldunga, CROSS_ZONE:burningwood, CROSS_ZONE:chardok, CROSS_ZONE:soldungb
+**Cleric Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:timorous, CROSS_ZONE:soltemple, CROSS_ZONE:soldunga, CROSS_ZONE:burningwood, CROSS_ZONE:chardok, CROSS_ZONE:soldungb
 
-Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is switched off by the first pearl, so the next cleric waits for a zone restart.
+(Repaired; at the audit PARTIAL:) Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is switched off by the first pearl, so the next cleric waits for a zone restart.
 
 `wiki:Cleric_Epic_Quest`
 
@@ -47,7 +47,7 @@ Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is sw
 
 - `[Script]` Natasha in Lake Rathetear has no despawn timer. She stays until she gets the Damaged Goblin Crown; the wiki has her leave after 5 minutes. (cosmetic; [lakerathe/51138.pl:3](<../../content/quests/lakerathe/51138.pl#L3>), `wiki:Natasha_Whitewater`) `lakerathe-b6b0e4`
 - `[Script]` Two Natasha_Whitewater.pl files never run, because the scripts named by npc id come first. (cosmetic; [lakerathe/Natasha_Whitewater.pl:1](<../../content/quests/lakerathe/Natasha_Whitewater.pl#L1>), [timorous/Natasha_Whitewater.pl:1](<../../content/quests/timorous/Natasha_Whitewater.pl#L1>)) `lakerathe-473934`
-- `[NPC/Spawn]` After taking the pearl Zordak leaves with quest::depop(), which turns off the timer of spawn2 223888. He comes back only after the zone has shut down, not after his 24 hours. (degrades; [soldungb/Zordak_Ragefire.pl:16](<../../content/quests/soldungb/Zordak_Ragefire.pl#L16>), `spawn2:223888`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `lakerathe-ec1f75`
+- `[NPC/Spawn]` ~~After taking the pearl Zordak leaves with quest::depop(), which turns off the timer of spawn2 223888. He comes back only after the zone has shut down, not after his 24 hours.~~ **fixed** (degrades; [soldungb/Zordak_Ragefire.pl:16](<../../content/quests/soldungb/Zordak_Ragefire.pl#L16>), `spawn2:223888`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `lakerathe-ec1f75`
 - `[Wiki Discrepancy]` Shmendrik spawns the spirit only through Natasha, so the wiki's other order (kill him before giving the crown) yields no spirit here. (cosmetic; [lakerathe/Shmendrik_Lavawalker.pl:6](<../../content/quests/lakerathe/Shmendrik_Lavawalker.pl#L6>), [lakerathe/51138.pl:33](<../../content/quests/lakerathe/51138.pl#L33>), `wiki:Cleric_Epic_Quest`) `lakerathe-1e5934`
 - `[Wiki Discrepancy]` Naxot Deepwater is up all day; the wiki has her only from 6 PM to 6 AM. Shmendrik respawns in 10 minutes instead of 3 hours. (cosmetic; `spawn2:15854`, `spawn2:11616`, `wiki:Cleric_Epic_Quest`) `lakerathe-026a26`
 
@@ -76,9 +76,9 @@ Every step to the Water Sprinkler works, but Zordak Ragefire's spawn point is sw
 
 ### Magician Epic Quest
 
-**Magician Epic Quest** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:commons, CROSS_ZONE:butcher, CROSS_ZONE:najena, CROSS_ZONE:skyfire, CROSS_ZONE:firiona, CROSS_ZONE:cauldron, CROSS_ZONE:airplane, CROSS_ZONE:soltemple, CROSS_ZONE:kithicor, CROSS_ZONE:unrest, CROSS_ZONE:gukbottom, CROSS_ZONE:mistmoore, CROSS_ZONE:soldunga, CROSS_ZONE:kaesora, CROSS_ZONE:lfaydark, CROSS_ZONE:citymist, CROSS_ZONE:burningwood, CROSS_ZONE:kedge, CROSS_ZONE:hateplane, CROSS_ZONE:overthere, CROSS_ZONE:eastkarana, CROSS_ZONE:hole, CROSS_ZONE:southkarana
+**Magician Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:commons, CROSS_ZONE:butcher, CROSS_ZONE:najena, CROSS_ZONE:skyfire, CROSS_ZONE:firiona, CROSS_ZONE:cauldron, CROSS_ZONE:airplane, CROSS_ZONE:soltemple, CROSS_ZONE:kithicor, CROSS_ZONE:unrest, CROSS_ZONE:gukbottom, CROSS_ZONE:mistmoore, CROSS_ZONE:soldunga, CROSS_ZONE:kaesora, CROSS_ZONE:lfaydark, CROSS_ZONE:citymist, CROSS_ZONE:burningwood, CROSS_ZONE:kedge, CROSS_ZONE:hateplane, CROSS_ZONE:overthere, CROSS_ZONE:eastkarana, CROSS_ZONE:hole, CROSS_ZONE:southkarana
 
-The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, who makes the Broom and the Shovel, keeps any wrong hand-in.
+(Repaired; at the audit PARTIAL:) The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, who makes the Broom and the Shovel, keeps any wrong hand-in.
 
 `wiki:Magician_Epic_Quest`
 
@@ -95,7 +95,7 @@ The whole chain works up to Spell: Summon Orb and the Orb of Mastery, but Vira, 
 
 **Missing / broken**
 
-- `[Script]` Vira has EVENT_ITEM but never calls return_items, so a wrong or incomplete hand-in for the Broom or the Shovel is lost, gems included. (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>)) `lakerathe-8f7ed9`
+- `[Script]` ~~Vira has EVENT_ITEM but never calls return_items, so a wrong or incomplete hand-in for the Broom or the Shovel is lost, gems included.~~ **fixed** (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>)) `lakerathe-8f7ed9`
 - `[Script]` Walnan says 'are you not forgetting something' three times and Jahsohn 'Have you forgotten something' twice on a correct hand-in. The wiki has no such lines and nothing is missing. (cosmetic; [butcher/Walnan.lua:19](<../../content/quests/butcher/Walnan.lua#L19>), [commons/Jahsohn_Aksot.pl:32](<../../content/quests/commons/Jahsohn_Aksot.pl#L32>)) `lakerathe-119623`
 - `[Script]` 'See the master' uses spawn2, so each repeat adds another Master of Elements for three minutes. (cosmetic; [airplane/Kihun_Solstin.lua:8](<../../content/quests/airplane/Kihun_Solstin.lua#L8>), [airplane/Kihun_Solstin.lua:19](<../../content/quests/airplane/Kihun_Solstin.lua#L19>)) `lakerathe-f47fa2`
 - `[Wiki Discrepancy]` The epic page asks for good Temple of Solusek Ro faction at Vira. Her script has no check and she has no primary faction. The Broom and Shovel pages name no requirement either. (cosmetic; [soltemple/Vira.pl:41](<../../content/quests/soltemple/Vira.pl#L41>), `npc_faction:12084`, `wiki:Magician_Epic_Quest`, `wiki:Shovel_Of_Ponz_Quest`) `lakerathe-f50314`
@@ -221,9 +221,9 @@ Step of the Shaman Epic 1.5, after this client; it can't run because Kimm McShan
 
 ### Turgan (lakerathe)
 
-**Turgan (lakerathe)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:kithicor, CROSS_ZONE:soltemple
+**Turgan (lakerathe)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kithicor, CROSS_ZONE:soltemple
 
-The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest Quests) works, but Turgan keeps wrong items.
+(Repaired; at the audit PARTIAL:) The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest Quests) works, but Turgan keeps wrong items.
 
 `repo:lakerathe/Turgan`
 
@@ -238,7 +238,7 @@ The Icon of the Reliant step of Boots of the Reliant (wiki: Armor of the Priest 
 
 **Missing / broken**
 
-- `[Script]` Turgan says he has no need for a wrong item, but keeps it: EVENT_ITEM never returns items. (degrades; [lakerathe/Turgan.pl:18](<../../content/quests/lakerathe/Turgan.pl#L18>), [lakerathe/Turgan.pl:13](<../../content/quests/lakerathe/Turgan.pl#L13>)) `lakerathe-b72fcb`
+- `[Script]` ~~Turgan says he has no need for a wrong item, but keeps it: EVENT_ITEM never returns items.~~ **fixed** (degrades; [lakerathe/Turgan.pl:18](<../../content/quests/lakerathe/Turgan.pl#L18>), [lakerathe/Turgan.pl:13](<../../content/quests/lakerathe/Turgan.pl#L13>)) `lakerathe-b72fcb`
 
 **Steps to full completion**
 
@@ -302,9 +302,9 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 
 ## Other defects in this zone
 
-- `[NPC/Spawn]` An Ancient Megalodon (level 70, 487415 HP, hits up to 2180, kill on sight) is always up in the lake and returns after 20 minutes. Its only quest drop is the Lustrous Seaweed of the Shaman Epic 1.5, so it belongs to a later era and kills players of this one. Remove spawn2 223345. (degrades; `spawn2:223345`, `npc_types:51152`, `items:52926`, [lakerathe/Kimm_McShannel.pl:41](<../../content/quests/lakerathe/Kimm_McShannel.pl#L41>)) `lakerathe-8d180a`
-- `[Script]` A royal fish turns into npc 51176, which doesn't exist, and no NPC is called Princess Lenya Thex. That step of wiki:Princess_Lenya_(Quest) can't be done. (blocks; [lakerathe/a_royal_fish.pl:10](<../../content/quests/lakerathe/a_royal_fish.pl#L10>), `npc_types:51176 absent`, [lakerathe/Princess_Lenya_Thex.pl:1](<../../content/quests/lakerathe/Princess_Lenya_Thex.pl#L1>)) `lakerathe-c0ace8`
-- `[Script]` Deep (monk epic) calls quest::return_items, which doesn't exist, so wrong items given to her are lost. It must be plugin::return_items. (degrades; [lakerathe/Deep.pl:18](<../../content/quests/lakerathe/Deep.pl#L18>)) `lakerathe-ca5f65`
+- `[NPC/Spawn]` An Ancient Megalodon (level 70, 487415 HP, hits up to 2180, kill on sight) is always up in the lake and returns after 20 minutes. Its only quest drop is the Lustrous Seaweed of the Shaman Epic 1.5, so it belongs to a later era and kills players of this one. Remove spawn2 223345. (degrades; `spawn2:223345`, `npc_types:51152`, `items:52926`, [lakerathe/Kimm_McShannel.pl:41](<../../content/quests/lakerathe/Kimm_McShannel.pl#L41>)) `lakerathe-8d180a` **fixed**
+- `[Script]` A royal fish turns into npc 51176, which doesn't exist, and no NPC is called Princess Lenya Thex. That step of wiki:Princess_Lenya_(Quest) can't be done. (blocks; [lakerathe/a_royal_fish.pl:10](<../../content/quests/lakerathe/a_royal_fish.pl#L10>), `npc_types:51176 absent`, [lakerathe/Princess_Lenya_Thex.pl:1](<../../content/quests/lakerathe/Princess_Lenya_Thex.pl#L1>)) `lakerathe-c0ace8` **fixed**
+- `[Script]` Deep (monk epic) calls quest::return_items, which doesn't exist, so wrong items given to her are lost. It must be plugin::return_items. (degrades; [lakerathe/Deep.pl:18](<../../content/quests/lakerathe/Deep.pl#L18>)) `lakerathe-ca5f65` **fixed**
 
 ## Quests from other zones that pass through
 
@@ -315,7 +315,7 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
 | Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
