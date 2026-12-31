@@ -3,7 +3,9 @@
 Double-click `Open dashboard.command` in this folder. It opens the dashboard in your browser with tick boxes: open a quest, tick
 what you fixed, or use **Mark quest as repaired**. Everything is saved at once. Leave the Terminal window open meanwhile.
 **Copy prompt**, on every quest and zone with something left to fix, copies a ready prompt for Claude: the findings, the files, the
-proposed fixes and the open questions. Paste it into a Claude Code session in this folder.
+proposed fixes and the open questions. Paste it into a Claude Code session in this folder. A zone's **Copy prompt** covers only the
+defects. **Cosmetic prompt**, next to it, covers the zone's cosmetic findings, for when the defects are done. Later-era quests are only
+named in it, as they wait for the decision in `DECISIONS.md`.
 (On systems other than macOS, start it with `python3 tools/quest_audit/serve.py`.)
 
 To only read, open [dashboard.html](dashboard.html) itself or [INDEX.md](INDEX.md).

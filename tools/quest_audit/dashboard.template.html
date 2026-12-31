@@ -122,14 +122,14 @@ function zonesView(){
   const t = S.text.toLowerCase(), filtered = S.status||S.cat||S.sev||S.state;
   let rows = D.zones.map(z=>{
     const qs = quests().filter(q=>q.z===z.z), all = Q.filter(q=>q.z===z.z);
-    return {z:z.z,name:z.name,era:z.era||"",total:z.total,c:count(filtered?qs:all),n:all.length,hits:qs.length,state:z.done===z.parts?"done":z.done?"in progress":"pending",
+    return {z:z.z,name:z.name,era:z.era||"",total:z.total,c:count(filtered?qs:all),n:all.length,hits:qs.length,small:zoneSmall(z.z),state:z.done===z.parts?"done":z.done?"in progress":"pending",
       open:openIssues(z.issues)+all.reduce((a,q)=>a+openIssues(q.issues),0)};
   }).filter(r=>(!S.zone||r.z===S.zone)&&(!S.era||r.era===S.era)&&(!t||r.z.includes(t)||r.name.toLowerCase().includes(t)||r.hits)&&(!filtered||r.hits));
   const key = {z:r=>r.name,era:r=>String(D.eras.indexOf(r.era)+10)+r.name,total:r=>r.total,open:r=>r.open,state:r=>r.state}[S.sort];
   rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*S.dir});
   const h = (k,l,n)=>`<th ${n?'class="n"':""} data-sort="${k}" tabindex="0" aria-sort="${S.sort===k?(S.dir>0?"ascending":"descending"):"none"}">${l}${S.sort===k?(S.dir>0?" ↑":" ↓"):""}</th>`;
   return rows.length?`<div class="scroll"><table><thead><tr>${h("z","Zone")}${h("era","Era")}<th>Result</th>${h("total","Quests",1)}${h("open","Open defects",1)}${h("state","Audit")}<th>Report</th><th>Prompt</th></tr></thead><tbody>${rows.map(r=>
-    `<tr class="go" data-zone="${r.z}"><td><button class="link">${esc(r.name)}</button> <span class="meta" style="color:var(--ink2)">${r.z}</span></td><td>${r.era}</td><td>${r.total?bar(r.c,filtered?r.hits:r.total):'<span style="color:var(--ink2)">no quests start here</span>'}</td><td class="n">${r.total}</td><td class="n">${r.open}</td><td>${r.state}</td><td>${r.state==="pending"?"":`<a href="reports/${r.z}.md">report</a>`}</td><td>${zoneTodo(r.z)?`<button class="copy" data-copy="zone" aria-label="Copy prompt for ${esc(r.name)}">Copy prompt</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No zone matches these filters.</p>`;
+    `<tr class="go" data-zone="${r.z}"><td><button class="link">${esc(r.name)}</button> <span class="meta" style="color:var(--ink2)">${r.z}</span></td><td>${r.era}</td><td>${r.total?bar(r.c,filtered?r.hits:r.total):'<span style="color:var(--ink2)">no quests start here</span>'}</td><td class="n">${r.total}</td><td class="n">${r.open}</td><td>${r.state}</td><td>${r.state==="pending"?"":`<a href="reports/${r.z}.md">report</a>`}</td><td>${zoneTodo(r.z)?`<button class="copy" data-copy="zone" aria-label="Copy prompt for ${esc(r.name)}">Copy prompt</button>`:""} ${r.small?`<button class="copy" data-copy="small" title="The cosmetic findings, for when the defects are done. Later-era quests are left out." aria-label="Copy cosmetic prompt for ${esc(r.name)}">Cosmetic prompt (${r.small})</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No zone matches these filters.</p>`;
 }
 const cites = c => (c||[]).map(x=>`<code>${esc(x)}</code>`).join(" ");
 const when = i => { const m = i.fixed||i.kept; return m ? ` <span class="when">${i.fixed?"fixed":"kept as it is"} ${esc(m.date)}${m.note?": "+esc(m.note):""}</span>` : ""; };
@@ -169,11 +169,30 @@ function zonePrompt(name){
   const z = D.zones.find(z=>z.z===name), qs = Q.filter(q=>q.z===name&&seriousOf(q).length), own = z.issues.filter(i=>isOpen(i)&&i.severity!=="cosmetic");
   const list = qs => qs.map(q=>`${q.title} (${q.id}), ${ST[q.status][2].toLowerCase()}\n${seriousOf(q).map(line).join("\n")}${q.ask.length?`\n- OPEN QUESTION: ${q.ask.join(" ")}`:""}`).join("\n\n");
   const ready = qs.filter(q=>!q.ask.length), ask = qs.filter(q=>q.ask.length);
-  return [`Fix the open findings of the zone ${name} (${z.name}). They come from the quest audit in this repository (eqemu-docker). The proposed fixes, with code and SQL, are under each quest's "Steps to full completion" in audit/reports/${name}.md: read them there. Cosmetic findings are left out here.`,
+  return [`Fix the open findings of the zone ${name} (${z.name}). They come from the quest audit in this repository (eqemu-docker). The proposed fixes, with code and SQL, are under each quest's "Steps to full completion" in audit/reports/${name}.md: read them there. Cosmetic findings are left out here: they have a prompt of their own.`,
     ready.length&&`READY TO FIX (${ready.length} quests)\n\n${list(ready)}`,
     ask.length&&`WITH AN OPEN QUESTION (${ask.length} quests): don't change these yet, ask me about them in one list at the end\n\n${list(ask)}`,
     own.length&&`ZONE DEFECTS OUTSIDE THE QUESTS\n${own.map(line).join("\n")}`,
     `Some fixes of different quests touch the same script, NPC or loot table. Compare them before you apply them.`, RULES].filter(Boolean).join("\n\n");
+}
+// Later-era quests wait for one decision about the whole server (audit/DECISIONS.md), so their cosmetic findings aren't work for a zone.
+const isLater = q => (q.tags||[]).includes("ERA_MISMATCH"), smallOf = is => is.filter(i=>isOpen(i)&&i.severity==="cosmetic");
+const zoneSmall = name => Q.filter(q=>q.z===name&&!isLater(q)).flatMap(q=>smallOf(q.issues)).concat(smallOf(D.zones.find(z=>z.z===name).issues)).length;
+const SMALL_RULES = `How to handle cosmetic findings:
+- None of them stops a quest, and many are only differences from the wiki. Decide for each one: fix it, or keep it as it is.
+- Fix what a player notices and what has a clear answer: wrong or missing text, a keyword without a reply, a wrong name, a small wrong amount, a dead file.
+- Propose to keep it where the 2001 client or the database is right and the wiki isn't, where the source is unknown, or where a fix risks more than it gains. Don't invent text, steps or values.
+- Don't change server or client code for these. List the findings that would need it.
+- Do the clear fixes first. Then give me one short list of what you would keep, with a reason for each, and mark those as kept only after I agree.`;
+function zoneSmallPrompt(name){
+  const z = D.zones.find(z=>z.z===name), all = Q.filter(q=>q.z===name&&smallOf(q.issues).length), qs = all.filter(q=>!isLater(q)), later = all.filter(isLater), own = smallOf(z.issues);
+  const defects = openIssues(z.issues)+Q.filter(q=>q.z===name).reduce((a,q)=>a+openIssues(q.issues),0);
+  return [`Clean up the cosmetic findings of the zone ${name} (${z.name}). They come from the quest audit in this repository (eqemu-docker). Where the audit proposes a fix, it is under the quest's "Steps to full completion" in audit/reports/${name}.md: read it there.`,
+    defects&&`The zone also has ${defects} open defect${defects>1?"s":""} that ${defects>1?"are":"is"} not cosmetic. Leave ${defects>1?"those":"that one"} alone here: the zone's other prompt covers ${defects>1?"them":"it"}.`,
+    qs.length&&`COSMETIC FINDINGS (${qs.length} quest${qs.length>1?"s":""})\n\n${qs.map(q=>`${q.title} (${q.id}), ${ST[q.status][2].toLowerCase()}\n${smallOf(q.issues).map(line).join("\n")}${q.ask.length?`\n- OPEN QUESTION, unless it is settled by now: ${q.ask.join(" ")}`:""}`).join("\n\n")}`,
+    own.length&&`COSMETIC FINDINGS OUTSIDE THE QUESTS\n${own.map(line).join("\n")}`,
+    later.length&&`LATER-ERA QUESTS (${later.length}): don't change these and don't ask me about them. They wait for one decision about the whole server.\n${later.map(q=>`- ${q.title} (${q.id})`).join("\n")}`,
+    `Some findings of different quests touch the same script or NPC. Compare them before you change anything.`, SMALL_RULES, RULES].filter(Boolean).join("\n\n");
 }
 const zoneTodo = name => Q.some(q=>q.z===name&&seriousOf(q).length)||D.zones.find(z=>z.z===name).issues.some(i=>isOpen(i)&&i.severity!=="cosmetic");
 async function copy(text, what){
@@ -233,6 +252,7 @@ $("#out").addEventListener("click",e=>{
   const cp=e.target.closest("[data-copy]");
   if(cp){
     if(cp.dataset.copy==="zone"){const n=cp.closest("[data-zone]").dataset.zone;copy(zonePrompt(n),D.zones.find(z=>z.z===n).name)}
+    else if(cp.dataset.copy==="small"){const n=cp.closest("[data-zone]").dataset.zone;copy(zoneSmallPrompt(n),D.zones.find(z=>z.z===n).name+" (cosmetic)")}
     else{const d=cp.closest("details.q"),q=Q.find(q=>q.id===d.dataset.k&&q.z===d.dataset.z);copy(questPrompt(q),q.title)}
     return;
   }

@@ -208,7 +208,7 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 **Missing / broken**
 
 - `[Items/Obtainability]` ~~The Tattered Flier isn't on Groflah. Neither version has a loot table. The no-drop flier only comes from Guard Alayle in the Knights of Truth's Soulfire errand, which needs amiable faction with the side this quest works against, and nothing in this quest points there. So the quest can be finished, but not in the way Netuk asks.~~ **fixed** (degrades; `npc_types:10204`, `npc_types:8001`, `items:18818`, [freportw/Guard_Alayle.lua:12](<../../content/quests/freportw/Guard_Alayle.lua#L12>), [freportn/Kalatrina_Plossen.lua:10](<../../content/quests/freportn/Kalatrina_Plossen.lua#L10>)) `freporte-8cfced`
-- `[Wiki Discrepancy]` Netuk says Groflah visits a bar in the early evening; the wiki text names his shop. The reward also has 12 silver more than the wiki. (cosmetic; [freporte/Netuk_Phenzon.lua:5](<../../content/quests/freporte/Netuk_Phenzon.lua#L5>), [freporte/Netuk_Phenzon.lua:20](<../../content/quests/freporte/Netuk_Phenzon.lua#L20>), `wiki:Groflah_Steadirt's_Death`) `freporte-9c0181`
+- `[Wiki Discrepancy]` Netuk says Groflah visits a bar in the early evening; the wiki text names his shop. The reward also has 12 silver more than the wiki. **kept as it is**: Netuk's text names the bar on purpose: only the Groflah in the bar drops the Tattered Flier here, the shop version has no loot. The 12 extra silver stays too. (cosmetic; [freporte/Netuk_Phenzon.lua:5](<../../content/quests/freporte/Netuk_Phenzon.lua#L5>), [freporte/Netuk_Phenzon.lua:20](<../../content/quests/freporte/Netuk_Phenzon.lua#L20>), `wiki:Groflah_Steadirt's_Death`) `freporte-9c0181`
 
 **Steps to full completion**
 
