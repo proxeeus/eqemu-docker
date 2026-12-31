@@ -1872,7 +1872,7 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | Bard Reports | [qeynos](qeynos.md) | COMPLETE |
 | Blessed Oil | [qey2hh1](qey2hh1.md) | BROKEN |
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
-| Bug Collection | [misty](misty.md) | BROKEN |
+| Bug Collection | [misty](misty.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |

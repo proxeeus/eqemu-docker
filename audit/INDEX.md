@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 503, PARTIAL 340, BROKEN 144, MISSING 41, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 508, PARTIAL 337, BROKEN 142, MISSING 41, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -55,7 +55,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [lavastorm](manifests/lavastorm.json) | The Lavastorm Mountains | Classic | 0 | 0 | 2 | 0 | 7 | 34 | done | [report](reports/lavastorm.md): 2 audited, REPO_ONLY_EXTRA 2 |
 | [lfaydark](manifests/lfaydark.json) | The Lesser Faydark | Classic | 0 | 3 | 0 | 0 | 21 | 33 | done | [report](reports/lfaydark.md): 3 audited, MISSING 3 |
 | [mistmoore](manifests/mistmoore.json) | The Castle of Mistmoore | Classic | 2 | 1 | 2 | 0 | 13 | 55 | done | [report](reports/mistmoore.md): 5 audited, COMPLETE 2, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
-| [misty](manifests/misty.json) | Misty Thicket | Classic | 3 | 2 | 4 | 0 | 16 | 37 | done | [report](reports/misty.md): 9 audited, PARTIAL 3, BROKEN 2, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 2 |
+| [misty](manifests/misty.json) | Misty Thicket | Classic | 3 | 2 | 4 | 0 | 16 | 37 | done | [report](reports/misty.md): 9 audited, COMPLETE 5, WIKI_ONLY_UNVERIFIED 2, REPO_ONLY_EXTRA 2 |
 | [najena](manifests/najena.json) | Najena | Classic | 1 | 0 | 0 | 1 | 8 | 15 | done | [report](reports/najena.md): 1 audited, BROKEN 1 |
 | [neriaka](manifests/neriaka.json) | Neriak - Foreign Quarter | Classic | 3 | 1 | 3 | 0 | 8 | 31 | done | [report](reports/neriaka.md): 7 audited, PARTIAL 1, BROKEN 3, MISSING 1, REPO_ONLY_EXTRA 2 |
 | [neriakb](manifests/neriakb.json) | Neriak - Commons | Classic | 10 | 1 | 6 | 3 | 6 | 36 | done | [report](reports/neriakb.md): 17 audited, COMPLETE 5, PARTIAL 1, BROKEN 3, MISSING 2, REPO_ONLY_EXTRA 6 |

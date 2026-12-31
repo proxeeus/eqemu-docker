@@ -879,7 +879,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Bandit Sashes | [qeynos](qeynos.md) | PARTIAL |
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Brother Trintle (Quest) | [qeynos2](qeynos2.md) | COMPLETE |
-| Bug Collection | [misty](misty.md) | BROKEN |
+| Bug Collection | [misty](misty.md) | COMPLETE |
 | Corrupt Guards | [northkarana](northkarana.md) | PARTIAL |
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | PARTIAL |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
