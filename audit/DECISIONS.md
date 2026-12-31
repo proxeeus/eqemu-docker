@@ -111,7 +111,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [growthplane](reports/growthplane.md): Helm of the Tracker: the Frostgiant Overseer's original death line naming Kallis is unknown, so someone must accept the made-up wording in the fix or supply the real text.
 - [x] [halas](reports/halas.md): The custom Frenegan/Dentarg murder story at Cappi McTarnigal has no ending after [own]: its author must say who made the mask, or drop the quest. *Kept 2026-12-31: the user's own custom quest, still being written.*
 - [x] [halas](reports/halas.md): The refusal lines for the missing faction gates of The Seax, Ice Goblin Necklaces and Karana Clovers are unknown; the fixes refuse without a line. *Done 2026-12-31: they use the refusal lines of their guilds.*
-- [ ] [hateplane](reports/hateplane.md): Lord of Ire has no spawn point: confirm he should be added, and check the spot's height in the zone.
+- [x] [hateplane](reports/hateplane.md): Lord of Ire has no spawn point: confirm he should be added, and check the spot's height in the zone. *Done 2026-12-31: he stands at (-560, 502, 103.69), because the wiki's point is inside the outer wall.*
 - [ ] [iceclad](reports/iceclad.md): Should Translocator Kurione be spawned so Joshel's bandana can be handed in, or should his script and the bandana be removed because the boats run?
 - [ ] [kael](reports/kael.md): Coldain Military Wristguard: choose the point south of the mine entrance that Korf flees to; no source gives coordinates.
 - [ ] [kael](reports/kael.md): Reinforcements for The Tunarean Regiment: decide whether to build the optional village attack; its NPCs don't exist and their stats and path aren't in any source.
