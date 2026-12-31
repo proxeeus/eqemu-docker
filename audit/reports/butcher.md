@@ -265,16 +265,16 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Gretta's Baking Supplies Quest | [kaladima](kaladima.md) | MISSING |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | PARTIAL |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
-| Miners Pick | [kaladimb](kaladimb.md) | BROKEN |
+| Miners Pick | [kaladimb](kaladimb.md) | COMPLETE |
 | Ogre Heads | [kaladima](kaladima.md) | COMPLETE |
 | Orc Runner (Felwithe) | [felwithea](felwithea.md) | PARTIAL |
 | Orc Runner (Kelethin) | [gfaydark](gfaydark.md) | PARTIAL |
-| Parrying Pick Quest | [kaladimb](kaladimb.md) | BROKEN |
-| Runnyeye Warbeads (Kaladim Rogue) | [kaladimb](kaladimb.md) | PARTIAL |
+| Parrying Pick Quest | [kaladimb](kaladimb.md) | COMPLETE |
+| Runnyeye Warbeads (Kaladim Rogue) | [kaladimb](kaladimb.md) | COMPLETE |
 | Runnyeye Warbeads (Kaladim Warrior) | [kaladima](kaladima.md) | COMPLETE |
 | Scarab Armor Quests | [kaladima](kaladima.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
-| Skunk Hunting | [kaladimb](kaladimb.md) | PARTIAL |
+| Skunk Hunting | [kaladimb](kaladimb.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |

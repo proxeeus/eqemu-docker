@@ -321,7 +321,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Broken Lute | [qeynos](qeynos.md) | PARTIAL |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
-| Cromil's Remains | [kaladimb](kaladimb.md) | PARTIAL |
+| Cromil's Remains | [kaladimb](kaladimb.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
 | Health Potion | [kerraridge](kerraridge.md) | COMPLETE |

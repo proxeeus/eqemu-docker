@@ -220,8 +220,8 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Pixie Dust (Kelethin Rogue) | [gfaydark](gfaydark.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |
-| Soil of Underfoot | [kaladimb](kaladimb.md) | PARTIAL |
-| Soil of Underfoot Quest | [kaladimb](kaladimb.md) | PARTIAL |
+| Soil of Underfoot | [kaladimb](kaladimb.md) | COMPLETE |
+| Soil of Underfoot Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Solusek's Flower | [mistmoore](mistmoore.md) | COMPLETE |
 | Sylvani Leaf Quest | [kerraridge](kerraridge.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |

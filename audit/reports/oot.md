@@ -385,7 +385,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Knight Card Quest | [kaladima](kaladima.md) | COMPLETE |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
-| Miners Pick | [kaladimb](kaladimb.md) | BROKEN |
+| Miners Pick | [kaladimb](kaladimb.md) | COMPLETE |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | COMPLETE |
@@ -397,5 +397,5 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | Toko's Head | [akanon](akanon.md) | COMPLETE |
 | Tonics for Groflah | [freporte](freporte.md) | COMPLETE |
-| Tumpy Tonics | [kaladimb](kaladimb.md) | PARTIAL |
+| Tumpy Tonics | [kaladimb](kaladimb.md) | COMPLETE |
 | Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

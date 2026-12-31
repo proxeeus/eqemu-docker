@@ -8,33 +8,33 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 26 | 5 | 10 | 4 | 0 | 0 | 7 |
+| 26 | 19 | 0 | 0 | 0 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Aviak Chicks | COMPLETE | HIGH | Works: four Aviak Chick Talons give a random piece of small patchwork armor at amiable faction. |
 | Aviak Talons | COMPLETE | HIGH | Works: four Aviak Talons give 2 platinum, 5 gold, 4 silver, faction and experience. |
 | Bone Chips (Kaladim) | COMPLETE | HIGH | Works: four Bone Chips give coin, a random item, faction and experience. |
-| Cromil's Remains | PARTIAL | HIGH | The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead. |
+| Cromil's Remains | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead. |
 | Guild Summons - Church of Underfoot | COMPLETE | HIGH | Works: the starting letter gives the tunic, experience and all three faction changes. |
-| Guild Summons - Miners Guild 628 | PARTIAL | HIGH | The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there. |
-| Guild Summons - Paladins of the Underfoot | PARTIAL | HIGH | The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time. |
+| Guild Summons - Miners Guild 628 | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there. |
+| Guild Summons - Paladins of the Underfoot | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time. |
 | Healing Quest | COMPLETE | HIGH | Works: Nultal heals for 3 gold, though with a weaker spell than on the wiki. |
-| Miner's Cap | BROKEN | HIGH | Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player. |
-| Miners Pick | BROKEN | HIGH | Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back. |
-| Parrying Pick Quest | BROKEN | HIGH | Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back. |
-| Rat Patrol | PARTIAL | HIGH | Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's. |
-| Runnyeye Warbeads (Kaladim Rogue) | PARTIAL | HIGH | The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent. |
-| Skunk Hunting | PARTIAL | HIGH | Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked. |
-| Soil of Underfoot | PARTIAL | HIGH | Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing. |
-| Soil of Underfoot Quest | PARTIAL | HIGH | Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing. |
-| The Gnome Take | BROKEN | HIGH | Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628. |
-| Tumpy Tonics | PARTIAL | HIGH | Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in. |
+| Miner's Cap | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player. |
+| Miners Pick | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back. |
+| Parrying Pick Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back. |
+| Rat Patrol | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's. |
+| Runnyeye Warbeads (Kaladim Rogue) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent. |
+| Skunk Hunting | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked. |
+| Soil of Underfoot | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing. |
+| Soil of Underfoot Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing. |
+| The Gnome Take | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628. |
+| Tumpy Tonics | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in. |
 | Brenthalion Aleslammer (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: Underfoot Defenders newbie armor and claymore for dwarven paladins. All of it works. Remove it: he also takes Datur Nightseer's place half the time. |
 | Crovsar Dirkbringer (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: Apprentice Miners newbie armor and a pick for dwarven rogues. All of it works. Remove it. |
 | Diggins (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: a step of the Rogue Epic 1.5. It can't be finished, since the Satchel of Smithed Relics has no source. Remove it. |
 | Dravel Axethrasher (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: the Berserker guild summons. The hand-in works, but Berserker is not a class of this client. Remove it. |
-| Exterminator Vin (kaladimb) | PARTIAL | HIGH | Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time. |
+| Exterminator Vin (kaladimb) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time. |
 | Goriba Thurgorson (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: Berserker newbie armor and the Stonewrath Axe. The armor can be made and the axe hand-in works, but no class of this client can use them. Remove it. |
 | Haldorak Foamymugs (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: Brells Blessed newbie armor and the Blessed Brellium Warhammer for dwarf clerics. All of it works. Remove it if later newbie armor isn't wanted. |
 | Harnoff Splitrock (kaladimb) | REPO_ONLY_EXTRA | HIGH | Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments work, but the wiki marks the bricks "not classic". Remove it if that isn't wanted. |
@@ -105,9 +105,9 @@ Works: four Bone Chips give coin, a random item, faction and experience.
 
 ### Cromil's Remains
 
-**Cromil's Remains** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:butcher
+**Cromil's Remains** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:butcher
 
-The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead.
+(Repaired; at the audit PARTIAL:) The hand-in works, but Cromil's own skeleton in South Karana never drops his bones. They come from ordinary dwarf skeletons instead.
 
 `wiki:Cromil's_Remains`
 
@@ -122,7 +122,7 @@ The hand-in works, but Cromil's own skeleton in South Karana never drops his bon
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The putrid skeleton that is Cromil (14087) has the loot table of the common putrid skeletons, without Dwarf Bones. The wiki says he always drops them. A player who follows Gunlok's text to the Karanas only has the 2% chance from his placeholders; the bones are easy to get in Butcherblock, which nobody mentions. (degrades; `npc_types:14087`, `loottable_entries:5636/22544`, `loottable_entries:4980/19920`, `lootdrop_entries:19920/13332`, `lootdrop_entries:19924/13332`, `wiki:A_putrid_skeleton_(Cromil)`) `kaladimb-dbeccc`
+- `[Items/Obtainability]` ~~The putrid skeleton that is Cromil (14087) has the loot table of the common putrid skeletons, without Dwarf Bones. The wiki says he always drops them. A player who follows Gunlok's text to the Karanas only has the 2% chance from his placeholders; the bones are easy to get in Butcherblock, which nobody mentions.~~ **fixed** (degrades; `npc_types:14087`, `loottable_entries:5636/22544`, `loottable_entries:4980/19920`, `lootdrop_entries:19920/13332`, `lootdrop_entries:19924/13332`, `wiki:A_putrid_skeleton_(Cromil)`) `kaladimb-dbeccc`
 - `[Wiki Discrepancy]` The reward here is Flash of Light. The wiki gives Hammer of Wrath in one place and Spook the Dead in another, so it may have been a random spell. (cosmetic; [kaladimb/Gunlok_Jure.pl:37](<../../content/quests/kaladimb/Gunlok_Jure.pl#L37>), `wiki:Cromil's_Remains`) `kaladimb-ee809a`
 
 **Steps to full completion**
@@ -161,9 +161,9 @@ Works: the starting letter gives the tunic, experience and all three faction cha
 
 ### Guild Summons - Miners Guild 628
 
-**Guild Summons - Miners Guild 628** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Miners Guild 628** | **COMPLETE** | **HIGH** | Classic
 
-The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there.
+(Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but one faction change goes to the wrong faction and Mater is sometimes not there.
 
 `wiki:Guild_Summons_-_Miners_Guild_628`
 
@@ -177,8 +177,8 @@ The starting note gives the tunic and experience, but one faction change goes to
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Mater has no spawn point of his own. He shares one with Jeet (50%) and one with Exterminator Vin and Myre (34%), so about one time in three the rogue guildmaster is missing. When Jeet holds the first and nobody kills the NPC at the second, that lasts until the zone restarts. (degrades; `spawnentry:66027/67019`, `spawnentry:66035/67019`, `wiki:Mater`) `kaladimb-f8dab0`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008. (degrades; [kaladimb/Mater.pl:82](<../../content/quests/kaladimb/Mater.pl#L82>), `faction_list:5008`, `wiki:Guild_Summons_-_Miners_Guild_628`) `kaladimb-880cd2`
+- `[NPC/Spawn]` ~~Mater has no spawn point of his own. He shares one with Jeet (50%) and one with Exterminator Vin and Myre (34%), so about one time in three the rogue guildmaster is missing. When Jeet holds the first and nobody kills the NPC at the second, that lasts until the zone restarts.~~ **fixed** (degrades; `spawnentry:66027/67019`, `spawnentry:66035/67019`, `wiki:Mater`) `kaladimb-f8dab0`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.~~ **fixed** (degrades; [kaladimb/Mater.pl:82](<../../content/quests/kaladimb/Mater.pl#L82>), `faction_list:5008`, `wiki:Guild_Summons_-_Miners_Guild_628`) `kaladimb-880cd2`
 - `[Faction]` Mater has no primary faction, so his tests for amiable (lines 24, 35 and 58) never pass. The note is not affected, but his Mining Pick 628 job can't be started or handed in: see Miners Pick, which is BROKEN for this. (cosmetic; `npc_faction:16820`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), [kaladimb/Mater.pl:24](<../../content/quests/kaladimb/Mater.pl#L24>), [kaladimb/Mater.pl:35](<../../content/quests/kaladimb/Mater.pl#L35>), [kaladimb/Mater.pl:58](<../../content/quests/kaladimb/Mater.pl#L58>), `wiki:Miners_Pick`) `kaladimb-c0a371`
 - `[Wiki Discrepancy]` The reply also sends the player to Crovsar Dirkbringer for later-era newbie armor, which is not in the wiki's text. (cosmetic; [kaladimb/Mater.pl:75](<../../content/quests/kaladimb/Mater.pl#L75>), `wiki:Guild_Summons_-_Miners_Guild_628`) `kaladimb-84303f`
 
@@ -205,9 +205,9 @@ The starting note gives the tunic and experience, but one faction change goes to
 
 ### Guild Summons - Paladins of the Underfoot
 
-**Guild Summons - Paladins of the Underfoot** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Paladins of the Underfoot** | **COMPLETE** | **HIGH** | Classic
 
-The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time.
+(Repaired; at the audit PARTIAL:) The note gives the tunic and faction, but a later-era NPC takes Datur's only spawn point half the time.
 
 `wiki:Guild_Summons_-_Paladins_of_the_Underfoot`
 
@@ -220,8 +220,8 @@ The note gives the tunic and faction, but a later-era NPC takes Datur's only spa
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Datur shares his only spawn point 50/50 with Brenthalion Aleslammer, who never leaves. When Brenthalion wins the roll, a new paladin can't hand in the note until somebody kills the level 61 Brenthalion or the zone restarts. (degrades; `spawnentry:66025/67029`, `spawnentry:66025/67004`, `spawn2:15652`) `kaladimb-2410c8`
-- `[Wiki Discrepancy]` The wiki also lists experience; the script gives none. (cosmetic; [kaladimb/Datur_Nightseer.pl:20](<../../content/quests/kaladimb/Datur_Nightseer.pl#L20>), `wiki:Guild_Summons_-_Paladins_of_the_Underfoot`) `kaladimb-3df01d`
+- `[NPC/Spawn]` ~~Datur shares his only spawn point 50/50 with Brenthalion Aleslammer, who never leaves. When Brenthalion wins the roll, a new paladin can't hand in the note until somebody kills the level 61 Brenthalion or the zone restarts.~~ **fixed** (degrades; `spawnentry:66025/67029`, `spawnentry:66025/67004`, `spawn2:15652`) `kaladimb-2410c8`
+- `[Wiki Discrepancy]` ~~The wiki also lists experience; the script gives none.~~ **fixed** (cosmetic; [kaladimb/Datur_Nightseer.pl:20](<../../content/quests/kaladimb/Datur_Nightseer.pl#L20>), `wiki:Guild_Summons_-_Paladins_of_the_Underfoot`) `kaladimb-3df01d`
 
 **Steps to full completion**
 
@@ -267,9 +267,9 @@ Works: Nultal heals for 3 gold, though with a weaker spell than on the wiki.
 
 ### Miner's Cap
 
-**Miner's Cap** | **BROKEN** | **HIGH** | Classic
+**Miner's Cap** | **COMPLETE** | **HIGH** | Classic
 
-Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player.
+(Repaired; at the audit BROKEN:) Jeet always hands the scrap metal back: his faction set has no primary faction, so his amiable check fails for every player.
 
 `wiki:Miner's_Cap`
 
@@ -283,9 +283,9 @@ Jeet always hands the scrap metal back: his faction set has no primary faction, 
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Jeet shares his only spawn point with Mater. Mater is a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts. On the wiki they stand side by side. (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`, `wiki:Jeet`, `wiki:Mater`) `kaladimb-b7c015`
-- `[Faction]` Jeet has no primary faction, so $faction is always 5 and no player can be amiable. The scrap metal comes back, and he never explains the [cleaner]. (blocks; `npc_faction:2339`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), [kaladimb/Jeet.pl:79](<../../content/quests/kaladimb/Jeet.pl#L79>), [kaladimb/Jeet.pl:56](<../../content/quests/kaladimb/Jeet.pl#L56>)) `kaladimb-a6c3cb`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008. (degrades; [kaladimb/Jeet.pl:85](<../../content/quests/kaladimb/Jeet.pl#L85>), `faction_list:5008`, `wiki:Miner's_Cap`) `kaladimb-17b1fc`
+- `[NPC/Spawn]` ~~Jeet shares his only spawn point with Mater. Mater is a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts. On the wiki they stand side by side.~~ **fixed** (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`, `wiki:Jeet`, `wiki:Mater`) `kaladimb-b7c015`
+- `[Faction]` ~~Jeet has no primary faction, so $faction is always 5 and no player can be amiable. The scrap metal comes back, and he never explains the [cleaner].~~ **fixed** (blocks; `npc_faction:2339`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), [kaladimb/Jeet.pl:79](<../../content/quests/kaladimb/Jeet.pl#L79>), [kaladimb/Jeet.pl:56](<../../content/quests/kaladimb/Jeet.pl#L56>)) `kaladimb-a6c3cb`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.~~ **fixed** (degrades; [kaladimb/Jeet.pl:85](<../../content/quests/kaladimb/Jeet.pl#L85>), `faction_list:5008`, `wiki:Miner's_Cap`) `kaladimb-17b1fc`
 - `[Wiki Discrepancy]` The wiki takes the scrap at indifferent; the script asks for amiable. A dwarf rogue starts at amiable with Miners Guild 628, so this changes nothing once the faction is fixed. (cosmetic; [kaladimb/Jeet.pl:79](<../../content/quests/kaladimb/Jeet.pl#L79>), `wiki:Miner's_Cap`, `faction_list:322`) `kaladimb-1cdc11`
 
 **Steps to full completion**
@@ -311,9 +311,9 @@ Jeet always hands the scrap metal back: his faction set has no primary faction, 
 
 ### Miners Pick
 
-**Miners Pick** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:oot
+**Miners Pick** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:oot
 
-Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back.
+(Repaired; at the audit BROKEN:) Can't be finished: Mater treats every player as indifferent, so he never offers the job and hands the ogre head back.
 
 `wiki:Miners_Pick`
 
@@ -327,10 +327,10 @@ Can't be finished: Mater treats every player as indifferent, so he never offers 
 
 **Missing / broken**
 
-- `[Script]` Glorin Binfurr gives the hint about the Ocean of Tears only for 'fishing spot', which nothing suggests. He doesn't answer 'Mudtoe', so Mater's clue leads nowhere. (degrades; [butcher/Glorin_Binfurr.lua:18](<../../content/quests/butcher/Glorin_Binfurr.lua#L18>), [kaladimb/Mater.pl:36](<../../content/quests/kaladimb/Mater.pl#L36>), `wiki:Miners_Pick`) `kaladimb-1532af`
-- `[NPC/Spawn]` Mater shares both his spawn points, with Jeet and with Exterminator Vin and Myre. In about one zone start in three neither roll gives Mater. (degrades; `spawnentry:66035/67019`, `spawnentry:66027/67019`) `kaladimb-8386a8`
-- `[Faction]` Mater has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the head never pass. (blocks; `npc_faction:16820`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Mater.pl:24](<../../content/quests/kaladimb/Mater.pl#L24>), [kaladimb/Mater.pl:58](<../../content/quests/kaladimb/Mater.pl#L58>)) `kaladimb-8142c7`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask. (degrades; [kaladimb/Mater.pl:65](<../../content/quests/kaladimb/Mater.pl#L65>), `faction_list:244`, `faction_list:5008`) `kaladimb-0daffc`
+- `[Script]` ~~Glorin Binfurr gives the hint about the Ocean of Tears only for 'fishing spot', which nothing suggests. He doesn't answer 'Mudtoe', so Mater's clue leads nowhere.~~ **fixed** (degrades; [butcher/Glorin_Binfurr.lua:18](<../../content/quests/butcher/Glorin_Binfurr.lua#L18>), [kaladimb/Mater.pl:36](<../../content/quests/kaladimb/Mater.pl#L36>), `wiki:Miners_Pick`) `kaladimb-1532af`
+- `[NPC/Spawn]` ~~Mater shares both his spawn points, with Jeet and with Exterminator Vin and Myre. In about one zone start in three neither roll gives Mater.~~ **fixed** (degrades; `spawnentry:66035/67019`, `spawnentry:66027/67019`) `kaladimb-8386a8`
+- `[Faction]` ~~Mater has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the head never pass.~~ **fixed** (blocks; `npc_faction:16820`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Mater.pl:24](<../../content/quests/kaladimb/Mater.pl#L24>), [kaladimb/Mater.pl:58](<../../content/quests/kaladimb/Mater.pl#L58>)) `kaladimb-8142c7`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.~~ **fixed** (degrades; [kaladimb/Mater.pl:65](<../../content/quests/kaladimb/Mater.pl#L65>), `faction_list:244`, `faction_list:5008`) `kaladimb-0daffc`
 
 **Steps to full completion**
 
@@ -361,9 +361,9 @@ Can't be finished: Mater treats every player as indifferent, so he never offers 
 
 ### Parrying Pick Quest
 
-**Parrying Pick Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:crushbone
+**Parrying Pick Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:crushbone
 
-Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back.
+(Repaired; at the audit BROKEN:) Can't be finished: Diggins treats every player as indifferent, refuses the job and hands the tongues back.
 
 `wiki:Parrying_Pick_Quest`
 
@@ -377,8 +377,8 @@ Can't be finished: Diggins treats every player as indifferent, refuses the job a
 
 **Missing / broken**
 
-- `[Faction]` Diggins has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the tongues never pass. (blocks; `npc_faction:16788`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Diggins.pl:33](<../../content/quests/kaladimb/Diggins.pl#L33>), [kaladimb/Diggins.pl:79](<../../content/quests/kaladimb/Diggins.pl#L79>)) `kaladimb-071b78`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask. (degrades; [kaladimb/Diggins.pl:85](<../../content/quests/kaladimb/Diggins.pl#L85>), `faction_list:244`, `faction_list:5008`) `kaladimb-59fcf6`
+- `[Faction]` ~~Diggins has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the dialogue and the tongues never pass.~~ **fixed** (blocks; `npc_faction:16788`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Diggins.pl:33](<../../content/quests/kaladimb/Diggins.pl#L33>), [kaladimb/Diggins.pl:79](<../../content/quests/kaladimb/Diggins.pl#L79>)) `kaladimb-071b78`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.~~ **fixed** (degrades; [kaladimb/Diggins.pl:85](<../../content/quests/kaladimb/Diggins.pl#L85>), `faction_list:244`, `faction_list:5008`) `kaladimb-59fcf6`
 
 **Steps to full completion**
 
@@ -397,9 +397,9 @@ Can't be finished: Diggins treats every player as indifferent, refuses the job a
 
 ### Rat Patrol
 
-**Rat Patrol** | **PARTIAL** | **HIGH** | Classic
+**Rat Patrol** | **COMPLETE** | **HIGH** | Classic
 
-Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's.
+(Repaired; at the audit PARTIAL:) Four rat pelts give armor and experience, but Jeet turns everyone away when asked about the job, and the armor pieces are not the wiki's.
 
 `wiki:Rat_Patrol`
 
@@ -412,10 +412,10 @@ Four rat pelts give armor and experience, but Jeet turns everyone away when aske
 
 **Missing / broken**
 
-- `[Script]` The wiki gives five Small Tattered pieces. The script gives Small Patchwork pieces and the medium Patchwork Sleeves 2108, which dwarves, halflings and gnomes can't wear. (degrades; [kaladimb/Jeet.pl:77](<../../content/quests/kaladimb/Jeet.pl#L77>), `items:2108`, `wiki:Rat_Patrol`) `kaladimb-82b68f`
-- `[NPC/Spawn]` Jeet shares his only spawn point with Mater, a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts. (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`) `kaladimb-9992a5`
-- `[Faction]` Jeet has no primary faction, so $faction is always 5 and every player gets "I can't quite trust you" after the hail. Nobody hears the job, the [cleaner] or the gnome city run; the pelts are still accepted. (degrades; `npc_faction:2339`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), [kaladimb/Jeet.pl:11](<../../content/quests/kaladimb/Jeet.pl#L11>), [kaladimb/Jeet.pl:22](<../../content/quests/kaladimb/Jeet.pl#L22>)) `kaladimb-b9695b`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008. (degrades; [kaladimb/Jeet.pl:75](<../../content/quests/kaladimb/Jeet.pl#L75>), `faction_list:5008`, `wiki:Rat_Patrol`) `kaladimb-094811`
+- `[Script]` ~~The wiki gives five Small Tattered pieces. The script gives Small Patchwork pieces and the medium Patchwork Sleeves 2108, which dwarves, halflings and gnomes can't wear.~~ **fixed** (degrades; [kaladimb/Jeet.pl:77](<../../content/quests/kaladimb/Jeet.pl#L77>), `items:2108`, `wiki:Rat_Patrol`) `kaladimb-82b68f`
+- `[NPC/Spawn]` ~~Jeet shares his only spawn point with Mater, a level 61 guildmaster who doesn't leave, so half the time Jeet is missing until the zone restarts.~~ **fixed** (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`) `kaladimb-9992a5`
+- `[Faction]` ~~Jeet has no primary faction, so $faction is always 5 and every player gets "I can't quite trust you" after the hail. Nobody hears the job, the [cleaner] or the gnome city run; the pelts are still accepted.~~ **fixed** (degrades; `npc_faction:2339`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), [kaladimb/Jeet.pl:11](<../../content/quests/kaladimb/Jeet.pl#L11>), [kaladimb/Jeet.pl:22](<../../content/quests/kaladimb/Jeet.pl#L22>)) `kaladimb-b9695b`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The wiki names Hall of the Ebon Mask, 5008.~~ **fixed** (degrades; [kaladimb/Jeet.pl:75](<../../content/quests/kaladimb/Jeet.pl#L75>), `faction_list:5008`, `wiki:Rat_Patrol`) `kaladimb-094811`
 
 **Steps to full completion**
 
@@ -446,9 +446,9 @@ Four rat pelts give armor and experience, but Jeet turns everyone away when aske
 
 ### Runnyeye Warbeads (Kaladim Rogue)
 
-**Runnyeye Warbeads (Kaladim Rogue)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Runnyeye Warbeads (Kaladim Rogue)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent.
+(Repaired; at the audit PARTIAL:) The hand-in works for everyone, but Diggins never explains the task, since he treats every player as indifferent.
 
 `wiki:Runnyeye_Warbeads_(Kaladim_Rogue)`
 
@@ -461,8 +461,8 @@ The hand-in works for everyone, but Diggins never explains the task, since he tr
 
 **Missing / broken**
 
-- `[Faction]` Diggins has no primary faction, so $faction is always 5. He answers [member of 628] and [guild tasks] only with a refusal, and nobody hears what to bring. (degrades; `npc_faction:16788`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Diggins.pl:11](<../../content/quests/kaladimb/Diggins.pl#L11>), [kaladimb/Diggins.pl:22](<../../content/quests/kaladimb/Diggins.pl#L22>)) `kaladimb-51fcff`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask. (degrades; [kaladimb/Diggins.pl:74](<../../content/quests/kaladimb/Diggins.pl#L74>), `faction_list:244`, `faction_list:5008`) `kaladimb-347258`
+- `[Faction]` ~~Diggins has no primary faction, so $faction is always 5. He answers [member of 628] and [guild tasks] only with a refusal, and nobody hears what to bring.~~ **fixed** (degrades; `npc_faction:16788`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Diggins.pl:11](<../../content/quests/kaladimb/Diggins.pl#L11>), [kaladimb/Diggins.pl:22](<../../content/quests/kaladimb/Diggins.pl#L22>)) `kaladimb-51fcff`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.~~ **fixed** (degrades; [kaladimb/Diggins.pl:74](<../../content/quests/kaladimb/Diggins.pl#L74>), `faction_list:244`, `faction_list:5008`) `kaladimb-347258`
 
 **Steps to full completion**
 
@@ -481,9 +481,9 @@ The hand-in works for everyone, but Diggins never explains the task, since he tr
 
 ### Skunk Hunting
 
-**Skunk Hunting** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Skunk Hunting** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked.
+(Repaired; at the audit PARTIAL:) Four glands give a scroll, 5 silver, experience and faction, but the amiable requirement isn't checked.
 
 `wiki:Skunk_Hunting`
 
@@ -496,7 +496,7 @@ Four glands give a scroll, 5 silver, experience and faction, but the amiable req
 
 **Missing / broken**
 
-- `[Faction]` The wiki asks for amiable with the Clerics of Underfoot. The script takes the glands from anyone. (degrades; [kaladimb/Nultal_Malfoot.pl:18](<../../content/quests/kaladimb/Nultal_Malfoot.pl#L18>), `wiki:Skunk_Hunting`) `kaladimb-09deeb`
+- `[Faction]` ~~The wiki asks for amiable with the Clerics of Underfoot. The script takes the glands from anyone.~~ **fixed** (degrades; [kaladimb/Nultal_Malfoot.pl:18](<../../content/quests/kaladimb/Nultal_Malfoot.pl#L18>), `wiki:Skunk_Hunting`) `kaladimb-09deeb`
 - `[Wiki Discrepancy]` The wiki also lists Divine Aura, Flash of Light, Holy Armor and Lull as rewards; they are not in the list here. (cosmetic; [kaladimb/Nultal_Malfoot.pl:20](<../../content/quests/kaladimb/Nultal_Malfoot.pl#L20>), `wiki:Skunk_Hunting`) `kaladimb-e461ba`
 
 **Steps to full completion**
@@ -510,9 +510,9 @@ Four glands give a scroll, 5 silver, experience and faction, but the amiable req
 
 ### Soil of Underfoot
 
-**Soil of Underfoot** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
+**Soil of Underfoot** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
 
-Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing.
+(Repaired; at the audit PARTIAL:) Four fairy dust give the Soil of Underfoot, but players below amiable lose their dust, and experience and coin are missing.
 
 `wiki:Soil_of_Underfoot`
 
@@ -525,8 +525,8 @@ Four fairy dust give the Soil of Underfoot, but players below amiable lose their
 
 **Missing / broken**
 
-- `[Script]` check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back. (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `kaladimb-a70180`
-- `[Script]` No experience and no coin. The wiki gives experience, 1 platinum and 4 gold. (degrades; [kaladimb/Priestess_Ghalea.pl:50](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L50>), `wiki:Soil_of_Underfoot`) `kaladimb-e13e61`
+- `[Script]` ~~check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back.~~ **fixed** (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `kaladimb-a70180`
+- `[Script]` ~~No experience and no coin. The wiki gives experience, 1 platinum and 4 gold.~~ **fixed** (degrades; [kaladimb/Priestess_Ghalea.pl:50](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L50>), `wiki:Soil_of_Underfoot`) `kaladimb-e13e61`
 - `[Wiki Discrepancy]` The wiki wants a high amiable (refused at 403, accepted at 453). Here any amiable will do. (cosmetic; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), `wiki:Soil_of_Underfoot`) `kaladimb-2175c8`
 
 **Steps to full completion**
@@ -547,9 +547,9 @@ Four fairy dust give the Soil of Underfoot, but players below amiable lose their
 
 ### Soil of Underfoot Quest
 
-**Soil of Underfoot Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
+**Soil of Underfoot Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
 
-Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing.
+(Repaired; at the audit PARTIAL:) Same quest as Soil of Underfoot: the soil is given, but players below amiable lose their dust, and experience and coin are missing.
 
 `wiki:Soil_of_Underfoot_Quest`
 
@@ -561,8 +561,8 @@ Same quest as Soil of Underfoot: the soil is given, but players below amiable lo
 
 **Missing / broken**
 
-- `[Script]` check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back. (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `kaladimb-3d63ad`
-- `[Script]` No experience and no coin. This wiki page gives experience and 4 gold. (degrades; [kaladimb/Priestess_Ghalea.pl:50](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L50>), `wiki:Soil_of_Underfoot_Quest`) `kaladimb-2a40e9`
+- `[Script]` ~~check_handin runs before the faction test and takes the dust out of %itemcount. Below amiable the player gets no soil and return_items has nothing left to give back.~~ **fixed** (degrades; [kaladimb/Priestess_Ghalea.pl:48](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L48>), [content/plugins/check_handin.pl:11](<../../content/plugins/check_handin.pl#L11>)) `kaladimb-3d63ad`
+- `[Script]` ~~No experience and no coin. This wiki page gives experience and 4 gold.~~ **fixed** (degrades; [kaladimb/Priestess_Ghalea.pl:50](<../../content/quests/kaladimb/Priestess_Ghalea.pl#L50>), `wiki:Soil_of_Underfoot_Quest`) `kaladimb-2a40e9`
 
 **Steps to full completion**
 
@@ -582,9 +582,9 @@ Same quest as Soil of Underfoot: the soil is given, but players below amiable lo
 
 ### The Gnome Take
 
-**The Gnome Take** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:akanon
+**The Gnome Take** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:akanon
 
-Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628.
+(Repaired; at the audit BROKEN:) Can't be done: Jeet treats every player as indifferent and refuses the job, and no scrubber ever answers to 628.
 
 `wiki:The_Gnome_Take`
 
@@ -598,10 +598,10 @@ Can't be done: Jeet treats every player as indifferent and refuses the job, and 
 
 **Missing / broken**
 
-- `[Script]` miner628 is a local variable inside event_spawn. In event_say and event_trade it is nil, so no scrubber answers '628' or takes the key. (blocks; [akanon/clockwork_scrubber.lua:4](<../../content/quests/akanon/clockwork_scrubber.lua#L4>), [akanon/clockwork_scrubber.lua:12](<../../content/quests/akanon/clockwork_scrubber.lua#L12>), [akanon/clockwork_scrubber.lua:19](<../../content/quests/akanon/clockwork_scrubber.lua#L19>)) `kaladimb-342b75`
-- `[NPC/Spawn]` Jeet shares his only spawn point 50/50 with Mater, who never leaves. When Mater wins the roll, Jeet is missing until somebody kills the level 61 Mater or the zone restarts. The wiki lists the two at different spots. (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`, `wiki:Jeet`, `wiki:Mater`) `kaladimb-809c78`
-- `[Faction]` Jeet has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the job, the key and both hand-ins never pass. (blocks; `npc_faction:2339`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Jeet.pl:44](<../../content/quests/kaladimb/Jeet.pl#L44>), [kaladimb/Jeet.pl:89](<../../content/quests/kaladimb/Jeet.pl#L89>), [kaladimb/Jeet.pl:100](<../../content/quests/kaladimb/Jeet.pl#L100>)) `kaladimb-9c38ac`
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask. (degrades; [kaladimb/Jeet.pl:95](<../../content/quests/kaladimb/Jeet.pl#L95>), [kaladimb/Jeet.pl:106](<../../content/quests/kaladimb/Jeet.pl#L106>), `faction_list:244`, `faction_list:5008`) `kaladimb-4a84bb`
+- `[Script]` ~~miner628 is a local variable inside event_spawn. In event_say and event_trade it is nil, so no scrubber answers '628' or takes the key.~~ **fixed** (blocks; [akanon/clockwork_scrubber.lua:4](<../../content/quests/akanon/clockwork_scrubber.lua#L4>), [akanon/clockwork_scrubber.lua:12](<../../content/quests/akanon/clockwork_scrubber.lua#L12>), [akanon/clockwork_scrubber.lua:19](<../../content/quests/akanon/clockwork_scrubber.lua#L19>)) `kaladimb-342b75`
+- `[NPC/Spawn]` ~~Jeet shares his only spawn point 50/50 with Mater, who never leaves. When Mater wins the roll, Jeet is missing until somebody kills the level 61 Mater or the zone restarts. The wiki lists the two at different spots.~~ **fixed** (degrades; `spawnentry:66035/67018`, `spawnentry:66035/67019`, `wiki:Jeet`, `wiki:Mater`) `kaladimb-809c78`
+- `[Faction]` ~~Jeet has no primary faction, so $faction is always 5. His '$faction <= 4' tests for the job, the key and both hand-ins never pass.~~ **fixed** (blocks; `npc_faction:2339`, [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), [kaladimb/Jeet.pl:44](<../../content/quests/kaladimb/Jeet.pl#L44>), [kaladimb/Jeet.pl:89](<../../content/quests/kaladimb/Jeet.pl#L89>), [kaladimb/Jeet.pl:100](<../../content/quests/kaladimb/Jeet.pl#L100>)) `kaladimb-9c38ac`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The one in use is 5008 Hall of the Ebon Mask.~~ **fixed** (degrades; [kaladimb/Jeet.pl:95](<../../content/quests/kaladimb/Jeet.pl#L95>), [kaladimb/Jeet.pl:106](<../../content/quests/kaladimb/Jeet.pl#L106>), `faction_list:244`, `faction_list:5008`) `kaladimb-4a84bb`
 - `[Wiki Discrepancy]` The bad take gives a Bead Necklace, Malachite or ore and 2 silver. The wiki also lists Bloodstone, Copper Amulet, Copper Band, Golden Ear Stud, Lapis Lazuli and Silver Earring. (cosmetic; [kaladimb/Jeet.pl:98](<../../content/quests/kaladimb/Jeet.pl#L98>), `wiki:The_Gnome_Take`) `kaladimb-e1c69d`
 
 **Steps to full completion**
@@ -642,9 +642,9 @@ Can't be done: Jeet treats every player as indifferent and refuses the job, and 
 
 ### Tumpy Tonics
 
-**Tumpy Tonics** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:kaladima, CROSS_ZONE:oot
+**Tumpy Tonics** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kaladima, CROSS_ZONE:oot
 
-Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in.
+(Repaired; at the audit PARTIAL:) Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in.
 
 `wiki:Tumpy_Tonics`
 
@@ -659,7 +659,7 @@ Can be finished, but Tumpy Irontoe keeps every wrong or incomplete hand-in.
 
 **Missing / broken**
 
-- `[Script]` Tumpy has no return_items: a nut without water, two nuts or any other item is lost. (degrades; [kaladima/Tumpy_Irontoe.pl:10](<../../content/quests/kaladima/Tumpy_Irontoe.pl#L10>)) `kaladimb-014b8b`
+- `[Script]` ~~Tumpy has no return_items: a nut without water, two nuts or any other item is lost.~~ **fixed** (degrades; [kaladima/Tumpy_Irontoe.pl:10](<../../content/quests/kaladima/Tumpy_Irontoe.pl#L10>)) `kaladimb-014b8b`
 - `[Script]` Trantor's tonic counter is shared by all players. A single tonic from one player lets the next one get the wire for a single tonic. (cosmetic; [kaladimb/Trantor_Everhot.pl:4](<../../content/quests/kaladimb/Trantor_Everhot.pl#L4>), [kaladimb/Trantor_Everhot.pl:36](<../../content/quests/kaladimb/Trantor_Everhot.pl#L36>)) `kaladimb-f14d68`
 
 **Steps to full completion**
@@ -791,9 +791,9 @@ Later era: the Berserker guild summons. The hand-in works, but Berserker is not 
 
 ### Exterminator Vin (kaladimb)
 
-**Exterminator Vin (kaladimb)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Exterminator Vin (kaladimb)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time.
+(Repaired; at the audit PARTIAL:) Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is present only a third of the time.
 
 `repo:kaladimb/Exterminator_Vin`
 
@@ -805,8 +805,8 @@ Four Rat Whiskers give coin and faction, but Vin keeps wrong items and is presen
 
 **Missing / broken**
 
-- `[Script]` Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items. (degrades; [kaladimb/Exterminator_Vin.pl:7](<../../content/quests/kaladimb/Exterminator_Vin.pl#L7>)) `kaladimb-864fcc`
-- `[NPC/Spawn]` Vin shares his only spawn point with Mater (34%) and Myre (33%), who never leave. He is missing until somebody kills them or the zone restarts. (degrades; `spawnentry:66027/67006`, `spawnentry:66027/67019`, `spawnentry:66027/67016`) `kaladimb-ad3122`
+- `[Script]` ~~Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [kaladimb/Exterminator_Vin.pl:7](<../../content/quests/kaladimb/Exterminator_Vin.pl#L7>)) `kaladimb-864fcc`
+- `[NPC/Spawn]` ~~Vin shares his only spawn point with Mater (34%) and Myre (33%), who never leave. He is missing until somebody kills them or the zone restarts.~~ **fixed** (degrades; `spawnentry:66027/67006`, `spawnentry:66027/67019`, `spawnentry:66027/67016`) `kaladimb-ad3122`
 - `[Wiki Discrepancy]` The wiki has no page for this NPC and lists no Kaladim quest for Rat Whiskers. (cosmetic; `wiki:Rat_Whiskers`) `kaladimb-786967`
 
 **Steps to full completion**
@@ -887,7 +887,7 @@ Later era: fill a crate with ore bricks for 8 or 14 platinum. Both shipments wor
 
 ## Other defects in this zone
 
-- `[Faction]` Datur Nightseer has no primary faction, so $faction is always 5. His '$faction <= 4' test for the Chalice Case 12279 never passes: he hands the case back and nobody gets the Cape of Underfoot 12281. His guild note hand-in has no faction test and works. Part of wiki:Chalice_of_Conquest_Quest, judged in butcher.1, which has the fix. (blocks; `npc_faction:16819`, `npc_types:67029`, [kaladimb/Datur_Nightseer.pl:27](<../../content/quests/kaladimb/Datur_Nightseer.pl#L27>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), `wiki:Chalice_of_Conquest_Quest`) `kaladimb-cf4ca8`
+- `[Faction]` Datur Nightseer has no primary faction, so $faction is always 5. His '$faction <= 4' test for the Chalice Case 12279 never passes: he hands the case back and nobody gets the Cape of Underfoot 12281. His guild note hand-in has no faction test and works. Part of wiki:Chalice_of_Conquest_Quest, judged in butcher.1, which has the fix. (blocks; `npc_faction:16819`, `npc_types:67029`, [kaladimb/Datur_Nightseer.pl:27](<../../content/quests/kaladimb/Datur_Nightseer.pl#L27>), [server/zone/client.cpp:8175](<../../server/zone/client.cpp#L8175>), `wiki:Chalice_of_Conquest_Quest`) `kaladimb-cf4ca8` **fixed**
 
 ## Quests from other zones that pass through
 

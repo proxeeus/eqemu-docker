@@ -1910,4 +1910,4 @@ Later era: Collective Initiate newbie armor and the stolen tome pages. Both work
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
-| The Gnome Take | [kaladimb](kaladimb.md) | BROKEN |
+| The Gnome Take | [kaladimb](kaladimb.md) | COMPLETE |
