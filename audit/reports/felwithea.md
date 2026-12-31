@@ -740,7 +740,7 @@ The high elf cleric's guild summons: the starting note gives the tunic, faction 
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Feskr's Supplies | [kerraridge](kerraridge.md) | MISSING |
+| Feskr's Supplies | [kerraridge](kerraridge.md) | COMPLETE |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |

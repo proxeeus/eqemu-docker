@@ -199,7 +199,7 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 | Bertoxxulous Symbol Quests | [akanon](akanon.md) | COMPLETE |
 | Bugglegupp (Quest) | [akanon](akanon.md) | COMPLETE |
 | Darkforge Armor Quests | [soltemple](soltemple.md) | COMPLETE |
-| Gnomish Toy | [kerraridge](kerraridge.md) | MISSING |
+| Gnomish Toy | [kerraridge](kerraridge.md) | COMPLETE |
 | Hero Bracers Quest | [qeynos](qeynos.md) | COMPLETE |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | BROKEN |
 | Minotaur Horns | [akanon](akanon.md) | COMPLETE |

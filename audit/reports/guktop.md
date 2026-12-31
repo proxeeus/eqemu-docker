@@ -52,5 +52,5 @@ Crown of Deceit quest from after this client: its required Reet Froglok Crown is
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
-| Shiny Rings | [kerraridge](kerraridge.md) | MISSING |
+| Shiny Rings | [kerraridge](kerraridge.md) | COMPLETE |
 | Tishan's Kilt Quest | [soltemple](soltemple.md) | COMPLETE |
