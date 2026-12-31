@@ -133,14 +133,14 @@ The third prisoner of the wiki quest Erudite Prisoners: he takes the same key fo
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Azzar's Dreadful Hat, Part 2 | [paineel](paineel.md) | PARTIAL |
-| Azzar's Dreadful Hat Quest | [paineel](paineel.md) | PARTIAL |
-| Cold Iron | [paineel](paineel.md) | BROKEN |
-| Kobold Molars (Evil) | [paineel](paineel.md) | PARTIAL |
+| Azzar's Dreadful Hat, Part 2 | [paineel](paineel.md) | COMPLETE |
+| Azzar's Dreadful Hat Quest | [paineel](paineel.md) | COMPLETE |
+| Cold Iron | [paineel](paineel.md) | COMPLETE |
+| Kobold Molars (Evil) | [paineel](paineel.md) | COMPLETE |
 | Kobold Molars (Good) | [erudnext](erudnext.md) | COMPLETE |
 | Kobold Shaman Artifacts | [erudnext](erudnext.md) | COMPLETE |
 | Miranda's Dice | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | The Lorekeeper's Scrolls | [erudnext](erudnext.md) | COMPLETE |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |

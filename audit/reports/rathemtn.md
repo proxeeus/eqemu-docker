@@ -581,5 +581,5 @@ The other half of the Beastlord quest of Ankhefenmut; it can't run here and shou
 | Rallos Zek Symbol Quests | [oggok](oggok.md) | COMPLETE |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
-| The Summoning of Terror | [paineel](paineel.md) | BROKEN |
+| The Summoning of Terror | [paineel](paineel.md) | COMPLETE |
 | Weeping Wand Quest | [soltemple](soltemple.md) | PARTIAL |

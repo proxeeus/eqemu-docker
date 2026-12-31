@@ -1325,7 +1325,7 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
+| Azraxs' Legacy | [paineel](paineel.md) | COMPLETE |
 | Bandit Sisters | [felwithea](felwithea.md) | COMPLETE |
 | Bard Mail | [felwithea](felwithea.md), [felwitheb](felwitheb.md) | PARTIAL |
 | Bat Wings | [felwitheb](felwitheb.md) | PARTIAL |

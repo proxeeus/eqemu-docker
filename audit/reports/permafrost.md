@@ -53,6 +53,6 @@ Luclin content: the ice bear totem step of a Shar Vahl quest. It can't run here,
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
 | The Icestar Dims | [everfrost](everfrost.md) | WIKI_ONLY_UNVERIFIED |
-| The Summoning of Dread | [paineel](paineel.md) | BROKEN |
+| The Summoning of Dread | [paineel](paineel.md) | COMPLETE |
 | White Dragonscale Cloak Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Words of Darkness Quest | [soltemple](soltemple.md) | PARTIAL |

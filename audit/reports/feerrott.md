@@ -252,7 +252,7 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
+| Azraxs' Legacy | [paineel](paineel.md) | COMPLETE |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Froglock Tadpole Fleshies | [oggok](oggok.md) | COMPLETE |
 | Greenblood Shadowknight Tunic | [oggok](oggok.md) | COMPLETE |
@@ -268,6 +268,6 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 | Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
 | The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Urako's Big Mistake | [grobb](grobb.md) | COMPLETE |
 | Warrior Epic Quest | [freporte](freporte.md) | COMPLETE |

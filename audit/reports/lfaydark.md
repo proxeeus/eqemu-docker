@@ -226,6 +226,6 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Sylvani Leaf Quest | [kerraridge](kerraridge.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Orc Impaler | [kithicor](kithicor.md) | COMPLETE |
-| The Summoning of Fright | [paineel](paineel.md) | BROKEN |
+| The Summoning of Fright | [paineel](paineel.md) | COMPLETE |
 | Tunare Symbol Quests | [felwithea](felwithea.md) | COMPLETE |
 | Weeping Wand Quest | [soltemple](soltemple.md) | PARTIAL |

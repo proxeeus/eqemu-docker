@@ -24,4 +24,4 @@ No quest starts in this zone.
 | How the Goblins Stole Frostmas | [ecommons](ecommons.md) | WIKI_ONLY_UNVERIFIED |
 | The Telescope | [steamfont](steamfont.md) | PARTIAL |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |

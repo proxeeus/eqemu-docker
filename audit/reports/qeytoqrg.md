@@ -315,7 +315,7 @@ Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being 
 |---|---|---|
 | Blackburrow Stout Shipment | [qeynos](qeynos.md) | PARTIAL |
 | Cheslin's Illusion Cards | [qeynos](qeynos.md) | BROKEN |
-| Cold Iron | [paineel](paineel.md) | BROKEN |
+| Cold Iron | [paineel](paineel.md) | COMPLETE |
 | Fleshy Orbs | [qeynos2](qeynos2.md) | COMPLETE |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |

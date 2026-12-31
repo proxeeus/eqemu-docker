@@ -1266,5 +1266,5 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

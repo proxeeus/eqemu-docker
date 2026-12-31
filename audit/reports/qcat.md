@@ -934,5 +934,5 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Package | [qeynos2](qeynos2.md) | COMPLETE |
 | The Rat King | [qeynos](qeynos.md) | PARTIAL |
-| Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
+| Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Varsoon the Undying Quest | [qeytoqrg](qeytoqrg.md) | WIKI_ONLY_UNVERIFIED |
