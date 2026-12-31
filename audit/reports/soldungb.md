@@ -15,7 +15,7 @@ No quest starts in this zone.
 ## Other defects in this zone
 
 - `[NPC/Spawn]` Zordak Ragefire leaves with quest::depop() when he takes the Shimmering Pearl. That switches off spawn2 223888, so the next cleric finds nobody until the zone restarts, instead of after 24 hours. Use quest::depop_withtimer(). Part of wiki:Cleric_Epic_Quest. (degrades; [soldungb/Zordak_Ragefire.pl:16](<../../content/quests/soldungb/Zordak_Ragefire.pl#L16>), `spawn2:223888`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `soldungb-46fe71` **fixed**
-- `[Script]` Lord Nagafen ruins the bind point of a player above level 52 who is bound in this zone and gets on his hate list. SetBindPoint(27,534,913,55) lacks the instance id, so the bind is saved in Lavastorm, instance 534, at (913, 55, 0). Use SetBindPoint(27,0,534,913,55). (degrades; [soldungb/Lord_Nagafen.lua:43](<../../content/quests/soldungb/Lord_Nagafen.lua#L43>), [server/zone/lua_client.cpp:298](<../../server/zone/lua_client.cpp#L298>), [server/zone/zoning.cpp:1369](<../../server/zone/zoning.cpp#L1369>)) `soldungb-5c2254`
+- `[Script]` Lord Nagafen ruins the bind point of a player above level 52 who is bound in this zone and gets on his hate list. SetBindPoint(27,534,913,55) lacks the instance id, so the bind is saved in Lavastorm, instance 534, at (913, 55, 0). Use SetBindPoint(27,0,534,913,55). (degrades; [soldungb/Lord_Nagafen.lua:43](<../../content/quests/soldungb/Lord_Nagafen.lua#L43>), [server/zone/lua_client.cpp:298](<../../server/zone/lua_client.cpp#L298>), [server/zone/zoning.cpp:1369](<../../server/zone/zoning.cpp#L1369>)) `soldungb-5c2254` **fixed**
 
 ## Quests from other zones that pass through
 
