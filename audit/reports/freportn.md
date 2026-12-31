@@ -8,22 +8,22 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 31 | 16 | 5 | 2 | 0 | 0 | 8 |
+| 31 | 23 | 0 | 0 | 0 | 0 | 8 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Behead the Freeport Militia | PARTIAL | HIGH | Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction. |
-| Corrupt Guards (Cleric version) | PARTIAL | HIGH | The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction. |
+| Behead the Freeport Militia | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction. |
+| Corrupt Guards (Cleric version) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction. |
 | Corrupt Guards (Paladin Version) | COMPLETE | HIGH | Works: one Damaged Militia Helm gives 3 platinum, experience and the five faction changes. |
 | Guild Summons - Hall of Truth Cleric | COMPLETE | HIGH | A new cleric of Mithaniel Marr gets the note, hands it in and gets the tunic. |
 | Guild Summons - Hall of Truth Paladin | COMPLETE | HIGH | A new paladin of Mithaniel Marr gets the note, hands it in and gets the tunic. |
 | Guild Summons - Marsheart's Chords | COMPLETE | HIGH | A new Freeport bard gets the note, hands it in and gets the tunic. |
 | Guild Summons - Temple of Marr Cleric | COMPLETE | HIGH | A new cleric of Erollisi Marr gets the note, hands it in and gets the tunic. |
 | Guild Summons - Temple of Marr Paladin | COMPLETE | HIGH | A new paladin of Erollisi Marr gets the note, hands it in and gets a tunic, though not the one that the wiki names. |
-| Paladin Message | PARTIAL | HIGH | The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone. |
-| Piranha Hunting | BROKEN | HIGH | Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made. |
-| Shark Hunting | BROKEN | HIGH | The talk, the sack and the hand-in exist, but no recipe turns two shark skins into the Sack of Sharkskins, so the shield can't be earned. |
-| Zimel's Blades (SoulFire) | PARTIAL | HIGH | SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check. |
+| Paladin Message | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone. |
+| Piranha Hunting | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made. |
+| Shark Hunting | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The talk, the sack and the hand-in exist, but no recipe turns two shark skins into the Sack of Sharkskins, so the shield can't be earned. |
+| Zimel's Blades (SoulFire) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check. |
 | Elder Spirit of Enlightenment (freportn) | REPO_ONLY_EXTRA | HIGH | Start of the shaman epic 1.5 from after this client; it can't run because the NPC never spawns. |
 | Gubbly Gippledo (freportn) | REPO_ONLY_EXTRA | HIGH | Marr's Ring quest of the playable frogloks, from after this client; it can't run because the NPC never spawns. |
 | Edwardian Holyblade (freportn) | REPO_ONLY_EXTRA | HIGH | Truthbringer newbie armor from after this client: the four-bracer hand-in for the Longsword of Marr works, the armor part can't be done. |
@@ -42,15 +42,15 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Serna Tasknon (freportn) | COMPLETE | HIGH | The return of the empty bottle, the last step of the wiki quest Sentry Xyrin Quest, works and gives a Divine Aura scroll. Only this step is judged here. |
 | Sir Artanis (freportn) | REPO_ONLY_EXTRA | MED | A quest from after this client: Sir Ariam's scroll and horse bridle from Befallen. Both hand-ins work, but the horse doesn't exist in this client. |
 | Sten Harnak (freportn) | REPO_ONLY_EXTRA | MED | Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven pieces and the sword can be made, and the wiki has no page for it. |
-| Ton Twostring (freportn) | PARTIAL | HIGH | Freeport end of the wiki quest Going Postal: his own three pouches can be delivered, but he takes the mail that other bards send him only when both pouches, 18164 and 18166, are handed in together. |
+| Ton Twostring (freportn) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Freeport end of the wiki quest Going Postal: his own three pouches can be delivered, but he takes the mail that other bards send him only when both pouches, 18164 and 18166, are handed in together. |
 
 ## Quests
 
 ### Behead the Freeport Militia
 
-**Behead the Freeport Militia** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw
+**Behead the Freeport Militia** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw
 
-Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction.
+(Repaired; at the audit PARTIAL:) Works from helm to head to spell scroll, but the head hand-in lowers the wrong faction.
 
 `wiki:Behead_the_Freeport_Militia`
 
@@ -63,7 +63,7 @@ Works from helm to head to spell scroll, but the head hand-in lowers the wrong f
 
 **Missing / broken**
 
-- `[Faction]` The head hand-in lowers Coalition of Tradefolk Underground (336) and never touches Dismal Rage. The wiki lists Dismal Rage (271) as the one that gets worse, and Jemoz's own faction row has Dismal Rage, not the Coalition. (degrades; [freportn/Jemoz_Lerkarson.lua:44](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L44>), `wiki:Behead_the_Freeport_Militia`, `npc_faction_entries:2342/271`, `faction_list:336`) `freportn-5d44a1`
+- `[Faction]` ~~The head hand-in lowers Coalition of Tradefolk Underground (336) and never touches Dismal Rage. The wiki lists Dismal Rage (271) as the one that gets worse, and Jemoz's own faction row has Dismal Rage, not the Coalition.~~ **fixed** (degrades; [freportn/Jemoz_Lerkarson.lua:44](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L44>), `wiki:Behead_the_Freeport_Militia`, `npc_faction_entries:2342/271`, `faction_list:336`) `freportn-5d44a1`
 - `[Wiki Discrepancy]` The wiki contradicts itself on the reward: its reward box lists level 34 cleric scrolls (Abundant Food, Atone, Word of Health), its walkthrough says a random low level spell. The script gives scrolls of level 5 to 14. (cosmetic; [freportn/Jemoz_Lerkarson.lua:40](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L40>), `wiki:Behead_the_Freeport_Militia`) `freportn-9beeb1`
 
 **Steps to full completion**
@@ -77,9 +77,9 @@ Works from helm to head to spell scroll, but the head hand-in lowers the wrong f
 
 ### Corrupt Guards (Cleric version)
 
-**Corrupt Guards (Cleric version)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw
+**Corrupt Guards (Cleric version)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw
 
-The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction.
+(Repaired; at the audit PARTIAL:) The helm hand-in gives experience and faction, but not the cleric scroll or the heal, and it lowers the wrong faction.
 
 `wiki:Corrupt_Guards_(Cleric_version)`
 
@@ -93,8 +93,8 @@ The helm hand-in gives experience and faction, but not the cleric scroll or the 
 
 **Missing / broken**
 
-- `[Script]` The helm gives no scroll and no heal. The wiki lists a random cleric spell scroll and a cast of minor healing, and the script's own text says 'Here is our thanks' while giving nothing. (degrades; [freportn/Jemoz_Lerkarson.lua:29](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L29>), [freportn/Jemoz_Lerkarson.lua:30](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L30>), `wiki:Corrupt_Guards_(Cleric_version)`) `freportn-29b36b`
-- `[Faction]` The helm hand-in lowers Coalition of Tradefolk Underground (336) instead of Dismal Rage (271), which the wiki lists. Theron Rolius lowers Dismal Rage for the same helm. (degrades; [freportn/Jemoz_Lerkarson.lua:34](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L34>), `wiki:Corrupt_Guards_(Cleric_version)`, [freportn/Theron_Rolius.lua:27](<../../content/quests/freportn/Theron_Rolius.lua#L27>), `faction_list:271`) `freportn-9b900b`
+- `[Script]` ~~The helm gives no scroll and no heal. The wiki lists a random cleric spell scroll and a cast of minor healing, and the script's own text says 'Here is our thanks' while giving nothing.~~ **fixed** (degrades; [freportn/Jemoz_Lerkarson.lua:29](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L29>), [freportn/Jemoz_Lerkarson.lua:30](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L30>), `wiki:Corrupt_Guards_(Cleric_version)`) `freportn-29b36b`
+- `[Faction]` ~~The helm hand-in lowers Coalition of Tradefolk Underground (336) instead of Dismal Rage (271), which the wiki lists. Theron Rolius lowers Dismal Rage for the same helm.~~ **fixed** (degrades; [freportn/Jemoz_Lerkarson.lua:34](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L34>), `wiki:Corrupt_Guards_(Cleric_version)`, [freportn/Theron_Rolius.lua:27](<../../content/quests/freportn/Theron_Rolius.lua#L27>), `faction_list:271`) `freportn-9b900b`
 - `[Wiki Discrepancy]` The reply to the helm is the one on the wiki page Behead the Freeport Militia, not the 'Excellent! You have begun to show your devotion' line of this page. Both lead to [true organizer]. (cosmetic; [freportn/Jemoz_Lerkarson.lua:30](<../../content/quests/freportn/Jemoz_Lerkarson.lua#L30>), `wiki:Corrupt_Guards_(Cleric_version)`) `freportn-59d89f`
 
 **Steps to full completion**
@@ -232,9 +232,9 @@ A new paladin of Erollisi Marr gets the note, hands it in and gets a tunic, thou
 
 ### Paladin Message
 
-**Paladin Message** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:commons
+**Paladin Message** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:commons
 
-The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone.
+(Repaired; at the audit PARTIAL:) The errand can be finished from Theron to Eestyana, but the reward is always Spell: Courage* instead of one of five items, and Mojax takes the milk from anyone.
 
 `wiki:Paladin_Message`
 
@@ -249,8 +249,8 @@ The errand can be finished from Theron to Eestyana, but the reward is always Spe
 
 **Missing / broken**
 
-- `[Script]` The reward is always Spell: Courage* (cleric and paladin only). The wiki has a random pick that also includes Marr's Sustenance, Wrist Pouch, Buckler and Potion of Disease Warding; 13869 and 14003 exist but nothing gives them. (degrades; [freportn/Eestyana_Naestra.lua:14](<../../content/quests/freportn/Eestyana_Naestra.lua#L14>), `items:13869`, `items:14003`, `wiki:Paladin_Message`) `freportn-193371`
-- `[Faction]` Mojax has no faction check. On the wiki he wants amiable with Knights of Truth and answers 'You have yet to earn my trust.' below that. (degrades; [commons/Mojax_Hikspin.pl:20](<../../content/quests/commons/Mojax_Hikspin.pl#L20>), `npc_faction:2630`, `wiki:Paladin_Message`) `freportn-aebb50`
+- `[Script]` ~~The reward is always Spell: Courage* (cleric and paladin only). The wiki has a random pick that also includes Marr's Sustenance, Wrist Pouch, Buckler and Potion of Disease Warding; 13869 and 14003 exist but nothing gives them.~~ **fixed** (degrades; [freportn/Eestyana_Naestra.lua:14](<../../content/quests/freportn/Eestyana_Naestra.lua#L14>), `items:13869`, `items:14003`, `wiki:Paladin_Message`) `freportn-193371`
+- `[Faction]` ~~Mojax has no faction check. On the wiki he wants amiable with Knights of Truth and answers 'You have yet to earn my trust.' below that.~~ **fixed** (degrades; [commons/Mojax_Hikspin.pl:20](<../../content/quests/commons/Mojax_Hikspin.pl#L20>), `npc_faction:2630`, `wiki:Paladin_Message`) `freportn-aebb50`
 - `[Wiki Discrepancy]` Duggin appears beside Mojax as soon as the milk is given. On the wiki Mojax rests for a minute and walks first, and he can also drop the note on his walk. (cosmetic; [commons/Mojax_Hikspin.pl:27](<../../content/quests/commons/Mojax_Hikspin.pl#L27>), `wiki:Paladin_Message`) `freportn-3e6f8e`
 
 **Steps to full completion**
@@ -273,9 +273,9 @@ The errand can be finished from Theron to Eestyana, but the reward is always Spe
 
 ### Piranha Hunting
 
-**Piranha Hunting** | **BROKEN** | **HIGH** | Classic
+**Piranha Hunting** | **COMPLETE** | **HIGH** | Classic
 
-Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made.
+(Repaired; at the audit BROKEN:) Celsar gives the sack and the piranha drop, but the sack has no recipe, so the Sack of Piranha can't be made.
 
 `wiki:Piranha_Hunting`
 
@@ -289,8 +289,8 @@ Celsar gives the sack and the piranha drop, but the sack has no recipe, so the S
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Sack of Piranha 13872 can't be made: no recipe uses Empty Fish Sack 17936 as its container, and there is no other source. (blocks; `items:13872`, `items:17936`, [freportn/Celsar_Vestagon.lua:8](<../../content/quests/freportn/Celsar_Vestagon.lua#L8>), `wiki:Piranha_Hunting`) `freportn-c2b5c6`
-- `[Faction]` Two faction changes are reversed: Priests of Marr (362) gets worse and Dismal Rage (271) gets better. The wiki has the opposite. (degrades; [freportn/Celsar_Vestagon.lua:19](<../../content/quests/freportn/Celsar_Vestagon.lua#L19>), [freportn/Celsar_Vestagon.lua:21](<../../content/quests/freportn/Celsar_Vestagon.lua#L21>), `wiki:Piranha_Hunting`) `freportn-2519a3`
+- `[Items/Obtainability]` ~~Sack of Piranha 13872 can't be made: no recipe uses Empty Fish Sack 17936 as its container, and there is no other source.~~ **fixed** (blocks; `items:13872`, `items:17936`, [freportn/Celsar_Vestagon.lua:8](<../../content/quests/freportn/Celsar_Vestagon.lua#L8>), `wiki:Piranha_Hunting`) `freportn-c2b5c6`
+- `[Faction]` ~~Two faction changes are reversed: Priests of Marr (362) gets worse and Dismal Rage (271) gets better. The wiki has the opposite.~~ **fixed** (degrades; [freportn/Celsar_Vestagon.lua:19](<../../content/quests/freportn/Celsar_Vestagon.lua#L19>), [freportn/Celsar_Vestagon.lua:21](<../../content/quests/freportn/Celsar_Vestagon.lua#L21>), `wiki:Piranha_Hunting`) `freportn-2519a3`
 - `[Wiki Discrepancy]` The wiki says that a cleric spell or potion is sometimes given too. It names no item, and the script gives only copper. (cosmetic; [freportn/Celsar_Vestagon.lua:24](<../../content/quests/freportn/Celsar_Vestagon.lua#L24>), `wiki:Piranha_Hunting`) `freportn-4bb3db`
 
 **Steps to full completion**
@@ -314,9 +314,9 @@ Celsar gives the sack and the piranha drop, but the sack has no recipe, so the S
 
 ### Shark Hunting
 
-**Shark Hunting** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:freporte
+**Shark Hunting** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:freporte
 
-The talk, the sack and the hand-in exist, but no recipe turns two shark skins into the Sack of Sharkskins, so the shield can't be earned.
+(Repaired; at the audit BROKEN:) The talk, the sack and the hand-in exist, but no recipe turns two shark skins into the Sack of Sharkskins, so the shield can't be earned.
 
 `wiki:Shark_Hunting`
 
@@ -332,7 +332,7 @@ The talk, the sack and the hand-in exist, but no recipe turns two shark skins in
 **Missing / broken**
 
 - `[Script]` 'I will hunt the reef sharks' matches the 'reef shark' branch first, so the player never sees the text that says to combine the skins in the sack. Only 'hunt' alone gets it. The sack is already given one step earlier. (cosmetic; [freportn/Theron_Rolius.lua:12](<../../content/quests/freportn/Theron_Rolius.lua#L12>), [freportn/Theron_Rolius.lua:15](<../../content/quests/freportn/Theron_Rolius.lua#L15>)) `freportn-f2cc87`
-- `[Items/Obtainability]` The Empty Shark Sack has no recipe, so the combine fails and the Sack of Sharkskins (13873) can't be obtained. (blocks; `items:17937`, `items:13873`, [freportn/Theron_Rolius.lua:33](<../../content/quests/freportn/Theron_Rolius.lua#L33>)) `freportn-18f8b5`
+- `[Items/Obtainability]` ~~The Empty Shark Sack has no recipe, so the combine fails and the Sack of Sharkskins (13873) can't be obtained.~~ **fixed** (blocks; `items:17937`, `items:13873`, [freportn/Theron_Rolius.lua:33](<../../content/quests/freportn/Theron_Rolius.lua#L33>)) `freportn-18f8b5`
 - `[Wiki Discrepancy]` The script also gives 500 experience and five faction changes; the wiki notes no experience or coin. (cosmetic; [freportn/Theron_Rolius.lua:36](<../../content/quests/freportn/Theron_Rolius.lua#L36>), [freportn/Theron_Rolius.lua:42](<../../content/quests/freportn/Theron_Rolius.lua#L42>), `wiki:Shark_Hunting`) `freportn-249bf8`
 
 **Steps to full completion**
@@ -356,9 +356,9 @@ The talk, the sack and the hand-in exist, but no recipe turns two shark skins in
 
 ### Zimel's Blades (SoulFire)
 
-**Zimel's Blades (SoulFire)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:freporte, CROSS_ZONE:ecommons, CROSS_ZONE:highkeep, CROSS_ZONE:mistmoore, CROSS_ZONE:paw
+**Zimel's Blades (SoulFire)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:freporte, CROSS_ZONE:ecommons, CROSS_ZONE:highkeep, CROSS_ZONE:mistmoore, CROSS_ZONE:paw
 
-SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check.
+(Repaired; at the audit PARTIAL:) SoulFire can be earned and every item has a source, but Brother Hayle keeps all four final items when the player's faction is too low, Altunic keeps wrong items, and Valeron has no faction check.
 
 `wiki:Zimel's_Blades_(SoulFire)`
 
@@ -375,11 +375,11 @@ SoulFire can be earned and every item has a source, but Brother Hayle keeps all 
 
 **Missing / broken**
 
-- `[Script]` Below warmly, Brother Hayle keeps the note, testimony, hilt and sword: check_handin removes them from the hand-in before the faction is looked at, so return_items has nothing left to give back. (degrades; [paw/Brother_Hayle.pl:41](<../../content/quests/paw/Brother_Hayle.pl#L41>), [paw/Brother_Hayle.pl:63](<../../content/quests/paw/Brother_Hayle.pl#L63>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>)) `freportn-197bfc`
-- `[Script]` Altunic keeps wrong items: his EVENT_ITEM never calls return_items. (degrades; [ecommons/Altunic_Jartin.pl:17](<../../content/quests/ecommons/Altunic_Jartin.pl#L17>), [ecommons/Altunic_Jartin.pl:65](<../../content/quests/ecommons/Altunic_Jartin.pl#L65>)) `freportn-3f9f58`
+- `[Script]` ~~Below warmly, Brother Hayle keeps the note, testimony, hilt and sword: check_handin removes them from the hand-in before the faction is looked at, so return_items has nothing left to give back.~~ **fixed** (degrades; [paw/Brother_Hayle.pl:41](<../../content/quests/paw/Brother_Hayle.pl#L41>), [paw/Brother_Hayle.pl:63](<../../content/quests/paw/Brother_Hayle.pl#L63>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>)) `freportn-197bfc`
+- `[Script]` ~~Altunic keeps wrong items: his EVENT_ITEM never calls return_items.~~ **fixed** (degrades; [ecommons/Altunic_Jartin.pl:17](<../../content/quests/ecommons/Altunic_Jartin.pl#L17>), [ecommons/Altunic_Jartin.pl:65](<../../content/quests/ecommons/Altunic_Jartin.pl#L65>)) `freportn-3f9f58`
 - `[Script]` Krazen Loosh, the guard who comes for Alayle, says lines about a 'towering wall of stone' that belong to another NPC. (cosmetic; [freportw/Krazen_Loosh.lua:7](<../../content/quests/freportw/Krazen_Loosh.lua#L7>), [freportw/Krazen_Loosh.lua:30](<../../content/quests/freportw/Krazen_Loosh.lua#L30>)) `freportn-8731a1`
 - `[Script]` Tykar keeps 1 to 3 champagnes and doesn't remember them: only 4 in one hand-in give the blanket. (cosmetic; [freporte/Tykar_Renlin.lua:16](<../../content/quests/freporte/Tykar_Renlin.lua#L16>), [freporte/Tykar_Renlin.lua:23](<../../content/quests/freporte/Tykar_Renlin.lua#L23>)) `freportn-776650`
-- `[Faction]` Valeron gives the Brilliant Sword of Faith at any faction. The wiki asks for warmly with Knights of Truth. (degrades; [freportn/Valeron_Dushire.lua:40](<../../content/quests/freportn/Valeron_Dushire.lua#L40>), `npc_faction:3290`, `wiki:Zimel's_Blades_(SoulFire)`) `freportn-39306a`
+- `[Faction]` ~~Valeron gives the Brilliant Sword of Faith at any faction. The wiki asks for warmly with Knights of Truth.~~ **fixed** (degrades; [freportn/Valeron_Dushire.lua:40](<../../content/quests/freportn/Valeron_Dushire.lua#L40>), `npc_faction:3290`, `wiki:Zimel's_Blades_(SoulFire)`) `freportn-39306a`
 - `[Wiki Discrepancy]` The strongbox key goes to Assistant Kiolna, not to Bank Clerk Jaylin. Jaylin sends the player to her. (cosmetic; [highkeep/Bank_Clerk_Jaylin.lua:3](<../../content/quests/highkeep/Bank_Clerk_Jaylin.lua#L3>), [highkeep/Assistant_Kiolna.lua:10](<../../content/quests/highkeep/Assistant_Kiolna.lua#L10>), `wiki:Zimel's_Blades_(SoulFire)`) `freportn-ebc722`
 
 **Steps to full completion**
@@ -803,9 +803,9 @@ Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven 
 
 ### Ton Twostring (freportn)
 
-**Ton Twostring (freportn)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:highkeep, CROSS_ZONE:rivervale, CROSS_ZONE:gfaydark, CROSS_ZONE:qeynos
+**Ton Twostring (freportn)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:highkeep, CROSS_ZONE:rivervale, CROSS_ZONE:gfaydark, CROSS_ZONE:qeynos
 
-Freeport end of the wiki quest Going Postal: his own three pouches can be delivered, but he takes the mail that other bards send him only when both pouches, 18164 and 18166, are handed in together.
+(Repaired; at the audit PARTIAL:) Freeport end of the wiki quest Going Postal: his own three pouches can be delivered, but he takes the mail that other bards send him only when both pouches, 18164 and 18166, are handed in together.
 
 `repo:freportn/Ton_Twostring`
 
@@ -820,8 +820,8 @@ Freeport end of the wiki quest Going Postal: his own three pouches can be delive
 
 **Missing / broken**
 
-- `[Script]` A single delivery to Ton can't be finished. The hand-in tests for pouches 18164 and 18166 together, but each bard gives only one, so it is handed back without a word. A player who collects both, from Highpass or Rivervale and from Kelethin, gets paid, but nothing says so. (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `freportn-7c8df7`
-- `[Script]` He offers to '[deliver] mail to [Kelethin], [Highpass], or [Qeynos]', but only the exact words 'deliver to <city>' work. 'I will deliver mail to Kelethin' or the city name alone gets no answer. (degrades; [freportn/Ton_Twostring.lua:7](<../../content/quests/freportn/Ton_Twostring.lua#L7>), [freportn/Ton_Twostring.lua:8](<../../content/quests/freportn/Ton_Twostring.lua#L8>), `wiki:Going_Postal`) `freportn-5cd7cb`
+- `[Script]` ~~A single delivery to Ton can't be finished. The hand-in tests for pouches 18164 and 18166 together, but each bard gives only one, so it is handed back without a word. A player who collects both, from Highpass or Rivervale and from Kelethin, gets paid, but nothing says so.~~ **fixed** (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [highkeep/Lislia_Goldtune.lua:8](<../../content/quests/highkeep/Lislia_Goldtune.lua#L8>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `freportn-7c8df7`
+- `[Script]` ~~He offers to '[deliver] mail to [Kelethin], [Highpass], or [Qeynos]', but only the exact words 'deliver to <city>' work. 'I will deliver mail to Kelethin' or the city name alone gets no answer.~~ **fixed** (degrades; [freportn/Ton_Twostring.lua:7](<../../content/quests/freportn/Ton_Twostring.lua#L7>), [freportn/Ton_Twostring.lua:8](<../../content/quests/freportn/Ton_Twostring.lua#L8>), `wiki:Going_Postal`) `freportn-5cd7cb`
 - `[Wiki Discrepancy]` On the wiki the mail for Freeport goes to Felisity Starbright, who stands next to him. Here the three bards send it to Ton. (cosmetic; `wiki:Going_Postal`, [freportn/Felisity_Starbright.lua:10](<../../content/quests/freportn/Felisity_Starbright.lua#L10>)) `freportn-2ef655`
 
 **Steps to full completion**

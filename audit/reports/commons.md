@@ -276,7 +276,7 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 | More Help for Innoruuk | [grobb](grobb.md) | COMPLETE |
 | Orc Belts | [misty](misty.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
-| Paladin Message | [freportn](freportn.md) | PARTIAL |
+| Paladin Message | [freportn](freportn.md) | COMPLETE |
 | Reserve Militia | [freportw](freportw.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |

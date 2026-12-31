@@ -104,7 +104,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [firiona](reports/firiona.md): Rare Coins: choose the forage and drop rates for the three coins that lack their own sources; the wiki gives none, so the fix borrows 15% from Captain of the Guard.
 - [ ] [firiona](reports/firiona.md): Drolvarg Teeth: decide whether to cut the exp from 2847312 to about 202500, the 4% of a level 38 that the script's comment intends.
 - [ ] [freporte](reports/freporte.md): Should Gartrog Smitehammer be removed? He takes a warrior's finished epic and gives back a sword this client can't show.
-- [ ] [freportn](reports/freportn.md): Choose which cleric scrolls Jemoz Lerkarson gives for a Damaged Militia Helm: the wiki says only 'random cleric spell scroll'.
+- [x] [freportn](reports/freportn.md): Choose which cleric scrolls Jemoz Lerkarson gives for a Damaged Militia Helm: the wiki says only 'random cleric spell scroll'. *Done 2026-12-31: one of the six scrolls he gives for the head (Furor, Root, Center, Fear, Invigor, Healing), plus Minor Healing.*
 - [ ] [freportw](reports/freportw.md): Weapons Delivery: choose the exact ground spots and respawn time for Raw Short Swords 1 to 3 at Orc 1; our sources give only one common location.
 - [ ] [grobb](reports/grobb.md): Keep Ranjor's undocumented trade of two Rusty Axes and 2 gold for a bronze weapon, or replace it with the wiki's Ranjor's Test.
 - [ ] [grobb](reports/grobb.md): Trolls start at -1000 with Clurg's faction (faction_list_mod 3061), so Clurg and Chef Dooga refuse to trade with new trolls who need them for two Grobb quests: keep or soften this value?

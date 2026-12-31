@@ -1244,9 +1244,9 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Quest | Audited in | Status |
 |---|---|---|
 | Assist the Great Xelha | [freporte](freporte.md) | COMPLETE |
-| Behead the Freeport Militia | [freportn](freportn.md) | PARTIAL |
+| Behead the Freeport Militia | [freportn](freportn.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Corrupt Guards (Cleric version) | [freportn](freportn.md) | PARTIAL |
+| Corrupt Guards (Cleric version) | [freportn](freportn.md) | COMPLETE |
 | Errand for Tonmerk | [qeynos2](qeynos2.md) | PARTIAL |
 | Errand for Wolten | [qeynos](qeynos.md) | PARTIAL |
 | Fleshy Orbs | [qeynos2](qeynos2.md) | PARTIAL |
@@ -1267,4 +1267,4 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |
-| Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |
+| Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

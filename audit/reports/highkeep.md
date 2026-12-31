@@ -206,4 +206,4 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Lottery Ticket | [freporte](freporte.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |
-| Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |
+| Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |
