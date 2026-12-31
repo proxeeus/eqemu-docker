@@ -1484,7 +1484,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Quest | Audited in | Status |
 |---|---|---|
 | Corrupt Guards (Paladin Version) | [freportn](freportn.md) | COMPLETE |
-| Death of Lyda Nasin | [neriakc](neriakc.md) | PARTIAL |
+| Death of Lyda Nasin | [neriakc](neriakc.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
@@ -1502,6 +1502,6 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Painting | [qeynos](qeynos.md) | BROKEN |
-| The Rogue Take | [neriakc](neriakc.md) | BROKEN |
+| The Rogue Take | [neriakc](neriakc.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |

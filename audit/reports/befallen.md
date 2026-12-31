@@ -150,4 +150,4 @@ A Halloween event NPC from after this client. It never spawns and should be remo
 |---|---|---|
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
-| Thex Mallet Quest | [neriakc](neriakc.md) | PARTIAL |
+| Thex Mallet Quest | [neriakc](neriakc.md) | COMPLETE |

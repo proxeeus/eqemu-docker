@@ -323,7 +323,7 @@ Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gi
 | Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
 | HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |
 | Hukulk's Love | [grobb](grobb.md) | COMPLETE |
-| Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
+| Innoruuk Symbol Quests | [neriakc](neriakc.md) | COMPLETE |
 | Preserved Meat Delivery | [oggok](oggok.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |

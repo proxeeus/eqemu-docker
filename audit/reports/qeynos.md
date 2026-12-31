@@ -2849,8 +2849,8 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | BROKEN |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |
-| Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
-| Incandescent Mask quest | [soltemple](soltemple.md) | BROKEN |
+| Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
+| Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Nesiff's Statue | [qrg](qrg.md) | COMPLETE |
 | Package from Lomarc | [qeynos2](qeynos2.md) | BROKEN |

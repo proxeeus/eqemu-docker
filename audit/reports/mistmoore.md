@@ -156,7 +156,7 @@ Halloween trick-or-treat script for an NPC that doesn't exist in the database; s
 |---|---|---|
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
-| Incandescent Mask quest | [soltemple](soltemple.md) | BROKEN |
+| Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Lord Grimlot's Love | [southkarana](southkarana.md) | PARTIAL |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | BROKEN |

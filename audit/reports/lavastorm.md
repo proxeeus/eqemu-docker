@@ -66,8 +66,8 @@ The gnome meat step of task 141, which is not in the database; she only hands th
 |---|---|---|
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Fire Goblin Runner | [neriakb](neriakb.md) | BROKEN |
-| Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
+| Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
-| Sir Lindeal's Testimony | [neriakc](neriakc.md) | PARTIAL |
+| Sir Lindeal's Testimony | [neriakc](neriakc.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |

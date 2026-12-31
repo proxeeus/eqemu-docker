@@ -8,31 +8,31 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 31 | 4 | 8 | 4 | 3 | 1 | 11 |
+| 31 | 19 | 0 | 0 | 0 | 1 | 11 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Beta Neutral | BROKEN | HIGH | Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too. |
-| Book of Turmoil Quest | BROKEN | HIGH | Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned. |
+| Beta Neutral | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too. |
+| Book of Turmoil Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned. |
 | Bottle of Red Wine | COMPLETE | HIGH | Works: a Red Wine gives faction, experience and the hint about the barkeep. |
-| Death of Lyda Nasin | PARTIAL | HIGH | Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked. |
-| Divine Duty | MISSING | HIGH | Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist. |
-| Fire Beetle Eyes | PARTIAL | HIGH | Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable. |
-| Guild Summons - Hall of the Ebon Mask | PARTIAL | HIGH | The starting note gives the tunic and experience, but the guild's own faction isn't raised. |
+| Death of Lyda Nasin | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked. |
+| Divine Duty | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist. |
+| Fire Beetle Eyes | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable. |
+| Guild Summons - Hall of the Ebon Mask | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but the guild's own faction isn't raised. |
 | Guild Summons - Priests of Innoruuk | COMPLETE | HIGH | Works: the starting note gives the tunic, all six faction changes and experience. |
 | Guild Summons - The Dead Necromancer | COMPLETE | HIGH | Works: the starting note gives the robe, all six faction changes and experience. |
 | Guild Summons - The Dead Shadowknight | COMPLETE | HIGH | Works: the starting note gives the tunic, all six faction changes and experience. |
-| Honeybugger Assassin | MISSING | MED | Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it. |
-| Innoruuk Symbol Quests | BROKEN | HIGH | Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach. |
-| Mammoth Tusks Quest | PARTIAL | HIGH | Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used. |
-| Messages For Neriak | MISSING | HIGH | Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist. |
-| Moss Snakes | PARTIAL | HIGH | The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer. |
+| Honeybugger Assassin | COMPLETE | MED | (Repaired; at the audit MISSING:) Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it. |
+| Innoruuk Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach. |
+| Mammoth Tusks Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used. |
+| Messages For Neriak | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist. |
+| Moss Snakes | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer. |
 | Scroll of G'han | WIKI_ONLY_UNVERIFIED | HIGH | The wiki calls it unsolved and not implemented until long after classic; there is no hand-in or reward to build, and the short background dialogue is missing here. |
-| Sir Lindeal's Testimony | PARTIAL | HIGH | Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing. |
-| The Rogue Take | BROKEN | HIGH | Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest. |
-| Thex Mallet Quest | PARTIAL | MED | Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing. |
+| Sir Lindeal's Testimony | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing. |
+| The Rogue Take | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest. |
+| Thex Mallet Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing. |
 | a spectral shimmer (neriakc) | REPO_ONLY_EXTRA | HIGH | Later era: last step of the Guktan illusion quest for enchanters. It never appears and its item is invisible to this client. Remove it. |
-| Exterminator Gilea (neriakc) | PARTIAL | HIGH | Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items. |
+| Exterminator Gilea (neriakc) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items. |
 | High Priestess Alexandria (neriakc) | REPO_ONLY_EXTRA | HIGH | Later era: Initiate Darkpriest newbie armor and mace for dark elf clerics. All of it works. Remove it if later newbie armor isn't wanted. |
 | Kanthu M-Rekkor (neriakc) | REPO_ONLY_EXTRA | HIGH | Later era: Ashen Bone Mail, the newbie armor of dark elf rogues. Six of seven pieces can be made; the tunic can't, and Kanthu keeps wrong items. Remove it. |
 | Medron Y-Lask (neriakc) | REPO_ONLY_EXTRA | MED | Later era: the last step of Ulraz S`Lon's shadowknight shield. It works, but Medron keeps wrong items. Remove it together with Ulraz's line. |
@@ -48,9 +48,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Beta Neutral
 
-**Beta Neutral** | **BROKEN** | **HIGH** | Classic
+**Beta Neutral** | **COMPLETE** | **HIGH** | Classic
 
-Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too.
+(Repaired; at the audit BROKEN:) Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only reward of this quest, never changes. The rune is the wrong one too.
 
 `wiki:Beta_Neutral`
 
@@ -65,11 +65,11 @@ Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only 
 
 **Missing / broken**
 
-- `[Script]` Mizr gives the Middle rune 10531. The wiki says his is the Bottom one, 10532. Nothing else gives 10532, and Sultin needs all three for the Incandescent Mask. (degrades; [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), `items:10531`, `items:10532`, [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Rune_of_Fortune`) `neriakc-be1217`
-- `[Script]` Wrong items and any other sum of coin are kept: EVENT_ITEM returns nothing. (degrades; [neriakc/Mizr_N-Mar.pl:18](<../../content/quests/neriakc/Mizr_N-Mar.pl#L18>)) `neriakc-ead251`
+- `[Script]` ~~Mizr gives the Middle rune 10531. The wiki says his is the Bottom one, 10532. Nothing else gives 10532, and Sultin needs all three for the Incandescent Mask.~~ **fixed** (degrades; [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), `items:10531`, `items:10532`, [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Rune_of_Fortune`) `neriakc-be1217`
+- `[Script]` ~~Wrong items and any other sum of coin are kept: EVENT_ITEM returns nothing.~~ **fixed** (degrades; [neriakc/Mizr_N-Mar.pl:18](<../../content/quests/neriakc/Mizr_N-Mar.pl#L18>)) `neriakc-ead251`
 - `[Script]` His text never says that a rune costs 50 gold. Sultin and Madame Serena do. (cosmetic; [neriakc/Mizr_N-Mar.pl:11](<../../content/quests/neriakc/Mizr_N-Mar.pl#L11>), [soltemple/Sultin.pl:15](<../../content/quests/soltemple/Sultin.pl#L15>)) `neriakc-3ac784`
-- `[Items/Obtainability]` Mizr's shop also sells the Top rune 10530 at price 0. That rune belongs to Enynti in Mistmoore, and the wiki says Mizr's rune is a hand-in, not a shop item. (degrades; `merchantlist:500615/6`, `items:10530`, `wiki:Incandescent_Mask_Quest`) `neriakc-db3ae4`
-- `[Faction]` The 50 gold branch gives no Beta Neutral (344) faction, which is the whole reward of the quest. (blocks; [neriakc/Mizr_N-Mar.pl:21](<../../content/quests/neriakc/Mizr_N-Mar.pl#L21>), `faction_list:344`, `wiki:Beta_Neutral`) `neriakc-da068d`
+- `[Items/Obtainability]` ~~Mizr's shop also sells the Top rune 10530 at price 0. That rune belongs to Enynti in Mistmoore, and the wiki says Mizr's rune is a hand-in, not a shop item.~~ **fixed** (degrades; `merchantlist:500615/6`, `items:10530`, `wiki:Incandescent_Mask_Quest`) `neriakc-db3ae4`
+- `[Faction]` ~~The 50 gold branch gives no Beta Neutral (344) faction, which is the whole reward of the quest.~~ **fixed** (blocks; [neriakc/Mizr_N-Mar.pl:21](<../../content/quests/neriakc/Mizr_N-Mar.pl#L21>), `faction_list:344`, `wiki:Beta_Neutral`) `neriakc-da068d`
 
 **Steps to full completion**
 
@@ -107,9 +107,9 @@ Mizr takes the 50 gold and gives a rune, but the Beta Neutral faction, the only 
 
 ### Book of Turmoil Quest
 
-**Book of Turmoil Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:neriakb, CROSS_ZONE:oot
+**Book of Turmoil Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:neriakb, CROSS_ZONE:oot
 
-Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned.
+(Repaired; at the audit BROKEN:) Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil and the Glowing Torch can't be earned.
 
 `wiki:Book_of_Turmoil_Quest`
 
@@ -124,9 +124,9 @@ Stops at the murder of Lokar: he never drops his head, so the Book of Turmoil an
 
 **Missing / broken**
 
-- `[Script]` Rysva's Book of Scale repair tests the two torn books before the money. With less than 1000 platinum both no-drop dragon books (19070, 19071) are lost without a reward. (degrades; [neriakb/Rysva_To-Biath.pl:27](<../../content/quests/neriakb/Rysva_To-Biath.pl#L27>), [neriakb/Rysva_To-Biath.pl:35](<../../content/quests/neriakb/Rysva_To-Biath.pl#L35>), [content/plugins/check_handin.pl:12](<../../content/plugins/check_handin.pl#L12>)) `neriakc-c2b8fe`
-- `[NPC/Spawn]` Both Lokars are on Dreadguard Outer. The wiki puts him on Dark Bargainers, as does the unused Lokar_ToBiath (npc 42106, faction set 2518). (cosmetic; `npc_faction:20025`, `npc_faction:2518`, `npc_types:42106`, `wiki:Lokar_To`Biath`) `neriakc-a03cb0`
-- `[Items/Obtainability]` Dark Elf Decapitated Head 13846 drops from nothing. The wiki has Lokar drop it always. (blocks; `items:13846`, `npc_types:42036`, `npc_types:42098`, `wiki:Lokar_To`Biath`) `neriakc-550830`
+- `[Script]` ~~Rysva's Book of Scale repair tests the two torn books before the money. With less than 1000 platinum both no-drop dragon books (19070, 19071) are lost without a reward.~~ **fixed** (degrades; [neriakb/Rysva_To-Biath.pl:27](<../../content/quests/neriakb/Rysva_To-Biath.pl#L27>), [neriakb/Rysva_To-Biath.pl:35](<../../content/quests/neriakb/Rysva_To-Biath.pl#L35>), [content/plugins/check_handin.pl:12](<../../content/plugins/check_handin.pl#L12>)) `neriakc-c2b8fe`
+- `[NPC/Spawn]` ~~Both Lokars are on Dreadguard Outer. The wiki puts him on Dark Bargainers, as does the unused Lokar_ToBiath (npc 42106, faction set 2518).~~ **fixed** (cosmetic; `npc_faction:20025`, `npc_faction:2518`, `npc_types:42106`, `wiki:Lokar_To`Biath`) `neriakc-a03cb0`
+- `[Items/Obtainability]` ~~Dark Elf Decapitated Head 13846 drops from nothing. The wiki has Lokar drop it always.~~ **fixed** (blocks; `items:13846`, `npc_types:42036`, `npc_types:42098`, `wiki:Lokar_To`Biath`) `neriakc-550830`
 - `[Faction]` The Oracle's hand-in lowers 403 (Oracle of Marud), which no NPC has. (cosmetic; [oot/Oracle_of_K-Arnon.pl:87](<../../content/quests/oot/Oracle_of_K-Arnon.pl#L87>), `faction_list:403`) `neriakc-f49f5f`
 - `[Wiki Discrepancy]` Rysva asks for the head and her note but needs only the head. The two note steps give no experience. (cosmetic; [neriakb/Rysva_To-Biath.pl:10](<../../content/quests/neriakb/Rysva_To-Biath.pl#L10>), [neriakb/Rysva_To-Biath.pl:17](<../../content/quests/neriakb/Rysva_To-Biath.pl#L17>), [neriakc/Lokar_To-Biath.pl:23](<../../content/quests/neriakc/Lokar_To-Biath.pl#L23>), `wiki:Book_of_Turmoil_Quest`) `neriakc-4f9f1a`
 
@@ -180,9 +180,9 @@ Works: a Red Wine gives faction, experience and the hint about the barkeep.
 
 ### Death of Lyda Nasin
 
-**Death of Lyda Nasin** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freporte
+**Death of Lyda Nasin** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freporte
 
-Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked.
+(Repaired; at the audit PARTIAL:) Works from Tani to the whip, but the guild faction goes to the wrong faction and nobody's standing is checked.
 
 `wiki:Death_of_Lyda_Nasin`
 
@@ -197,8 +197,8 @@ Works from Tani to the whip, but the guild faction goes to the wrong faction and
 
 **Missing / broken**
 
-- `[Faction]` Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008 (Hall of the Ebon Mask). (degrades; [neriakc/Tani_N-Mar.pl:45](<../../content/quests/neriakc/Tani_N-Mar.pl#L45>), `faction_list:244`, `faction_list:5008`, `npc_faction:20010`) `neriakc-a21e23`
-- `[Faction]` The wiki requires amiable or better. The script has no check. (degrades; [neriakc/Tani_N-Mar.pl:41](<../../content/quests/neriakc/Tani_N-Mar.pl#L41>), `wiki:Death_of_Lyda_Nasin`) `neriakc-c416d1`
+- `[Faction]` ~~Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008 (Hall of the Ebon Mask).~~ **fixed** (degrades; [neriakc/Tani_N-Mar.pl:45](<../../content/quests/neriakc/Tani_N-Mar.pl#L45>), `faction_list:244`, `faction_list:5008`, `npc_faction:20010`) `neriakc-a21e23`
+- `[Faction]` ~~The wiki requires amiable or better. The script has no check.~~ **fixed** (degrades; [neriakc/Tani_N-Mar.pl:41](<../../content/quests/neriakc/Tani_N-Mar.pl#L41>), `wiki:Death_of_Lyda_Nasin`) `neriakc-c416d1`
 - `[Wiki Discrepancy]` Lyda can be there at any hour, sharing her spot with the merchant Lunce Nasin. On the wiki she comes at 9pm. (cosmetic; `spawnentry:9060/10193`, `spawnentry:9060/10011`, `wiki:Death_of_Lyda_Nasin`) `neriakc-2bfe29`
 
 **Steps to full completion**
@@ -218,9 +218,9 @@ Works from Tani to the whip, but the guild faction goes to the wrong faction and
 
 ### Divine Duty
 
-**Divine Duty** | **MISSING** | **HIGH** | Classic
+**Divine Duty** | **COMPLETE** | **HIGH** | Classic
 
-Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist.
+(Repaired; at the audit MISSING:) Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exist.
 
 `wiki:Divine_Duty`
 
@@ -234,7 +234,7 @@ Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exis
 
 **Missing / broken**
 
-- `[Script]` Ulazia W`Selo has no script: she doesn't answer, casts nothing, and keeps the 10, 8 or 6 gold a player gives her. (blocks; `npc_types:42080`, `spawn2:14808`, `wiki:Divine_Duty`) `neriakc-9b680b`
+- `[Script]` ~~Ulazia W`Selo has no script: she doesn't answer, casts nothing, and keeps the 10, 8 or 6 gold a player gives her.~~ **fixed** (blocks; `npc_types:42080`, `spawn2:14808`, `wiki:Divine_Duty`) `neriakc-9b680b`
 - `[Wiki Discrepancy]` The wiki doesn't name the heal. Its message 'You feel much better' fits Healing (12), Greater Healing (15) and Superior Healing (9), but not Light Healing (17). (cosmetic; `wiki:Divine_Duty`, `spells_new:12`, `spells_new:15`, `spells_new:9`, `spells_new:17`) `neriakc-23dbc4`
 
 **Steps to full completion**
@@ -283,9 +283,9 @@ Ulazia W`Selo spawns but has no script, so the paid healing and cures don't exis
 
 ### Fire Beetle Eyes
 
-**Fire Beetle Eyes** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:nektulos
+**Fire Beetle Eyes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nektulos
 
-Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable.
+(Repaired; at the audit PARTIAL:) Works from the box to the reward, but Noxhil gives the box at any faction, where the wiki wants amiable.
 
 `wiki:Fire_Beetle_Eyes`
 
@@ -300,7 +300,7 @@ Works from the box to the reward, but Noxhil gives the box at any faction, where
 
 **Missing / broken**
 
-- `[Faction]` No faction check. The wiki wants amiable or better, and at apprehensive Noxhil refuses with 'How dare you enter my presence?!'. (degrades; [neriakc/Noxhil_V-Sek.pl:21](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L21>), `wiki:Fire_Beetle_Eyes`) `neriakc-1f5149`
+- `[Faction]` ~~No faction check. The wiki wants amiable or better, and at apprehensive Noxhil refuses with 'How dare you enter my presence?!'.~~ **fixed** (degrades; [neriakc/Noxhil_V-Sek.pl:21](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L21>), `wiki:Fire_Beetle_Eyes`) `neriakc-1f5149`
 - `[Wiki Discrepancy]` The keyword is 'collecting beetle eyes', not 'collecting fire beetle eyes'. His own text gives it. (cosmetic; [neriakc/Noxhil_V-Sek.pl:19](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L19>)) `neriakc-94bbeb`
 
 **Steps to full completion**
@@ -322,9 +322,9 @@ Works from the box to the reward, but Noxhil gives the box at any faction, where
 
 ### Guild Summons - Hall of the Ebon Mask
 
-**Guild Summons - Hall of the Ebon Mask** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Hall of the Ebon Mask** | **COMPLETE** | **HIGH** | Classic
 
-The starting note gives the tunic and experience, but the guild's own faction isn't raised.
+(Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but the guild's own faction isn't raised.
 
 `wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask`
 
@@ -338,7 +338,7 @@ The starting note gives the tunic and experience, but the guild's own faction is
 
 **Missing / broken**
 
-- `[Faction]` The +100 goes to faction 244 (Ebon Mask), which no NPC has. The wiki names Hall of the Ebon Mask (5008). (degrades; [neriakc/Eolorn_J-Axx.pl:39](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L39>), `faction_list:244`, `faction_list:5008`, `npc_faction:1736`, `wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask`) `neriakc-d143a3`
+- `[Faction]` ~~The +100 goes to faction 244 (Ebon Mask), which no NPC has. The wiki names Hall of the Ebon Mask (5008).~~ **fixed** (degrades; [neriakc/Eolorn_J-Axx.pl:39](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L39>), `faction_list:244`, `faction_list:5008`, `npc_faction:1736`, `wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask`) `neriakc-d143a3`
 - `[Wiki Discrepancy]` The wiki's reward line says Old Gray Tunic*, its text Old Black Tunic*. The script gives the black one, the rogue item for dark elves. (cosmetic; `items:13581`, `items:13505`, `wiki:Guild_Summons_-_Hall_of_the_Ebon_Mask`) `neriakc-cb8325`
 
 **Steps to full completion**
@@ -416,9 +416,9 @@ Works: the starting note gives the tunic, all six faction changes and experience
 
 ### Honeybugger Assassin
 
-**Honeybugger Assassin** | **MISSING** | **MED** | Classic, CROSS_ZONE:misty
+**Honeybugger Assassin** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:misty
 
-Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it.
+(Repaired; at the audit MISSING:) Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nobody takes it.
 
 `wiki:Honeybugger_Assassin`
 
@@ -433,8 +433,8 @@ Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nob
 
 **Missing / broken**
 
-- `[Script]` Pazin Punox has no dialogue about Lil Honeybugger and no hand-in for her head. (blocks; [neriakc/Pazin_Punox.pl:4](<../../content/quests/neriakc/Pazin_Punox.pl#L4>), [neriakc/Pazin_Punox.pl:16](<../../content/quests/neriakc/Pazin_Punox.pl#L16>)) `neriakc-ef3778`
-- `[Items/Obtainability]` Lil Honeybugger's Head (13890) can't be obtained: both versions of Lil have no loot table. (blocks; `items:13890`, `npc_types:33081`, `npc_types:33129`) `neriakc-790aba`
+- `[Script]` ~~Pazin Punox has no dialogue about Lil Honeybugger and no hand-in for her head.~~ **fixed** (blocks; [neriakc/Pazin_Punox.pl:4](<../../content/quests/neriakc/Pazin_Punox.pl#L4>), [neriakc/Pazin_Punox.pl:16](<../../content/quests/neriakc/Pazin_Punox.pl#L16>)) `neriakc-ef3778`
+- `[Items/Obtainability]` ~~Lil Honeybugger's Head (13890) can't be obtained: both versions of Lil have no loot table.~~ **fixed** (blocks; `items:13890`, `npc_types:33081`, `npc_types:33129`) `neriakc-790aba`
 - `[Wiki Discrepancy]` The wiki page is incomplete: no start keywords, the final text is only a paraphrase, and the reward is just 'garbage from other guild exploits'. It also says Lil drops a Case of Jumjum Juice (13411), while the wiki's item page says no mob drops it; here Ilscent Tagglefoot gives it. (cosmetic; `wiki:Honeybugger_Assassin`, `wiki:Case_of_Jumjum_Juice`, [rivervale/Ilscent_Tagglefoot.lua:8](<../../content/quests/rivervale/Ilscent_Tagglefoot.lua#L8>)) `neriakc-441e35`
 
 **Steps to full completion**
@@ -467,9 +467,9 @@ Both NPCs spawn, but Pazin never asks for the head, Lil doesn't drop it, and nob
 
 ### Innoruuk Symbol Quests
 
-**Innoruuk Symbol Quests** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:nektulos, CROSS_ZONE:neriaka, CROSS_ZONE:neriakb, CROSS_ZONE:commons, CROSS_ZONE:lfaydark, CROSS_ZONE:steamfont
+**Innoruuk Symbol Quests** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:nektulos, CROSS_ZONE:neriaka, CROSS_ZONE:neriakb, CROSS_ZONE:commons, CROSS_ZONE:lfaydark, CROSS_ZONE:steamfont
 
-Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach.
+(Repaired; at the audit BROKEN:) Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the Disciple and Regent Symbols are out of reach.
 
 `wiki:Innoruuk_Symbol_Quests`
 
@@ -485,12 +485,12 @@ Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the D
 
 **Missing / broken**
 
-- `[Script]` The spy's line runs in EVENT_SPAWN, where $name is empty. (cosmetic; [neriakb/#a_leatherfoot_spy.pl:5](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L5>)) `neriakc-866d13`
+- `[Script]` ~~The spy's line runs in EVENT_SPAWN, where $name is empty.~~ **fixed** (cosmetic; [neriakb/#a_leatherfoot_spy.pl:5](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L5>)) `neriakc-866d13`
 - `[Script]` Ithvol's and Perrir's reward texts use quest::emote, so they read as an action instead of speech. (cosmetic; [neriakc/Ithvol_K-Jasn.pl:28](<../../content/quests/neriakc/Ithvol_K-Jasn.pl#L28>), [neriakc/Perrir_Zexus.pl:32](<../../content/quests/neriakc/Perrir_Zexus.pl#L32>)) `neriakc-d66117`
-- `[NPC/Spawn]` Draxiz spawns npc 41104, a level 30 invisible vengeful_spirit. No leatherfoot spy exists in the database, although its script #a_leatherfoot_spy.pl does. (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `npc_types:41104`, [neriakb/#a_leatherfoot_spy.pl:1](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L1>), `wiki:A_Leatherfoot_Spy`) `neriakc-da5e83`
-- `[NPC/Spawn]` The spawn point has x and y swapped: x -158, y -506. All spawns of neriakb lie between x -1239 and -476 and y -271 and 178. The wiki's /loc (-180, -560) gives y first. (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `spawn2:6727`, `wiki:A_Leatherfoot_Spy`) `neriakc-6315eb`
-- `[Items/Obtainability]` Head of a Halfling Spy 12497 drops from nothing, so Ithvol can't be given what he needs for the Disciple Symbol 1370, and the Regent Symbol 1371 needs that one. (blocks; `items:12497`, `npc_types:41104`, [neriakc/Ithvol_K-Jasn.pl:27](<../../content/quests/neriakc/Ithvol_K-Jasn.pl#L27>), [neriakc/Ithvol_K-Jasn.pl:38](<../../content/quests/neriakc/Ithvol_K-Jasn.pl#L38>)) `neriakc-2a2568`
-- `[Faction]` On the wiki Perrir turns away players who are dubious or apprehensive. The script talks to and rewards anyone. (degrades; [neriakc/Perrir_Zexus.pl:14](<../../content/quests/neriakc/Perrir_Zexus.pl#L14>), [neriakc/Perrir_Zexus.pl:31](<../../content/quests/neriakc/Perrir_Zexus.pl#L31>), `wiki:Innoruuk_Symbol_Quests`) `neriakc-2c00f3`
+- `[NPC/Spawn]` ~~Draxiz spawns npc 41104, a level 30 invisible vengeful_spirit. No leatherfoot spy exists in the database, although its script #a_leatherfoot_spy.pl does.~~ **fixed** (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `npc_types:41104`, [neriakb/#a_leatherfoot_spy.pl:1](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L1>), `wiki:A_Leatherfoot_Spy`) `neriakc-da5e83`
+- `[NPC/Spawn]` ~~The spawn point has x and y swapped: x -158, y -506. All spawns of neriakb lie between x -1239 and -476 and y -271 and 178. The wiki's /loc (-180, -560) gives y first.~~ **fixed** (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `spawn2:6727`, `wiki:A_Leatherfoot_Spy`) `neriakc-6315eb`
+- `[Items/Obtainability]` ~~Head of a Halfling Spy 12497 drops from nothing, so Ithvol can't be given what he needs for the Disciple Symbol 1370, and the Regent Symbol 1371 needs that one.~~ **fixed** (blocks; `items:12497`, `npc_types:41104`, [neriakc/Ithvol_K-Jasn.pl:27](<../../content/quests/neriakc/Ithvol_K-Jasn.pl#L27>), [neriakc/Ithvol_K-Jasn.pl:38](<../../content/quests/neriakc/Ithvol_K-Jasn.pl#L38>)) `neriakc-2a2568`
+- `[Faction]` ~~On the wiki Perrir turns away players who are dubious or apprehensive. The script talks to and rewards anyone.~~ **fixed** (degrades; [neriakc/Perrir_Zexus.pl:14](<../../content/quests/neriakc/Perrir_Zexus.pl#L14>), [neriakc/Perrir_Zexus.pl:31](<../../content/quests/neriakc/Perrir_Zexus.pl#L31>), `wiki:Innoruuk_Symbol_Quests`) `neriakc-2c00f3`
 - `[Wiki Discrepancy]` The Initiate hand-in leaves out Primordial Malice, a faction no NPC has, and its reward text is made up. (cosmetic; [neriakc/Perrir_Zexus.pl:32](<../../content/quests/neriakc/Perrir_Zexus.pl#L32>), [neriakc/Perrir_Zexus.pl:39](<../../content/quests/neriakc/Perrir_Zexus.pl#L39>), `wiki:Innoruuk_Symbol_Quests`) `neriakc-365d86`
 
 **Steps to full completion**
@@ -532,9 +532,9 @@ Only the Initiate Symbol can be earned: the halfling spy doesn't exist, so the D
 
 ### Mammoth Tusks Quest
 
-**Mammoth Tusks Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost, CROSS_ZONE:erudsxing
+**Mammoth Tusks Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost, CROSS_ZONE:erudsxing
 
-Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used.
+(Repaired; at the audit PARTIAL:) Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isle beetle chest is missing, and one of the four spells can't be used.
 
 `wiki:Mammoth_Tusks_Quest`
 
@@ -549,9 +549,9 @@ Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isl
 
 **Missing / broken**
 
-- `[Script]` The Kerra Isle half is missing. The wiki has Noxhil give a chest to fill with Kerra Isle beetle eyes and take it together with one tusk. Here he asks for two tusks, with text marked as made up. (degrades; [neriakc/Noxhil_V-Sek.pl:26](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L26>), [neriakc/Noxhil_V-Sek.pl:42](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L42>), `items:17932`, `wiki:Mammoth_Tusks_Quest`) `neriakc-73fa04`
-- `[Items/Obtainability]` One reward in four is Lesser Summon Corpse. No class can learn spell 2213 here, and the client's spells end at id 2010. (degrades; [neriakc/Noxhil_V-Sek.pl:54](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L54>), `items:28216`, `spells_new:2213`) `neriakc-66e8f3`
-- `[Wiki Discrepancy]` The wiki's one named reward, Engulfing Darkness, also a level 12 necromancer spell, is not in the list. (cosmetic; [neriakc/Noxhil_V-Sek.pl:54](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L54>), `items:15355`, `wiki:Mammoth_Tusks_Quest`) `neriakc-4dd191`
+- `[Script]` ~~The Kerra Isle half is missing. The wiki has Noxhil give a chest to fill with Kerra Isle beetle eyes and take it together with one tusk. Here he asks for two tusks, with text marked as made up.~~ **fixed** (degrades; [neriakc/Noxhil_V-Sek.pl:26](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L26>), [neriakc/Noxhil_V-Sek.pl:42](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L42>), `items:17932`, `wiki:Mammoth_Tusks_Quest`) `neriakc-73fa04`
+- `[Items/Obtainability]` ~~One reward in four is Lesser Summon Corpse. No class can learn spell 2213 here, and the client's spells end at id 2010.~~ **fixed** (degrades; [neriakc/Noxhil_V-Sek.pl:54](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L54>), `items:28216`, `spells_new:2213`) `neriakc-66e8f3`
+- `[Wiki Discrepancy]` ~~The wiki's one named reward, Engulfing Darkness, also a level 12 necromancer spell, is not in the list.~~ **fixed** (cosmetic; [neriakc/Noxhil_V-Sek.pl:54](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L54>), `items:15355`, `wiki:Mammoth_Tusks_Quest`) `neriakc-4dd191`
 
 **Steps to full completion**
 
@@ -589,9 +589,9 @@ Can be finished, but as a different quest: Noxhil takes two tusks, the Kerra Isl
 
 ### Messages For Neriak
 
-**Messages For Neriak** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:commons, CROSS_ZONE:highpass
+**Messages For Neriak** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:commons, CROSS_ZONE:highpass
 
-Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist.
+(Repaired; at the audit MISSING:) Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no message, and Loveal takes none. The items exist.
 
 `wiki:Messages_For_Neriak`
 
@@ -605,9 +605,9 @@ Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no 
 
 **Missing / broken**
 
-- `[Script]` Noxhil never mentions [courier duties] and doesn't give the Sealed List 18890. (blocks; [neriakc/Noxhil_V-Sek.pl:19](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L19>), `items:18890`, `wiki:Messages_For_Neriak`) `neriakc-cf3a8d`
-- `[Script]` Kizdean doesn't answer to 'messages for Neriak', so the Sealed Letter 18889 has no source. (blocks; [commons/Kizdean_Gix.pl:4](<../../content/quests/commons/Kizdean_Gix.pl#L4>), `items:18889`, `wiki:Messages_For_Neriak`) `neriakc-6043bc`
-- `[Script]` Loveal has no hand-in for the letter and gives it back. (blocks; [neriakc/Loveal_S-Nez.pl:27](<../../content/quests/neriakc/Loveal_S-Nez.pl#L27>), `wiki:Messages_For_Neriak`) `neriakc-c5fe26`
+- `[Script]` ~~Noxhil never mentions [courier duties] and doesn't give the Sealed List 18890.~~ **fixed** (blocks; [neriakc/Noxhil_V-Sek.pl:19](<../../content/quests/neriakc/Noxhil_V-Sek.pl#L19>), `items:18890`, `wiki:Messages_For_Neriak`) `neriakc-cf3a8d`
+- `[Script]` ~~Kizdean doesn't answer to 'messages for Neriak', so the Sealed Letter 18889 has no source.~~ **fixed** (blocks; [commons/Kizdean_Gix.pl:4](<../../content/quests/commons/Kizdean_Gix.pl#L4>), `items:18889`, `wiki:Messages_For_Neriak`) `neriakc-6043bc`
+- `[Script]` ~~Loveal has no hand-in for the letter and gives it back.~~ **fixed** (blocks; [neriakc/Loveal_S-Nez.pl:27](<../../content/quests/neriakc/Loveal_S-Nez.pl#L27>), `wiki:Messages_For_Neriak`) `neriakc-c5fe26`
 - `[Wiki Discrepancy]` The wiki page is incomplete: it has no words for Cytodl Krish, no coin amount and no third contact. (cosmetic; `wiki:Messages_For_Neriak`) `neriakc-a98679`
 
 **Steps to full completion**
@@ -663,9 +663,9 @@ Nothing of the courier errand is there: Noxhil doesn't offer it, Kizdean has no 
 
 ### Moss Snakes
 
-**Moss Snakes** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:nektulos
+**Moss Snakes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nektulos
 
-The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer.
+(Repaired; at the audit PARTIAL:) The shield can be earned, but there is no experience, the guild faction goes to the wrong faction, and half of the greeting's keywords get no answer.
 
 `wiki:Moss_Snakes`
 
@@ -680,9 +680,9 @@ The shield can be earned, but there is no experience, the guild faction goes to 
 
 **Missing / broken**
 
-- `[Script]` No experience is given. The wiki has experience as a main reason to repeat this quest. (degrades; [neriakc/Hekzin_G-Zule.pl:18](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L18>), `wiki:Moss_Snakes`) `neriakc-1a6be5`
-- `[Script]` The greeting offers [joining this house of rogues], but only 'i am joining this house of rogues' is heard. The wiki's 'I am interested in joining this house of rogues' gets no answer, and neither does the bare keyword [new rogue] or [Dark Shield of Ebon]. (degrades; [neriakc/Hekzin_G-Zule.pl:5](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L5>), [neriakc/Hekzin_G-Zule.pl:9](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L9>), [neriakc/Hekzin_G-Zule.pl:12](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L12>), `wiki:Moss_Snakes`) `neriakc-9d972c`
-- `[Faction]` Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008. (degrades; [neriakc/Hekzin_G-Zule.pl:24](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L24>), `faction_list:244`, `faction_list:5008`, `npc_faction:2239`) `neriakc-320763`
+- `[Script]` ~~No experience is given. The wiki has experience as a main reason to repeat this quest.~~ **fixed** (degrades; [neriakc/Hekzin_G-Zule.pl:18](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L18>), `wiki:Moss_Snakes`) `neriakc-1a6be5`
+- `[Script]` ~~The greeting offers [joining this house of rogues], but only 'i am joining this house of rogues' is heard. The wiki's 'I am interested in joining this house of rogues' gets no answer, and neither does the bare keyword [new rogue] or [Dark Shield of Ebon].~~ **fixed** (degrades; [neriakc/Hekzin_G-Zule.pl:5](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L5>), [neriakc/Hekzin_G-Zule.pl:9](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L9>), [neriakc/Hekzin_G-Zule.pl:12](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L12>), `wiki:Moss_Snakes`) `neriakc-9d972c`
+- `[Faction]` ~~Raises faction 244 (Ebon Mask), which no NPC has. The guild is 5008.~~ **fixed** (degrades; [neriakc/Hekzin_G-Zule.pl:24](<../../content/quests/neriakc/Hekzin_G-Zule.pl#L24>), `faction_list:244`, `faction_list:5008`, `npc_faction:2239`) `neriakc-320763`
 
 **Steps to full completion**
 
@@ -747,9 +747,9 @@ The wiki calls it unsolved and not implemented until long after classic; there i
 
 ### Sir Lindeal's Testimony
 
-**Sir Lindeal's Testimony** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:lavastorm
+**Sir Lindeal's Testimony** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lavastorm
 
-Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Works from the greeting to the Cloak of the Undead Eye, but the faction requirement is missing.
 
 `wiki:Sir_Lindeal's_Testimony`
 
@@ -763,7 +763,7 @@ Works from the greeting to the Cloak of the Undead Eye, but the faction requirem
 
 **Missing / broken**
 
-- `[Faction]` The wiki says the quest can't be done at indifferent and that Loveal turns players away at apprehensive. The script has no check. (degrades; [neriakc/Loveal_S-Nez.pl:11](<../../content/quests/neriakc/Loveal_S-Nez.pl#L11>), [neriakc/Loveal_S-Nez.pl:28](<../../content/quests/neriakc/Loveal_S-Nez.pl#L28>), `wiki:Sir_Lindeal's_Testimony`) `neriakc-16dd5c`
+- `[Faction]` ~~The wiki says the quest can't be done at indifferent and that Loveal turns players away at apprehensive. The script has no check.~~ **fixed** (degrades; [neriakc/Loveal_S-Nez.pl:11](<../../content/quests/neriakc/Loveal_S-Nez.pl#L11>), [neriakc/Loveal_S-Nez.pl:28](<../../content/quests/neriakc/Loveal_S-Nez.pl#L28>), `wiki:Sir_Lindeal's_Testimony`) `neriakc-16dd5c`
 - `[Wiki Discrepancy]` Pays 14 silver; the wiki says about 14 gold. The comment in the script shows that silver was meant. (cosmetic; [neriakc/Loveal_S-Nez.pl:31](<../../content/quests/neriakc/Loveal_S-Nez.pl#L31>), `wiki:Sir_Lindeal's_Testimony`) `neriakc-677b4e`
 
 **Steps to full completion**
@@ -786,9 +786,9 @@ Works from the greeting to the Cloak of the Undead Eye, but the faction requirem
 
 ### The Rogue Take
 
-**The Rogue Take** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:freporte
+**The Rogue Take** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freporte
 
-Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest.
+(Repaired; at the audit BROKEN:) Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't in the harbor, and Eolorn takes no chest.
 
 `wiki:The_Rogue_Take`
 
@@ -803,11 +803,11 @@ Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't
 
 **Missing / broken**
 
-- `[Script]` Eolorn has no hand-in for the chest, so there is no reward. (blocks; [neriakc/Eolorn_J-Axx.pl:34](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L34>), `wiki:The_Rogue_Take`) `neriakc-53db19`
-- `[Script]` Giz doesn't answer to the letter or the errand, so the player never learns where the chest is. (degrades; [freporte/Giz_Dinree.lua:1](<../../content/quests/freporte/Giz_Dinree.lua#L1>), `wiki:The_Rogue_Take`) `neriakc-520da5`
+- `[Script]` ~~Eolorn has no hand-in for the chest, so there is no reward.~~ **fixed** (blocks; [neriakc/Eolorn_J-Axx.pl:34](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L34>), `wiki:The_Rogue_Take`) `neriakc-53db19`
+- `[Script]` ~~Giz doesn't answer to the letter or the errand, so the player never learns where the chest is.~~ **fixed** (degrades; [freporte/Giz_Dinree.lua:1](<../../content/quests/freporte/Giz_Dinree.lua#L1>), `wiki:The_Rogue_Take`) `neriakc-520da5`
 - `[Script]` Any sentence with 'chest' or 'take' triggers Eolorn's answers, and each 'chest' gives the letter again. (cosmetic; [neriakc/Eolorn_J-Axx.pl:17](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L17>), [neriakc/Eolorn_J-Axx.pl:20](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L20>)) `neriakc-73b7b0`
-- `[Items/Obtainability]` Locked Chest 13891 has no source. On the wiki it lies in the harbor at /loc -406, -1150. (blocks; `items:13891`, `ground_spawns:28`, `wiki:The_Rogue_Take`) `neriakc-0d9694`
-- `[Faction]` The wiki requires amiable or better; Eolorn gives the letter to anyone. (degrades; [neriakc/Eolorn_J-Axx.pl:20](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L20>), `wiki:The_Rogue_Take`) `neriakc-5ae8cc`
+- `[Items/Obtainability]` ~~Locked Chest 13891 has no source. On the wiki it lies in the harbor at /loc -406, -1150.~~ **fixed** (blocks; `items:13891`, `ground_spawns:28`, `wiki:The_Rogue_Take`) `neriakc-0d9694`
+- `[Faction]` ~~The wiki requires amiable or better; Eolorn gives the letter to anyone.~~ **fixed** (degrades; [neriakc/Eolorn_J-Axx.pl:20](<../../content/quests/neriakc/Eolorn_J-Axx.pl#L20>), `wiki:The_Rogue_Take`) `neriakc-5ae8cc`
 
 **Steps to full completion**
 
@@ -850,9 +850,9 @@ Eolorn gives the letter, and then nothing works: Giz ignores it, the chest isn't
 
 ### Thex Mallet Quest
 
-**Thex Mallet Quest** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:commons, CROSS_ZONE:befallen
+**Thex Mallet Quest** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:commons, CROSS_ZONE:befallen
 
-Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing.
+(Repaired; at the audit PARTIAL:) Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone who comes to give him the note, and Loveal rewards players of any standing.
 
 `wiki:Thex_Mallet_Quest`
 
@@ -869,8 +869,8 @@ Can be done up to the Reaper of the Dead, but Skeleton Lrodd attacks everyone wh
 **Missing / broken**
 
 - `[Script]` Each note spawns another Windstream, even if one is already up. (cosmetic; [befallen/skeleton_Lrodd.lua:6](<../../content/quests/befallen/skeleton_Lrodd.lua#L6>)) `neriakc-4b0054`
-- `[NPC/Spawn]` Skeleton Lrodd is KOS to every race (Befallen Inhabitants, -1000) and undead, so he attacks on sight and an engaged NPC refuses trades. The wiki says he is indifferent to all players. Only invisibility versus undead gets near him, and opening the trade breaks it. (degrades; `npc_faction:3050`, `faction_list_mod:4554`, `npc_types:36040`, `npc_types:36064`, [server/zone/client_packet.cpp:15859](<../../server/zone/client_packet.cpp#L15859>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), `wiki:Thex_Mallet_Quest`) `neriakc-f12348`
-- `[Faction]` The wiki requires amiable with The Dead for the last hand-in. The script has no faction check. (degrades; [neriakc/Loveal_S-Nez.pl:40](<../../content/quests/neriakc/Loveal_S-Nez.pl#L40>), `wiki:Thex_Mallet_Quest`) `neriakc-b90ef9`
+- `[NPC/Spawn]` ~~Skeleton Lrodd is KOS to every race (Befallen Inhabitants, -1000) and undead, so he attacks on sight and an engaged NPC refuses trades. The wiki says he is indifferent to all players. Only invisibility versus undead gets near him, and opening the trade breaks it.~~ **fixed** (degrades; `npc_faction:3050`, `faction_list_mod:4554`, `npc_types:36040`, `npc_types:36064`, [server/zone/client_packet.cpp:15859](<../../server/zone/client_packet.cpp#L15859>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), `wiki:Thex_Mallet_Quest`) `neriakc-f12348`
+- `[Faction]` ~~The wiki requires amiable with The Dead for the last hand-in. The script has no faction check.~~ **fixed** (degrades; [neriakc/Loveal_S-Nez.pl:40](<../../content/quests/neriakc/Loveal_S-Nez.pl#L40>), `wiki:Thex_Mallet_Quest`) `neriakc-b90ef9`
 - `[Wiki Discrepancy]` Loveal also pays 14 silver, and the Ring of the Dead (13393, 13394) has no source. The wiki says the ring was removed in December 1999. (cosmetic; [neriakc/Loveal_S-Nez.pl:43](<../../content/quests/neriakc/Loveal_S-Nez.pl#L43>), `items:13393`, `items:13394`, `wiki:Thex_Mallet_Quest`) `neriakc-765d54`
 
 **Steps to full completion**
@@ -925,9 +925,9 @@ Later era: last step of the Guktan illusion quest for enchanters. It never appea
 
 ### Exterminator Gilea (neriakc)
 
-**Exterminator Gilea (neriakc)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Exterminator Gilea (neriakc)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items.
+(Repaired; at the audit PARTIAL:) Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wrong items.
 
 `repo:neriakc/Exterminator_Gilea`
 
@@ -939,7 +939,7 @@ Four Rat Whiskers give coin, faction and a little experience, but Gilea keeps wr
 
 **Missing / broken**
 
-- `[Script]` Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items. (degrades; [neriakc/Exterminator_Gilea.pl:7](<../../content/quests/neriakc/Exterminator_Gilea.pl#L7>)) `neriakc-c59a0e`
+- `[Script]` ~~Wrong items, or fewer than four whiskers, are kept: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [neriakc/Exterminator_Gilea.pl:7](<../../content/quests/neriakc/Exterminator_Gilea.pl#L7>)) `neriakc-c59a0e`
 - `[Wiki Discrepancy]` The wiki has no page for Gilea and no quest for her. Nothing found shows its era. (cosmetic; `wiki:Rat_Whiskers`) `neriakc-3c876c`
 
 **Steps to full completion**
@@ -1224,7 +1224,7 @@ Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridl
 
 ## Other defects in this zone
 
-- `[Faction]` Mizr's step of the Coin of Tash quest raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs use 415 Temple of Solusek Ro. Change line 40 to quest::faction(415, 10). (degrades; [neriakc/Mizr_N-Mar.pl:40](<../../content/quests/neriakc/Mizr_N-Mar.pl#L40>), `faction_list:5031`, `faction_list:415`) `neriakc-0fc34a`
+- `[Faction]` Mizr's step of the Coin of Tash quest raises faction 5031 Temple Of Sol Ro, which no NPC has. The temple's NPCs use 415 Temple of Solusek Ro. Change line 40 to quest::faction(415, 10). (degrades; [neriakc/Mizr_N-Mar.pl:40](<../../content/quests/neriakc/Mizr_N-Mar.pl#L40>), `faction_list:5031`, `faction_list:415`) `neriakc-0fc34a` **fixed**
 
 ## Quests from other zones that pass through
 
@@ -1232,8 +1232,8 @@ Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridl
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Hukulk's Love | [grobb](grobb.md) | COMPLETE |
-| Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
-| Incandescent Mask quest | [soltemple](soltemple.md) | BROKEN |
+| Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
+| Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Innoruuk Recommendation | [grobb](grobb.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |

@@ -366,7 +366,7 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Evil Research | [sro](sro.md) | PARTIAL |
 | Fabian's Strings | [freporte](freporte.md) | COMPLETE |
-| Incandescent Armor Quests | [soltemple](soltemple.md) | BROKEN |
+| Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | PARTIAL |
