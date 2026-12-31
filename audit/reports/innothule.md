@@ -194,7 +194,7 @@ Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) t
 | Help Hergor Get Fatter | [grobb](grobb.md) | COMPLETE |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Hukulk's Love | [grobb](grobb.md) | COMPLETE |
-| Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
+| Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
 | Majik Power | [grobb](grobb.md) | COMPLETE |
 | Marda's Secret Mission | [oggok](oggok.md) | COMPLETE |
 | Noble Hunters | [oggok](oggok.md) | COMPLETE |

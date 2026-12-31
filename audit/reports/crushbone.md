@@ -235,7 +235,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Crushbone Shoulderpads Quest | [kaladima](kaladima.md) | PARTIAL |
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | COMPLETE |
-| Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
+| Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Parrying Pick Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Scouts Cape Quest | [gfaydark](gfaydark.md) | COMPLETE |

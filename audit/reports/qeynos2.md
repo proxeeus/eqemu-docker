@@ -1885,7 +1885,7 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 | Peacekeeper Staff Quest | [erudnext](erudnext.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
-| Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
+| Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | Taxes | [qeynos](qeynos.md) | BROKEN |
 | The Blessed Ring | [qeynos](qeynos.md) | WIKI_ONLY_UNVERIFIED |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |

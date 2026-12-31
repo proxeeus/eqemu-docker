@@ -315,18 +315,18 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 | Quest | Audited in | Status |
 |---|---|---|
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
-| Blackburrow Stout Quest | [rivervale](rivervale.md) | PARTIAL |
+| Blackburrow Stout Quest | [rivervale](rivervale.md) | COMPLETE |
 | Cleric Supplies | [rivervale](rivervale.md) | COMPLETE |
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
-| Deputy Tagil's Debt | [rivervale](rivervale.md) | PARTIAL |
+| Deputy Tagil's Debt | [rivervale](rivervale.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Honey Jum Quest | [rivervale](rivervale.md) | COMPLETE |
 | Honeybugger Assassin | [neriakc](neriakc.md) | COMPLETE |
-| Hungry Deputy | [rivervale](rivervale.md) | PARTIAL |
+| Hungry Deputy | [rivervale](rivervale.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
-| Runnyeye Warbeads (Rivervale) | [rivervale](rivervale.md) | PARTIAL |
+| Runnyeye Warbeads (Rivervale) | [rivervale](rivervale.md) | COMPLETE |
 | The Bloody Shank | [highkeep](highkeep.md) | COMPLETE |
 | The Cigar | [halas](halas.md) | COMPLETE |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |

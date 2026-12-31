@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 631, PARTIAL 269, BROKEN 97, MISSING 31, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 647, PARTIAL 253, BROKEN 97, MISSING 31, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -75,7 +75,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [qeytoqrg](manifests/qeytoqrg.json) | The Qeynos Hills | Classic | 4 | 1 | 4 | 0 | 23 | 56 | done | [report](reports/qeytoqrg.md): 9 audited, COMPLETE 2, PARTIAL 3, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [qrg](manifests/qrg.json) | The Surefall Glade | Classic | 12 | 0 | 7 | 4 | 9 | 24 | done | [report](reports/qrg.md): 19 audited, COMPLETE 5, PARTIAL 7, BROKEN 1, REPO_ONLY_EXTRA 6 |
 | [rathemtn](manifests/rathemtn.json) | The Rathe Mountains | Classic | 8 | 0 | 7 | 1 | 16 | 66 | done | [report](reports/rathemtn.md): 15 audited, PARTIAL 4, BROKEN 4, REPO_ONLY_EXTRA 7 |
-| [rivervale](manifests/rivervale.json) | Rivervale | Classic | 20 | 0 | 20 | 7 | 5 | 94 | done | [report](reports/rivervale.md): 40 audited, COMPLETE 5, PARTIAL 16, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 18 |
+| [rivervale](manifests/rivervale.json) | Rivervale | Classic | 20 | 0 | 20 | 7 | 5 | 94 | done | [report](reports/rivervale.md): 40 audited, COMPLETE 21, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 18 |
 | [runnyeye](manifests/runnyeye.json) | The Liberated Citadel of Runnyeye | Classic | 0 | 0 | 0 | 0 | 5 | 47 | done | [report](reports/runnyeye.md): 0 audited |
 | [soldunga](manifests/soldunga.json) | Solusek's Eye | Classic | 0 | 0 | 0 | 0 | 7 | 49 | done | [report](reports/soldunga.md): 0 audited |
 | [soldungb](manifests/soldungb.json) | Nagafen's Lair | Classic | 0 | 0 | 0 | 0 | 4 | 18 | done | [report](reports/soldungb.md): 0 audited |

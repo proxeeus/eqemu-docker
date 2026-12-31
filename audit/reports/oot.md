@@ -384,7 +384,7 @@ Later era: the last step of the phylactery quest, a Velious armor piece and a to
 | Journal Strongbox | [freportw](freportw.md) | COMPLETE |
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Knight Card Quest | [kaladima](kaladima.md) | COMPLETE |
-| Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
+| Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
 | Miners Pick | [kaladimb](kaladimb.md) | COMPLETE |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
