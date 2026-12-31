@@ -8,22 +8,22 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 19 | 2 | 8 | 3 | 0 | 0 | 6 |
+| 19 | 12 | 0 | 1 | 0 | 0 | 6 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bandit Sisters | BROKEN | HIGH | The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so the four necklaces can't be collected. |
-| Bard Mail | PARTIAL | HIGH | Both routes work with the wiki's phrases, but the bards don't understand the obvious answer to their own question. |
-| Bone Chips Felwithe | PARTIAL | MED | Four bone chips give the spell, faction and experience, but the wiki's minimum faction isn't checked. |
-| Going Postal (Felwithe to Kelethin) | PARTIAL | HIGH | The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them. |
+| Bandit Sisters | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so the four necklaces can't be collected. |
+| Bard Mail | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both routes work with the wiki's phrases, but the bards don't understand the obvious answer to their own question. |
+| Bone Chips Felwithe | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Four bone chips give the spell, faction and experience, but the wiki's minimum faction isn't checked. |
+| Going Postal (Felwithe to Kelethin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them. |
 | Guild Summons - Cathedral of Fortitude | COMPLETE | HIGH | Works: the starting note gives the tunic, all three faction changes and experience. |
-| Illegible Scrolls (Felwithe) | PARTIAL | HIGH | An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list. |
-| Orc Runner (Felwithe) | PARTIAL | HIGH | Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item. |
-| Princess Lenya (Quest) | PARTIAL | HIGH | (Repaired; at the audit BROKEN:) Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned. |
-| The Falchion | PARTIAL | HIGH | Can be finished and gives the right falchion, but the kindly faction minimum isn't checked. |
+| Illegible Scrolls (Felwithe) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list. |
+| Orc Runner (Felwithe) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item. |
+| Princess Lenya (Quest) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned. |
+| The Falchion | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished and gives the right falchion, but the kindly faction minimum isn't checked. |
 | The Mystic Cloak | COMPLETE | HIGH | Works from the bronze key to the Mystic Cloak. Two of the three hand-ins give no experience and one of Tolkar's lines is hard to reach. |
-| The Realm of Heroes -- Felwithe | PARTIAL | HIGH | Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply. |
-| Tunare Symbol Quests | BROKEN | HIGH | The Initiate symbol works. The Disciple symbol can't be done because the dark elf courier doesn't exist, and the Warden symbol needs the Disciple symbol. |
+| The Realm of Heroes -- Felwithe | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply. |
+| Tunare Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The Initiate symbol works. The Disciple symbol can't be done because the dark elf courier doesn't exist, and the Warden symbol needs the Disciple symbol. |
 | Arrias Arcanum (felwithea) | REPO_ONLY_EXTRA | MED | Later era: the Felwithe end of Sir Ariam's quest in Befallen, which is built around a Luclin horse. The token hand-in works. Remove it together with the Befallen part. |
 | Chenori Berinal (felwithea) | REPO_ONLY_EXTRA | HIGH | Later era: the pattern for Legacy of Ykesha cultural robes. She gives the pattern, but none of the six robes can be made. Remove the dialogue. |
 | Exterminator Valern (felwithea) | REPO_ONLY_EXTRA | HIGH | Works: four Rat Whiskers for a little coin and faction. The wiki has no page for this NPC or the quest. |
@@ -36,9 +36,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Bandit Sisters
 
-**Bandit Sisters** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
+**Bandit Sisters** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:lfaydark
 
-The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so the four necklaces can't be collected.
+(Repaired; at the audit BROKEN:) The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so the four necklaces can't be collected.
 
 `wiki:Bandit_Sisters`
 
@@ -53,10 +53,10 @@ The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so th
 
 **Missing / broken**
 
-- `[Script]` Four of the wiki's eight rewards can't be given: Leather Leggings, Small Leather Mask, Small Leather Gorget and Small Leather Shoulderpads. (degrades; [gfaydark/a_drunkard.pl:23](<../../content/quests/gfaydark/a_drunkard.pl#L23>), `items:2011`, `items:2014`, `items:2015`, `items:2017`, `wiki:Bandit_Sisters`) `felwithea-9ce375`
-- `[Items/Obtainability]` Dull Pearl Necklace 13349 (Tayla's Necklace) has no source. Tayla's own loot table holds the other three instead. (blocks; `items:13349`, `lootdrop_entries:10245/13347`, `lootdrop_entries:10245/13349 absent`, [gfaydark/a_drunkard.pl:21](<../../content/quests/gfaydark/a_drunkard.pl#L21>)) `felwithea-1687b5`
-- `[Items/Obtainability]` Each sister drops any of 13347, 13348 and 13350. On the wiki each one drops only her own necklace. (degrades; `lootdrop_entries:10249/13347`, `lootdrop_entries:21869/13347`, `lootdrop_entries:21873/13348`, `wiki:Bandit_Sisters`) `felwithea-c05531`
-- `[Faction]` Tynkale refuses indifferent players (he wants amiable or better), but the wiki asks for indifferent. A new high elf paladin of Tunare stands at 80 with Anti-Mage, and amiable starts at 100. Greeting the drunkard by name still works without him. (degrades; [felwithea/Tynkale.lua:22](<../../content/quests/felwithea/Tynkale.lua#L22>), [felwithea/Tynkale.lua:30](<../../content/quests/felwithea/Tynkale.lua#L30>), `faction_list:5002`, [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Bandit_Sisters`) `felwithea-600b2b`
+- `[Script]` ~~Four of the wiki's eight rewards can't be given: Leather Leggings, Small Leather Mask, Small Leather Gorget and Small Leather Shoulderpads.~~ **fixed** (degrades; [gfaydark/a_drunkard.pl:23](<../../content/quests/gfaydark/a_drunkard.pl#L23>), `items:2011`, `items:2014`, `items:2015`, `items:2017`, `wiki:Bandit_Sisters`) `felwithea-9ce375`
+- `[Items/Obtainability]` ~~Dull Pearl Necklace 13349 (Tayla's Necklace) has no source. Tayla's own loot table holds the other three instead.~~ **fixed** (blocks; `items:13349`, `lootdrop_entries:10245/13347`, `lootdrop_entries:10245/13349 absent`, [gfaydark/a_drunkard.pl:21](<../../content/quests/gfaydark/a_drunkard.pl#L21>)) `felwithea-1687b5`
+- `[Items/Obtainability]` ~~Each sister drops any of 13347, 13348 and 13350. On the wiki each one drops only her own necklace.~~ **fixed** (degrades; `lootdrop_entries:10249/13347`, `lootdrop_entries:21869/13347`, `lootdrop_entries:21873/13348`, `wiki:Bandit_Sisters`) `felwithea-c05531`
+- `[Faction]` ~~Tynkale refuses indifferent players (he wants amiable or better), but the wiki asks for indifferent. A new high elf paladin of Tunare stands at 80 with Anti-Mage, and amiable starts at 100. Greeting the drunkard by name still works without him.~~ **fixed** (degrades; [felwithea/Tynkale.lua:22](<../../content/quests/felwithea/Tynkale.lua#L22>), [felwithea/Tynkale.lua:30](<../../content/quests/felwithea/Tynkale.lua#L30>), `faction_list:5002`, [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Bandit_Sisters`) `felwithea-600b2b`
 - `[Wiki Discrepancy]` The Targ Shield given is 23359 (AC 8). The wiki's has AC 7, which is item 9003. (cosmetic; [gfaydark/a_drunkard.pl:23](<../../content/quests/gfaydark/a_drunkard.pl#L23>), `items:23359`, `items:9003`, `wiki:Targ_Shield`) `felwithea-6a72a1`
 
 **Steps to full completion**
@@ -89,9 +89,9 @@ The dialogue and hand-in work, but Tayla's necklace (13349) drops nowhere, so th
 
 ### Bard Mail
 
-**Bard Mail** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:nektulos, CROSS_ZONE:freportn
+**Bard Mail** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark, CROSS_ZONE:nektulos, CROSS_ZONE:freportn
 
-Both routes work with the wiki's phrases, but the bards don't understand the obvious answer to their own question.
+(Repaired; at the audit PARTIAL:) Both routes work with the wiki's phrases, but the bards don't understand the obvious answer to their own question.
 
 `wiki:Bard_Mail`
 
@@ -106,8 +106,8 @@ Both routes work with the wiki's phrases, but the bards don't understand the obv
 
 **Missing / broken**
 
-- `[Script]` Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'I will deliver mail to Kelethin' hits the 'mail' branch and repeats the introduction. Only the exact words 'deliver to kelethin' work, and no text shows them. (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>), `wiki:Going_Postal_(Felwithe_to_Kelethin)`) `felwithea-1fe524`
-- `[Script]` Travis has the same fault: 'I will deliver mail to Freeport' gets no answer, only 'deliver to Freeport' does. [interested] and [mail] also need the full 'i am interested' and 'what mail'. (degrades; [nektulos/Travis_Two_Tone.pl:13](<../../content/quests/nektulos/Travis_Two_Tone.pl#L13>), [nektulos/Travis_Two_Tone.pl:17](<../../content/quests/nektulos/Travis_Two_Tone.pl#L17>), [nektulos/Travis_Two_Tone.pl:18](<../../content/quests/nektulos/Travis_Two_Tone.pl#L18>), [nektulos/Travis_Two_Tone.pl:21](<../../content/quests/nektulos/Travis_Two_Tone.pl#L21>)) `felwithea-a62b1a`
+- `[Script]` ~~Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'I will deliver mail to Kelethin' hits the 'mail' branch and repeats the introduction. Only the exact words 'deliver to kelethin' work, and no text shows them.~~ **fixed** (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>), `wiki:Going_Postal_(Felwithe_to_Kelethin)`) `felwithea-1fe524`
+- `[Script]` ~~Travis has the same fault: 'I will deliver mail to Freeport' gets no answer, only 'deliver to Freeport' does. [interested] and [mail] also need the full 'i am interested' and 'what mail'.~~ **fixed** (degrades; [nektulos/Travis_Two_Tone.pl:13](<../../content/quests/nektulos/Travis_Two_Tone.pl#L13>), [nektulos/Travis_Two_Tone.pl:17](<../../content/quests/nektulos/Travis_Two_Tone.pl#L17>), [nektulos/Travis_Two_Tone.pl:18](<../../content/quests/nektulos/Travis_Two_Tone.pl#L18>), [nektulos/Travis_Two_Tone.pl:21](<../../content/quests/nektulos/Travis_Two_Tone.pl#L21>)) `felwithea-a62b1a`
 - `[Wiki Discrepancy]` The wiki page calls him Tascar Tissleplay. His name is Tacar, as on the wiki's own page for him. (cosmetic; `npc_types:61069`, `wiki:Tacar_Tissleplay`) `felwithea-a5d7ac`
 
 **Steps to full completion**
@@ -138,9 +138,9 @@ Both routes work with the wiki's phrases, but the bards don't understand the obv
 
 ### Bone Chips Felwithe
 
-**Bone Chips Felwithe** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:gfaydark
+**Bone Chips Felwithe** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:gfaydark
 
-Four bone chips give the spell, faction and experience, but the wiki's minimum faction isn't checked.
+(Repaired; at the audit PARTIAL:) Four bone chips give the spell, faction and experience, but the wiki's minimum faction isn't checked.
 
 `wiki:Bone_Chips_Felwithe`
 
@@ -155,7 +155,7 @@ Four bone chips give the spell, faction and experience, but the wiki's minimum f
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires apprehensive or better; the script has no check. NPCs attack only at scowls and sometimes at threatening, so dubious players get the spell. (degrades; [felwithea/Yeolarn_Bronzeleaf.lua:37](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L37>), [server/zone/aggro.cpp:526](<../../server/zone/aggro.cpp#L526>), `wiki:Bone_Chips_Felwithe`) `felwithea-322f1a`
+- `[Faction]` ~~The wiki requires apprehensive or better; the script has no check. NPCs attack only at scowls and sometimes at threatening, so dubious players get the spell.~~ **fixed** (degrades; [felwithea/Yeolarn_Bronzeleaf.lua:37](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L37>), [server/zone/aggro.cpp:526](<../../server/zone/aggro.cpp#L526>), `wiki:Bone_Chips_Felwithe`) `felwithea-322f1a`
 - `[Wiki Discrepancy]` The wiki also lists a Fine Steel Short Sword as a reward. Its walkthrough only gives the spell, and clerics can't use the sword. (cosmetic; [felwithea/Yeolarn_Bronzeleaf.lua:39](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L39>), `items:5352`, `wiki:Bone_Chips_Felwithe`) `felwithea-9df563`
 
 **Steps to full completion**
@@ -171,9 +171,9 @@ Four bone chips give the spell, faction and experience, but the wiki's minimum f
 
 ### Going Postal (Felwithe to Kelethin)
 
-**Going Postal (Felwithe to Kelethin)** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:gfaydark
+**Going Postal (Felwithe to Kelethin)** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:gfaydark
 
-The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.
+(Repaired; at the audit PARTIAL:) The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.
 
 `wiki:Going_Postal_(Felwithe_to_Kelethin)`
 
@@ -187,7 +187,7 @@ The delivery works and pays, but only the exact words 'deliver to kelethin' get 
 
 **Missing / broken**
 
-- `[Script]` Tacar asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply. The wiki's answer, 'I will deliver mail to Kelethin', hits the 'mail' branch and repeats the introduction. (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>)) `felwithea-1109e9`
+- `[Script]` ~~Tacar asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply. The wiki's answer, 'I will deliver mail to Kelethin', hits the 'mail' branch and repeats the introduction.~~ **fixed** (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>)) `felwithea-1109e9`
 
 **Steps to full completion**
 
@@ -224,9 +224,9 @@ Works: the starting note gives the tunic, all three faction changes and experien
 
 ### Illegible Scrolls (Felwithe)
 
-**Illegible Scrolls (Felwithe)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone
+**Illegible Scrolls (Felwithe)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone
 
-An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list.
+(Repaired; at the audit PARTIAL:) An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list.
 
 `wiki:Illegible_Scrolls_(Felwithe)`
 
@@ -241,7 +241,7 @@ An oracle's scroll gives a low-level spell or a face scroll, coin, experience an
 **Missing / broken**
 
 - `[Script]` He offers [seek your enlightenment], but only 'seek my enlightenment' gets the reply. (cosmetic; [felwithea/General_Jyleel.lua:3](<../../content/quests/felwithea/General_Jyleel.lua#L3>), [felwithea/General_Jyleel.lua:6](<../../content/quests/felwithea/General_Jyleel.lua#L6>)) `felwithea-c53dfb`
-- `[Faction]` The wiki notes that he keeps the scroll without a reward at apprehensive, so indifferent or better is needed. The script rewards any standing, and he only attacks players at scowls or, by chance, threatening. (degrades; [felwithea/General_Jyleel.lua:20](<../../content/quests/felwithea/General_Jyleel.lua#L20>), [server/zone/aggro.cpp:527](<../../server/zone/aggro.cpp#L527>), `wiki:Illegible_Scrolls_(Felwithe)`) `felwithea-f9f076`
+- `[Faction]` ~~The wiki notes that he keeps the scroll without a reward at apprehensive, so indifferent or better is needed. The script rewards any standing, and he only attacks players at scowls or, by chance, threatening.~~ **fixed** (degrades; [felwithea/General_Jyleel.lua:20](<../../content/quests/felwithea/General_Jyleel.lua#L20>), [server/zone/aggro.cpp:527](<../../server/zone/aggro.cpp#L527>), `wiki:Illegible_Scrolls_(Felwithe)`) `felwithea-f9f076`
 - `[Wiki Discrepancy]` The wiki lists Iron Ration, Large Lantern, Mead and Lockpicks as rewards. The script gives one of five spells or a Rotted Illegible Scroll. (cosmetic; [felwithea/General_Jyleel.lua:22](<../../content/quests/felwithea/General_Jyleel.lua#L22>), `wiki:Illegible_Scrolls_(Felwithe)`) `felwithea-3b6edc`
 
 **Steps to full completion**
@@ -261,9 +261,9 @@ An oracle's scroll gives a low-level spell or a face scroll, coin, experience an
 
 ### Orc Runner (Felwithe)
 
-**Orc Runner (Felwithe)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Orc Runner (Felwithe)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item.
 
 `wiki:Orc_Runner_(Felwithe)`
 
@@ -277,8 +277,8 @@ Both hand-ins work, but the amiable faction minimum isn't checked and the pouch 
 
 **Missing / broken**
 
-- `[Script]` The pouch gives no item. The wiki lists Bandages, Iron Ration, Ration and Water Flask as rewards, though its log only shows coin. (degrades; [felwithea/General_Jyleel.lua:29](<../../content/quests/felwithea/General_Jyleel.lua#L29>), `wiki:Orc_Runner_(Felwithe)`) `felwithea-bcd118`
-- `[Faction]` The wiki needs amiable faction; the script takes the pouch and letter at any standing. (degrades; [felwithea/General_Jyleel.lua:29](<../../content/quests/felwithea/General_Jyleel.lua#L29>), [felwithea/General_Jyleel.lua:37](<../../content/quests/felwithea/General_Jyleel.lua#L37>), `wiki:Orc_Runner_(Felwithe)`) `felwithea-90e0f1`
+- `[Script]` ~~The pouch gives no item. The wiki lists Bandages, Iron Ration, Ration and Water Flask as rewards, though its log only shows coin.~~ **fixed** (degrades; [felwithea/General_Jyleel.lua:29](<../../content/quests/felwithea/General_Jyleel.lua#L29>), `wiki:Orc_Runner_(Felwithe)`) `felwithea-bcd118`
+- `[Faction]` ~~The wiki needs amiable faction; the script takes the pouch and letter at any standing.~~ **fixed** (degrades; [felwithea/General_Jyleel.lua:29](<../../content/quests/felwithea/General_Jyleel.lua#L29>), [felwithea/General_Jyleel.lua:37](<../../content/quests/felwithea/General_Jyleel.lua#L37>), `wiki:Orc_Runner_(Felwithe)`) `felwithea-90e0f1`
 - `[Wiki Discrepancy]` The Sealed Letter gives no coin; the wiki has 1 gold 7 silver 6 copper. (cosmetic; [felwithea/General_Jyleel.lua:37](<../../content/quests/felwithea/General_Jyleel.lua#L37>), `wiki:Orc_Runner_(Felwithe)`) `felwithea-725f3d`
 
 **Steps to full completion**
@@ -298,7 +298,7 @@ Both hand-ins work, but the amiable faction minimum isn't checked and the pouch 
 
 ### Princess Lenya (Quest)
 
-**Princess Lenya (Quest)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:freporte, CROSS_ZONE:highkeep, CROSS_ZONE:highpass, CROSS_ZONE:qeynos, CROSS_ZONE:lakerathe
+**Princess Lenya (Quest)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:freporte, CROSS_ZONE:highkeep, CROSS_ZONE:highpass, CROSS_ZONE:qeynos, CROSS_ZONE:lakerathe
 
 (Repaired; at the audit BROKEN:) Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned.
 
@@ -317,7 +317,7 @@ Both hand-ins work, but the amiable faction minimum isn't checked and the pouch 
 
 **Missing / broken**
 
-- `[Script]` Tolon answers 'accept the mission' with a text about Kaya Rishareth that has nothing to do with this quest. No text anywhere gives the phrase 'all is not bright above the clouds' that Tearon needs, so a player can't learn the next step. The wiki has the same text and says it may be a bug. (degrades; [felwithea/#Tolon_Nurbyte.lua:33](<../../content/quests/felwithea/%23Tolon_Nurbyte.lua#L33>), [highkeep/Tearon_Bleanix.lua:8](<../../content/quests/highkeep/Tearon_Bleanix.lua#L8>), `wiki:Princess_Lenya_(Quest)`) `felwithea-2c8c6b`
+- `[Script]` ~~Tolon answers 'accept the mission' with a text about Kaya Rishareth that has nothing to do with this quest. No text anywhere gives the phrase 'all is not bright above the clouds' that Tearon needs, so a player can't learn the next step. The wiki has the same text and says it may be a bug.~~ **fixed** (degrades; [felwithea/#Tolon_Nurbyte.lua:33](<../../content/quests/felwithea/%23Tolon_Nurbyte.lua#L33>), [highkeep/Tearon_Bleanix.lua:8](<../../content/quests/highkeep/Tearon_Bleanix.lua#L8>), `wiki:Princess_Lenya_(Quest)`) `felwithea-2c8c6b`
 - `[Script]` Mistress Anna says the shackle key is on Marlin, but he has no loot; only the tunic gets the key. (cosmetic; [highkeep/Mistress_Anna.lua:14](<../../content/quests/highkeep/Mistress_Anna.lua#L14>), `npc_types:5131`) `felwithea-896811`
 - `[Script]` The fish food hand-in gives no experience; the wiki log shows some. (cosmetic; [lakerathe/a_royal_fish.pl:11](<../../content/quests/lakerathe/a_royal_fish.pl#L11>)) `felwithea-693062`
 - `[NPC/Spawn]` ~~The royal fish spawns npc 51176, which isn't in npc_types. Princess Lenya never appears, so nobody takes the key and bracer or gives the Royal Amulet.~~ **fixed** (blocks; [lakerathe/a_royal_fish.pl:10](<../../content/quests/lakerathe/a_royal_fish.pl#L10>), `npc_types:51176 absent`, [lakerathe/Princess_Lenya_Thex.pl:30](<../../content/quests/lakerathe/Princess_Lenya_Thex.pl#L30>)) `felwithea-cd9986`
@@ -356,9 +356,9 @@ Both hand-ins work, but the amiable faction minimum isn't checked and the pouch 
 
 ### The Falchion
 
-**The Falchion** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:crushbone, CROSS_ZONE:oot
+**The Falchion** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:crushbone, CROSS_ZONE:oot
 
-Can be finished and gives the right falchion, but the kindly faction minimum isn't checked.
+(Repaired; at the audit PARTIAL:) Can be finished and gives the right falchion, but the kindly faction minimum isn't checked.
 
 `wiki:The_Falchion`
 
@@ -373,7 +373,7 @@ Can be finished and gives the right falchion, but the kindly faction minimum isn
 
 **Missing / broken**
 
-- `[Faction]` The wiki needs kindly or better; the script takes the three items at any standing. (degrades; [felwithea/General_Jyleel.lua:44](<../../content/quests/felwithea/General_Jyleel.lua#L44>), `wiki:The_Falchion`) `felwithea-e03191`
+- `[Faction]` ~~The wiki needs kindly or better; the script takes the three items at any standing.~~ **fixed** (degrades; [felwithea/General_Jyleel.lua:44](<../../content/quests/felwithea/General_Jyleel.lua#L44>), `wiki:The_Falchion`) `felwithea-e03191`
 
 **Steps to full completion**
 
@@ -419,9 +419,9 @@ Works from the bronze key to the Mystic Cloak. Two of the three hand-ins give no
 
 ### The Realm of Heroes -- Felwithe
 
-**The Realm of Heroes -- Felwithe** | **PARTIAL** | **HIGH** | Kunark
+**The Realm of Heroes -- Felwithe** | **COMPLETE** | **HIGH** | Kunark
 
-Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply.
+(Repaired; at the audit PARTIAL:) Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply.
 
 `wiki:The_Realm_of_Heroes_--_Felwithe`
 
@@ -434,7 +434,7 @@ Dialogue only, as on the wiki, which lists no reward. It breaks off one step bef
 
 **Missing / broken**
 
-- `[Script]` He says he is charged with [accepting] heroes, but the script listens for 'accepted'. The reply that names the [coin] never shows, so the last part can't be reached by following the text. (degrades; [felwithea/Lord_Nethryn.lua:21](<../../content/quests/felwithea/Lord_Nethryn.lua#L21>), [felwithea/Lord_Nethryn.lua:22](<../../content/quests/felwithea/Lord_Nethryn.lua#L22>)) `felwithea-e27c79`
+- `[Script]` ~~He says he is charged with [accepting] heroes, but the script listens for 'accepted'. The reply that names the [coin] never shows, so the last part can't be reached by following the text.~~ **fixed** (degrades; [felwithea/Lord_Nethryn.lua:21](<../../content/quests/felwithea/Lord_Nethryn.lua#L21>), [felwithea/Lord_Nethryn.lua:22](<../../content/quests/felwithea/Lord_Nethryn.lua#L22>)) `felwithea-e27c79`
 - `[Script]` The bracketed [you are well], [me] and [my post] do nothing when typed as shown; 'I am well', 'you that I seek' and 'realm' work. (cosmetic; [felwithea/Lord_Nethryn.lua:3](<../../content/quests/felwithea/Lord_Nethryn.lua#L3>), [felwithea/Lord_Nethryn.lua:4](<../../content/quests/felwithea/Lord_Nethryn.lua#L4>), [felwithea/Lord_Nethryn.lua:8](<../../content/quests/felwithea/Lord_Nethryn.lua#L8>), [felwithea/Lord_Nethryn.lua:26](<../../content/quests/felwithea/Lord_Nethryn.lua#L26>)) `felwithea-39b779`
 - `[Script]` The wiki's question 'why do you pry?' gets no reply, because line 6 needs 'to pry'. (cosmetic; [felwithea/Lord_Nethryn.lua:6](<../../content/quests/felwithea/Lord_Nethryn.lua#L6>), `wiki:The_Realm_of_Heroes_--_Felwithe`) `felwithea-335611`
 
@@ -463,9 +463,9 @@ Dialogue only, as on the wiki, which lists no reward. It breaks off one step bef
 
 ### Tunare Symbol Quests
 
-**Tunare Symbol Quests** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:lfaydark, CROSS_ZONE:erudnint, CROSS_ZONE:paw, CROSS_ZONE:soldunga, CROSS_ZONE:unrest
+**Tunare Symbol Quests** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:lfaydark, CROSS_ZONE:erudnint, CROSS_ZONE:paw, CROSS_ZONE:soldunga, CROSS_ZONE:unrest
 
-The Initiate symbol works. The Disciple symbol can't be done because the dark elf courier doesn't exist, and the Warden symbol needs the Disciple symbol.
+(Repaired; at the audit BROKEN:) The Initiate symbol works. The Disciple symbol can't be done because the dark elf courier doesn't exist, and the Warden symbol needs the Disciple symbol.
 
 `wiki:Tunare_Symbol_Quests`
 
@@ -482,11 +482,11 @@ The Initiate symbol works. The Disciple symbol can't be done because the dark el
 **Missing / broken**
 
 - `[Script]` The Disciple text calls every player Angelsyn, and the Warden text prints '$name' literally (Perl syntax in Lua). (cosmetic; [felwithea/Yeolarn_Bronzeleaf.lua:54](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L54>), [felwithea/Yeolarn_Bronzeleaf.lua:62](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L62>)) `felwithea-59ac58`
-- `[NPC/Spawn]` Killing Larik spawns npc 59159, which is the level 34 #Maid_Issis, in place of a dark elf courier. The courier isn't in npc_types at all, so his script never runs. (blocks; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `npc_types:59159`, [lfaydark/a_dark_elf_courier.pl:1](<../../content/quests/lfaydark/a_dark_elf_courier.pl#L1>)) `felwithea-484867`
-- `[Grid]` Larik's script sends the spawn along grid 83, which goes round the zone and ends at (1194, -372), on the north-east approach to the dark elf camp. That is about 515 units short of (1150, -885), where the courier's script waits to remove him. The grid is a patrol (type 3), so a courier would turn round there and never reach the camp. (degrades; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `grid:57/83`, `grid_entries:57/83/134`, [lfaydark/a_dark_elf_courier.pl:7](<../../content/quests/lfaydark/a_dark_elf_courier.pl#L7>), `spawn2:10357`) `felwithea-8a0c73`
-- `[Items/Obtainability]` Nothing drops Teir`Dal Courier's Head and Teir`Dal Crate: their only loot table, 4953, belongs to no NPC. So the Disciple hand-in, and with it the Warden one, can't be made. (blocks; `items:12514`, `items:19065`, [felwithea/Yeolarn_Bronzeleaf.lua:53](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L53>), [felwithea/Yeolarn_Bronzeleaf.lua:61](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L61>), `loottable:4953`, `lootdrop_entries:19812/12514`, `lootdrop_entries:19812/19065`) `felwithea-10d909`
-- `[Items/Obtainability]` The Divinatory Concoction can fail: trivial 255 and nofail 0 leave a low-skill brewer about 5%, and a failure eats all four ingredients. The wiki says it can't fail. (degrades; `tradeskill_recipe:1353`, [server/zone/tradeskills.cpp:1088](<../../server/zone/tradeskills.cpp#L1088>), `wiki:Tunare_Symbol_Quests`) `felwithea-92ba01`
-- `[Faction]` Trilani gives no faction or experience for the candlestick; the wiki has four faction changes and experience. (degrades; [erudnint/Trilani_Parlone.lua:21](<../../content/quests/erudnint/Trilani_Parlone.lua#L21>), `wiki:Tunare_Symbol_Quests`) `felwithea-a4b1e6`
+- `[NPC/Spawn]` ~~Killing Larik spawns npc 59159, which is the level 34 #Maid_Issis, in place of a dark elf courier. The courier isn't in npc_types at all, so his script never runs.~~ **fixed** (blocks; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `npc_types:59159`, [lfaydark/a_dark_elf_courier.pl:1](<../../content/quests/lfaydark/a_dark_elf_courier.pl#L1>)) `felwithea-484867`
+- `[Grid]` ~~Larik's script sends the spawn along grid 83, which goes round the zone and ends at (1194, -372), on the north-east approach to the dark elf camp. That is about 515 units short of (1150, -885), where the courier's script waits to remove him. The grid is a patrol (type 3), so a courier would turn round there and never reach the camp.~~ **fixed** (degrades; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `grid:57/83`, `grid_entries:57/83/134`, [lfaydark/a_dark_elf_courier.pl:7](<../../content/quests/lfaydark/a_dark_elf_courier.pl#L7>), `spawn2:10357`) `felwithea-8a0c73`
+- `[Items/Obtainability]` ~~Nothing drops Teir`Dal Courier's Head and Teir`Dal Crate: their only loot table, 4953, belongs to no NPC. So the Disciple hand-in, and with it the Warden one, can't be made.~~ **fixed** (blocks; `items:12514`, `items:19065`, [felwithea/Yeolarn_Bronzeleaf.lua:53](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L53>), [felwithea/Yeolarn_Bronzeleaf.lua:61](<../../content/quests/felwithea/Yeolarn_Bronzeleaf.lua#L61>), `loottable:4953`, `lootdrop_entries:19812/12514`, `lootdrop_entries:19812/19065`) `felwithea-10d909`
+- `[Items/Obtainability]` ~~The Divinatory Concoction can fail: trivial 255 and nofail 0 leave a low-skill brewer about 5%, and a failure eats all four ingredients. The wiki says it can't fail.~~ **fixed** (degrades; `tradeskill_recipe:1353`, [server/zone/tradeskills.cpp:1088](<../../server/zone/tradeskills.cpp#L1088>), `wiki:Tunare_Symbol_Quests`) `felwithea-92ba01`
+- `[Faction]` ~~Trilani gives no faction or experience for the candlestick; the wiki has four faction changes and experience.~~ **fixed** (degrades; [erudnint/Trilani_Parlone.lua:21](<../../content/quests/erudnint/Trilani_Parlone.lua#L21>), `wiki:Tunare_Symbol_Quests`) `felwithea-a4b1e6`
 - `[Wiki Discrepancy]` On the wiki the ghasts and Larik only appear at night. Here their spawn points have no time condition. (cosmetic; `spawn2:10285`, `spawn2:10302`, `wiki:Tunare_Symbol_Quests`) `felwithea-2b8fd1`
 - `[Wiki Discrepancy]` The Initiate symbol casts Haste; the wiki lists Echinacea Infusion and says it was changed to Haste later. (cosmetic; `items:1570`, `wiki:Initiate_Symbol_of_Tunare`) `felwithea-d7347c`
 
@@ -622,7 +622,7 @@ A custom service that enchants metal bars for a fee. The NPC is in the database 
 **Missing / broken**
 
 - `[Script]` If she is brought back: coin above the fee is kept without a word. (cosmetic; [felwithea/Illusionist_Isabela.pl:24](<../../content/quests/felwithea/Illusionist_Isabela.pl#L24>)) `felwithea-0531d9`
-- `[NPC/Spawn]` Nothing spawns Illusionist Isabela. (blocks; `npc_types:61095`, [felwithea/Illusionist_Isabela.pl:1](<../../content/quests/felwithea/Illusionist_Isabela.pl#L1>)) `felwithea-9c218c`
+- `[NPC/Spawn]` Nothing spawns Illusionist Isabela. **kept as it is**: User's choice 2026-12-31: a custom NPC that neither the wiki nor P2002 has, left without a spawn (blocks; `npc_types:61095`, [felwithea/Illusionist_Isabela.pl:1](<../../content/quests/felwithea/Illusionist_Isabela.pl#L1>)) `felwithea-9c218c`
 
 **Steps to full completion**
 

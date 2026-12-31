@@ -149,7 +149,7 @@ Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.
 | High Guard Battlestaff | [erudnext](erudnext.md) | COMPLETE |
 | Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Messages For Neriak | [neriakc](neriakc.md) | COMPLETE |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Rogue Errands | [qeynos2](qeynos2.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |

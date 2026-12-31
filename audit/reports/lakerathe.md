@@ -315,7 +315,7 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
 | Monk Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Necromancer Epic Quest | [nektulos](nektulos.md) | PARTIAL |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
 | Stanos' Head | [kithicor](kithicor.md) | COMPLETE |

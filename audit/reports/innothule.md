@@ -200,7 +200,7 @@ Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) t
 | Noble Hunters | [oggok](oggok.md) | BROKEN |
 | Oven Mittens | [grobb](grobb.md) | COMPLETE |
 | Pickled Frogloks | [oggok](oggok.md) | PARTIAL |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Ranjor's Test | [grobb](grobb.md) | COMPLETE |
 | The Emissary | [oggok](oggok.md) | BROKEN |
 | Urako's Big Mistake | [grobb](grobb.md) | COMPLETE |
