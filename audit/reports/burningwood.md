@@ -312,7 +312,7 @@ A working step of Shaman Skull Quest No. 6 (wiki: Shaman_Skull_Quests), which th
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Cleric Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Cleric Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Dragon Scales Quest | [firiona](firiona.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |

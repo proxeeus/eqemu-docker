@@ -130,9 +130,9 @@ The staves can be collected and the priestess and Nallar have scripts, but the p
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Broom Of Trilon Quest | [soltemple](soltemple.md) | PARTIAL |
+| Broom Of Trilon Quest | [soltemple](soltemple.md) | COMPLETE |
 | Halfling Raider Helms | [neriakb](neriakb.md) | BROKEN |
-| Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |
 | The Summoning of Terror | [paineel](paineel.md) | BROKEN |

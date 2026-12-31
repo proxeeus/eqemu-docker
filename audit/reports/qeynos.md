@@ -2856,7 +2856,7 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | Package from Lomarc | [qeynos2](qeynos2.md) | BROKEN |
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | MISSING |
-| Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
+| Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | BROKEN |
 | Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |

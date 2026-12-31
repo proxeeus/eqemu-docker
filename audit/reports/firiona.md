@@ -1118,7 +1118,7 @@ A piece of the later rogue epic (1.5); it can't run because Vorla never spawns, 
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Entalon's Quest | [burningwood](burningwood.md) | BROKEN |
-| Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Medallion of the Jarsath Quest | [timorous](timorous.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Sebilis and Veeshan's Peak Key Quest | [trakanon](trakanon.md) | PARTIAL |

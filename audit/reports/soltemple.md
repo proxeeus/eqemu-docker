@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 33 | 3 | 24 | 5 | 0 | 0 | 1 |
+| 33 | 7 | 20 | 5 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Armor of Ro Quests | BROKEN | HIGH | No piece can be made: there is no recipe for the Bar of Ronium or for any armor piece, and four of the seven molds sit behind a faction gate that nobody can pass. |
 | Armor of the Priest Quests | PARTIAL | HIGH | All six pieces can be earned, but Blaize, Genni, Vilissia, Ostorm, Lianna and Turgan keep wrong items, and the bar makers keep two bars handed in together. |
 | Bard Lambent Gems | PARTIAL | HIGH | All four lambent gems can be made, but Genni gives a Lambent Star Ruby instead of a Fire Opal for 550 gold, and all four NPCs keep wrong items. |
-| Broom Of Trilon Quest | PARTIAL | HIGH | The four items give the Broom of Trilon, with faction and experience, but Vira keeps any wrong item. |
+| Broom Of Trilon Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four items give the Broom of Trilon, with faction and experience, but Vira keeps any wrong item. |
 | Caduceus of Sacrament Quest | BROKEN | HIGH | Gavel has the hand-in, but the Icon and the Ingot of Sacrament have no source in the game, so the caduceus can't be made. |
 | Circlet of Mist Quest | PARTIAL | HIGH | The circlet can be made, but Joyce sends the player to the wrong zone for the Ring of Evoluoy and keeps wrong hand-ins. |
 | Clay Bracelet Quest | PARTIAL | HIGH | The bracelet can be made, but Joyce keeps wrong or incomplete sets of the four no-drop runes. |
@@ -35,11 +35,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Runescale Cloak Quest | PARTIAL | HIGH | The cloak can be made, but Vilissia keeps wrong or incomplete hand-ins. |
 | ShadowBound Armor Quests | PARTIAL | HIGH | Boots, gloves and robe can all be earned, but Syllina keeps every wrong or incomplete hand-in. |
 | Shield of the Devout Quest | PARTIAL | HIGH | The shield can be made if the bars go to Vilissia one at a time; she keeps both when the player hands her two at once. |
-| Shovel Of Ponz Quest | PARTIAL | HIGH | The four items give the Shovel of Ponz, with faction and experience, but Vira keeps any wrong item. |
+| Shovel Of Ponz Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four items give the Shovel of Ponz, with faction and experience, but Vira keeps any wrong item. |
 | Staff of Temperate Flux Quest | PARTIAL | HIGH | The quest works from start to finish, but Gardern and Romar Sunto keep wrong or incomplete hand-ins, and three of the four parts are no-drop. |
-| Stein Of Ulissa Quest | PARTIAL | HIGH | The four items give the Stein of Ulissa, with faction and experience, but Vira keeps any wrong item. |
+| Stein Of Ulissa Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four items give the Stein of Ulissa, with faction and experience, but Vira keeps any wrong item. |
 | Tishan's Kilt Quest | COMPLETE | HIGH | Works from Vilissia's hint to the kilt; only two text blemishes. |
-| Torch Of Alna Quest | PARTIAL | HIGH | The four items give the Torch of Alna, with faction and experience, but Vira keeps any wrong item. |
+| Torch Of Alna Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four items give the Torch of Alna, with faction and experience, but Vira keeps any wrong item. |
 | Weeping Wand Quest | PARTIAL | HIGH | The wand can be made, but the silvered guard that Gardern names never spawns, so the Silver Wand comes only from another lizardman in the Feerrott, and wrong hand-ins are lost. |
 | Wizard Epic Quest | PARTIAL | HIGH | The epic can be finished from Solomen's note to the Staff of the Four by the green oil route; the broken golem in Fear swallows wrong items, and the older Cazic's Skin route has no items. |
 | Words of Darkness Quest | PARTIAL | HIGH | The three books give the Words of Darkness, but the first one drops only in the Plane of Hate, and the note step, the 300 gold, faction and experience are missing. |
@@ -210,7 +210,7 @@ All six pieces can be earned, but Blaize, Genni, Vilissia, Ostorm, Lianna and Tu
 - `[Script]` Blaize has no return_items: a wrong or incomplete set of no-drop ingots and icons is lost. (degrades; [soltemple/Blaize_the_Radiant.pl:24](<../../content/quests/soltemple/Blaize_the_Radiant.pl#L24>)) `soltemple-53355a`
 - `[Script]` Genni, Vilissia and Ostorm treat only exactly one Enchanted Platinum Bar per hand-in. Two at once (chestplate and shield need two) are kept without a reward, like any wrong item. (degrades; [soltemple/Genni.pl:46](<../../content/quests/soltemple/Genni.pl#L46>), [soltemple/Vilissia.pl:55](<../../content/quests/soltemple/Vilissia.pl#L55>), [soltemple/Ostorm.pl:51](<../../content/quests/soltemple/Ostorm.pl#L51>)) `soltemple-1901b5`
 - `[Script]` Lianna Ferasa keeps everything that isn't the flute (the wiki warns of this too). (degrades; [rathemtn/Lianna_Ferasa.pl:12](<../../content/quests/rathemtn/Lianna_Ferasa.pl#L12>)) `soltemple-5e81c1`
-- `[Script]` Turgan says he has no need for a wrong item but keeps it. (degrades; [lakerathe/Turgan.pl:18](<../../content/quests/lakerathe/Turgan.pl#L18>)) `soltemple-4e94bd`
+- `[Script]` ~~Turgan says he has no need for a wrong item but keeps it.~~ **fixed** (degrades; [lakerathe/Turgan.pl:18](<../../content/quests/lakerathe/Turgan.pl#L18>)) `soltemple-4e94bd`
 - `[Script]` Gavel's else belongs to the shield only, so he adds "I don't need this." after he pays for bracers or the chestplate. (cosmetic; [soltemple/Gavel_the_Temperant.pl:67](<../../content/quests/soltemple/Gavel_the_Temperant.pl#L67>)) `soltemple-e81643`
 
 **Steps to full completion**
@@ -315,9 +315,9 @@ All four lambent gems can be made, but Genni gives a Lambent Star Ruby instead o
 
 ### Broom Of Trilon Quest
 
-**Broom Of Trilon Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:najena
+**Broom Of Trilon Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:najena
 
-The four items give the Broom of Trilon, with faction and experience, but Vira keeps any wrong item.
+(Repaired; at the audit PARTIAL:) The four items give the Broom of Trilon, with faction and experience, but Vira keeps any wrong item.
 
 `wiki:Broom_Of_Trilon_Quest`
 
@@ -331,7 +331,7 @@ The four items give the Broom of Trilon, with faction and experience, but Vira k
 
 **Missing / broken**
 
-- `[Script]` Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones. (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-c61ef1`
+- `[Script]` ~~Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.~~ **fixed** (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-c61ef1`
 - `[Wiki Discrepancy]` The wiki lists the focus effect Minion of Air and a click level of 20. Item 6360 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide. (cosmetic; `items:6360`, `wiki:Broom_of_Trilon`) `soltemple-e2e219`
 
 **Steps to full completion**
@@ -1264,9 +1264,9 @@ The shield can be made if the bars go to Vilissia one at a time; she keeps both 
 
 ### Shovel Of Ponz Quest
 
-**Shovel Of Ponz Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:najena
+**Shovel Of Ponz Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:najena
 
-The four items give the Shovel of Ponz, with faction and experience, but Vira keeps any wrong item.
+(Repaired; at the audit PARTIAL:) The four items give the Shovel of Ponz, with faction and experience, but Vira keeps any wrong item.
 
 `wiki:Shovel_Of_Ponz_Quest`
 
@@ -1280,7 +1280,7 @@ The four items give the Shovel of Ponz, with faction and experience, but Vira ke
 
 **Missing / broken**
 
-- `[Script]` Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones. (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-447f5f`
+- `[Script]` ~~Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.~~ **fixed** (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-447f5f`
 - `[Wiki Discrepancy]` The wiki lists the focus effect Minion of Earth and a click level of 20. Item 6361 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide. (cosmetic; `items:6361`, `wiki:Shovel_of_Ponz`) `soltemple-9acb0b`
 
 **Steps to full completion**
@@ -1338,9 +1338,9 @@ The quest works from start to finish, but Gardern and Romar Sunto keep wrong or 
 
 ### Stein Of Ulissa Quest
 
-**Stein Of Ulissa Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:najena
+**Stein Of Ulissa Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:najena
 
-The four items give the Stein of Ulissa, with faction and experience, but Vira keeps any wrong item.
+(Repaired; at the audit PARTIAL:) The four items give the Stein of Ulissa, with faction and experience, but Vira keeps any wrong item.
 
 `wiki:Stein_Of_Ulissa_Quest`
 
@@ -1354,7 +1354,7 @@ The four items give the Stein of Ulissa, with faction and experience, but Vira k
 
 **Missing / broken**
 
-- `[Script]` Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones. (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-d32c7e`
+- `[Script]` ~~Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.~~ **fixed** (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-d32c7e`
 - `[Wiki Discrepancy]` The wiki lists the focus effect Minion of Water and a click level of 20. Item 6363 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide. (cosmetic; `items:6363`, `wiki:Stein_of_Ulissa`) `soltemple-72068f`
 
 **Steps to full completion**
@@ -1400,9 +1400,9 @@ Works from Vilissia's hint to the kilt; only two text blemishes.
 
 ### Torch Of Alna Quest
 
-**Torch Of Alna Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:najena
+**Torch Of Alna Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:najena
 
-The four items give the Torch of Alna, with faction and experience, but Vira keeps any wrong item.
+(Repaired; at the audit PARTIAL:) The four items give the Torch of Alna, with faction and experience, but Vira keeps any wrong item.
 
 `wiki:Torch_Of_Alna_Quest`
 
@@ -1416,7 +1416,7 @@ The four items give the Torch of Alna, with faction and experience, but Vira kee
 
 **Missing / broken**
 
-- `[Script]` Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones. (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-39283a`
+- `[Script]` ~~Wrong or incomplete hand-ins are lost: EVENT_ITEM never returns items. Easy to hit here, since the ordinary Torch (13002) and Shovel (6026) have the same names as the wanted ones.~~ **fixed** (degrades; [soltemple/Vira.pl:38](<../../content/quests/soltemple/Vira.pl#L38>), [soltemple/Vira.pl:84](<../../content/quests/soltemple/Vira.pl#L84>), `items:13002`, `items:6026`) `soltemple-39283a`
 - `[Wiki Discrepancy]` The wiki lists the focus effect Minion of Fire and a click level of 20. Item 6362 has neither (focuseffect -1, clicklevel 0). The focus field is empty on other items in this database too, so this looks server-wide. (cosmetic; `items:6362`, `wiki:Torch_of_Alna`) `soltemple-31b408`
 
 **Steps to full completion**
@@ -1645,6 +1645,6 @@ One step of the Legacy of Ykesha quest for Primal Remedy. It is after this clien
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Cleric Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |
+| Cleric Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Dragon Scales Quest | [firiona](firiona.md) | BROKEN |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | COMPLETE |

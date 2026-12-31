@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 19 | 2 | 7 | 4 | 0 | 0 | 6 |
+| 19 | 2 | 8 | 3 | 0 | 0 | 6 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Cathedral of Fortitude | COMPLETE | HIGH | Works: the starting note gives the tunic, all three faction changes and experience. |
 | Illegible Scrolls (Felwithe) | PARTIAL | HIGH | An oracle's scroll gives a low-level spell or a face scroll, coin, experience and the wiki's factions, but the faction minimum isn't checked. The random items differ from the wiki's list. |
 | Orc Runner (Felwithe) | PARTIAL | HIGH | Both hand-ins work, but the amiable faction minimum isn't checked and the pouch gives no item. |
-| Princess Lenya (Quest) | BROKEN | HIGH | Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned. |
+| Princess Lenya (Quest) | PARTIAL | HIGH | (Repaired; at the audit BROKEN:) Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned. |
 | The Falchion | PARTIAL | HIGH | Can be finished and gives the right falchion, but the kindly faction minimum isn't checked. |
 | The Mystic Cloak | COMPLETE | HIGH | Works from the bronze key to the Mystic Cloak. Two of the three hand-ins give no experience and one of Tolkar's lines is hard to reach. |
 | The Realm of Heroes -- Felwithe | PARTIAL | HIGH | Dialogue only, as on the wiki, which lists no reward. It breaks off one step before the end: the keyword [accepting] gets no reply. |
@@ -298,9 +298,9 @@ Both hand-ins work, but the amiable faction minimum isn't checked and the pouch 
 
 ### Princess Lenya (Quest)
 
-**Princess Lenya (Quest)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:freporte, CROSS_ZONE:highkeep, CROSS_ZONE:highpass, CROSS_ZONE:qeynos, CROSS_ZONE:lakerathe
+**Princess Lenya (Quest)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:freporte, CROSS_ZONE:highkeep, CROSS_ZONE:highpass, CROSS_ZONE:qeynos, CROSS_ZONE:lakerathe
 
-Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned.
+(Repaired; at the audit BROKEN:) Every step up to the royal fish works, but the fish food can't be made and the princess doesn't exist, so the Silent Watch Shield can't be earned.
 
 `wiki:Princess_Lenya_(Quest)`
 
@@ -320,9 +320,9 @@ Every step up to the royal fish works, but the fish food can't be made and the p
 - `[Script]` Tolon answers 'accept the mission' with a text about Kaya Rishareth that has nothing to do with this quest. No text anywhere gives the phrase 'all is not bright above the clouds' that Tearon needs, so a player can't learn the next step. The wiki has the same text and says it may be a bug. (degrades; [felwithea/#Tolon_Nurbyte.lua:33](<../../content/quests/felwithea/%23Tolon_Nurbyte.lua#L33>), [highkeep/Tearon_Bleanix.lua:8](<../../content/quests/highkeep/Tearon_Bleanix.lua#L8>), `wiki:Princess_Lenya_(Quest)`) `felwithea-2c8c6b`
 - `[Script]` Mistress Anna says the shackle key is on Marlin, but he has no loot; only the tunic gets the key. (cosmetic; [highkeep/Mistress_Anna.lua:14](<../../content/quests/highkeep/Mistress_Anna.lua#L14>), `npc_types:5131`) `felwithea-896811`
 - `[Script]` The fish food hand-in gives no experience; the wiki log shows some. (cosmetic; [lakerathe/a_royal_fish.pl:11](<../../content/quests/lakerathe/a_royal_fish.pl#L11>)) `felwithea-693062`
-- `[NPC/Spawn]` The royal fish spawns npc 51176, which isn't in npc_types. Princess Lenya never appears, so nobody takes the key and bracer or gives the Royal Amulet. (blocks; [lakerathe/a_royal_fish.pl:10](<../../content/quests/lakerathe/a_royal_fish.pl#L10>), `npc_types:51176 absent`, [lakerathe/Princess_Lenya_Thex.pl:30](<../../content/quests/lakerathe/Princess_Lenya_Thex.pl#L30>)) `felwithea-cd9986`
+- `[NPC/Spawn]` ~~The royal fish spawns npc 51176, which isn't in npc_types. Princess Lenya never appears, so nobody takes the key and bracer or gives the Royal Amulet.~~ **fixed** (blocks; [lakerathe/a_royal_fish.pl:10](<../../content/quests/lakerathe/a_royal_fish.pl#L10>), `npc_types:51176 absent`, [lakerathe/Princess_Lenya_Thex.pl:30](<../../content/quests/lakerathe/Princess_Lenya_Thex.pl#L30>)) `felwithea-cd9986`
 - `[NPC/Spawn]` No door in High Keep is locked, so Tearon can be reached without the suite key. Marlin shares his spot with Gornolin at all hours; on the wiki he comes at 9 PM. (cosmetic; `doors:392`, `spawnentry:4015/5131`, `wiki:Princess_Lenya_(Quest)`) `felwithea-58a72b`
-- `[Items/Obtainability]` Fish Food 12271 can't be made: no recipe uses the Fish Food Vial 17974 or makes the food, and it has no other source. (blocks; `items:12271`, `items:17974`, [lakerathe/a_royal_fish.pl:8](<../../content/quests/lakerathe/a_royal_fish.pl#L8>)) `felwithea-72e8ec`
+- `[Items/Obtainability]` ~~Fish Food 12271 can't be made: no recipe uses the Fish Food Vial 17974 or makes the food, and it has no other source.~~ **fixed** (blocks; `items:12271`, `items:17974`, [lakerathe/a_royal_fish.pl:8](<../../content/quests/lakerathe/a_royal_fish.pl#L8>)) `felwithea-72e8ec`
 - `[Faction]` The gates are a step stricter than the wiki: Tynkale starts at amiable (wiki: high indifferent) and Tolon's mission needs kindly (wiki: amiable). (cosmetic; [felwithea/Tynkale.lua:22](<../../content/quests/felwithea/Tynkale.lua#L22>), [felwithea/#Tolon_Nurbyte.lua:31](<../../content/quests/felwithea/%23Tolon_Nurbyte.lua#L31>), `wiki:Princess_Lenya_(Quest)`) `felwithea-c4f009`
 
 **Steps to full completion**
