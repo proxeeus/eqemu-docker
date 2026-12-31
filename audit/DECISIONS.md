@@ -38,7 +38,7 @@ The entries behind it:
 - [ ] [grobb](reports/grobb.md): Should the later-era content in Grobb be removed (Beastlord Gardunk and Gargh, Berserker Grigdor, Goldush's newbie armor, Cagrek's poniard hand-in)?
 - [ ] [halas](reports/halas.md): Keep or remove Rollian Galothar's working later-era newbie armor quest for barbarian warriors.
 - [ ] [halas](reports/halas.md): Remove the five later-era scripts (Haladorf, Hoyce, Field Priest Keven, Elyn Connoy, Kevan McPherson's mold step)?
-- [ ] [innothule](reports/innothule.md): Remove the later-era Guktan froglok camp (levels 12-61, attacks every playable race) from Innothule Swamp?
+- [x] [innothule](reports/innothule.md): Remove the later-era Guktan froglok camp (levels 12-61, attacks every playable race) from Innothule Swamp? *Done 2026-12-31: seven spawn points removed; Yun Trainer Kintok (spawn2 25731), who attacks nobody, is still there.*
 - [ ] jaggedpine: Whether to remove the jaggedpine scripts together with the steps in other zones that only serve them: qrg Lerian and Jhaya Wyndrunner and Gurrin Nitestorm, felwitheb Elishia Leafrunner, the Lord Mrallon step in qeynos, and the Beastlord scripts in cazicthule, oot, overthere and westwastes. *Zone dropped from the audit on 2026-12-20: the 2001 client has no files for it. Its scripts are still in content/quests.*
 - [ ] [kael](reports/kael.md): Decide whether to remove the Beastlord armor NPC Nerik_Wolfsoul (113146): he works, but Beastlords came after this client.
 - [ ] [kaesora](reports/kaesora.md): The Tome Raider's reward is only used for necromancer skullcap rank 8, which the wiki calls not classic: decide whether to build it.

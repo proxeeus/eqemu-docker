@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 80 | 23 | 29 | 11 | 4 | 1 | 12 |
+| 80 | 24 | 28 | 11 | 4 | 1 | 12 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Lord Mrallon (qeynos) | REPO_ONLY_EXTRA | HIGH | One step of the Tempest Guard quest, which starts and ends in Jaggedpine, a zone this client doesn't have. It can't be done and should be removed. |
 | Miltiades Tal-Azroth (qeynos) | REPO_ONLY_EXTRA | HIGH | Newbie armor set for Paladins of Karana (Rainkeeper) with a final sword. It works, but these sets are later than this client. |
 | Sollari Bekines (qeynos) | REPO_ONLY_EXTRA | HIGH | Newbie armor set for Bards (Wind Spirits) with a final sword. It works, but these sets are later than this client. |
-| Tralyn Marsinger (qeynos) | PARTIAL | HIGH | The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karana and Halas are paid, those from Erudin, High Keep and Innothule are refused. |
+| Tralyn Marsinger (qeynos) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karana and Halas are paid, those from Erudin, High Keep and Innothule are refused. |
 | Vansted Rohenga (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: Stormhealer newbie armor and a mace for clerics. It doesn't work, because a syntax error disables the whole script. Remove the script. |
 | Yakem Oreslinger (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipments work, but the wiki marks the NPC and the bricks "not classic". Remove it, as its twin Harnoff Splitrock in Kaladim. |
 | trumpy (qeynos) | PARTIAL | MED | Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot. |
@@ -2683,9 +2683,9 @@ Newbie armor set for Bards (Wind Spirits) with a final sword. It works, but thes
 
 ### Tralyn Marsinger (qeynos)
 
-**Tralyn Marsinger (qeynos)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:erudnext, CROSS_ZONE:highkeep, CROSS_ZONE:innothule, CROSS_ZONE:halas, CROSS_ZONE:qrg, CROSS_ZONE:qey2hh1
+**Tralyn Marsinger (qeynos)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:erudnext, CROSS_ZONE:highkeep, CROSS_ZONE:innothule, CROSS_ZONE:halas, CROSS_ZONE:qrg, CROSS_ZONE:qey2hh1
 
-The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karana and Halas are paid, those from Erudin, High Keep and Innothule are refused.
+(Repaired; at the audit PARTIAL:) The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karana and Halas are paid, those from Erudin, High Keep and Innothule are refused.
 
 `repo:qeynos/Tralyn_Marsinger`
 
@@ -2700,7 +2700,7 @@ The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karan
 
 **Missing / broken**
 
-- `[Script]` In Lua (18150 or 18151) is just 18150, and (18153 or 18154) is just 18153. Letters 18151 and 18154 are handed back, and no other script takes them. (degrades; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>), [highkeep/Lislia_Goldtune.lua:11](<../../content/quests/highkeep/Lislia_Goldtune.lua#L11>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `qeynos-09896a`
+- `[Script]` ~~In Lua (18150 or 18151) is just 18150, and (18153 or 18154) is just 18153. Letters 18151 and 18154 are handed back, and no other script takes them.~~ **fixed** (degrades; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>), [highkeep/Lislia_Goldtune.lua:11](<../../content/quests/highkeep/Lislia_Goldtune.lua#L11>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `qeynos-09896a`
 - `[Script]` Not part of this hand-in: the senders answer only the exact words 'deliver to qeynos'. That is judged with each sender and under Going_Postal. (cosmetic; [qrg/Sivina_Lutewhisper.lua:8](<../../content/quests/qrg/Sivina_Lutewhisper.lua#L8>), `wiki:Going_Postal`) `qeynos-c50953`
 
 **Steps to full completion**

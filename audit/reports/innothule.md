@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 4 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 4 | 3 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Lynuga's Gem Collection | COMPLETE | HIGH | A Ruby gives one of the three rewards, with faction and exp; only the odds differ from the wiki. |
-| Dark Deathsinger (innothule) | PARTIAL | HIGH | Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist. |
-| Forager Grik (innothule) | BROKEN | HIGH | The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here. |
+| Dark Deathsinger (innothule) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist. |
+| Forager Grik (innothule) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here. |
 | Kor Trainer Galdok (innothule) | REPO_ONLY_EXTRA | HIGH | Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) that this client doesn't have. Remove it with its NPC. |
 
 ## Quests
@@ -43,9 +43,9 @@ A Ruby gives one of the three rewards, with faction and exp; only the odds diffe
 
 ### Dark Deathsinger (innothule)
 
-**Dark Deathsinger (innothule)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:qeynos
+**Dark Deathsinger (innothule)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:qeynos
 
-Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist.
+(Repaired; at the audit PARTIAL:) Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the letter to Qeynos is refused, and he offers a Highpass route that doesn't exist.
 
 `repo:innothule/Dark_Deathsinger`
 
@@ -59,9 +59,9 @@ Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the lette
 
 **Missing / broken**
 
-- `[Script]` The Qeynos letter 18154 is never paid: Tralyn tests (18153 or 18154), which in Lua is just 18153, so return_items gives the letter back. (degrades; [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `innothule-2e7f94`
-- `[Script]` He offers [Highpass] or [Freeport], but no branch answers Highpass. The route he does have, Qeynos, is never mentioned. (degrades; [innothule/Dark_Deathsinger.lua:15](<../../content/quests/innothule/Dark_Deathsinger.lua#L15>), [innothule/Dark_Deathsinger.lua:18](<../../content/quests/innothule/Dark_Deathsinger.lua#L18>), `wiki:Going_Postal`) `innothule-5989a9`
-- `[Script]` 'I will deliver mail to Freeport', the answer his text and the wiki lead to, hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Freeport' alone gets no answer. Only the exact words 'deliver to freeport' work. (degrades; [innothule/Dark_Deathsinger.lua:16](<../../content/quests/innothule/Dark_Deathsinger.lua#L16>), [innothule/Dark_Deathsinger.lua:21](<../../content/quests/innothule/Dark_Deathsinger.lua#L21>), `wiki:Going_Postal`) `innothule-53bac9`
+- `[Script]` ~~The Qeynos letter 18154 is never paid: Tralyn tests (18153 or 18154), which in Lua is just 18153, so return_items gives the letter back.~~ **fixed** (degrades; [qeynos/Tralyn_Marsinger.lua:24](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L24>), [innothule/Dark_Deathsinger.lua:20](<../../content/quests/innothule/Dark_Deathsinger.lua#L20>)) `innothule-2e7f94`
+- `[Script]` ~~He offers [Highpass] or [Freeport], but no branch answers Highpass. The route he does have, Qeynos, is never mentioned.~~ **fixed** (degrades; [innothule/Dark_Deathsinger.lua:15](<../../content/quests/innothule/Dark_Deathsinger.lua#L15>), [innothule/Dark_Deathsinger.lua:18](<../../content/quests/innothule/Dark_Deathsinger.lua#L18>), `wiki:Going_Postal`) `innothule-5989a9`
+- `[Script]` ~~'I will deliver mail to Freeport', the answer his text and the wiki lead to, hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Freeport' alone gets no answer. Only the exact words 'deliver to freeport' work.~~ **fixed** (degrades; [innothule/Dark_Deathsinger.lua:16](<../../content/quests/innothule/Dark_Deathsinger.lua#L16>), [innothule/Dark_Deathsinger.lua:21](<../../content/quests/innothule/Dark_Deathsinger.lua#L21>), `wiki:Going_Postal`) `innothule-53bac9`
 - `[Wiki Discrepancy]` The wiki sends the Qeynos letter to Eve Marsinger; the script sends it to her husband Tralyn, who stands next to her and has the hand-in. (cosmetic; `wiki:Going_Postal`, [innothule/Dark_Deathsinger.lua:19](<../../content/quests/innothule/Dark_Deathsinger.lua#L19>)) `innothule-4fbfe6`
 
 **Steps to full completion**
@@ -91,9 +91,9 @@ Innothule routes of wiki:Going_Postal. The letter to Freeport is paid, the lette
 
 ### Forager Grik (innothule)
 
-**Forager Grik (innothule)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:grobb, CROSS_ZONE:oggok
+**Forager Grik (innothule)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:grobb, CROSS_ZONE:oggok
 
-The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here.
+(Repaired; at the audit BROKEN:) The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, so the script Forager_Grik.lua never loads, and Marda's quest stops here.
 
 `repo:innothule/Forager_Grik`
 
@@ -108,9 +108,9 @@ The vial step of wiki:Marda's_Secret_Mission. The NPC is called Forager_Grikk, s
 
 **Missing / broken**
 
-- `[Script]` The file name lacks a 'k', so the NPC has no script: he says nothing and keeps the vial. Ochre Liquid 13376 can't be obtained, and with it neither the note 18884 nor Marda's rewards. (blocks; [innothule/Forager_Grik.lua:10](<../../content/quests/innothule/Forager_Grik.lua#L10>), `npc_types:46011`, `wiki:Forager_Grikk`, `wiki:Marda's_Secret_Mission`) `innothule-37c1d4`
-- `[Faction]` Grikk is in the faction Exiled Frogloks (1722), which scowls at every player race. He attacks anyone within 70 units at any level, and an NPC in combat takes no hand-in, so the step only works while invisible or feigned. The wiki gives him Frogloks of Guk (251). (degrades; `npc_types:46011`, `npc_faction:19974`, `faction_list_mod:8349`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), `wiki:Forager_Grikk`) `innothule-562b4d`
-- `[Wiki Discrepancy]` The script gives +20 Frogloks of Guk; the wiki says this step has no faction hit on P99. (cosmetic; [innothule/Forager_Grik.lua:14](<../../content/quests/innothule/Forager_Grik.lua#L14>), `wiki:Marda's_Secret_Mission`) `innothule-88ff3b`
+- `[Script]` ~~The file name lacks a 'k', so the NPC has no script: he says nothing and keeps the vial. Ochre Liquid 13376 can't be obtained, and with it neither the note 18884 nor Marda's rewards.~~ **fixed** (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`, `wiki:Forager_Grikk`, `wiki:Marda's_Secret_Mission`) `innothule-37c1d4`
+- `[Faction]` ~~Grikk is in the faction Exiled Frogloks (1722), which scowls at every player race. He attacks anyone within 70 units at any level, and an NPC in combat takes no hand-in, so the step only works while invisible or feigned. The wiki gives him Frogloks of Guk (251).~~ **fixed** (degrades; `npc_types:46011`, `npc_faction:19974`, `faction_list_mod:8349`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), `wiki:Forager_Grikk`) `innothule-562b4d`
+- `[Wiki Discrepancy]` The script gives +20 Frogloks of Guk; the wiki says this step has no faction hit on P99. (cosmetic; `content/quests/innothule/Forager_Grik.lua:14`, `wiki:Marda's_Secret_Mission`) `innothule-88ff3b`
 
 **Steps to full completion**
 
@@ -176,7 +176,7 @@ Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) t
 
 ## Other defects in this zone
 
-- `[NPC/Spawn]` A camp of later-era Guktan frogloks (race 330; levels 12, 13, 50, 50, 50, 55 and 61) stands in this newbie zone. Their faction 1722 scowls at every race this client can play, and NPCs of level 18 and up attack even players far below them. Kor_Trainer_Galdok (level 61, spawn2 25715) stands 59 units from a level 1 rat spawn (5953), inside his aggro radius of 70. Remove them: DELETE FROM spawn2 WHERE zone = 'innothule' AND id IN (25715, 25718, 25730, 25735, 42946, 42947, 42948); (degrades; `spawn2:25715`, `spawn2:25718`, `spawn2:25730`, `spawn2:25735`, `spawn2:42946`, `spawn2:42947`, `spawn2:42948`, `npc_faction:19974`, `faction_list_mod:8348`, [server/zone/aggro.cpp:516](<../../server/zone/aggro.cpp#L516>), `wiki:Froglok`) `innothule-86d690`
+- `[NPC/Spawn]` A camp of later-era Guktan frogloks (race 330; levels 12, 13, 50, 50, 50, 55 and 61) stands in this newbie zone. Their faction 1722 scowls at every race this client can play, and NPCs of level 18 and up attack even players far below them. Kor_Trainer_Galdok (level 61, spawn2 25715) stands 59 units from a level 1 rat spawn (5953), inside his aggro radius of 70. Remove them: DELETE FROM spawn2 WHERE zone = 'innothule' AND id IN (25715, 25718, 25730, 25735, 42946, 42947, 42948); (degrades; `spawn2:25715`, `spawn2:25718`, `spawn2:25730`, `spawn2:25735`, `spawn2:42946`, `spawn2:42947`, `spawn2:42948`, `npc_faction:19974`, `faction_list_mod:8348`, [server/zone/aggro.cpp:516](<../../server/zone/aggro.cpp#L516>), `wiki:Froglok`) `innothule-86d690` **fixed**
 - `[NPC/Spawn]` Basher Oggrik, a level 50 guard outside Grobb on the wiki, isn't in npc_types, so his script never runs. (cosmetic; [innothule/Basher_Oggrik.pl:1](<../../content/quests/innothule/Basher_Oggrik.pl#L1>), `wiki:Basher_Oggrik`) `innothule-99bbc6`
 - `[Script]` Basher_Nkekta.pl isn't loaded because the NPC is called #Basher_Nkekta (46046). Rename the file to #Basher_Nkekta.pl to get his combat lines back. (cosmetic; [innothule/Basher_Nkekta.pl:1](<../../content/quests/innothule/Basher_Nkekta.pl#L1>), `npc_types:46046`) `innothule-d5fe7c`
 
