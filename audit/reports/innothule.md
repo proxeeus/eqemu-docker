@@ -184,23 +184,23 @@ Girdle quest for playable Froglok clerics, a race from Legacy of Ykesha (2003) t
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bone Chips Grobb | [grobb](grobb.md) | PARTIAL |
+| Bone Chips Grobb | [grobb](grobb.md) | COMPLETE |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
 | Feeding Dooga | [oggok](oggok.md) | MISSING |
 | Froglock Tadpole Fleshies | [oggok](oggok.md) | PARTIAL |
-| Froglok Skin Mask Quest | [grobb](grobb.md) | PARTIAL |
-| Greenblood Tunics | [grobb](grobb.md) | MISSING |
-| Help Hergor Get Fatter | [grobb](grobb.md) | MISSING |
+| Froglok Skin Mask Quest | [grobb](grobb.md) | COMPLETE |
+| Greenblood Tunics | [grobb](grobb.md) | COMPLETE |
+| Help Hergor Get Fatter | [grobb](grobb.md) | COMPLETE |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |
-| Hukulk's Love | [grobb](grobb.md) | PARTIAL |
+| Hukulk's Love | [grobb](grobb.md) | COMPLETE |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
-| Majik Power | [grobb](grobb.md) | PARTIAL |
+| Majik Power | [grobb](grobb.md) | COMPLETE |
 | Marda's Secret Mission | [oggok](oggok.md) | BROKEN |
 | Noble Hunters | [oggok](oggok.md) | BROKEN |
-| Oven Mittens | [grobb](grobb.md) | MISSING |
+| Oven Mittens | [grobb](grobb.md) | COMPLETE |
 | Pickled Frogloks | [oggok](oggok.md) | PARTIAL |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
-| Ranjor's Test | [grobb](grobb.md) | MISSING |
+| Ranjor's Test | [grobb](grobb.md) | COMPLETE |
 | The Emissary | [oggok](oggok.md) | BROKEN |
-| Urako's Big Mistake | [grobb](grobb.md) | BROKEN |
+| Urako's Big Mistake | [grobb](grobb.md) | COMPLETE |

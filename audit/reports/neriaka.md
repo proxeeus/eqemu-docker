@@ -321,8 +321,8 @@ Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gi
 |---|---|---|
 | Clurg's Revenge | [oggok](oggok.md) | PARTIAL |
 | Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
-| HEHE Meat Quest | [grobb](grobb.md) | PARTIAL |
-| Hukulk's Love | [grobb](grobb.md) | PARTIAL |
+| HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |
+| Hukulk's Love | [grobb](grobb.md) | COMPLETE |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
 | Preserved Meat Delivery | [oggok](oggok.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |

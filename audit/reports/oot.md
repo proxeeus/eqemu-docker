@@ -379,7 +379,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Book of Turmoil Quest | [neriakc](neriakc.md) | BROKEN |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
-| HEHE Meat Quest | [grobb](grobb.md) | PARTIAL |
+| HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |
 | Harvester Quest | [soltemple](soltemple.md) | BROKEN |
 | Journal Strongbox | [freportw](freportw.md) | COMPLETE |
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
