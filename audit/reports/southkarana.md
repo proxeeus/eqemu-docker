@@ -339,7 +339,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | The Bread Shipment (Kaladim) | [kaladima](kaladima.md) | MISSING |
 | The Bread Shipment (Kelethin) | [gfaydark](gfaydark.md) | MISSING |
 | The Bread Shipment (N Karana) | [northkarana](northkarana.md) | MISSING |
-| The Bread Shipment (Neriak) | [neriaka](neriaka.md) | MISSING |
+| The Bread Shipment (Neriak) | [neriaka](neriaka.md) | COMPLETE |
 | The Bread Shipment (Qeynos) | [qeynos](qeynos.md) | MISSING |
 | The Bread Shipment (W Karana Danin) | [qey2hh1](qey2hh1.md) | MISSING |
 | The Bread Shipment (W Karana Rislarn) | [qey2hh1](qey2hh1.md) | MISSING |

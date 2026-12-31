@@ -23,9 +23,9 @@ No quest starts in this zone.
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
-| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |
+| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Shiny Robe of the Underfoot Quest | [hole](hole.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |

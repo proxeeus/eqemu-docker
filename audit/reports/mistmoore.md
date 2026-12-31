@@ -159,8 +159,8 @@ Halloween trick-or-treat script for an NPC that doesn't exist in the database; s
 | Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Lord Grimlot's Love | [southkarana](southkarana.md) | PARTIAL |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
-| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | BROKEN |
-| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |
+| Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | COMPLETE |
+| Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |

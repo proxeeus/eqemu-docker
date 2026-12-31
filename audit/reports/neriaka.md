@@ -8,25 +8,25 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 0 | 1 | 3 | 1 | 0 | 2 |
+| 7 | 5 | 0 | 0 | 0 | 0 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Necromancer Words - X`Ta Tempi | BROKEN | HIGH | Words of Haunting and Words of Collection (Beza) can be earned. Words of Possession and Words of Collection (Caza) can't: the Charred Dagger and the Eye of Guk drop nowhere. |
-| Necromancer Words - X`Ta Timpi | BROKEN | HIGH | Words of Rupturing, Requisition and the Suffering can be earned. Words of Detachment can't: the Charred Dagger drops nowhere. |
-| Necromancer Words - X`Ta Tompi | BROKEN | HIGH | Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark Paths can't: the Eye of Urd drops nowhere. |
-| The Bread Shipment (Neriak) | MISSING | HIGH | Nothing of this quest exists except the bread: Sal Drana only greets, and the baker Jarlen Meadowgreen isn't in the database. |
+| Necromancer Words - X`Ta Tempi | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Words of Haunting and Words of Collection (Beza) can be earned. Words of Possession and Words of Collection (Caza) can't: the Charred Dagger and the Eye of Guk drop nowhere. |
+| Necromancer Words - X`Ta Timpi | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Words of Rupturing, Requisition and the Suffering can be earned. Words of Detachment can't: the Charred Dagger drops nowhere. |
+| Necromancer Words - X`Ta Tompi | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark Paths can't: the Eye of Urd drops nowhere. |
+| The Bread Shipment (Neriak) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Sal Drana only greets, and the baker Jarlen Meadowgreen isn't in the database. |
 | Andara C-Luzz (neriaka) | REPO_ONLY_EXTRA | HIGH | Later era: the bow step of the Ebon Mask newbie armor line for rogues. It can't be done, because Andara's script lies in the wrong zone folder. Remove it. |
-| Bregna (neriaka) | PARTIAL | HIGH | This Bregna gives the first clue of the lost potions, but wants an item that doesn't exist and swallows the real crate. The quest can only be finished at the Bregna in Grobb, who takes the crate for the same reward. |
+| Bregna (neriaka) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This Bregna gives the first clue of the lost potions, but wants an item that doesn't exist and swallows the real crate. The quest can only be finished at the Bregna in Grobb, who takes the crate for the same reward. |
 | Exterminator Filrog (neriaka) | REPO_ONLY_EXTRA | HIGH | Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gives a Bat Wing. Both work; the wiki has no quest for it. |
 
 ## Quests
 
 ### Necromancer Words - X`Ta Tempi
 
-**Necromancer Words - X`Ta Tempi** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:gukbottom, CROSS_ZONE:feerrott, CROSS_ZONE:oasis
+**Necromancer Words - X`Ta Tempi** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:gukbottom, CROSS_ZONE:feerrott, CROSS_ZONE:oasis
 
-Words of Haunting and Words of Collection (Beza) can be earned. Words of Possession and Words of Collection (Caza) can't: the Charred Dagger and the Eye of Guk drop nowhere.
+(Repaired; at the audit BROKEN:) Words of Haunting and Words of Collection (Beza) can be earned. Words of Possession and Words of Collection (Caza) can't: the Charred Dagger and the Eye of Guk drop nowhere.
 
 `wiki:Necromancer_Words_-_X`Ta_Tempi`
 
@@ -42,8 +42,8 @@ Words of Haunting and Words of Collection (Beza) can be earned. Words of Possess
 **Missing / broken**
 
 - `[Script]` The bracketed names alone, such as [Possession], get no reply; 'words of possession' does. [Words] gets none either. The wiki has the same phrases. (cosmetic; [neriaka/X-Ta_Tempi.pl:34](<../../content/quests/neriaka/X-Ta_Tempi.pl#L34>), [neriaka/X-Ta_Tempi.pl:40](<../../content/quests/neriaka/X-Ta_Tempi.pl#L40>)) `neriaka-97fa05`
-- `[Items/Obtainability]` Words of Possession: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it. (blocks; [neriaka/X-Ta_Tempi.pl:79](<../../content/quests/neriaka/X-Ta_Tempi.pl#L79>), `items:7036`, `loottable_entries:4193/16772`, `wiki:Charred_Dagger`, `wiki:A_carrion_ghoul`) `neriaka-2158c8`
-- `[Items/Obtainability]` Words of Collection (Caza): the Eye of Guk has no source. On the wiki it drops from a Guk ghoul wizard; here that loot table lacks it. (blocks; [neriaka/X-Ta_Tempi.pl:141](<../../content/quests/neriaka/X-Ta_Tempi.pl#L141>), `items:10526`, `loottable_entries:3588/14351`, `wiki:Eye_of_Guk`, `wiki:A_guk_ghoul_wizard`) `neriaka-7f4391`
+- `[Items/Obtainability]` ~~Words of Possession: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it.~~ **fixed** (blocks; [neriaka/X-Ta_Tempi.pl:79](<../../content/quests/neriaka/X-Ta_Tempi.pl#L79>), `items:7036`, `loottable_entries:4193/16772`, `wiki:Charred_Dagger`, `wiki:A_carrion_ghoul`) `neriaka-2158c8`
+- `[Items/Obtainability]` ~~Words of Collection (Caza): the Eye of Guk has no source. On the wiki it drops from a Guk ghoul wizard; here that loot table lacks it.~~ **fixed** (blocks; [neriaka/X-Ta_Tempi.pl:141](<../../content/quests/neriaka/X-Ta_Tempi.pl#L141>), `items:10526`, `loottable_entries:3588/14351`, `wiki:Eye_of_Guk`, `wiki:A_guk_ghoul_wizard`) `neriaka-7f4391`
 - `[Faction]` Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists. (cosmetic; [neriaka/X-Ta_Tempi.pl:93](<../../content/quests/neriaka/X-Ta_Tempi.pl#L93>), `faction_list:1522`) `neriaka-28bf21`
 - `[Wiki Discrepancy]` She asks for 'barbed bone chips' and 'dark bone chips' without a number. The wiki's text says two, and the script needs two. (cosmetic; [neriaka/X-Ta_Tempi.pl:41](<../../content/quests/neriaka/X-Ta_Tempi.pl#L41>), [neriaka/X-Ta_Tempi.pl:44](<../../content/quests/neriaka/X-Ta_Tempi.pl#L44>), `wiki:Necromancer_Words_-_X`Ta_Tempi`) `neriaka-1321b0`
 
@@ -70,9 +70,9 @@ Words of Haunting and Words of Collection (Beza) can be earned. Words of Possess
 
 ### Necromancer Words - X`Ta Timpi
 
-**Necromancer Words - X`Ta Timpi** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:befallen, CROSS_ZONE:feerrott, CROSS_ZONE:oasis, CROSS_ZONE:fearplane
+**Necromancer Words - X`Ta Timpi** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:befallen, CROSS_ZONE:feerrott, CROSS_ZONE:oasis, CROSS_ZONE:fearplane
 
-Words of Rupturing, Requisition and the Suffering can be earned. Words of Detachment can't: the Charred Dagger drops nowhere.
+(Repaired; at the audit BROKEN:) Words of Rupturing, Requisition and the Suffering can be earned. Words of Detachment can't: the Charred Dagger drops nowhere.
 
 `wiki:Necromancer_Words_-_X`Ta_Timpi`
 
@@ -89,7 +89,7 @@ Words of Rupturing, Requisition and the Suffering can be earned. Words of Detach
 
 - `[Script]` Her text gives no numbers: two dull bone chips, two ebon wands and two iced bone chips are needed. The wiki's text has none either. The ebon wands drop in Unrest, not in Mistmoore as she says. (cosmetic; [neriaka/X-Ta_Timpi.pl:41](<../../content/quests/neriaka/X-Ta_Timpi.pl#L41>), [neriaka/X-Ta_Timpi.pl:44](<../../content/quests/neriaka/X-Ta_Timpi.pl#L44>), [neriaka/X-Ta_Timpi.pl:50](<../../content/quests/neriaka/X-Ta_Timpi.pl#L50>), `lootdrop_entries:4216/10515`) `neriaka-135eef`
 - `[Script]` The bracketed names alone, such as [Detachment], get no reply; 'words of detachment' does. [Words] gets none either, while the wiki has one for it. (cosmetic; [neriaka/X-Ta_Timpi.pl:34](<../../content/quests/neriaka/X-Ta_Timpi.pl#L34>), [neriaka/X-Ta_Timpi.pl:40](<../../content/quests/neriaka/X-Ta_Timpi.pl#L40>), `wiki:Necromancer_Words_-_X`Ta_Timpi`) `neriaka-acc47f`
-- `[Items/Obtainability]` Words of Detachment: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it. (blocks; [neriaka/X-Ta_Timpi.pl:79](<../../content/quests/neriaka/X-Ta_Timpi.pl#L79>), `items:7036`, `loottable_entries:4193/16772`, `wiki:Charred_Dagger`, `wiki:A_carrion_ghoul`) `neriaka-4cd878`
+- `[Items/Obtainability]` ~~Words of Detachment: the Charred Dagger has no source. On the wiki it drops from a carrion ghoul in Unrest; here that loot table lacks it.~~ **fixed** (blocks; [neriaka/X-Ta_Timpi.pl:79](<../../content/quests/neriaka/X-Ta_Timpi.pl#L79>), `items:7036`, `loottable_entries:4193/16772`, `wiki:Charred_Dagger`, `wiki:A_carrion_ghoul`) `neriaka-4cd878`
 - `[Faction]` Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists. (cosmetic; [neriaka/X-Ta_Timpi.pl:93](<../../content/quests/neriaka/X-Ta_Timpi.pl#L93>), `faction_list:1522`) `neriaka-64208b`
 
 **Steps to full completion**
@@ -103,9 +103,9 @@ Words of Rupturing, Requisition and the Suffering can be earned. Words of Detach
 
 ### Necromancer Words - X`Ta Tompi
 
-**Necromancer Words - X`Ta Tompi** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:mistmoore, CROSS_ZONE:gukbottom, CROSS_ZONE:feerrott, CROSS_ZONE:oasis, CROSS_ZONE:fearplane
+**Necromancer Words - X`Ta Tompi** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:unrest, CROSS_ZONE:mistmoore, CROSS_ZONE:gukbottom, CROSS_ZONE:feerrott, CROSS_ZONE:oasis, CROSS_ZONE:fearplane
 
-Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark Paths can't: the Eye of Urd drops nowhere.
+(Repaired; at the audit BROKEN:) Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark Paths can't: the Eye of Urd drops nowhere.
 
 `wiki:Necromancer_Words_-_X`Ta_Tompi`
 
@@ -122,7 +122,7 @@ Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark 
 
 - `[Script]` She asks for 'a wand charred'. The item is just called Wand and drops from glyphed familiars. The wiki doesn't have her text for this. (cosmetic; [neriaka/X-Ta_Tompi.pl:41](<../../content/quests/neriaka/X-Ta_Tompi.pl#L41>), `items:14160`, `wiki:Wand`) `neriaka-f9a27c`
 - `[Script]` The bracketed names alone, such as [Allure], get no reply; 'words of allure' does. [Words] gets none either. (cosmetic; [neriaka/X-Ta_Tompi.pl:34](<../../content/quests/neriaka/X-Ta_Tompi.pl#L34>), [neriaka/X-Ta_Tompi.pl:40](<../../content/quests/neriaka/X-Ta_Tompi.pl#L40>)) `neriaka-b1241e`
-- `[Items/Obtainability]` Words of Dark Paths: the Eye of Urd has no source. On the wiki it drops from an urd ghoul wizard in Lower Guk; here that loot table lacks it. The Eye is also taken by Miadera Shadowfyre in Paineel. (blocks; [neriaka/X-Ta_Tompi.pl:100](<../../content/quests/neriaka/X-Ta_Tompi.pl#L100>), `items:10523`, `loottable_entries:3580/14319`, `wiki:Eye_of_Urd`, `wiki:An_urd_ghoul_wizard`, [paineel/Miadera_Shadowfyre.pl:19](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L19>)) `neriaka-50344d`
+- `[Items/Obtainability]` ~~Words of Dark Paths: the Eye of Urd has no source. On the wiki it drops from an urd ghoul wizard in Lower Guk; here that loot table lacks it. The Eye is also taken by Miadera Shadowfyre in Paineel.~~ **fixed** (blocks; [neriaka/X-Ta_Tompi.pl:100](<../../content/quests/neriaka/X-Ta_Tompi.pl#L100>), `items:10523`, `loottable_entries:3580/14319`, `wiki:Eye_of_Urd`, `wiki:An_urd_ghoul_wizard`, [paineel/Miadera_Shadowfyre.pl:19](<../../content/quests/paineel/Miadera_Shadowfyre.pl#L19>)) `neriaka-50344d`
 - `[Faction]` Primordial Malice (1522) is lowered as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists. (cosmetic; [neriaka/X-Ta_Tompi.pl:93](<../../content/quests/neriaka/X-Ta_Tompi.pl#L93>), `faction_list:1522`) `neriaka-9173e3`
 
 **Steps to full completion**
@@ -136,9 +136,9 @@ Words of Allure, Obligation and Acquisition (Beza) can be earned. Words of Dark 
 
 ### The Bread Shipment (Neriak)
 
-**The Bread Shipment (Neriak)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Neriak)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Sal Drana only greets, and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Sal Drana only greets, and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(Neriak)`
 
@@ -153,7 +153,7 @@ Nothing of this quest exists except the bread: Sal Drana only greets, and the ba
 
 **Missing / broken**
 
-- `[Script]` Sal never offers the job and doesn't take the bread. The no-drop bag comes back without a reward. (blocks; [neriaka/Sal_Drana.pl:1](<../../content/quests/neriaka/Sal_Drana.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Neriak)`) `neriaka-44a6a1`
+- `[Script]` ~~Sal never offers the job and doesn't take the bread. The no-drop bag comes back without a reward.~~ **fixed** (blocks; [neriaka/Sal_Drana.pl:1](<../../content/quests/neriaka/Sal_Drana.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Neriak)`) `neriaka-44a6a1`
 - `[Script]` His other offer, [baker], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 7 gold. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `neriaka-ba874e`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `neriaka-bc722c`
 
@@ -242,9 +242,9 @@ Later era: the bow step of the Ebon Mask newbie armor line for rogues. It can't 
 
 ### Bregna (neriaka)
 
-**Bregna (neriaka)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:befallen, CROSS_ZONE:grobb
+**Bregna (neriaka)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CROSS_ZONE:nektulos, CROSS_ZONE:lavastorm, CROSS_ZONE:ecommons, CROSS_ZONE:befallen, CROSS_ZONE:grobb
 
-This Bregna gives the first clue of the lost potions, but wants an item that doesn't exist and swallows the real crate. The quest can only be finished at the Bregna in Grobb, who takes the crate for the same reward.
+(Repaired; at the audit PARTIAL:) This Bregna gives the first clue of the lost potions, but wants an item that doesn't exist and swallows the real crate. The quest can only be finished at the Bregna in Grobb, who takes the crate for the same reward.
 
 `repo:neriaka/Bregna`
 
@@ -258,10 +258,10 @@ This Bregna gives the first clue of the lost potions, but wants an item that doe
 
 **Missing / broken**
 
-- `[Script]` The hand-in asks for item 77522, which doesn't exist. The potions are the Crate of Potions, 13984. Nothing tells the player to take them to Grobb instead. (degrades; `content/quests/neriaka/Bregna.pl:28`, `items:77522 absent`, `items:13984`, [befallen/Zeek.lua:12](<../../content/quests/befallen/Zeek.lua#L12>), [grobb/Bregna.lua:22](<../../content/quests/grobb/Bregna.lua#L22>)) `neriaka-544b43`
-- `[Script]` EVENT_ITEM returns nothing, so the no-drop crate and every wrong item are lost. (degrades; `content/quests/neriaka/Bregna.pl:26`, `items:13984`) `neriaka-25d231`
-- `[Items/Obtainability]` The note 18651 has no text in books and opens blank, so the player isn't told where to look next. (degrades; `items:18651`, `books:NNARiddleone absent`) `neriaka-9a3b8a`
-- `[Wiki Discrepancy]` The wiki has no quest for Bregna, places this NPC only in Grobb, and does not list him among Neriak's NPCs. It gives the doll to Urako. Nothing found shows when he came to Neriak. (cosmetic; `wiki:Bregna`, `wiki:Neriak_Foreign_Quarter`, `wiki:Bregna's_Big_Mistake`) `neriaka-409e2e`
+- `[Script]` ~~The hand-in asks for item 77522, which doesn't exist. The potions are the Crate of Potions, 13984. Nothing tells the player to take them to Grobb instead.~~ **fixed** (degrades; `content/quests/neriaka/Bregna.pl:28`, `items:77522 absent`, `items:13984`, [befallen/Zeek.lua:12](<../../content/quests/befallen/Zeek.lua#L12>), [grobb/Bregna.lua:22](<../../content/quests/grobb/Bregna.lua#L22>)) `neriaka-544b43`
+- `[Script]` ~~EVENT_ITEM returns nothing, so the no-drop crate and every wrong item are lost.~~ **fixed** (degrades; `content/quests/neriaka/Bregna.pl:26`, `items:13984`) `neriaka-25d231`
+- `[Items/Obtainability]` ~~The note 18651 has no text in books and opens blank, so the player isn't told where to look next.~~ **fixed** (degrades; `items:18651`, `books:NNARiddleone absent`) `neriaka-9a3b8a`
+- `[Wiki Discrepancy]` ~~The wiki has no quest for Bregna, places this NPC only in Grobb, and does not list him among Neriak's NPCs. It gives the doll to Urako. Nothing found shows when he came to Neriak.~~ **fixed** (cosmetic; `wiki:Bregna`, `wiki:Neriak_Foreign_Quarter`, `wiki:Bregna's_Big_Mistake`) `neriaka-409e2e`
 
 **Steps to full completion**
 
