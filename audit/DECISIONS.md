@@ -134,7 +134,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [x] [najena](reports/najena.md): The neriak audit wants to turn npc 41104 (vengeful_spirit) into the Leatherfoot spy, but The Visiting Priestess needs that NPC: make the spy a new NPC, or copy 41104 first. *Done 2026-12-31: the spirit is the new NPC 41106, as in P2002; 41104 is free for the spy.*
 - [ ] [nektulos](reports/nektulos.md): Lovar N`Mare sends anyone to Hate or Sky for a soulstone, but his script is in nektulos while he stands in neriakb: delete it (the wiki says only the wizard spells lead there) or move it to neriakb?
 - [ ] [neriaka](reports/neriaka.md): Keep the Grobb trolls Bregna and Filrog in Neriak, or delete their spawns? The wiki lists them only in Grobb, and no era evidence was found.
-- [ ] [neriakb](reports/neriakb.md): Choose the coin Ambassador K`Ryn gives for the letter; the wiki only says 'some change'.
+- [x] [neriakb](reports/neriakb.md): Choose the coin Ambassador K`Ryn gives for the letter; the wiki only says 'some change'. *Done 2026-12-31: 4 silver.*
 - [ ] [neriakc](reports/neriakc.md): Honeybugger Assassin: the start dialogue, reward items and faction changes are not recorded in the wiki, scripts or database, so someone must find an old source or choose them.
 - [ ] [neriakc](reports/neriakc.md): Divine Duty: the wiki doesn't name the heal or the minimum faction; the fix uses Healing (spell 12) and indifferent or better.
 - [ ] [neriakc](reports/neriakc.md): Pick the coin and experience amounts for The Rogue Take and Messages For Neriak, and the experience for Moss Snakes: the wiki has no exact numbers.

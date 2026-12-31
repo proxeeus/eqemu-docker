@@ -131,7 +131,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Quest | Audited in | Status |
 |---|---|---|
 | Broom Of Trilon Quest | [soltemple](soltemple.md) | COMPLETE |
-| Halfling Raider Helms | [neriakb](neriakb.md) | BROKEN |
+| Halfling Raider Helms | [neriakb](neriakb.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | The Mystic Cloak | [felwithea](felwithea.md) | COMPLETE |

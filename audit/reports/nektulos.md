@@ -250,8 +250,8 @@ The Nektulos to Freeport route of the wiki quests Going Postal and Bard Mail can
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Fire Beetle Eyes | [neriakc](neriakc.md) | COMPLETE |
 | Fish Dinner | [kerraridge](kerraridge.md) | COMPLETE |
-| Halfling Raider Helms | [neriakb](neriakb.md) | BROKEN |
+| Halfling Raider Helms | [neriakb](neriakb.md) | COMPLETE |
 | Letter to Master Whoopal | [commons](commons.md) | BROKEN |
 | Moss Snakes | [neriakc](neriakc.md) | COMPLETE |
-| Orc Pawn Picks | [neriakb](neriakb.md) | PARTIAL |
-| Yegek's Test, Part 1 | [neriakb](neriakb.md) | MISSING |
+| Orc Pawn Picks | [neriakb](neriakb.md) | COMPLETE |
+| Yegek's Test, Part 1 | [neriakb](neriakb.md) | COMPLETE |
