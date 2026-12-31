@@ -1238,4 +1238,4 @@ Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridl
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Tayla Ironforge | [qeynos2](qeynos2.md) | BROKEN |
-| The Visiting Priestess | [najena](najena.md) | BROKEN |
+| The Visiting Priestess | [najena](najena.md) | COMPLETE |
