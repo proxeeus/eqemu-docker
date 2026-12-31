@@ -1244,4 +1244,4 @@ Four small errands in a row (wolf pelts, snake eggs, slashed belts, wolf meat) f
 | Become PvP (Qeynos) | [qeynos2](qeynos2.md) | COMPLETE |
 | Bone Chips (Kaladim) | [kaladimb](kaladimb.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Marda's Secret Mission | [oggok](oggok.md) | BROKEN |
+| Marda's Secret Mission | [oggok](oggok.md) | COMPLETE |

@@ -8,36 +8,36 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 29 | 6 | 12 | 4 | 1 | 0 | 6 |
+| 29 | 23 | 0 | 0 | 0 | 0 | 6 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Become PvP (Oggok) | COMPLETE | HIGH | Works: the Priest of Discord gives the tome and takes it back to turn the player PvP. |
-| Clurg's Revenge | PARTIAL | HIGH | Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an ogre in Butcherblock whom he never mentions. |
-| Crude Stein Quest | PARTIAL | HIGH | Lork refuses the orc runner's letter because his script wants a different Sealed Letter, but the two hearts bring the last reward without it. |
-| Exotic Drinks | PARTIAL | HIGH | The whole chain works and gives the Stein of Moggok, but Clurg swallows the Compendium of a player below amiable, his introduction is missing, and his faction hits are wrong. |
-| Feeding Dooga | MISSING | HIGH | Only the dialogue exists: Dooga says she pays for any of the meats, but she has no hand-in for a single one and keeps it. |
-| Froglock Tadpole Fleshies | PARTIAL | HIGH | Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirement is missing. |
-| Greenblood Shadowknight Tunic | PARTIAL | HIGH | Works from start to finish, but Bonlarg doesn't check for amiable faction. |
+| Clurg's Revenge | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an ogre in Butcherblock whom he never mentions. |
+| Crude Stein Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Lork refuses the orc runner's letter because his script wants a different Sealed Letter, but the two hearts bring the last reward without it. |
+| Exotic Drinks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The whole chain works and gives the Stein of Moggok, but Clurg swallows the Compendium of a player below amiable, his introduction is missing, and his faction hits are wrong. |
+| Feeding Dooga | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Only the dialogue exists: Dooga says she pays for any of the meats, but she has no hand-in for a single one and keeps it. |
+| Froglock Tadpole Fleshies | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirement is missing. |
+| Greenblood Shadowknight Tunic | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but Bonlarg doesn't check for amiable faction. |
 | Guild Summons - Fortress Craknek | COMPLETE | HIGH | The warrior's tattered note is taken for the Mud Stained Skin Tunic*, with the wiki's factions. |
 | Guild Summons - Greenblood Rock | COMPLETE | HIGH | The shaman's tattered note is taken for the Dirty Patched Fur Tunic*. |
 | Guild Summons - Murdunk's Palace | COMPLETE | HIGH | The shadowknight's tattered note is taken for the Green Stained Skin Tunic*, with the wiki's factions. |
-| Lizard Dolls | PARTIAL | HIGH | Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon instead of the wiki's spells, backpack and gold, and two faction hits are missing. |
-| Lizard Meat No 2 | PARTIAL | HIGH | Four lizard meats give the Rusty Two Handed Sword with the right factions, but the wiki's faction requirement is missing. |
-| Lizard Meat Quest | PARTIAL | HIGH | Works for ogre warriors but gives a random armor piece instead of the Rusty Two Handed Battle Axe. Other classes lose the meat. |
-| Lizard Tails | PARTIAL | HIGH | Works for ogre warriors. Every other class loses the four tails without a reward. |
-| Lizard Tails No 2 | PARTIAL | HIGH | Four lizard tails are taken and paid, but with a Pickled Lizard instead of the wiki's coin and tattered armor, and one faction hit is wrong. |
-| Marda's Secret Mission | BROKEN | HIGH | Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and Zimbittle doesn't drop her pouch. |
-| Noble Hunters | BROKEN | HIGH | Crests are paid, but the second half is missing: no Tattered Parchment, no Human Scalps, no hand-in for them and no Ogre War Maul. |
-| Pickled Frogloks | PARTIAL | HIGH | Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items and the Kazon Stormhammer faction hit is missing. |
+| Lizard Dolls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon instead of the wiki's spells, backpack and gold, and two faction hits are missing. |
+| Lizard Meat No 2 | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four lizard meats give the Rusty Two Handed Sword with the right factions, but the wiki's faction requirement is missing. |
+| Lizard Meat Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works for ogre warriors but gives a random armor piece instead of the Rusty Two Handed Battle Axe. Other classes lose the meat. |
+| Lizard Tails | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works for ogre warriors. Every other class loses the four tails without a reward. |
+| Lizard Tails No 2 | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four lizard tails are taken and paid, but with a Pickled Lizard instead of the wiki's coin and tattered armor, and one faction hit is wrong. |
+| Marda's Secret Mission | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and Zimbittle doesn't drop her pouch. |
+| Noble Hunters | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Crests are paid, but the second half is missing: no Tattered Parchment, no Human Scalps, no hand-in for them and no Ogre War Maul. |
+| Pickled Frogloks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items and the Kazon Stormhammer faction hit is missing. |
 | Preserved Meat Delivery | COMPLETE | HIGH | Works: Dooga gives the Preserved Leg, and the Gobbler pays for it with coin, faction, experience and one of the three rewards. |
 | Rallos Zek Symbol Quests | COMPLETE | HIGH | The Initiate Symbol can be earned from start to finish; only small differences from the wiki remain. |
-| The Emissary | BROKEN | HIGH | Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns him. |
+| The Emissary | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns him. |
 | Bakrishal (oggok) | REPO_ONLY_EXTRA | HIGH | Later era: Beastlord newbie armor and claws. The claw hand-in works, but Beastlord is not a class of this client. Remove it. |
-| Exterminator Glurg (oggok) | PARTIAL | HIGH | Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong items. |
+| Exterminator Glurg (oggok) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong items. |
 | Grapok (oggok) | REPO_ONLY_EXTRA | HIGH | Later era: five Beastlord newbie tasks for the Ruthless set. All work, but Beastlord is not a class of this client. Remove it. |
 | Gronk (oggok) | REPO_ONLY_EXTRA | HIGH | Ogre warrior newbie armor plus a skull hand-in for Gronk's Sword. It works; the content is later than this client. |
-| Marda (oggok) | BROKEN | HIGH | The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Marda answers it with the text for a different note. |
+| Marda (oggok) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Marda answers it with the text for a different note. |
 | Mooglan (oggok) | REPO_ONLY_EXTRA | HIGH | Ogre shadowknight newbie armor plus a venom sac hand-in for Mooglan's Sword of Darkness. It works; the content is later than this client. |
 | Murak (oggok) | REPO_ONLY_EXTRA | HIGH | Ogre shaman newbie armor plus a scale hand-in for Murak's Staff of Protection. It works, but wrong items are lost; the content is later than this client. |
 | Ogomok (oggok) | REPO_ONLY_EXTRA | HIGH | Berserker newbie armor plus a bandit sash hand-in for the Axe of the Strongbear. This client has no Berserkers: remove the NPC's spawn and script. |
@@ -76,9 +76,9 @@ Works: the Priest of Discord gives the tome and takes it back to turn the player
 
 ### Clurg's Revenge
 
-**Clurg's Revenge** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:neriaka, CROSS_ZONE:butcher
+**Clurg's Revenge** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:neriaka, CROSS_ZONE:butcher
 
-Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an ogre in Butcherblock whom he never mentions.
+(Repaired; at the audit PARTIAL:) Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an ogre in Butcherblock whom he never mentions.
 
 `wiki:Clurg's_Revenge`
 
@@ -91,10 +91,10 @@ Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an
 
 **Missing / broken**
 
-- `[Script]` The hand-in has the wrong item id. Pungla's head 13378 is refused, and Corflunk's head 13740 from Butcherblock is paid instead. Nothing hints at Corflunk. (degrades; [oggok/Clurg.pl:57](<../../content/quests/oggok/Clurg.pl#L57>), `items:13378`, `items:13740`, `lootdrop_entries:87902/13378`, `wiki:Ogre_Head`) `oggok-92bc57`
-- `[Script]` Pungla keeps every item handed to her: her EVENT_ITEM has no return_items. Coin other than exactly 3 gold is lost as well. (degrades; [neriaka/Pungla.pl:36](<../../content/quests/neriaka/Pungla.pl#L36>)) `oggok-46a35c`
+- `[Script]` ~~The hand-in has the wrong item id. Pungla's head 13378 is refused, and Corflunk's head 13740 from Butcherblock is paid instead. Nothing hints at Corflunk.~~ **fixed** (degrades; [oggok/Clurg.pl:57](<../../content/quests/oggok/Clurg.pl#L57>), `items:13378`, `items:13740`, `lootdrop_entries:87902/13378`, `wiki:Ogre_Head`) `oggok-92bc57`
+- `[Script]` ~~Pungla keeps every item handed to her: her EVENT_ITEM has no return_items. Coin other than exactly 3 gold is lost as well.~~ **fixed** (degrades; [neriaka/Pungla.pl:36](<../../content/quests/neriaka/Pungla.pl#L36>)) `oggok-46a35c`
 - `[Script]` Clurg's [rival guilds] gets an answer only if the player types 'what rival guilds'. (cosmetic; [oggok/Clurg.pl:36](<../../content/quests/oggok/Clurg.pl#L36>), [oggok/Clurg.pl:49](<../../content/quests/oggok/Clurg.pl#L49>)) `oggok-c55504`
-- `[Wiki Discrepancy]` The reward is a random ringmail piece (half of them human size) or the maul. The wiki has Crude Stein, Ogre War Maul, Pearl and Warhammer. (degrades; [oggok/Clurg.pl:61](<../../content/quests/oggok/Clurg.pl#L61>), `wiki:Clurg's_Revenge`) `oggok-8bdc04`
+- `[Wiki Discrepancy]` ~~The reward is a random ringmail piece (half of them human size) or the maul. The wiki has Crude Stein, Ogre War Maul, Pearl and Warhammer.~~ **fixed** (degrades; [oggok/Clurg.pl:61](<../../content/quests/oggok/Clurg.pl#L61>), `wiki:Clurg's_Revenge`) `oggok-8bdc04`
 - `[Wiki Discrepancy]` He speaks other words than on the wiki when he takes the head. The wiki has no list of the faction hits, so the script's values can't be checked. (cosmetic; [oggok/Clurg.pl:59](<../../content/quests/oggok/Clurg.pl#L59>), `wiki:Clurg's_Revenge`) `oggok-2a6050`
 
 **Steps to full completion**
@@ -116,9 +116,9 @@ Clurg refuses Pungla's head, but he pays the reward for the head of Corflunk, an
 
 ### Crude Stein Quest
 
-**Crude Stein Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:neriaka, CROSS_ZONE:butcher, CROSS_ZONE:crushbone, CROSS_ZONE:everfrost
+**Crude Stein Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:neriaka, CROSS_ZONE:butcher, CROSS_ZONE:crushbone, CROSS_ZONE:everfrost
 
-Lork refuses the orc runner's letter because his script wants a different Sealed Letter, but the two hearts bring the last reward without it.
+(Repaired; at the audit PARTIAL:) Lork refuses the orc runner's letter because his script wants a different Sealed Letter, but the two hearts bring the last reward without it.
 
 `wiki:Crude_Stein_Quest`
 
@@ -133,10 +133,10 @@ Lork refuses the orc runner's letter because his script wants a different Sealed
 
 **Missing / broken**
 
-- `[Script]` Wrong item id: Lork wants 1717, a letter of other quests. The runner's letter 18840 is refused, so a player who follows the story gets neither the Gatorsmash Maul nor the order to bring the hearts. (degrades; [oggok/Lork.pl:19](<../../content/quests/oggok/Lork.pl#L19>), `items:1717`, `items:18840`, `lootdrop_entries:87920/18840`, `wiki:Sealed_Letter`) `oggok-8e26a0`
-- `[Script]` Lork offers [help Crakneks] and [help self], but only 'i want to help crakneks' and 'i want to help self' are understood. The wiki's 'I help Crakneks' gets no answer. (degrades; [oggok/Lork.pl:3](<../../content/quests/oggok/Lork.pl#L3>), [oggok/Lork.pl:5](<../../content/quests/oggok/Lork.pl#L5>), [oggok/Lork.pl:8](<../../content/quests/oggok/Lork.pl#L8>)) `oggok-a99493`
+- `[Script]` ~~Wrong item id: Lork wants 1717, a letter of other quests. The runner's letter 18840 is refused, so a player who follows the story gets neither the Gatorsmash Maul nor the order to bring the hearts.~~ **fixed** (degrades; [oggok/Lork.pl:19](<../../content/quests/oggok/Lork.pl#L19>), `items:1717`, `items:18840`, `lootdrop_entries:87920/18840`, `wiki:Sealed_Letter`) `oggok-8e26a0`
+- `[Script]` ~~Lork offers [help Crakneks] and [help self], but only 'i want to help crakneks' and 'i want to help self' are understood. The wiki's 'I help Crakneks' gets no answer.~~ **fixed** (degrades; [oggok/Lork.pl:3](<../../content/quests/oggok/Lork.pl#L3>), [oggok/Lork.pl:5](<../../content/quests/oggok/Lork.pl#L5>), [oggok/Lork.pl:8](<../../content/quests/oggok/Lork.pl#L8>)) `oggok-a99493`
 - `[Script]` oggok/Uglan.pl never runs: no Uglan spawns in Oggok, and it asks for an unrelated Stein (16547). (cosmetic; [oggok/Uglan.pl:8](<../../content/quests/oggok/Uglan.pl#L8>)) `oggok-3a4535`
-- `[Faction]` None of the hand-ins of Lork and Uglan gives faction or experience. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience each time. (degrades; [oggok/Lork.pl:15](<../../content/quests/oggok/Lork.pl#L15>), [oggok/Lork.pl:24](<../../content/quests/oggok/Lork.pl#L24>), [neriaka/Uglan.pl:18](<../../content/quests/neriaka/Uglan.pl#L18>), `wiki:Crude_Stein_Quest`) `oggok-020168`
+- `[Faction]` ~~None of the hand-ins of Lork and Uglan gives faction or experience. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience each time.~~ **fixed** (degrades; [oggok/Lork.pl:15](<../../content/quests/oggok/Lork.pl#L15>), [oggok/Lork.pl:24](<../../content/quests/oggok/Lork.pl#L24>), [neriaka/Uglan.pl:18](<../../content/quests/neriaka/Uglan.pl#L18>), `wiki:Crude_Stein_Quest`) `oggok-020168`
 - `[Wiki Discrepancy]` The maul is given for the letter. The wiki has it as a rare reward of the last step, with a random item for the letter. (cosmetic; [oggok/Lork.pl:21](<../../content/quests/oggok/Lork.pl#L21>), `wiki:Crude_Stein_Quest`) `oggok-4d6d1d`
 
 **Steps to full completion**
@@ -177,9 +177,9 @@ Lork refuses the orc runner's letter because his script wants a different Sealed
 
 ### Exotic Drinks
 
-**Exotic Drinks** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:rivervale, CROSS_ZONE:kithicor, CROSS_ZONE:erudnext, CROSS_ZONE:qeynos2, CROSS_ZONE:freporte
+**Exotic Drinks** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oot, CROSS_ZONE:rivervale, CROSS_ZONE:kithicor, CROSS_ZONE:erudnext, CROSS_ZONE:qeynos2, CROSS_ZONE:freporte
 
-The whole chain works and gives the Stein of Moggok, but Clurg swallows the Compendium of a player below amiable, his introduction is missing, and his faction hits are wrong.
+(Repaired; at the audit PARTIAL:) The whole chain works and gives the Stein of Moggok, but Clurg swallows the Compendium of a player below amiable, his introduction is missing, and his faction hits are wrong.
 
 `wiki:Exotic_Drinks`
 
@@ -195,10 +195,10 @@ The whole chain works and gives the Stein of Moggok, but Clurg swallows the Comp
 
 **Missing / broken**
 
-- `[Script]` Below amiable the Barkeep Compendium (lore, no drop) is lost: check_handin takes it out of the list before the faction is tested, so return_items no longer sees it. The player must repeat the whole chain. (degrades; [oggok/Clurg.pl:67](<../../content/quests/oggok/Clurg.pl#L67>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>), `items:13379`) `oggok-758f80`
-- `[Script]` Clurg offers [unique drinks] but has no answer to it. [barkeeps in Freeport] and [special book] are missing too, so nobody in Oggok tells the player about the lost book. (degrades; [oggok/Clurg.pl:33](<../../content/quests/oggok/Clurg.pl#L33>), [oggok/Clurg.pl:35](<../../content/quests/oggok/Clurg.pl#L35>), `wiki:Exotic_Drinks`) `oggok-fc111d`
-- `[Faction]` The stein hand-in lowers Clan Grikbar (1604, kobolds in Steamfont) instead of raising Craknek Warriors, Green Blood Knights and Oggok Guards as on the wiki. (degrades; [oggok/Clurg.pl:72](<../../content/quests/oggok/Clurg.pl#L72>), `faction_list:1604`, `wiki:Exotic_Drinks`) `oggok-d0b754`
-- `[Wiki Discrepancy]` Clurg says nothing when he takes the book. The wiki has a line for it. (cosmetic; [oggok/Clurg.pl:67](<../../content/quests/oggok/Clurg.pl#L67>), `wiki:Exotic_Drinks`) `oggok-284f53`
+- `[Script]` ~~Below amiable the Barkeep Compendium (lore, no drop) is lost: check_handin takes it out of the list before the faction is tested, so return_items no longer sees it. The player must repeat the whole chain.~~ **fixed** (degrades; [oggok/Clurg.pl:67](<../../content/quests/oggok/Clurg.pl#L67>), [content/plugins/check_handin.pl:15](<../../content/plugins/check_handin.pl#L15>), `items:13379`) `oggok-758f80`
+- `[Script]` ~~Clurg offers [unique drinks] but has no answer to it. [barkeeps in Freeport] and [special book] are missing too, so nobody in Oggok tells the player about the lost book.~~ **fixed** (degrades; [oggok/Clurg.pl:33](<../../content/quests/oggok/Clurg.pl#L33>), [oggok/Clurg.pl:35](<../../content/quests/oggok/Clurg.pl#L35>), `wiki:Exotic_Drinks`) `oggok-fc111d`
+- `[Faction]` ~~The stein hand-in lowers Clan Grikbar (1604, kobolds in Steamfont) instead of raising Craknek Warriors, Green Blood Knights and Oggok Guards as on the wiki.~~ **fixed** (degrades; [oggok/Clurg.pl:72](<../../content/quests/oggok/Clurg.pl#L72>), `faction_list:1604`, `wiki:Exotic_Drinks`) `oggok-d0b754`
+- `[Wiki Discrepancy]` ~~Clurg says nothing when he takes the book. The wiki has a line for it.~~ **fixed** (cosmetic; [oggok/Clurg.pl:67](<../../content/quests/oggok/Clurg.pl#L67>), `wiki:Exotic_Drinks`) `oggok-284f53`
 
 **Steps to full completion**
 
@@ -235,9 +235,9 @@ The whole chain works and gives the Stein of Moggok, but Clurg swallows the Comp
 
 ### Feeding Dooga
 
-**Feeding Dooga** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Feeding Dooga** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Only the dialogue exists: Dooga says she pays for any of the meats, but she has no hand-in for a single one and keeps it.
+(Repaired; at the audit MISSING:) Only the dialogue exists: Dooga says she pays for any of the meats, but she has no hand-in for a single one and keeps it.
 
 `wiki:Feeding_Dooga`
 
@@ -250,8 +250,8 @@ Only the dialogue exists: Dooga says she pays for any of the meats, but she has 
 
 **Missing / broken**
 
-- `[Script]` There is no hand-in for Human Flesh or High Elf Flesh alone. (blocks; [oggok/Chef_Dooga.pl:24](<../../content/quests/oggok/Chef_Dooga.pl#L24>), `wiki:Feeding_Dooga`) `oggok-53adb1`
-- `[Script]` She keeps the flesh without pay: EVENT_ITEM has no return_items. (degrades; [oggok/Chef_Dooga.pl:23](<../../content/quests/oggok/Chef_Dooga.pl#L23>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `oggok-ddd57e`
+- `[Script]` ~~There is no hand-in for Human Flesh or High Elf Flesh alone.~~ **fixed** (blocks; [oggok/Chef_Dooga.pl:24](<../../content/quests/oggok/Chef_Dooga.pl#L24>), `wiki:Feeding_Dooga`) `oggok-53adb1`
+- `[Script]` ~~She keeps the flesh without pay: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [oggok/Chef_Dooga.pl:23](<../../content/quests/oggok/Chef_Dooga.pl#L23>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `oggok-ddd57e`
 
 **Steps to full completion**
 
@@ -278,9 +278,9 @@ Only the dialogue exists: Dooga says she pays for any of the meats, but she has 
 
 ### Froglock Tadpole Fleshies
 
-**Froglock Tadpole Fleshies** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott, CROSS_ZONE:innothule
+**Froglock Tadpole Fleshies** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott, CROSS_ZONE:innothule
 
-Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirement is missing.
 
 `wiki:Froglock_Tadpole_Fleshies`
 
@@ -294,7 +294,7 @@ Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirem
 
 **Missing / broken**
 
-- `[Faction]` The wiki needs better than indifferent. The script has no check. (degrades; [oggok/Zulort.pl:34](<../../content/quests/oggok/Zulort.pl#L34>), `wiki:Froglock_Tadpole_Fleshies`) `oggok-0cb1dc`
+- `[Faction]` ~~The wiki needs better than indifferent. The script has no check.~~ **fixed** (degrades; [oggok/Zulort.pl:34](<../../content/quests/oggok/Zulort.pl#L34>), `wiki:Froglock_Tadpole_Fleshies`) `oggok-0cb1dc`
 
 **Steps to full completion**
 
@@ -307,9 +307,9 @@ Four tadpole fleshes give Spell: Burst of Flame, but the wiki's faction requirem
 
 ### Greenblood Shadowknight Tunic
 
-**Greenblood Shadowknight Tunic** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Greenblood Shadowknight Tunic** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Works from start to finish, but Bonlarg doesn't check for amiable faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but Bonlarg doesn't check for amiable faction.
 
 `wiki:Greenblood_Shadowknight_Tunic`
 
@@ -324,7 +324,7 @@ Works from start to finish, but Bonlarg doesn't check for amiable faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki asks for amiable or better. The hand-in has no check, and the talk already works at indifferent. Bonlarg doesn't attack or refuse such players. (degrades; [oggok/Bonlarg.pl:8](<../../content/quests/oggok/Bonlarg.pl#L8>), [oggok/Bonlarg.pl:14](<../../content/quests/oggok/Bonlarg.pl#L14>), `wiki:Greenblood_Shadowknight_Tunic`) `oggok-ad4b03`
+- `[Faction]` ~~The wiki asks for amiable or better. The hand-in has no check, and the talk already works at indifferent. Bonlarg doesn't attack or refuse such players.~~ **fixed** (degrades; [oggok/Bonlarg.pl:8](<../../content/quests/oggok/Bonlarg.pl#L8>), [oggok/Bonlarg.pl:14](<../../content/quests/oggok/Bonlarg.pl#L14>), `wiki:Greenblood_Shadowknight_Tunic`) `oggok-ad4b03`
 
 **Steps to full completion**
 
@@ -393,9 +393,9 @@ The shadowknight's tattered note is taken for the Green Stained Skin Tunic*, wit
 
 ### Lizard Dolls
 
-**Lizard Dolls** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Lizard Dolls** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon instead of the wiki's spells, backpack and gold, and two faction hits are missing.
+(Repaired; at the audit PARTIAL:) Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon instead of the wiki's spells, backpack and gold, and two faction hits are missing.
 
 `wiki:Lizard_Dolls`
 
@@ -408,9 +408,9 @@ Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon i
 
 **Missing / broken**
 
-- `[Script]` The rewards are wrong. The wiki has 4 gold and a Backpack, Disease Cloud, Invisibility versus Undead or Leering Corpse, matching his promise of a 'great reward'. The script gives the same Pickled Lizard as for four tails, or a rusty weapon. (degrades; [oggok/Grevak.pl:69](<../../content/quests/oggok/Grevak.pl#L69>), [oggok/Grevak.pl:57](<../../content/quests/oggok/Grevak.pl#L57>), `wiki:Lizard_Dolls`) `oggok-b93486`
-- `[Faction]` Clurg (228) better and Kazon Stormhammer (274) worse are missing. (degrades; [oggok/Grevak.pl:72](<../../content/quests/oggok/Grevak.pl#L72>), `wiki:Lizard_Dolls`) `oggok-dfa473`
-- `[Wiki Discrepancy]` Grevak's thanks are made up. The wiki has his real line. (cosmetic; [oggok/Grevak.pl:68](<../../content/quests/oggok/Grevak.pl#L68>), `wiki:Lizard_Dolls`) `oggok-69f78a`
+- `[Script]` ~~The rewards are wrong. The wiki has 4 gold and a Backpack, Disease Cloud, Invisibility versus Undead or Leering Corpse, matching his promise of a 'great reward'. The script gives the same Pickled Lizard as for four tails, or a rusty weapon.~~ **fixed** (degrades; [oggok/Grevak.pl:69](<../../content/quests/oggok/Grevak.pl#L69>), [oggok/Grevak.pl:57](<../../content/quests/oggok/Grevak.pl#L57>), `wiki:Lizard_Dolls`) `oggok-b93486`
+- `[Faction]` ~~Clurg (228) better and Kazon Stormhammer (274) worse are missing.~~ **fixed** (degrades; [oggok/Grevak.pl:72](<../../content/quests/oggok/Grevak.pl#L72>), `wiki:Lizard_Dolls`) `oggok-dfa473`
+- `[Wiki Discrepancy]` ~~Grevak's thanks are made up. The wiki has his real line.~~ **fixed** (cosmetic; [oggok/Grevak.pl:68](<../../content/quests/oggok/Grevak.pl#L68>), `wiki:Lizard_Dolls`) `oggok-69f78a`
 
 **Steps to full completion**
 
@@ -427,9 +427,9 @@ Two Mystic Dolls are taken and paid, but with a Pickled Lizard or rusty weapon i
 
 ### Lizard Meat No 2
 
-**Lizard Meat No 2** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Lizard Meat No 2** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Four lizard meats give the Rusty Two Handed Sword with the right factions, but the wiki's faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Four lizard meats give the Rusty Two Handed Sword with the right factions, but the wiki's faction requirement is missing.
 
 `wiki:Lizard_Meat_No_2`
 
@@ -443,7 +443,7 @@ Four lizard meats give the Rusty Two Handed Sword with the right factions, but t
 
 **Missing / broken**
 
-- `[Faction]` The wiki says the quest can't be done at indifferent. The script has no check. (degrades; [oggok/Soonog.pl:41](<../../content/quests/oggok/Soonog.pl#L41>), `wiki:Lizard_Meat_No_2`) `oggok-0e42a5`
+- `[Faction]` ~~The wiki says the quest can't be done at indifferent. The script has no check.~~ **fixed** (degrades; [oggok/Soonog.pl:41](<../../content/quests/oggok/Soonog.pl#L41>), `wiki:Lizard_Meat_No_2`) `oggok-0e42a5`
 
 **Steps to full completion**
 
@@ -456,9 +456,9 @@ Four lizard meats give the Rusty Two Handed Sword with the right factions, but t
 
 ### Lizard Meat Quest
 
-**Lizard Meat Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Lizard Meat Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Works for ogre warriors but gives a random armor piece instead of the Rusty Two Handed Battle Axe. Other classes lose the meat.
+(Repaired; at the audit PARTIAL:) Works for ogre warriors but gives a random armor piece instead of the Rusty Two Handed Battle Axe. Other classes lose the meat.
 
 `wiki:Lizard_Meat_Quest`
 
@@ -472,9 +472,9 @@ Works for ogre warriors but gives a random armor piece instead of the Rusty Two 
 
 **Missing / broken**
 
-- `[Script]` The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four meats and gets nothing; the wiki lists all classes and has a troll shaman doing the quest. (degrades; [oggok/Kogna.pl:10](<../../content/quests/oggok/Kogna.pl#L10>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), `wiki:Lizard_Meat_Quest`) `oggok-a6ca72`
-- `[Script]` The reward is copied from Horgus: random patchwork or raw-hide armor. The wiki gives a Rusty Two Handed Battle Axe. (degrades; [oggok/Kogna.pl:13](<../../content/quests/oggok/Kogna.pl#L13>), `items:5025`, `wiki:Lizard_Meat_Quest`) `oggok-f6a1f9`
-- `[Faction]` The wiki needs amiable or better. The script has no check. (degrades; [oggok/Kogna.pl:10](<../../content/quests/oggok/Kogna.pl#L10>), `wiki:Lizard_Meat_Quest`) `oggok-e40b01`
+- `[Script]` ~~The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four meats and gets nothing; the wiki lists all classes and has a troll shaman doing the quest.~~ **fixed** (degrades; [oggok/Kogna.pl:10](<../../content/quests/oggok/Kogna.pl#L10>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), `wiki:Lizard_Meat_Quest`) `oggok-a6ca72`
+- `[Script]` ~~The reward is copied from Horgus: random patchwork or raw-hide armor. The wiki gives a Rusty Two Handed Battle Axe.~~ **fixed** (degrades; [oggok/Kogna.pl:13](<../../content/quests/oggok/Kogna.pl#L13>), `items:5025`, `wiki:Lizard_Meat_Quest`) `oggok-f6a1f9`
+- `[Faction]` ~~The wiki needs amiable or better. The script has no check.~~ **fixed** (degrades; [oggok/Kogna.pl:10](<../../content/quests/oggok/Kogna.pl#L10>), `wiki:Lizard_Meat_Quest`) `oggok-e40b01`
 
 **Steps to full completion**
 
@@ -490,9 +490,9 @@ Works for ogre warriors but gives a random armor piece instead of the Rusty Two 
 
 ### Lizard Tails
 
-**Lizard Tails** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Lizard Tails** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Works for ogre warriors. Every other class loses the four tails without a reward.
+(Repaired; at the audit PARTIAL:) Works for ogre warriors. Every other class loses the four tails without a reward.
 
 `wiki:Lizard_Tails`
 
@@ -506,7 +506,7 @@ Works for ogre warriors. Every other class loses the four tails without a reward
 
 **Missing / broken**
 
-- `[Script]` The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four items and gets nothing; the wiki opens the quest to all classes. (degrades; [oggok/Horgus.pl:13](<../../content/quests/oggok/Horgus.pl#L13>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), `wiki:Lizard_Tails`) `oggok-275f9e`
+- `[Script]` ~~The hand-in is taken before race and class are tested. Anyone who is not an ogre warrior loses the four items and gets nothing; the wiki opens the quest to all classes.~~ **fixed** (degrades; [oggok/Horgus.pl:13](<../../content/quests/oggok/Horgus.pl#L13>), [content/plugins/check_handin.pl:13](<../../content/plugins/check_handin.pl#L13>), `wiki:Lizard_Tails`) `oggok-275f9e`
 - `[Wiki Discrepancy]` The wiki reward is a piece of Raw-Hide armor; five of the eight possible rewards are Large Patchwork pieces. (cosmetic; [oggok/Horgus.pl:16](<../../content/quests/oggok/Horgus.pl#L16>), `wiki:Lizard_Tails`) `oggok-661dab`
 
 **Steps to full completion**
@@ -520,9 +520,9 @@ Works for ogre warriors. Every other class loses the four tails without a reward
 
 ### Lizard Tails No 2
 
-**Lizard Tails No 2** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott
+**Lizard Tails No 2** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:feerrott
 
-Four lizard tails are taken and paid, but with a Pickled Lizard instead of the wiki's coin and tattered armor, and one faction hit is wrong.
+(Repaired; at the audit PARTIAL:) Four lizard tails are taken and paid, but with a Pickled Lizard instead of the wiki's coin and tattered armor, and one faction hit is wrong.
 
 `wiki:Lizard_Tails_No_2`
 
@@ -536,9 +536,9 @@ Four lizard tails are taken and paid, but with a Pickled Lizard instead of the w
 
 **Missing / broken**
 
-- `[Script]` The reward is a Pickled Lizard. The wiki gives small coin (6 silver in its walkthrough) and a piece of Tattered armor. The script's own comment says no source was found for its text. (degrades; [oggok/Grevak.pl:54](<../../content/quests/oggok/Grevak.pl#L54>), [oggok/Grevak.pl:57](<../../content/quests/oggok/Grevak.pl#L57>), `wiki:Lizard_Tails_No_2`) `oggok-40a049`
+- `[Script]` ~~The reward is a Pickled Lizard. The wiki gives small coin (6 silver in its walkthrough) and a piece of Tattered armor. The script's own comment says no source was found for its text.~~ **fixed** (degrades; [oggok/Grevak.pl:54](<../../content/quests/oggok/Grevak.pl#L54>), [oggok/Grevak.pl:57](<../../content/quests/oggok/Grevak.pl#L57>), `wiki:Lizard_Tails_No_2`) `oggok-40a049`
 - `[Script]` The bracketed word 'new peon' alone gets the refusal text; only 'i am a new peon' works. 'I am an outsider' has the same flaw. (cosmetic; [oggok/Grevak.pl:38](<../../content/quests/oggok/Grevak.pl#L38>), [oggok/Grevak.pl:41](<../../content/quests/oggok/Grevak.pl#L41>)) `oggok-a66152`
-- `[Faction]` The wiki lowers Kazon Stormhammer (274). The script lowers Storm Guard (312) instead. (degrades; [oggok/Grevak.pl:64](<../../content/quests/oggok/Grevak.pl#L64>), `faction_list:274`, `wiki:Lizard_Tails_No_2`) `oggok-3cb7c0`
+- `[Faction]` ~~The wiki lowers Kazon Stormhammer (274). The script lowers Storm Guard (312) instead.~~ **fixed** (degrades; [oggok/Grevak.pl:64](<../../content/quests/oggok/Grevak.pl#L64>), `faction_list:274`, `wiki:Lizard_Tails_No_2`) `oggok-3cb7c0`
 
 **Steps to full completion**
 
@@ -567,9 +567,9 @@ Four lizard tails are taken and paid, but with a Pickled Lizard instead of the w
 
 ### Marda's Secret Mission
 
-**Marda's Secret Mission** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:grobb, CROSS_ZONE:innothule, CROSS_ZONE:nro
+**Marda's Secret Mission** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:grobb, CROSS_ZONE:innothule, CROSS_ZONE:nro
 
-Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and Zimbittle doesn't drop her pouch.
+(Repaired; at the audit BROKEN:) Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and Zimbittle doesn't drop her pouch.
 
 `wiki:Marda's_Secret_Mission`
 
@@ -585,14 +585,14 @@ Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and 
 **Missing / broken**
 
 - `[Script]` ~~The file Forager_Grik.lua doesn't match the NPC's name Forager_Grikk, so he keeps the vial. Ochre Liquid and the note 18884 can't be obtained.~~ **fixed** (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`) `oggok-4fe494`
-- `[Script]` For the Zimbittle note Marda speaks the text of the other note and sends the player to North Ro. She never asks for the pouch. (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `items:18884`, `wiki:Marda's_Secret_Mission`) `oggok-7d2980`
-- `[Script]` The other half of the quest can't happen: the prisoner never gives the Tattered Cloth Note 18885, the only place that tells the password 'Mukk', and Marda doesn't take it. (degrades; [grobb/a_prisoner.lua:20](<../../content/quests/grobb/a_prisoner.lua#L20>), `items:18885`, [nro/Dorn_B-Dynn.pl:37](<../../content/quests/nro/Dorn_B-Dynn.pl#L37>)) `oggok-33d0d2`
-- `[Script]` After taking the note she also says 'I can't use this right now': the else belongs to the second if only. (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-8ddff7`
-- `[NPC/Spawn]` Emissary Glib (49127) has no spawn point and no script spawns him, so the mission has no start. See wiki:The_Emissary. (blocks; `npc_types:49127`, [oggok/Marda.pl:3](<../../content/quests/oggok/Marda.pl#L3>)) `oggok-832352`
-- `[Items/Obtainability]` Zimbittle's Pouch 17929 has no source at all. The wiki has it on Zimbittle. (blocks; `items:17929`, `loottable_entries:11663/46649`, `wiki:Zimbittle's_Pouch`) `oggok-4f44a3`
-- `[Faction]` Dorn wants amiable with the Indigo Brotherhood for the password. An ogre shaman of Rallos Zek starts at -300, and the wiki has no such requirement. (degrades; [nro/Dorn_B-Dynn.pl:37](<../../content/quests/nro/Dorn_B-Dynn.pl#L37>), `faction_list_mod:3575`, `wiki:Marda's_Secret_Mission`) `oggok-f61f53`
-- `[Faction]` The prisoner gives no faction for either hand-in, and no experience for the second. The wiki has Oggok Citizens better (here 374 Oggok Resident) and experience both times. (degrades; [grobb/a_prisoner.lua:13](<../../content/quests/grobb/a_prisoner.lua#L13>), [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>), `faction_list:374`, `wiki:Marda's_Secret_Mission`) `oggok-7cd2fe`
-- `[Wiki Discrepancy]` Marda gives Spirit of Wolf, Burst of Strength and an Empty Jar nothing uses. The wiki lists Drowsy, Endure Disease, Spirit of Bear and Summon Drink. (cosmetic; [oggok/Marda.pl:30](<../../content/quests/oggok/Marda.pl#L30>), [oggok/Marda.pl:34](<../../content/quests/oggok/Marda.pl#L34>), [oggok/Marda.pl:40](<../../content/quests/oggok/Marda.pl#L40>), `items:1892`) `oggok-360807`
+- `[Script]` ~~For the Zimbittle note Marda speaks the text of the other note and sends the player to North Ro. She never asks for the pouch.~~ **fixed** (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `items:18884`, `wiki:Marda's_Secret_Mission`) `oggok-7d2980`
+- `[Script]` ~~The other half of the quest can't happen: the prisoner never gives the Tattered Cloth Note 18885, the only place that tells the password 'Mukk', and Marda doesn't take it.~~ **fixed** (degrades; [grobb/a_prisoner.lua:20](<../../content/quests/grobb/a_prisoner.lua#L20>), `items:18885`, [nro/Dorn_B-Dynn.pl:37](<../../content/quests/nro/Dorn_B-Dynn.pl#L37>)) `oggok-33d0d2`
+- `[Script]` ~~After taking the note she also says 'I can't use this right now': the else belongs to the second if only.~~ **fixed** (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-8ddff7`
+- `[NPC/Spawn]` ~~Emissary Glib (49127) has no spawn point and no script spawns him, so the mission has no start. See wiki:The_Emissary.~~ **fixed** (blocks; `npc_types:49127`, [oggok/Marda.pl:3](<../../content/quests/oggok/Marda.pl#L3>)) `oggok-832352`
+- `[Items/Obtainability]` ~~Zimbittle's Pouch 17929 has no source at all. The wiki has it on Zimbittle.~~ **fixed** (blocks; `items:17929`, `loottable_entries:11663/46649`, `wiki:Zimbittle's_Pouch`) `oggok-4f44a3`
+- `[Faction]` ~~Dorn wants amiable with the Indigo Brotherhood for the password. An ogre shaman of Rallos Zek starts at -300, and the wiki has no such requirement.~~ **fixed** (degrades; [nro/Dorn_B-Dynn.pl:37](<../../content/quests/nro/Dorn_B-Dynn.pl#L37>), `faction_list_mod:3575`, `wiki:Marda's_Secret_Mission`) `oggok-f61f53`
+- `[Faction]` ~~The prisoner gives no faction for either hand-in, and no experience for the second. The wiki has Oggok Citizens better (here 374 Oggok Resident) and experience both times.~~ **fixed** (degrades; [grobb/a_prisoner.lua:13](<../../content/quests/grobb/a_prisoner.lua#L13>), [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>), `faction_list:374`, `wiki:Marda's_Secret_Mission`) `oggok-7cd2fe`
+- `[Wiki Discrepancy]` ~~Marda gives Spirit of Wolf, Burst of Strength and an Empty Jar nothing uses. The wiki lists Drowsy, Endure Disease, Spirit of Bear and Summon Drink.~~ **fixed** (cosmetic; [oggok/Marda.pl:30](<../../content/quests/oggok/Marda.pl#L30>), [oggok/Marda.pl:34](<../../content/quests/oggok/Marda.pl#L34>), [oggok/Marda.pl:40](<../../content/quests/oggok/Marda.pl#L40>), `items:1892`) `oggok-360807`
 
 **Steps to full completion**
 
@@ -674,9 +674,9 @@ Can't be finished: Emissary Glib never spawns, Forager Grikk has no script, and 
 
 ### Noble Hunters
 
-**Noble Hunters** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:rathemtn
+**Noble Hunters** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:rathemtn
 
-Crests are paid, but the second half is missing: no Tattered Parchment, no Human Scalps, no hand-in for them and no Ogre War Maul.
+(Repaired; at the audit BROKEN:) Crests are paid, but the second half is missing: no Tattered Parchment, no Human Scalps, no hand-in for them and no Ogre War Maul.
 
 `wiki:Noble_Hunters`
 
@@ -691,13 +691,13 @@ Crests are paid, but the second half is missing: no Tattered Parchment, no Human
 
 **Missing / broken**
 
-- `[Script]` Guntrik has no hand-in for the parchment, for one scalp or for both scalps, so the Ogre War Maul can't be earned here. (blocks; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), [oggok/Guntrik.pl:56](<../../content/quests/oggok/Guntrik.pl#L56>), `wiki:Noble_Hunters`) `oggok-1321d3`
-- `[Script]` The crest hand-in gives no experience and no faction. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience. (degrades; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), [oggok/Guntrik.pl:52](<../../content/quests/oggok/Guntrik.pl#L52>), `wiki:Noble_Hunters`) `oggok-a08a05`
+- `[Script]` ~~Guntrik has no hand-in for the parchment, for one scalp or for both scalps, so the Ogre War Maul can't be earned here.~~ **fixed** (blocks; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), [oggok/Guntrik.pl:56](<../../content/quests/oggok/Guntrik.pl#L56>), `wiki:Noble_Hunters`) `oggok-1321d3`
+- `[Script]` ~~The crest hand-in gives no experience and no faction. The wiki has Craknek Warriors and Clurg better, Green Blood Knights worse, and experience.~~ **fixed** (degrades; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), [oggok/Guntrik.pl:52](<../../content/quests/oggok/Guntrik.pl#L52>), `wiki:Noble_Hunters`) `oggok-a08a05`
 - `[Script]` The offer [want Guntrik bash your face] has no answer: the script tests for 'want gruntrik to bash my face'. On the wiki he attacks. (cosmetic; [oggok/Guntrik.pl:15](<../../content/quests/oggok/Guntrik.pl#L15>), [oggok/Guntrik.pl:20](<../../content/quests/oggok/Guntrik.pl#L20>), `wiki:Guntrik`) `oggok-2c23e2`
-- `[Items/Obtainability]` The parchment that names Drinn's Inn and the two Human Scalps do not exist as items, and no loot table has them. (blocks; `items:13362 absent`, `items:13363 absent`, `books:208`, `loottable:5092`, `loottable:5093`, `wiki:Human_Scalp`) `oggok-59ad58`
+- `[Items/Obtainability]` ~~The parchment that names Drinn's Inn and the two Human Scalps do not exist as items, and no loot table has them.~~ **fixed** (blocks; `items:13362 absent`, `items:13363 absent`, `books:208`, `loottable:5092`, `loottable:5093`, `wiki:Human_Scalp`) `oggok-59ad58`
 - `[Items/Obtainability]` Bunk Odon and Zepin Winsle drop no crest here; the wiki lists both as sources. (cosmetic; `loottable:5547`, `loottable:11378`, `wiki:A_Noble's_Crest`) `oggok-82126c`
-- `[Faction]` The wiki needs amiable or better. The script has no check. (degrades; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), `wiki:Noble_Hunters`) `oggok-eae488`
-- `[Wiki Discrepancy]` The wiki pays a large bronze weapon and names the Bronze Two Handed Battle Axe (5037) and Hammer (6021). The script gives neither: it has three one-handed weapons, a halberd and the Crude Stein. (cosmetic; [oggok/Guntrik.pl:52](<../../content/quests/oggok/Guntrik.pl#L52>), `items:5037`, `items:6021`, `wiki:Noble_Hunters`) `oggok-9e1794`
+- `[Faction]` ~~The wiki needs amiable or better. The script has no check.~~ **fixed** (degrades; [oggok/Guntrik.pl:50](<../../content/quests/oggok/Guntrik.pl#L50>), `wiki:Noble_Hunters`) `oggok-eae488`
+- `[Wiki Discrepancy]` ~~The wiki pays a large bronze weapon and names the Bronze Two Handed Battle Axe (5037) and Hammer (6021). The script gives neither: it has three one-handed weapons, a halberd and the Crude Stein.~~ **fixed** (cosmetic; [oggok/Guntrik.pl:52](<../../content/quests/oggok/Guntrik.pl#L52>), `items:5037`, `items:6021`, `wiki:Noble_Hunters`) `oggok-9e1794`
 
 **Steps to full completion**
 
@@ -766,9 +766,9 @@ Crests are paid, but the second half is missing: no Tattered Parchment, no Human
 
 ### Pickled Frogloks
 
-**Pickled Frogloks** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:innothule
+**Pickled Frogloks** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items and the Kazon Stormhammer faction hit is missing.
+(Repaired; at the audit PARTIAL:) Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items and the Kazon Stormhammer faction hit is missing.
 
 `wiki:Pickled_Frogloks`
 
@@ -781,8 +781,8 @@ Three Pickled Frogloks give the Ogre Butcher Apron, but Dooga keeps wrong items 
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: EVENT_ITEM has no return_items, so one or two Pickled Frogloks are lost. (degrades; [oggok/Chef_Dooga.pl:23](<../../content/quests/oggok/Chef_Dooga.pl#L23>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `oggok-8ffbf2`
-- `[Faction]` Kazon Stormhammer (274) doesn't get worse as on the wiki. (degrades; [oggok/Chef_Dooga.pl:35](<../../content/quests/oggok/Chef_Dooga.pl#L35>), `wiki:Pickled_Frogloks`) `oggok-ea2825`
+- `[Script]` ~~Wrong items are kept: EVENT_ITEM has no return_items, so one or two Pickled Frogloks are lost.~~ **fixed** (degrades; [oggok/Chef_Dooga.pl:23](<../../content/quests/oggok/Chef_Dooga.pl#L23>), [oggok/Chef_Dooga.pl:41](<../../content/quests/oggok/Chef_Dooga.pl#L41>)) `oggok-8ffbf2`
+- `[Faction]` ~~Kazon Stormhammer (274) doesn't get worse as on the wiki.~~ **fixed** (degrades; [oggok/Chef_Dooga.pl:35](<../../content/quests/oggok/Chef_Dooga.pl#L35>), `wiki:Pickled_Frogloks`) `oggok-ea2825`
 - `[Wiki Discrepancy]` The wiki asks for 10 gold as well. Here the frogloks are enough, and coin given with them is lost. (cosmetic; [oggok/Chef_Dooga.pl:30](<../../content/quests/oggok/Chef_Dooga.pl#L30>), `wiki:Pickled_Frogloks`) `oggok-310312`
 
 **Steps to full completion**
@@ -853,9 +853,9 @@ The Initiate Symbol can be earned from start to finish; only small differences f
 
 ### The Emissary
 
-**The Emissary** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:innothule
+**The Emissary** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule
 
-Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns him.
+(Repaired; at the audit BROKEN:) Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns him.
 
 `wiki:The_Emissary`
 
@@ -870,10 +870,10 @@ Can't be done: Marda sends the player to Emissary Glib, but nothing ever spawns 
 
 **Missing / broken**
 
-- `[Script]` Glib's answer to the captain's necklace leaves out Groak and 'Tell him Glib sent you', the words the prisoner in Grobb needs to hear next. (degrades; [oggok/Emissary_Glib.pl:49](<../../content/quests/oggok/Emissary_Glib.pl#L49>), [grobb/a_prisoner.lua:6](<../../content/quests/grobb/a_prisoner.lua#L6>), `wiki:The_Emissary`) `oggok-19355e`
-- `[NPC/Spawn]` Emissary Glib never spawns. Forager Bag 17928 and Hopper Spear 13371 have no other source. (blocks; `npc_types:49127`, [oggok/Marda.pl:16](<../../content/quests/oggok/Marda.pl#L16>), [oggok/Marda.pl:23](<../../content/quests/oggok/Marda.pl#L23>), `items:17928`, `items:13371`) `oggok-714fd6`
-- `[Items/Obtainability]` The Slayer Captain drops the ordinary necklace 13369. The wiki gives him the captain's necklace 13370, which here drops only from common slayers. (degrades; `lootdrop_entries:88809/13369`, `items:13370`, `wiki:The_Emissary`) `oggok-21b8bc`
-- `[Faction]` Marda wants amiable for the mission, which most ogres have but other races don't. The wiki has no faction requirement, and reports that dubious players could call Glib. Below amiable she says the player lacks five ranks, even at level 50. (degrades; [oggok/Marda.pl:15](<../../content/quests/oggok/Marda.pl#L15>), [oggok/Marda.pl:18](<../../content/quests/oggok/Marda.pl#L18>), [oggok/Marda.pl:22](<../../content/quests/oggok/Marda.pl#L22>), `faction_list_mod:4609`) `oggok-c480e5`
+- `[Script]` ~~Glib's answer to the captain's necklace leaves out Groak and 'Tell him Glib sent you', the words the prisoner in Grobb needs to hear next.~~ **fixed** (degrades; [oggok/Emissary_Glib.pl:49](<../../content/quests/oggok/Emissary_Glib.pl#L49>), [grobb/a_prisoner.lua:6](<../../content/quests/grobb/a_prisoner.lua#L6>), `wiki:The_Emissary`) `oggok-19355e`
+- `[NPC/Spawn]` ~~Emissary Glib never spawns. Forager Bag 17928 and Hopper Spear 13371 have no other source.~~ **fixed** (blocks; `npc_types:49127`, [oggok/Marda.pl:16](<../../content/quests/oggok/Marda.pl#L16>), [oggok/Marda.pl:23](<../../content/quests/oggok/Marda.pl#L23>), `items:17928`, `items:13371`) `oggok-714fd6`
+- `[Items/Obtainability]` ~~The Slayer Captain drops the ordinary necklace 13369. The wiki gives him the captain's necklace 13370, which here drops only from common slayers.~~ **fixed** (degrades; `lootdrop_entries:88809/13369`, `items:13370`, `wiki:The_Emissary`) `oggok-21b8bc`
+- `[Faction]` ~~Marda wants amiable for the mission, which most ogres have but other races don't. The wiki has no faction requirement, and reports that dubious players could call Glib. Below amiable she says the player lacks five ranks, even at level 50.~~ **fixed** (degrades; [oggok/Marda.pl:15](<../../content/quests/oggok/Marda.pl#L15>), [oggok/Marda.pl:18](<../../content/quests/oggok/Marda.pl#L18>), [oggok/Marda.pl:22](<../../content/quests/oggok/Marda.pl#L22>), `faction_list_mod:4609`) `oggok-c480e5`
 - `[Wiki Discrepancy]` The rewards hold no Rusty Halberd, which the wiki lists. (cosmetic; [oggok/Emissary_Glib.pl:52](<../../content/quests/oggok/Emissary_Glib.pl#L52>), `wiki:The_Emissary`) `oggok-40e990`
 
 **Steps to full completion**
@@ -950,9 +950,9 @@ Later era: Beastlord newbie armor and claws. The claw hand-in works, but Beastlo
 
 ### Exterminator Glurg (oggok)
 
-**Exterminator Glurg (oggok)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP
+**Exterminator Glurg (oggok)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP
 
-Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong items.
+(Repaired; at the audit PARTIAL:) Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong items.
 
 `repo:oggok/Exterminator_Glurg`
 
@@ -964,7 +964,7 @@ Four Armadillo Husks give coin, faction and experience, but Glurg keeps wrong it
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four husks are lost too. (degrades; [oggok/Exterminator_Glurg.pl:7](<../../content/quests/oggok/Exterminator_Glurg.pl#L7>), [oggok/Exterminator_Glurg.pl:16](<../../content/quests/oggok/Exterminator_Glurg.pl#L16>)) `oggok-c96788`
+- `[Script]` ~~Wrong items are kept: EVENT_ITEM has no return_items. Fewer than four husks are lost too.~~ **fixed** (degrades; [oggok/Exterminator_Glurg.pl:7](<../../content/quests/oggok/Exterminator_Glurg.pl#L7>), [oggok/Exterminator_Glurg.pl:16](<../../content/quests/oggok/Exterminator_Glurg.pl#L16>)) `oggok-c96788`
 - `[Wiki Discrepancy]` The wiki knows the NPC but no quest of his. (cosmetic; `wiki:Exterminator_Glurg`) `oggok-61168f`
 
 **Steps to full completion**
@@ -1026,9 +1026,9 @@ Ogre warrior newbie armor plus a skull hand-in for Gronk's Sword. It works; the 
 
 ### Marda (oggok)
 
-**Marda (oggok)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:grobb
+**Marda (oggok)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:innothule, CROSS_ZONE:grobb
 
-The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Marda answers it with the text for a different note.
+(Repaired; at the audit BROKEN:) The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Marda answers it with the text for a different note.
 
 `repo:oggok/Marda`
 
@@ -1042,10 +1042,10 @@ The note step of wiki:Marda's_Secret_Mission. The note can't be obtained, and Ma
 
 **Missing / broken**
 
-- `[Script]` The note 18884 can't be obtained: the script of the step before it has a misspelt file name and never loads. (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`, [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>)) `oggok-43a0a8`
-- `[Script]` For the Zimbittle note Marda speaks the lines for the other note and sends the player to North Ro. She never asks for Zimbittle's Pouch, the item she takes next. (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `books:458`, `items:18885`, `wiki:Marda's_Secret_Mission`) `oggok-33ee40`
-- `[Script]` After the note is accepted she also says 'I can't use this right now', because the else belongs to the second if only. (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-dafb17`
-- `[Wiki Discrepancy]` The wiki gives a low level spell here and no jar (it lists Drowsy, Endure Disease, Spirit of Bear, Summon Drink). The Empty Jar has no use in any script. (cosmetic; [oggok/Marda.pl:30](<../../content/quests/oggok/Marda.pl#L30>), [oggok/Marda.pl:34](<../../content/quests/oggok/Marda.pl#L34>), `items:1892`, `wiki:Marda's_Secret_Mission`) `oggok-8bb02e`
+- `[Script]` ~~The note 18884 can't be obtained: the script of the step before it has a misspelt file name and never loads.~~ **fixed** (blocks; `content/quests/innothule/Forager_Grik.lua:10`, `npc_types:46011`, [grobb/a_prisoner.lua:18](<../../content/quests/grobb/a_prisoner.lua#L18>)) `oggok-43a0a8`
+- `[Script]` ~~For the Zimbittle note Marda speaks the lines for the other note and sends the player to North Ro. She never asks for Zimbittle's Pouch, the item she takes next.~~ **fixed** (degrades; [oggok/Marda.pl:31](<../../content/quests/oggok/Marda.pl#L31>), `books:458`, `items:18885`, `wiki:Marda's_Secret_Mission`) `oggok-33ee40`
+- `[Script]` ~~After the note is accepted she also says 'I can't use this right now', because the else belongs to the second if only.~~ **fixed** (cosmetic; [oggok/Marda.pl:37](<../../content/quests/oggok/Marda.pl#L37>), [oggok/Marda.pl:44](<../../content/quests/oggok/Marda.pl#L44>)) `oggok-dafb17`
+- `[Wiki Discrepancy]` ~~The wiki gives a low level spell here and no jar (it lists Drowsy, Endure Disease, Spirit of Bear, Summon Drink). The Empty Jar has no use in any script.~~ **fixed** (cosmetic; [oggok/Marda.pl:30](<../../content/quests/oggok/Marda.pl#L30>), [oggok/Marda.pl:34](<../../content/quests/oggok/Marda.pl#L34>), `items:1892`, `wiki:Marda's_Secret_Mission`) `oggok-8bb02e`
 
 **Steps to full completion**
 

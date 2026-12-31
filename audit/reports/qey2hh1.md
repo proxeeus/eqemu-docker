@@ -883,7 +883,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Corrupt Guards | [northkarana](northkarana.md) | PARTIAL |
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
-| Exotic Drinks | [oggok](oggok.md) | PARTIAL |
+| Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Frostbite's Fish | [qeynos2](qeynos2.md) | COMPLETE |
 | Karana's Blessing | [qeynos](qeynos.md) | PARTIAL |
 | Karana Clovers | [halas](halas.md) | COMPLETE |

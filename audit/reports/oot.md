@@ -378,7 +378,7 @@ Later era: the last step of the phylactery quest, a Velious armor piece and a to
 | Acumen Mask Quest | [soltemple](soltemple.md) | PARTIAL |
 | Book of Turmoil Quest | [neriakc](neriakc.md) | COMPLETE |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
-| Exotic Drinks | [oggok](oggok.md) | PARTIAL |
+| Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |
 | Harvester Quest | [soltemple](soltemple.md) | BROKEN |
 | Journal Strongbox | [freportw](freportw.md) | COMPLETE |

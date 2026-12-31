@@ -319,8 +319,8 @@ Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gi
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Clurg's Revenge | [oggok](oggok.md) | PARTIAL |
-| Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
+| Clurg's Revenge | [oggok](oggok.md) | COMPLETE |
+| Crude Stein Quest | [oggok](oggok.md) | COMPLETE |
 | HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |
 | Hukulk's Love | [grobb](grobb.md) | COMPLETE |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | COMPLETE |

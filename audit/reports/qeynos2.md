@@ -1874,7 +1874,7 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
 | Bug Collection | [misty](misty.md) | COMPLETE |
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Exotic Drinks | [oggok](oggok.md) | PARTIAL |
+| Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Find Lucie Elron | [qeynos](qeynos.md) | COMPLETE |
 | Gindlin's Poison | [qey2hh1](qey2hh1.md) | PARTIAL |
