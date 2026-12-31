@@ -1339,8 +1339,8 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Poison Sales | [cauldron](cauldron.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
-| Soil of Underfoot | [kaladimb](kaladimb.md) | PARTIAL |
-| Soil of Underfoot Quest | [kaladimb](kaladimb.md) | PARTIAL |
+| Soil of Underfoot | [kaladimb](kaladimb.md) | COMPLETE |
+| Soil of Underfoot Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |

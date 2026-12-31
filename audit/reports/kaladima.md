@@ -1021,4 +1021,4 @@ Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carvin
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Tumpy Tonics | [kaladimb](kaladimb.md) | PARTIAL |
+| Tumpy Tonics | [kaladimb](kaladimb.md) | COMPLETE |
