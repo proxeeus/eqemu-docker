@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 4 | 2 | 2 | 0 | 0 | 0 | 0 |
+| 4 | 4 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Gnoll Scalp Collecting | PARTIAL | HIGH | Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps. |
-| Orc Scalp Collecting | PARTIAL | HIGH | Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses. |
+| Gnoll Scalp Collecting | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps. |
+| Orc Scalp Collecting | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses. |
 | Jovan (highpass) | COMPLETE | HIGH | Works: a Tumpy Tonic gives the Icon of the Fervent. It is a step of the wiki's Armor of the Priest Quests (Vambraces of the Fervent). |
 | Prak (highpass) | COMPLETE | HIGH | Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands. |
 
@@ -21,9 +21,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Gnoll Scalp Collecting
 
-**Gnoll Scalp Collecting** | **PARTIAL** | **HIGH** | Classic
+**Gnoll Scalp Collecting** | **COMPLETE** | **HIGH** | Classic
 
-Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps.
+(Repaired; at the audit PARTIAL:) Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubious players, whom the wiki says he accepts, and keeps their scalps.
 
 `wiki:Gnoll_Scalp_Collecting`
 
@@ -39,8 +39,8 @@ Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubio
 
 **Missing / broken**
 
-- `[Script]` Refused players lose the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back. (degrades; [highpass/Captain_Orben.lua:24](<../../content/quests/highpass/Captain_Orben.lua#L24>), [highpass/Captain_Orben.lua:53](<../../content/quests/highpass/Captain_Orben.lua#L53>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>)) `highpass-9094c3`
-- `[Faction]` The gate is one level too strict. The wiki says dubious or better; 'fac < 7' needs apprehensive or better. (degrades; [highpass/Captain_Orben.lua:6](<../../content/quests/highpass/Captain_Orben.lua#L6>), [highpass/Captain_Orben.lua:35](<../../content/quests/highpass/Captain_Orben.lua#L35>), [server/common/faction.h:33](<../../server/common/faction.h#L33>), `wiki:Gnoll_Scalp_Collecting`) `highpass-197134`
+- `[Script]` ~~Refused players lose the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back.~~ **fixed** (degrades; [highpass/Captain_Orben.lua:24](<../../content/quests/highpass/Captain_Orben.lua#L24>), [highpass/Captain_Orben.lua:53](<../../content/quests/highpass/Captain_Orben.lua#L53>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>)) `highpass-9094c3`
+- `[Faction]` ~~The gate is one level too strict. The wiki says dubious or better; 'fac < 7' needs apprehensive or better.~~ **fixed** (degrades; [highpass/Captain_Orben.lua:6](<../../content/quests/highpass/Captain_Orben.lua#L6>), [highpass/Captain_Orben.lua:35](<../../content/quests/highpass/Captain_Orben.lua#L35>), [server/common/faction.h:33](<../../server/common/faction.h#L33>), `wiki:Gnoll_Scalp_Collecting`) `highpass-197134`
 - `[Wiki Discrepancy]` The wiki gives the largest faction gain to Corrupt Qeynos Guards (+2, others +1). The script gives it to Highpass Guards (+5, others +2), as Ashlan does. (cosmetic; [highpass/Captain_Orben.lua:43](<../../content/quests/highpass/Captain_Orben.lua#L43>), [highpass/Captain_Orben.lua:46](<../../content/quests/highpass/Captain_Orben.lua#L46>), `wiki:Gnoll_Scalp_Collecting`) `highpass-777c30`
 
 **Steps to full completion**
@@ -64,9 +64,9 @@ Captain Orben pays faction, exp and coin for 1 to 4 scalps, but he refuses dubio
 
 ### Orc Scalp Collecting
 
-**Orc Scalp Collecting** | **PARTIAL** | **HIGH** | Classic
+**Orc Scalp Collecting** | **COMPLETE** | **HIGH** | Classic
 
-Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses.
+(Repaired; at the audit PARTIAL:) Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the scalps of players he refuses.
 
 `wiki:Orc_Scalp_Collecting`
 
@@ -82,7 +82,7 @@ Captain Ashlan pays faction, exp and coin for 1 to 4 scalps, but he keeps the sc
 
 **Missing / broken**
 
-- `[Script]` A player at dubious or worse loses the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back. Ashlan attacks only at scowls and sometimes at threatening, so dubious players (-101 to -500, for example a new dwarf or dark elf) do reach this. (degrades; [highpass/Captain_Ashlan.lua:24](<../../content/quests/highpass/Captain_Ashlan.lua#L24>), [highpass/Captain_Ashlan.lua:53](<../../content/quests/highpass/Captain_Ashlan.lua#L53>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>), [server/common/ruletypes.h:1027](<../../server/common/ruletypes.h#L1027>)) `highpass-b0bcc7`
+- `[Script]` ~~A player at dubious or worse loses the scalps: check_turn_in takes them out of the trade before the faction is looked at, so return_items has nothing left to give back. Ashlan attacks only at scowls and sometimes at threatening, so dubious players (-101 to -500, for example a new dwarf or dark elf) do reach this.~~ **fixed** (degrades; [highpass/Captain_Ashlan.lua:24](<../../content/quests/highpass/Captain_Ashlan.lua#L24>), [highpass/Captain_Ashlan.lua:53](<../../content/quests/highpass/Captain_Ashlan.lua#L53>), [content/lua_modules/items.lua:65](<../../content/lua_modules/items.lua#L65>), [server/common/ruletypes.h:1027](<../../server/common/ruletypes.h#L1027>)) `highpass-b0bcc7`
 - `[Items/Obtainability]` The orc acolyte, mercenary, warriors and berserker of Highpass never drop a scalp, though the wiki lists them. The berserker has no loot table at all. The other orcs there drop enough. (cosmetic; `npc_types:5130`, `npc_types:5085`, `npc_types:5002`, `npc_types:5084`, `wiki:Orc_Scalp`) `highpass-4db361`
 - `[Wiki Discrepancy]` The wiki says Ashlan also appears near the gnoll camp at the East Karana end. Here his only spawn and path are at the Kithicor end. (cosmetic; `spawn2:6149`, `grid:2/5`, `wiki:Orc_Scalp_Collecting`) `highpass-c84bce`
 - `[Wiki Discrepancy]` The wiki has fixed coin and faction +2/+1/+1/+1/+1. The script gives random coin and +5/+2/+2/+2/+2. (cosmetic; [highpass/Captain_Ashlan.lua:37](<../../content/quests/highpass/Captain_Ashlan.lua#L37>), [highpass/Captain_Ashlan.lua:43](<../../content/quests/highpass/Captain_Ashlan.lua#L43>), `wiki:Orc_Scalp_Collecting`) `highpass-097120`
