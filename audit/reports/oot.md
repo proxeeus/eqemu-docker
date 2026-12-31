@@ -392,7 +392,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Shark Hunting | [freportn](freportn.md) | COMPLETE |
 | Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| The Falchion | [felwithea](felwithea.md) | PARTIAL |
+| The Falchion | [felwithea](felwithea.md) | COMPLETE |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
 | Toko's Head | [akanon](akanon.md) | COMPLETE |

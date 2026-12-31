@@ -208,7 +208,7 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bandit Sisters | [felwithea](felwithea.md) | BROKEN |
+| Bandit Sisters | [felwithea](felwithea.md) | COMPLETE |
 | Caduceus of Sacrament Quest | [soltemple](soltemple.md) | BROKEN |
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
@@ -227,5 +227,5 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Orc Impaler | [kithicor](kithicor.md) | COMPLETE |
 | The Summoning of Fright | [paineel](paineel.md) | BROKEN |
-| Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |
+| Tunare Symbol Quests | [felwithea](felwithea.md) | COMPLETE |
 | Weeping Wand Quest | [soltemple](soltemple.md) | PARTIAL |

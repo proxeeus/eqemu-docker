@@ -1326,15 +1326,15 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Quest | Audited in | Status |
 |---|---|---|
 | Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
-| Bandit Sisters | [felwithea](felwithea.md) | BROKEN |
+| Bandit Sisters | [felwithea](felwithea.md) | COMPLETE |
 | Bard Mail | [felwithea](felwithea.md), [felwitheb](felwitheb.md) | PARTIAL |
 | Bat Wings | [felwitheb](felwitheb.md) | PARTIAL |
 | Black Wolf Skin Quest | [felwitheb](felwitheb.md) | PARTIAL |
-| Bone Chips Felwithe | [felwithea](felwithea.md) | PARTIAL |
+| Bone Chips Felwithe | [felwithea](felwithea.md) | COMPLETE |
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
-| Going Postal (Felwithe to Kelethin) | [felwithea](felwithea.md) | PARTIAL |
+| Going Postal (Felwithe to Kelethin) | [felwithea](felwithea.md) | COMPLETE |
 | Going Postal (Kaladim to Kelethin) | [kaladima](kaladima.md) | PARTIAL |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Poison Sales | [cauldron](cauldron.md) | COMPLETE |
@@ -1343,4 +1343,4 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Soil of Underfoot Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
-| Tunare Symbol Quests | [felwithea](felwithea.md) | BROKEN |
+| Tunare Symbol Quests | [felwithea](felwithea.md) | COMPLETE |
