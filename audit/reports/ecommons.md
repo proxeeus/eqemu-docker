@@ -195,7 +195,7 @@ Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client ha
 | Illegible Cantrip Quest | [freportw](freportw.md) | PARTIAL |
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Message Intercept | [freporte](freporte.md) | COMPLETE |
-| Orc Pawn Picks | [neriakb](neriakb.md) | PARTIAL |
+| Orc Pawn Picks | [neriakb](neriakb.md) | COMPLETE |
 | Orc Picks | [commons](commons.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |

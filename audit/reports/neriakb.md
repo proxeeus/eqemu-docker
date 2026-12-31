@@ -8,21 +8,21 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 17 | 5 | 1 | 3 | 2 | 0 | 6 |
+| 17 | 11 | 0 | 0 | 0 | 0 | 6 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Become PvP (Neriak) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
-| Fire Goblin Runner | BROKEN | HIGH | Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin Supply Pouch can't be had. |
+| Fire Goblin Runner | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin Supply Pouch can't be had. |
 | Guild Summons - Cauldron of Hate | COMPLETE | HIGH | Works: the starting note gives the tunic, all four faction changes and experience. |
 | Guild Summons - The Spurned Enchanter | COMPLETE | HIGH | Works: the starting note gives a robe, both faction changes and experience. |
 | Guild Summons - The Spurned Magician | COMPLETE | HIGH | Works: the starting note gives a robe, both faction changes and experience. |
 | Guild Summons - The Spurned Wizard | COMPLETE | HIGH | Works: the starting note gives the robe, both faction changes and experience. |
-| Halfling Raider Helms | BROKEN | HIGH | Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of which a player can hold one. The caps that the raiders drop are handed back. |
-| Orc Pawn Picks | PARTIAL | HIGH | The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never the coin or the Rotgrub Rye the wiki lists. |
-| Teir`Dal Courier | BROKEN | HIGH | Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never gives the report she pays for. |
-| Yegek's Test, Part 1 | MISSING | HIGH | Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the bag has no recipe, and there is no hand-in. |
-| Yegek's Test, Part 2 | MISSING | HIGH | Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sword reward are not implemented. |
+| Halfling Raider Helms | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of which a player can hold one. The caps that the raiders drop are handed back. |
+| Orc Pawn Picks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never the coin or the Rotgrub Rye the wiki lists. |
+| Teir`Dal Courier | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never gives the report she pays for. |
+| Yegek's Test, Part 1 | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the bag has no recipe, and there is no hand-in. |
+| Yegek's Test, Part 2 | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sword reward are not implemented. |
 | Exterminator Damasi (neriakb) | REPO_ONLY_EXTRA | HIGH | Four Rat Whiskers give coin, faction and experience, and one Piece of Rat Fur gives a Bat Wing. Both work; the wiki has no quest for it. |
 | Firon Dernkal (neriakb) | REPO_ONLY_EXTRA | HIGH | Later era: the Charm of the Brotherhood quest. It can't be done: the medals drop only in Dulak's Harbor and the contact in Mistmoore never spawns. Remove it. |
 | Issva H-Rugla (neriakb) | REPO_ONLY_EXTRA | HIGH | Later era: the Orc Slayer newbie armor for dark elf warriors. All seven pieces can be made, but her text doesn't say which words to use. Remove it. |
@@ -63,9 +63,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Fire Goblin Runner
 
-**Fire Goblin Runner** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:lavastorm
+**Fire Goblin Runner** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:lavastorm
 
-Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin Supply Pouch can't be had.
+(Repaired; at the audit BROKEN:) Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin Supply Pouch can't be had.
 
 `wiki:Fire_Goblin_Runner`
 
@@ -79,8 +79,8 @@ Dialogue and hand-in are ready, but the goblin runner has no loot, so the Goblin
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The goblin runner has no loot table, so the Goblin Supply Pouch 13886 has no source. (blocks; `npc_types:27021`, `items:13886`, `wiki:Goblin_runner`) `neriakb-c059ea`
-- `[Faction]` The wiki requires amiable or better; the script takes the pouch from anyone Narex doesn't attack. (degrades; [neriakb/Narex_T-Vem.pl:27](<../../content/quests/neriakb/Narex_T-Vem.pl#L27>), `wiki:Fire_Goblin_Runner`) `neriakb-794841`
+- `[Items/Obtainability]` ~~The goblin runner has no loot table, so the Goblin Supply Pouch 13886 has no source.~~ **fixed** (blocks; `npc_types:27021`, `items:13886`, `wiki:Goblin_runner`) `neriakb-c059ea`
+- `[Faction]` ~~The wiki requires amiable or better; the script takes the pouch from anyone Narex doesn't attack.~~ **fixed** (degrades; [neriakb/Narex_T-Vem.pl:27](<../../content/quests/neriakb/Narex_T-Vem.pl#L27>), `wiki:Fire_Goblin_Runner`) `neriakb-794841`
 - `[Faction]` Lowers Primordial Malice (1522) as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists. (cosmetic; [neriakb/Narex_T-Vem.pl:33](<../../content/quests/neriakb/Narex_T-Vem.pl#L33>), `faction_list:1522`) `neriakb-7fae23`
 
 **Steps to full completion**
@@ -183,9 +183,9 @@ Works: the starting note gives the robe, both faction changes and experience.
 
 ### Halfling Raider Helms
 
-**Halfling Raider Helms** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:nektulos, CROSS_ZONE:najena
+**Halfling Raider Helms** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nektulos, CROSS_ZONE:najena
 
-Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of which a player can hold one. The caps that the raiders drop are handed back.
+(Repaired; at the audit BROKEN:) Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of which a player can hold one. The caps that the raiders drop are handed back.
 
 `wiki:Halfling_Raider_Helms`
 
@@ -199,10 +199,10 @@ Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of w
 
 **Missing / broken**
 
-- `[Script]` The hand-in checks for 12259, the Rivervale quest reward, instead of 13113, the cap that the raiders drop. 12259 is lore, so four can't be collected. (blocks; [neriakb/Narex_T-Vem.pl:36](<../../content/quests/neriakb/Narex_T-Vem.pl#L36>), `items:12259`, `items:13113`, `lootdrop_entries:23069/13113`, `wiki:Leatherfoot_Raider_Skullcap_(drop)`) `neriakb-104cf0`
-- `[Script]` quest::givemoney doesn't exist. The script would stop there, after the voulge, so the coin, faction and experience would be lost. (degrades; [neriakb/Narex_T-Vem.pl:39](<../../content/quests/neriakb/Narex_T-Vem.pl#L39>)) `neriakb-d4e5c8`
+- `[Script]` ~~The hand-in checks for 12259, the Rivervale quest reward, instead of 13113, the cap that the raiders drop. 12259 is lore, so four can't be collected.~~ **fixed** (blocks; [neriakb/Narex_T-Vem.pl:36](<../../content/quests/neriakb/Narex_T-Vem.pl#L36>), `items:12259`, `items:13113`, `lootdrop_entries:23069/13113`, `wiki:Leatherfoot_Raider_Skullcap_(drop)`) `neriakb-104cf0`
+- `[Script]` ~~quest::givemoney doesn't exist. The script would stop there, after the voulge, so the coin, faction and experience would be lost.~~ **fixed** (degrades; [neriakb/Narex_T-Vem.pl:39](<../../content/quests/neriakb/Narex_T-Vem.pl#L39>)) `neriakb-d4e5c8`
 - `[Script]` Only warriors get the bounty offer; others are told to come back with 'a few' skullcaps. The hand-in has no class check. (cosmetic; [neriakb/Narex_T-Vem.pl:15](<../../content/quests/neriakb/Narex_T-Vem.pl#L15>), [neriakb/Narex_T-Vem.pl:19](<../../content/quests/neriakb/Narex_T-Vem.pl#L19>)) `neriakb-e4d57d`
-- `[Faction]` The wiki requires indifferent for the hand-in; the script has no check, so apprehensive and dubious players could do it too. (degrades; [neriakb/Narex_T-Vem.pl:36](<../../content/quests/neriakb/Narex_T-Vem.pl#L36>), `wiki:Halfling_Raider_Helms`) `neriakb-68fd84`
+- `[Faction]` ~~The wiki requires indifferent for the hand-in; the script has no check, so apprehensive and dubious players could do it too.~~ **fixed** (degrades; [neriakb/Narex_T-Vem.pl:36](<../../content/quests/neriakb/Narex_T-Vem.pl#L36>), `wiki:Halfling_Raider_Helms`) `neriakb-68fd84`
 - `[Faction]` Lowers Primordial Malice (1522) as on the wiki, but no NPC has it as its own faction, so it changes nothing. No used twin exists. (cosmetic; [neriakb/Narex_T-Vem.pl:43](<../../content/quests/neriakb/Narex_T-Vem.pl#L43>), `faction_list:1522`) `neriakb-37ad57`
 - `[Wiki Discrepancy]` Opal H`Rugla in the same zone sells the Footman's Voulge; on the wiki no merchant has it. (cosmetic; `merchantlist:41024/3`, `wiki:Footman's_Voulge`) `neriakb-097b42`
 
@@ -220,9 +220,9 @@ Narex wants the wrong skullcap: four of a lore item from a Rivervale quest, of w
 
 ### Orc Pawn Picks
 
-**Orc Pawn Picks** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:ecommons
+**Orc Pawn Picks** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:ecommons
 
-The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never the coin or the Rotgrub Rye the wiki lists.
+(Repaired; at the audit PARTIAL:) The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never the coin or the Rotgrub Rye the wiki lists.
 
 `wiki:Orc_Pawn_Picks`
 
@@ -236,7 +236,7 @@ The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never t
 
 **Missing / broken**
 
-- `[Script]` Part of the reward is missing: the wiki gives 1 gold and 4 to 6 silver, and now and then Rotgrub Rye 13022. The script gives only the nectar. (degrades; [neriakb/Trizam_N-Tan.pl:26](<../../content/quests/neriakb/Trizam_N-Tan.pl#L26>), `wiki:Orc_Pawn_Picks`, `items:13022`) `neriakb-b02340`
+- `[Script]` ~~Part of the reward is missing: the wiki gives 1 gold and 4 to 6 silver, and now and then Rotgrub Rye 13022. The script gives only the nectar.~~ **fixed** (degrades; [neriakb/Trizam_N-Tan.pl:26](<../../content/quests/neriakb/Trizam_N-Tan.pl#L26>), `wiki:Orc_Pawn_Picks`, `items:13022`) `neriakb-b02340`
 - `[Faction]` The Primordial Malice loss is missing. No NPC here has that faction, so nothing changes for the player. (cosmetic; [neriakb/Trizam_N-Tan.pl:20](<../../content/quests/neriakb/Trizam_N-Tan.pl#L20>), `faction_list:1522`, `wiki:Orc_Pawn_Picks`) `neriakb-b662cf`
 
 **Steps to full completion**
@@ -253,9 +253,9 @@ The quest can be finished and pays 2 Neriak Nectar, faction and exp, but never t
 
 ### Teir`Dal Courier
 
-**Teir`Dal Courier** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:oggok
+**Teir`Dal Courier** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oggok
 
-Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never gives the report she pays for.
+(Repaired; at the audit BROKEN:) Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never gives the report she pays for.
 
 `wiki:Teir`Dal_Courier`
 
@@ -270,9 +270,9 @@ Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never
 
 **Missing / broken**
 
-- `[Script]` Ambassador K`Ryn has no script: handing him Sealed Letter 18842 does nothing, and Sealed Letter 18843 has no source, so Seloxia's reward can't be earned. (blocks; `npc_types:49092`, `items:18842`, `items:18843`, [neriakb/Seloxia_Punox.pl:48](<../../content/quests/neriakb/Seloxia_Punox.pl#L48>)) `neriakb-deeceb`
+- `[Script]` ~~Ambassador K`Ryn has no script: handing him Sealed Letter 18842 does nothing, and Sealed Letter 18843 has no source, so Seloxia's reward can't be earned.~~ **fixed** (blocks; `npc_types:49092`, `items:18842`, `items:18843`, [neriakb/Seloxia_Punox.pl:48](<../../content/quests/neriakb/Seloxia_Punox.pl#L48>)) `neriakb-deeceb`
 - `[NPC/Spawn]` K`Ryn and Bouncer Gronk stand at nearly the same spot all day; on the wiki K`Ryn is there from 8am to about 7pm and Gronk at night. Oggok's day and night conditions exist but these two spawns don't use them. (cosmetic; `spawn2:14927`, `spawn2:14825`, `wiki:Ambassador_K`Ryn`) `neriakb-08300b`
-- `[Faction]` The wiki requires amiable or better with the Indigo Brotherhood; the script gives the letter to anyone she doesn't attack. (degrades; [neriakb/Seloxia_Punox.pl:23](<../../content/quests/neriakb/Seloxia_Punox.pl#L23>), `wiki:Teir`Dal_Courier`) `neriakb-cf18cd`
+- `[Faction]` ~~The wiki requires amiable or better with the Indigo Brotherhood; the script gives the letter to anyone she doesn't attack.~~ **fixed** (degrades; [neriakb/Seloxia_Punox.pl:23](<../../content/quests/neriakb/Seloxia_Punox.pl#L23>), `wiki:Teir`Dal_Courier`) `neriakb-cf18cd`
 - `[Wiki Discrepancy]` The script rewards one of ten minor items (Bronze Short Sword 5026 among them); the wiki lists only the Bronze Short Sword, though its text says 'a minor item'. (cosmetic; [neriakb/Seloxia_Punox.pl:50](<../../content/quests/neriakb/Seloxia_Punox.pl#L50>), `wiki:Teir`Dal_Courier`) `neriakb-b40017`
 
 **Steps to full completion**
@@ -314,9 +314,9 @@ Seloxia gives the letter for Oggok, but Ambassador K`Ryn has no script and never
 
 ### Yegek's Test, Part 1
 
-**Yegek's Test, Part 1** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:nektulos
+**Yegek's Test, Part 1** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:nektulos
 
-Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the bag has no recipe, and there is no hand-in.
+(Repaired; at the audit MISSING:) Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the bag has no recipe, and there is no hand-in.
 
 `wiki:Yegek's_Test,_Part_1`
 
@@ -330,8 +330,8 @@ Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the 
 
 **Missing / broken**
 
-- `[Script]` His hail offers [sent], but nothing answers it, so the player never gets the bag. No EVENT_ITEM branch takes the filled bag. (blocks; [neriakb/Yegek_B-Larin.pl:3](<../../content/quests/neriakb/Yegek_B-Larin.pl#L3>), [neriakb/Yegek_B-Larin.pl:6](<../../content/quests/neriakb/Yegek_B-Larin.pl#L6>), `items:17942`) `neriakb-f77617`
-- `[Items/Obtainability]` There is no recipe that turns 3 Fire Beetle Eyes and 3 Bone Chips in the bag into the Bag of Eyes n Bones. (blocks; `items:13887`, `items:17942`) `neriakb-ccda4c`
+- `[Script]` ~~His hail offers [sent], but nothing answers it, so the player never gets the bag. No EVENT_ITEM branch takes the filled bag.~~ **fixed** (blocks; [neriakb/Yegek_B-Larin.pl:3](<../../content/quests/neriakb/Yegek_B-Larin.pl#L3>), [neriakb/Yegek_B-Larin.pl:6](<../../content/quests/neriakb/Yegek_B-Larin.pl#L6>), `items:17942`) `neriakb-f77617`
+- `[Items/Obtainability]` ~~There is no recipe that turns 3 Fire Beetle Eyes and 3 Bone Chips in the bag into the Bag of Eyes n Bones.~~ **fixed** (blocks; `items:13887`, `items:17942`) `neriakb-ccda4c`
 
 **Steps to full completion**
 
@@ -367,9 +367,9 @@ Yegek only answers a hail. He doesn't react to [sent], never gives the bag, the 
 
 ### Yegek's Test, Part 2
 
-**Yegek's Test, Part 2** | **MISSING** | **HIGH** | Classic
+**Yegek's Test, Part 2** | **COMPLETE** | **HIGH** | Classic
 
-Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sword reward are not implemented.
+(Repaired; at the audit MISSING:) Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sword reward are not implemented.
 
 `wiki:Yegek's_Test,_Part_2`
 
@@ -384,8 +384,8 @@ Yegek only answers a hail; the second test, the Teir`Dal Coward fight and the sw
 
 **Missing / broken**
 
-- `[Script]` Yegek has no 'second test' dialogue, doesn't take the short sword 9998, spawns no coward and takes no head. Nothing gives the reward 10830. (blocks; [neriakb/Yegek_B-Larin.pl:1](<../../content/quests/neriakb/Yegek_B-Larin.pl#L1>), [neriakb/Yegek_B-Larin.pl:6](<../../content/quests/neriakb/Yegek_B-Larin.pl#L6>), `items:10830`) `neriakb-2e32a4`
-- `[NPC/Spawn]` The coward (npc 41098) is never spawned and carries no Teir`Dal Head 13888. (blocks; `npc_types:41098`, `items:13888`) `neriakb-9a63ef`
+- `[Script]` ~~Yegek has no 'second test' dialogue, doesn't take the short sword 9998, spawns no coward and takes no head. Nothing gives the reward 10830.~~ **fixed** (blocks; [neriakb/Yegek_B-Larin.pl:1](<../../content/quests/neriakb/Yegek_B-Larin.pl#L1>), [neriakb/Yegek_B-Larin.pl:6](<../../content/quests/neriakb/Yegek_B-Larin.pl#L6>), `items:10830`) `neriakb-2e32a4`
+- `[NPC/Spawn]` ~~The coward (npc 41098) is never spawned and carries no Teir`Dal Head 13888.~~ **fixed** (blocks; `npc_types:41098`, `items:13888`) `neriakb-9a63ef`
 
 **Steps to full completion**
 
@@ -583,7 +583,7 @@ Later era: the Spurned Initiate newbie armor for dark elf casters and the Ceremo
 
 ## Other defects in this zone
 
-- `[NPC/Spawn]` The Leatherfoot spy of the Innoruuk Disciple quest (wiki page Innoruuk_Symbol_Quests) doesn't exist. Draxiz spawns npc 41104, which is 'vengeful_spirit', level 30, race 127, without loot. The Head of a Halfling Spy 12497 has no source, and #a_leatherfoot_spy.pl never runs. The wiki's spy is a level 20 halfling rogue who always drops the head. (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `npc_types:41104`, `items:12497`, [neriakb/#a_leatherfoot_spy.pl:4](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L4>), `wiki:A_Leatherfoot_Spy`) `neriakb-833597`
+- `[NPC/Spawn]` The Leatherfoot spy of the Innoruuk Disciple quest (wiki page Innoruuk_Symbol_Quests) doesn't exist. Draxiz spawns npc 41104, which is 'vengeful_spirit', level 30, race 127, without loot. The Head of a Halfling Spy 12497 has no source, and #a_leatherfoot_spy.pl never runs. The wiki's spy is a level 20 halfling rogue who always drops the head. (blocks; [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>), `npc_types:41104`, `items:12497`, [neriakb/#a_leatherfoot_spy.pl:4](<../../content/quests/neriakb/%23a_leatherfoot_spy.pl#L4>), `wiki:A_Leatherfoot_Spy`) `neriakb-833597` **fixed**
 - `[Script]` The ten files with '`' in their name (nine guards and Olavn_N`Mar.lua) never run: the server looks for the name with '-'. Their combat and death lines are lost. Rename them, e.g. Guard_N-Mar.lua. T`Kix and V`Lask don't stand in this zone. (cosmetic; [neriakb/Guard_N`Mar.lua:1](<../../content/quests/neriakb/Guard_N%60Mar.lua#L1>), [neriakb/Olavn_N`Mar.lua:1](<../../content/quests/neriakb/Olavn_N%60Mar.lua#L1>), [server/zone/quest_parser_collection.cpp:809](<../../server/zone/quest_parser_collection.cpp#L809>), `npc_types:41032`, `npc_types:41057`) `neriakb-b007bf`
 - `[Script]` Vorshar the Despised and Zanotix Ixtaz don't answer a hail. Vorshar only reacts to 'why were you selected', 'what legend' and 'why did you return', Zanotix to 'what indigo sabres', and nothing leads the player to those words. (cosmetic; [neriakb/Vorshar_the_Despised.pl:2](<../../content/quests/neriakb/Vorshar_the_Despised.pl#L2>), [neriakb/Zanotix_Ixtaz.pl:2](<../../content/quests/neriakb/Zanotix_Ixtaz.pl#L2>)) `neriakb-3addfe`
 
