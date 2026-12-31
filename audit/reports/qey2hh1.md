@@ -886,9 +886,9 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Frostbite's Fish | [qeynos2](qeynos2.md) | PARTIAL |
 | Karana's Blessing | [qeynos](qeynos.md) | PARTIAL |
-| Karana Clovers | [halas](halas.md) | PARTIAL |
+| Karana Clovers | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |
-| Lion Meat Shipment Quest | [halas](halas.md) | PARTIAL |
+| Lion Meat Shipment Quest | [halas](halas.md) | COMPLETE |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Morin's Sword | [kithicor](kithicor.md) | COMPLETE |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | BROKEN |

@@ -1892,7 +1892,7 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Tattered Pouch | [qeynos](qeynos.md) | COMPLETE |
-| Tribunal Initiate | [halas](halas.md) | PARTIAL |
+| Tribunal Initiate | [halas](halas.md) | COMPLETE |
 | Unsar's Glory | [qeynos](qeynos.md) | COMPLETE |
 | Unser's Call | [qeynos](qeynos.md) | COMPLETE |
 | Vasty Deep Water | [erudnext](erudnext.md) | COMPLETE |

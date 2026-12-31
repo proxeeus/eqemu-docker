@@ -109,8 +109,8 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [grobb](reports/grobb.md): Keep Ranjor's undocumented trade of two Rusty Axes and 2 gold for a bronze weapon, or replace it with the wiki's Ranjor's Test.
 - [ ] [grobb](reports/grobb.md): Trolls start at -1000 with Clurg's faction (faction_list_mod 3061), so Clurg and Chef Dooga refuse to trade with new trolls who need them for two Grobb quests: keep or soften this value?
 - [ ] [growthplane](reports/growthplane.md): Helm of the Tracker: the Frostgiant Overseer's original death line naming Kallis is unknown, so someone must accept the made-up wording in the fix or supply the real text.
-- [ ] [halas](reports/halas.md): The custom Frenegan/Dentarg murder story at Cappi McTarnigal has no ending after [own]: its author must say who made the mask, or drop the quest.
-- [ ] [halas](reports/halas.md): The refusal lines for the missing faction gates of The Seax, Ice Goblin Necklaces and Karana Clovers are unknown; the fixes refuse without a line.
+- [x] [halas](reports/halas.md): The custom Frenegan/Dentarg murder story at Cappi McTarnigal has no ending after [own]: its author must say who made the mask, or drop the quest. *Kept 2026-12-31: the user's own custom quest, still being written.*
+- [x] [halas](reports/halas.md): The refusal lines for the missing faction gates of The Seax, Ice Goblin Necklaces and Karana Clovers are unknown; the fixes refuse without a line. *Done 2026-12-31: they use the refusal lines of their guilds.*
 - [ ] [hateplane](reports/hateplane.md): Lord of Ire has no spawn point: confirm he should be added, and check the spot's height in the zone.
 - [ ] [iceclad](reports/iceclad.md): Should Translocator Kurione be spawned so Joshel's bandana can be handed in, or should his script and the bandana be removed because the boats run?
 - [ ] [kael](reports/kael.md): Coldain Military Wristguard: choose the point south of the mine entrance that Korf flees to; no source gives coordinates.

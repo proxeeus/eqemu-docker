@@ -165,25 +165,25 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 |---|---|---|
 | Azraxs' Legacy | [paineel](paineel.md) | BROKEN |
 | Cazic Thule Symbol Quests | [paineel](paineel.md) | BROKEN |
-| Cindl's Polar Bear Collection | [halas](halas.md) | PARTIAL |
+| Cindl's Polar Bear Collection | [halas](halas.md) | COMPLETE |
 | Cindl's Wristband Collection | [halas](halas.md) | COMPLETE |
 | Cold Iron | [paineel](paineel.md) | BROKEN |
 | Emberfold Exchange | [dreadlands](dreadlands.md) | WIKI_ONLY_UNVERIFIED |
-| Gnoll Bounty | [halas](halas.md) | PARTIAL |
+| Gnoll Bounty | [halas](halas.md) | COMPLETE |
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
-| Goblin Caster Necklace | [halas](halas.md) | PARTIAL |
+| Goblin Caster Necklace | [halas](halas.md) | COMPLETE |
 | Head of Granin O'Gill | [halas](halas.md) | COMPLETE |
 | Ice Goblin Beads | [erudnint](erudnint.md) | PARTIAL |
-| Ice Goblin Necklaces | [halas](halas.md) | PARTIAL |
-| Ivan McMannus' Remains | [halas](halas.md) | BROKEN |
+| Ice Goblin Necklaces | [halas](halas.md) | COMPLETE |
+| Ivan McMannus' Remains | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
-| Magic Elixir for the Warriors | [halas](halas.md) | PARTIAL |
-| Mammoth Calf Hides | [halas](halas.md) | PARTIAL |
+| Magic Elixir for the Warriors | [halas](halas.md) | COMPLETE |
+| Mammoth Calf Hides | [halas](halas.md) | COMPLETE |
 | Mammoth Tusks Quest | [neriakc](neriakc.md) | PARTIAL |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
-| The Seax | [halas](halas.md) | PARTIAL |
+| The Seax | [halas](halas.md) | COMPLETE |
 | The Vengeful Musicians | [halas](halas.md) | COMPLETE |
 | Tishan's Kilt Quest | [soltemple](soltemple.md) | COMPLETE |
-| Wooly Fungus Quest | [halas](halas.md) | PARTIAL |
+| Wooly Fungus Quest | [halas](halas.md) | COMPLETE |

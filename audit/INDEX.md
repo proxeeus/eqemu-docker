@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 455, PARTIAL 366, BROKEN 155, MISSING 52, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 470, PARTIAL 354, BROKEN 153, MISSING 51, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -40,7 +40,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [grobb](manifests/grobb.json) | Grobb | Classic | 18 | 0 | 11 | 5 | 12 | 42 | done | [report](reports/grobb.md): 29 audited, COMPLETE 21, REPO_ONLY_EXTRA 8 |
 | [gukbottom](manifests/gukbottom.json) | The Ruins of Old Guk | Classic | 0 | 0 | 0 | 0 | 10 | 25 | done | [report](reports/gukbottom.md): 0 audited |
 | [guktop](manifests/guktop.json) | The City of Guk | Classic | 0 | 0 | 1 | 0 | 10 | 42 | done | [report](reports/guktop.md): 1 audited, REPO_ONLY_EXTRA 1 |
-| [halas](manifests/halas.json) | Halas | Classic | 25 | 1 | 12 | 7 | 5 | 48 | done | [report](reports/halas.md): 38 audited, COMPLETE 13, PARTIAL 13, BROKEN 2, MISSING 1, REPO_ONLY_EXTRA 9 |
+| [halas](manifests/halas.json) | Halas | Classic | 25 | 1 | 12 | 7 | 5 | 48 | done | [report](reports/halas.md): 38 audited, COMPLETE 28, PARTIAL 1, REPO_ONLY_EXTRA 9 |
 | [hateplane](manifests/hateplane.json) | Plane of Hate | Classic | 0 | 0 | 0 | 0 | 1 | 39 | done | [report](reports/hateplane.md): 0 audited |
 | [highkeep](manifests/highkeep.json) | High Keep | Classic | 3 | 1 | 1 | 1 | 13 | 85 | done | [report](reports/highkeep.md): 5 audited, COMPLETE 2, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1 |
 | [highpass](manifests/highpass.json) | Highpass Hold | Classic | 2 | 0 | 2 | 0 | 13 | 56 | done | [report](reports/highpass.md): 4 audited, COMPLETE 2, PARTIAL 2 |
