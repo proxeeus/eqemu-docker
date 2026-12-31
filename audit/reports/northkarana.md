@@ -367,12 +367,12 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 | Evil Research | [sro](sro.md) | PARTIAL |
 | Fabian's Strings | [freporte](freporte.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
-| Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
+| Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
-| The Bind | [rivervale](rivervale.md) | PARTIAL |
+| The Bind | [rivervale](rivervale.md) | COMPLETE |
 | The Summoning of Dread | [paineel](paineel.md) | COMPLETE |
 | Tiny Skeletons | [akanon](akanon.md) | COMPLETE |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

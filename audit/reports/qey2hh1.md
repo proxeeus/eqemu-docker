@@ -896,7 +896,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
-| Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
+| Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Temple Blankets Quest | [qeynos](qeynos.md) | PARTIAL |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |

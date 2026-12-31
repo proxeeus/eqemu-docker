@@ -66,6 +66,6 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Mammoth Tusks Quest | [neriakc](neriakc.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
-| The Acolyte | [rivervale](rivervale.md) | PARTIAL |
+| The Acolyte | [rivervale](rivervale.md) | COMPLETE |
 | The Geologist's Purloined Tools | [erudnext](erudnext.md) | COMPLETE |
 | Zombie Flesh Quest | [erudnext](erudnext.md) | COMPLETE |

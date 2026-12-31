@@ -265,8 +265,8 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Rallos Zek Symbol Quests | [oggok](oggok.md) | COMPLETE |
-| Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
-| The Acolyte | [rivervale](rivervale.md) | PARTIAL |
+| Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
+| The Acolyte | [rivervale](rivervale.md) | COMPLETE |
 | The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Urako's Big Mistake | [grobb](grobb.md) | COMPLETE |

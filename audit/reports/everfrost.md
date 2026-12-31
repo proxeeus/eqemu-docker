@@ -177,7 +177,7 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 | Ice Goblin Necklaces | [halas](halas.md) | COMPLETE |
 | Ivan McMannus' Remains | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |
-| Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
+| Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
 | Magic Elixir for the Warriors | [halas](halas.md) | COMPLETE |
 | Mammoth Calf Hides | [halas](halas.md) | COMPLETE |
 | Mammoth Tusks Quest | [neriakc](neriakc.md) | COMPLETE |

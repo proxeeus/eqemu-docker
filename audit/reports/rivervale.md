@@ -8,30 +8,30 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 40 | 5 | 16 | 0 | 0 | 1 | 18 |
+| 40 | 21 | 0 | 0 | 0 | 1 | 18 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Blackburrow Stout Quest | PARTIAL | HIGH | The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction. |
+| Blackburrow Stout Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction. |
 | Cleric Supplies | COMPLETE | HIGH | Works: two ruined wolf pelts, a black wolf skin and berries give a cleric spell, coin and the wiki's faction changes. |
-| Deputy Tagil's Debt | PARTIAL | HIGH | Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check. |
-| Healing Spells from Hendi | PARTIAL | HIGH | All three services work, but half of the piranha teeth that drop are refused for the healing. |
+| Deputy Tagil's Debt | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check. |
+| Healing Spells from Hendi | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three services work, but half of the piranha teeth that drop are refused for the healing. |
 | Honey Jum Quest | COMPLETE | HIGH | Works: three honeycombs and 30 gold give the Honey Jum, with the wiki's faction changes. |
-| Hungry Deputy | PARTIAL | HIGH | The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items. |
-| Jillin's Stew | PARTIAL | HIGH | The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead. |
+| Hungry Deputy | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items. |
+| Jillin's Stew | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead. |
 | Kevlin Diggs' Debt | COMPLETE | HIGH | Works: Kevlin's Debt lies on his bed behind Mangler, and Ace pays for it. |
-| Leatherfoot Raiders | PARTIAL | HIGH | Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check. |
+| Leatherfoot Raiders | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check. |
 | Newbie Quest: Halfling Druid | COMPLETE | HIGH | Works: the starting note gives the tunic, the factions and experience. |
-| Nillipuss the Brownie | PARTIAL | HIGH | Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards. |
-| Reebo's Carrots | PARTIAL | HIGH | Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way. |
-| Runnyeye Warbeads (Rivervale) | PARTIAL | HIGH | Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked. |
-| Shakey's Stuffing | PARTIAL | HIGH | Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air. |
+| Nillipuss the Brownie | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards. |
+| Reebo's Carrots | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way. |
+| Runnyeye Warbeads (Rivervale) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked. |
+| Shakey's Stuffing | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air. |
 | Shakey the Scarecrow's Head | WIKI_ONLY_UNVERIFIED | HIGH | The classic part works up to the Torn Parchment, where the wiki says the quest was left unfinished; the ending in the scripts is the later Rogue Epic 1.5 and can't be done. |
-| The Acolyte | PARTIAL | HIGH | The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives. |
-| The Bind | PARTIAL | HIGH | The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client. |
-| The Fishslayers | PARTIAL | HIGH | The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless. |
-| The Torn Pouch | PARTIAL | HIGH | Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows. |
-| Wall Squad Ring | PARTIAL | MED | Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring. |
+| The Acolyte | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives. |
+| The Bind | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client. |
+| The Fishslayers | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless. |
+| The Torn Pouch | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows. |
+| Wall Squad Ring | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring. |
 | Artisan Bill Whistletop (rivervale) | REPO_ONLY_EXTRA | HIGH | Later era: the Dragons of Norrath cultural armor book and tasks. The NPC doesn't exist, so nothing in the script can happen. Remove it. |
 | Bartle Barnick (rivervale) | REPO_ONLY_EXTRA | HIGH | Later era: Moss Toe newbie armor for halfling druids. All seven pieces can be made, but the wiki marks the NPC "not classic". Remove it if later newbie armor isn't wanted. |
 | Beek Guinders (rivervale) | REPO_ONLY_EXTRA | HIGH | The halfling cleric's starting note: it gives the guild tunic, faction and experience. It works, and the wiki has no quest page for it. |
@@ -50,16 +50,16 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Rellix (rivervale) | REPO_ONLY_EXTRA | HIGH | Later era: one step of Chef Chowderly's Award-Winning Recipes. It can't run, since the Note to Rellix has no source. Remove the hand-in. |
 | Shakey Scarecrow (rivervale) | REPO_ONLY_EXTRA | HIGH | Later era: the new head for Shakey, a step of the Rogue Epic 1.5. It can't run, since the Jack-O-Lantern has no source. Remove the hand-in. |
 | Sheriff Roglio (rivervale) | REPO_ONLY_EXTRA | HIGH | The guild summons of the Guardians of the Vale: the new warrior's note gives the Old Tan Tunic, faction and experience. It works; the wiki has no page for it. |
-| Silna Songsmith (rivervale) | PARTIAL | HIGH | The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says. |
+| Silna Songsmith (rivervale) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says. |
 | Thekela Meepup (rivervale) | REPO_ONLY_EXTRA | HIGH | Later era: Stoutdeacon newbie armor and mace for halfling clerics. All of it works. Remove it if later newbie armor isn't wanted. |
 
 ## Quests
 
 ### Blackburrow Stout Quest
 
-**Blackburrow Stout Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:misty
+**Blackburrow Stout Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction.
+(Repaired; at the audit PARTIAL:) The stout run can be finished, but Gunrich only deals with players who are kindly to Deeppockets, and Rueppy gives no faction.
 
 `wiki:Blackburrow_Stout_Quest`
 
@@ -75,7 +75,7 @@ The stout run can be finished, but Gunrich only deals with players who are kindl
 **Missing / broken**
 
 - `[Faction]` ~~Gunrich gives the case only at kindly or better (500). A halfling starts at no more than 125 with Deeppockets, and nothing in this quest raises it. The wiki has the quest for level 1 with no minimum faction, and Rueppy sends anyone.~~ **fixed** (degrades; [misty/Gunrich.pl:2](<../../content/quests/misty/Gunrich.pl#L2>), `npc_faction:175`, `wiki:Blackburrow_Stout_Quest`) `rivervale-54f8d0`
-- `[Faction]` Handing in the case changes no faction. The wiki lists Deeppockets, Circle of Unseen Hands, Coalition of Tradefolk and Carson McCabe better and Merchants of Rivervale worse. (degrades; [rivervale/Rueppy_Kutpurse.lua:25](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L25>), `wiki:Blackburrow_Stout_Quest`) `rivervale-f2469a`
+- `[Faction]` ~~Handing in the case changes no faction. The wiki lists Deeppockets, Circle of Unseen Hands, Coalition of Tradefolk and Carson McCabe better and Merchants of Rivervale worse.~~ **fixed** (degrades; [rivervale/Rueppy_Kutpurse.lua:25](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L25>), `wiki:Blackburrow_Stout_Quest`) `rivervale-f2469a`
 - `[Wiki Discrepancy]` Most lines of Rueppy and Gunrich differ from the wiki, and the case pays 2p 1g 1s 5c instead of 4s 4c. (cosmetic; [rivervale/Rueppy_Kutpurse.lua:24](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L24>), [rivervale/Rueppy_Kutpurse.lua:27](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L27>), [misty/Gunrich.pl:7](<../../content/quests/misty/Gunrich.pl#L7>), `wiki:Blackburrow_Stout_Quest`) `rivervale-24ef86`
 
 **Steps to full completion**
@@ -121,9 +121,9 @@ Works: two ruined wolf pelts, a black wolf skin and berries give a cleric spell,
 
 ### Deputy Tagil's Debt
 
-**Deputy Tagil's Debt** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:misty
+**Deputy Tagil's Debt** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check.
+(Repaired; at the audit PARTIAL:) Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong items and Uner has no faction check.
 
 `wiki:Deputy_Tagil's_Debt`
 
@@ -138,7 +138,7 @@ Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong 
 **Missing / broken**
 
 - `[Script]` ~~Deputy Tagil keeps wrong or extra items: event_trade has no return_items.~~ **fixed** (degrades; [misty/Deputy_Tagil.lua:1-10](<../../content/quests/misty/Deputy_Tagil.lua#L1>)) `rivervale-75c57a`
-- `[Faction]` The wiki requires amiable with Storm Reapers for the note and for the payment. Uner checks neither. (degrades; [rivervale/Uner_Gnarltrunk.lua:4](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L4>), [rivervale/Uner_Gnarltrunk.lua:13](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L13>), `wiki:Deputy_Tagil's_Debt`) `rivervale-067ebc`
+- `[Faction]` ~~The wiki requires amiable with Storm Reapers for the note and for the payment. Uner checks neither.~~ **fixed** (degrades; [rivervale/Uner_Gnarltrunk.lua:4](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L4>), [rivervale/Uner_Gnarltrunk.lua:13](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L13>), `wiki:Deputy_Tagil's_Debt`) `rivervale-067ebc`
 - `[Wiki Discrepancy]` Uner doesn't pay the 12 copper that the wiki lists next to the item. (cosmetic; [rivervale/Uner_Gnarltrunk.lua:13-21](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L13>), `wiki:Deputy_Tagil's_Debt`) `rivervale-4a68cc`
 
 **Steps to full completion**
@@ -170,9 +170,9 @@ Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong 
 
 ### Healing Spells from Hendi
 
-**Healing Spells from Hendi** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:misty
+**Healing Spells from Hendi** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-All three services work, but half of the piranha teeth that drop are refused for the healing.
+(Repaired; at the audit PARTIAL:) All three services work, but half of the piranha teeth that drop are refused for the healing.
 
 `wiki:Healing_Spells_from_Hendi`
 
@@ -187,8 +187,8 @@ All three services work, but half of the piranha teeth that drop are refused for
 
 **Missing / broken**
 
-- `[Script]` Items or coin above the price are lost on a successful hand-in: she returns things only when nothing matched. (cosmetic; [rivervale/Hendi_Mrubble.lua:25](<../../content/quests/rivervale/Hendi_Mrubble.lua#L25>)) `rivervale-d637da`
-- `[Items/Obtainability]` Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back. (degrades; `lootdrop_entries:20876/13929`, `lootdrop_entries:20876/13870`, `items:13929`, `wiki:Piranha_Tooth`, `tradeskill_recipe:9803`) `rivervale-646f58`
+- `[Script]` ~~Items or coin above the price are lost on a successful hand-in: she returns things only when nothing matched.~~ **fixed** (cosmetic; [rivervale/Hendi_Mrubble.lua:25](<../../content/quests/rivervale/Hendi_Mrubble.lua#L25>)) `rivervale-d637da`
+- `[Items/Obtainability]` ~~Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back.~~ **fixed** (degrades; `lootdrop_entries:20876/13929`, `lootdrop_entries:20876/13870`, `items:13929`, `wiki:Piranha_Tooth`, `tradeskill_recipe:9803`) `rivervale-646f58`
 
 **Steps to full completion**
 
@@ -241,9 +241,9 @@ Works: three honeycombs and 30 gold give the Honey Jum, with the wiki's faction 
 
 ### Hungry Deputy
 
-**Hungry Deputy** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:misty
+**Hungry Deputy** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items.
+(Repaired; at the audit PARTIAL:) The turnips can be delivered, but only at ally faction, Eigon pays nothing and he keeps wrong items.
 
 `wiki:Hungry_Deputy`
 
@@ -256,9 +256,9 @@ The turnips can be delivered, but only at ally faction, Eigon pays nothing and h
 
 **Missing / broken**
 
-- `[Script]` Eigon gives no coin, though it is the quest's reward and Daleen promises a payment. (degrades; [misty/Deputy_Eigon.lua:14-23](<../../content/quests/misty/Deputy_Eigon.lua#L14>), `wiki:Hungry_Deputy`) `rivervale-2fa69c`
-- `[Script]` Wrong or extra items are kept: event_trade has no return_items. (degrades; [misty/Deputy_Eigon.lua:11-24](<../../content/quests/misty/Deputy_Eigon.lua#L11>)) `rivervale-07ed60`
-- `[Faction]` Daleen only answers [starving] and [turnips] at faction 1 (ally). The wiki asks for amiable or better, which is 4 or lower. A new player gets no reply. (degrades; [rivervale/Daleen_Leafsway.lua:8](<../../content/quests/rivervale/Daleen_Leafsway.lua#L8>), [rivervale/Daleen_Leafsway.lua:10](<../../content/quests/rivervale/Daleen_Leafsway.lua#L10>), `wiki:Hungry_Deputy`) `rivervale-b0cdf5`
+- `[Script]` ~~Eigon gives no coin, though it is the quest's reward and Daleen promises a payment.~~ **fixed** (degrades; [misty/Deputy_Eigon.lua:14-23](<../../content/quests/misty/Deputy_Eigon.lua#L14>), `wiki:Hungry_Deputy`) `rivervale-2fa69c`
+- `[Script]` ~~Wrong or extra items are kept: event_trade has no return_items.~~ **fixed** (degrades; [misty/Deputy_Eigon.lua:11-24](<../../content/quests/misty/Deputy_Eigon.lua#L11>)) `rivervale-07ed60`
+- `[Faction]` ~~Daleen only answers [starving] and [turnips] at faction 1 (ally). The wiki asks for amiable or better, which is 4 or lower. A new player gets no reply.~~ **fixed** (degrades; [rivervale/Daleen_Leafsway.lua:8](<../../content/quests/rivervale/Daleen_Leafsway.lua#L8>), [rivervale/Daleen_Leafsway.lua:10](<../../content/quests/rivervale/Daleen_Leafsway.lua#L10>), `wiki:Hungry_Deputy`) `rivervale-b0cdf5`
 
 **Steps to full completion**
 
@@ -286,9 +286,9 @@ The turnips can be delivered, but only at ally faction, Eigon pays nothing and h
 
 ### Jillin's Stew
 
-**Jillin's Stew** | **PARTIAL** | **HIGH** | Classic
+**Jillin's Stew** | **COMPLETE** | **HIGH** | Classic
 
-The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead.
+(Repaired; at the audit PARTIAL:) The stew can be delivered for coin and experience, but Unkempt Druids doesn't get worse and two other factions change instead.
 
 `wiki:Jillin's_Stew`
 
@@ -302,7 +302,7 @@ The stew can be delivered for coin and experience, but Unkempt Druids doesn't ge
 
 **Missing / broken**
 
-- `[Faction]` Lowmot raises Storm Reapers, Mayor Gubbin and Merchants of Rivervale as on the wiki, but doesn't lower Unkempt Druids (324). He raises Guardians of the Vale (263) and lowers Dreadguard Outer (334) instead, which the wiki doesn't have. (degrades; [rivervale/Deputy_Lowmot.lua:13-17](<../../content/quests/rivervale/Deputy_Lowmot.lua#L13>), `wiki:Jillin's_Stew`) `rivervale-ae8006`
+- `[Faction]` ~~Lowmot raises Storm Reapers, Mayor Gubbin and Merchants of Rivervale as on the wiki, but doesn't lower Unkempt Druids (324). He raises Guardians of the Vale (263) and lowers Dreadguard Outer (334) instead, which the wiki doesn't have.~~ **fixed** (degrades; [rivervale/Deputy_Lowmot.lua:13-17](<../../content/quests/rivervale/Deputy_Lowmot.lua#L13>), `wiki:Jillin's_Stew`) `rivervale-ae8006`
 
 **Steps to full completion**
 
@@ -348,9 +348,9 @@ Works: Kevlin's Debt lies on his bed behind Mangler, and Ace pays for it.
 
 ### Leatherfoot Raiders
 
-**Leatherfoot Raiders** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:northkarana, CROSS_ZONE:everfrost, CROSS_ZONE:innothule, CROSS_ZONE:oot, CROSS_ZONE:crushbone
+**Leatherfoot Raiders** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:northkarana, CROSS_ZONE:everfrost, CROSS_ZONE:innothule, CROSS_ZONE:oot, CROSS_ZONE:crushbone
 
-Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check.
+(Repaired; at the audit PARTIAL:) Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Grizzly Bear Skin, gives no faction and has no amiable check.
 
 `wiki:Leatherfoot_Raiders`
 
@@ -366,9 +366,9 @@ Both caps can be earned, but Anrey takes Thick Grizzly Bear Skin instead of Griz
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Anrey asks for 'a grizzly bear skin', but the script takes only Thick Grizzly Bear Skin (13756) and hands Grizzly Bear Skin (9896) back. The wiki ties 9896 to this quest and 13756 to none. His text gives no hint of the other skin. (degrades; [rivervale/Marshal_Anrey.lua:20](<../../content/quests/rivervale/Marshal_Anrey.lua#L20>), [rivervale/Marshal_Anrey.lua:13](<../../content/quests/rivervale/Marshal_Anrey.lua#L13>), `items:9896`, `items:13756`, `wiki:Grizzly_Bear_Skin`, `wiki:Thick_Grizzly_Bear_Skin`) `rivervale-b2149f`
-- `[Faction]` Neither hand-in changes faction. The wiki lists Guardians of the Vale, Mayor Gubbin and Storm Reapers better and Dreadguard Outer worse, and for the second one also Merchants of Rivervale better. (degrades; [rivervale/Marshal_Anrey.lua:22](<../../content/quests/rivervale/Marshal_Anrey.lua#L22>), [rivervale/Marshal_Anrey.lua:28](<../../content/quests/rivervale/Marshal_Anrey.lua#L28>), `wiki:Leatherfoot_Raiders`) `rivervale-b11f66`
-- `[Faction]` The wiki requires amiable; the script has no check. (degrades; [rivervale/Marshal_Anrey.lua:20](<../../content/quests/rivervale/Marshal_Anrey.lua#L20>), `wiki:Leatherfoot_Raiders`) `rivervale-c11872`
+- `[Items/Obtainability]` ~~Anrey asks for 'a grizzly bear skin', but the script takes only Thick Grizzly Bear Skin (13756) and hands Grizzly Bear Skin (9896) back. The wiki ties 9896 to this quest and 13756 to none. His text gives no hint of the other skin.~~ **fixed** (degrades; [rivervale/Marshal_Anrey.lua:20](<../../content/quests/rivervale/Marshal_Anrey.lua#L20>), [rivervale/Marshal_Anrey.lua:13](<../../content/quests/rivervale/Marshal_Anrey.lua#L13>), `items:9896`, `items:13756`, `wiki:Grizzly_Bear_Skin`, `wiki:Thick_Grizzly_Bear_Skin`) `rivervale-b2149f`
+- `[Faction]` ~~Neither hand-in changes faction. The wiki lists Guardians of the Vale, Mayor Gubbin and Storm Reapers better and Dreadguard Outer worse, and for the second one also Merchants of Rivervale better.~~ **fixed** (degrades; [rivervale/Marshal_Anrey.lua:22](<../../content/quests/rivervale/Marshal_Anrey.lua#L22>), [rivervale/Marshal_Anrey.lua:28](<../../content/quests/rivervale/Marshal_Anrey.lua#L28>), `wiki:Leatherfoot_Raiders`) `rivervale-b11f66`
+- `[Faction]` ~~The wiki requires amiable; the script has no check.~~ **fixed** (degrades; [rivervale/Marshal_Anrey.lua:20](<../../content/quests/rivervale/Marshal_Anrey.lua#L20>), `wiki:Leatherfoot_Raiders`) `rivervale-c11872`
 - `[Wiki Discrepancy]` His two thank-you lines differ from the wiki, and he gives coin (1s 8c, then 1p 2g 3s 7c) that the wiki doesn't mention. (cosmetic; [rivervale/Marshal_Anrey.lua:21](<../../content/quests/rivervale/Marshal_Anrey.lua#L21>), [rivervale/Marshal_Anrey.lua:31](<../../content/quests/rivervale/Marshal_Anrey.lua#L31>), `wiki:Leatherfoot_Raiders`) `rivervale-209fba`
 
 **Steps to full completion**
@@ -416,9 +416,9 @@ Works: the starting note gives the tunic, the factions and experience.
 
 ### Nillipuss the Brownie
 
-**Nillipuss the Brownie** | **PARTIAL** | **HIGH** | Classic
+**Nillipuss the Brownie** | **COMPLETE** | **HIGH** | Classic
 
-Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards.
+(Repaired; at the audit PARTIAL:) Four stolen stalks give a random reward, exp and coin, but no faction; fewer than four are eaten, and the Compass is missing from the rewards.
 
 `wiki:Nillipuss_the_Brownie`
 
@@ -433,9 +433,9 @@ Four stolen stalks give a random reward, exp and coin, but no faction; fewer tha
 
 **Missing / broken**
 
-- `[Script]` One to three stalks are taken for a line of text, with no reward and no credit for later. A stack given in one trade slot counts as one stalk, so four stalks handed in as a stack are lost too. (degrades; [rivervale/Reebo_Leafsway.lua:45](<../../content/quests/rivervale/Reebo_Leafsway.lua#L45>), [content/lua_modules/items.lua:19](<../../content/lua_modules/items.lua#L19>)) `rivervale-3c767b`
-- `[Items/Obtainability]` The Compass (12000), one of the 16 rewards on the wiki, is not in the random list. (degrades; [rivervale/Reebo_Leafsway.lua:41](<../../content/quests/rivervale/Reebo_Leafsway.lua#L41>), `items:12000`, `wiki:Nillipuss_the_Brownie`) `rivervale-ad5af0`
-- `[Faction]` The hand-in changes no faction. The wiki lists Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse. (degrades; [rivervale/Reebo_Leafsway.lua:42](<../../content/quests/rivervale/Reebo_Leafsway.lua#L42>), `wiki:Nillipuss_the_Brownie`) `rivervale-deb331`
+- `[Script]` ~~One to three stalks are taken for a line of text, with no reward and no credit for later. A stack given in one trade slot counts as one stalk, so four stalks handed in as a stack are lost too.~~ **fixed** (degrades; [rivervale/Reebo_Leafsway.lua:45](<../../content/quests/rivervale/Reebo_Leafsway.lua#L45>), [content/lua_modules/items.lua:19](<../../content/lua_modules/items.lua#L19>)) `rivervale-3c767b`
+- `[Items/Obtainability]` ~~The Compass (12000), one of the 16 rewards on the wiki, is not in the random list.~~ **fixed** (degrades; [rivervale/Reebo_Leafsway.lua:41](<../../content/quests/rivervale/Reebo_Leafsway.lua#L41>), `items:12000`, `wiki:Nillipuss_the_Brownie`) `rivervale-ad5af0`
+- `[Faction]` ~~The hand-in changes no faction. The wiki lists Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.~~ **fixed** (degrades; [rivervale/Reebo_Leafsway.lua:42](<../../content/quests/rivervale/Reebo_Leafsway.lua#L42>), `wiki:Nillipuss_the_Brownie`) `rivervale-deb331`
 - `[Wiki Discrepancy]` The right stalk drops on about 3% of kills (wiki: 40%), but he returns every 10 minutes instead of 2 hours. The other two items called Jumjum Stalk (13973, 13975) are refused, as on the wiki. (cosmetic; `lootdrop_entries:11848/13974`, `loottable_entries:2962/11848`, `wiki:Nillipuss`) `rivervale-903048`
 - `[Wiki Discrepancy]` Pays 6 gold 4 silver instead of the wiki's 15 silver. (cosmetic; [rivervale/Reebo_Leafsway.lua:44](<../../content/quests/rivervale/Reebo_Leafsway.lua#L44>), `wiki:Nillipuss_the_Brownie`) `rivervale-8ff886`
 
@@ -469,9 +469,9 @@ Four stolen stalks give a random reward, exp and coin, but no faction; fewer tha
 
 ### Reebo's Carrots
 
-**Reebo's Carrots** | **PARTIAL** | **HIGH** | Classic
+**Reebo's Carrots** | **COMPLETE** | **HIGH** | Classic
 
-Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way.
+(Repaired; at the audit PARTIAL:) Both ways through the quest work and pay a little coin, but Blinza moves four of five factions the wrong way.
 
 `wiki:Reebo's_Carrots`
 
@@ -485,8 +485,8 @@ Both ways through the quest work and pay a little coin, but Blinza moves four of
 
 **Missing / broken**
 
-- `[Faction]` For good carrots the wiki has Circle of Unseen Hands (223), Coalition of Tradefolk Underground (336) and Carson McCabe (329) better and Merchants of Rivervale (292) worse. Blinza does the reverse for all four. Only Deeppockets is right. (degrades; [rivervale/Blinza_Toepopal.lua:27-31](<../../content/quests/rivervale/Blinza_Toepopal.lua#L27>), [rivervale/Blinza_Toepopal.lua:37-41](<../../content/quests/rivervale/Blinza_Toepopal.lua#L37>), `wiki:Reebo's_Carrots`) `rivervale-e2bbde`
-- `[Faction]` The rotten crate has the same fault: the wiki has 223, 336 and 329 worse and 292 better; the script does the reverse. (degrades; [rivervale/Blinza_Toepopal.lua:47-51](<../../content/quests/rivervale/Blinza_Toepopal.lua#L47>), `wiki:Reebo's_Carrots`) `rivervale-be76f1`
+- `[Faction]` ~~For good carrots the wiki has Circle of Unseen Hands (223), Coalition of Tradefolk Underground (336) and Carson McCabe (329) better and Merchants of Rivervale (292) worse. Blinza does the reverse for all four. Only Deeppockets is right.~~ **fixed** (degrades; [rivervale/Blinza_Toepopal.lua:27-31](<../../content/quests/rivervale/Blinza_Toepopal.lua#L27>), [rivervale/Blinza_Toepopal.lua:37-41](<../../content/quests/rivervale/Blinza_Toepopal.lua#L37>), `wiki:Reebo's_Carrots`) `rivervale-e2bbde`
+- `[Faction]` ~~The rotten crate has the same fault: the wiki has 223, 336 and 329 worse and 292 better; the script does the reverse.~~ **fixed** (degrades; [rivervale/Blinza_Toepopal.lua:47-51](<../../content/quests/rivervale/Blinza_Toepopal.lua#L47>), `wiki:Reebo's_Carrots`) `rivervale-be76f1`
 - `[Wiki Discrepancy]` The rotten crate gives no experience at Blinza; the wiki shows some. (cosmetic; [rivervale/Blinza_Toepopal.lua:44-51](<../../content/quests/rivervale/Blinza_Toepopal.lua#L44>), `wiki:Reebo's_Carrots`) `rivervale-776fb5`
 
 **Steps to full completion**
@@ -526,9 +526,9 @@ Both ways through the quest work and pay a little coin, but Blinza moves four of
 
 ### Runnyeye Warbeads (Rivervale)
 
-**Runnyeye Warbeads (Rivervale)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:misty
+**Runnyeye Warbeads (Rivervale)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:misty
 
-Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked.
+(Repaired; at the audit PARTIAL:) Four warbeads give both rewards, coin, exp and faction, but the amiable minimum is not checked.
 
 `wiki:Runnyeye_Warbeads_(Rivervale)`
 
@@ -542,7 +542,7 @@ Four warbeads give both rewards, coin, exp and faction, but the amiable minimum 
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires better than indifferent; the script has no check. (degrades; [rivervale/Sheriff_Roglio.lua:40](<../../content/quests/rivervale/Sheriff_Roglio.lua#L40>), `wiki:Runnyeye_Warbeads_(Rivervale)`) `rivervale-5a47fd`
+- `[Faction]` ~~The wiki requires better than indifferent; the script has no check.~~ **fixed** (degrades; [rivervale/Sheriff_Roglio.lua:40](<../../content/quests/rivervale/Sheriff_Roglio.lua#L40>), `wiki:Runnyeye_Warbeads_(Rivervale)`) `rivervale-5a47fd`
 
 **Steps to full completion**
 
@@ -555,9 +555,9 @@ Four warbeads give both rewards, coin, exp and faction, but the amiable minimum 
 
 ### Shakey's Stuffing
 
-**Shakey's Stuffing** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2, CROSS_ZONE:feerrott
+**Shakey's Stuffing** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2, CROSS_ZONE:feerrott
 
-Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air.
+(Repaired; at the audit PARTIAL:) Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes no faction and gives no coin, and the hay on the ground hangs in the air.
 
 `wiki:Shakey's_Stuffing`
 
@@ -573,9 +573,9 @@ Can be done up to the Wee Harvester or the Belt of the River, but Shakey changes
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no money. The wiki says the player also gets some. (degrades; [rivervale/Shakey_Scarecrow.lua:12-15](<../../content/quests/rivervale/Shakey_Scarecrow.lua#L12>), `wiki:Shakey's_Stuffing`) `rivervale-a018c4`
-- `[Items/Obtainability]` The sacks on the ground all spawn at height 46 and fix_z = 1 skips the height correction. NPC spawn points in that area lie between -6 and 46, so most sacks hang in the air. The other source is a level 37 farmhand. (degrades; `ground_spawns:56`, [server/zone/object.cpp:133](<../../server/zone/object.cpp#L133>), `spawn2:8004`) `rivervale-3c651e`
-- `[Faction]` Shakey's hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse. (degrades; [rivervale/Shakey_Scarecrow.lua:12-15](<../../content/quests/rivervale/Shakey_Scarecrow.lua#L12>), `wiki:Shakey's_Stuffing`) `rivervale-39fb32`
+- `[Script]` ~~The hand-in gives no money. The wiki says the player also gets some.~~ **fixed** (degrades; [rivervale/Shakey_Scarecrow.lua:12-15](<../../content/quests/rivervale/Shakey_Scarecrow.lua#L12>), `wiki:Shakey's_Stuffing`) `rivervale-a018c4`
+- `[Items/Obtainability]` ~~The sacks on the ground all spawn at height 46 and fix_z = 1 skips the height correction. NPC spawn points in that area lie between -6 and 46, so most sacks hang in the air. The other source is a level 37 farmhand.~~ **fixed** (degrades; `ground_spawns:56`, [server/zone/object.cpp:133](<../../server/zone/object.cpp#L133>), `spawn2:8004`) `rivervale-3c651e`
+- `[Faction]` ~~Shakey's hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.~~ **fixed** (degrades; [rivervale/Shakey_Scarecrow.lua:12-15](<../../content/quests/rivervale/Shakey_Scarecrow.lua#L12>), `wiki:Shakey's_Stuffing`) `rivervale-39fb32`
 - `[Wiki Discrepancy]` The scarecrows in West Karana don't drop the hay, and Cleet Miller, who has no script, leaves none behind. (cosmetic; `npc_types:12108`, `wiki:Shakey's_Stuffing`) `rivervale-2f4931`
 - `[Wiki Discrepancy]` Shakey doesn't show his 'shakes his head around and beams a smile' line. (cosmetic; [rivervale/Shakey_Scarecrow.lua:12-15](<../../content/quests/rivervale/Shakey_Scarecrow.lua#L12>), `wiki:Shakey's_Stuffing`) `rivervale-7fdd46`
 
@@ -626,9 +626,9 @@ The classic part works up to the Torn Parchment, where the wiki says the quest w
 
 ### The Acolyte
 
-**The Acolyte** | **PARTIAL** | **HIGH** | Velious, CROSS_ZONE:erudsxing, CROSS_ZONE:feerrott, CROSS_ZONE:freportw
+**The Acolyte** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:erudsxing, CROSS_ZONE:feerrott, CROSS_ZONE:freportw
 
-The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives.
+(Repaired; at the audit PARTIAL:) The three fleshes drop in the right zones and give the anklet, but Gapeers' reply that says where to look needs a phrase he never gives.
 
 `wiki:The_Acolyte`
 
@@ -643,7 +643,7 @@ The three fleshes drop in the right zones and give the anklet, but Gapeers' repl
 
 **Missing / broken**
 
-- `[Script]` He offers [special samples], but only 'what three special samples' is answered. 'special samples' and the wiki's 'What special samples?' get nothing, so the player isn't told which creatures to hunt. (degrades; [rivervale/Gapeers_Johhanis.lua:14](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L14>), [rivervale/Gapeers_Johhanis.lua:15](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L15>), `wiki:The_Acolyte`) `rivervale-c87248`
+- `[Script]` ~~He offers [special samples], but only 'what three special samples' is answered. 'special samples' and the wiki's 'What special samples?' get nothing, so the player isn't told which creatures to hunt.~~ **fixed** (degrades; [rivervale/Gapeers_Johhanis.lua:14](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L14>), [rivervale/Gapeers_Johhanis.lua:15](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L15>), `wiki:The_Acolyte`) `rivervale-c87248`
 - `[Script]` The words [specimens] and [owe] also need the full phrases 'what specimens' and 'what do I owe'. (cosmetic; [rivervale/Gapeers_Johhanis.lua:11](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L11>), [rivervale/Gapeers_Johhanis.lua:13](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L13>)) `rivervale-31a6e9`
 - `[Wiki Discrepancy]` The script also gives 13 silver and 18 copper, which the wiki doesn't list. (cosmetic; [rivervale/Gapeers_Johhanis.lua:32](<../../content/quests/rivervale/Gapeers_Johhanis.lua#L32>), `wiki:The_Acolyte`) `rivervale-742494`
 
@@ -660,9 +660,9 @@ The three fleshes drop in the right zones and give the anklet, but Gapeers' repl
 
 ### The Bind
 
-**The Bind** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:northkarana
+**The Bind** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:northkarana
 
-The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client.
+(Repaired; at the audit PARTIAL:) The juice can be delivered for coin and an item, but there is no faction change, and one of the three items can't be seen by the Trilogy client.
 
 `wiki:The_Bind`
 
@@ -676,8 +676,8 @@ The juice can be delivered for coin and an item, but there is no faction change,
 
 **Missing / broken**
 
-- `[Items/Obtainability]` One of three rewards is Fishing Pole 84004. Its id is above 65535, so the Trilogy client never sees it. Fishing Pole 13100 is the normal one. (degrades; [northkarana/Xanuusus.lua:25](<../../content/quests/northkarana/Xanuusus.lua#L25>), `items:84004`, `items:13100`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `rivervale-809292`
-- `[Faction]` The hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse. (degrades; [northkarana/Xanuusus.lua:23-28](<../../content/quests/northkarana/Xanuusus.lua#L23>), `wiki:The_Bind`) `rivervale-468833`
+- `[Items/Obtainability]` ~~One of three rewards is Fishing Pole 84004. Its id is above 65535, so the Trilogy client never sees it. Fishing Pole 13100 is the normal one.~~ **fixed** (degrades; [northkarana/Xanuusus.lua:25](<../../content/quests/northkarana/Xanuusus.lua#L25>), `items:84004`, `items:13100`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `rivervale-809292`
+- `[Faction]` ~~The hand-in changes no faction. The wiki has Storm Reapers, Mayor Gubbin and Merchants of Rivervale better and Unkempt Druids worse.~~ **fixed** (degrades; [northkarana/Xanuusus.lua:23-28](<../../content/quests/northkarana/Xanuusus.lua#L23>), `wiki:The_Bind`) `rivervale-468833`
 
 **Steps to full completion**
 
@@ -699,9 +699,9 @@ The juice can be delivered for coin and an item, but there is no faction change,
 
 ### The Fishslayers
 
-**The Fishslayers** | **PARTIAL** | **HIGH** | Classic
+**The Fishslayers** | **COMPLETE** | **HIGH** | Classic
 
-The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless.
+(Repaired; at the audit PARTIAL:) The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy never reacts to the password, players in the best standing get no job, and half of the teeth are useless.
 
 `wiki:The_Fishslayers`
 
@@ -717,11 +717,11 @@ The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy 
 
 **Missing / broken**
 
-- `[Script]` Fiddy's whole explanation needs 'marshall lanena sent me' with a double l. Lanena only says 'Tell him I sent you', her name has one l, and the wiki's 'Wickystick sent me' gets no answer. (degrades; [rivervale/Fiddy_Bobick.lua:16](<../../content/quests/rivervale/Fiddy_Bobick.lua#L16>), [rivervale/Marshal_Lanena.lua:13](<../../content/quests/rivervale/Marshal_Lanena.lua#L13>), `wiki:The_Fishslayers`) `rivervale-67d6e0`
-- `[Script]` 'new deputy' is only answered at kindly, amiable or indifferent. Allies and warmly regarded players get silence and never see [small problem]. (degrades; [rivervale/Marshal_Lanena.lua:6](<../../content/quests/rivervale/Marshal_Lanena.lua#L6>), [rivervale/Marshal_Lanena.lua:8](<../../content/quests/rivervale/Marshal_Lanena.lua#L8>)) `rivervale-d07a16`
+- `[Script]` ~~Fiddy's whole explanation needs 'marshall lanena sent me' with a double l. Lanena only says 'Tell him I sent you', her name has one l, and the wiki's 'Wickystick sent me' gets no answer.~~ **fixed** (degrades; [rivervale/Fiddy_Bobick.lua:16](<../../content/quests/rivervale/Fiddy_Bobick.lua#L16>), [rivervale/Marshal_Lanena.lua:13](<../../content/quests/rivervale/Marshal_Lanena.lua#L13>), `wiki:The_Fishslayers`) `rivervale-67d6e0`
+- `[Script]` ~~'new deputy' is only answered at kindly, amiable or indifferent. Allies and warmly regarded players get silence and never see [small problem].~~ **fixed** (degrades; [rivervale/Marshal_Lanena.lua:6](<../../content/quests/rivervale/Marshal_Lanena.lua#L6>), [rivervale/Marshal_Lanena.lua:8](<../../content/quests/rivervale/Marshal_Lanena.lua#L8>)) `rivervale-d07a16`
 - `[Script]` Fiddy's line 'When will Wickystick send help?!' is never said: the handler tests 'wp', which is undefined, in place of e.wp. (cosmetic; [rivervale/Fiddy_Bobick.lua:8](<../../content/quests/rivervale/Fiddy_Bobick.lua#L8>)) `rivervale-7366c5`
 - `[Script]` Extra teeth handed to Fiddy together with a good one are lost: he returns items only when nothing matched. (cosmetic; [rivervale/Fiddy_Bobick.lua:33](<../../content/quests/rivervale/Fiddy_Bobick.lua#L33>)) `rivervale-290a69`
-- `[Items/Obtainability]` Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back. (degrades; `lootdrop_entries:20876/13929`, `lootdrop_entries:20876/13870`, `items:13929`, `wiki:Piranha_Tooth`, `tradeskill_recipe:9803`) `rivervale-a51de1`
+- `[Items/Obtainability]` ~~Half of the piranha teeth that drop are a second Piranha Tooth (13929, NO DROP like the tooth on the wiki). No NPC and no recipe takes it: only 13870 counts, so a player gets an identical-looking tooth handed back.~~ **fixed** (degrades; `lootdrop_entries:20876/13929`, `lootdrop_entries:20876/13870`, `items:13929`, `wiki:Piranha_Tooth`, `tradeskill_recipe:9803`) `rivervale-a51de1`
 
 **Steps to full completion**
 
@@ -752,9 +752,9 @@ The teeth can be turned in to both NPCs and the rapier can be earned, but Fiddy 
 
 ### The Torn Pouch
 
-**The Torn Pouch** | **PARTIAL** | **HIGH** | Classic
+**The Torn Pouch** | **COMPLETE** | **HIGH** | Classic
 
-Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Toelia refuses to give the job to indifferent players, whom the wiki allows.
 
 `wiki:The_Torn_Pouch`
 
@@ -768,7 +768,7 @@ Both hand-ins work, but Toelia refuses to give the job to indifferent players, w
 
 **Missing / broken**
 
-- `[Faction]` The job needs amiable or better (100): at indifferent she refuses, and below that she doesn't answer. The wiki says indifferent is enough. A halfling who isn't a rogue starts at no more than 75 with Deeppockets. Hand-ins have no check, so the quest can still be done without her text. (degrades; [rivervale/Toelia_Snuckery.lua:6](<../../content/quests/rivervale/Toelia_Snuckery.lua#L6>), [rivervale/Toelia_Snuckery.lua:8](<../../content/quests/rivervale/Toelia_Snuckery.lua#L8>), `faction_list:241`, `wiki:The_Torn_Pouch`) `rivervale-0ce567`
+- `[Faction]` ~~The job needs amiable or better (100): at indifferent she refuses, and below that she doesn't answer. The wiki says indifferent is enough. A halfling who isn't a rogue starts at no more than 75 with Deeppockets. Hand-ins have no check, so the quest can still be done without her text.~~ **fixed** (degrades; [rivervale/Toelia_Snuckery.lua:6](<../../content/quests/rivervale/Toelia_Snuckery.lua#L6>), [rivervale/Toelia_Snuckery.lua:8](<../../content/quests/rivervale/Toelia_Snuckery.lua#L8>), `faction_list:241`, `wiki:The_Torn_Pouch`) `rivervale-0ce567`
 - `[Wiki Discrepancy]` The ruby pays no coin (wiki: about 4 copper), the pouch pays 2 copper. The pouch lies at another spot of the lake than on the wiki. (cosmetic; [rivervale/Toelia_Snuckery.lua:37](<../../content/quests/rivervale/Toelia_Snuckery.lua#L37>), [rivervale/Toelia_Snuckery.lua:27](<../../content/quests/rivervale/Toelia_Snuckery.lua#L27>), `ground_spawns:80`, `wiki:The_Torn_Pouch`) `rivervale-9a8e48`
 
 **Steps to full completion**
@@ -784,9 +784,9 @@ Both hand-ins work, but Toelia refuses to give the job to indifferent players, w
 
 ### Wall Squad Ring
 
-**Wall Squad Ring** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:misty
+**Wall Squad Ring** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:misty
 
-Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring.
+(Repaired; at the audit PARTIAL:) Allies of the Guardians get the ring for the right question, but the hint for it never appears in game and Hendi doesn't recharge the ring.
 
 `wiki:Wall_Squad_Ring`
 
@@ -800,9 +800,9 @@ Allies of the Guardians get the ring for the right question, but the hint for it
 
 **Missing / broken**
 
-- `[Script]` Hendi has no branch for the ring, so once its single charge is used it never works again. Ghobber promises healing 'at any time'. (degrades; [rivervale/Hendi_Mrubble.lua:22](<../../content/quests/rivervale/Hendi_Mrubble.lua#L22>), [rivervale/Hendi_Mrubble.lua:26](<../../content/quests/rivervale/Hendi_Mrubble.lua#L26>), [rivervale/Marshal_Ghobber.lua:13](<../../content/quests/rivervale/Marshal_Ghobber.lua#L13>), `wiki:Squad_Ring`) `rivervale-dd9c38`
+- `[Script]` ~~Hendi has no branch for the ring, so once its single charge is used it never works again. Ghobber promises healing 'at any time'.~~ **fixed** (degrades; [rivervale/Hendi_Mrubble.lua:22](<../../content/quests/rivervale/Hendi_Mrubble.lua#L22>), [rivervale/Hendi_Mrubble.lua:26](<../../content/quests/rivervale/Hendi_Mrubble.lua#L26>), [rivervale/Marshal_Ghobber.lua:13](<../../content/quests/rivervale/Marshal_Ghobber.lua#L13>), `wiki:Squad_Ring`) `rivervale-dd9c38`
 - `[Script]` ~~The question 'Am I one with the Wall?' is only told by Deputy Budo after a belt hand-in, and his script stops at string.Format, which doesn't exist, before he says it. See wiki:Orc_Belts.~~ **fixed** (degrades; [misty/Deputy_Budo.lua:33](<../../content/quests/misty/Deputy_Budo.lua#L33>)) `rivervale-b5d2fa`
-- `[Script]` 'new to the squad' gets no answer from allies and warmly regarded players, so they are never sent to Budo. (degrades; [rivervale/Marshal_Ghobber.lua:8](<../../content/quests/rivervale/Marshal_Ghobber.lua#L8>)) `rivervale-2d3258`
+- `[Script]` ~~'new to the squad' gets no answer from allies and warmly regarded players, so they are never sent to Budo.~~ **fixed** (degrades; [rivervale/Marshal_Ghobber.lua:8](<../../content/quests/rivervale/Marshal_Ghobber.lua#L8>)) `rivervale-2d3258`
 - `[Wiki Discrepancy]` The ring needs ally here. The wiki says warmly or better, but also that dropping to warmly ends the dialogue. (cosmetic; [rivervale/Marshal_Ghobber.lua:12](<../../content/quests/rivervale/Marshal_Ghobber.lua#L12>), `wiki:Wall_Squad_Ring`) `rivervale-50a17d`
 
 **Steps to full completion**
@@ -1240,9 +1240,9 @@ The guild summons of the Guardians of the Vale: the new warrior's note gives the
 
 ### Silna Songsmith (rivervale)
 
-**Silna Songsmith (rivervale)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:gfaydark
+**Silna Songsmith (rivervale)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn, CROSS_ZONE:gfaydark
 
-The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says.
+(Repaired; at the audit PARTIAL:) The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the pouch, but Ton Twostring hands it back unless Idia's pouch from Kelethin comes with it, which nobody says.
 
 `repo:rivervale/Silna_Songsmith`
 
@@ -1256,7 +1256,7 @@ The Rivervale to Freeport route of the wiki quest Going Postal. Silna gives the 
 
 **Missing / broken**
 
-- `[Script]` Ton tests for pouches 18164 and 18166 in one hand-in, so Silna's pouch alone is returned without pay. A player who also fetches 18166 from Idia and hands in both is paid once, but nothing says so. (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `rivervale-c46e9d`
+- `[Script]` ~~Ton tests for pouches 18164 and 18166 in one hand-in, so Silna's pouch alone is returned without pay. A player who also fetches 18166 from Idia and hands in both is paid once, but nothing says so.~~ **fixed** (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [rivervale/Silna_Songsmith.lua:18](<../../content/quests/rivervale/Silna_Songsmith.lua#L18>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `rivervale-c46e9d`
 - `[Wiki Discrepancy]` On the wiki this letter goes to Felisity Starbright, who stands in the same guild hall. (cosmetic; `wiki:Going_Postal`, [freportn/Felisity_Starbright.lua:20](<../../content/quests/freportn/Felisity_Starbright.lua#L20>)) `rivervale-1a8095`
 
 **Steps to full completion**
