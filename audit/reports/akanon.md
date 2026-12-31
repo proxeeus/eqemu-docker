@@ -1906,8 +1906,8 @@ Later era: Collective Initiate newbie armor and the stolen tome pages. Both work
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
-| Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
+| Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Gnome Take | [kaladimb](kaladimb.md) | BROKEN |

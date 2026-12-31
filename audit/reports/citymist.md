@@ -29,7 +29,7 @@ No quest starts in this zone.
 | Brain Bite (Good) | [firiona](firiona.md) | PARTIAL |
 | Cannibalize II (Evil) | [timorous](timorous.md) | COMPLETE |
 | Cannibalize II (Good) | [firiona](firiona.md) | PARTIAL |
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Guard of Ik Quest | [firiona](firiona.md) | MISSING |
 | Rare Coins | [firiona](firiona.md) | PARTIAL |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |

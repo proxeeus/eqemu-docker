@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 41 | 23 | 2 | 7 | 2 | 0 | 7 |
+| 41 | 34 | 0 | 0 | 0 | 0 | 7 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Catfish Tail | COMPLETE | HIGH | Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ring. |
 | Cleanse the Ocean | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The coin can be found and handed in for faction and experience, but Laoni gives no armor and no coin. |
 | Collier's Weapon Treatment | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The treatment can be earned and makes a long sword or a scimitar, but four of the six weapons, the faction check and all faction changes are missing. |
-| Enchanter Epic Quest | BROKEN | HIGH | Everything works except the last master: Polzin Mrid takes the sack, then his script stops on a stray comment, so the 4th Piece of Staff and the Staff of the Serpent can't be obtained. |
+| Enchanter Epic Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Everything works except the last master: Polzin Mrid takes the sack, then his script stops on a stray comment, so the 4th Piece of Staff and the Staff of the Serpent can't be obtained. |
 | Erud's Tonic Quest | COMPLETE | HIGH | Geoard and Phloatin give the hints, and Sinnkin trades the tonic for Innoruuk's Kiss of Death. |
 | Erudin Cures | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The three paid spells work, but Cipse keeps any item he is given and any extra coin. |
 | Fisherman Convert | COMPLETE | HIGH | Bait Masterson takes the guild tunic and gives the Snapped Pole, and Dleria rewards it. |
@@ -25,32 +25,32 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Deepwater Paladin | COMPLETE | HIGH | A new paladin of Prexus gets the note and trades it for the guild tunic. |
 | Guild Summons - Temple of Divine Light Cleric | COMPLETE | HIGH | A new cleric of Quellious gets the note and trades it for the guild tunic. |
 | Guild Summons - Temple of Divine Light Paladin | COMPLETE | HIGH | A new paladin of Quellious gets the note and trades it for the guild tunic. |
-| High Guard Battlestaff | MISSING | MED | Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken. |
+| High Guard Battlestaff | COMPLETE | MED | (Repaired; at the audit MISSING:) Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken. |
 | Kobold Molars (Good) | COMPLETE | HIGH | Each molar gives coin, faction, experience and a one in four chance of ringmail. |
 | Kobold Shaman Artifacts | COMPLETE | HIGH | Tiam sends the player to Breya, who takes the pouch and the bowl and gives the leggings. |
 | Kobold Shaman Paws | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three paws give a spell and faction, but the line that explains the task can't be reached with the offered keyword, and the faction requirement is missing. |
 | Library Book | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The book can be completed and handed in, but the faction changes are reversed, one of four rewards is invisible to the client, and the faction gate is one step too low. |
 | Monk Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Celestial Fists can be earned from start to finish, but four NPCs keep wrong items, four don't respawn after their hand-in, and three of the Fists can be skipped by one spoken line. |
 | Odus Pearls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pearl collection works, but players of amiable faction are refused the text that leads to it. |
-| Peacekeeper Staff Quest | BROKEN | HIGH | Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
+| Peacekeeper Staff Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in. |
 | Poacher's Head Quest (Erudin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The heads can be found and handed in, but the faction requirement is missing and the reward is always a Copper Band. |
 | Poacher Leader | COMPLETE | HIGH | Talym Shoontar's head can be found in several zones and Jras rewards it. |
-| Quellious Symbol Quests | BROKEN | HIGH | None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work. |
+| Quellious Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work. |
 | Skeleton Killing | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The box, the combine and the hand-in all work, but the faction requirement is missing. |
-| The Bread Shipment (Erudin) | MISSING | HIGH | Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist. |
-| The Bridge | BROKEN | HIGH | Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game. |
-| The Geologist's Purloined Tools | BROKEN | HIGH | Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned. |
-| The Lorekeeper's Scrolls | BROKEN | HIGH | Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants. |
+| The Bread Shipment (Erudin) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist. |
+| The Bridge | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game. |
+| The Geologist's Purloined Tools | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned. |
+| The Lorekeeper's Scrolls | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants. |
 | Vasty Deep Water | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All hand-ins work and the quest can be finished, but Nolusia in Erudin Palace, where Tol sends the player, has no script and keeps the label. |
-| Zombie Flesh Quest | PARTIAL | HIGH | The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing. |
+| Zombie Flesh Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing. |
 | Jordin Sretin (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: a step of The Light's Glory, a Legacy of Ykesha quest. He sends the player to Nifta, who has no script. Remove it. |
 | Senina Jolik (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: start and end of The Light's Glory, a Legacy of Ykesha quest. It can't be finished, because the Crate of Supplies drops only in the Gulf of Gunthak. Remove it. |
 | Alimaja Shanthun (erudnext) | REPO_ONLY_EXTRA | MED | Later era: Divine Protector newbie armor for Erudite clerics, plus a staff. All of it works. Remove it if later newbie armor isn't wanted. |
 | Brianna Falsruinay (erudnext) | REPO_ONLY_EXTRA | HIGH | The search for Elisi Nasin is a Legacy of Ykesha quest. It can't be finished here and should be removed. |
 | Cipse Tospyr (erudnext) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) These hand-ins are the three donations of the wiki quest Erudin Cures. They work, but items and extra coin are kept. |
-| Kordian Keshalian (erudnext) | PARTIAL | MED | Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give. |
+| Kordian Keshalian (erudnext) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give. |
 | Stofo Olan (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: Ofala's ring and note for the spell Scryer's Trespass. It can't be done, since neither item has a source. Remove the hand-in and keep the epic part. |
-| Ticar Lorestring (erudnext) | BROKEN | HIGH | This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward. |
+| Ticar Lorestring (erudnext) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward. |
 | Tomekeeper Danl (erudnext) | REPO_ONLY_EXTRA | HIGH | Later era: the missing pages that lead to Vortix and Kaiaren's diary, part of the monk epic 2.0. It can't be done, since the pages have no source. Remove that part. |
 | Valani Gadriek (erudnext) | REPO_ONLY_EXTRA | HIGH | Valani gives Erudites the pattern for the Legacy of Ykesha cultural robes. The pattern is given, but the robes can't be made here. |
 
@@ -273,9 +273,9 @@ Works from start to finish: a Fishy Cat Tail from Kerra Ridge gives the Brass Ri
 
 ### Enchanter Epic Quest
 
-**Enchanter Epic Quest** | **BROKEN** | **HIGH** | Kunark, EPIC, CROSS_ZONE:akanon, CROSS_ZONE:burningwood, CROSS_ZONE:citymist, CROSS_ZONE:felwitheb, CROSS_ZONE:firiona, CROSS_ZONE:gukbottom, CROSS_ZONE:hole, CROSS_ZONE:kaesora, CROSS_ZONE:oggok, CROSS_ZONE:overthere, CROSS_ZONE:qcat, CROSS_ZONE:qey2hh1, CROSS_ZONE:skyfire, CROSS_ZONE:cabeast, CROSS_ZONE:neriakc, CROSS_ZONE:chardok, CROSS_ZONE:oasis, CROSS_ZONE:dalnir, CROSS_ZONE:airplane, CROSS_ZONE:fearplane, CROSS_ZONE:hateplane, CROSS_ZONE:fieldofbone
+**Enchanter Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:akanon, CROSS_ZONE:burningwood, CROSS_ZONE:citymist, CROSS_ZONE:felwitheb, CROSS_ZONE:firiona, CROSS_ZONE:gukbottom, CROSS_ZONE:hole, CROSS_ZONE:kaesora, CROSS_ZONE:oggok, CROSS_ZONE:overthere, CROSS_ZONE:qcat, CROSS_ZONE:qey2hh1, CROSS_ZONE:skyfire, CROSS_ZONE:cabeast, CROSS_ZONE:neriakc, CROSS_ZONE:chardok, CROSS_ZONE:oasis, CROSS_ZONE:dalnir, CROSS_ZONE:airplane, CROSS_ZONE:fearplane, CROSS_ZONE:hateplane, CROSS_ZONE:fieldofbone
 
-Everything works except the last master: Polzin Mrid takes the sack, then his script stops on a stray comment, so the 4th Piece of Staff and the Staff of the Serpent can't be obtained.
+(Repaired; at the audit BROKEN:) Everything works except the last master: Polzin Mrid takes the sack, then his script stops on a stray comment, so the 4th Piece of Staff and the Staff of the Serpent can't be obtained.
 
 `wiki:Enchanter_Epic_Quest`
 
@@ -292,8 +292,8 @@ Everything works except the last master: Polzin Mrid takes the sack, then his sc
 
 **Missing / broken**
 
-- `[Script]` Line 35 has 'True Spirit' without a # after the faction call. Perl reads it, with the next line, as a method call that doesn't exist. The handler stops before the exp and the item, so the Sack for Polzin is lost and the 4th Piece of Staff (10613) is never given. Nothing else gives it. (blocks; [hole/Polzin_Mrid.pl:35](<../../content/quests/hole/Polzin_Mrid.pl#L35>), [hole/Polzin_Mrid.pl:38](<../../content/quests/hole/Polzin_Mrid.pl#L38>), `items:10613`) `erudnext-187887`
-- `[Script]` The spectral librarian leaves with quest::depop(), which disables its spawn timer. The spot stays empty until Kaesora has shut down, so another enchanter can't get the Enchanted Diamond. (degrades; [kaesora/spectral_librarian.pl:22](<../../content/quests/kaesora/spectral_librarian.pl#L22>), `spawn2:21004`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `erudnext-f41434`
+- `[Script]` ~~Line 35 has 'True Spirit' without a # after the faction call. Perl reads it, with the next line, as a method call that doesn't exist. The handler stops before the exp and the item, so the Sack for Polzin is lost and the 4th Piece of Staff (10613) is never given. Nothing else gives it.~~ **fixed** (blocks; [hole/Polzin_Mrid.pl:35](<../../content/quests/hole/Polzin_Mrid.pl#L35>), [hole/Polzin_Mrid.pl:38](<../../content/quests/hole/Polzin_Mrid.pl#L38>), `items:10613`) `erudnext-187887`
+- `[Script]` ~~The spectral librarian leaves with quest::depop(), which disables its spawn timer. The spot stays empty until Kaesora has shut down, so another enchanter can't get the Enchanted Diamond.~~ **fixed** (degrades; [kaesora/spectral_librarian.pl:22](<../../content/quests/kaesora/spectral_librarian.pl#L22>), `spawn2:21004`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `erudnext-f41434`
 - `[Script]` Some hints can't be reached with the NPC's own words: Modani names 'Innoruuk's Word' but only 'innoruuks word' is matched, and Clockwork VIIX names 'the book Charm and Sacrifice' but waits for 'book of charm and sacrifice'. (cosmetic; [overthere/Modani_Qu-Loni.pl:21](<../../content/quests/overthere/Modani_Qu-Loni.pl#L21>), [akanon/Clockwork_VIIX.lua:15](<../../content/quests/akanon/Clockwork_VIIX.lua#L15>)) `erudnext-ab728a`
 - `[Script]` Chrislin's parting line 'I must go now' is spoken by the player, not by her. (cosmetic; [qey2hh1/Chrislin_Baker.lua:22](<../../content/quests/qey2hh1/Chrislin_Baker.lua#L22>)) `erudnext-15ef48`
 - `[Script]` Stofo's hand-in for Spell: Scryer's Trespass is later-era: its spell 3697 is beyond the client's last spell (2010), and neither the ring nor the note has a source. (cosmetic; [erudnext/Stofo_Olan.lua:31](<../../content/quests/erudnext/Stofo_Olan.lua#L31>), `items:59016`, `items:54008`, `items:54007`) `erudnext-580886`
@@ -469,9 +469,9 @@ A new paladin of Quellious gets the note and trades it for the guild tunic.
 
 ### High Guard Battlestaff
 
-**High Guard Battlestaff** | **MISSING** | **MED** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:highkeep, CROSS_ZONE:kithicor
+**High Guard Battlestaff** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:highkeep, CROSS_ZONE:kithicor
 
-Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken.
+(Repaired; at the audit MISSING:) Only some dialogue and the drops exist: no NPC takes the strongbox key, the segments have no use, and nothing gives the staff. The wiki itself calls the quest unsolved or broken.
 
 `wiki:High_Guard_Battlestaff`
 
@@ -486,10 +486,10 @@ Only some dialogue and the drops exist: no NPC takes the strongbox key, the segm
 
 **Missing / broken**
 
-- `[Script]` The key H.K. 401 can't be handed in: Jaylin has no trade event and sends players to Kiolna, whose script doesn't know the key. (blocks; [highkeep/Bank_Clerk_Jaylin.lua:3](<../../content/quests/highkeep/Bank_Clerk_Jaylin.lua#L3>), [highkeep/Assistant_Kiolna.lua:10](<../../content/quests/highkeep/Assistant_Kiolna.lua#L10>), [highkeep/Assistant_Kiolna.lua:13](<../../content/quests/highkeep/Assistant_Kiolna.lua#L13>), `items:13823`) `erudnext-753457`
-- `[Script]` Lumi's faction test is upside down. At amiable or better, 'track down the staff' gets the refusal meant for indifferent players. Below that she says nothing at all, not even to [important missions] or [here to pay homage]. (degrades; [erudnext/Lumi_Stergnon.lua:14](<../../content/quests/erudnext/Lumi_Stergnon.lua#L14>), [erudnext/Lumi_Stergnon.lua:20](<../../content/quests/erudnext/Lumi_Stergnon.lua#L20>), `wiki:High_Guard_Battlestaff`) `erudnext-6e0f88`
-- `[Script]` Lady McCabe doesn't talk: a missing bracket on line 3 disables the file. (degrades; [highkeep/Lady_McCabe.lua:3](<../../content/quests/highkeep/Lady_McCabe.lua#L3>)) `erudnext-641b0e`
-- `[Items/Obtainability]` Battle Staff 13815 can't be earned: nothing takes or combines the two segments. (blocks; `items:13815`, `items:13827`, `items:13828`) `erudnext-60fb1a`
+- `[Script]` ~~The key H.K. 401 can't be handed in: Jaylin has no trade event and sends players to Kiolna, whose script doesn't know the key.~~ **fixed** (blocks; [highkeep/Bank_Clerk_Jaylin.lua:3](<../../content/quests/highkeep/Bank_Clerk_Jaylin.lua#L3>), [highkeep/Assistant_Kiolna.lua:10](<../../content/quests/highkeep/Assistant_Kiolna.lua#L10>), [highkeep/Assistant_Kiolna.lua:13](<../../content/quests/highkeep/Assistant_Kiolna.lua#L13>), `items:13823`) `erudnext-753457`
+- `[Script]` ~~Lumi's faction test is upside down. At amiable or better, 'track down the staff' gets the refusal meant for indifferent players. Below that she says nothing at all, not even to [important missions] or [here to pay homage].~~ **fixed** (degrades; [erudnext/Lumi_Stergnon.lua:14](<../../content/quests/erudnext/Lumi_Stergnon.lua#L14>), [erudnext/Lumi_Stergnon.lua:20](<../../content/quests/erudnext/Lumi_Stergnon.lua#L20>), `wiki:High_Guard_Battlestaff`) `erudnext-6e0f88`
+- `[Script]` ~~Lady McCabe doesn't talk: a missing bracket on line 3 disables the file.~~ **fixed** (degrades; [highkeep/Lady_McCabe.lua:3](<../../content/quests/highkeep/Lady_McCabe.lua#L3>)) `erudnext-641b0e`
+- `[Items/Obtainability]` ~~Battle Staff 13815 can't be earned: nothing takes or combines the two segments.~~ **fixed** (blocks; `items:13815`, `items:13827`, `items:13828`) `erudnext-60fb1a`
 - `[Wiki Discrepancy]` On the wiki Tallus has the key and segment A, and the strongbox gives a second segment. Here Tallus drops both segments. (cosmetic; `lootdrop_entries:22732/13827`, `lootdrop_entries:22732/13828`, `wiki:High_Guard_Battlestaff`) `erudnext-d3e5a9`
 
 **Steps to full completion**
@@ -799,9 +799,9 @@ Tiam sends the player to Breya, who takes the pouch and the bowl and gives the l
 
 ### Peacekeeper Staff Quest
 
-**Peacekeeper Staff Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:qeynos2
+**Peacekeeper Staff Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox, CROSS_ZONE:qeynos2
 
-Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in.
+(Repaired; at the audit BROKEN:) Every step works up to the last combine: the Peacekeeper Staff has no recipe, so it can't be made or handed in.
 
 `wiki:Peacekeeper_Staff_Quest`
 
@@ -817,11 +817,11 @@ Every step works up to the last combine: the Peacekeeper Staff has no recipe, so
 
 **Missing / broken**
 
-- `[Script]` Emil keeps every wrong item, and all the shards if more than one is given: EVENT_ITEM never returns items. (degrades; [tox/Emil_Parsini.pl:9](<../../content/quests/tox/Emil_Parsini.pl#L9>), [tox/Emil_Parsini.pl:27](<../../content/quests/tox/Emil_Parsini.pl#L27>), [tox/Emil_Parsini.pl:43](<../../content/quests/tox/Emil_Parsini.pl#L43>)) `erudnext-cff912`
+- `[Script]` ~~Emil keeps every wrong item, and all the shards if more than one is given: EVENT_ITEM never returns items.~~ **fixed** (degrades; [tox/Emil_Parsini.pl:9](<../../content/quests/tox/Emil_Parsini.pl#L9>), [tox/Emil_Parsini.pl:27](<../../content/quests/tox/Emil_Parsini.pl#L27>), [tox/Emil_Parsini.pl:43](<../../content/quests/tox/Emil_Parsini.pl#L43>)) `erudnext-cff912`
 - `[Script]` ~~Lumi's greeting prints '$name' literally: that is Perl syntax in a Lua file.~~ **fixed** (cosmetic; [erudnext/Lumi_Stergnon.lua:5](<../../content/quests/erudnext/Lumi_Stergnon.lua#L5>)) `erudnext-8c2966`
-- `[Items/Obtainability]` Peacekeeper Staff 13816 can't be made: there is no recipe for Treant Resin and a Pearl of Odus in container 17917, and it has no other source. (blocks; `items:13816`, `items:17917`, `items:13822`, `wiki:Peacekeeper_Staff_Quest`) `erudnext-2510c6`
-- `[Faction]` Rodgar raises Circle of Unseen Hands (223) by 10. The wiki and the script's own comment say it should drop. (degrades; [qeynos2/Rodgar_the_Tall.lua:19](<../../content/quests/qeynos2/Rodgar_the_Tall.lua#L19>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-64a308`
-- `[Faction]` The wiki requires amiable for the staff errand; Lumi gives the letter to anyone. (degrades; [erudnext/Lumi_Stergnon.lua:8](<../../content/quests/erudnext/Lumi_Stergnon.lua#L8>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-09b071`
+- `[Items/Obtainability]` ~~Peacekeeper Staff 13816 can't be made: there is no recipe for Treant Resin and a Pearl of Odus in container 17917, and it has no other source.~~ **fixed** (blocks; `items:13816`, `items:17917`, `items:13822`, `wiki:Peacekeeper_Staff_Quest`) `erudnext-2510c6`
+- `[Faction]` ~~Rodgar raises Circle of Unseen Hands (223) by 10. The wiki and the script's own comment say it should drop.~~ **fixed** (degrades; [qeynos2/Rodgar_the_Tall.lua:19](<../../content/quests/qeynos2/Rodgar_the_Tall.lua#L19>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-64a308`
+- `[Faction]` ~~The wiki requires amiable for the staff errand; Lumi gives the letter to anyone.~~ **fixed** (degrades; [erudnext/Lumi_Stergnon.lua:8](<../../content/quests/erudnext/Lumi_Stergnon.lua#L8>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-09b071`
 - `[Wiki Discrepancy]` For the staff Lumi gives a bag, gem, raw-hide piece or weapon. The wiki has Patchwork Armor in one place and a rusty weapon in another. (cosmetic; [erudnext/Lumi_Stergnon.lua:44](<../../content/quests/erudnext/Lumi_Stergnon.lua#L44>), `wiki:Peacekeeper_Staff_Quest`) `erudnext-f37f39`
 
 **Steps to full completion**
@@ -918,9 +918,9 @@ Talym Shoontar's head can be found in several zones and Jras rewards it.
 
 ### Quellious Symbol Quests
 
-**Quellious Symbol Quests** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:warrens, CROSS_ZONE:freportw, CROSS_ZONE:akanon, CROSS_ZONE:steamfont
+**Quellious Symbol Quests** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:warrens, CROSS_ZONE:freportw, CROSS_ZONE:akanon, CROSS_ZONE:steamfont
 
-None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work.
+(Repaired; at the audit BROKEN:) None of the three symbols can be obtained: the Small Embroidered Sack has no recipes, so neither bag of necklaces can be made. The other hand-ins of the Regent part work.
 
 `wiki:Quellious_Symbol_Quests`
 
@@ -936,10 +936,10 @@ None of the three symbols can be obtained: the Small Embroidered Sack has no rec
 
 **Missing / broken**
 
-- `[Script]` Her own hints don't work. '[more powerful kobold shamen]' gets no answer, because the script waits for 'powerful shamen'. '[greater kobold shaman]' gives the first speech about the kobold race, because 'kobold shaman' is tested first. Only wordings from the wiki give the sack. (degrades; [erudnext/Leraena_Shelyrak.lua:16](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L16>), [erudnext/Leraena_Shelyrak.lua:23](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L23>), [erudnext/Leraena_Shelyrak.lua:26](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L26>), [erudnext/Leraena_Shelyrak.lua:53](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L53>), [erudnext/Leraena_Shelyrak.lua:61](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L61>)) `erudnext-1ced01`
-- `[Items/Obtainability]` No recipe uses the Small Embroidered Sack 17090, so Embroidered Bag of Bone Necklaces 14582 and Bag of Bronze Symbols 14583 can't be made. The Initiate symbol, then the Disciple and Regent symbols that need it, are out of reach. (blocks; `items:17090`, `items:14582`, `items:14583`, [erudnext/Leraena_Shelyrak.lua:60](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L60>), [erudnext/Leraena_Shelyrak.lua:64](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L64>)) `erudnext-83fb63`
-- `[Faction]` The Initiate hand-in gives no faction and no experience. The wiki has Peace Keepers and High Council of Erudin better, Heretics worse, and experience. (degrades; [erudnext/Leraena_Shelyrak.lua:60-63](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L60>), `wiki:Quellious_Symbol_Quests`) `erudnext-b878e4`
-- `[Faction]` Drigaz doesn't raise Deepmuses (240). The wiki has +5. (degrades; [akanon/Drigaz_Grumblegrowl.lua:16](<../../content/quests/akanon/Drigaz_Grumblegrowl.lua#L16>), `faction_list:240`, `wiki:Quellious_Symbol_Quests`) `erudnext-570590`
+- `[Script]` ~~Her own hints don't work. '[more powerful kobold shamen]' gets no answer, because the script waits for 'powerful shamen'. '[greater kobold shaman]' gives the first speech about the kobold race, because 'kobold shaman' is tested first. Only wordings from the wiki give the sack.~~ **fixed** (degrades; [erudnext/Leraena_Shelyrak.lua:16](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L16>), [erudnext/Leraena_Shelyrak.lua:23](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L23>), [erudnext/Leraena_Shelyrak.lua:26](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L26>), [erudnext/Leraena_Shelyrak.lua:53](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L53>), [erudnext/Leraena_Shelyrak.lua:61](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L61>)) `erudnext-1ced01`
+- `[Items/Obtainability]` ~~No recipe uses the Small Embroidered Sack 17090, so Embroidered Bag of Bone Necklaces 14582 and Bag of Bronze Symbols 14583 can't be made. The Initiate symbol, then the Disciple and Regent symbols that need it, are out of reach.~~ **fixed** (blocks; `items:17090`, `items:14582`, `items:14583`, [erudnext/Leraena_Shelyrak.lua:60](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L60>), [erudnext/Leraena_Shelyrak.lua:64](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L64>)) `erudnext-83fb63`
+- `[Faction]` ~~The Initiate hand-in gives no faction and no experience. The wiki has Peace Keepers and High Council of Erudin better, Heretics worse, and experience.~~ **fixed** (degrades; [erudnext/Leraena_Shelyrak.lua:60-63](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L60>), `wiki:Quellious_Symbol_Quests`) `erudnext-b878e4`
+- `[Faction]` ~~Drigaz doesn't raise Deepmuses (240). The wiki has +5.~~ **fixed** (degrades; [akanon/Drigaz_Grumblegrowl.lua:16](<../../content/quests/akanon/Drigaz_Grumblegrowl.lua#L16>), `faction_list:240`, `wiki:Quellious_Symbol_Quests`) `erudnext-570590`
 - `[Wiki Discrepancy]` The wiki wants level 20 for the Disciple hand-in; the script checks no level. Bronze necklaces drop at 1.76%, only in the Warrens; the wiki also lists Stonebrunt. Faction amounts differ from the wiki. (cosmetic; [erudnext/Leraena_Shelyrak.lua:64](<../../content/quests/erudnext/Leraena_Shelyrak.lua#L64>), `items:14584`, `wiki:Odd_Bronze_Necklace`) `erudnext-96b24b`
 
 **Steps to full completion**
@@ -1021,9 +1021,9 @@ None of the three symbols can be obtained: the Small Embroidered Sack has no rec
 
 ### The Bread Shipment (Erudin)
 
-**The Bread Shipment (Erudin)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Erudin)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist.
+(Repaired; at the audit MISSING:) Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, doesn't exist.
 
 `wiki:The_Bread_Shipment_(Erudin)`
 
@@ -1036,7 +1036,7 @@ Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, 
 
 **Missing / broken**
 
-- `[Script]` Beth never offers the job and doesn't take the bread. A bag given to her comes back, because it is no drop and she has no hand-in. (blocks; [erudnext/Beth_Breadmaker.lua:3](<../../content/quests/erudnext/Beth_Breadmaker.lua#L3>), `items:1838`, `wiki:The_Bread_Shipment_(Erudin)`) `erudnext-23d591`
+- `[Script]` ~~Beth never offers the job and doesn't take the bread. A bag given to her comes back, because it is no drop and she has no hand-in.~~ **fixed** (blocks; [erudnext/Beth_Breadmaker.lua:3](<../../content/quests/erudnext/Beth_Breadmaker.lua#L3>), `items:1838`, `wiki:The_Bread_Shipment_(Erudin)`) `erudnext-23d591`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen is missing from South Karana, so the bag can only come from Runnyeye drops. The other Bread Shipment quests need him too.~~ **fixed** (degrades; `npc_types:14073`, `npc_types:14075`, `wiki:The_Bread_Shipment`) `erudnext-2e940b`
 
 **Steps to full completion**
@@ -1101,9 +1101,9 @@ Not implemented: Beth only greets, and Jarlen Meadowgreen, who sells the bread, 
 
 ### The Bridge
 
-**The Bridge** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:highkeep, CROSS_ZONE:steamfont, CROSS_ZONE:kaladimb
+**The Bridge** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:highkeep, CROSS_ZONE:steamfont, CROSS_ZONE:kaladimb
 
-Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game.
+(Repaired; at the audit BROKEN:) Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head doesn't exist in the game.
 
 `wiki:The_Bridge`
 
@@ -1119,7 +1119,7 @@ Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head do
 **Missing / broken**
 
 - `[Script]` The bracketed text [harpoon is no more] doesn't trigger its own reply. The script looks for 'harpoon no more'. (cosmetic; [erudnext/Weligon_Steelherder.lua:38](<../../content/quests/erudnext/Weligon_Steelherder.lua#L38>), [erudnext/Weligon_Steelherder.lua:63](<../../content/quests/erudnext/Weligon_Steelherder.lua#L63>)) `erudnext-3d4943`
-- `[Items/Obtainability]` The Dwarf Decapitated Head 13839 has no source: Trantor Everhot, who should always drop it, has no loot table. (blocks; `npc_types:67033`, `items:13839`, [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), `wiki:Trantor_Everhot`) `erudnext-3bd314`
+- `[Items/Obtainability]` ~~The Dwarf Decapitated Head 13839 has no source: Trantor Everhot, who should always drop it, has no loot table.~~ **fixed** (blocks; `npc_types:67033`, `items:13839`, [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), `wiki:Trantor_Everhot`) `erudnext-3bd314`
 - `[Faction]` ~~The gate is one level too strict. Amiable (4) gets the refusal in line 22, so a new Erudite paladin of Prexus (50+50+100 = 200, amiable from 100 to 499) never sees the keywords. The keywords, bags and hand-ins themselves have no check, so anyone who types them is served.~~ **fixed** (degrades; [erudnext/Weligon_Steelherder.lua:19](<../../content/quests/erudnext/Weligon_Steelherder.lua#L19>), [erudnext/Weligon_Steelherder.lua:22](<../../content/quests/erudnext/Weligon_Steelherder.lua#L22>), [erudnext/Weligon_Steelherder.lua:24](<../../content/quests/erudnext/Weligon_Steelherder.lua#L24>), [erudnext/Weligon_Steelherder.lua:54](<../../content/quests/erudnext/Weligon_Steelherder.lua#L54>), [erudnext/Weligon_Steelherder.lua:62](<../../content/quests/erudnext/Weligon_Steelherder.lua#L62>), [erudnext/Weligon_Steelherder.lua:46](<../../content/quests/erudnext/Weligon_Steelherder.lua#L46>), `faction_list:242`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Odus_Pearls`) `erudnext-bfbe09`
 - `[Faction]` Killing Trantor lowers only Merchants of Kaladim. The wiki also lowers Storm Guard, Kazon Stormhammer and Miners Guild 249 and raises Craknek Warriors. (cosmetic; `npc_types:67033`, `npc_faction:20078`, `wiki:The_Bridge`) `erudnext-f156b8`
 
@@ -1158,9 +1158,9 @@ Can't be finished: Trantor Everhot has no loot, so the Dwarf Decapitated Head do
 
 ### The Geologist's Purloined Tools
 
-**The Geologist's Purloined Tools** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:erudsxing
+**The Geologist's Purloined Tools** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:erudsxing
 
-Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned.
+(Repaired; at the audit BROKEN:) Gans gives his note and would take the reports, but Yelesom has no script and the tools have no recipe, so the sleeves can't be earned.
 
 `wiki:The_Geologist's_Purloined_Tools`
 
@@ -1175,9 +1175,9 @@ Gans gives his note and would take the reports, but Yelesom has no script and th
 
 **Missing / broken**
 
-- `[Script]` Yelesom Paust has no script: he doesn't talk, and hands back the note 18173 and the tools. Nothing else gives Yelesom's Reports 1771. (blocks; `npc_types:98044`, `items:1771`, `wiki:The_Geologist's_Purloined_Tools`) `erudnext-25f91f`
-- `[Items/Obtainability]` Yelesom's Tools 1768 can't be made: there is no recipe for the hammer and the glass in the Incomplete Tool Kit. (blocks; `items:1768`, `items:17057`, `items:1769`, `items:1770`, `wiki:The_Geologist's_Purloined_Tools`) `erudnext-407a04`
-- `[Faction]` The final hand-in changes no faction. The wiki has Deepwater Knights and High Council of Erudin up, Heretics down. (degrades; [erudnext/Gans_Paust.lua:41](<../../content/quests/erudnext/Gans_Paust.lua#L41>), `wiki:The_Geologist's_Purloined_Tools`) `erudnext-24ca94`
+- `[Script]` ~~Yelesom Paust has no script: he doesn't talk, and hands back the note 18173 and the tools. Nothing else gives Yelesom's Reports 1771.~~ **fixed** (blocks; `npc_types:98044`, `items:1771`, `wiki:The_Geologist's_Purloined_Tools`) `erudnext-25f91f`
+- `[Items/Obtainability]` ~~Yelesom's Tools 1768 can't be made: there is no recipe for the hammer and the glass in the Incomplete Tool Kit.~~ **fixed** (blocks; `items:1768`, `items:17057`, `items:1769`, `items:1770`, `wiki:The_Geologist's_Purloined_Tools`) `erudnext-407a04`
+- `[Faction]` ~~The final hand-in changes no faction. The wiki has Deepwater Knights and High Council of Erudin up, Heretics down.~~ **fixed** (degrades; [erudnext/Gans_Paust.lua:41](<../../content/quests/erudnext/Gans_Paust.lua#L41>), `wiki:The_Geologist's_Purloined_Tools`) `erudnext-24ca94`
 
 **Steps to full completion**
 
@@ -1228,9 +1228,9 @@ Gans gives his note and would take the reports, but Yelesom has no script and th
 
 ### The Lorekeeper's Scrolls
 
-**The Lorekeeper's Scrolls** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:warrens
+**The Lorekeeper's Scrolls** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:warrens
 
-Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants.
+(Repaired; at the audit BROKEN:) Can't be finished: only one of the seven scrolls drops, and no recipe makes the collection that Weltria wants.
 
 `wiki:The_Lorekeeper's_Scrolls`
 
@@ -1245,9 +1245,9 @@ Can't be finished: only one of the seven scrolls drops, and no recipe makes the 
 
 **Missing / broken**
 
-- `[Script]` The reward is 50 copper, not 50 platinum. GiveCash takes copper first. (degrades; [erudnext/Weltria_Ostriss.lua:20](<../../content/quests/erudnext/Weltria_Ostriss.lua#L20>), [content/lua_modules/client_ext.lua:6](<../../content/lua_modules/client_ext.lua#L6>), `wiki:The_Lorekeeper's_Scrolls`) `erudnext-471f0f`
-- `[Items/Obtainability]` Six of the seven Dusty Kobold Scrolls have no source: 18264, 18265, 18266, 18268, 18269 and 18270. (blocks; `loottable_entries:2460/9840`, `lootdrop_entries:9840/18267`, `items:18264`, `items:18265`, `items:18266`, `items:18268`, `items:18269`, `items:18270`) `erudnext-0a7d61`
-- `[Items/Obtainability]` The seven scrolls can't be combined: no recipe uses the Large Scroll Case, and Kobold History Collection 31825 has no source. (blocks; `items:31825`, `items:17058`, `wiki:The_Lorekeeper's_Scrolls`) `erudnext-722c36`
+- `[Script]` ~~The reward is 50 copper, not 50 platinum. GiveCash takes copper first.~~ **fixed** (degrades; [erudnext/Weltria_Ostriss.lua:20](<../../content/quests/erudnext/Weltria_Ostriss.lua#L20>), [content/lua_modules/client_ext.lua:6](<../../content/lua_modules/client_ext.lua#L6>), `wiki:The_Lorekeeper's_Scrolls`) `erudnext-471f0f`
+- `[Items/Obtainability]` ~~Six of the seven Dusty Kobold Scrolls have no source: 18264, 18265, 18266, 18268, 18269 and 18270.~~ **fixed** (blocks; `loottable_entries:2460/9840`, `lootdrop_entries:9840/18267`, `items:18264`, `items:18265`, `items:18266`, `items:18268`, `items:18269`, `items:18270`) `erudnext-0a7d61`
+- `[Items/Obtainability]` ~~The seven scrolls can't be combined: no recipe uses the Large Scroll Case, and Kobold History Collection 31825 has no source.~~ **fixed** (blocks; `items:31825`, `items:17058`, `wiki:The_Lorekeeper's_Scrolls`) `erudnext-722c36`
 
 **Steps to full completion**
 
@@ -1320,9 +1320,9 @@ Can't be finished: only one of the seven scrolls drops, and no recipe makes the 
 
 ### Zombie Flesh Quest
 
-**Zombie Flesh Quest** | **PARTIAL** | **HIGH** | Classic
+**Zombie Flesh Quest** | **COMPLETE** | **HIGH** | Classic
 
-The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing.
+(Repaired; at the audit PARTIAL:) The bag, the combine and the hand-in work, but the item reward and the faction requirement are missing.
 
 `wiki:Zombie_Flesh_Quest`
 
@@ -1336,9 +1336,9 @@ The bag, the combine and the hand-in work, but the item reward and the faction r
 
 **Missing / broken**
 
-- `[Script]` No item is given. The wiki has one of Backpack, Belt Pouch, Raw-hide Sleeves or the spells Divine Aura, Flash of Light, Lull and Spook the Dead. (degrades; [erudnext/Dleria_Mausrel.lua:26](<../../content/quests/erudnext/Dleria_Mausrel.lua#L26>), [erudnext/Dleria_Mausrel.lua:33](<../../content/quests/erudnext/Dleria_Mausrel.lua#L33>), `wiki:Zombie_Flesh_Quest`) `erudnext-8a572c`
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnext/Dleria_Mausrel.lua:6](<../../content/quests/erudnext/Dleria_Mausrel.lua#L6>), `wiki:Zombie_Flesh_Quest`) `erudnext-d11179`
-- `[Faction]` Dleria's own faction is Peace Keepers (298), the Quellious temple. The wiki has Deepwater Knights (242), like the other Deepwater guildmasters, so this quest doesn't improve how she sees the player. (cosmetic; `npc_faction:1658`, `npc_faction:1814`, `wiki:Dleria_Mausrel`) `erudnext-a94b6e`
+- `[Script]` ~~No item is given. The wiki has one of Backpack, Belt Pouch, Raw-hide Sleeves or the spells Divine Aura, Flash of Light, Lull and Spook the Dead.~~ **fixed** (degrades; [erudnext/Dleria_Mausrel.lua:26](<../../content/quests/erudnext/Dleria_Mausrel.lua#L26>), [erudnext/Dleria_Mausrel.lua:33](<../../content/quests/erudnext/Dleria_Mausrel.lua#L33>), `wiki:Zombie_Flesh_Quest`) `erudnext-8a572c`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnext/Dleria_Mausrel.lua:6](<../../content/quests/erudnext/Dleria_Mausrel.lua#L6>), `wiki:Zombie_Flesh_Quest`) `erudnext-d11179`
+- `[Faction]` ~~Dleria's own faction is Peace Keepers (298), the Quellious temple. The wiki has Deepwater Knights (242), like the other Deepwater guildmasters, so this quest doesn't improve how she sees the player.~~ **fixed** (cosmetic; `npc_faction:1658`, `npc_faction:1814`, `wiki:Dleria_Mausrel`) `erudnext-a94b6e`
 
 **Steps to full completion**
 
@@ -1492,9 +1492,9 @@ The search for Elisi Nasin is a Legacy of Ykesha quest. It can't be finished her
 
 ### Kordian Keshalian (erudnext)
 
-**Kordian Keshalian (erudnext)** | **PARTIAL** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:tox
+**Kordian Keshalian (erudnext)** | **COMPLETE** | **MED** | Classic, WIKI_GAP, CROSS_ZONE:tox
 
-Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give.
+(Repaired; at the audit PARTIAL:) Sentinel armor and claymore for Erudite paladins: the sword and six of seven pieces can be made, but the armguards need a mold that Kordian doesn't give.
 
 `repo:erudnext/Kordian_Keshalian`
 
@@ -1511,7 +1511,7 @@ Sentinel armor and claymore for Erudite paladins: the sword and six of seven pie
 **Missing / broken**
 
 - `[Script]` The sword text is marked as made up, and the hand-in changes no faction. (cosmetic; [erudnext/Kordian_Keshalian.pl:53](<../../content/quests/erudnext/Kordian_Keshalian.pl#L53>)) `erudnext-322465`
-- `[Items/Obtainability]` The armguards can't be made with the mold Kordian gives (38908). The forge recipe asks for Enchanted Armguard Mold 22613, which only NPCs of other newbie armor quests hand out. (degrades; [erudnext/Kordian_Keshalian.pl:25](<../../content/quests/erudnext/Kordian_Keshalian.pl#L25>), `tradeskill_recipe:8796`, `tradeskill_recipe_entries:111976`, `items:38908`) `erudnext-33f3d9`
+- `[Items/Obtainability]` ~~The armguards can't be made with the mold Kordian gives (38908). The forge recipe asks for Enchanted Armguard Mold 22613, which only NPCs of other newbie armor quests hand out.~~ **fixed** (degrades; [erudnext/Kordian_Keshalian.pl:25](<../../content/quests/erudnext/Kordian_Keshalian.pl#L25>), `tradeskill_recipe:8796`, `tradeskill_recipe_entries:111976`, `items:38908`) `erudnext-33f3d9`
 
 **Steps to full completion**
 
@@ -1548,9 +1548,9 @@ Later era: Ofala's ring and note for the spell Scryer's Trespass. It can't be do
 
 ### Ticar Lorestring (erudnext)
 
-**Ticar Lorestring (erudnext)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Ticar Lorestring (erudnext)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward.
+(Repaired; at the audit BROKEN:) This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter, but Tralyn in Qeynos hands it back, so there is no reward.
 
 `repo:erudnext/Ticar_Lorestring`
 
@@ -1563,8 +1563,8 @@ This is the Erudin to Qeynos route of wiki:Going_Postal. Ticar gives the letter,
 
 **Missing / broken**
 
-- `[Script]` Tralyn's test {item1 = (18150 or 18151)} only checks for 18150. Ticar's letter 18151 is returned without pay. (blocks; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>)) `erudnext-331749`
-- `[Script]` The sentence the wiki uses for this step, 'I will deliver mail to Qeynos', only brings back the courier text, since 'mail' is tested first. The letter only comes for the exact words 'deliver to Qeynos'. (degrades; [erudnext/Ticar_Lorestring.lua:4](<../../content/quests/erudnext/Ticar_Lorestring.lua#L4>), [erudnext/Ticar_Lorestring.lua:8](<../../content/quests/erudnext/Ticar_Lorestring.lua#L8>), `wiki:Going_Postal`) `erudnext-0158fa`
+- `[Script]` ~~Tralyn's test {item1 = (18150 or 18151)} only checks for 18150. Ticar's letter 18151 is returned without pay.~~ **fixed** (blocks; [qeynos/Tralyn_Marsinger.lua:13](<../../content/quests/qeynos/Tralyn_Marsinger.lua#L13>), [erudnext/Ticar_Lorestring.lua:10](<../../content/quests/erudnext/Ticar_Lorestring.lua#L10>)) `erudnext-331749`
+- `[Script]` ~~The sentence the wiki uses for this step, 'I will deliver mail to Qeynos', only brings back the courier text, since 'mail' is tested first. The letter only comes for the exact words 'deliver to Qeynos'.~~ **fixed** (degrades; [erudnext/Ticar_Lorestring.lua:4](<../../content/quests/erudnext/Ticar_Lorestring.lua#L4>), [erudnext/Ticar_Lorestring.lua:8](<../../content/quests/erudnext/Ticar_Lorestring.lua#L8>), `wiki:Going_Postal`) `erudnext-0158fa`
 
 **Steps to full completion**
 

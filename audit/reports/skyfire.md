@@ -87,6 +87,6 @@ The second way to Zordak's heart from the later revamp of the cleric epic; it ca
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Enchanter Epic Quest | [erudnext](erudnext.md) | BROKEN |
+| Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Fusibility Research | [westwastes](westwastes.md) | PARTIAL |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |

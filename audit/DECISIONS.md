@@ -93,7 +93,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [dreadlands](reports/dreadlands.md): The Index Flute (12429) hand-in to Brother Balatin has made-up text and no wiki source: confirm he should fight and drop the Flute of Zan-Fi (7971), or drop the branch.
 - [ ] [droga](reports/droga.md): Jeren Manri's book errand has no known start, end or era: research it on an old quest site, or remove the script.
 - [ ] [eastwastes](reports/eastwastes.md): Keep or remove Nelef and Melalafen: their Essence item quest works, but the wiki dates it to late 2001, after this client.
-- [ ] [erudnext](reports/erudnext.md): High Guard Battlestaff: the wiki calls this quest unsolved or broken, so decide whether to leave it out or build an invented ending (both Staff Segments to Lumi for Battle Staff 13815).
+- [x] [erudnext](reports/erudnext.md): High Guard Battlestaff: the wiki calls this quest unsolved or broken, so decide whether to leave it out or build an invented ending (both Staff Segments to Lumi for Battle Staff 13815). *Done 2026-12-31: built, Lumi takes both segments and gives the staff.*
 - [ ] [feerrott](reports/feerrott.md): How much exp Innkeep Morpa should give for the bread: the wiki's older figures come to about 57,000, its later notes to about 16,500.
 - [ ] [felwithea](reports/felwithea.md): Bone Chips Felwithe: decide whether to add a faction check, because the wiki requires apprehensive or better but its own notes count hand-ins made from scowling.
 - [ ] [felwithea](reports/felwithea.md): Illusionist Isabela, a custom NPC who enchants metal bars for a fee, never spawns: remove her or give her a spawn point?

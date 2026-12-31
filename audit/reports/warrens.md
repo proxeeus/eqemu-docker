@@ -140,7 +140,7 @@ The third prisoner of the wiki quest Erudite Prisoners: he takes the same key fo
 | Kobold Molars (Good) | [erudnext](erudnext.md) | COMPLETE |
 | Kobold Shaman Artifacts | [erudnext](erudnext.md) | COMPLETE |
 | Miranda's Dice | [stonebrunt](stonebrunt.md) | PARTIAL |
-| Quellious Symbol Quests | [erudnext](erudnext.md) | BROKEN |
-| The Lorekeeper's Scrolls | [erudnext](erudnext.md) | BROKEN |
+| Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
+| The Lorekeeper's Scrolls | [erudnext](erudnext.md) | COMPLETE |
 | The Spirit of Garzicor | [skyshrine](skyshrine.md) | BROKEN |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | BROKEN |

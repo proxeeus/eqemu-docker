@@ -1882,13 +1882,13 @@ The last step of wiki:Tomer's_Rescue. Tomer never sees the flag his script waits
 | Library Book | [erudnext](erudnext.md) | COMPLETE |
 | Merona's Brother | [qrg](qrg.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
-| Peacekeeper Staff Quest | [erudnext](erudnext.md) | BROKEN |
+| Peacekeeper Staff Quest | [erudnext](erudnext.md) | COMPLETE |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | PARTIAL |
 | Taxes | [qeynos](qeynos.md) | BROKEN |
 | The Blessed Ring | [qeynos](qeynos.md) | WIKI_ONLY_UNVERIFIED |
-| The Bridge | [erudnext](erudnext.md) | BROKEN |
+| The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Tattered Pouch | [qeynos](qeynos.md) | COMPLETE |
