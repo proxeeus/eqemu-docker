@@ -1496,7 +1496,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
+| Sentry Xyrin Quest | [oot](oot.md) | COMPLETE |
 | Shark Hunting | [freportn](freportn.md) | COMPLETE |
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |

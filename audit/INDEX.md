@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 592, PARTIAL 292, BROKEN 112, MISSING 32, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 596, PARTIAL 288, BROKEN 112, MISSING 32, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -64,7 +64,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [nro](manifests/nro.json) | Northern Desert of Ro | Classic | 0 | 1 | 1 | 0 | 4 | 20 | done | [report](reports/nro.md): 2 audited, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
 | [oasis](manifests/oasis.json) | Oasis of Marr | Classic | 0 | 0 | 0 | 0 | 4 | 12 | done | [report](reports/oasis.md): 0 audited |
 | [oggok](manifests/oggok.json) | Oggok | Classic | 21 | 0 | 8 | 6 | 5 | 45 | done | [report](reports/oggok.md): 29 audited, COMPLETE 6, PARTIAL 12, BROKEN 4, MISSING 1, REPO_ONLY_EXTRA 6 |
-| [oot](manifests/oot.json) | Ocean of Tears | Classic | 4 | 0 | 6 | 1 | 24 | 47 | done | [report](reports/oot.md): 10 audited, COMPLETE 1, PARTIAL 4, REPO_ONLY_EXTRA 5 |
+| [oot](manifests/oot.json) | Ocean of Tears | Classic | 4 | 0 | 6 | 1 | 24 | 47 | done | [report](reports/oot.md): 10 audited, COMPLETE 5, REPO_ONLY_EXTRA 5 |
 | [paineel](manifests/paineel.json) | Paineel | Classic | 24 | 0 | 36 | 7 | 2 | 99 | done | [report](reports/paineel.md): 60 audited, COMPLETE 8, PARTIAL 7, BROKEN 11, REPO_ONLY_EXTRA 34 |
 | [paw](manifests/paw.json) | The Lair of the Splitpaw | Classic | 0 | 0 | 1 | 0 | 5 | 41 | done | [report](reports/paw.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [permafrost](manifests/permafrost.json) | The Permafrost Caverns | Classic | 0 | 0 | 1 | 0 | 7 | 5 | done | [report](reports/permafrost.md): 1 audited, REPO_ONLY_EXTRA 1 |

@@ -853,7 +853,7 @@ Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven 
 | Groflah Steadirt's Death | [freporte](freporte.md) | COMPLETE |
 | Marr Minnows for Palon | [freportw](freportw.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
-| Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
+| Sentry Xyrin Quest | [oot](oot.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | The Frikniller Family | [freporte](freporte.md) | COMPLETE |
