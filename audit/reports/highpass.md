@@ -153,7 +153,7 @@ Both hand-ins work. They are the Highpass steps of the wiki quest Rogue Errands.
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Rogue Errands | [qeynos2](qeynos2.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
+| Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | PARTIAL |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |

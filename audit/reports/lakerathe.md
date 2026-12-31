@@ -318,6 +318,6 @@ The Skull of Jhen`Tra step of the purple headband (wiki: Monk Headband Quests) w
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | BROKEN |
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
-| Stanos' Head | [kithicor](kithicor.md) | PARTIAL |
+| Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Words of Darkness Quest | [soltemple](soltemple.md) | PARTIAL |
