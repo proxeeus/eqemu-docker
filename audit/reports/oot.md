@@ -8,28 +8,28 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 10 | 1 | 4 | 0 | 0 | 0 | 5 |
+| 10 | 5 | 0 | 0 | 0 | 0 | 5 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bracers of Erollisi Quest | PARTIAL | HIGH | The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given. |
-| Pirate Earrings | PARTIAL | HIGH | One earring at a time works. Two or more in one hand-in are lost, and so are wrong items. |
-| Sentry Xyrin Quest | PARTIAL | MED | The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour. |
+| Bracers of Erollisi Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given. |
+| Pirate Earrings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) One earring at a time works. Two or more in one hand-in are lost, and so are wrong items. |
+| Sentry Xyrin Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour. |
 | Tome of Ages | COMPLETE | HIGH | All the Oracle's answers are there, and the Book of Scale gives Miragul's Phylactery. |
 | Marrey McGrannel (oot) | REPO_ONLY_EXTRA | HIGH | Later era: one step of a Beastlord quest about Discord and the sphinxes. Its NPC never spawns, so nothing runs. Remove it. |
 | Assistant Jeyular (oot) | REPO_ONLY_EXTRA | HIGH | Later era: the book hand-ins of the quest 'Phylactery Will Get You Nowhere', which needs the Planes of Power. No step after the Oracle works. Remove it. |
 | Kaiaren (oot) | REPO_ONLY_EXTRA | HIGH | Later era: an unfinished Monk Epic 2.0 script. No NPC in this zone uses it. Remove it. |
 | Oracle of K-Arnon (oot) | REPO_ONLY_EXTRA | HIGH | Later era: the Letter for the Oracle starts the phylactery quest of the Planes of Power era. The hand-in works but leads nowhere. Remove lines 92 to 95. |
 | Raotin teawel (oot) | REPO_ONLY_EXTRA | HIGH | Later era: the last step of the phylactery quest, a Velious armor piece and a token for an Oracle robe or tunic. The token can't be earned. Remove it. |
-| Sentry Xyrin (oot) | PARTIAL | HIGH | The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here. |
+| Sentry Xyrin (oot) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here. |
 
 ## Quests
 
 ### Bracers of Erollisi Quest
 
-**Bracers of Erollisi Quest** | **PARTIAL** | **HIGH** | Classic
+**Bracers of Erollisi Quest** | **COMPLETE** | **HIGH** | Classic
 
-The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given.
+(Repaired; at the audit PARTIAL:) The bracers give the reward, coin, exp and factions, but Styria keeps anything else she is given.
 
 `wiki:Bracers_of_Erollisi_Quest`
 
@@ -43,7 +43,7 @@ The bracers give the reward, coin, exp and factions, but Styria keeps anything e
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop. (degrades; [oot/Styria_Fearnon.pl:30](<../../content/quests/oot/Styria_Fearnon.pl#L30>), [oot/Styria_Fearnon.pl:56](<../../content/quests/oot/Styria_Fearnon.pl#L56>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `oot-23e93a`
+- `[Script]` ~~EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop.~~ **fixed** (degrades; [oot/Styria_Fearnon.pl:30](<../../content/quests/oot/Styria_Fearnon.pl#L30>), [oot/Styria_Fearnon.pl:56](<../../content/quests/oot/Styria_Fearnon.pl#L56>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `oot-23e93a`
 - `[Wiki Discrepancy]` The reply is a variant of the earring text ('retchid'). The wiki has her thank the player for the bracers and speak of a dwarven smith's work. (cosmetic; [oot/Styria_Fearnon.pl:32](<../../content/quests/oot/Styria_Fearnon.pl#L32>), `wiki:Bracers_of_Erollisi_Quest`) `oot-3697a4`
 
 **Steps to full completion**
@@ -57,9 +57,9 @@ The bracers give the reward, coin, exp and factions, but Styria keeps anything e
 
 ### Pirate Earrings
 
-**Pirate Earrings** | **PARTIAL** | **HIGH** | Classic
+**Pirate Earrings** | **COMPLETE** | **HIGH** | Classic
 
-One earring at a time works. Two or more in one hand-in are lost, and so are wrong items.
+(Repaired; at the audit PARTIAL:) One earring at a time works. Two or more in one hand-in are lost, and so are wrong items.
 
 `wiki:Pirate_Earrings`
 
@@ -73,8 +73,8 @@ One earring at a time works. Two or more in one hand-in are lost, and so are wro
 
 **Missing / broken**
 
-- `[Script]` She promises a reward for each earring, but the check accepts exactly one. Two to four earrings in one trade match nothing and are kept. (degrades; [oot/Styria_Fearnon.pl:25](<../../content/quests/oot/Styria_Fearnon.pl#L25>), [oot/Styria_Fearnon.pl:43](<../../content/quests/oot/Styria_Fearnon.pl#L43>), [content/plugins/check_handin.pl:8](<../../content/plugins/check_handin.pl#L8>)) `oot-17ff4d`
-- `[Script]` EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop. (degrades; [oot/Styria_Fearnon.pl:30](<../../content/quests/oot/Styria_Fearnon.pl#L30>), [oot/Styria_Fearnon.pl:56](<../../content/quests/oot/Styria_Fearnon.pl#L56>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `oot-954807`
+- `[Script]` ~~She promises a reward for each earring, but the check accepts exactly one. Two to four earrings in one trade match nothing and are kept.~~ **fixed** (degrades; [oot/Styria_Fearnon.pl:25](<../../content/quests/oot/Styria_Fearnon.pl#L25>), [oot/Styria_Fearnon.pl:43](<../../content/quests/oot/Styria_Fearnon.pl#L43>), [content/plugins/check_handin.pl:8](<../../content/plugins/check_handin.pl#L8>)) `oot-17ff4d`
+- `[Script]` ~~EVENT_ITEM has no return_items: any wrong item is lost, unless it is no-drop.~~ **fixed** (degrades; [oot/Styria_Fearnon.pl:30](<../../content/quests/oot/Styria_Fearnon.pl#L30>), [oot/Styria_Fearnon.pl:56](<../../content/quests/oot/Styria_Fearnon.pl#L56>), [server/zone/trading.cpp:785](<../../server/zone/trading.cpp#L785>)) `oot-954807`
 
 **Steps to full completion**
 
@@ -102,9 +102,9 @@ One earring at a time works. Two or more in one hand-in are lost, and so are wro
 
 ### Sentry Xyrin Quest
 
-**Sentry Xyrin Quest** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:freportn
+**Sentry Xyrin Quest** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:freportn
 
-The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour.
+(Repaired; at the audit PARTIAL:) The potion round and the bottle work, but Xyrin never makes her stand, the harpoon doesn't depend on the potion, and she leaves for good after one use or one hour.
 
 `wiki:Sentry_Xyrin_Quest`
 
@@ -120,11 +120,11 @@ The potion round and the bottle work, but Xyrin never makes her stand, the harpo
 
 **Missing / broken**
 
-- `[Script]` The order is wrong. The wiki has her take the potion, fight for six minutes and leave the harpoon. Here asking about the potion is enough for the harpoon, and the player who does the whole sentry round gets no harpoon: she takes the potion and vanishes. (degrades; [oot/Sentry_Xyrin.lua:13](<../../content/quests/oot/Sentry_Xyrin.lua#L13>), [oot/Sentry_Xyrin.lua:22](<../../content/quests/oot/Sentry_Xyrin.lua#L22>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), `wiki:Sentry_Xyrin_Quest`) `oot-c95ace`
-- `[Script]` Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest. (degrades; [oot/Sentry_Xyrin.lua:2](<../../content/quests/oot/Sentry_Xyrin.lua#L2>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), [oot/Sentry_Xyrin.lua:39](<../../content/quests/oot/Sentry_Xyrin.lua#L39>), [oot/Sentry_Xyrin.lua:45](<../../content/quests/oot/Sentry_Xyrin.lua#L45>), `spawn2:224058`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `oot-bbdc08`
-- `[Script]` Sentry Warren sends the player to Styria Fearnon, but she has no reply about Sentry Xyrin, so nothing in the game leads to the island. On the wiki 'Where is Sentry Xyrin?' gets an answer and makes Xyrin spawn; here Xyrin simply stands there. (degrades; [freportn/Sentry_Warren.lua:13](<../../content/quests/freportn/Sentry_Warren.lua#L13>), [oot/Styria_Fearnon.pl:14](<../../content/quests/oot/Styria_Fearnon.pl#L14>), `wiki:Sentry_Xyrin_Quest`) `oot-3f8264`
-- `[NPC/Spawn]` She never attacks the undead by herself: npc_aggro is 0 and her faction has no primary faction and no entries. The wiki has her fight gargoyles, skeletons and spectres. (cosmetic; `npc_types:69132`, `npc_faction:10737`, `wiki:Sentry_Xyrin`) `oot-cbe357`
-- `[Grid]` 'Potion of Marr' starts grid 62, which is now the boat's route from Butcherblock. She runs about 18000 units east to (10784, 1151) and back. The harpoon appears near the spectres only when she reaches waypoint 5 at (7777, -729), roughly 14 minutes later, where nobody hears her. (degrades; [oot/Sentry_Xyrin.lua:13](<../../content/quests/oot/Sentry_Xyrin.lua#L13>), [oot/Sentry_Xyrin.lua:37](<../../content/quests/oot/Sentry_Xyrin.lua#L37>), `grid:69/62`, [oot/69150.pl:22](<../../content/quests/oot/69150.pl#L22>), [oot/69153.pl:27](<../../content/quests/oot/69153.pl#L27>)) `oot-cc09fe`
+- `[Script]` ~~The order is wrong. The wiki has her take the potion, fight for six minutes and leave the harpoon. Here asking about the potion is enough for the harpoon, and the player who does the whole sentry round gets no harpoon: she takes the potion and vanishes.~~ **fixed** (degrades; [oot/Sentry_Xyrin.lua:13](<../../content/quests/oot/Sentry_Xyrin.lua#L13>), [oot/Sentry_Xyrin.lua:22](<../../content/quests/oot/Sentry_Xyrin.lua#L22>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), `wiki:Sentry_Xyrin_Quest`) `oot-c95ace`
+- `[Script]` ~~Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest.~~ **fixed** (degrades; [oot/Sentry_Xyrin.lua:2](<../../content/quests/oot/Sentry_Xyrin.lua#L2>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), [oot/Sentry_Xyrin.lua:39](<../../content/quests/oot/Sentry_Xyrin.lua#L39>), [oot/Sentry_Xyrin.lua:45](<../../content/quests/oot/Sentry_Xyrin.lua#L45>), `spawn2:224058`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `oot-bbdc08`
+- `[Script]` ~~Sentry Warren sends the player to Styria Fearnon, but she has no reply about Sentry Xyrin, so nothing in the game leads to the island. On the wiki 'Where is Sentry Xyrin?' gets an answer and makes Xyrin spawn; here Xyrin simply stands there.~~ **fixed** (degrades; [freportn/Sentry_Warren.lua:13](<../../content/quests/freportn/Sentry_Warren.lua#L13>), [oot/Styria_Fearnon.pl:14](<../../content/quests/oot/Styria_Fearnon.pl#L14>), `wiki:Sentry_Xyrin_Quest`) `oot-3f8264`
+- `[NPC/Spawn]` ~~She never attacks the undead by herself: npc_aggro is 0 and her faction has no primary faction and no entries. The wiki has her fight gargoyles, skeletons and spectres.~~ **fixed** (cosmetic; `npc_types:69132`, `npc_faction:10737`, `wiki:Sentry_Xyrin`) `oot-cbe357`
+- `[Grid]` ~~'Potion of Marr' starts grid 62, which is now the boat's route from Butcherblock. She runs about 18000 units east to (10784, 1151) and back. The harpoon appears near the spectres only when she reaches waypoint 5 at (7777, -729), roughly 14 minutes later, where nobody hears her.~~ **fixed** (degrades; [oot/Sentry_Xyrin.lua:13](<../../content/quests/oot/Sentry_Xyrin.lua#L13>), [oot/Sentry_Xyrin.lua:37](<../../content/quests/oot/Sentry_Xyrin.lua#L37>), `grid:69/62`, [oot/69150.pl:22](<../../content/quests/oot/69150.pl#L22>), [oot/69153.pl:27](<../../content/quests/oot/69153.pl#L27>)) `oot-cc09fe`
 - `[Wiki Discrepancy]` The faction hits are +5, +5 and -10; the wiki shows 1 point each. The Divine Aura scroll for the empty bottle isn't on the wiki. (cosmetic; [oot/Sentry_Xyrin.lua:25](<../../content/quests/oot/Sentry_Xyrin.lua#L25>), [freportn/Serna_Tasknon.lua:41](<../../content/quests/freportn/Serna_Tasknon.lua#L41>), `wiki:Sentry_Xyrin_Quest`) `oot-9684f1`
 
 **Steps to full completion**
@@ -339,9 +339,9 @@ Later era: the last step of the phylactery quest, a Velious armor piece and a to
 
 ### Sentry Xyrin (oot)
 
-**Sentry Xyrin (oot)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn
+**Sentry Xyrin (oot)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn
 
-The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here.
+(Repaired; at the audit PARTIAL:) The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it removes Xyrin until the zone restarts. Only this step is judged here.
 
 `repo:oot/Sentry_Xyrin`
 
@@ -355,8 +355,8 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 
 **Missing / broken**
 
-- `[Script]` Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest. (degrades; [oot/Sentry_Xyrin.lua:2](<../../content/quests/oot/Sentry_Xyrin.lua#L2>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), [oot/Sentry_Xyrin.lua:39](<../../content/quests/oot/Sentry_Xyrin.lua#L39>), [oot/Sentry_Xyrin.lua:45](<../../content/quests/oot/Sentry_Xyrin.lua#L45>), `spawn2:224058`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `oot-02df3d`
-- `[Wiki Discrepancy]` On the wiki she is energized and marches on the undead. Here she says she is summoned elsewhere and leaves. See wiki:Sentry_Xyrin_Quest for the full script. (cosmetic; [oot/Sentry_Xyrin.lua:22](<../../content/quests/oot/Sentry_Xyrin.lua#L22>), `wiki:Sentry_Xyrin_Quest`) `oot-6a5a33`
+- `[Script]` ~~Xyrin is placed by spawn2, but every exit is eq.depop(): after the hand-in, after the harpoon, and one hour after each spawn. That turns her spawn point off, so she is gone until the zone restarts, even if nobody has done the quest.~~ **fixed** (degrades; [oot/Sentry_Xyrin.lua:2](<../../content/quests/oot/Sentry_Xyrin.lua#L2>), [oot/Sentry_Xyrin.lua:28](<../../content/quests/oot/Sentry_Xyrin.lua#L28>), [oot/Sentry_Xyrin.lua:39](<../../content/quests/oot/Sentry_Xyrin.lua#L39>), [oot/Sentry_Xyrin.lua:45](<../../content/quests/oot/Sentry_Xyrin.lua#L45>), `spawn2:224058`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `oot-02df3d`
+- `[Wiki Discrepancy]` ~~On the wiki she is energized and marches on the undead. Here she says she is summoned elsewhere and leaves. See wiki:Sentry_Xyrin_Quest for the full script.~~ **fixed** (cosmetic; [oot/Sentry_Xyrin.lua:22](<../../content/quests/oot/Sentry_Xyrin.lua#L22>), `wiki:Sentry_Xyrin_Quest`) `oot-6a5a33`
 
 **Steps to full completion**
 
