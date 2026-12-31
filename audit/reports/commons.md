@@ -268,11 +268,11 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Deathfist Slashed Belts | [freportw](freportw.md) | PARTIAL |
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
-| Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
+| Innoruuk Symbol Quests | [neriakc](neriakc.md) | COMPLETE |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Message Intercept | [freporte](freporte.md) | COMPLETE |
-| Messages For Neriak | [neriakc](neriakc.md) | MISSING |
+| Messages For Neriak | [neriakc](neriakc.md) | COMPLETE |
 | More Help for Innoruuk | [grobb](grobb.md) | COMPLETE |
 | Orc Belts | [misty](misty.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
@@ -280,5 +280,5 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 | Reserve Militia | [freportw](freportw.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
-| Thex Mallet Quest | [neriakc](neriakc.md) | PARTIAL |
+| Thex Mallet Quest | [neriakc](neriakc.md) | COMPLETE |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

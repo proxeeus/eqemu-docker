@@ -322,7 +322,7 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Honey Jum Quest | [rivervale](rivervale.md) | COMPLETE |
-| Honeybugger Assassin | [neriakc](neriakc.md) | MISSING |
+| Honeybugger Assassin | [neriakc](neriakc.md) | COMPLETE |
 | Hungry Deputy | [rivervale](rivervale.md) | PARTIAL |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |

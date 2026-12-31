@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 33 | 7 | 20 | 5 | 0 | 0 | 1 |
+| 33 | 7 | 22 | 3 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -25,8 +25,8 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Kunark. [Index]
 | Darkwood Staff Quest | PARTIAL | HIGH | A Lambent Stone gives the Darkwood Staff as it should, but Romar Sunto keeps wrong hand-ins. |
 | Earthen Boots Quest | PARTIAL | HIGH | The boots can be made, but the hand-in gives no experience and Joyce keeps wrong hand-ins. |
 | Harvester Quest | BROKEN | HIGH | Can't be done: no NPC that exists drops the Shadowed Scythe, and the note step is missing. |
-| Incandescent Armor Quests | BROKEN | HIGH | Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of Fortune. |
-| Incandescent Mask quest | BROKEN | HIGH | Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both sellers give the wrong one, so the mask can't be made. |
+| Incandescent Armor Quests | PARTIAL | HIGH | (Repaired; at the audit BROKEN:) Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of Fortune. |
+| Incandescent Mask quest | PARTIAL | HIGH | (Repaired; at the audit BROKEN:) Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both sellers give the wrong one, so the mask can't be made. |
 | Lambent Armor Quests | PARTIAL | HIGH | All seven pieces can be earned, but Cryssia and Walthin keep wrong items and check no faction, and the Mudwater Rune doesn't drop in Cazic-Thule, where Cryssia sends the player. |
 | Respecialization | PARTIAL | HIGH | A ruby resets the five specialization skills to 49 as it should, but Ostorm keeps any other item or sum of coin. |
 | Robe of the Elements Quest | PARTIAL | HIGH | The robe can be made, but Joyce keeps wrong or incomplete hand-ins. |
@@ -719,9 +719,9 @@ Can't be done: no NPC that exists drops the Shadowed Scythe, and the note step i
 
 ### Incandescent Armor Quests
 
-**Incandescent Armor Quests** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:feerrott, CROSS_ZONE:cazicthule, CROSS_ZONE:lavastorm, CROSS_ZONE:highkeep, CROSS_ZONE:guktop, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakc, CROSS_ZONE:qeynos, CROSS_ZONE:unrest, CROSS_ZONE:northkarana, CROSS_ZONE:erudnext, CROSS_ZONE:southkarana
+**Incandescent Armor Quests** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:feerrott, CROSS_ZONE:cazicthule, CROSS_ZONE:lavastorm, CROSS_ZONE:highkeep, CROSS_ZONE:guktop, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakc, CROSS_ZONE:qeynos, CROSS_ZONE:unrest, CROSS_ZONE:northkarana, CROSS_ZONE:erudnext, CROSS_ZONE:southkarana
 
-Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of Fortune.
+(Repaired; at the audit BROKEN:) Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of Fortune.
 
 `wiki:Incandescent_Armor_Quests`
 
@@ -738,8 +738,8 @@ Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of 
 
 - `[Script]` Sultin and Mizr keep wrong or incomplete hand-ins, such as the plain Silver Wand or three of the four gloves. Coin is lost too. (degrades; [soltemple/Sultin.pl:27](<../../content/quests/soltemple/Sultin.pl#L27>), [neriakc/Mizr_N-Mar.pl:18](<../../content/quests/neriakc/Mizr_N-Mar.pl#L18>)) `soltemple-e686e8`
 - `[NPC/Spawn]` Incandescent Wand: Sultin sends the player to the Silvered Guard in Cazic Thule, whose spawn chance is 0. The Silver Wand drops only from a silvered Tae Ew observer in the Feerrott, which no text names. (degrades; `spawnentry:240961/48433`, [soltemple/Sultin.pl:11](<../../content/quests/soltemple/Sultin.pl#L11>), `npc_types:47092`, `wiki:Silver_Wand`) `soltemple-3e8b83`
-- `[Items/Obtainability]` Incandescent Mask: the Bottom rune 10532 has no source. On the wiki Mizr gives the Bottom and Madame Serena the Middle one. Here Mizr gives the Middle 10531 and Serena the Top 10530, which Enynti already drops. (blocks; `items:10532`, [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), [qeynos/Madame_Serena.lua:57](<../../content/quests/qeynos/Madame_Serena.lua#L57>), [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Rune_of_Fortune`) `soltemple-044ba5`
-- `[Items/Obtainability]` Mizr's shop also sells the Top rune 10530 at price 0. The wiki lists only the Bottom rune there. (cosmetic; `merchantlist:500615/6`, `wiki:Mizr_N`Mar`) `soltemple-9d242e`
+- `[Items/Obtainability]` ~~Incandescent Mask: the Bottom rune 10532 has no source. On the wiki Mizr gives the Bottom and Madame Serena the Middle one. Here Mizr gives the Middle 10531 and Serena the Top 10530, which Enynti already drops.~~ **fixed** (blocks; `items:10532`, [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), [qeynos/Madame_Serena.lua:57](<../../content/quests/qeynos/Madame_Serena.lua#L57>), [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Rune_of_Fortune`) `soltemple-044ba5`
+- `[Items/Obtainability]` ~~Mizr's shop also sells the Top rune 10530 at price 0. The wiki lists only the Bottom rune there.~~ **fixed** (cosmetic; `merchantlist:500615/6`, `wiki:Mizr_N`Mar`) `soltemple-9d242e`
 - `[Faction]` Sultin checks no faction. The wiki wants amiable for the Mask, good faction for the Wand and indifferent for the Gloves. (degrades; [soltemple/Sultin.pl:38](<../../content/quests/soltemple/Sultin.pl#L38>), [soltemple/Sultin.pl:47](<../../content/quests/soltemple/Sultin.pl#L47>), [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Incandescent_Armor_Quests`) `soltemple-3a3dc2`
 - `[Faction]` Raine's wand step gives no faction. The wiki lists Merchants of Erudin, High Council of Erudin and High Guard of Erudin as better. (degrades; [erudnext/Raine_Beteria.lua:15](<../../content/quests/erudnext/Raine_Beteria.lua#L15>), `wiki:Incandescent_Armor_Quests`) `soltemple-cbcd99`
 
@@ -816,9 +816,9 @@ Gloves and Wand can be earned, the Mask can't: nothing gives the Bottom Rune of 
 
 ### Incandescent Mask quest
 
-**Incandescent Mask quest** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:guktop, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakc, CROSS_ZONE:qeynos
+**Incandescent Mask quest** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:guktop, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakc, CROSS_ZONE:qeynos
 
-Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both sellers give the wrong one, so the mask can't be made.
+(Repaired; at the audit BROKEN:) Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both sellers give the wrong one, so the mask can't be made.
 
 `wiki:Incandescent_Mask_quest`
 
@@ -834,9 +834,9 @@ Sultin wants all three Runes of Fortune, but the Bottom rune has no source: both
 
 **Missing / broken**
 
-- `[Script]` Madame Serena gives the Top rune 10530, which Enynti drops, instead of the Middle rune 10531 that the wiki has for her. (degrades; [qeynos/Madame_Serena.lua:54](<../../content/quests/qeynos/Madame_Serena.lua#L54>), `items:10530`, `items:10531`, `wiki:Rune_of_Fortune`) `soltemple-aa102c`
+- `[Script]` ~~Madame Serena gives the Top rune 10530, which Enynti drops, instead of the Middle rune 10531 that the wiki has for her.~~ **fixed** (degrades; [qeynos/Madame_Serena.lua:54](<../../content/quests/qeynos/Madame_Serena.lua#L54>), `items:10530`, `items:10531`, `wiki:Rune_of_Fortune`) `soltemple-aa102c`
 - `[Script]` Sultin keeps every wrong or incomplete hand-in: EVENT_ITEM never returns anything. All parts of the mask are no-drop. (degrades; [soltemple/Sultin.pl:27](<../../content/quests/soltemple/Sultin.pl#L27>), [soltemple/Sultin.pl:64](<../../content/quests/soltemple/Sultin.pl#L64>)) `soltemple-febcf2`
-- `[Items/Obtainability]` Rune of Fortune (Bottom) 10532 can't be obtained. The wiki has it from Mizr N`Mar for 50 gold, but his script gives the Middle rune 10531. (blocks; `items:10532`, [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), `wiki:Rune_of_Fortune`) `soltemple-e55b63`
+- `[Items/Obtainability]` ~~Rune of Fortune (Bottom) 10532 can't be obtained. The wiki has it from Mizr N`Mar for 50 gold, but his script gives the Middle rune 10531.~~ **fixed** (blocks; `items:10532`, [neriakc/Mizr_N-Mar.pl:23](<../../content/quests/neriakc/Mizr_N-Mar.pl#L23>), `wiki:Rune_of_Fortune`) `soltemple-e55b63`
 - `[Faction]` The wiki asks for amiable faction for the mask and says that Sultin keeps the items below it. The script has no check. (degrades; [soltemple/Sultin.pl:56](<../../content/quests/soltemple/Sultin.pl#L56>), `wiki:Incandescent_Armor_Quests`) `soltemple-478479`
 - `[Wiki Discrepancy]` a_froglok_scryer (65148) in Upper Guk doesn't drop the Glowing Mask, which the wiki lists for it. The skeletal monk that Sultin names does. (cosmetic; `loottable:149`, `wiki:Glowing_Mask`) `soltemple-2d639f`
 

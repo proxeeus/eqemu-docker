@@ -376,7 +376,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Quest | Audited in | Status |
 |---|---|---|
 | Acumen Mask Quest | [soltemple](soltemple.md) | PARTIAL |
-| Book of Turmoil Quest | [neriakc](neriakc.md) | BROKEN |
+| Book of Turmoil Quest | [neriakc](neriakc.md) | COMPLETE |
 | Clay Bracelet Quest | [soltemple](soltemple.md) | PARTIAL |
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | HEHE Meat Quest | [grobb](grobb.md) | COMPLETE |

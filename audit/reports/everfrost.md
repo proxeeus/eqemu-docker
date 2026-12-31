@@ -180,7 +180,7 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Magic Elixir for the Warriors | [halas](halas.md) | COMPLETE |
 | Mammoth Calf Hides | [halas](halas.md) | COMPLETE |
-| Mammoth Tusks Quest | [neriakc](neriakc.md) | PARTIAL |
+| Mammoth Tusks Quest | [neriakc](neriakc.md) | COMPLETE |
 | Shield of the Devout Quest | [soltemple](soltemple.md) | PARTIAL |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Seax | [halas](halas.md) | COMPLETE |

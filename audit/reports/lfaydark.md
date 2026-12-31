@@ -213,7 +213,7 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Gearheart (Quest) | [akanon](akanon.md) | COMPLETE |
-| Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
+| Innoruuk Symbol Quests | [neriakc](neriakc.md) | COMPLETE |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | COMPLETE |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Pixie Dust (Kelethin Ranger) | [gfaydark](gfaydark.md) | PARTIAL |

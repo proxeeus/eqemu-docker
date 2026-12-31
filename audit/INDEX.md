@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 509, PARTIAL 337, BROKEN 141, MISSING 41, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 524, PARTIAL 331, BROKEN 135, MISSING 38, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -59,7 +59,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [najena](manifests/najena.json) | Najena | Classic | 1 | 0 | 0 | 1 | 8 | 15 | done | [report](reports/najena.md): 1 audited, COMPLETE 1 |
 | [neriaka](manifests/neriaka.json) | Neriak - Foreign Quarter | Classic | 3 | 1 | 3 | 0 | 8 | 31 | done | [report](reports/neriaka.md): 7 audited, PARTIAL 1, BROKEN 3, MISSING 1, REPO_ONLY_EXTRA 2 |
 | [neriakb](manifests/neriakb.json) | Neriak - Commons | Classic | 10 | 1 | 6 | 3 | 6 | 36 | done | [report](reports/neriakb.md): 17 audited, COMPLETE 5, PARTIAL 1, BROKEN 3, MISSING 2, REPO_ONLY_EXTRA 6 |
-| [neriakc](manifests/neriakc.json) | Neriak - 3rd Gate | Classic | 16 | 3 | 12 | 6 | 9 | 48 | done | [report](reports/neriakc.md): 31 audited, COMPLETE 4, PARTIAL 8, BROKEN 4, MISSING 3, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
+| [neriakc](manifests/neriakc.json) | Neriak - 3rd Gate | Classic | 16 | 3 | 12 | 6 | 9 | 48 | done | [report](reports/neriakc.md): 31 audited, COMPLETE 19, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 11 |
 | [northkarana](manifests/northkarana.json) | The Northern Plains of Karana | Classic | 5 | 2 | 2 | 2 | 14 | 30 | done | [report](reports/northkarana.md): 9 audited, COMPLETE 3, PARTIAL 2, BROKEN 2, MISSING 1, WIKI_ONLY_UNVERIFIED 1 |
 | [nro](manifests/nro.json) | Northern Desert of Ro | Classic | 0 | 1 | 1 | 0 | 4 | 20 | done | [report](reports/nro.md): 2 audited, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
 | [oasis](manifests/oasis.json) | Oasis of Marr | Classic | 0 | 0 | 0 | 0 | 4 | 12 | done | [report](reports/oasis.md): 0 audited |
@@ -106,7 +106,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [overthere](manifests/overthere.json) | The Overthere | Kunark | 12 | 0 | 11 | 3 | 15 | 44 | done | [report](reports/overthere.md): 23 audited, COMPLETE 9, PARTIAL 7, REPO_ONLY_EXTRA 7 |
 | [sebilis](manifests/sebilis.json) | The Ruins of Sebilis | Kunark | 0 | 0 | 1 | 0 | 3 | 4 | done | [report](reports/sebilis.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [skyfire](manifests/skyfire.json) | The Skyfire Mountains | Kunark | 0 | 0 | 3 | 0 | 3 | 10 | done | [report](reports/skyfire.md): 3 audited, REPO_ONLY_EXTRA 3 |
-| [soltemple](manifests/soltemple.json) | The Temple of Solusek Ro | Kunark | 31 | 0 | 2 | 9 | 3 | 23 | done | [report](reports/soltemple.md): 33 audited, COMPLETE 7, PARTIAL 20, BROKEN 5, REPO_ONLY_EXTRA 1 |
+| [soltemple](manifests/soltemple.json) | The Temple of Solusek Ro | Kunark | 31 | 0 | 2 | 9 | 3 | 23 | done | [report](reports/soltemple.md): 33 audited, COMPLETE 7, PARTIAL 22, BROKEN 3, REPO_ONLY_EXTRA 1 |
 | [swampofnohope](manifests/swampofnohope.json) | The Swamp of No Hope | Kunark | 2 | 1 | 2 | 0 | 18 | 21 | done | [report](reports/swampofnohope.md): 5 audited, COMPLETE 1, PARTIAL 2, BROKEN 2 |
 | [timorous](manifests/timorous.json) | Timorous Deep | Kunark | 2 | 0 | 1 | 1 | 8 | 55 | done | [report](reports/timorous.md): 3 audited, COMPLETE 1, PARTIAL 1, REPO_ONLY_EXTRA 1 |
 | [trakanon](manifests/trakanon.json) | Trakanon's Teeth | Kunark | 1 | 0 | 1 | 1 | 7 | 40 | done | [report](reports/trakanon.md): 2 audited, PARTIAL 1, REPO_ONLY_EXTRA 1 |

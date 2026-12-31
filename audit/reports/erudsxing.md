@@ -63,7 +63,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Blurred Map Quest | [qeynos](qeynos.md) | PARTIAL |
 | Holy Armor Buff Quest | [qeynos](qeynos.md) | BROKEN |
 | Holy Armor Scroll | [qeynos](qeynos.md) | BROKEN |
-| Mammoth Tusks Quest | [neriakc](neriakc.md) | PARTIAL |
+| Mammoth Tusks Quest | [neriakc](neriakc.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | PARTIAL |
