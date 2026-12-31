@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| a greater spirit (erudsxing) | PARTIAL | MED | The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the Small Gem it can be finished, but Ooglyn also starts the test without a player, so the Small Gem can be had without her or the gem. |
+| a greater spirit (erudsxing) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the Small Gem it can be finished, but Ooglyn also starts the test without a player, so the Small Gem can be had without her or the gem. |
 
 ## Quests
 
 ### a greater spirit (erudsxing)
 
-**a greater spirit (erudsxing)** | **PARTIAL** | **MED** | Classic, EPIC, CROSS_ZONE:freportn, CROSS_ZONE:qey2hh1
+**a greater spirit (erudsxing)** | **COMPLETE** | **MED** | Classic, EPIC, CROSS_ZONE:freportn, CROSS_ZONE:qey2hh1
 
-The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the Small Gem it can be finished, but Ooglyn also starts the test without a player, so the Small Gem can be had without her or the gem.
+(Repaired; at the audit PARTIAL:) The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the Small Gem it can be finished, but Ooglyn also starts the test without a player, so the Small Gem can be had without her or the gem.
 
 `repo:erudsxing/a_greater_spirit`
 
@@ -35,7 +35,7 @@ The Test of Patience, part 3 of wiki:Shaman_Epic_Quest: from Ooglyn's gem to the
 
 **Missing / broken**
 
-- `[Script]` Ooglyn starts the test by herself. Her everyday grid 7 also has a waypoint 7, only 330 units from her spawn point, and arriving there starts the same 6 minute timer. So some minutes after each spawn she leaves, and Srafen and the rest appear with nobody near. The last greater spirit has no timer: it waits there and gives the Small Gem to anyone who says [next path]. A player who brings her the gem late can lose her on the swim. (degrades; [erudsxing/Ooglyn.lua:22](<../../content/quests/erudsxing/Ooglyn.lua#L22>), [erudsxing/Ooglyn.lua:29](<../../content/quests/erudsxing/Ooglyn.lua#L29>), [erudsxing/a_greater_spirit.lua:4](<../../content/quests/erudsxing/a_greater_spirit.lua#L4>), `spawn2:6422`, `grid:98/7`, `grid:98/66`, [server/zone/mob_ai.cpp:1810](<../../server/zone/mob_ai.cpp#L1810>)) `erudsxing-cfa58d`
+- `[Script]` ~~Ooglyn starts the test by herself. Her everyday grid 7 also has a waypoint 7, only 330 units from her spawn point, and arriving there starts the same 6 minute timer. So some minutes after each spawn she leaves, and Srafen and the rest appear with nobody near. The last greater spirit has no timer: it waits there and gives the Small Gem to anyone who says [next path]. A player who brings her the gem late can lose her on the swim.~~ **fixed** (degrades; [erudsxing/Ooglyn.lua:22](<../../content/quests/erudsxing/Ooglyn.lua#L22>), [erudsxing/Ooglyn.lua:29](<../../content/quests/erudsxing/Ooglyn.lua#L29>), [erudsxing/a_greater_spirit.lua:4](<../../content/quests/erudsxing/a_greater_spirit.lua#L4>), `spawn2:6422`, `grid:98/7`, `grid:98/66`, [server/zone/mob_ai.cpp:1810](<../../server/zone/mob_ai.cpp#L1810>)) `erudsxing-cfa58d`
 - `[Script]` Froham offers [be ere soon], but the script only listens for 'be here soon', so repeating his words gets no answer. The talk is optional. (cosmetic; [erudsxing/Froham_the_Forgotten.lua:14](<../../content/quests/erudsxing/Froham_the_Forgotten.lua#L14>), [erudsxing/Froham_the_Forgotten.lua:15](<../../content/quests/erudsxing/Froham_the_Forgotten.lua#L15>)) `erudsxing-aebeb0`
 - `[Grid]` Ooglyn's swim was read from the script and grid 66, not watched in the game. That she reaches the last waypoint is the one link not tested. (cosmetic; [erudsxing/Ooglyn.lua:22](<../../content/quests/erudsxing/Ooglyn.lua#L22>), `grid:98/66`) `erudsxing-2026a2`
 - `[Wiki Discrepancy]` Ooglyn waits 6 minutes before Srafen appears, 4 on the wiki. Abe leaves 4 minutes after his request, 3 on the wiki. (cosmetic; [erudsxing/Ooglyn.lua:24](<../../content/quests/erudsxing/Ooglyn.lua#L24>), [erudsxing/Abe_the_Abandoned.lua:4](<../../content/quests/erudsxing/Abe_the_Abandoned.lua#L4>), `wiki:Shaman_Epic_Quest`) `erudsxing-ce5a61`
