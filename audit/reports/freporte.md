@@ -1497,11 +1497,11 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | PARTIAL |
-| Shark Hunting | [freportn](freportn.md) | BROKEN |
+| Shark Hunting | [freportn](freportn.md) | COMPLETE |
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Painting | [qeynos](qeynos.md) | BROKEN |
 | The Rogue Take | [neriakc](neriakc.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
-| Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |
+| Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

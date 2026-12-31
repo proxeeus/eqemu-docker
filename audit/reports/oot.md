@@ -390,7 +390,7 @@ The last sip of the wiki quest Sentry Xyrin Quest: the exchange works, but it re
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
-| Shark Hunting | [freportn](freportn.md) | BROKEN |
+| Shark Hunting | [freportn](freportn.md) | COMPLETE |
 | Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | The Falchion | [felwithea](felwithea.md) | PARTIAL |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |

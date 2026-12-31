@@ -203,4 +203,4 @@ Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client ha
 | The Painting | [qeynos](qeynos.md) | BROKEN |
 | Toxdil's Poison | [freportw](freportw.md) | COMPLETE |
 | Weapons Delivery | [freportw](freportw.md) | BROKEN |
-| Zimel's Blades (SoulFire) | [freportn](freportn.md) | PARTIAL |
+| Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |
