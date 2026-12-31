@@ -8,27 +8,27 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 9 | 0 | 3 | 2 | 0 | 2 | 2 |
+| 9 | 5 | 0 | 0 | 0 | 2 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bandages for Honeybugger | PARTIAL | HIGH | One to four bandages are taken and raise four factions, but the fifth change hits the wrong Coalition of Tradefolk. |
-| Bug Collection | BROKEN | HIGH | The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops from nothing, so the collection can't be completed. |
+| Bandages for Honeybugger | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) One to four bandages are taken and raise four factions, but the fifth change hits the wrong Coalition of Tradefolk. |
+| Bug Collection | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops from nothing, so the collection can't be completed. |
 | Mooto's Proof | WIKI_ONLY_UNVERIFIED | HIGH | The wiki calls it unsolved or broken and knows neither the wanted item nor a reward. Mooto spawns here but says nothing. |
-| Orc Belts | BROKEN | HIGH | Deputy Budo takes the belt and gives nothing: his script calls string.Format, which doesn't exist, before the reward. |
+| Orc Belts | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Deputy Budo takes the belt and gives nothing: his script calls string.Format, which doesn't exist, before the reward. |
 | Terrorantula Quest | WIKI_ONLY_UNVERIFIED | HIGH | The wiki calls it unsolved, knows no hand-in or reward, and adds that Blixkin never mentions the Terrorantula. Nothing of it exists here. |
 | a tired farmer (misty) | REPO_ONLY_EXTRA | HIGH | A step of the Ranger epic 1.5 pre-quest, which is later than this client; it can't run because the farmer never spawns. |
-| Deputy Tagil (misty) | PARTIAL | HIGH | This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives the payment, but wrong items are lost. |
-| Gunrich (misty) | PARTIAL | MED | This is the pick-up step of the wiki's Blackburrow Stout Quest. The password gives the case, but only to players who are kindly or better with Deeppockets, which the wiki doesn't ask for. |
+| Deputy Tagil (misty) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives the payment, but wrong items are lost. |
+| Gunrich (misty) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) This is the pick-up step of the wiki's Blackburrow Stout Quest. The password gives the case, but only to players who are kindly or better with Deeppockets, which the wiki doesn't ask for. |
 | epicurean halfling (misty) | REPO_ONLY_EXTRA | HIGH | Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will Get You Nowhere', a quest of the Planes of Power era or later, and the grapes have no use here. |
 
 ## Quests
 
 ### Bandages for Honeybugger
 
-**Bandages for Honeybugger** | **PARTIAL** | **HIGH** | Classic
+**Bandages for Honeybugger** | **COMPLETE** | **HIGH** | Classic
 
-One to four bandages are taken and raise four factions, but the fifth change hits the wrong Coalition of Tradefolk.
+(Repaired; at the audit PARTIAL:) One to four bandages are taken and raise four factions, but the fifth change hits the wrong Coalition of Tradefolk.
 
 `wiki:Bandages_for_Honeybugger`
 
@@ -43,7 +43,7 @@ One to four bandages are taken and raise four factions, but the fifth change hit
 **Missing / broken**
 
 - `[Script]` After a good hand-in he also says that he has no need for the item, because that line is not in an else branch. (cosmetic; [misty/Joogl_Honeybugger.pl:31](<../../content/quests/misty/Joogl_Honeybugger.pl#L31>), [misty/Joogl_Honeybugger.pl:32](<../../content/quests/misty/Joogl_Honeybugger.pl#L32>)) `misty-386a07`
-- `[Faction]` The hand-in lowers Coalition of TradeFolk III (5017) instead of Coalition of Tradefolk Underground (336). The wiki names Underground, and Joogl's own faction list has 336 as the opposing one. (degrades; [misty/Joogl_Honeybugger.pl:29](<../../content/quests/misty/Joogl_Honeybugger.pl#L29>), `faction_list:5017`, `npc_faction_entries:2359/336`, `wiki:Bandages_for_Honeybugger`) `misty-54a3c7`
+- `[Faction]` ~~The hand-in lowers Coalition of TradeFolk III (5017) instead of Coalition of Tradefolk Underground (336). The wiki names Underground, and Joogl's own faction list has 336 as the opposing one.~~ **fixed** (degrades; [misty/Joogl_Honeybugger.pl:29](<../../content/quests/misty/Joogl_Honeybugger.pl#L29>), `faction_list:5017`, `npc_faction_entries:2359/336`, `wiki:Bandages_for_Honeybugger`) `misty-54a3c7`
 - `[Wiki Discrepancy]` Gives 10 exp per bandage; the wiki says no experience. (cosmetic; [misty/Joogl_Honeybugger.pl:24](<../../content/quests/misty/Joogl_Honeybugger.pl#L24>), `wiki:Bandages_for_Honeybugger`) `misty-7660e6`
 
 **Steps to full completion**
@@ -67,9 +67,9 @@ One to four bandages are taken and raise four factions, but the fifth change hit
 
 ### Bug Collection
 
-**Bug Collection** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:kithicor, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2
+**Bug Collection** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kithicor, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2
 
-The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops from nothing, so the collection can't be completed.
+(Repaired; at the audit BROKEN:) The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops from nothing, so the collection can't be completed.
 
 `wiki:Bug_Collection`
 
@@ -87,7 +87,7 @@ The dialogue, box, list, recipe and reward work, but the Giant Wasp Wing drops f
 - `[Script]` The hail text offers [swarm], but the script only answers 'swarms'. (cosmetic; [misty/Blixkin_Entopop.pl:12](<../../content/quests/misty/Blixkin_Entopop.pl#L12>), [misty/Blixkin_Entopop.pl:20](<../../content/quests/misty/Blixkin_Entopop.pl#L20>)) `misty-95f529`
 - `[Script]` 'Bug collection' hands out the box at once, so his explanation of the collection on the wiki is never said. (cosmetic; [misty/Blixkin_Entopop.pl:26](<../../content/quests/misty/Blixkin_Entopop.pl#L26>), `wiki:Bug_Collection`) `misty-aea474`
 - `[NPC/Spawn]` Ember appears twice: from her own spawn point and again each time Blixkin spawns. (cosmetic; `spawn2:12093`, [misty/Blixkin_Entopop.pl:60](<../../content/quests/misty/Blixkin_Entopop.pl#L60>)) `misty-47bae6`
-- `[Items/Obtainability]` Giant Wasp Wing (13259) can't be obtained: it is only in lootdrop 26279 of loot table 6570 'A_Giant_Yellowjacket', which no NPC uses. On the wiki it drops from 'a giant wasp' (level 8-10) in Misty Thicket. That NPC doesn't exist here; a giant yellowjacket (33154 and 33155, level 8-9, same wasp race 109) is the closest, but uses loot table 87802, which has the stinger and no wing. (blocks; `items:13259`, `tradeskill_recipe_entries:62520`, `wiki:Giant_Wasp_Wing`, `wiki:A_giant_wasp`, `npc_types:33154`, `lootdrop_entries:88578/13261`, `lootdrop_entries:26279/13259`, `loottable:6570`, `loottable:87802`) `misty-5d226f`
+- `[Items/Obtainability]` ~~Giant Wasp Wing (13259) can't be obtained: it is only in lootdrop 26279 of loot table 6570 'A_Giant_Yellowjacket', which no NPC uses. On the wiki it drops from 'a giant wasp' (level 8-10) in Misty Thicket. That NPC doesn't exist here; a giant yellowjacket (33154 and 33155, level 8-9, same wasp race 109) is the closest, but uses loot table 87802, which has the stinger and no wing.~~ **fixed** (blocks; `items:13259`, `tradeskill_recipe_entries:62520`, `wiki:Giant_Wasp_Wing`, `wiki:A_giant_wasp`, `npc_types:33154`, `lootdrop_entries:88578/13261`, `lootdrop_entries:26279/13259`, `loottable:6570`, `loottable:87802`) `misty-5d226f`
 
 **Steps to full completion**
 
@@ -142,9 +142,9 @@ The wiki calls it unsolved or broken and knows neither the wanted item nor a rew
 
 ### Orc Belts
 
-**Orc Belts** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:commons
+**Orc Belts** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:commons
 
-Deputy Budo takes the belt and gives nothing: his script calls string.Format, which doesn't exist, before the reward.
+(Repaired; at the audit BROKEN:) Deputy Budo takes the belt and gives nothing: his script calls string.Format, which doesn't exist, before the reward.
 
 `wiki:Orc_Belts`
 
@@ -158,10 +158,10 @@ Deputy Budo takes the belt and gives nothing: his script calls string.Format, wh
 
 **Missing / broken**
 
-- `[Script]` event_trade stops at string.Format, so the belt is lost and no faction, exp or coin is given. (blocks; [misty/Deputy_Budo.lua:33](<../../content/quests/misty/Deputy_Budo.lua#L33>), [content/lua_modules/string_ext.lua:12](<../../content/lua_modules/string_ext.lua#L12>)) `misty-597f2b`
-- `[Script]` The same error silences his answers to 'hail' and 'reporting for duty', the only texts that lead to [Clan Runnyeye] and ask for the belts. (degrades; [misty/Deputy_Budo.lua:13](<../../content/quests/misty/Deputy_Budo.lua#L13>), [misty/Deputy_Budo.lua:19](<../../content/quests/misty/Deputy_Budo.lua#L19>)) `misty-8af3c4`
-- `[Script]` Wrong or extra items are kept: event_trade has no return_items. The wiki says belts go in one at a time, so extra belts are lost too. (degrades; [misty/Deputy_Budo.lua:25](<../../content/quests/misty/Deputy_Budo.lua#L25>), [misty/Deputy_Budo.lua:44](<../../content/quests/misty/Deputy_Budo.lua#L44>)) `misty-bee7dc`
-- `[Items/Obtainability]` The Tagglefoot Tingle Drink (13024) of the wiki's reward is not given. (degrades; [misty/Deputy_Budo.lua:43](<../../content/quests/misty/Deputy_Budo.lua#L43>), `items:13024`, `wiki:Orc_Belts`) `misty-491b07`
+- `[Script]` ~~event_trade stops at string.Format, so the belt is lost and no faction, exp or coin is given.~~ **fixed** (blocks; [misty/Deputy_Budo.lua:33](<../../content/quests/misty/Deputy_Budo.lua#L33>), [content/lua_modules/string_ext.lua:12](<../../content/lua_modules/string_ext.lua#L12>)) `misty-597f2b`
+- `[Script]` ~~The same error silences his answers to 'hail' and 'reporting for duty', the only texts that lead to [Clan Runnyeye] and ask for the belts.~~ **fixed** (degrades; [misty/Deputy_Budo.lua:13](<../../content/quests/misty/Deputy_Budo.lua#L13>), [misty/Deputy_Budo.lua:19](<../../content/quests/misty/Deputy_Budo.lua#L19>)) `misty-8af3c4`
+- `[Script]` ~~Wrong or extra items are kept: event_trade has no return_items. The wiki says belts go in one at a time, so extra belts are lost too.~~ **fixed** (degrades; [misty/Deputy_Budo.lua:25](<../../content/quests/misty/Deputy_Budo.lua#L25>), [misty/Deputy_Budo.lua:44](<../../content/quests/misty/Deputy_Budo.lua#L44>)) `misty-bee7dc`
+- `[Items/Obtainability]` ~~The Tagglefoot Tingle Drink (13024) of the wiki's reward is not given.~~ **fixed** (degrades; [misty/Deputy_Budo.lua:43](<../../content/quests/misty/Deputy_Budo.lua#L43>), `items:13024`, `wiki:Orc_Belts`) `misty-491b07`
 - `[Wiki Discrepancy]` Coin is random, 1-10 of each kind up to 10 platinum; the wiki has 9 gold. (cosmetic; [misty/Deputy_Budo.lua:27](<../../content/quests/misty/Deputy_Budo.lua#L27>), `wiki:Orc_Belts`) `misty-4fc60b`
 
 **Steps to full completion**
@@ -221,9 +221,9 @@ A step of the Ranger epic 1.5 pre-quest, which is later than this client; it can
 
 ### Deputy Tagil (misty)
 
-**Deputy Tagil (misty)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:rivervale
+**Deputy Tagil (misty)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:rivervale
 
-This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives the payment, but wrong items are lost.
+(Repaired; at the audit PARTIAL:) This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives the payment, but wrong items are lost.
 
 `repo:misty/Deputy_Tagil`
 
@@ -236,7 +236,7 @@ This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives th
 
 **Missing / broken**
 
-- `[Script]` Wrong or extra items are kept: event_trade has no return_items. (degrades; [misty/Deputy_Tagil.lua:1](<../../content/quests/misty/Deputy_Tagil.lua#L1>), [misty/Deputy_Tagil.lua:10](<../../content/quests/misty/Deputy_Tagil.lua#L10>)) `misty-811d19`
+- `[Script]` ~~Wrong or extra items are kept: event_trade has no return_items.~~ **fixed** (degrades; [misty/Deputy_Tagil.lua:1](<../../content/quests/misty/Deputy_Tagil.lua#L1>), [misty/Deputy_Tagil.lua:10](<../../content/quests/misty/Deputy_Tagil.lua#L10>)) `misty-811d19`
 
 **Steps to full completion**
 
@@ -249,9 +249,9 @@ This is the middle step of the wiki quest Deputy Tagil's Debt. The note gives th
 
 ### Gunrich (misty)
 
-**Gunrich (misty)** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:rivervale
+**Gunrich (misty)** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:rivervale
 
-This is the pick-up step of the wiki's Blackburrow Stout Quest. The password gives the case, but only to players who are kindly or better with Deeppockets, which the wiki doesn't ask for.
+(Repaired; at the audit PARTIAL:) This is the pick-up step of the wiki's Blackburrow Stout Quest. The password gives the case, but only to players who are kindly or better with Deeppockets, which the wiki doesn't ask for.
 
 `repo:misty/Gunrich`
 
@@ -265,7 +265,7 @@ This is the pick-up step of the wiki's Blackburrow Stout Quest. The password giv
 
 **Missing / broken**
 
-- `[Faction]` Gunrich refuses everybody below kindly with Deeppockets. No starting character reaches that, while Rueppy sends any stranger and the wiki lists the quest for level 1 without a faction. That the check is unintended is an inference from the wiki. (degrades; [misty/Gunrich.pl:2](<../../content/quests/misty/Gunrich.pl#L2>), [rivervale/Rueppy_Kutpurse.lua:11](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L11>), [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), `wiki:Blackburrow_Stout_Quest`) `misty-84ab3c`
+- `[Faction]` ~~Gunrich refuses everybody below kindly with Deeppockets. No starting character reaches that, while Rueppy sends any stranger and the wiki lists the quest for level 1 without a faction. That the check is unintended is an inference from the wiki.~~ **fixed** (degrades; [misty/Gunrich.pl:2](<../../content/quests/misty/Gunrich.pl#L2>), [rivervale/Rueppy_Kutpurse.lua:11](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L11>), [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), `wiki:Blackburrow_Stout_Quest`) `misty-84ab3c`
 - `[Wiki Discrepancy]` His answer to the password differs from the wiki's goblin speech ('Tell Rueppy hellos from Gunrich'). (cosmetic; [misty/Gunrich.pl:7](<../../content/quests/misty/Gunrich.pl#L7>), `wiki:Blackburrow_Stout_Quest`) `misty-ea98a9`
 
 **Steps to full completion**

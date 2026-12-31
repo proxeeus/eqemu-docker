@@ -74,7 +74,7 @@ The stout run can be finished, but Gunrich only deals with players who are kindl
 
 **Missing / broken**
 
-- `[Faction]` Gunrich gives the case only at kindly or better (500). A halfling starts at no more than 125 with Deeppockets, and nothing in this quest raises it. The wiki has the quest for level 1 with no minimum faction, and Rueppy sends anyone. (degrades; [misty/Gunrich.pl:2](<../../content/quests/misty/Gunrich.pl#L2>), `npc_faction:175`, `wiki:Blackburrow_Stout_Quest`) `rivervale-54f8d0`
+- `[Faction]` ~~Gunrich gives the case only at kindly or better (500). A halfling starts at no more than 125 with Deeppockets, and nothing in this quest raises it. The wiki has the quest for level 1 with no minimum faction, and Rueppy sends anyone.~~ **fixed** (degrades; [misty/Gunrich.pl:2](<../../content/quests/misty/Gunrich.pl#L2>), `npc_faction:175`, `wiki:Blackburrow_Stout_Quest`) `rivervale-54f8d0`
 - `[Faction]` Handing in the case changes no faction. The wiki lists Deeppockets, Circle of Unseen Hands, Coalition of Tradefolk and Carson McCabe better and Merchants of Rivervale worse. (degrades; [rivervale/Rueppy_Kutpurse.lua:25](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L25>), `wiki:Blackburrow_Stout_Quest`) `rivervale-f2469a`
 - `[Wiki Discrepancy]` Most lines of Rueppy and Gunrich differ from the wiki, and the case pays 2p 1g 1s 5c instead of 4s 4c. (cosmetic; [rivervale/Rueppy_Kutpurse.lua:24](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L24>), [rivervale/Rueppy_Kutpurse.lua:27](<../../content/quests/rivervale/Rueppy_Kutpurse.lua#L27>), [misty/Gunrich.pl:7](<../../content/quests/misty/Gunrich.pl#L7>), `wiki:Blackburrow_Stout_Quest`) `rivervale-24ef86`
 
@@ -137,7 +137,7 @@ Both hand-ins work and give the wiki's four items, but Deputy Tagil keeps wrong 
 
 **Missing / broken**
 
-- `[Script]` Deputy Tagil keeps wrong or extra items: event_trade has no return_items. (degrades; [misty/Deputy_Tagil.lua:1-10](<../../content/quests/misty/Deputy_Tagil.lua#L1>)) `rivervale-75c57a`
+- `[Script]` ~~Deputy Tagil keeps wrong or extra items: event_trade has no return_items.~~ **fixed** (degrades; [misty/Deputy_Tagil.lua:1-10](<../../content/quests/misty/Deputy_Tagil.lua#L1>)) `rivervale-75c57a`
 - `[Faction]` The wiki requires amiable with Storm Reapers for the note and for the payment. Uner checks neither. (degrades; [rivervale/Uner_Gnarltrunk.lua:4](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L4>), [rivervale/Uner_Gnarltrunk.lua:13](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L13>), `wiki:Deputy_Tagil's_Debt`) `rivervale-067ebc`
 - `[Wiki Discrepancy]` Uner doesn't pay the 12 copper that the wiki lists next to the item. (cosmetic; [rivervale/Uner_Gnarltrunk.lua:13-21](<../../content/quests/rivervale/Uner_Gnarltrunk.lua#L13>), `wiki:Deputy_Tagil's_Debt`) `rivervale-4a68cc`
 
@@ -228,7 +228,7 @@ Works: three honeycombs and 30 gold give the Honey Jum, with the wiki's faction 
 
 - `[Script]` Kizzie sends the player to tell Joogl about the honeycombs, but he has no answer to that. His hail leads to [hurt], which works. (cosmetic; [rivervale/Kizzie_Mintopp.lua:15](<../../content/quests/rivervale/Kizzie_Mintopp.lua#L15>), [misty/Joogl_Honeybugger.pl:1-9](<../../content/quests/misty/Joogl_Honeybugger.pl#L1>)) `rivervale-530fef`
 - `[Script]` After thanking for the bandage Joogl also says that he has no need for the item. (cosmetic; [misty/Joogl_Honeybugger.pl:31-33](<../../content/quests/misty/Joogl_Honeybugger.pl#L31>)) `rivervale-d1dfc1`
-- `[Faction]` The optional bandage step lowers Coalition of TradeFolk III (5017). Joogl's own faction group uses Coalition of Tradefolk Underground (336), as does the wiki. This belongs to Bandages for Honeybugger. (cosmetic; [misty/Joogl_Honeybugger.pl:29](<../../content/quests/misty/Joogl_Honeybugger.pl#L29>), `npc_faction_entries:2359/336`, `wiki:Honey_Jum_Quest`) `rivervale-9b4b24`
+- `[Faction]` ~~The optional bandage step lowers Coalition of TradeFolk III (5017). Joogl's own faction group uses Coalition of Tradefolk Underground (336), as does the wiki. This belongs to Bandages for Honeybugger.~~ **fixed** (cosmetic; [misty/Joogl_Honeybugger.pl:29](<../../content/quests/misty/Joogl_Honeybugger.pl#L29>), `npc_faction_entries:2359/336`, `wiki:Honey_Jum_Quest`) `rivervale-9b4b24`
 
 **Steps to full completion**
 
@@ -801,7 +801,7 @@ Allies of the Guardians get the ring for the right question, but the hint for it
 **Missing / broken**
 
 - `[Script]` Hendi has no branch for the ring, so once its single charge is used it never works again. Ghobber promises healing 'at any time'. (degrades; [rivervale/Hendi_Mrubble.lua:22](<../../content/quests/rivervale/Hendi_Mrubble.lua#L22>), [rivervale/Hendi_Mrubble.lua:26](<../../content/quests/rivervale/Hendi_Mrubble.lua#L26>), [rivervale/Marshal_Ghobber.lua:13](<../../content/quests/rivervale/Marshal_Ghobber.lua#L13>), `wiki:Squad_Ring`) `rivervale-dd9c38`
-- `[Script]` The question 'Am I one with the Wall?' is only told by Deputy Budo after a belt hand-in, and his script stops at string.Format, which doesn't exist, before he says it. See wiki:Orc_Belts. (degrades; [misty/Deputy_Budo.lua:33](<../../content/quests/misty/Deputy_Budo.lua#L33>)) `rivervale-b5d2fa`
+- `[Script]` ~~The question 'Am I one with the Wall?' is only told by Deputy Budo after a belt hand-in, and his script stops at string.Format, which doesn't exist, before he says it. See wiki:Orc_Belts.~~ **fixed** (degrades; [misty/Deputy_Budo.lua:33](<../../content/quests/misty/Deputy_Budo.lua#L33>)) `rivervale-b5d2fa`
 - `[Script]` 'new to the squad' gets no answer from allies and warmly regarded players, so they are never sent to Budo. (degrades; [rivervale/Marshal_Ghobber.lua:8](<../../content/quests/rivervale/Marshal_Ghobber.lua#L8>)) `rivervale-2d3258`
 - `[Wiki Discrepancy]` The ring needs ally here. The wiki says warmly or better, but also that dropping to warmly ends the dialogue. (cosmetic; [rivervale/Marshal_Ghobber.lua:12](<../../content/quests/rivervale/Marshal_Ghobber.lua#L12>), `wiki:Wall_Squad_Ring`) `rivervale-50a17d`
 
