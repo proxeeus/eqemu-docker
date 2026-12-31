@@ -164,6 +164,6 @@ Halloween trick-or-treat script for an NPC that doesn't exist in the database; s
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
-| The Visiting Priestess | [najena](najena.md) | BROKEN |
+| The Visiting Priestess | [najena](najena.md) | COMPLETE |
 | Weeping Wand Quest | [soltemple](soltemple.md) | PARTIAL |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

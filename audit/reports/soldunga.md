@@ -22,4 +22,4 @@ No quest starts in this zone.
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Staff of Temperate Flux Quest | [soltemple](soltemple.md) | PARTIAL |
-| The Visiting Priestess | [najena](najena.md) | BROKEN |
+| The Visiting Priestess | [najena](najena.md) | COMPLETE |

@@ -131,7 +131,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [mischiefplane](reports/mischiefplane.md): Vinny's Denizens of Mischief faction gain is missing and its amount is not recorded in any source, so someone must pick a value.
 - [x] [misty](reports/misty.md): Should Gunrich keep his kindly-with-Deeppockets check for the Blackburrow Stout case? The wiki has none. *Done 2026-12-31: check removed.*
 - [x] [misty](reports/misty.md): Should the giant yellowjackets drop the Giant Wasp Wing in place of the wiki's 'a giant wasp', which doesn't exist here? *Done 2026-12-31: yes, at about 10% as in P2002.*
-- [ ] [najena](reports/najena.md): The neriak audit wants to turn npc 41104 (vengeful_spirit) into the Leatherfoot spy, but The Visiting Priestess needs that NPC: make the spy a new NPC, or copy 41104 first.
+- [x] [najena](reports/najena.md): The neriak audit wants to turn npc 41104 (vengeful_spirit) into the Leatherfoot spy, but The Visiting Priestess needs that NPC: make the spy a new NPC, or copy 41104 first. *Done 2026-12-31: the spirit is the new NPC 41106, as in P2002; 41104 is free for the spy.*
 - [ ] [nektulos](reports/nektulos.md): Lovar N`Mare sends anyone to Hate or Sky for a soulstone, but his script is in nektulos while he stands in neriakb: delete it (the wiki says only the wizard spells lead there) or move it to neriakb?
 - [ ] [neriaka](reports/neriaka.md): Keep the Grobb trolls Bregna and Filrog in Neriak, or delete their spawns? The wiki lists them only in Grobb, and no era evidence was found.
 - [ ] [neriakb](reports/neriakb.md): Choose the coin Ambassador K`Ryn gives for the letter; the wiki only says 'some change'.

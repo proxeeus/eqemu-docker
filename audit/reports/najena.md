@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| The Visiting Priestess | BROKEN | HIGH | The staves can be collected and the priestess and Nallar have scripts, but the priestess refuses every player race and Zanotix, the spirit and the hammer are missing. |
+| The Visiting Priestess | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The staves can be collected and the priestess and Nallar have scripts, but the priestess refuses every player race and Zanotix, the spirit and the hammer are missing. |
 
 ## Quests
 
 ### The Visiting Priestess
 
-**The Visiting Priestess** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:permafrost, CROSS_ZONE:lakerathe, CROSS_ZONE:beholder, CROSS_ZONE:soldunga, CROSS_ZONE:neriakc, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakb
+**The Visiting Priestess** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:permafrost, CROSS_ZONE:lakerathe, CROSS_ZONE:beholder, CROSS_ZONE:soldunga, CROSS_ZONE:neriakc, CROSS_ZONE:mistmoore, CROSS_ZONE:neriakb
 
-The staves can be collected and the priestess and Nallar have scripts, but the priestess refuses every player race and Zanotix, the spirit and the hammer are missing.
+(Repaired; at the audit BROKEN:) The staves can be collected and the priestess and Nallar have scripts, but the priestess refuses every player race and Zanotix, the spirit and the hammer are missing.
 
 `wiki:The_Visiting_Priestess`
 
@@ -36,10 +36,10 @@ The staves can be collected and the priestess and Nallar have scripts, but the p
 
 **Missing / broken**
 
-- `[Script]` Zanotix has no hand-in: he takes neither the Vial of Noble's Blood nor the 75 platinum, and he keeps the coins. He never calls the spirit. (blocks; [neriakb/Zanotix_Ixtaz.pl:1](<../../content/quests/neriakb/Zanotix_Ixtaz.pl#L1>), `npc_types:41044`) `najena-3b676e`
-- `[Script]` Nobody gives the Blued Two-Handed Hammer. An npc vengeful_spirit (41104) exists, but it has no script, and only Draxiz spawns it, by mistake, for another quest. (blocks; `items:6403`, `npc_types:41104`, [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>)) `najena-188f0e`
-- `[Script]` Her talk can't be followed. She asks 'Are you the champion Najena sent for?' but only 'champion of Najena' works, not 'I am the champion', and the speech that asks for the staves needs 'happened to the Ankexfen', a name that nothing before it explains. (degrades; [najena/a_visiting_priestess.pl:18](<../../content/quests/najena/a_visiting_priestess.pl#L18>), [najena/a_visiting_priestess.pl:20](<../../content/quests/najena/a_visiting_priestess.pl#L20>), [najena/a_visiting_priestess.pl:26](<../../content/quests/najena/a_visiting_priestess.pl#L26>)) `najena-85dd3a`
-- `[Faction]` The priestess only takes the staves at indifferent or better, and her primary faction is Najena. All player races have -875 there and nothing raises that faction, so she returns the staves. Opening the trade ends invisibility and sneak; only a tree or object illusion would pass. Her hits and text belong to Priests of Innoruuk, and on the wiki apprehensive is enough. (blocks; [najena/a_visiting_priestess.pl:33](<../../content/quests/najena/a_visiting_priestess.pl#L33>), `npc_faction:19958`, [server/zone/client.cpp:8133](<../../server/zone/client.cpp#L8133>), [server/zone/mob.cpp:8143](<../../server/zone/mob.cpp#L8143>), `wiki:A_Visiting_Priestess`) `najena-54d0cf`
+- `[Script]` ~~Zanotix has no hand-in: he takes neither the Vial of Noble's Blood nor the 75 platinum, and he keeps the coins. He never calls the spirit.~~ **fixed** (blocks; [neriakb/Zanotix_Ixtaz.pl:1](<../../content/quests/neriakb/Zanotix_Ixtaz.pl#L1>), `npc_types:41044`) `najena-3b676e`
+- `[Script]` ~~Nobody gives the Blued Two-Handed Hammer. An npc vengeful_spirit (41104) exists, but it has no script, and only Draxiz spawns it, by mistake, for another quest.~~ **fixed** (blocks; `items:6403`, `npc_types:41104`, [neriakb/Draxiz_N-Ryt.pl:14](<../../content/quests/neriakb/Draxiz_N-Ryt.pl#L14>)) `najena-188f0e`
+- `[Script]` ~~Her talk can't be followed. She asks 'Are you the champion Najena sent for?' but only 'champion of Najena' works, not 'I am the champion', and the speech that asks for the staves needs 'happened to the Ankexfen', a name that nothing before it explains.~~ **fixed** (degrades; [najena/a_visiting_priestess.pl:18](<../../content/quests/najena/a_visiting_priestess.pl#L18>), [najena/a_visiting_priestess.pl:20](<../../content/quests/najena/a_visiting_priestess.pl#L20>), [najena/a_visiting_priestess.pl:26](<../../content/quests/najena/a_visiting_priestess.pl#L26>)) `najena-85dd3a`
+- `[Faction]` ~~The priestess only takes the staves at indifferent or better, and her primary faction is Najena. All player races have -875 there and nothing raises that faction, so she returns the staves. Opening the trade ends invisibility and sneak; only a tree or object illusion would pass. Her hits and text belong to Priests of Innoruuk, and on the wiki apprehensive is enough.~~ **fixed** (blocks; [najena/a_visiting_priestess.pl:33](<../../content/quests/najena/a_visiting_priestess.pl#L33>), `npc_faction:19958`, [server/zone/client.cpp:8133](<../../server/zone/client.cpp#L8133>), [server/zone/mob.cpp:8143](<../../server/zone/mob.cpp#L8143>), `wiki:A_Visiting_Priestess`) `najena-54d0cf`
 - `[Wiki Discrepancy]` On the wiki the staves can be given one at a time and the scroll lies on the ground afterwards. Here all four go in one hand-in and the scroll goes to the cursor. (cosmetic; [najena/a_visiting_priestess.pl:38](<../../content/quests/najena/a_visiting_priestess.pl#L38>), `wiki:The_Visiting_Priestess`) `najena-1dcef6`
 
 **Steps to full completion**
