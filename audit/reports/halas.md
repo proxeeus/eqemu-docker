@@ -8,38 +8,38 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 38 | 13 | 13 | 2 | 1 | 0 | 9 |
+| 38 | 28 | 1 | 0 | 0 | 0 | 9 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Become PvP (Halas) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
-| Cindl's Polar Bear Collection | PARTIAL | HIGH | A Polar Bear Skin gives a random piece of tattered armor and 1 gold, but six of the 13 rewards on the wiki are missing. |
+| Cindl's Polar Bear Collection | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) A Polar Bear Skin gives a random piece of tattered armor and 1 gold, but six of the 13 rewards on the wiki are missing. |
 | Cindl's Wristband Collection | COMPLETE | HIGH | Two Wrath Orc Wristbands give large leather gloves, large raw-hide leggings or a large raw-hide tunic. |
 | Disease Cures | COMPLETE | HIGH | Works: two wooly fungus for Cure Disease. |
-| Gnoll Bounty | PARTIAL | HIGH | The hand-in works, but the reply that leads a new player to the bounty is missing. |
+| Gnoll Bounty | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works, but the reply that leads a new player to the bounty is missing. |
 | Gnoll Fur | COMPLETE | HIGH | Works: 64 patches sewn in three steps make the bundle, and Ysanna trades it for the Fang of the Wolf. |
-| Goblin Caster Necklace | PARTIAL | HIGH | The quest can be finished with Shattered Caster Beads, as Shamus takes a necklace 'in any condition'. Intact Caster Beads drop nowhere, so the Gavel of Justice can't be earned. |
+| Goblin Caster Necklace | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The quest can be finished with Shattered Caster Beads, as Shamus takes a necklace 'in any condition'. Intact Caster Beads drop nowhere, so the Gavel of Justice can't be earned. |
 | Guild Summons - Rogues of the White Rose | COMPLETE | HIGH | Works: the starting note gives the tunic, faction and experience. |
-| Guild Summons - Shamen of Justice | PARTIAL | HIGH | The starting note gives the tunic and experience, but one of the five faction changes goes to the wrong faction. |
+| Guild Summons - Shamen of Justice | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but one of the five faction changes goes to the wrong faction. |
 | Guild Summons - Wolves of the North | COMPLETE | MED | Works: the starting note gives the tunic, faction and experience; the faction list differs from the wiki. |
 | Head of Granin O'Gill | COMPLETE | HIGH | Works from the greeting to the random Shaman spell. |
-| Ice Goblin Necklaces | PARTIAL | MED | Can be finished with the right text, bag, recipe and factions, but the faction requirement is missing. |
-| Ivan McMannus' Remains | BROKEN | HIGH | The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under the ground, so the box can't be filled. |
-| Karana Clovers | PARTIAL | HIGH | Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward roll gives nothing, and the amiable requirement is missing. |
+| Ice Goblin Necklaces | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be finished with the right text, bag, recipe and factions, but the faction requirement is missing. |
+| Ivan McMannus' Remains | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under the ground, so the box can't be filled. |
+| Karana Clovers | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward roll gives nothing, and the amiable requirement is missing. |
 | Langseax Quest | COMPLETE | HIGH | Works from Renth's request to both Langseaxes. Frostbite finds Basil or Paglan at random, and each head gives its own weapon. |
-| Lion Meat Shipment Quest | PARTIAL | HIGH | Can be finished, but Misla's step is wrong: Einhorst hands out the shipment himself, and Misla gives the Lion Delight, the quest's reward, for free. |
-| Magic Elixir for the Warriors | PARTIAL | HIGH | The whole elixir round works, but Dargon only lets amiable players start it; the wiki says indifferent and apprehensive ones can too. |
-| Mammoth Calf Hides | PARTIAL | HIGH | Four hides give a random Black Wolf piece, but Cappi also asks and rewards players he should refuse for their faction. |
+| Lion Meat Shipment Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished, but Misla's step is wrong: Einhorst hands out the shipment himself, and Misla gives the Lion Delight, the quest's reward, for free. |
+| Magic Elixir for the Warriors | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The whole elixir round works, but Dargon only lets amiable players start it; the wiki says indifferent and apprehensive ones can too. |
+| Mammoth Calf Hides | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four hides give a random Black Wolf piece, but Cappi also asks and rewards players he should refuse for their faction. |
 | Poison Cures | COMPLETE | HIGH | Works: mammoth steaks for Cure Poison. |
-| The Bread Shipment (Halas) | MISSING | HIGH | Nothing of this quest exists except the bread: Hetie only greets, and the baker Jarlen Meadowgreen isn't in the database. |
+| The Bread Shipment (Halas) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Hetie only greets, and the baker Jarlen Meadowgreen isn't in the database. |
 | The Cigar | COMPLETE | HIGH | Works: Dok's jar combines six honeycombs, and the full jar gives the Everburn Candle. |
-| The Seax | PARTIAL | MED | Can be finished and gives the right item, but the amiable requirement is missing. |
+| The Seax | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Can be finished and gives the right item, but the amiable requirement is missing. |
 | The Vengeful Musicians | COMPLETE | HIGH | Works from the greeting to Garsen's Brewing List. |
 | Tribunal Healing | COMPLETE | HIGH | Works: 10 gold for a heal. |
-| Tribunal Initiate | PARTIAL | HIGH | The poster errand works up to the Initiate Symbol, but the faction changes of the last two hand-ins are wrong. |
-| Wooly Fungus Quest | PARTIAL | HIGH | Works from the jar to the spell and 9 gold, but two of the five factions are the wrong ones and indifferent players may do it. |
+| Tribunal Initiate | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The poster errand works up to the Initiate Symbol, but the faction changes of the last two hand-ins are wrong. |
+| Wooly Fungus Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from the jar to the spell and 9 gold, but two of the five factions are the wrong ones and indifferent players may do it. |
 | Balgros McMichael (halas) | REPO_ONLY_EXTRA | MED | Later era: Justice newbie armor and the Cudgel of Justice for Barbarian shamans. All of it works. Remove it if later newbie armor isn't wanted. |
-| Cappi McTarnigal (halas) | BROKEN | HIGH | A custom murder mystery about a troll disguised as Frenegan. The client can't see either mask, and the story stops without an ending. |
+| Cappi McTarnigal (halas) | PARTIAL | HIGH | (Repaired; at the audit BROKEN:) A custom murder mystery about a troll disguised as Frenegan. The client can't see either mask, and the story stops without an ending. |
 | Conladan Kevellian (halas) | REPO_ONLY_EXTRA | HIGH | Later era: White Rose newbie armor and dagger for Barbarian rogues. All of it works, but the wiki marks two of its ingredients "not classic". Remove it. |
 | Elyn Connoy (halas) | REPO_ONLY_EXTRA | HIGH | Later era: the Rogue Epic 1.5 pre-quest. It can't be finished, since the satchel Elyn wants has no source. Remove it. |
 | Field Priest Keven (halas) | REPO_ONLY_EXTRA | HIGH | Later era: the Beastlord guild summons. It doesn't work, since the NPC never spawns and the script's file name doesn't match him. Remove it. |
@@ -47,7 +47,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Haladorf Wuirgon (halas) | REPO_ONLY_EXTRA | HIGH | Later era: Berserker newbie armor and axe. The axe hand-in works, the boots instructions are wrong, and no class of this client can use the rewards. Remove it. |
 | Hoyce MacTaegan (halas) | REPO_ONLY_EXTRA | HIGH | Later era: the Beastlord newbie armor quest. It works in full, but Beastlord is not a class of this client and the wiki marks the set "not classic". Remove it. |
 | Kevan McPherson (halas) | REPO_ONLY_EXTRA | MED | Later era: one loose step of a Froglok trainer's shield chain. Nothing sends the player to Kevan and the mold he gives has no use. Remove the step. |
-| Marton Stringsinger (halas) | PARTIAL | HIGH | The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them. |
+| Marton Stringsinger (halas) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them. |
 | Rollian Galothar (halas) | REPO_ONLY_EXTRA | HIGH | Later era: Northern Wolf newbie armor and sword for barbarian warriors. All of it works. Remove it if later newbie armor isn't wanted. |
 | Ysanna MacGibbon (halas) | REPO_ONLY_EXTRA | HIGH | Later era: a sketch for later rogue poisons. It can't be done, since the Shrieking Ahlspiess has no source. Remove lines 13-18 and 32-36. |
 
@@ -85,9 +85,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Cindl's Polar Bear Collection
 
-**Cindl's Polar Bear Collection** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Cindl's Polar Bear Collection** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-A Polar Bear Skin gives a random piece of tattered armor and 1 gold, but six of the 13 rewards on the wiki are missing.
+(Repaired; at the audit PARTIAL:) A Polar Bear Skin gives a random piece of tattered armor and 1 gold, but six of the 13 rewards on the wiki are missing.
 
 `wiki:Cindl's_Polar_Bear_Collection`
 
@@ -101,7 +101,7 @@ A Polar Bear Skin gives a random piece of tattered armor and 1 gold, but six of 
 
 **Missing / broken**
 
-- `[Script]` The random list only has the seven tattered pieces. The five Large Patchwork pieces and the Large Raw-hide Leggings are missing. (degrades; [halas/Cindl.lua:18](<../../content/quests/halas/Cindl.lua#L18>), `wiki:Cindl's_Polar_Bear_Collection`, `items:2130`) `halas-26ce00`
+- `[Script]` ~~The random list only has the seven tattered pieces. The five Large Patchwork pieces and the Large Raw-hide Leggings are missing.~~ **fixed** (degrades; [halas/Cindl.lua:18](<../../content/quests/halas/Cindl.lua#L18>), `wiki:Cindl's_Polar_Bear_Collection`, `items:2130`) `halas-26ce00`
 - `[Wiki Discrepancy]` The hand-in also lowers Rogues of the White Rose by 5, which the wiki doesn't mention. (cosmetic; [halas/Cindl.lua:23](<../../content/quests/halas/Cindl.lua#L23>), `wiki:Cindl's_Polar_Bear_Collection`) `halas-7203b6`
 
 **Steps to full completion**
@@ -157,9 +157,9 @@ Works: two wooly fungus for Cure Disease.
 
 ### Gnoll Bounty
 
-**Gnoll Bounty** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:blackburrow
+**Gnoll Bounty** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:blackburrow
 
-The hand-in works, but the reply that leads a new player to the bounty is missing.
+(Repaired; at the audit PARTIAL:) The hand-in works, but the reply that leads a new player to the bounty is missing.
 
 `wiki:Gnoll_Bounty`
 
@@ -173,7 +173,7 @@ The hand-in works, but the reply that leads a new player to the bounty is missin
 
 **Missing / broken**
 
-- `[Script]` The wiki's second reply to 'I serve Halas', which offers the [gnoll bounty], is missing. Everyone gets the troopers and goblins line, so the bounty is named only after the necklace quest. (degrades; [halas/Lysbith_McNaff.lua:4-5](<../../content/quests/halas/Lysbith_McNaff.lua#L4>), [halas/Lysbith_McNaff.lua:32](<../../content/quests/halas/Lysbith_McNaff.lua#L32>), `wiki:Gnoll_Bounty`) `halas-1a7781`
+- `[Script]` ~~The wiki's second reply to 'I serve Halas', which offers the [gnoll bounty], is missing. Everyone gets the troopers and goblins line, so the bounty is named only after the necklace quest.~~ **fixed** (degrades; [halas/Lysbith_McNaff.lua:4-5](<../../content/quests/halas/Lysbith_McNaff.lua#L4>), [halas/Lysbith_McNaff.lua:32](<../../content/quests/halas/Lysbith_McNaff.lua#L32>), `wiki:Gnoll_Bounty`) `halas-1a7781`
 - `[Wiki Discrepancy]` Always gives an Iron Ration and 5 gold. The wiki has 2-5 gold and one of Iron Ration, Ration, Torch or Water Flask. (cosmetic; [halas/Lysbith_McNaff.lua:44-46](<../../content/quests/halas/Lysbith_McNaff.lua#L44>), `wiki:Gnoll_Bounty`) `halas-0d85b6`
 
 **Steps to full completion**
@@ -220,9 +220,9 @@ Works: 64 patches sewn in three steps make the bundle, and Ysanna trades it for 
 
 ### Goblin Caster Necklace
 
-**Goblin Caster Necklace** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Goblin Caster Necklace** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-The quest can be finished with Shattered Caster Beads, as Shamus takes a necklace 'in any condition'. Intact Caster Beads drop nowhere, so the Gavel of Justice can't be earned.
+(Repaired; at the audit PARTIAL:) The quest can be finished with Shattered Caster Beads, as Shamus takes a necklace 'in any condition'. Intact Caster Beads drop nowhere, so the Gavel of Justice can't be earned.
 
 `wiki:Goblin_Caster_Necklace`
 
@@ -237,8 +237,8 @@ The quest can be finished with Shattered Caster Beads, as Shamus takes a necklac
 
 **Missing / broken**
 
-- `[Items/Obtainability]` Caster Beads 13969 have no source: no drop, merchant, recipe or script. They are the only way to the Gavel of Justice. The wiki has them drop from the goblin casters. (degrades; `items:13969`, `items:6028`, `lootdrop_entries:87834/13968`, `wiki:Caster_Beads`) `halas-521752`
-- `[Faction]` The wiki requires amiable or better. The script checks nothing, neither in the dialogue nor at the hand-in. (degrades; [halas/Shamus_Felligan.lua:3](<../../content/quests/halas/Shamus_Felligan.lua#L3>), [halas/Shamus_Felligan.lua:15](<../../content/quests/halas/Shamus_Felligan.lua#L15>), `wiki:Goblin_Caster_Necklace`) `halas-3449d8`
+- `[Items/Obtainability]` ~~Caster Beads 13969 have no source: no drop, merchant, recipe or script. They are the only way to the Gavel of Justice. The wiki has them drop from the goblin casters.~~ **fixed** (degrades; `items:13969`, `items:6028`, `lootdrop_entries:87834/13968`, `wiki:Caster_Beads`) `halas-521752`
+- `[Faction]` ~~The wiki requires amiable or better. The script checks nothing, neither in the dialogue nor at the hand-in.~~ **fixed** (degrades; [halas/Shamus_Felligan.lua:3](<../../content/quests/halas/Shamus_Felligan.lua#L3>), [halas/Shamus_Felligan.lua:15](<../../content/quests/halas/Shamus_Felligan.lua#L15>), `wiki:Goblin_Caster_Necklace`) `halas-3449d8`
 - `[Wiki Discrepancy]` For the shattered beads the wiki also mentions coin (amount not given); the script gives none. The reply there differs too. (cosmetic; [halas/Shamus_Felligan.lua:16](<../../content/quests/halas/Shamus_Felligan.lua#L16>), `wiki:Goblin_Caster_Necklace`) `halas-9b3e34`
 - `[Wiki Discrepancy]` The wiki's Gavel also fits the range slot; here it is primary and secondary only. (cosmetic; `items:6028`, `wiki:Gavel_of_Justice`) `halas-1b377f`
 
@@ -279,9 +279,9 @@ Works: the starting note gives the tunic, faction and experience.
 
 ### Guild Summons - Shamen of Justice
 
-**Guild Summons - Shamen of Justice** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Shamen of Justice** | **COMPLETE** | **HIGH** | Classic
 
-The starting note gives the tunic and experience, but one of the five faction changes goes to the wrong faction.
+(Repaired; at the audit PARTIAL:) The starting note gives the tunic and experience, but one of the five faction changes goes to the wrong faction.
 
 `wiki:Guild_Summons_-_Shamen_of_Justice`
 
@@ -296,7 +296,7 @@ The starting note gives the tunic and experience, but one of the five faction ch
 
 **Missing / broken**
 
-- `[Faction]` Lowers faction 244 (Ebon Mask), which no NPC has as its own. The wiki names Hall of the Ebon Mask (5008), which Margyn's other hand-in uses. (degrades; [halas/Margyn_McCann.lua:67](<../../content/quests/halas/Margyn_McCann.lua#L67>), [halas/Margyn_McCann.lua:30](<../../content/quests/halas/Margyn_McCann.lua#L30>), `faction_list:5008`, `wiki:Guild_Summons_-_Shamen_of_Justice`) `halas-904f10`
+- `[Faction]` ~~Lowers faction 244 (Ebon Mask), which no NPC has as its own. The wiki names Hall of the Ebon Mask (5008), which Margyn's other hand-in uses.~~ **fixed** (degrades; [halas/Margyn_McCann.lua:67](<../../content/quests/halas/Margyn_McCann.lua#L67>), [halas/Margyn_McCann.lua:30](<../../content/quests/halas/Margyn_McCann.lua#L30>), `faction_list:5008`, `wiki:Guild_Summons_-_Shamen_of_Justice`) `halas-904f10`
 
 **Steps to full completion**
 
@@ -361,9 +361,9 @@ Works from the greeting to the random Shaman spell.
 
 ### Ice Goblin Necklaces
 
-**Ice Goblin Necklaces** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:everfrost
+**Ice Goblin Necklaces** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:everfrost
 
-Can be finished with the right text, bag, recipe and factions, but the faction requirement is missing.
+(Repaired; at the audit PARTIAL:) Can be finished with the right text, bag, recipe and factions, but the faction requirement is missing.
 
 `wiki:Ice_Goblin_Necklaces`
 
@@ -378,7 +378,7 @@ Can be finished with the right text, bag, recipe and factions, but the faction r
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires indifferent or better, but the script has no check, so apprehensive and dubious players can do it too. (degrades; [halas/Lysbith_McNaff.lua:14](<../../content/quests/halas/Lysbith_McNaff.lua#L14>), [halas/Lysbith_McNaff.lua:31](<../../content/quests/halas/Lysbith_McNaff.lua#L31>), `wiki:Ice_Goblin_Necklaces`) `halas-fc4d76`
+- `[Faction]` ~~The wiki requires indifferent or better, but the script has no check, so apprehensive and dubious players can do it too.~~ **fixed** (degrades; [halas/Lysbith_McNaff.lua:14](<../../content/quests/halas/Lysbith_McNaff.lua#L14>), [halas/Lysbith_McNaff.lua:31](<../../content/quests/halas/Lysbith_McNaff.lua#L31>), `wiki:Ice_Goblin_Necklaces`) `halas-fc4d76`
 - `[Wiki Discrepancy]` Always gives an Iron Ration and 4 gold. The wiki has 3 gold and a random provision or lantern. (cosmetic; [halas/Lysbith_McNaff.lua:34-36](<../../content/quests/halas/Lysbith_McNaff.lua#L34>), `wiki:Ice_Goblin_Necklaces`) `halas-8de3ef`
 
 **Steps to full completion**
@@ -399,9 +399,9 @@ Can be finished with the right text, bag, recipe and factions, but the faction r
 
 ### Ivan McMannus' Remains
 
-**Ivan McMannus' Remains** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Ivan McMannus' Remains** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under the ground, so the box can't be filled.
+(Repaired; at the audit BROKEN:) The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under the ground, so the box can't be filled.
 
 `wiki:Ivan_McMannus'_Remains`
 
@@ -417,8 +417,8 @@ The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under
 **Missing / broken**
 
 - `[Script]` Megan says the text '$name' in place of the player's name. (cosmetic; [everfrost/Megan_OReilly.lua:7](<../../content/quests/everfrost/Megan_OReilly.lua#L7>)) `halas-e59bba`
-- `[Items/Obtainability]` The Barbarian Skull spawns at x -3390, y 1580, z -245, where the ground is at -77. It is buried and nothing lifts it, as fix_z = 1 skips the server's height correction. The quest page puts it at -4485; the skull's item page repeats -3390. All four bones are needed, also for handing them in loose. (blocks; `ground_spawns:155`, `wiki:Ivan_McMannus'_Remains`, `wiki:Barbarian_Skull`, [server/zone/object.cpp:133](<../../server/zone/object.cpp#L133>), `tradeskill_recipe:9920`, [halas/Renth_McLanis.lua:42](<../../content/quests/halas/Renth_McLanis.lua#L42>)) `halas-62c92d`
-- `[Faction]` Renth lets indifferent players do this quest but doesn't answer their hail, so they never see [assist Renth]. Arnis and Snowflake refuse them too, so nobody leads them to Megan. (degrades; [halas/Renth_McLanis.lua:2](<../../content/quests/halas/Renth_McLanis.lua#L2>), [halas/Renth_McLanis.lua:9-10](<../../content/quests/halas/Renth_McLanis.lua#L9>), [everfrost/Arnis_McLish.lua:5](<../../content/quests/everfrost/Arnis_McLish.lua#L5>), [everfrost/Snowflake.lua:5](<../../content/quests/everfrost/Snowflake.lua#L5>)) `halas-8c1539`
+- `[Items/Obtainability]` ~~The Barbarian Skull spawns at x -3390, y 1580, z -245, where the ground is at -77. It is buried and nothing lifts it, as fix_z = 1 skips the server's height correction. The quest page puts it at -4485; the skull's item page repeats -3390. All four bones are needed, also for handing them in loose.~~ **fixed** (blocks; `ground_spawns:155`, `wiki:Ivan_McMannus'_Remains`, `wiki:Barbarian_Skull`, [server/zone/object.cpp:133](<../../server/zone/object.cpp#L133>), `tradeskill_recipe:9920`, [halas/Renth_McLanis.lua:42](<../../content/quests/halas/Renth_McLanis.lua#L42>)) `halas-62c92d`
+- `[Faction]` ~~Renth lets indifferent players do this quest but doesn't answer their hail, so they never see [assist Renth]. Arnis and Snowflake refuse them too, so nobody leads them to Megan.~~ **fixed** (degrades; [halas/Renth_McLanis.lua:2](<../../content/quests/halas/Renth_McLanis.lua#L2>), [halas/Renth_McLanis.lua:9-10](<../../content/quests/halas/Renth_McLanis.lua#L9>), [everfrost/Arnis_McLish.lua:5](<../../content/quests/everfrost/Arnis_McLish.lua#L5>), [everfrost/Snowflake.lua:5](<../../content/quests/everfrost/Snowflake.lua#L5>)) `halas-8c1539`
 - `[Wiki Discrepancy]` The 1 copper reward is missing. Snowflake disappears at Megan's tower and respawns, instead of walking back. (cosmetic; [halas/Renth_McLanis.lua:33-41](<../../content/quests/halas/Renth_McLanis.lua#L33>), `grid:30/276`, `wiki:Ivan_McMannus'_Remains`) `halas-bece82`
 
 **Steps to full completion**
@@ -459,9 +459,9 @@ The dialogue, box and hand-in work, but the Barbarian Skull lies 168 units under
 
 ### Karana Clovers
 
-**Karana Clovers** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Karana Clovers** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward roll gives nothing, and the amiable requirement is missing.
+(Repaired; at the audit PARTIAL:) Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward roll gives nothing, and the amiable requirement is missing.
 
 `wiki:Karana_Clovers`
 
@@ -475,11 +475,11 @@ Can be finished from Jinkus to Holana, but Holana keeps wrong items, one reward 
 
 **Missing / broken**
 
-- `[Script]` Holana keeps anything else she is given: event_trade never calls return_items. (degrades; [halas/Holana_Oleary.lua:13-67](<../../content/quests/halas/Holana_Oleary.lua#L13>)) `halas-6e5a60`
-- `[Script]` Only the full phrase 'Jinkus sent me to assist you' works; 'Jinkus sent me' gets no answer. (cosmetic; [halas/Holana_Oleary.lua:5](<../../content/quests/halas/Holana_Oleary.lua#L5>)) `halas-8a95a5`
+- `[Script]` ~~Holana keeps anything else she is given: event_trade never calls return_items.~~ **fixed** (degrades; [halas/Holana_Oleary.lua:13-67](<../../content/quests/halas/Holana_Oleary.lua#L13>)) `halas-6e5a60`
+- `[Script]` ~~Only the full phrase 'Jinkus sent me to assist you' works; 'Jinkus sent me' gets no answer.~~ **fixed** (cosmetic; [halas/Holana_Oleary.lua:5](<../../content/quests/halas/Holana_Oleary.lua#L5>)) `halas-8a95a5`
 - `[Script]` The spell name is put in dialog0 but never said, so a spell reward has no closing line. (cosmetic; [halas/Holana_Oleary.lua:29-57](<../../content/quests/halas/Holana_Oleary.lua#L29>)) `halas-f6ba8e`
-- `[Items/Obtainability]` Item 94155 in the weapon rewards doesn't exist. That roll (about 4% of hand-ins) gives only 'Item 94155 does not exist.' (degrades; [halas/Holana_Oleary.lua:62](<../../content/quests/halas/Holana_Oleary.lua#L62>), `items:94155 absent`, [server/zone/inventory.cpp:189-196](<../../server/zone/inventory.cpp#L189>)) `halas-e87469`
-- `[Faction]` The wiki requires amiable or better, but no NPC in the chain checks faction. (degrades; [halas/Holana_Oleary.lua:5](<../../content/quests/halas/Holana_Oleary.lua#L5>), [halas/Holana_Oleary.lua:15](<../../content/quests/halas/Holana_Oleary.lua#L15>), `wiki:Karana_Clovers`) `halas-c6326a`
+- `[Items/Obtainability]` ~~Item 94155 in the weapon rewards doesn't exist. That roll (about 4% of hand-ins) gives only 'Item 94155 does not exist.'~~ **fixed** (degrades; [halas/Holana_Oleary.lua:62](<../../content/quests/halas/Holana_Oleary.lua#L62>), `items:94155 absent`, [server/zone/inventory.cpp:189-196](<../../server/zone/inventory.cpp#L189>)) `halas-e87469`
+- `[Faction]` ~~The wiki requires amiable or better, but no NPC in the chain checks faction.~~ **fixed** (degrades; [halas/Holana_Oleary.lua:5](<../../content/quests/halas/Holana_Oleary.lua#L5>), [halas/Holana_Oleary.lua:15](<../../content/quests/halas/Holana_Oleary.lua#L15>), `wiki:Karana_Clovers`) `halas-c6326a`
 - `[Wiki Discrepancy]` Coin is random and can be high: up to 99 gold and 99 silver from Holana, and 3-5 gold plus up to 99 silver from Einhorst. The wiki gives about 4 gold for Einhorst and no amount for Holana. (cosmetic; [halas/Holana_Oleary.lua:18](<../../content/quests/halas/Holana_Oleary.lua#L18>), [qey2hh1/Einhorst_McMannus.lua:45](<../../content/quests/qey2hh1/Einhorst_McMannus.lua#L45>), `wiki:Karana_Clovers`) `halas-c5e817`
 
 **Steps to full completion**
@@ -550,9 +550,9 @@ Works from Renth's request to both Langseaxes. Frostbite finds Basil or Paglan a
 
 ### Lion Meat Shipment Quest
 
-**Lion Meat Shipment Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Lion Meat Shipment Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-Can be finished, but Misla's step is wrong: Einhorst hands out the shipment himself, and Misla gives the Lion Delight, the quest's reward, for free.
+(Repaired; at the audit PARTIAL:) Can be finished, but Misla's step is wrong: Einhorst hands out the shipment himself, and Misla gives the Lion Delight, the quest's reward, for free.
 
 `wiki:Lion_Meat_Shipment_Quest`
 
@@ -568,8 +568,8 @@ Can be finished, but Misla's step is wrong: Einhorst hands out the shipment hims
 
 **Missing / broken**
 
-- `[Script]` Misla gives Lion Delight 12221 to anyone who says 'lion roast', so the reward needs no delivery. She calls it the lion roast for Halas. (degrades; [qey2hh1/Misla_McMannus.lua:2](<../../content/quests/qey2hh1/Misla_McMannus.lua#L2>), [qey2hh1/Misla_McMannus.lua:4](<../../content/quests/qey2hh1/Misla_McMannus.lua#L4>), `items:12221`) `halas-ef69f9`
-- `[Script]` The wiki's step at Misla is missing. She has no answer to the hail or to 'lion meat shipment'; Einhorst gives the shipment himself and never sends the player to her. (degrades; [qey2hh1/Misla_McMannus.lua:1](<../../content/quests/qey2hh1/Misla_McMannus.lua#L1>), [qey2hh1/Einhorst_McMannus.lua:17](<../../content/quests/qey2hh1/Einhorst_McMannus.lua#L17>), [qey2hh1/Einhorst_McMannus.lua:19](<../../content/quests/qey2hh1/Einhorst_McMannus.lua#L19>), `wiki:Lion_Meat_Shipment_Quest`) `halas-9c15a7`
+- `[Script]` ~~Misla gives Lion Delight 12221 to anyone who says 'lion roast', so the reward needs no delivery. She calls it the lion roast for Halas.~~ **fixed** (degrades; [qey2hh1/Misla_McMannus.lua:2](<../../content/quests/qey2hh1/Misla_McMannus.lua#L2>), [qey2hh1/Misla_McMannus.lua:4](<../../content/quests/qey2hh1/Misla_McMannus.lua#L4>), `items:12221`) `halas-ef69f9`
+- `[Script]` ~~The wiki's step at Misla is missing. She has no answer to the hail or to 'lion meat shipment'; Einhorst gives the shipment himself and never sends the player to her.~~ **fixed** (degrades; [qey2hh1/Misla_McMannus.lua:1](<../../content/quests/qey2hh1/Misla_McMannus.lua#L1>), [qey2hh1/Einhorst_McMannus.lua:17](<../../content/quests/qey2hh1/Einhorst_McMannus.lua#L17>), [qey2hh1/Einhorst_McMannus.lua:19](<../../content/quests/qey2hh1/Einhorst_McMannus.lua#L19>), `wiki:Lion_Meat_Shipment_Quest`) `halas-9c15a7`
 
 **Steps to full completion**
 
@@ -595,9 +595,9 @@ Can be finished, but Misla's step is wrong: Einhorst hands out the shipment hims
 
 ### Magic Elixir for the Warriors
 
-**Magic Elixir for the Warriors** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Magic Elixir for the Warriors** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-The whole elixir round works, but Dargon only lets amiable players start it; the wiki says indifferent and apprehensive ones can too.
+(Repaired; at the audit PARTIAL:) The whole elixir round works, but Dargon only lets amiable players start it; the wiki says indifferent and apprehensive ones can too.
 
 `wiki:Magic_Elixir_for_the_Warriors`
 
@@ -612,8 +612,8 @@ The whole elixir round works, but Dargon only lets amiable players start it; the
 
 **Missing / broken**
 
-- `[Faction]` Dargon asks for amiable (< 5) and turns indifferent players away. The wiki reports starting it at indifferent and at apprehensive. (degrades; [halas/Dargon_McPherson.lua:6-12](<../../content/quests/halas/Dargon_McPherson.lua#L6>), [halas/Dargon_McPherson.lua:14](<../../content/quests/halas/Dargon_McPherson.lua#L14>), `wiki:Magic_Elixir_for_the_Warriors`) `halas-d52e2d`
-- `[Faction]` Arnis only tells amiable players where Megan is. She takes the elixir from anyone. (cosmetic; [everfrost/Arnis_McLish.lua:5-11](<../../content/quests/everfrost/Arnis_McLish.lua#L5>), [everfrost/Megan_OReilly.lua:15](<../../content/quests/everfrost/Megan_OReilly.lua#L15>)) `halas-c9a747`
+- `[Faction]` ~~Dargon asks for amiable (< 5) and turns indifferent players away. The wiki reports starting it at indifferent and at apprehensive.~~ **fixed** (degrades; [halas/Dargon_McPherson.lua:6-12](<../../content/quests/halas/Dargon_McPherson.lua#L6>), [halas/Dargon_McPherson.lua:14](<../../content/quests/halas/Dargon_McPherson.lua#L14>), `wiki:Magic_Elixir_for_the_Warriors`) `halas-d52e2d`
+- `[Faction]` ~~Arnis only tells amiable players where Megan is. She takes the elixir from anyone.~~ **fixed** (cosmetic; [everfrost/Arnis_McLish.lua:5-11](<../../content/quests/everfrost/Arnis_McLish.lua#L5>), [everfrost/Megan_OReilly.lua:15](<../../content/quests/everfrost/Megan_OReilly.lua#L15>)) `halas-c9a747`
 
 **Steps to full completion**
 
@@ -635,9 +635,9 @@ The whole elixir round works, but Dargon only lets amiable players start it; the
 
 ### Mammoth Calf Hides
 
-**Mammoth Calf Hides** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Mammoth Calf Hides** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-Four hides give a random Black Wolf piece, but Cappi also asks and rewards players he should refuse for their faction.
+(Repaired; at the audit PARTIAL:) Four hides give a random Black Wolf piece, but Cappi also asks and rewards players he should refuse for their faction.
 
 `wiki:Mammoth_Calf_Hides`
 
@@ -651,7 +651,7 @@ Four hides give a random Black Wolf piece, but Cappi also asks and rewards playe
 
 **Missing / broken**
 
-- `[Faction]` There is no faction check on the request or the hand-in. The wiki has him refuse the task below indifferent ('does not trust you with such a task') and say he can only reward the 'respectable'. (degrades; [halas/Cappi_McTarnigal.lua:4-6](<../../content/quests/halas/Cappi_McTarnigal.lua#L4>), [halas/Cappi_McTarnigal.lua:24](<../../content/quests/halas/Cappi_McTarnigal.lua#L24>), `wiki:Mammoth_Calf_Hides`, `wiki:Gnoll_Fur`) `halas-d7de14`
+- `[Faction]` ~~There is no faction check on the request or the hand-in. The wiki has him refuse the task below indifferent ('does not trust you with such a task') and say he can only reward the 'respectable'.~~ **fixed** (degrades; [halas/Cappi_McTarnigal.lua:4-6](<../../content/quests/halas/Cappi_McTarnigal.lua#L4>), [halas/Cappi_McTarnigal.lua:24](<../../content/quests/halas/Cappi_McTarnigal.lua#L24>), `wiki:Mammoth_Calf_Hides`, `wiki:Gnoll_Fur`) `halas-d7de14`
 
 **Steps to full completion**
 
@@ -690,9 +690,9 @@ Works: mammoth steaks for Cure Poison.
 
 ### The Bread Shipment (Halas)
 
-**The Bread Shipment (Halas)** | **MISSING** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Halas)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Hetie only greets, and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Hetie only greets, and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(Halas)`
 
@@ -706,7 +706,7 @@ Nothing of this quest exists except the bread: Hetie only greets, and the baker 
 
 **Missing / broken**
 
-- `[Script]` Hetie's script has only a greeting: no offer and no hand-in. The no-drop bread comes back without a reward. (blocks; [halas/Hetie_McDonald.lua:1](<../../content/quests/halas/Hetie_McDonald.lua#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Halas)`) `halas-35327a`
+- `[Script]` ~~Hetie's script has only a greeting: no offer and no hand-in. The no-drop bread comes back without a reward.~~ **fixed** (blocks; [halas/Hetie_McDonald.lua:1](<../../content/quests/halas/Hetie_McDonald.lua#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Halas)`) `halas-35327a`
 - `[Script]` Her other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for her dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `halas-d1ccf2`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `halas-363bb0`
 
@@ -792,9 +792,9 @@ Works: Dok's jar combines six honeycombs, and the full jar gives the Everburn Ca
 
 ### The Seax
 
-**The Seax** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:everfrost
+**The Seax** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:everfrost
 
-Can be finished and gives the right item, but the amiable requirement is missing.
+(Repaired; at the audit PARTIAL:) Can be finished and gives the right item, but the amiable requirement is missing.
 
 `wiki:The_Seax`
 
@@ -810,7 +810,7 @@ Can be finished and gives the right item, but the amiable requirement is missing
 **Missing / broken**
 
 - `[Script]` The Seax explanation answers only 'what seax'; the bracketed word [Seax] alone gets no reply. (cosmetic; [halas/Lysbith_McNaff.lua:10](<../../content/quests/halas/Lysbith_McNaff.lua#L10>)) `halas-370750`
-- `[Faction]` The wiki requires amiable or better, but the script has no check, so any player she doesn't attack gets the Seax. (degrades; [halas/Lysbith_McNaff.lua:22](<../../content/quests/halas/Lysbith_McNaff.lua#L22>), `wiki:The_Seax`) `halas-ff90ed`
+- `[Faction]` ~~The wiki requires amiable or better, but the script has no check, so any player she doesn't attack gets the Seax.~~ **fixed** (degrades; [halas/Lysbith_McNaff.lua:22](<../../content/quests/halas/Lysbith_McNaff.lua#L22>), `wiki:The_Seax`) `halas-ff90ed`
 
 **Steps to full completion**
 
@@ -877,9 +877,9 @@ Works: 10 gold for a heal.
 
 ### Tribunal Initiate
 
-**Tribunal Initiate** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Tribunal Initiate** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-The poster errand works up to the Initiate Symbol, but the faction changes of the last two hand-ins are wrong.
+(Repaired; at the audit PARTIAL:) The poster errand works up to the Initiate Symbol, but the faction changes of the last two hand-ins are wrong.
 
 `wiki:Tribunal_Initiate`
 
@@ -895,8 +895,8 @@ The poster errand works up to the Initiate Symbol, but the faction changes of th
 **Missing / broken**
 
 - `[Script]` The walkthrough has the poster go to Dun, who stands next to Eracon. His script is in the halas folder and tests items in EVENT_SAY, so he never reacts. Jinkus only says 'a bank guard'; Dun gives the poster back. (cosmetic; [halas/Dun.pl:3-9](<../../content/quests/halas/Dun.pl#L3>), `spawn2:15035`, [halas/Jinkus_Felligan.lua:18](<../../content/quests/halas/Jinkus_Felligan.lua#L18>)) `halas-fc78af`
-- `[Faction]` The last hand-in should raise Wolves of the North and Steel Warriors and lower Rogues of the White Rose. None of these happen; Circle of Unseen Hands, Tradefolk Underground and Ebon Mask drop instead. (degrades; [halas/Jinkus_Felligan.lua:30-34](<../../content/quests/halas/Jinkus_Felligan.lua#L30>), `wiki:Tribunal_Initiate`) `halas-e8d1a3`
-- `[Faction]` The poster should only raise Banker (5003). Eracon gives the Halas and thieves' guild changes instead. (degrades; [qeynos/Eracon_Krengon.lua:7-11](<../../content/quests/qeynos/Eracon_Krengon.lua#L7>), `faction_list:5003`, `wiki:Tribunal_Initiate`) `halas-e48f45`
+- `[Faction]` ~~The last hand-in should raise Wolves of the North and Steel Warriors and lower Rogues of the White Rose. None of these happen; Circle of Unseen Hands, Tradefolk Underground and Ebon Mask drop instead.~~ **fixed** (degrades; [halas/Jinkus_Felligan.lua:30-34](<../../content/quests/halas/Jinkus_Felligan.lua#L30>), `wiki:Tribunal_Initiate`) `halas-e8d1a3`
+- `[Faction]` ~~The poster should only raise Banker (5003). Eracon gives the Halas and thieves' guild changes instead.~~ **fixed** (degrades; [qeynos/Eracon_Krengon.lua:7-11](<../../content/quests/qeynos/Eracon_Krengon.lua#L7>), `faction_list:5003`, `wiki:Tribunal_Initiate`) `halas-e48f45`
 
 **Steps to full completion**
 
@@ -935,9 +935,9 @@ The poster errand works up to the Initiate Symbol, but the faction changes of th
 
 ### Wooly Fungus Quest
 
-**Wooly Fungus Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Wooly Fungus Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-Works from the jar to the spell and 9 gold, but two of the five factions are the wrong ones and indifferent players may do it.
+(Repaired; at the audit PARTIAL:) Works from the jar to the spell and 9 gold, but two of the five factions are the wrong ones and indifferent players may do it.
 
 `wiki:Wooly_Fungus_Quest`
 
@@ -953,9 +953,9 @@ Works from the jar to the spell and 9 gold, but two of the five factions are the
 
 **Missing / broken**
 
-- `[Faction]` Lowers 244 Ebon Mask, which no NPC has. The used one is 5008 Hall of the Ebon Mask, as in Shamus Felligan's script. (degrades; [halas/Waltor_Felligan.lua:31](<../../content/quests/halas/Waltor_Felligan.lua#L31>), `faction_list:244`, `faction_list:5008`, [halas/Shamus_Felligan.lua:23](<../../content/quests/halas/Shamus_Felligan.lua#L23>)) `halas-967d23`
-- `[Faction]` Lowers 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, 336, which the other shamans of this guild lower. (degrades; [halas/Waltor_Felligan.lua:30](<../../content/quests/halas/Waltor_Felligan.lua#L30>), `faction_list:336`, [halas/Shamus_Felligan.lua:22](<../../content/quests/halas/Shamus_Felligan.lua#L22>), `wiki:Wooly_Fungus_Quest`) `halas-a0b5e9`
-- `[Faction]` The wiki refuses players who are indifferent or lower and asks for amiable with Shamen of Justice. The script lets indifferent players in, and the hand-in has no check. (degrades; [halas/Waltor_Felligan.lua:4](<../../content/quests/halas/Waltor_Felligan.lua#L4>), [halas/Waltor_Felligan.lua:24](<../../content/quests/halas/Waltor_Felligan.lua#L24>), `wiki:Wooly_Fungus_Quest`) `halas-551590`
+- `[Faction]` ~~Lowers 244 Ebon Mask, which no NPC has. The used one is 5008 Hall of the Ebon Mask, as in Shamus Felligan's script.~~ **fixed** (degrades; [halas/Waltor_Felligan.lua:31](<../../content/quests/halas/Waltor_Felligan.lua#L31>), `faction_list:244`, `faction_list:5008`, [halas/Shamus_Felligan.lua:23](<../../content/quests/halas/Shamus_Felligan.lua#L23>)) `halas-967d23`
+- `[Faction]` ~~Lowers 229 Coalition of Tradefolk. The wiki says Coalition of Tradefolk Underground, 336, which the other shamans of this guild lower.~~ **fixed** (degrades; [halas/Waltor_Felligan.lua:30](<../../content/quests/halas/Waltor_Felligan.lua#L30>), `faction_list:336`, [halas/Shamus_Felligan.lua:22](<../../content/quests/halas/Shamus_Felligan.lua#L22>), `wiki:Wooly_Fungus_Quest`) `halas-a0b5e9`
+- `[Faction]` ~~The wiki refuses players who are indifferent or lower and asks for amiable with Shamen of Justice. The script lets indifferent players in, and the hand-in has no check.~~ **fixed** (degrades; [halas/Waltor_Felligan.lua:4](<../../content/quests/halas/Waltor_Felligan.lua#L4>), [halas/Waltor_Felligan.lua:24](<../../content/quests/halas/Waltor_Felligan.lua#L24>), `wiki:Wooly_Fungus_Quest`) `halas-551590`
 - `[Wiki Discrepancy]` The wiki also lists Endure Fire (15224) and Feet like Cat (15269) as rewards; they are not in the list here. (cosmetic; [halas/Waltor_Felligan.lua:25](<../../content/quests/halas/Waltor_Felligan.lua#L25>), `items:15224`, `items:15269`, `wiki:Wooly_Fungus_Quest`) `halas-b27a9a`
 
 **Steps to full completion**
@@ -1014,9 +1014,9 @@ Later era: Justice newbie armor and the Cudgel of Justice for Barbarian shamans.
 
 ### Cappi McTarnigal (halas)
 
-**Cappi McTarnigal (halas)** | **BROKEN** | **HIGH** | Classic, WIKI_GAP, CUSTOM
+**Cappi McTarnigal (halas)** | **PARTIAL** | **HIGH** | Classic, WIKI_GAP, CUSTOM
 
-A custom murder mystery about a troll disguised as Frenegan. The client can't see either mask, and the story stops without an ending.
+(Repaired; at the audit BROKEN:) A custom murder mystery about a troll disguised as Frenegan. The client can't see either mask, and the story stops without an ending.
 
 `repo:halas/Cappi_McTarnigal`
 
@@ -1030,10 +1030,10 @@ A custom murder mystery about a troll disguised as Frenegan. The client can't se
 
 **Missing / broken**
 
-- `[Script]` Cappi offers [mutilated bodies] but listens for 'mutilation', so the story stops there. (degrades; [halas/Cappi_McTarnigal.lua:8](<../../content/quests/halas/Cappi_McTarnigal.lua#L8>), [halas/Cappi_McTarnigal.lua:9](<../../content/quests/halas/Cappi_McTarnigal.lua#L9>)) `halas-867f76`
-- `[Script]` The story has no ending: the last line offers [own], and nothing answers it. (degrades; [halas/Cappi_McTarnigal.lua:37](<../../content/quests/halas/Cappi_McTarnigal.lua#L37>)) `halas-0a82cc`
+- `[Script]` ~~Cappi offers [mutilated bodies] but listens for 'mutilation', so the story stops there.~~ **fixed** (degrades; [halas/Cappi_McTarnigal.lua:8](<../../content/quests/halas/Cappi_McTarnigal.lua#L8>), [halas/Cappi_McTarnigal.lua:9](<../../content/quests/halas/Cappi_McTarnigal.lua#L9>)) `halas-867f76`
+- `[Script]` The story has no ending: the last line offers [own], and nothing answers it. **kept as it is**: custom quest the user hasn't finished writing (2026-12-31) (degrades; [halas/Cappi_McTarnigal.lua:37](<../../content/quests/halas/Cappi_McTarnigal.lua#L37>)) `halas-0a82cc`
 - `[Script]` Nothing leads the player to 'anything odd', the phrase that starts the story. (cosmetic; [halas/Cappi_McTarnigal.lua:7](<../../content/quests/halas/Cappi_McTarnigal.lua#L7>)) `halas-3d48c4`
-- `[Server C++ / Client]` Both masks have ids above 65535. A player never sees the Sewn flesh mask in Dentarg's loot, so it can't be handed in, and the Guise could not be seen or worn. (blocks; `items:119473`, `items:119472`, `lootdrop_entries:89136/119473`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `halas-46b200`
+- `[Server C++ / Client]` ~~Both masks have ids above 65535. A player never sees the Sewn flesh mask in Dentarg's loot, so it can't be handed in, and the Guise could not be seen or worn.~~ **fixed** (blocks; `items:119473`, `items:119472`, `lootdrop_entries:89136/119473`, [server/zone/trilogy_client.cpp:8055](<../../server/zone/trilogy_client.cpp#L8055>)) `halas-46b200`
 
 **Steps to full completion**
 
@@ -1275,9 +1275,9 @@ Later era: one loose step of a Froglok trainer's shield chain. Nothing sends the
 
 ### Marton Stringsinger (halas)
 
-**Marton Stringsinger (halas)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Marton Stringsinger (halas)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them.
+(Repaired; at the audit PARTIAL:) The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but only the exact words 'deliver to qeynos' get the letter, and no text shows them.
 
 `repo:halas/Marton_Stringsinger`
 
@@ -1292,7 +1292,7 @@ The Halas to Qeynos route of the wiki quest Going Postal. The delivery pays, but
 
 **Missing / broken**
 
-- `[Script]` He asks 'Will you [deliver] mail to [Qeynos] for me?', but the wiki's answer, 'I will deliver mail to Qeynos', hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Qeynos' alone get no reply. (degrades; [halas/Marton_Stringsinger.lua:4](<../../content/quests/halas/Marton_Stringsinger.lua#L4>), [halas/Marton_Stringsinger.lua:7](<../../content/quests/halas/Marton_Stringsinger.lua#L7>), [halas/Marton_Stringsinger.lua:8](<../../content/quests/halas/Marton_Stringsinger.lua#L8>), `wiki:Going_Postal`) `halas-ca4525`
+- `[Script]` ~~He asks 'Will you [deliver] mail to [Qeynos] for me?', but the wiki's answer, 'I will deliver mail to Qeynos', hits the 'mail' branch first and repeats the courier speech. 'deliver' or 'Qeynos' alone get no reply.~~ **fixed** (degrades; [halas/Marton_Stringsinger.lua:4](<../../content/quests/halas/Marton_Stringsinger.lua#L4>), [halas/Marton_Stringsinger.lua:7](<../../content/quests/halas/Marton_Stringsinger.lua#L7>), [halas/Marton_Stringsinger.lua:8](<../../content/quests/halas/Marton_Stringsinger.lua#L8>), `wiki:Going_Postal`) `halas-ca4525`
 
 **Steps to full completion**
 

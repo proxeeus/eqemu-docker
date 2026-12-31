@@ -55,7 +55,7 @@ Later era: the Blackburrow step of Filian Weagleross's delivery, which ends the 
 | Quest | Audited in | Status |
 |---|---|---|
 | Blackburrow Brewers | [qrg](qrg.md) | COMPLETE |
-| Gnoll Bounty | [halas](halas.md) | PARTIAL |
+| Gnoll Bounty | [halas](halas.md) | COMPLETE |
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
 | Moonstones Quest | [qeynos](qeynos.md) | COMPLETE |
 | Poacher's Head Quest (Surefall Glade) | [qrg](qrg.md) | COMPLETE |

@@ -2864,6 +2864,6 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | The Crate (evil) | [qeynos2](qeynos2.md) | PARTIAL |
 | The Crate (good) | [qeynos2](qeynos2.md) | PARTIAL |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |
-| Tribunal Initiate | [halas](halas.md) | PARTIAL |
+| Tribunal Initiate | [halas](halas.md) | COMPLETE |
 | Trumpy's Head | [qcat](qcat.md) | PARTIAL |
 | Trumpy Irontoe | [kaladima](kaladima.md) | PARTIAL |
