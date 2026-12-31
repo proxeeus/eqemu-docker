@@ -233,7 +233,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Crude Stein Quest | [oggok](oggok.md) | PARTIAL |
 | Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
 | Crushbone Shoulderpads Quest | [kaladima](kaladima.md) | PARTIAL |
-| Illegible Scrolls | [highkeep](highkeep.md) | PARTIAL |
+| Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | PARTIAL |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | PARTIAL |
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |

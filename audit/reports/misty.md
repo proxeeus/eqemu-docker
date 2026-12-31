@@ -327,6 +327,6 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 | Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Runnyeye Warbeads (Rivervale) | [rivervale](rivervale.md) | PARTIAL |
-| The Bloody Shank | [highkeep](highkeep.md) | BROKEN |
+| The Bloody Shank | [highkeep](highkeep.md) | COMPLETE |
 | The Cigar | [halas](halas.md) | COMPLETE |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |

@@ -193,7 +193,7 @@ Later era: offers the task 'By The Stones' (levels 20-30). The Trilogy client ha
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Deathfist Slashed Belts | [freportw](freportw.md) | PARTIAL |
 | Illegible Cantrip Quest | [freportw](freportw.md) | PARTIAL |
-| Illegible Scrolls | [highkeep](highkeep.md) | PARTIAL |
+| Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Message Intercept | [freporte](freporte.md) | COMPLETE |
 | Orc Pawn Picks | [neriakb](neriakb.md) | PARTIAL |
 | Orc Picks | [commons](commons.md) | COMPLETE |

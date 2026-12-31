@@ -267,7 +267,7 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 |---|---|---|
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Deathfist Slashed Belts | [freportw](freportw.md) | PARTIAL |
-| Illegible Scrolls | [highkeep](highkeep.md) | PARTIAL |
+| Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | BROKEN |
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | PARTIAL |

@@ -1302,4 +1302,4 @@ Later era: Stoutdeacon newbie armor and mace for halfling clerics. All of it wor
 | Exotic Drinks | [oggok](oggok.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
-| The Bloody Shank | [highkeep](highkeep.md) | BROKEN |
+| The Bloody Shank | [highkeep](highkeep.md) | COMPLETE |
