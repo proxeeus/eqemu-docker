@@ -8,20 +8,20 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 2 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 2 | 1 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Shiny Robe of the Underfoot Quest | BROKEN | HIGH | Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist. |
+| Shiny Robe of the Underfoot Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist. |
 | Pellillo Cogswin (hole) | REPO_ONLY_EXTRA | HIGH | A later-era page quest. Its items can't be seen by this client and both torn pages are unobtainable; remove the NPC and its scripts. |
 
 ## Quests
 
 ### Shiny Robe of the Underfoot Quest
 
-**Shiny Robe of the Underfoot Quest** | **BROKEN** | **HIGH** | Kunark, CROSS_ZONE:gukbottom
+**Shiny Robe of the Underfoot Quest** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:gukbottom
 
-Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist.
+(Repaired; at the audit BROKEN:) Kejar takes the Shining Metallic Robes and gives nothing: the script calls a function that doesn't exist.
 
 `wiki:Shiny_Robe_of_the_Underfoot_Quest`
 
@@ -35,10 +35,10 @@ Kejar takes the Shining Metallic Robes and gives nothing: the script calls a fun
 
 **Missing / broken**
 
-- `[Script]` quest::chooserandom doesn't exist; the name is ChooseRandom. The handler stops there, after the thanks, so the robes are gone and no reward or exp comes. (blocks; [hole/Kejar_the_Mighty.pl:13](<../../content/quests/hole/Kejar_the_Mighty.pl#L13>), [server/zone/embparser_api.cpp:6021](<../../server/zone/embparser_api.cpp#L6021>)) `hole-19ef05`
-- `[Script]` Wrong items are kept: there is no return_items in EVENT_ITEM. (degrades; [hole/Kejar_the_Mighty.pl:10](<../../content/quests/hole/Kejar_the_Mighty.pl#L10>)) `hole-885da5`
+- `[Script]` ~~quest::chooserandom doesn't exist; the name is ChooseRandom. The handler stops there, after the thanks, so the robes are gone and no reward or exp comes.~~ **fixed** (blocks; [hole/Kejar_the_Mighty.pl:13](<../../content/quests/hole/Kejar_the_Mighty.pl#L13>), [server/zone/embparser_api.cpp:6021](<../../server/zone/embparser_api.cpp#L6021>)) `hole-19ef05`
+- `[Script]` ~~Wrong items are kept: there is no return_items in EVENT_ITEM.~~ **fixed** (degrades; [hole/Kejar_the_Mighty.pl:10](<../../content/quests/hole/Kejar_the_Mighty.pl#L10>)) `hole-885da5`
 - `[Faction]` He scowls at every race (Minions of Underfoot, -600 or worse) and attacks, and nothing raises that faction. He doesn't see invisible, but a fight must not have started when the robes are given. The wiki has him hostile too and suggests charm. (cosmetic; `npc_types:39131`, `npc_faction:19936`, `wiki:Shiny_Robe_of_the_Underfoot_Quest`) `hole-dcbd32`
-- `[Wiki Discrepancy]` The wiki says the hunk is the more common reward (6 of 8 hand-ins); the script means 50/50. (cosmetic; [hole/Kejar_the_Mighty.pl:13](<../../content/quests/hole/Kejar_the_Mighty.pl#L13>), `wiki:Shiny_Robe_of_the_Underfoot_Quest`) `hole-e0370b`
+- `[Wiki Discrepancy]` ~~The wiki says the hunk is the more common reward (6 of 8 hand-ins); the script means 50/50.~~ **fixed** (cosmetic; [hole/Kejar_the_Mighty.pl:13](<../../content/quests/hole/Kejar_the_Mighty.pl#L13>), `wiki:Shiny_Robe_of_the_Underfoot_Quest`) `hole-e0370b`
 
 **Steps to full completion**
 
@@ -89,7 +89,7 @@ A later-era page quest. Its items can't be seen by this client and both torn pag
 
 ## Other defects in this zone
 
-- `[Script]` Two epic NPCs leave with quest::depop(), which switches their spawn point off until the zone shuts down: the Ghost of Glohnor (shadow knight) and Jaeil the Wretched (ranger). A second player in a busy zone can't go on. Use quest::depop_withtimer(). Neither returns wrong items. The epics are audited in other parts. (degrades; [hole/#Ghost_of_Glohnor.pl:7](<../../content/quests/hole/%23Ghost_of_Glohnor.pl#L7>), [hole/Jaeil_the_Wretched.pl:44](<../../content/quests/hole/Jaeil_the_Wretched.pl#L44>), `spawn2:226292`, `spawn2:20203`) `hole-78efc0`
+- `[Script]` Two epic NPCs leave with quest::depop(), which switches their spawn point off until the zone shuts down: the Ghost of Glohnor (shadow knight) and Jaeil the Wretched (ranger). A second player in a busy zone can't go on. Use quest::depop_withtimer(). Neither returns wrong items. The epics are audited in other parts. (degrades; [hole/#Ghost_of_Glohnor.pl:7](<../../content/quests/hole/%23Ghost_of_Glohnor.pl#L7>), [hole/Jaeil_the_Wretched.pl:44](<../../content/quests/hole/Jaeil_the_Wretched.pl#L44>), `spawn2:226292`, `spawn2:20203`) `hole-78efc0` **fixed**
 
 ## Quests from other zones that pass through
 

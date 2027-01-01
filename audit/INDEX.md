@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 734, PARTIAL 192, BROKEN 81, MISSING 21, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 735, PARTIAL 192, BROKEN 80, MISSING 21, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -44,7 +44,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [hateplane](manifests/hateplane.json) | Plane of Hate | Classic | 0 | 0 | 0 | 0 | 1 | 39 | done | [report](reports/hateplane.md): 0 audited |
 | [highkeep](manifests/highkeep.json) | High Keep | Classic | 3 | 1 | 1 | 1 | 13 | 85 | done | [report](reports/highkeep.md): 5 audited, COMPLETE 4, WIKI_ONLY_UNVERIFIED 1 |
 | [highpass](manifests/highpass.json) | Highpass Hold | Classic | 2 | 0 | 2 | 0 | 13 | 56 | done | [report](reports/highpass.md): 4 audited, COMPLETE 4 |
-| [hole](manifests/hole.json) | The Hole | Classic | 1 | 0 | 1 | 0 | 6 | 24 | done | [report](reports/hole.md): 2 audited, BROKEN 1, REPO_ONLY_EXTRA 1 |
+| [hole](manifests/hole.json) | The Hole | Classic | 1 | 0 | 1 | 0 | 6 | 24 | done | [report](reports/hole.md): 2 audited, COMPLETE 1, REPO_ONLY_EXTRA 1 |
 | [innothule](manifests/innothule.json) | Innothule Swamp | Classic | 1 | 0 | 3 | 0 | 20 | 30 | done | [report](reports/innothule.md): 4 audited, COMPLETE 3, REPO_ONLY_EXTRA 1 |
 | [kaladima](manifests/kaladima.json) | South Kaladim | Classic | 19 | 0 | 2 | 10 | 7 | 39 | done | [report](reports/kaladima.md): 21 audited, COMPLETE 20, REPO_ONLY_EXTRA 1 |
 | [kaladimb](manifests/kaladimb.json) | North Kaladim | Classic | 18 | 0 | 8 | 4 | 18 | 37 | done | [report](reports/kaladimb.md): 26 audited, COMPLETE 19, REPO_ONLY_EXTRA 7 |
