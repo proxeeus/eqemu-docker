@@ -8,29 +8,29 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 80 | 24 | 28 | 11 | 4 | 1 | 12 |
+| 80 | 67 | 0 | 0 | 0 | 1 | 12 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Aenia and Behroe | COMPLETE | HIGH | The quest works from start to finish. Behroe is a 50% spawn that shares his spot with Anehan, as on the wiki. |
-| Bandit Sashes | PARTIAL | HIGH | The sash hand-in works with the right factions, but three out of four rewards are bronze armor instead of a bronze weapon. |
-| Bandit Spectacles | BROKEN | HIGH | Gehna explains the bounty and would take two spectacles, but nothing in the world drops one. The spell reward is missing too. |
+| Bandit Sashes | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The sash hand-in works with the right factions, but three out of four rewards are bronze armor instead of a bronze weapon. |
+| Bandit Spectacles | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Gehna explains the bounty and would take two spectacles, but nothing in the world drops one. The spell reward is missing too. |
 | Bard Reports | COMPLETE | HIGH | All four reports can be fetched and handed in; only text and coin differ from the wiki. |
-| Bat Fur Quest | PARTIAL | HIGH | The hand-in works for anyone, but Caleah turns away indifferent players who ask about it. |
-| Blackburrow Stout Shipment | PARTIAL | HIGH | Both hand-ins work, but Gnasher attacks every visible player on sight, whatever the level, and McNeal pays 9 platinum 3 gold instead of 3 silver 12 copper and gives no experience. |
-| Blank Scrolls | PARTIAL | HIGH | Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whispers his offer, the only pointer to him. |
-| Blurred Map Quest | PARTIAL | HIGH | The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mace and the faction check are missing. |
-| Bonethunder Staff Quest | BROKEN | HIGH | The Bayle List can be had, but the Thunder Staff is never given and the final hand-in stops before the reward, each time because of a '.' where Lua needs a ':'. |
-| Broken Lute | PARTIAL | HIGH | Lute, note and song work from start to finish, but two of the five factions are the wrong ones at both hand-ins. |
-| Cheslin's Illusion Cards | BROKEN | HIGH | Guard Cheslin's script doesn't load, and he has no patrol route either, so the cards never drop and nobody can earn the letter. |
-| Crush the Undead | PARTIAL | HIGH | The box, the combine and the hand-in work, but the phrase in Wolten's own brackets gets no answer and the bread is missing from the reward. |
-| Custom Naliedin Lute (Quest) | PARTIAL | MED | The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos merchant instead of being sold, and the factions are missing. |
-| Drosco the Zombie (good) | BROKEN | HIGH | The note and the Sealed Letter work, but the medal hand-in stops with a script error: the player loses the Order of Thunder and gets no Thunder Staff. |
-| Enchant Bonethunder | MISSING | HIGH | Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and no hand-in. |
-| Errand for Wolten | PARTIAL | HIGH | The note can be earned and delivered, but Eestyana always answers with the Paladin Message reward, because both quests use note 18822. |
-| Faren's Tacklebox | PARTIAL | HIGH | The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloodsabers instead of Merchants of Qeynos, and the scene that starts the quest is missing. |
+| Bat Fur Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The hand-in works for anyone, but Caleah turns away indifferent players who ask about it. |
+| Blackburrow Stout Shipment | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Gnasher attacks every visible player on sight, whatever the level, and McNeal pays 9 platinum 3 gold instead of 3 silver 12 copper and gives no experience. |
+| Blank Scrolls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whispers his offer, the only pointer to him. |
+| Blurred Map Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mace and the faction check are missing. |
+| Bonethunder Staff Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The Bayle List can be had, but the Thunder Staff is never given and the final hand-in stops before the reward, each time because of a '.' where Lua needs a ':'. |
+| Broken Lute | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Lute, note and song work from start to finish, but two of the five factions are the wrong ones at both hand-ins. |
+| Cheslin's Illusion Cards | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Guard Cheslin's script doesn't load, and he has no patrol route either, so the cards never drop and nobody can earn the letter. |
+| Crush the Undead | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The box, the combine and the hand-in work, but the phrase in Wolten's own brackets gets no answer and the bread is missing from the reward. |
+| Custom Naliedin Lute (Quest) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos merchant instead of being sold, and the factions are missing. |
+| Drosco the Zombie (good) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The note and the Sealed Letter work, but the medal hand-in stops with a script error: the player loses the Order of Thunder and gets no Thunder Staff. |
+| Enchant Bonethunder | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and no hand-in. |
+| Errand for Wolten | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The note can be earned and delivered, but Eestyana always answers with the Paladin Message reward, because both quests use note 18822. |
+| Faren's Tacklebox | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloodsabers instead of Merchants of Qeynos, and the scene that starts the quest is missing. |
 | Find Lucie Elron | COMPLETE | HIGH | Works with all three men: Guard Elron gives the Golden Locket, Zamel and Endric a Hematite or the Golden Ear Stud. |
-| Fresh Baked Muffins (Qeynos) | MISSING | HIGH | Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no source, the full crate has no recipe, and nobody takes it. |
+| Fresh Baked Muffins (Qeynos) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no source, the full crate has no recipe, and nobody takes it. |
 | Gharin's Note (good) | COMPLETE | HIGH | Works from the four brews to Te'Anara's reward, with the factions from the wiki. |
 | Guild Summons - Hall of Sorcery Enchanter | COMPLETE | HIGH | Works: the note gives a training robe, experience and the four factions from the wiki. |
 | Guild Summons - Hall of Sorcery Magician | COMPLETE | HIGH | Works: the note gives a training robe, experience and the four factions from the wiki. Kinloc doesn't answer a hail. |
@@ -40,43 +40,43 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Temple of Thunder Paladin | COMPLETE | HIGH | New paladins of Karana get the note, and Runethar takes it for the tunic, factions and experience. |
 | Guild Summons - The Wind Spirit's Song | COMPLETE | HIGH | New bards get the note, and Belious takes it for the tunic, factions and experience. |
 | Hero Bracers Quest | COMPLETE | HIGH | Both parts work: Nomala's key gives a bronze sword, the Minotaur Hero's shackles give the Hero Bracers. |
-| Holy Armor Buff Quest | BROKEN | HIGH | Daedet never casts the buff: the script calls a function that doesn't exist. He also wants 20 gold after asking for ten, and keeps it. |
-| Holy Armor Scroll | BROKEN | HIGH | The chest and both kinds of eyes can be had, but the chest has no recipe, so the filled chest can't be made. |
+| Holy Armor Buff Quest | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Daedet never casts the buff: the script calls a function that doesn't exist. He also wants 20 gold after asking for ten, and keeps it. |
+| Holy Armor Scroll | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The chest and both kinds of eyes can be had, but the chest has no recipe, so the filled chest can't be made. |
 | Honey Mead for Trumpy | COMPLETE | HIGH | Four Honey Meads in one hand-in give the faction and experience; fewer are drunk without reward, as on the wiki. |
-| Hurrieta's Tunic Quest | PARTIAL | HIGH | Both hand-ins and the random reward work, but four faction changes are missing. |
-| Indaria's Doll | PARTIAL | HIGH | The doll gives the Velvet Choker, experience and faction, but not the coin. |
-| Karana's Blessing | PARTIAL | HIGH | Minda refuses the Full Chalice, because her script checks for Pixie Dust. A player who gives her Pixie Dust gets the Empty Chalice and can finish at Gehna, who pays experience, faction and coin but no spell. |
-| Kobold Killing | PARTIAL | HIGH | Four Kobold Hides are taken and paid, but with Tattered or Patchwork pieces instead of Raw-hide armor, and the talk never leads to the task. |
+| Hurrieta's Tunic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins and the random reward work, but four faction changes are missing. |
+| Indaria's Doll | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The doll gives the Velvet Choker, experience and faction, but not the coin. |
+| Karana's Blessing | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Minda refuses the Full Chalice, because her script checks for Pixie Dust. A player who gives her Pixie Dust gets the Empty Chalice and can finish at Gehna, who pays experience, faction and coin but no spell. |
+| Kobold Killing | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four Kobold Hides are taken and paid, but with Tattered or Patchwork pieces instead of Raw-hide armor, and the talk never leads to the task. |
 | Kwint's Kwest | COMPLETE | HIGH | Kwint sends the player to Earron, the voucher comes back to Kwint for faction, coin and experience, and the wrong ending at Earron works too. |
-| Madame Serena Quest | PARTIAL | HIGH | She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Quellious's riddle, agnostics get nothing, and Innoruuk's is locked behind amiable faction. |
+| Madame Serena Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Quellious's riddle, agnostics get nothing, and Innoruuk's is locked behind amiable faction. |
 | Moonstones Quest | COMPLETE | HIGH | One to four fangs give as many moonstones, and one to four moonstones give as many stouts, with the wiki's factions and experience. |
 | Note to Neclo Quest | COMPLETE | HIGH | Daenor gives the note, and Neclo takes it for Spell: Minor Shielding, the four factions and experience. |
-| Order of Thunder (from Drosco) | MISSING | HIGH | Kasine Paegra asks for the medal, but hands it back: the hand-in was never written. |
-| Quench Lasen's Thirst | PARTIAL | HIGH | The water flask hand-in gives coin and faction, but no experience. |
-| Rat's Foot Necklace Quest | PARTIAL | HIGH | The necklace can be earned, but the script wants two Rat Whiskers without saying so, and raises a faction no NPC uses. |
-| Rat Fur Cap Quest | PARTIAL | HIGH | Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: it goes to one no NPC uses. |
-| Rat Pelt Cape Quest | PARTIAL | HIGH | Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a faction no NPC uses. |
-| Rohand's Brandy | PARTIAL | HIGH | Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong id. |
-| Snake Fang Necklace Quest | PARTIAL | HIGH | Three snake fangs and 2 gold give the necklace, but the faction gain goes to a faction no NPC uses. |
-| Steel Warrior Initiation | BROKEN | HIGH | It stops at the first step, because the Arena Sack has no recipe, and again at the last, because the lion with the skin doesn't exist. |
-| Taxes | BROKEN | HIGH | All ten payments can be collected, but the Tax Collection Box has no recipe, so the full box that Vicus wants can't be made. |
-| Temple Blankets Quest | PARTIAL | HIGH | The blankets can be delivered to Rongol and Tukk, but the hand-in gives no experience. |
-| Tesch Val Scrolls | PARTIAL | HIGH | All four scrolls together give Karana's Tear, but on their own only Volume 1 is accepted, and the faction raised is one no NPC has. |
+| Order of Thunder (from Drosco) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Kasine Paegra asks for the medal, but hands it back: the hand-in was never written. |
+| Quench Lasen's Thirst | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The water flask hand-in gives coin and faction, but no experience. |
+| Rat's Foot Necklace Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The necklace can be earned, but the script wants two Rat Whiskers without saying so, and raises a faction no NPC uses. |
+| Rat Fur Cap Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: it goes to one no NPC uses. |
+| Rat Pelt Cape Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a faction no NPC uses. |
+| Rohand's Brandy | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong id. |
+| Snake Fang Necklace Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Three snake fangs and 2 gold give the necklace, but the faction gain goes to a faction no NPC uses. |
+| Steel Warrior Initiation | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) It stops at the first step, because the Arena Sack has no recipe, and again at the last, because the lion with the skin doesn't exist. |
+| Taxes | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) All ten payments can be collected, but the Tax Collection Box has no recipe, so the full box that Vicus wants can't be made. |
+| Temple Blankets Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The blankets can be delivered to Rongol and Tukk, but the hand-in gives no experience. |
+| Tesch Val Scrolls | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All four scrolls together give Karana's Tear, but on their own only Volume 1 is accepted, and the faction raised is one no NPC has. |
 | The Blessed Ring | WIKI_ONLY_UNVERIFIED | MED | Only the two items exist. The wiki calls the ring a GM event item that was removed from live, and has no dialogue or location, so it can't be shown to belong here. |
-| The Bread Shipment (Qeynos) | MISSING | HIGH | Nothing of this quest exists except the bread: Karn and Voleen never ask for it, and the baker Jarlen Meadowgreen isn't in the database. |
-| The Donations | BROKEN | HIGH | Five of six donations can be collected. Guard Cheslin's script doesn't load, and the Chest of Faith has no recipe to combine them. |
-| The Painting | BROKEN | HIGH | The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so neither ending can be reached, and Palatos doesn't take the portrait. |
-| The Rat King | PARTIAL | HIGH | The head hand-in works in full, but Wolten doesn't react to the keyword that should lead to the quest. |
+| The Bread Shipment (Qeynos) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Karn and Voleen never ask for it, and the baker Jarlen Meadowgreen isn't in the database. |
+| The Donations | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Five of six donations can be collected. Guard Cheslin's script doesn't load, and the Chest of Faith has no recipe to combine them. |
+| The Painting | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so neither ending can be reached, and Palatos doesn't take the portrait. |
+| The Rat King | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The head hand-in works in full, but Wolten doesn't react to the keyword that should lead to the quest. |
 | The Tattered Pouch | COMPLETE | HIGH | 3 gold, then 5 gold for the pouch, then Crow's reward: all steps work. |
 | Unsar's Glory | COMPLETE | HIGH | Works: whiskers, scales and two bat wings give the four faction changes and experience. |
 | Unser's Call | COMPLETE | HIGH | The same quest as Unsar's Glory under a second wiki page. It works. |
-| Wenbie's Muffins | PARTIAL | HIGH | Muffins give faction and experience, but never the coin or the Brass Ring. |
-| Daedet Losaren (qeynos) | BROKEN | HIGH | Both hand-ins are steps of wiki quests and neither can be finished: the gold of Holy Armor Buff Quest brings no buff, and the Chest of Faith of The Donations can't be made. |
-| Den Magason (qeynos) | PARTIAL | HIGH | The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for four skins that he doesn't accept. |
+| Wenbie's Muffins | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Muffins give faction and experience, but never the coin or the Brass Ring. |
+| Daedet Losaren (qeynos) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Both hand-ins are steps of wiki quests and neither can be finished: the gold of Holy Armor Buff Quest brings no buff, and the Chest of Faith of The Donations can't be made. |
+| Den Magason (qeynos) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for four skins that he doesn't accept. |
 | Dionna (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: the end of Fabian's lucky coin, whose Cloak of Hazy Memories this client can't see. Remove the script. |
 | Earron Huntlan (qeynos) | COMPLETE | HIGH | The wrong ending of wiki:Kwint's_Kwest, where the voucher goes back to Earron. It works as the wiki describes. |
 | Ebon Strongbear (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: the Battlemaster newbie armor for warriors and the sword errand that ends it. All of it works. Remove it. |
-| Edvard Tommels (qeynos) | PARTIAL | HIGH | The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 1 and refuses the other three. |
+| Edvard Tommels (qeynos) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 1 and refuses the other three. |
 | Eve Marsinger (qeynos) | COMPLETE | HIGH | The Qeynos end of the Freeport route of the wiki quest Going Postal: Eve takes Ton's pouch and pays for it. |
 | Exterminator Rasmon (qeynos) | REPO_ONLY_EXTRA | HIGH | Works: four Rat Whiskers give 4 silver, a little experience and faction. The wiki has no page for this NPC or the quest. |
 | Grahan Rothkar (qeynos) | COMPLETE | HIGH | The escaped catman step of the wiki's Hero Bracers Quest: Pen Key # 7 gives the sword, coin and the lead to the second gladiator. It works. |
@@ -91,7 +91,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Tralyn Marsinger (qeynos) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Qeynos end of the wiki quest Going Postal: letters from Surefall, West Karana and Halas are paid, those from Erudin, High Keep and Innothule are refused. |
 | Vansted Rohenga (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: Stormhealer newbie armor and a mace for clerics. It doesn't work, because a syntax error disables the whole script. Remove the script. |
 | Yakem Oreslinger (qeynos) | REPO_ONLY_EXTRA | HIGH | Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipments work, but the wiki marks the NPC and the bricks "not classic". Remove it, as its twin Harnoff Splitrock in Kaladim. |
-| trumpy (qeynos) | PARTIAL | MED | Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot. |
+| trumpy (qeynos) | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot. |
 
 ## Quests
 
@@ -130,9 +130,9 @@ The quest works from start to finish. Behroe is a 50% spawn that shares his spot
 
 ### Bandit Sashes
 
-**Bandit Sashes** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Bandit Sashes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-The sash hand-in works with the right factions, but three out of four rewards are bronze armor instead of a bronze weapon.
+(Repaired; at the audit PARTIAL:) The sash hand-in works with the right factions, but three out of four rewards are bronze armor instead of a bronze weapon.
 
 `wiki:Bandit_Sashes`
 
@@ -145,7 +145,7 @@ The sash hand-in works with the right factions, but three out of four rewards ar
 
 **Missing / broken**
 
-- `[Script]` 26 of the 34 entries in the reward list are bronze armor (4201 to 4225, 4204 twice). The wiki says a bronze weapon and has 267 logged rewards, all weapons. 11 of its 18 weapons are missing from the list: 5026, 5027, 5028, 5029, 5030, 5032, 5033, 5037, 6022, 6024 and 7015. (degrades; [qeynos/Chesgard_Sydwen.lua:31](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L31>), `items:4201`, `items:5027`, `wiki:Bandit_Sashes`) `qeynos-53f885`
+- `[Script]` ~~26 of the 34 entries in the reward list are bronze armor (4201 to 4225, 4204 twice). The wiki says a bronze weapon and has 267 logged rewards, all weapons. 11 of its 18 weapons are missing from the list: 5026, 5027, 5028, 5029, 5030, 5032, 5033, 5037, 6022, 6024 and 7015.~~ **fixed** (degrades; [qeynos/Chesgard_Sydwen.lua:31](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L31>), `items:4201`, `items:5027`, `wiki:Bandit_Sashes`) `qeynos-53f885`
 - `[Script]` Chesgard explains the bounty only to 'Karana Bandit', and none of his own texts before that names the bandits. (cosmetic; [qeynos/Chesgard_Sydwen.lua:15](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L15>)) `qeynos-00332f`
 - `[Wiki Discrepancy]` The coin is always 2 gold 2 silver in value; the wiki has 4 to 15 gold. Several sashes at once are taken one per hand-in, the rest come back. (cosmetic; [qeynos/Chesgard_Sydwen.lua:38](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L38>), `wiki:Bandit_Sashes`) `qeynos-d486c8`
 
@@ -160,9 +160,9 @@ The sash hand-in works with the right factions, but three out of four rewards ar
 
 ### Bandit Spectacles
 
-**Bandit Spectacles** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:eastkarana
+**Bandit Spectacles** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:eastkarana
 
-Gehna explains the bounty and would take two spectacles, but nothing in the world drops one. The spell reward is missing too.
+(Repaired; at the audit BROKEN:) Gehna explains the bounty and would take two spectacles, but nothing in the world drops one. The spell reward is missing too.
 
 `wiki:Bandit_Spectacles`
 
@@ -177,8 +177,8 @@ Gehna explains the bounty and would take two spectacles, but nothing in the worl
 
 **Missing / broken**
 
-- `[Script]` Gehna gives coin but no spell. The wiki has a random scroll, Center or Endure Poison. (degrades; [qeynos/Gehna_Solbenya.lua:34](<../../content/quests/qeynos/Gehna_Solbenya.lua#L34>), `items:15219`, `items:15227`, `wiki:Bandit_Spectacles`) `qeynos-b3fa1c`
-- `[Items/Obtainability]` Spectacle 12101 has no source. The wiki has the bandits of East Karana drop it. (blocks; `items:12101`, `loottable:4860`, `wiki:Bandit_Spectacles`) `qeynos-a411a6`
+- `[Script]` ~~Gehna gives coin but no spell. The wiki has a random scroll, Center or Endure Poison.~~ **fixed** (degrades; [qeynos/Gehna_Solbenya.lua:34](<../../content/quests/qeynos/Gehna_Solbenya.lua#L34>), `items:15219`, `items:15227`, `wiki:Bandit_Spectacles`) `qeynos-b3fa1c`
+- `[Items/Obtainability]` ~~Spectacle 12101 has no source. The wiki has the bandits of East Karana drop it.~~ **fixed** (blocks; `items:12101`, `loottable:4860`, `wiki:Bandit_Spectacles`) `qeynos-a411a6`
 - `[Wiki Discrepancy]` The faction changes are 5, -10, 5, 5; the wiki has 20, -20, 15, 15. The wiki also has her refuse the task (not the hand-in) at amiable. (cosmetic; [qeynos/Gehna_Solbenya.lua:29](<../../content/quests/qeynos/Gehna_Solbenya.lua#L29>), [qeynos/Gehna_Solbenya.lua:9](<../../content/quests/qeynos/Gehna_Solbenya.lua#L9>), `wiki:Bandit_Spectacles`) `qeynos-9a7892`
 
 **Steps to full completion**
@@ -230,9 +230,9 @@ All four reports can be fetched and handed in; only text and coin differ from th
 
 ### Bat Fur Quest
 
-**Bat Fur Quest** | **PARTIAL** | **HIGH** | Classic
+**Bat Fur Quest** | **COMPLETE** | **HIGH** | Classic
 
-The hand-in works for anyone, but Caleah turns away indifferent players who ask about it.
+(Repaired; at the audit PARTIAL:) The hand-in works for anyone, but Caleah turns away indifferent players who ask about it.
 
 `wiki:Bat_Fur_Quest`
 
@@ -246,7 +246,7 @@ The hand-in works for anyone, but Caleah turns away indifferent players who ask 
 
 **Missing / broken**
 
-- `[Faction]` Indifferent players are told 'we are appalled by you', although the wiki only needs indifferent. The hand-in itself checks no faction at all, so even hated players are paid. (degrades; [qeynos/Caleah_Herblender.lua:6](<../../content/quests/qeynos/Caleah_Herblender.lua#L6>), [qeynos/Caleah_Herblender.lua:16](<../../content/quests/qeynos/Caleah_Herblender.lua#L16>), `wiki:Bat_Fur_Quest`) `qeynos-65882d`
+- `[Faction]` ~~Indifferent players are told 'we are appalled by you', although the wiki only needs indifferent. The hand-in itself checks no faction at all, so even hated players are paid.~~ **fixed** (degrades; [qeynos/Caleah_Herblender.lua:6](<../../content/quests/qeynos/Caleah_Herblender.lua#L6>), [qeynos/Caleah_Herblender.lua:16](<../../content/quests/qeynos/Caleah_Herblender.lua#L16>), `wiki:Bat_Fur_Quest`) `qeynos-65882d`
 - `[Wiki Discrepancy]` An incomplete hand-in should get 'Remember, I need all three ingredients'; here the items just come back. (cosmetic; [qeynos/Caleah_Herblender.lua:26](<../../content/quests/qeynos/Caleah_Herblender.lua#L26>), `wiki:Bat_Fur_Quest`) `qeynos-36df89`
 
 **Steps to full completion**
@@ -263,9 +263,9 @@ The hand-in works for anyone, but Caleah turns away indifferent players who ask 
 
 ### Blackburrow Stout Shipment
 
-**Blackburrow Stout Shipment** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Blackburrow Stout Shipment** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-Both hand-ins work, but Gnasher attacks every visible player on sight, whatever the level, and McNeal pays 9 platinum 3 gold instead of 3 silver 12 copper and gives no experience.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Gnasher attacks every visible player on sight, whatever the level, and McNeal pays 9 platinum 3 gold instead of 3 silver 12 copper and gives no experience.
 
 `wiki:Blackburrow_Stout_Shipment`
 
@@ -281,10 +281,10 @@ Both hand-ins work, but Gnasher attacks every visible player on sight, whatever 
 
 **Missing / broken**
 
-- `[Script]` McNeal pays 9 platinum 3 gold. The wiki has 3 silver 12 copper. GiveCash takes copper first, so the 3 and the 9 sit in the wrong places. The hand-in can be repeated. (degrades; [qeynos/McNeal_Jocub.lua:40](<../../content/quests/qeynos/McNeal_Jocub.lua#L40>), [content/lua_modules/client_ext.lua:6](<../../content/lua_modules/client_ext.lua#L6>), `wiki:Blackburrow_Stout_Shipment`) `qeynos-b31c43`
-- `[Script]` McNeal gives no experience for the case. The wiki has 'You gain experience' here. (degrades; [qeynos/McNeal_Jocub.lua:33](<../../content/quests/qeynos/McNeal_Jocub.lua#L33>), `wiki:Blackburrow_Stout_Shipment`) `qeynos-defc84`
+- `[Script]` ~~McNeal pays 9 platinum 3 gold. The wiki has 3 silver 12 copper. GiveCash takes copper first, so the 3 and the 9 sit in the wrong places. The hand-in can be repeated.~~ **fixed** (degrades; [qeynos/McNeal_Jocub.lua:40](<../../content/quests/qeynos/McNeal_Jocub.lua#L40>), [content/lua_modules/client_ext.lua:6](<../../content/lua_modules/client_ext.lua#L6>), `wiki:Blackburrow_Stout_Shipment`) `qeynos-b31c43`
+- `[Script]` ~~McNeal gives no experience for the case. The wiki has 'You gain experience' here.~~ **fixed** (degrades; [qeynos/McNeal_Jocub.lua:33](<../../content/quests/qeynos/McNeal_Jocub.lua#L33>), `wiki:Blackburrow_Stout_Shipment`) `qeynos-defc84`
 - `[NPC/Spawn]` On a signal he attacks NPC 1202, which doesn't exist, so he only shouts. (cosmetic; [qeynos/McNeal_Jocub.lua:26](<../../content/quests/qeynos/McNeal_Jocub.lua#L26>), `npc_types:1202 absent`) `qeynos-e24275`
-- `[Faction]` Gnasher is on Sabertooths of Blackburrow, which starts at -1000 for every race, so he scowls at everyone. He attacks every visible player in range, whatever the level: his INT of 20 is below the rule Aggro:IntAggroThreshold (75), so a green con doesn't stop him. He takes nothing while fighting, so only an invisible player or a quick hand-in between two aggro scans gets through. The wiki puts him on Circle of Unseen Hands, unlike the other gnolls, for a level 1 quest. (degrades; `npc_faction:3995`, `npc_types:4181`, `faction_list:306`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), `wiki:Gnasher_Furgutt`) `qeynos-25912c`
+- `[Faction]` ~~Gnasher is on Sabertooths of Blackburrow, which starts at -1000 for every race, so he scowls at everyone. He attacks every visible player in range, whatever the level: his INT of 20 is below the rule Aggro:IntAggroThreshold (75), so a green con doesn't stop him. He takes nothing while fighting, so only an invisible player or a quick hand-in between two aggro scans gets through. The wiki puts him on Circle of Unseen Hands, unlike the other gnolls, for a level 1 quest.~~ **fixed** (degrades; `npc_faction:3995`, `npc_types:4181`, `faction_list:306`, [server/zone/aggro.cpp:546](<../../server/zone/aggro.cpp#L546>), [server/zone/client_process.cpp:629](<../../server/zone/client_process.cpp#L629>), [server/zone/client_packet.cpp:15866](<../../server/zone/client_packet.cpp#L15866>), `wiki:Gnasher_Furgutt`) `qeynos-25912c`
 
 **Steps to full completion**
 
@@ -304,9 +304,9 @@ Both hand-ins work, but Gnasher attacks every visible player on sight, whatever 
 
 ### Blank Scrolls
 
-**Blank Scrolls** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qrg
+**Blank Scrolls** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qrg
 
-Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whispers his offer, the only pointer to him.
+(Repaired; at the audit PARTIAL:) Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whispers his offer, the only pointer to him.
 
 `wiki:Blank_Scrolls`
 
@@ -321,7 +321,7 @@ Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whi
 **Missing / broken**
 
 - `[NPC/Spawn]` Den is tied to the night condition (21 to 7 h), while the wiki has him by day and Lomarc by night. (cosmetic; `spawn2:223974`, `wiki:Den_Magason`, `wiki:Package_from_Lomarc`) `qeynos-2b5eb5`
-- `[Grid]` Den offers his sheets at waypoints 16, 43 and 70, but his grid 52 has only 15. Lomarc has the same lines and no grid at all. So nobody hears that they sell sheets. (degrades; [qeynos/Den_Magason.lua:2](<../../content/quests/qeynos/Den_Magason.lua#L2>), `grid:1/52`, [qeynos/Lomarc.lua:2](<../../content/quests/qeynos/Lomarc.lua#L2>)) `qeynos-c69805`
+- `[Grid]` ~~Den offers his sheets at waypoints 16, 43 and 70, but his grid 52 has only 15. Lomarc has the same lines and no grid at all. So nobody hears that they sell sheets.~~ **fixed** (degrades; [qeynos/Den_Magason.lua:2](<../../content/quests/qeynos/Den_Magason.lua#L2>), `grid:1/52`, [qeynos/Lomarc.lua:2](<../../content/quests/qeynos/Lomarc.lua#L2>)) `qeynos-c69805`
 - `[Grid]` Kazlo asks the merchants for sheets at waypoint 10, about 440 units away from Barthal, who answers. He passes Barthal's shop at waypoint 37. (cosmetic; [qeynos/Kazlo_Naedra.lua:32](<../../content/quests/qeynos/Kazlo_Naedra.lua#L32>), `grid_entries:1/25/38`, `spawn2:15063`) `qeynos-2f5422`
 - `[Wiki Discrepancy]` Kazlo pays 9 copper, the wiki has 1 silver 5 copper. He turns indifferent players away at [supplies], but the hand-in takes anyone's sheets. (cosmetic; [qeynos/Kazlo_Naedra.lua:26](<../../content/quests/qeynos/Kazlo_Naedra.lua#L26>), [qeynos/Kazlo_Naedra.lua:8](<../../content/quests/qeynos/Kazlo_Naedra.lua#L8>), `wiki:Blank_Scrolls`) `qeynos-cfedff`
 
@@ -342,9 +342,9 @@ Kazlo's errand works with sheets from Surefall, Den or Lomarc, but Den never whi
 
 ### Blurred Map Quest
 
-**Blurred Map Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:erudsxing
+**Blurred Map Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:erudsxing
 
-The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mace and the faction check are missing.
+(Repaired; at the audit PARTIAL:) The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mace and the faction check are missing.
 
 `wiki:Blurred_Map_Quest`
 
@@ -358,8 +358,8 @@ The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mac
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The wiki lists a Cast-Iron Mace (6042) next to the sword, and Tabure says 'May these be of assistance'. The script gives only the sword, and the mace has no other source. (degrades; [qeynos/Tabure_Ahendle.lua:34](<../../content/quests/qeynos/Tabure_Ahendle.lua#L34>), [qeynos/Tabure_Ahendle.lua:35](<../../content/quests/qeynos/Tabure_Ahendle.lua#L35>), `items:6042`, `wiki:Blurred_Map_Quest`, `wiki:Cast-Iron_Mace`) `qeynos-7f28c3`
-- `[Faction]` The wiki asks for amiable or better; the script has no faction check. (degrades; [qeynos/Tabure_Ahendle.lua:33](<../../content/quests/qeynos/Tabure_Ahendle.lua#L33>), `wiki:Blurred_Map_Quest`) `qeynos-114971`
+- `[Items/Obtainability]` ~~The wiki lists a Cast-Iron Mace (6042) next to the sword, and Tabure says 'May these be of assistance'. The script gives only the sword, and the mace has no other source.~~ **fixed** (degrades; [qeynos/Tabure_Ahendle.lua:34](<../../content/quests/qeynos/Tabure_Ahendle.lua#L34>), [qeynos/Tabure_Ahendle.lua:35](<../../content/quests/qeynos/Tabure_Ahendle.lua#L35>), `items:6042`, `wiki:Blurred_Map_Quest`, `wiki:Cast-Iron_Mace`) `qeynos-7f28c3`
+- `[Faction]` ~~The wiki asks for amiable or better; the script has no faction check.~~ **fixed** (degrades; [qeynos/Tabure_Ahendle.lua:33](<../../content/quests/qeynos/Tabure_Ahendle.lua#L33>), `wiki:Blurred_Map_Quest`) `qeynos-114971`
 - `[Wiki Discrepancy]` He pays 3 silver; the wiki says 10. (cosmetic; [qeynos/Tabure_Ahendle.lua:43](<../../content/quests/qeynos/Tabure_Ahendle.lua#L43>), `wiki:Blurred_Map_Quest`) `qeynos-cffa10`
 
 **Steps to full completion**
@@ -379,9 +379,9 @@ The map drops and Tabure pays for it, but only with the sword: the Cast-Iron Mac
 
 ### Bonethunder Staff Quest
 
-**Bonethunder Staff Quest** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qrg, CROSS_ZONE:qcat
+**Bonethunder Staff Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qrg, CROSS_ZONE:qcat
 
-The Bayle List can be had, but the Thunder Staff is never given and the final hand-in stops before the reward, each time because of a '.' where Lua needs a ':'.
+(Repaired; at the audit BROKEN:) The Bayle List can be had, but the Thunder Staff is never given and the final hand-in stops before the reward, each time because of a '.' where Lua needs a ':'.
 
 `wiki:Bonethunder_Staff_Quest`
 
@@ -396,10 +396,10 @@ The Bayle List can be had, but the Thunder Staff is never given and the final ha
 
 **Missing / broken**
 
-- `[Script]` Wolten calls e.other.SummonItem(6357) with a dot, so the script stops there. The medal is gone, and no staff, faction, exp or coin is given. The staff has no other source. (blocks; [qeynos/Wolten_Grafe.lua:59](<../../content/quests/qeynos/Wolten_Grafe.lua#L59>), `items:6357`) `qeynos-c9aeab`
-- `[Script]` Runethar's hand-in starts with e.self.Say(...) with a dot and stops there. List and staff (both no-drop) are lost and the Bonethunder Staff 6358 is not given. (blocks; [qeynos/Runethar_Hamest.lua:52](<../../content/quests/qeynos/Runethar_Hamest.lua#L52>), `items:6358`, `items:18809`) `qeynos-7cde6f`
-- `[Script]` 'I will retrieve the Bayle list' always gets the refusal line. The text that names Frenway Marthank and what to tell him is missing, so nothing leads to Surefall Glade. (degrades; [qeynos/Runethar_Hamest.lua:27](<../../content/quests/qeynos/Runethar_Hamest.lua#L27>), `wiki:Bonethunder_Staff_Quest`) `qeynos-1113fe`
-- `[Faction]` The wiki asks for warmly or better; the hand-in has no faction check. (degrades; [qeynos/Runethar_Hamest.lua:51](<../../content/quests/qeynos/Runethar_Hamest.lua#L51>), `wiki:Bonethunder_Staff_Quest`) `qeynos-b732e0`
+- `[Script]` ~~Wolten calls e.other.SummonItem(6357) with a dot, so the script stops there. The medal is gone, and no staff, faction, exp or coin is given. The staff has no other source.~~ **fixed** (blocks; [qeynos/Wolten_Grafe.lua:59](<../../content/quests/qeynos/Wolten_Grafe.lua#L59>), `items:6357`) `qeynos-c9aeab`
+- `[Script]` ~~Runethar's hand-in starts with e.self.Say(...) with a dot and stops there. List and staff (both no-drop) are lost and the Bonethunder Staff 6358 is not given.~~ **fixed** (blocks; [qeynos/Runethar_Hamest.lua:52](<../../content/quests/qeynos/Runethar_Hamest.lua#L52>), `items:6358`, `items:18809`) `qeynos-7cde6f`
+- `[Script]` ~~'I will retrieve the Bayle list' always gets the refusal line. The text that names Frenway Marthank and what to tell him is missing, so nothing leads to Surefall Glade.~~ **fixed** (degrades; [qeynos/Runethar_Hamest.lua:27](<../../content/quests/qeynos/Runethar_Hamest.lua#L27>), `wiki:Bonethunder_Staff_Quest`) `qeynos-1113fe`
+- `[Faction]` ~~The wiki asks for warmly or better; the hand-in has no faction check.~~ **fixed** (degrades; [qeynos/Runethar_Hamest.lua:51](<../../content/quests/qeynos/Runethar_Hamest.lua#L51>), `wiki:Bonethunder_Staff_Quest`) `qeynos-b732e0`
 
 **Steps to full completion**
 
@@ -430,9 +430,9 @@ The Bayle List can be had, but the Thunder Staff is never given and the final ha
 
 ### Broken Lute
 
-**Broken Lute** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana
+**Broken Lute** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana
 
-Lute, note and song work from start to finish, but two of the five factions are the wrong ones at both hand-ins.
+(Repaired; at the audit PARTIAL:) Lute, note and song work from start to finish, but two of the five factions are the wrong ones at both hand-ins.
 
 `wiki:Broken_Lute`
 
@@ -446,7 +446,7 @@ Lute, note and song work from start to finish, but two of the five factions are 
 
 **Missing / broken**
 
-- `[Faction]` Cassius and Vhalen lower Corrupt Qeynos Guards (230) and The Freeport Militia (330). The wiki's faction messages show Ring of Scale (304) and Mayong Mistmoore (285), which are also the opposing factions of both NPCs. (degrades; [qeynos/Cassius_Messus.lua:21](<../../content/quests/qeynos/Cassius_Messus.lua#L21>), [southkarana/Vhalen_Nostrolo.lua:38](<../../content/quests/southkarana/Vhalen_Nostrolo.lua#L38>), `npc_faction_entries:3309/304`, `npc_faction_entries:3309/285`, `wiki:Broken_Lute`) `qeynos-5ecc6d`
+- `[Faction]` ~~Cassius and Vhalen lower Corrupt Qeynos Guards (230) and The Freeport Militia (330). The wiki's faction messages show Ring of Scale (304) and Mayong Mistmoore (285), which are also the opposing factions of both NPCs.~~ **fixed** (degrades; [qeynos/Cassius_Messus.lua:21](<../../content/quests/qeynos/Cassius_Messus.lua#L21>), [southkarana/Vhalen_Nostrolo.lua:38](<../../content/quests/southkarana/Vhalen_Nostrolo.lua#L38>), `npc_faction_entries:3309/304`, `npc_faction_entries:3309/285`, `wiki:Broken_Lute`) `qeynos-5ecc6d`
 - `[Wiki Discrepancy]` The wiki also lists 6 gold 6 silver 3 copper from Cassius and other texts at both hand-ins. The script gives no coin. (cosmetic; [qeynos/Cassius_Messus.lua:17](<../../content/quests/qeynos/Cassius_Messus.lua#L17>), `wiki:Broken_Lute`) `qeynos-7630ed`
 
 **Steps to full completion**
@@ -475,9 +475,9 @@ Lute, note and song work from start to finish, but two of the five factions are 
 
 ### Cheslin's Illusion Cards
 
-**Cheslin's Illusion Cards** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Cheslin's Illusion Cards** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-Guard Cheslin's script doesn't load, and he has no patrol route either, so the cards never drop and nobody can earn the letter.
+(Repaired; at the audit BROKEN:) Guard Cheslin's script doesn't load, and he has no patrol route either, so the cards never drop and nobody can earn the letter.
 
 `wiki:Cheslin's_Illusion_Cards`
 
@@ -491,10 +491,10 @@ Guard Cheslin's script doesn't load, and he has no patrol route either, so the c
 
 **Missing / broken**
 
-- `[Script]` Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in. (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>)) `qeynos-477dc9`
-- `[Script]` The four 'card returned' flags are never cleared. After one success every hand-in of any item gives the letter, coin and experience again. The line 'Wow!! I thought I lost this' is also said for items that aren't cards. (degrades; [qeytoqrg/Guard_Cheslin.lua:54](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L54>), [qeytoqrg/Guard_Cheslin.lua:33](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L33>)) `qeynos-fc9cf3`
+- `[Script]` ~~Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in.~~ **fixed** (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>)) `qeynos-477dc9`
+- `[Script]` ~~The four 'card returned' flags are never cleared. After one success every hand-in of any item gives the letter, coin and experience again. The line 'Wow!! I thought I lost this' is also said for items that aren't cards.~~ **fixed** (degrades; [qeytoqrg/Guard_Cheslin.lua:54](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L54>), [qeytoqrg/Guard_Cheslin.lua:33](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L33>)) `qeynos-fc9cf3`
 - `[Script]` Chesgard offers 'or a visitor' but has no answer to it. Cheslin is reached through [citizen of Qeynos] and [lost]. (cosmetic; [qeynos/Chesgard_Sydwen.lua:5](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L5>)) `qeynos-cd79e9`
-- `[Grid]` Cheslin's spawn point has no grid, so he stands still and the waypoints 1 to 11 that start the talk and drop the cards never come. None of the unused grids in the zone passes the four places on the wiki. (blocks; `spawn2:8364`, [qeytoqrg/Guard_Cheslin.lua:73](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L73>)) `qeynos-98947c`
+- `[Grid]` ~~Cheslin's spawn point has no grid, so he stands still and the waypoints 1 to 11 that start the talk and drop the cards never come. None of the unused grids in the zone passes the four places on the wiki.~~ **fixed** (blocks; `spawn2:8364`, [qeytoqrg/Guard_Cheslin.lua:73](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L73>)) `qeynos-98947c`
 
 **Steps to full completion**
 
@@ -546,9 +546,9 @@ Guard Cheslin's script doesn't load, and he has no patrol route either, so the c
 
 ### Crush the Undead
 
-**Crush the Undead** | **PARTIAL** | **HIGH** | Classic
+**Crush the Undead** | **COMPLETE** | **HIGH** | Classic
 
-The box, the combine and the hand-in work, but the phrase in Wolten's own brackets gets no answer and the bread is missing from the reward.
+(Repaired; at the audit PARTIAL:) The box, the combine and the hand-in work, but the phrase in Wolten's own brackets gets no answer and the bread is missing from the reward.
 
 `wiki:Crush_the_Undead`
 
@@ -563,8 +563,8 @@ The box, the combine and the hand-in work, but the phrase in Wolten's own bracke
 
 **Missing / broken**
 
-- `[Script]` He asks who [wish to join our cause], but the script only knows 'join the cause'. Typing his own words gets no reply, and only that reply names [crush the undead]. (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-819a07`
-- `[Wiki Discrepancy]` The wiki's walkthrough also gives a Loaf of Bread; the script doesn't. (degrades; [qeynos/Wolten_Grafe.lua:29](<../../content/quests/qeynos/Wolten_Grafe.lua#L29>), `items:13015`, `wiki:Crush_the_Undead`) `qeynos-63e0c7`
+- `[Script]` ~~He asks who [wish to join our cause], but the script only knows 'join the cause'. Typing his own words gets no reply, and only that reply names [crush the undead].~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-819a07`
+- `[Wiki Discrepancy]` ~~The wiki's walkthrough also gives a Loaf of Bread; the script doesn't.~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:29](<../../content/quests/qeynos/Wolten_Grafe.lua#L29>), `items:13015`, `wiki:Crush_the_Undead`) `qeynos-63e0c7`
 - `[Wiki Discrepancy]` There is no faction check. The wiki contradicts itself: it says the quest fails at indifferent, and that it worked at indifferent in 2020. (cosmetic; [qeynos/Wolten_Grafe.lua:27](<../../content/quests/qeynos/Wolten_Grafe.lua#L27>), `wiki:Crush_the_Undead`) `qeynos-e4d1d4`
 
 **Steps to full completion**
@@ -584,9 +584,9 @@ The box, the combine and the hand-in work, but the phrase in Wolten's own bracke
 
 ### Custom Naliedin Lute (Quest)
 
-**Custom Naliedin Lute (Quest)** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:rivervale
+**Custom Naliedin Lute (Quest)** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:rivervale
 
-The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos merchant instead of being sold, and the factions are missing.
+(Repaired; at the audit PARTIAL:) The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos merchant instead of being sold, and the factions are missing.
 
 `wiki:Custom_Naliedin_Lute_(Quest)`
 
@@ -601,8 +601,8 @@ The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos mer
 
 **Missing / broken**
 
-- `[Items/Obtainability]` No spawned merchant sells the Unfinished Lute Body 13775. The wiki says Ghul Rustem sells it. Here the player has to kill him about 70 times for one. (degrades; `merchantlist:500060/3`, `lootdrop_entries:19129/13775`, `wiki:Unfinished_Lute_Body`) `qeynos-b14de9`
-- `[Faction]` The lute hand-in changes no faction. The wiki has League of Antonican Bards +250, Knights of Truth +37, Guards of Qeynos +37, Ring of Scale -12 and Mayong Mistmoore -12. (degrades; [qeynos/Belious_Naliedin.lua:63](<../../content/quests/qeynos/Belious_Naliedin.lua#L63>), [qeynos/Belious_Naliedin.lua:67](<../../content/quests/qeynos/Belious_Naliedin.lua#L67>), `wiki:Custom_Naliedin_Lute_(Quest)`) `qeynos-dd0f3e`
+- `[Items/Obtainability]` ~~No spawned merchant sells the Unfinished Lute Body 13775. The wiki says Ghul Rustem sells it. Here the player has to kill him about 70 times for one.~~ **fixed** (degrades; `merchantlist:500060/3`, `lootdrop_entries:19129/13775`, `wiki:Unfinished_Lute_Body`) `qeynos-b14de9`
+- `[Faction]` ~~The lute hand-in changes no faction. The wiki has League of Antonican Bards +250, Knights of Truth +37, Guards of Qeynos +37, Ring of Scale -12 and Mayong Mistmoore -12.~~ **fixed** (degrades; [qeynos/Belious_Naliedin.lua:63](<../../content/quests/qeynos/Belious_Naliedin.lua#L63>), [qeynos/Belious_Naliedin.lua:67](<../../content/quests/qeynos/Belious_Naliedin.lua#L67>), `wiki:Custom_Naliedin_Lute_(Quest)`) `qeynos-dd0f3e`
 - `[Wiki Discrepancy]` The text at the hand-in differs from the wiki's. (cosmetic; [qeynos/Belious_Naliedin.lua:64](<../../content/quests/qeynos/Belious_Naliedin.lua#L64>), `wiki:Custom_Naliedin_Lute_(Quest)`) `qeynos-788f84`
 
 **Steps to full completion**
@@ -626,9 +626,9 @@ The hand-in works, but the Unfinished Lute Body is a 1.4% drop from a Qeynos mer
 
 ### Drosco the Zombie (good)
 
-**Drosco the Zombie (good)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qcat
+**Drosco the Zombie (good)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat
 
-The note and the Sealed Letter work, but the medal hand-in stops with a script error: the player loses the Order of Thunder and gets no Thunder Staff.
+(Repaired; at the audit BROKEN:) The note and the Sealed Letter work, but the medal hand-in stops with a script error: the player loses the Order of Thunder and gets no Thunder Staff.
 
 `wiki:Drosco_the_Zombie_(good)`
 
@@ -643,10 +643,10 @@ The note and the Sealed Letter work, but the medal hand-in stops with a script e
 
 **Missing / broken**
 
-- `[Script]` 'e.other.SummonItem(6357)' has a dot where a colon belongs. The script stops: no staff, no factions, no experience, no coin, and the medal is gone. The Bonethunder staff needs this staff too. (blocks; [qeynos/Wolten_Grafe.lua:59](<../../content/quests/qeynos/Wolten_Grafe.lua#L59>), [server/zone/lua_client.cpp:923](<../../server/zone/lua_client.cpp#L923>), `items:6357`, `items:13288`) `qeynos-608aa5`
-- `[Script]` Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [dangerous mission] is never shown. (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-a5cc38`
-- `[Faction]` The wiki asks for warmly or better (amiable for the letter). The script has no faction check, so anyone gets the staff. (degrades; [qeynos/Wolten_Grafe.lua:37](<../../content/quests/qeynos/Wolten_Grafe.lua#L37>), [qeynos/Wolten_Grafe.lua:57](<../../content/quests/qeynos/Wolten_Grafe.lua#L57>), `wiki:Drosco_the_Zombie_(good)`) `qeynos-ce6ff3`
-- `[Faction]` Killing Drosco changes no faction: his faction entry has no rows. On the wiki Bloodsabers, Opal Dark Briar and Corrupt Qeynos Guards get worse, Guards of Qeynos and Priests of Life better. (degrades; `npc_faction:19983`, `npc_types:45130`, `wiki:Drosco`) `qeynos-e2aa3f`
+- `[Script]` ~~'e.other.SummonItem(6357)' has a dot where a colon belongs. The script stops: no staff, no factions, no experience, no coin, and the medal is gone. The Bonethunder staff needs this staff too.~~ **fixed** (blocks; [qeynos/Wolten_Grafe.lua:59](<../../content/quests/qeynos/Wolten_Grafe.lua#L59>), [server/zone/lua_client.cpp:923](<../../server/zone/lua_client.cpp#L923>), `items:6357`, `items:13288`) `qeynos-608aa5`
+- `[Script]` ~~Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [dangerous mission] is never shown.~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-a5cc38`
+- `[Faction]` ~~The wiki asks for warmly or better (amiable for the letter). The script has no faction check, so anyone gets the staff.~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:37](<../../content/quests/qeynos/Wolten_Grafe.lua#L37>), [qeynos/Wolten_Grafe.lua:57](<../../content/quests/qeynos/Wolten_Grafe.lua#L57>), `wiki:Drosco_the_Zombie_(good)`) `qeynos-ce6ff3`
+- `[Faction]` ~~Killing Drosco changes no faction: his faction entry has no rows. On the wiki Bloodsabers, Opal Dark Briar and Corrupt Qeynos Guards get worse, Guards of Qeynos and Priests of Life better.~~ **fixed** (degrades; `npc_faction:19983`, `npc_types:45130`, `wiki:Drosco`) `qeynos-e2aa3f`
 - `[Wiki Discrepancy]` He is named 'a zombie', not Drosco, and drops the medal and the letter every time; on the wiki the letter is occasional and the medal rare. (cosmetic; `npc_types:45130`, `lootdrop_entries:88914/13288`, `lootdrop_entries:88186/18805`, `wiki:Drosco`) `qeynos-3be65a`
 
 **Steps to full completion**
@@ -673,9 +673,9 @@ The note and the Sealed Letter work, but the medal hand-in stops with a script e
 
 ### Enchant Bonethunder
 
-**Enchant Bonethunder** | **MISSING** | **HIGH** | Classic
+**Enchant Bonethunder** | **COMPLETE** | **HIGH** | Classic
 
-Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and no hand-in.
+(Repaired; at the audit MISSING:) Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and no hand-in.
 
 `wiki:Enchant_Bonethunder`
 
@@ -688,8 +688,8 @@ Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and 
 
 **Missing / broken**
 
-- `[Script]` Kasine has no answer to 'enchant Bonethunder' and no hand-in for the staff and 500 gold; she gives both back. (blocks; [qeynos/Kasine_Paegra.lua:4](<../../content/quests/qeynos/Kasine_Paegra.lua#L4>), [qeynos/Kasine_Paegra.lua:11](<../../content/quests/qeynos/Kasine_Paegra.lua#L11>), `wiki:Enchant_Bonethunder`) `qeynos-7710df`
-- `[Items/Obtainability]` The Bonethunder Staff 6358 can't be obtained, because the quest before this one is broken. (blocks; [qeynos/Runethar_Hamest.lua:52](<../../content/quests/qeynos/Runethar_Hamest.lua#L52>), `items:6358`) `qeynos-2e7290`
+- `[Script]` ~~Kasine has no answer to 'enchant Bonethunder' and no hand-in for the staff and 500 gold; she gives both back.~~ **fixed** (blocks; [qeynos/Kasine_Paegra.lua:4](<../../content/quests/qeynos/Kasine_Paegra.lua#L4>), [qeynos/Kasine_Paegra.lua:11](<../../content/quests/qeynos/Kasine_Paegra.lua#L11>), `wiki:Enchant_Bonethunder`) `qeynos-7710df`
+- `[Items/Obtainability]` ~~The Bonethunder Staff 6358 can't be obtained, because the quest before this one is broken.~~ **fixed** (blocks; [qeynos/Runethar_Hamest.lua:52](<../../content/quests/qeynos/Runethar_Hamest.lua#L52>), `items:6358`) `qeynos-2e7290`
 - `[Wiki Discrepancy]` The service would change nothing. The staff here is the later version with a proc; the wiki says it had one charge before September 2000, which this quest renewed. (cosmetic; `items:6358`, `wiki:Bonethunder_Staff`, `wiki:Enchant_Bonethunder`) `qeynos-e185e8`
 
 **Steps to full completion**
@@ -719,9 +719,9 @@ Kasine Paegra spawns, but her script knows nothing of Bonethunder: no reply and 
 
 ### Errand for Wolten
 
-**Errand for Wolten** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qcat, CROSS_ZONE:freportn
+**Errand for Wolten** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat, CROSS_ZONE:freportn
 
-The note can be earned and delivered, but Eestyana always answers with the Paladin Message reward, because both quests use note 18822.
+(Repaired; at the audit PARTIAL:) The note can be earned and delivered, but Eestyana always answers with the Paladin Message reward, because both quests use note 18822.
 
 `wiki:Errand_for_Wolten`
 
@@ -736,8 +736,8 @@ The note can be earned and delivered, but Eestyana always answers with the Palad
 
 **Missing / broken**
 
-- `[Script]` The Wolten branch is dead code: the branch above it takes the same note. The player gets Theron's text, 9 copper and Spell: Courage* instead of the beads or morning star, 1 platinum and 1000 experience. (degrades; [freportn/Eestyana_Naestra.lua:12](<../../content/quests/freportn/Eestyana_Naestra.lua#L12>), [freportn/Eestyana_Naestra.lua:23](<../../content/quests/freportn/Eestyana_Naestra.lua#L23>), `items:18816`, `items:18822`) `qeynos-a00dbe`
-- `[Script]` Wolten offers [wish to join our cause] but listens for 'join the cause', so his own keyword gets no answer and [dangerous mission] is never shown. (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-cdadfc`
+- `[Script]` ~~The Wolten branch is dead code: the branch above it takes the same note. The player gets Theron's text, 9 copper and Spell: Courage* instead of the beads or morning star, 1 platinum and 1000 experience.~~ **fixed** (degrades; [freportn/Eestyana_Naestra.lua:12](<../../content/quests/freportn/Eestyana_Naestra.lua#L12>), [freportn/Eestyana_Naestra.lua:23](<../../content/quests/freportn/Eestyana_Naestra.lua#L23>), `items:18816`, `items:18822`) `qeynos-a00dbe`
+- `[Script]` ~~Wolten offers [wish to join our cause] but listens for 'join the cause', so his own keyword gets no answer and [dangerous mission] is never shown.~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-cdadfc`
 - `[Wiki Discrepancy]` The wiki also lists a Small Lantern as a reward and exactly 1 platinum; the script has no lantern and gives 1pp 7gp 5cp. (cosmetic; [freportn/Eestyana_Naestra.lua:25](<../../content/quests/freportn/Eestyana_Naestra.lua#L25>), [freportn/Eestyana_Naestra.lua:33](<../../content/quests/freportn/Eestyana_Naestra.lua#L33>), `wiki:Errand_for_Wolten`) `qeynos-f69d9e`
 
 **Steps to full completion**
@@ -765,9 +765,9 @@ The note can be earned and delivered, but Eestyana always answers with the Palad
 
 ### Faren's Tacklebox
 
-**Faren's Tacklebox** | **PARTIAL** | **HIGH** | Classic
+**Faren's Tacklebox** | **COMPLETE** | **HIGH** | Classic
 
-The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloodsabers instead of Merchants of Qeynos, and the scene that starts the quest is missing.
+(Repaired; at the audit PARTIAL:) The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloodsabers instead of Merchants of Qeynos, and the scene that starts the quest is missing.
 
 `wiki:Faren's_Tacklebox`
 
@@ -782,9 +782,9 @@ The tacklebox can be fetched and gives Hurrieta's Tunic, but Faren raises Bloods
 
 **Missing / broken**
 
-- `[Script]` Trumpy never teases Faren when he reaches him: his script has no waypoint event. That scene is the only place that shows [tacklebox], so nothing tells a player what to ask or look for. (degrades; [qeynos/Trumpy_Irontoe.lua:1](<../../content/quests/qeynos/Trumpy_Irontoe.lua#L1>), [qeynos/Faren.lua:14](<../../content/quests/qeynos/Faren.lua#L14>), `grid:23/1`, `wiki:Faren's_Tacklebox`) `qeynos-67fed3`
+- `[Script]` ~~Trumpy never teases Faren when he reaches him: his script has no waypoint event. That scene is the only place that shows [tacklebox], so nothing tells a player what to ask or look for.~~ **fixed** (degrades; [qeynos/Trumpy_Irontoe.lua:1](<../../content/quests/qeynos/Trumpy_Irontoe.lua#L1>), [qeynos/Faren.lua:14](<../../content/quests/qeynos/Faren.lua#L14>), `grid:23/1`, `wiki:Faren's_Tacklebox`) `qeynos-67fed3`
 - `[Grid]` Beren's line to his brother never plays: it waits for waypoint 24, but grid 50 has 24 points and they count from 0, so the last is 23. (cosmetic; [qeynos/Guard_Beren.lua:14](<../../content/quests/qeynos/Guard_Beren.lua#L14>), `grid:50/1`) `qeynos-9764dd`
-- `[Faction]` Faren raises Bloodsabers (221), a guild of Qeynos' enemies, where the wiki and the script's own comment say Merchants of Qeynos (291). (degrades; [qeynos/Faren.lua:41](<../../content/quests/qeynos/Faren.lua#L41>), `faction_list:221`, `faction_list:291`, `wiki:Faren's_Tacklebox`) `qeynos-e2fb77`
+- `[Faction]` ~~Faren raises Bloodsabers (221), a guild of Qeynos' enemies, where the wiki and the script's own comment say Merchants of Qeynos (291).~~ **fixed** (degrades; [qeynos/Faren.lua:41](<../../content/quests/qeynos/Faren.lua#L41>), `faction_list:221`, `faction_list:291`, `wiki:Faren's_Tacklebox`) `qeynos-e2fb77`
 
 **Steps to full completion**
 
@@ -853,9 +853,9 @@ Works with all three men: Guard Elron gives the Golden Locket, Zamel and Endric 
 
 ### Fresh Baked Muffins (Qeynos)
 
-**Fresh Baked Muffins (Qeynos)** | **MISSING** | **HIGH** | Velious, CROSS_ZONE:kaladima
+**Fresh Baked Muffins (Qeynos)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:kaladima
 
-Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no source, the full crate has no recipe, and nobody takes it.
+(Repaired; at the audit MISSING:) Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no source, the full crate has no recipe, and nobody takes it.
 
 `wiki:Fresh_Baked_Muffins_(Qeynos)`
 
@@ -869,9 +869,9 @@ Not implemented: Karn and Voleen never mention muffins, the Muffin Crate has no 
 
 **Missing / broken**
 
-- `[Script]` Karn and Voleen have no muffin dialogue, give no crate and have no hand-in for the full one. (blocks; [qeynos/Karn_Tassen.lua:6](<../../content/quests/qeynos/Karn_Tassen.lua#L6>), [qeynos/Karn_Tassen.lua:12](<../../content/quests/qeynos/Karn_Tassen.lua#L12>), [qeynos/Voleen_Tassen.lua:5](<../../content/quests/qeynos/Voleen_Tassen.lua#L5>), `items:17881`, `wiki:Fresh_Baked_Muffins_(Qeynos)`) `qeynos-fd5506`
-- `[Items/Obtainability]` No recipe turns ten muffins in the Muffin Crate into a Full Muffin Crate. (blocks; `items:1839`, `items:17881`) `qeynos-2a003b`
-- `[Items/Obtainability]` Baked muffins are the same item as the ones merchants sell. The wiki says only baked ones fit the crate. (degrades; `tradeskill_recipe:1048`, `items:13014`, `items:13487`, `wiki:Muffin_Quests`) `qeynos-8b7c34`
+- `[Script]` ~~Karn and Voleen have no muffin dialogue, give no crate and have no hand-in for the full one.~~ **fixed** (blocks; [qeynos/Karn_Tassen.lua:6](<../../content/quests/qeynos/Karn_Tassen.lua#L6>), [qeynos/Karn_Tassen.lua:12](<../../content/quests/qeynos/Karn_Tassen.lua#L12>), [qeynos/Voleen_Tassen.lua:5](<../../content/quests/qeynos/Voleen_Tassen.lua#L5>), `items:17881`, `wiki:Fresh_Baked_Muffins_(Qeynos)`) `qeynos-fd5506`
+- `[Items/Obtainability]` ~~No recipe turns ten muffins in the Muffin Crate into a Full Muffin Crate.~~ **fixed** (blocks; `items:1839`, `items:17881`) `qeynos-2a003b`
+- `[Items/Obtainability]` ~~Baked muffins are the same item as the ones merchants sell. The wiki says only baked ones fit the crate.~~ **fixed** (degrades; `tradeskill_recipe:1048`, `items:13014`, `items:13487`, `wiki:Muffin_Quests`) `qeynos-8b7c34`
 
 **Steps to full completion**
 
@@ -1176,9 +1176,9 @@ Both parts work: Nomala's key gives a bronze sword, the Minotaur Hero's shackles
 
 ### Holy Armor Buff Quest
 
-**Holy Armor Buff Quest** | **BROKEN** | **HIGH** | Classic
+**Holy Armor Buff Quest** | **COMPLETE** | **HIGH** | Classic
 
-Daedet never casts the buff: the script calls a function that doesn't exist. He also wants 20 gold after asking for ten, and keeps it.
+(Repaired; at the audit BROKEN:) Daedet never casts the buff: the script calls a function that doesn't exist. He also wants 20 gold after asking for ten, and keeps it.
 
 `wiki:Holy_Armor_Buff_Quest`
 
@@ -1192,10 +1192,10 @@ Daedet never casts the buff: the script calls a function that doesn't exist. He 
 
 **Missing / broken**
 
-- `[Script]` e.other:SelfCast(11) doesn't exist, so the script stops there. The gold is gone and no buff is cast. (blocks; [qeynos/Daedet_Losaren.lua:37](<../../content/quests/qeynos/Daedet_Losaren.lua#L37>), [content/lua_modules/general_ext.lua:6](<../../content/lua_modules/general_ext.lua#L6>)) `qeynos-723d83`
-- `[Script]` He says ten gold, as on the wiki, but the script needs 20. Ten gold is returned. (degrades; [qeynos/Daedet_Losaren.lua:35](<../../content/quests/qeynos/Daedet_Losaren.lua#L35>), [qeynos/Daedet_Losaren.lua:17](<../../content/quests/qeynos/Daedet_Losaren.lua#L17>), `wiki:Holy_Armor_Buff_Quest`) `qeynos-8011f8`
-- `[Script]` The gold is taken before the faction is tested, so a player below amiable loses it without a word. (degrades; [qeynos/Daedet_Losaren.lua:35](<../../content/quests/qeynos/Daedet_Losaren.lua#L35>), [content/lua_modules/items.lua:73](<../../content/lua_modules/items.lua#L73>)) `qeynos-31c9d7`
-- `[Wiki Discrepancy]` The wiki's text at the hand-in is 'Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!' (cosmetic; [qeynos/Daedet_Losaren.lua:36](<../../content/quests/qeynos/Daedet_Losaren.lua#L36>), `wiki:Holy_Armor_Buff_Quest`) `qeynos-9dc4c1`
+- `[Script]` ~~e.other:SelfCast(11) doesn't exist, so the script stops there. The gold is gone and no buff is cast.~~ **fixed** (blocks; [qeynos/Daedet_Losaren.lua:37](<../../content/quests/qeynos/Daedet_Losaren.lua#L37>), [content/lua_modules/general_ext.lua:6](<../../content/lua_modules/general_ext.lua#L6>)) `qeynos-723d83`
+- `[Script]` ~~He says ten gold, as on the wiki, but the script needs 20. Ten gold is returned.~~ **fixed** (degrades; [qeynos/Daedet_Losaren.lua:35](<../../content/quests/qeynos/Daedet_Losaren.lua#L35>), [qeynos/Daedet_Losaren.lua:17](<../../content/quests/qeynos/Daedet_Losaren.lua#L17>), `wiki:Holy_Armor_Buff_Quest`) `qeynos-8011f8`
+- `[Script]` ~~The gold is taken before the faction is tested, so a player below amiable loses it without a word.~~ **fixed** (degrades; [qeynos/Daedet_Losaren.lua:35](<../../content/quests/qeynos/Daedet_Losaren.lua#L35>), [content/lua_modules/items.lua:73](<../../content/lua_modules/items.lua#L73>)) `qeynos-31c9d7`
+- `[Wiki Discrepancy]` ~~The wiki's text at the hand-in is 'Thank you for your donation to the Temple of Thunder. Take this boon from our lord Karana!'~~ **fixed** (cosmetic; [qeynos/Daedet_Losaren.lua:36](<../../content/quests/qeynos/Daedet_Losaren.lua#L36>), `wiki:Holy_Armor_Buff_Quest`) `qeynos-9dc4c1`
 
 **Steps to full completion**
 
@@ -1210,9 +1210,9 @@ Daedet never casts the buff: the script calls a function that doesn't exist. He 
 
 ### Holy Armor Scroll
 
-**Holy Armor Scroll** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:erudsxing
+**Holy Armor Scroll** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:erudsxing
 
-The chest and both kinds of eyes can be had, but the chest has no recipe, so the filled chest can't be made.
+(Repaired; at the audit BROKEN:) The chest and both kinds of eyes can be had, but the chest has no recipe, so the filled chest can't be made.
 
 `wiki:Holy_Armor_Scroll`
 
@@ -1226,8 +1226,8 @@ The chest and both kinds of eyes can be had, but the chest has no recipe, so the
 
 **Missing / broken**
 
-- `[Items/Obtainability]` There is no recipe for four eyes of each kind in chest 17934, so the filled Beetle Eye Chest 13395 has no source. (blocks; `items:17934`, `items:13395`, [qeynos/Daedet_Losaren.lua:38](<../../content/quests/qeynos/Daedet_Losaren.lua#L38>)) `qeynos-30fdc5`
-- `[Faction]` Daedet gives the chest only from amiable on. The wiki needs indifferent. Indifferent players are called an enemy of Karana. (degrades; [qeynos/Daedet_Losaren.lua:21](<../../content/quests/qeynos/Daedet_Losaren.lua#L21>), `wiki:Holy_Armor_Scroll`) `qeynos-a5664d`
+- `[Items/Obtainability]` ~~There is no recipe for four eyes of each kind in chest 17934, so the filled Beetle Eye Chest 13395 has no source.~~ **fixed** (blocks; `items:17934`, `items:13395`, [qeynos/Daedet_Losaren.lua:38](<../../content/quests/qeynos/Daedet_Losaren.lua#L38>)) `qeynos-30fdc5`
+- `[Faction]` ~~Daedet gives the chest only from amiable on. The wiki needs indifferent. Indifferent players are called an enemy of Karana.~~ **fixed** (degrades; [qeynos/Daedet_Losaren.lua:21](<../../content/quests/qeynos/Daedet_Losaren.lua#L21>), `wiki:Holy_Armor_Scroll`) `qeynos-a5664d`
 
 **Steps to full completion**
 
@@ -1265,9 +1265,9 @@ Four Honey Meads in one hand-in give the faction and experience; fewer are drunk
 
 ### Hurrieta's Tunic Quest
 
-**Hurrieta's Tunic Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qcat
+**Hurrieta's Tunic Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat
 
-Both hand-ins and the random reward work, but four faction changes are missing.
+(Repaired; at the audit PARTIAL:) Both hand-ins and the random reward work, but four faction changes are missing.
 
 `wiki:Hurrieta's_Tunic_Quest`
 
@@ -1281,8 +1281,8 @@ Both hand-ins and the random reward work, but four faction changes are missing.
 
 **Missing / broken**
 
-- `[Faction]` Ton Firepride doesn't raise Kane Bayle (273) or Bloodsabers (221). He lowers Antonius Bayle and Merchants of Qeynos, which the wiki doesn't list. (degrades; [qeynos/Ton_Firepride.lua:28](<../../content/quests/qeynos/Ton_Firepride.lua#L28>), [qeynos/Ton_Firepride.lua:32](<../../content/quests/qeynos/Ton_Firepride.lua#L32>), `wiki:Hurrieta's_Tunic_Quest`) `qeynos-e72b16`
-- `[Faction]` Garuc Anehm doesn't raise Opal Dark Briar (296) or Corrupt Qeynos Guards (230). He lowers Knights of Thunder, which the wiki doesn't list. (degrades; [qcat/Garuc_Anehm.pl:57](<../../content/quests/qcat/Garuc_Anehm.pl#L57>), [qcat/Garuc_Anehm.pl:60](<../../content/quests/qcat/Garuc_Anehm.pl#L60>), `wiki:Hurrieta's_Tunic_Quest`) `qeynos-031446`
+- `[Faction]` ~~Ton Firepride doesn't raise Kane Bayle (273) or Bloodsabers (221). He lowers Antonius Bayle and Merchants of Qeynos, which the wiki doesn't list.~~ **fixed** (degrades; [qeynos/Ton_Firepride.lua:28](<../../content/quests/qeynos/Ton_Firepride.lua#L28>), [qeynos/Ton_Firepride.lua:32](<../../content/quests/qeynos/Ton_Firepride.lua#L32>), `wiki:Hurrieta's_Tunic_Quest`) `qeynos-e72b16`
+- `[Faction]` ~~Garuc Anehm doesn't raise Opal Dark Briar (296) or Corrupt Qeynos Guards (230). He lowers Knights of Thunder, which the wiki doesn't list.~~ **fixed** (degrades; [qcat/Garuc_Anehm.pl:57](<../../content/quests/qcat/Garuc_Anehm.pl#L57>), [qcat/Garuc_Anehm.pl:60](<../../content/quests/qcat/Garuc_Anehm.pl#L60>), `wiki:Hurrieta's_Tunic_Quest`) `qeynos-031446`
 
 **Steps to full completion**
 
@@ -1303,9 +1303,9 @@ Both hand-ins and the random reward work, but four faction changes are missing.
 
 ### Indaria's Doll
 
-**Indaria's Doll** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qcat
+**Indaria's Doll** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat
 
-The doll gives the Velvet Choker, experience and faction, but not the coin.
+(Repaired; at the audit PARTIAL:) The doll gives the Velvet Choker, experience and faction, but not the coin.
 
 `wiki:Indaria's_Doll`
 
@@ -1319,7 +1319,7 @@ The doll gives the Velvet Choker, experience and faction, but not the coin.
 
 **Missing / broken**
 
-- `[Script]` No coin is given. The wiki lists experience, coin and the choker, without an amount. (degrades; [qeynos/Indaria.lua:11](<../../content/quests/qeynos/Indaria.lua#L11>), `wiki:Indaria's_Doll`) `qeynos-a02e87`
+- `[Script]` ~~No coin is given. The wiki lists experience, coin and the choker, without an amount.~~ **fixed** (degrades; [qeynos/Indaria.lua:11](<../../content/quests/qeynos/Indaria.lua#L11>), `wiki:Indaria's_Doll`) `qeynos-a02e87`
 - `[Wiki Discrepancy]` She hands over 'a velvet choker'; the wiki's text says a silver locket. The item is the same. (cosmetic; [qeynos/Indaria.lua:12](<../../content/quests/qeynos/Indaria.lua#L12>), `wiki:Indaria's_Doll`) `qeynos-f58457`
 
 **Steps to full completion**
@@ -1328,9 +1328,9 @@ The doll gives the Velvet Choker, experience and faction, but not the coin.
 
 ### Karana's Blessing
 
-**Karana's Blessing** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Karana's Blessing** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-Minda refuses the Full Chalice, because her script checks for Pixie Dust. A player who gives her Pixie Dust gets the Empty Chalice and can finish at Gehna, who pays experience, faction and coin but no spell.
+(Repaired; at the audit PARTIAL:) Minda refuses the Full Chalice, because her script checks for Pixie Dust. A player who gives her Pixie Dust gets the Empty Chalice and can finish at Gehna, who pays experience, faction and coin but no spell.
 
 `wiki:Karana's_Blessing`
 
@@ -1345,9 +1345,9 @@ Minda refuses the Full Chalice, because her script checks for Pixie Dust. A play
 
 **Missing / broken**
 
-- `[Script]` Minda takes 12105 (Pixie Dust) instead of the Full Chalice 12103, so the chalice comes back. The quest only goes on if the player gives her Pixie Dust, which no text mentions. (degrades; [qey2hh1/Minda.lua:22](<../../content/quests/qey2hh1/Minda.lua#L22>), `items:12105`, `items:12103`) `qeynos-af985f`
-- `[Script]` Gehna says 'Study the words upon this scroll' but gives no scroll. The wiki lists a random Center, Root, Soothe or Hammer of Wrath. (degrades; [qeynos/Gehna_Solbenya.lua:17](<../../content/quests/qeynos/Gehna_Solbenya.lua#L17>), [qeynos/Gehna_Solbenya.lua:24](<../../content/quests/qeynos/Gehna_Solbenya.lua#L24>), `wiki:Karana's_Blessing`) `qeynos-f2eb6f`
-- `[Script]` Minda has no answer to 'require Karana's blessings', the question that Gehna tells the player to ask. (degrades; [qey2hh1/Minda.lua:4](<../../content/quests/qey2hh1/Minda.lua#L4>), [qeynos/Gehna_Solbenya.lua:7](<../../content/quests/qeynos/Gehna_Solbenya.lua#L7>)) `qeynos-abbebb`
+- `[Script]` ~~Minda takes 12105 (Pixie Dust) instead of the Full Chalice 12103, so the chalice comes back. The quest only goes on if the player gives her Pixie Dust, which no text mentions.~~ **fixed** (degrades; [qey2hh1/Minda.lua:22](<../../content/quests/qey2hh1/Minda.lua#L22>), `items:12105`, `items:12103`) `qeynos-af985f`
+- `[Script]` ~~Gehna says 'Study the words upon this scroll' but gives no scroll. The wiki lists a random Center, Root, Soothe or Hammer of Wrath.~~ **fixed** (degrades; [qeynos/Gehna_Solbenya.lua:17](<../../content/quests/qeynos/Gehna_Solbenya.lua#L17>), [qeynos/Gehna_Solbenya.lua:24](<../../content/quests/qeynos/Gehna_Solbenya.lua#L24>), `wiki:Karana's_Blessing`) `qeynos-f2eb6f`
+- `[Script]` ~~Minda has no answer to 'require Karana's blessings', the question that Gehna tells the player to ask.~~ **fixed** (degrades; [qey2hh1/Minda.lua:4](<../../content/quests/qey2hh1/Minda.lua#L4>), [qeynos/Gehna_Solbenya.lua:7](<../../content/quests/qeynos/Gehna_Solbenya.lua#L7>)) `qeynos-abbebb`
 - `[Wiki Discrepancy]` The wiki says Maldin the Old takes the chalice too; he has no script. Gehna also turns away apprehensive players there, and not here. (cosmetic; `npc_types:12138`, `wiki:Maldin_the_Old`, [qeynos/Gehna_Solbenya.lua:6](<../../content/quests/qeynos/Gehna_Solbenya.lua#L6>)) `qeynos-9f19e2`
 
 **Steps to full completion**
@@ -1374,9 +1374,9 @@ Minda refuses the Full Chalice, because her script checks for Pixie Dust. A play
 
 ### Kobold Killing
 
-**Kobold Killing** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Kobold Killing** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Four Kobold Hides are taken and paid, but with Tattered or Patchwork pieces instead of Raw-hide armor, and the talk never leads to the task.
+(Repaired; at the audit PARTIAL:) Four Kobold Hides are taken and paid, but with Tattered or Patchwork pieces instead of Raw-hide armor, and the talk never leads to the task.
 
 `wiki:Kobold_Killing`
 
@@ -1391,8 +1391,8 @@ Four Kobold Hides are taken and paid, but with Tattered or Patchwork pieces inst
 
 **Missing / broken**
 
-- `[Script]` Wrong reward. Tabure promises rawhide armor and the wiki names the Raw-hide set, but the script picks from 2101-2112, the weaker Tattered and Patchwork pieces. (degrades; [qeynos/Tabure_Ahendle.lua:10](<../../content/quests/qeynos/Tabure_Ahendle.lua#L10>), [qeynos/Tabure_Ahendle.lua:46](<../../content/quests/qeynos/Tabure_Ahendle.lua#L46>), `items:2101`, `items:2137`, `wiki:Kobold_Killing`) `qeynos-616746`
-- `[Script]` [member of the Steel Warriors] always gets a brush-off that names no keyword. The reply with [assist] is missing, so nothing leads to the kobold task. (degrades; [qeynos/Tabure_Ahendle.lua:6](<../../content/quests/qeynos/Tabure_Ahendle.lua#L6>), [qeynos/Tabure_Ahendle.lua:9](<../../content/quests/qeynos/Tabure_Ahendle.lua#L9>), `wiki:Kobold_Killing`) `qeynos-f65c34`
+- `[Script]` ~~Wrong reward. Tabure promises rawhide armor and the wiki names the Raw-hide set, but the script picks from 2101-2112, the weaker Tattered and Patchwork pieces.~~ **fixed** (degrades; [qeynos/Tabure_Ahendle.lua:10](<../../content/quests/qeynos/Tabure_Ahendle.lua#L10>), [qeynos/Tabure_Ahendle.lua:46](<../../content/quests/qeynos/Tabure_Ahendle.lua#L46>), `items:2101`, `items:2137`, `wiki:Kobold_Killing`) `qeynos-616746`
+- `[Script]` ~~[member of the Steel Warriors] always gets a brush-off that names no keyword. The reply with [assist] is missing, so nothing leads to the kobold task.~~ **fixed** (degrades; [qeynos/Tabure_Ahendle.lua:6](<../../content/quests/qeynos/Tabure_Ahendle.lua#L6>), [qeynos/Tabure_Ahendle.lua:9](<../../content/quests/qeynos/Tabure_Ahendle.lua#L9>), `wiki:Kobold_Killing`) `qeynos-f65c34`
 - `[Wiki Discrepancy]` He pays 4 silver; the wiki says 7. There is no faction check: the wiki asks for amiable, but also reports a hand-in at apprehensive. (cosmetic; [qeynos/Tabure_Ahendle.lua:44](<../../content/quests/qeynos/Tabure_Ahendle.lua#L44>), [qeynos/Tabure_Ahendle.lua:54](<../../content/quests/qeynos/Tabure_Ahendle.lua#L54>), `wiki:Kobold_Killing`) `qeynos-f01e6e`
 
 **Steps to full completion**
@@ -1432,9 +1432,9 @@ Kwint sends the player to Earron, the voucher comes back to Kwint for faction, c
 
 ### Madame Serena Quest
 
-**Madame Serena Quest** | **PARTIAL** | **HIGH** | Classic
+**Madame Serena Quest** | **COMPLETE** | **HIGH** | Classic
 
-She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Quellious's riddle, agnostics get nothing, and Innoruuk's is locked behind amiable faction.
+(Repaired; at the audit PARTIAL:) She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Quellious's riddle, agnostics get nothing, and Innoruuk's is locked behind amiable faction.
 
 `wiki:Madame_Serena_Quest`
 
@@ -1447,9 +1447,9 @@ She answers 'I follow ...' with a riddle for most gods, but the Tribunal gets Qu
 
 **Missing / broken**
 
-- `[Script]` 'I follow the Tribunal' gets the text of Quellious, copied by mistake. The wiki's riddle about justice and Freeport is missing. (degrades; [qeynos/Madame_Serena.lua:33](<../../content/quests/qeynos/Madame_Serena.lua#L33>), [qeynos/Madame_Serena.lua:37](<../../content/quests/qeynos/Madame_Serena.lua#L37>), `wiki:Madame_Serena_Quest`) `qeynos-243aee`
-- `[Script]` 'I follow no one' gets no answer. The wiki has a riddle for agnostics. (degrades; [qeynos/Madame_Serena.lua:3](<../../content/quests/qeynos/Madame_Serena.lua#L3>), `wiki:Madame_Serena_Quest`) `qeynos-9646e4`
-- `[Faction]` Innoruuk's riddle needs amiable or better with Merchants of Qeynos. The wiki names no condition, and followers of Innoruuk start well below that. (degrades; [qeynos/Madame_Serena.lua:13](<../../content/quests/qeynos/Madame_Serena.lua#L13>), `npc_faction:1315`, `faction_list:291`, `wiki:Madame_Serena_Quest`) `qeynos-e71382`
+- `[Script]` ~~'I follow the Tribunal' gets the text of Quellious, copied by mistake. The wiki's riddle about justice and Freeport is missing.~~ **fixed** (degrades; [qeynos/Madame_Serena.lua:33](<../../content/quests/qeynos/Madame_Serena.lua#L33>), [qeynos/Madame_Serena.lua:37](<../../content/quests/qeynos/Madame_Serena.lua#L37>), `wiki:Madame_Serena_Quest`) `qeynos-243aee`
+- `[Script]` ~~'I follow no one' gets no answer. The wiki has a riddle for agnostics.~~ **fixed** (degrades; [qeynos/Madame_Serena.lua:3](<../../content/quests/qeynos/Madame_Serena.lua#L3>), `wiki:Madame_Serena_Quest`) `qeynos-9646e4`
+- `[Faction]` ~~Innoruuk's riddle needs amiable or better with Merchants of Qeynos. The wiki names no condition, and followers of Innoruuk start well below that.~~ **fixed** (degrades; [qeynos/Madame_Serena.lua:13](<../../content/quests/qeynos/Madame_Serena.lua#L13>), `npc_faction:1315`, `faction_list:291`, `wiki:Madame_Serena_Quest`) `qeynos-e71382`
 - `[Wiki Discrepancy]` The riddles are only hints; the wiki knows of no use for them either. One points to Sragg Bloodheart in the catacombs, another to Jaggedpine, which this client doesn't have. (cosmetic; `npc_types:45091`, [qeynos/Madame_Serena.lua:31](<../../content/quests/qeynos/Madame_Serena.lua#L31>), `wiki:Madame_Serena_Quest`) `qeynos-c2ed5f`
 
 **Steps to full completion**
@@ -1512,9 +1512,9 @@ Daenor gives the note, and Neclo takes it for Spell: Minor Shielding, the four f
 
 ### Order of Thunder (from Drosco)
 
-**Order of Thunder (from Drosco)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:qcat
+**Order of Thunder (from Drosco)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat
 
-Kasine Paegra asks for the medal, but hands it back: the hand-in was never written.
+(Repaired; at the audit MISSING:) Kasine Paegra asks for the medal, but hands it back: the hand-in was never written.
 
 `wiki:Order_of_Thunder_(from_Drosco)`
 
@@ -1527,7 +1527,7 @@ Kasine Paegra asks for the medal, but hands it back: the hand-in was never writt
 
 **Missing / broken**
 
-- `[Script]` Nothing happens when the Order of Thunder is handed in. It comes back, without the text, the faction or the healing spell. (blocks; [qeynos/Kasine_Paegra.lua:9](<../../content/quests/qeynos/Kasine_Paegra.lua#L9>), `items:13288`, `wiki:Order_of_Thunder_(from_Drosco)`) `qeynos-72a1de`
+- `[Script]` ~~Nothing happens when the Order of Thunder is handed in. It comes back, without the text, the faction or the healing spell.~~ **fixed** (blocks; [qeynos/Kasine_Paegra.lua:9](<../../content/quests/qeynos/Kasine_Paegra.lua#L9>), `items:13288`, `wiki:Order_of_Thunder_(from_Drosco)`) `qeynos-72a1de`
 - `[NPC/Spawn]` The wiki drops the medal from Drosco. Here he is an unnamed a_zombie (npc 45130) at eight spawn points, and always has it. (cosmetic; `npc_types:45130`, `lootdrop_entries:88914/13288`, `wiki:Drosco`) `qeynos-5c9634`
 
 **Steps to full completion**
@@ -1553,9 +1553,9 @@ Kasine Paegra asks for the medal, but hands it back: the hand-in was never writt
 
 ### Quench Lasen's Thirst
 
-**Quench Lasen's Thirst** | **PARTIAL** | **HIGH** | Classic
+**Quench Lasen's Thirst** | **COMPLETE** | **HIGH** | Classic
 
-The water flask hand-in gives coin and faction, but no experience.
+(Repaired; at the audit PARTIAL:) The water flask hand-in gives coin and faction, but no experience.
 
 `wiki:Quench_Lasen's_Thirst`
 
@@ -1569,7 +1569,7 @@ The water flask hand-in gives coin and faction, but no experience.
 
 **Missing / broken**
 
-- `[Script]` No experience is given. The wiki has 'You gain experience' and a table of flasks per 1% for levels 11 to 18, as this is a levelling quest. (degrades; [qeynos/Guard_Lasen.lua:9](<../../content/quests/qeynos/Guard_Lasen.lua#L9>), `wiki:Quench_Lasen's_Thirst`) `qeynos-f4bc05`
+- `[Script]` ~~No experience is given. The wiki has 'You gain experience' and a table of flasks per 1% for levels 11 to 18, as this is a levelling quest.~~ **fixed** (degrades; [qeynos/Guard_Lasen.lua:9](<../../content/quests/qeynos/Guard_Lasen.lua#L9>), `wiki:Quench_Lasen's_Thirst`) `qeynos-f4bc05`
 - `[Wiki Discrepancy]` The script raises Antonius Bayle (219) where the wiki lists Kane Bayle (273). The script fits Lasen's own faction row, which holds 219. (cosmetic; [qeynos/Guard_Lasen.lua:13](<../../content/quests/qeynos/Guard_Lasen.lua#L13>), `npc_faction_entries:19932/219`) `qeynos-3f6089`
 - `[Wiki Discrepancy]` On the wiki he is on duty from 6am to 8pm only. Here he is always up. (cosmetic; `spawn2:15097`, `wiki:Guard_Lasen`) `qeynos-b5c095`
 
@@ -1585,9 +1585,9 @@ The water flask hand-in gives coin and faction, but no experience.
 
 ### Rat's Foot Necklace Quest
 
-**Rat's Foot Necklace Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:qeynos2
+**Rat's Foot Necklace Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg, CROSS_ZONE:qeynos2
 
-The necklace can be earned, but the script wants two Rat Whiskers without saying so, and raises a faction no NPC uses.
+(Repaired; at the audit PARTIAL:) The necklace can be earned, but the script wants two Rat Whiskers without saying so, and raises a faction no NPC uses.
 
 `wiki:Rat's_Foot_Necklace_Quest`
 
@@ -1600,9 +1600,9 @@ The necklace can be earned, but the script wants two Rat Whiskers without saying
 
 **Missing / broken**
 
-- `[Script]` The hand-in needs two Rat Whiskers. He asks for 'some rat whiskers' and the wiki hands in one, so following either gets everything back with no hint. (degrades; [qeynos/Menkes_Tabolet.lua:52](<../../content/quests/qeynos/Menkes_Tabolet.lua#L52>), [qeynos/Menkes_Tabolet.lua:11](<../../content/quests/qeynos/Menkes_Tabolet.lua#L11>), `wiki:Rat's_Foot_Necklace_Quest`) `qeynos-da954e`
+- `[Script]` ~~The hand-in needs two Rat Whiskers. He asks for 'some rat whiskers' and the wiki hands in one, so following either gets everything back with no hint.~~ **fixed** (degrades; [qeynos/Menkes_Tabolet.lua:52](<../../content/quests/qeynos/Menkes_Tabolet.lua#L52>), [qeynos/Menkes_Tabolet.lua:11](<../../content/quests/qeynos/Menkes_Tabolet.lua#L11>), `wiki:Rat's_Foot_Necklace_Quest`) `qeynos-da954e`
 - `[Grid]` The calls at waypoints 17, 23 and 27 never play: grid 40 has 15 points. (cosmetic; [qeynos/Menkes_Tabolet.lua:22](<../../content/quests/qeynos/Menkes_Tabolet.lua#L22>), `grid:40/1`) `qeynos-3026aa`
-- `[Faction]` The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction. (degrades; [qeynos/Menkes_Tabolet.lua:56](<../../content/quests/qeynos/Menkes_Tabolet.lua#L56>), `faction_list:121`, `faction_list:693`, `npc_faction:240`, `wiki:Qeynos_Citizen`) `qeynos-a10747`
+- `[Faction]` ~~The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction.~~ **fixed** (degrades; [qeynos/Menkes_Tabolet.lua:56](<../../content/quests/qeynos/Menkes_Tabolet.lua#L56>), `faction_list:121`, `faction_list:693`, `npc_faction:240`, `wiki:Qeynos_Citizen`) `qeynos-a10747`
 
 **Steps to full completion**
 
@@ -1621,9 +1621,9 @@ The necklace can be earned, but the script wants two Rat Whiskers without saying
 
 ### Rat Fur Cap Quest
 
-**Rat Fur Cap Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos2
+**Rat Fur Cap Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2
 
-Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: it goes to one no NPC uses.
+(Repaired; at the audit PARTIAL:) Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: it goes to one no NPC uses.
 
 `wiki:Rat_Fur_Cap_Quest`
 
@@ -1636,7 +1636,7 @@ Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: 
 
 **Missing / broken**
 
-- `[Faction]` The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction. (degrades; [qeynos/Menkes_Tabolet.lua:38](<../../content/quests/qeynos/Menkes_Tabolet.lua#L38>), `faction_list:121`, `faction_list:693`, `npc_faction:240`, `wiki:Qeynos_Citizen`) `qeynos-dd9a60`
+- `[Faction]` ~~The reward raises Qeynos Citizens 121, which no NPC has as its own. The one in use is Qeynos Citizen (Race) 693, held by the beggars in qcat that the wiki names for this faction.~~ **fixed** (degrades; [qeynos/Menkes_Tabolet.lua:38](<../../content/quests/qeynos/Menkes_Tabolet.lua#L38>), `faction_list:121`, `faction_list:693`, `npc_faction:240`, `wiki:Qeynos_Citizen`) `qeynos-dd9a60`
 
 **Steps to full completion**
 
@@ -1649,9 +1649,9 @@ Two rat furs and 3 gold give the cap and experience. Only the faction is wrong: 
 
 ### Rat Pelt Cape Quest
 
-**Rat Pelt Cape Quest** | **PARTIAL** | **HIGH** | Classic
+**Rat Pelt Cape Quest** | **COMPLETE** | **HIGH** | Classic
 
-Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a faction no NPC uses.
+(Repaired; at the audit PARTIAL:) Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a faction no NPC uses.
 
 `wiki:Rat_Pelt_Cape_Quest`
 
@@ -1665,7 +1665,7 @@ Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a f
 
 **Missing / broken**
 
-- `[Faction]` The reward raises Qeynos Citizens (121), which is no NPC's own faction. The used twin is Qeynos Citizen (Race) (693), e.g. Faldor_Hendrys in qeynos2. (degrades; [qeynos/Menkes_Tabolet.lua:44](<../../content/quests/qeynos/Menkes_Tabolet.lua#L44>), `faction_list:121`, `faction_list:693`, `npc_types:2140`, `npc_faction:20061`) `qeynos-33fa2c`
+- `[Faction]` ~~The reward raises Qeynos Citizens (121), which is no NPC's own faction. The used twin is Qeynos Citizen (Race) (693), e.g. Faldor_Hendrys in qeynos2.~~ **fixed** (degrades; [qeynos/Menkes_Tabolet.lua:44](<../../content/quests/qeynos/Menkes_Tabolet.lua#L44>), `faction_list:121`, `faction_list:693`, `npc_types:2140`, `npc_faction:20061`) `qeynos-33fa2c`
 - `[Wiki Discrepancy]` He says the same thank-you line for all four items; the wiki has one of its own for the cape. (cosmetic; [qeynos/Menkes_Tabolet.lua:41](<../../content/quests/qeynos/Menkes_Tabolet.lua#L41>), `wiki:Rat_Pelt_Cape_Quest`) `qeynos-badf5e`
 
 **Steps to full completion**
@@ -1679,9 +1679,9 @@ Three Giant Rat Pelts and 4 gold give the cape, but the faction gain goes to a f
 
 ### Rohand's Brandy
 
-**Rohand's Brandy** | **PARTIAL** | **HIGH** | Classic
+**Rohand's Brandy** | **COMPLETE** | **HIGH** | Classic
 
-Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong id.
+(Repaired; at the audit PARTIAL:) Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong id.
 
 `wiki:Rohand's_Brandy`
 
@@ -1696,7 +1696,7 @@ Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong
 **Missing / broken**
 
 - `[Script]` One cheap brandy gives 8000 experience and can be repeated. Most other errands in this part give 100 to 500. The wiki has no amount. (cosmetic; [qeynos/Captain_Rohand.lua:35](<../../content/quests/qeynos/Captain_Rohand.lua#L35>)) `qeynos-4670e7`
-- `[Faction]` The hand-in raises faction 5017 (Coalition of TradeFolk III) instead of 229 (Coalition of Tradefolk), so it doesn't help with the Freeport merchants, which is what the wiki describes. (degrades; [qeynos/Captain_Rohand.lua:32](<../../content/quests/qeynos/Captain_Rohand.lua#L32>), `faction_list:5017`, `faction_list:229`, `wiki:Rohand's_Brandy`) `qeynos-efca7b`
+- `[Faction]` ~~The hand-in raises faction 5017 (Coalition of TradeFolk III) instead of 229 (Coalition of Tradefolk), so it doesn't help with the Freeport merchants, which is what the wiki describes.~~ **fixed** (degrades; [qeynos/Captain_Rohand.lua:32](<../../content/quests/qeynos/Captain_Rohand.lua#L32>), `faction_list:5017`, `faction_list:229`, `wiki:Rohand's_Brandy`) `qeynos-efca7b`
 - `[Wiki Discrepancy]` Circle of Unseen Hands falls by 20 and Tradefolk rises by 10; the wiki estimates 30 and 2. (cosmetic; [qeynos/Captain_Rohand.lua:32](<../../content/quests/qeynos/Captain_Rohand.lua#L32>), [qeynos/Captain_Rohand.lua:33](<../../content/quests/qeynos/Captain_Rohand.lua#L33>), `wiki:Rohand's_Brandy`) `qeynos-af8eb7`
 
 **Steps to full completion**
@@ -1710,9 +1710,9 @@ Stories and the brandy hand-in work, but the Tradefolk faction goes to the wrong
 
 ### Snake Fang Necklace Quest
 
-**Snake Fang Necklace Quest** | **PARTIAL** | **HIGH** | Classic
+**Snake Fang Necklace Quest** | **COMPLETE** | **HIGH** | Classic
 
-Three snake fangs and 2 gold give the necklace, but the faction gain goes to a faction no NPC uses.
+(Repaired; at the audit PARTIAL:) Three snake fangs and 2 gold give the necklace, but the faction gain goes to a faction no NPC uses.
 
 `wiki:Snake_Fang_Necklace_Quest`
 
@@ -1726,7 +1726,7 @@ Three snake fangs and 2 gold give the necklace, but the faction gain goes to a f
 
 **Missing / broken**
 
-- `[Faction]` The reward raises Qeynos Citizens (121), which is no NPC's own faction. The used twin is Qeynos Citizen (Race) (693). (degrades; [qeynos/Menkes_Tabolet.lua:50](<../../content/quests/qeynos/Menkes_Tabolet.lua#L50>), `faction_list:121`, `faction_list:693`, `npc_types:2140`, `npc_faction:20061`) `qeynos-0b43bb`
+- `[Faction]` ~~The reward raises Qeynos Citizens (121), which is no NPC's own faction. The used twin is Qeynos Citizen (Race) (693).~~ **fixed** (degrades; [qeynos/Menkes_Tabolet.lua:50](<../../content/quests/qeynos/Menkes_Tabolet.lua#L50>), `faction_list:121`, `faction_list:693`, `npc_types:2140`, `npc_faction:20061`) `qeynos-0b43bb`
 - `[Wiki Discrepancy]` The thank-you line is the general one, not the one on the wiki. (cosmetic; [qeynos/Menkes_Tabolet.lua:47](<../../content/quests/qeynos/Menkes_Tabolet.lua#L47>), `wiki:Snake_Fang_Necklace_Quest`) `qeynos-62ccb2`
 
 **Steps to full completion**
@@ -1740,9 +1740,9 @@ Three snake fangs and 2 gold give the necklace, but the faction gain goes to a f
 
 ### Steel Warrior Initiation
 
-**Steel Warrior Initiation** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
+**Steel Warrior Initiation** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeytoqrg
 
-It stops at the first step, because the Arena Sack has no recipe, and again at the last, because the lion with the skin doesn't exist.
+(Repaired; at the audit BROKEN:) It stops at the first step, because the Arena Sack has no recipe, and again at the last, because the lion with the skin doesn't exist.
 
 `wiki:Steel_Warrior_Initiation`
 
@@ -1758,9 +1758,9 @@ It stops at the first step, because the Arena Sack has no recipe, and again at t
 
 **Missing / broken**
 
-- `[Script]` The 10 minute limit does nothing: Grahan signals npc 1303, which has no script, and his timer is never stopped, so it repeats. (degrades; [qeynos/Grahan_Rothkar.lua:54](<../../content/quests/qeynos/Grahan_Rothkar.lua#L54>), [qeynos/Grahan_Rothkar.lua:63](<../../content/quests/qeynos/Grahan_Rothkar.lua#L63>)) `qeynos-bdc963`
-- `[NPC/Spawn]` The final fight spawns 'Aspen', a half-elf without loot or faction, instead of a young lion. Arena Lion Skin 13398 has no source, so the bracer can't be earned. (blocks; [qeynos/Grahan_Rothkar.lua:53](<../../content/quests/qeynos/Grahan_Rothkar.lua#L53>), `npc_types:1303`, `items:13398`) `qeynos-6d494f`
-- `[Items/Obtainability]` There is no recipe for 5 Bat Wings and 5 Snake Scales in the Empty Arena Sack 17935, so the Full Arena Sack 13399 can't be made. (blocks; `items:17935`, `items:13399`, [qeynos/Brin_Stolunger.lua:24](<../../content/quests/qeynos/Brin_Stolunger.lua#L24>)) `qeynos-747df0`
+- `[Script]` ~~The 10 minute limit does nothing: Grahan signals npc 1303, which has no script, and his timer is never stopped, so it repeats.~~ **fixed** (degrades; [qeynos/Grahan_Rothkar.lua:54](<../../content/quests/qeynos/Grahan_Rothkar.lua#L54>), [qeynos/Grahan_Rothkar.lua:63](<../../content/quests/qeynos/Grahan_Rothkar.lua#L63>)) `qeynos-bdc963`
+- `[NPC/Spawn]` ~~The final fight spawns 'Aspen', a half-elf without loot or faction, instead of a young lion. Arena Lion Skin 13398 has no source, so the bracer can't be earned.~~ **fixed** (blocks; [qeynos/Grahan_Rothkar.lua:53](<../../content/quests/qeynos/Grahan_Rothkar.lua#L53>), `npc_types:1303`, `items:13398`) `qeynos-6d494f`
+- `[Items/Obtainability]` ~~There is no recipe for 5 Bat Wings and 5 Snake Scales in the Empty Arena Sack 17935, so the Full Arena Sack 13399 can't be made.~~ **fixed** (blocks; `items:17935`, `items:13399`, [qeynos/Brin_Stolunger.lua:24](<../../content/quests/qeynos/Brin_Stolunger.lua#L24>)) `qeynos-747df0`
 - `[Faction]` Grahan gives no faction for the sealed letter; the wiki has the usual five changes there. (cosmetic; [qeynos/Grahan_Rothkar.lua:50](<../../content/quests/qeynos/Grahan_Rothkar.lua#L50>), `wiki:Steel_Warrior_Initiation`) `qeynos-015002`
 - `[Wiki Discrepancy]` No door in the zone asks for Pen Key #5; the pen doors just open. I didn't check that the spawn point (-520, -120) lies inside the pen. (cosmetic; `items:20029`, `doors:1316`, [qeynos/Grahan_Rothkar.lua:53](<../../content/quests/qeynos/Grahan_Rothkar.lua#L53>)) `qeynos-fe693c`
 
@@ -1805,9 +1805,9 @@ It stops at the first step, because the Arena Sack has no recipe, and again at t
 
 ### Taxes
 
-**Taxes** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
+**Taxes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
 
-All ten payments can be collected, but the Tax Collection Box has no recipe, so the full box that Vicus wants can't be made.
+(Repaired; at the audit BROKEN:) All ten payments can be collected, but the Tax Collection Box has no recipe, so the full box that Vicus wants can't be made.
 
 `wiki:Taxes`
 
@@ -1821,10 +1821,10 @@ All ten payments can be collected, but the Tax Collection Box has no recipe, so 
 
 **Missing / broken**
 
-- `[Script]` Vicus keeps the List of Debtors when it is handed in alone, while he says that he needs both. The player has to ask for it again. (degrades; [qeynos/Vicus_Nonad.lua:43](<../../content/quests/qeynos/Vicus_Nonad.lua#L43>)) `qeynos-268be6`
+- `[Script]` ~~Vicus keeps the List of Debtors when it is handed in alone, while he says that he needs both. The player has to ask for it again.~~ **fixed** (degrades; [qeynos/Vicus_Nonad.lua:43](<../../content/quests/qeynos/Vicus_Nonad.lua#L43>)) `qeynos-268be6`
 - `[Script]` Ton Firepride tests 'tax.tax_collection ~= not nil', which is always true, so he pays players who never spoke to Vicus. (cosmetic; [qeynos/Ton_Firepride.lua:11](<../../content/quests/qeynos/Ton_Firepride.lua#L11>)) `qeynos-866409`
 - `[Script]` Flynn only answers to 'Mira Sayer's tax'. The 'tax collection' that works at all the others gets silence, and no text gives the keyword. (cosmetic; [qeynos2/Flynn_Merrington.lua:7](<../../content/quests/qeynos2/Flynn_Merrington.lua#L7>), [qeytoqrg/Mira_Sayer.lua:10](<../../content/quests/qeytoqrg/Mira_Sayer.lua#L10>)) `qeynos-ec9308`
-- `[Items/Obtainability]` There is no recipe for the ten payments in Tax Collection Box 17012, so Full Tax Collection Box 13181 has no source. (blocks; `items:17012`, `items:13181`, [qeynos/Vicus_Nonad.lua:29](<../../content/quests/qeynos/Vicus_Nonad.lua#L29>)) `qeynos-738eb8`
+- `[Items/Obtainability]` ~~There is no recipe for the ten payments in Tax Collection Box 17012, so Full Tax Collection Box 13181 has no source.~~ **fixed** (blocks; `items:17012`, `items:13181`, [qeynos/Vicus_Nonad.lua:29](<../../content/quests/qeynos/Vicus_Nonad.lua#L29>)) `qeynos-738eb8`
 - `[Wiki Discrepancy]` Vicus always pays 2 gold 1 silver. The wiki has silver or a Copper Amulet, Brass Ring or Turquoise. On the wiki the merchants also pay without a visit to Vicus first. (cosmetic; [qeynos/Vicus_Nonad.lua:39](<../../content/quests/qeynos/Vicus_Nonad.lua#L39>), `wiki:Taxes`) `qeynos-180189`
 
 **Steps to full completion**
@@ -1850,9 +1850,9 @@ All ten payments can be collected, but the Tax Collection Box has no recipe, so 
 
 ### Temple Blankets Quest
 
-**Temple Blankets Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Temple Blankets Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-The blankets can be delivered to Rongol and Tukk, but the hand-in gives no experience.
+(Repaired; at the audit PARTIAL:) The blankets can be delivered to Rongol and Tukk, but the hand-in gives no experience.
 
 `wiki:Temple_Blankets_Quest`
 
@@ -1865,7 +1865,7 @@ The blankets can be delivered to Rongol and Tukk, but the hand-in gives no exper
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives AddEXP(0) at both NPCs. The wiki has an experience gain. (degrades; [qey2hh1/Rongol.lua:33](<../../content/quests/qey2hh1/Rongol.lua#L33>), [qey2hh1/Tukk.lua:23](<../../content/quests/qey2hh1/Tukk.lua#L23>), `wiki:Temple_Blankets_Quest`) `qeynos-12947d`
+- `[Script]` ~~The hand-in gives AddEXP(0) at both NPCs. The wiki has an experience gain.~~ **fixed** (degrades; [qey2hh1/Rongol.lua:33](<../../content/quests/qey2hh1/Rongol.lua#L33>), [qey2hh1/Tukk.lua:23](<../../content/quests/qey2hh1/Tukk.lua#L23>), `wiki:Temple_Blankets_Quest`) `qeynos-12947d`
 - `[Script]` Below amiable, 'member of Thunder' gets no answer: the refusal waits for the word 'ready', which no text offers. [deliver provisions] itself has no faction check. (cosmetic; [qeynos/Chesgard_Sydwen.lua:11](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L11>), [qeynos/Chesgard_Sydwen.lua:13](<../../content/quests/qeynos/Chesgard_Sydwen.lua#L13>)) `qeynos-1e50b5`
 - `[Wiki Discrepancy]` The wiki says Minya Coldtoes takes the blankets too; she has no script. (cosmetic; `npc_types:12024`, `wiki:Minya_Coldtoes`) `qeynos-650e30`
 
@@ -1892,9 +1892,9 @@ The blankets can be delivered to Rongol and Tukk, but the hand-in gives no exper
 
 ### Tesch Val Scrolls
 
-**Tesch Val Scrolls** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:paw
+**Tesch Val Scrolls** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:paw
 
-All four scrolls together give Karana's Tear, but on their own only Volume 1 is accepted, and the faction raised is one no NPC has.
+(Repaired; at the audit PARTIAL:) All four scrolls together give Karana's Tear, but on their own only Volume 1 is accepted, and the faction raised is one no NPC has.
 
 `wiki:Tesch_Val_Scrolls`
 
@@ -1909,8 +1909,8 @@ All four scrolls together give Karana's Tear, but on their own only Volume 1 is 
 
 **Missing / broken**
 
-- `[Script]` Volumes 2, 3 and 4 are handed back when given singly: in Lua (18504 or 18505 or 18506 or 18507) is just 18504. The wiki pays for each volume, and Edvard asks for 'any of the scrolls'. (degrades; [qeynos/Edvard_Tommels.lua:22](<../../content/quests/qeynos/Edvard_Tommels.lua#L22>), [qeynos/Edvard_Tommels.lua:5](<../../content/quests/qeynos/Edvard_Tommels.lua#L5>), `items:18505`, `items:18506`, `items:18507`) `qeynos-4413b8`
-- `[Faction]` Both hand-ins raise faction 121, which no NPC has as its own. The wiki's QeynosCitizen, with Menkes Tabolet and the beggars in it, is 693 here. (degrades; [qeynos/Edvard_Tommels.lua:19](<../../content/quests/qeynos/Edvard_Tommels.lua#L19>), [qeynos/Edvard_Tommels.lua:29](<../../content/quests/qeynos/Edvard_Tommels.lua#L29>), `faction_list:121`, `faction_list:693`, `npc_faction:2600`, `wiki:Qeynos_Citizen`) `qeynos-ab42d9`
+- `[Script]` ~~Volumes 2, 3 and 4 are handed back when given singly: in Lua (18504 or 18505 or 18506 or 18507) is just 18504. The wiki pays for each volume, and Edvard asks for 'any of the scrolls'.~~ **fixed** (degrades; [qeynos/Edvard_Tommels.lua:22](<../../content/quests/qeynos/Edvard_Tommels.lua#L22>), [qeynos/Edvard_Tommels.lua:5](<../../content/quests/qeynos/Edvard_Tommels.lua#L5>), `items:18505`, `items:18506`, `items:18507`) `qeynos-4413b8`
+- `[Faction]` ~~Both hand-ins raise faction 121, which no NPC has as its own. The wiki's QeynosCitizen, with Menkes Tabolet and the beggars in it, is 693 here.~~ **fixed** (degrades; [qeynos/Edvard_Tommels.lua:19](<../../content/quests/qeynos/Edvard_Tommels.lua#L19>), [qeynos/Edvard_Tommels.lua:29](<../../content/quests/qeynos/Edvard_Tommels.lua#L29>), `faction_list:121`, `faction_list:693`, `npc_faction:2600`, `wiki:Qeynos_Citizen`) `qeynos-ab42d9`
 - `[Wiki Discrepancy]` Every hand-in gives 100 experience. The wiki reports about 11% of a level at level 24. (cosmetic; [qeynos/Edvard_Tommels.lua:20](<../../content/quests/qeynos/Edvard_Tommels.lua#L20>), [qeynos/Edvard_Tommels.lua:30](<../../content/quests/qeynos/Edvard_Tommels.lua#L30>), `wiki:Tesch_Val_Scrolls`) `qeynos-a7baaf`
 
 **Steps to full completion**
@@ -1946,7 +1946,7 @@ Only the two items exist. The wiki calls the ring a GM event item that was remov
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Athrin, the quest giver, doesn't exist, and no thief outside North Qeynos drops the scroll. (blocks; `items:8941`, `items:8942`, `wiki:The_Blessed_Ring`) `qeynos-34b41f`
+- `[NPC/Spawn]` Athrin, the quest giver, doesn't exist, and no thief outside North Qeynos drops the scroll. **kept as it is**: left out by the user's choice 2027-01-01: a GM event item, removed from live (blocks; `items:8941`, `items:8942`, `wiki:The_Blessed_Ring`) `qeynos-34b41f`
 - `[Wiki Discrepancy]` The wiki calls the ring a GM event item and says the quest was removed on live at an unknown time. Dialogue, places and factions are not recorded. (cosmetic; `wiki:Blessed_Ring_of_Nife`, `wiki:The_Blessed_Ring`) `qeynos-203fcf`
 
 **Steps to full completion**
@@ -1966,9 +1966,9 @@ Only the two items exist. The wiki calls the ring a GM event item that was remov
 
 ### The Bread Shipment (Qeynos)
 
-**The Bread Shipment (Qeynos)** | **MISSING** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Qeynos)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Karn and Voleen never ask for it, and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Karn and Voleen never ask for it, and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(Qeynos)`
 
@@ -1982,7 +1982,7 @@ Nothing of this quest exists except the bread: Karn and Voleen never ask for it,
 
 **Missing / broken**
 
-- `[Script]` Karn and Voleen don't offer the job and have no hand-in. The bread comes back without a reward. (blocks; [qeynos/Karn_Tassen.lua:6](<../../content/quests/qeynos/Karn_Tassen.lua#L6>), [qeynos/Karn_Tassen.lua:14](<../../content/quests/qeynos/Karn_Tassen.lua#L14>), [qeynos/Voleen_Tassen.lua:18](<../../content/quests/qeynos/Voleen_Tassen.lua#L18>), `items:1838`, `wiki:The_Bread_Shipment_(Qeynos)`) `qeynos-22b2f4`
+- `[Script]` ~~Karn and Voleen don't offer the job and have no hand-in. The bread comes back without a reward.~~ **fixed** (blocks; [qeynos/Karn_Tassen.lua:6](<../../content/quests/qeynos/Karn_Tassen.lua#L6>), [qeynos/Karn_Tassen.lua:14](<../../content/quests/qeynos/Karn_Tassen.lua#L14>), [qeynos/Voleen_Tassen.lua:18](<../../content/quests/qeynos/Voleen_Tassen.lua#L18>), `items:1838`, `wiki:The_Bread_Shipment_(Qeynos)`) `qeynos-22b2f4`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `qeynos-bd2bce`
 
 **Steps to full completion**
@@ -2033,9 +2033,9 @@ Nothing of this quest exists except the bread: Karn and Voleen never ask for it,
 
 ### The Donations
 
-**The Donations** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
+**The Donations** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
 
-Five of six donations can be collected. Guard Cheslin's script doesn't load, and the Chest of Faith has no recipe to combine them.
+(Repaired; at the audit BROKEN:) Five of six donations can be collected. Guard Cheslin's script doesn't load, and the Chest of Faith has no recipe to combine them.
 
 `wiki:The_Donations`
 
@@ -2050,9 +2050,9 @@ Five of six donations can be collected. Guard Cheslin's script doesn't load, and
 
 **Missing / broken**
 
-- `[Script]` Guard_Cheslin.lua has a syntax error (a missing closing bracket), so the whole file is off and donation 13295 can't be had. (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>), [qeytoqrg/Guard_Cheslin.lua:18](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L18>)) `qeynos-bbe5e0`
+- `[Script]` ~~Guard_Cheslin.lua has a syntax error (a missing closing bracket), so the whole file is off and donation 13295 can't be had.~~ **fixed** (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>), [qeytoqrg/Guard_Cheslin.lua:18](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L18>)) `qeynos-bbe5e0`
 - `[Script]` Hansl only hears 'donation' and the other four only 'donate', so a player who uses one word everywhere gets silence from some. (cosmetic; [qeynos/Hansl_Bigroon.lua:14](<../../content/quests/qeynos/Hansl_Bigroon.lua#L14>), [qeynos2/Kane_Bayle.lua:4](<../../content/quests/qeynos2/Kane_Bayle.lua#L4>), [qeynos2/Enic_Ruklin.lua:12](<../../content/quests/qeynos2/Enic_Ruklin.lua#L12>)) `qeynos-43d0c3`
-- `[Items/Obtainability]` There is no recipe for six donations in Chest of Faith 17925, so the filled chest 13289 can't be made. (blocks; `items:17925`, `items:13289`, [qeynos/Daedet_Losaren.lua:47](<../../content/quests/qeynos/Daedet_Losaren.lua#L47>)) `qeynos-8da5e7`
+- `[Items/Obtainability]` ~~There is no recipe for six donations in Chest of Faith 17925, so the filled chest 13289 can't be made.~~ **fixed** (blocks; `items:17925`, `items:13289`, [qeynos/Daedet_Losaren.lua:47](<../../content/quests/qeynos/Daedet_Losaren.lua#L47>)) `qeynos-8da5e7`
 
 **Steps to full completion**
 
@@ -2077,9 +2077,9 @@ Five of six donations can be collected. Guard Cheslin's script doesn't load, and
 
 ### The Painting
 
-**The Painting** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:freporte, CROSS_ZONE:freportn
+**The Painting** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freporte, CROSS_ZONE:freportn
 
-The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so neither ending can be reached, and Palatos doesn't take the portrait.
+(Repaired; at the audit BROKEN:) The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so neither ending can be reached, and Palatos doesn't take the portrait.
 
 `wiki:The_Painting`
 
@@ -2094,9 +2094,9 @@ The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so nei
 
 **Missing / broken**
 
-- `[Script]` Palatos has no hand-in for Ak'Anon's Portrait 12146, the last step of the Lenka branch. He gives it back. (degrades; [freporte/Palatos_Kynarn.lua:25](<../../content/quests/freporte/Palatos_Kynarn.lua#L25>), `items:12146`, `wiki:The_Painting`) `qeynos-b97b88`
-- `[Items/Obtainability]` Boat Beacon 13818 can't be made: there is no recipe for Beacon Mount + Greater Lightstone + Metal Disk + Copper Band, and no other source. (blocks; `items:13818`, `items:12145`, [freportn/Svinal_Wyspin.lua:5](<../../content/quests/freportn/Svinal_Wyspin.lua#L5>), `wiki:The_Painting`) `qeynos-4791a5`
-- `[Faction]` Lenka raises Heretics (265) and High Guard of Erudin (267) for the beacon. The wiki has Merchants of Halas (328) and Steel Warriors (311) in their place. (degrades; [freporte/Lenka_Stoutheart.lua:38](<../../content/quests/freporte/Lenka_Stoutheart.lua#L38>), [freporte/Lenka_Stoutheart.lua:39](<../../content/quests/freporte/Lenka_Stoutheart.lua#L39>), `wiki:The_Painting`) `qeynos-c26863`
+- `[Script]` ~~Palatos has no hand-in for Ak'Anon's Portrait 12146, the last step of the Lenka branch. He gives it back.~~ **fixed** (degrades; [freporte/Palatos_Kynarn.lua:25](<../../content/quests/freporte/Palatos_Kynarn.lua#L25>), `items:12146`, `wiki:The_Painting`) `qeynos-b97b88`
+- `[Items/Obtainability]` ~~Boat Beacon 13818 can't be made: there is no recipe for Beacon Mount + Greater Lightstone + Metal Disk + Copper Band, and no other source.~~ **fixed** (blocks; `items:13818`, `items:12145`, [freportn/Svinal_Wyspin.lua:5](<../../content/quests/freportn/Svinal_Wyspin.lua#L5>), `wiki:The_Painting`) `qeynos-4791a5`
+- `[Faction]` ~~Lenka raises Heretics (265) and High Guard of Erudin (267) for the beacon. The wiki has Merchants of Halas (328) and Steel Warriors (311) in their place.~~ **fixed** (degrades; [freporte/Lenka_Stoutheart.lua:38](<../../content/quests/freporte/Lenka_Stoutheart.lua#L38>), [freporte/Lenka_Stoutheart.lua:39](<../../content/quests/freporte/Lenka_Stoutheart.lua#L39>), `wiki:The_Painting`) `qeynos-c26863`
 
 **Steps to full completion**
 
@@ -2129,9 +2129,9 @@ The dialogue and the ale hand-in work, but the Boat Beacon has no recipe, so nei
 
 ### The Rat King
 
-**The Rat King** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qcat
+**The Rat King** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qcat
 
-The head hand-in works in full, but Wolten doesn't react to the keyword that should lead to the quest.
+(Repaired; at the audit PARTIAL:) The head hand-in works in full, but Wolten doesn't react to the keyword that should lead to the quest.
 
 `wiki:The_Rat_King`
 
@@ -2145,7 +2145,7 @@ The head hand-in works in full, but Wolten doesn't react to the keyword that sho
 
 **Missing / broken**
 
-- `[Script]` Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [Rat King] is never shown. (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-7030fe`
+- `[Script]` ~~Wolten offers [wish to join our cause] but listens for 'join the cause', so his own words get no answer and [Rat King] is never shown.~~ **fixed** (degrades; [qeynos/Wolten_Grafe.lua:3](<../../content/quests/qeynos/Wolten_Grafe.lua#L3>), [qeynos/Wolten_Grafe.lua:4](<../../content/quests/qeynos/Wolten_Grafe.lua#L4>)) `qeynos-7030fe`
 - `[Wiki Discrepancy]` His words about the Rat King and his thanks for the head are shorter and different from the wiki. They still send the player to the sewers. (cosmetic; [qeynos/Wolten_Grafe.lua:13](<../../content/quests/qeynos/Wolten_Grafe.lua#L13>), [qeynos/Wolten_Grafe.lua:48](<../../content/quests/qeynos/Wolten_Grafe.lua#L48>), `wiki:The_Rat_King`) `qeynos-8e7088`
 
 **Steps to full completion**
@@ -2227,9 +2227,9 @@ The same quest as Unsar's Glory under a second wiki page. It works.
 
 ### Wenbie's Muffins
 
-**Wenbie's Muffins** | **PARTIAL** | **HIGH** | Classic
+**Wenbie's Muffins** | **COMPLETE** | **HIGH** | Classic
 
-Muffins give faction and experience, but never the coin or the Brass Ring.
+(Repaired; at the audit PARTIAL:) Muffins give faction and experience, but never the coin or the Brass Ring.
 
 `wiki:Wenbie's_Muffins`
 
@@ -2244,7 +2244,7 @@ Muffins give faction and experience, but never the coin or the Brass Ring.
 
 **Missing / broken**
 
-- `[Script]` The rewards are missing: no 3-5 copper and no chance of a Brass Ring. He says 'please take this reward' and gives nothing. (degrades; [qeynos/Guard_Wenbie.lua:34](<../../content/quests/qeynos/Guard_Wenbie.lua#L34>), [qeynos/Guard_Wenbie.lua:43](<../../content/quests/qeynos/Guard_Wenbie.lua#L43>), `items:13053`, `wiki:Wenbie's_Muffins`) `qeynos-a431b5`
+- `[Script]` ~~The rewards are missing: no 3-5 copper and no chance of a Brass Ring. He says 'please take this reward' and gives nothing.~~ **fixed** (degrades; [qeynos/Guard_Wenbie.lua:34](<../../content/quests/qeynos/Guard_Wenbie.lua#L34>), [qeynos/Guard_Wenbie.lua:43](<../../content/quests/qeynos/Guard_Wenbie.lua#L43>), `items:13053`, `wiki:Wenbie's_Muffins`) `qeynos-a431b5`
 - `[Wiki Discrepancy]` He says 'Follow me' but doesn't walk to the bakery. The wiki says the escort doesn't work there either. (cosmetic; [qeynos/Guard_Wenbie.lua:18](<../../content/quests/qeynos/Guard_Wenbie.lua#L18>), `wiki:Wenbie's_Muffins`) `qeynos-c0b512`
 
 **Steps to full completion**
@@ -2262,9 +2262,9 @@ Muffins give faction and experience, but never the coin or the Brass Ring.
 
 ### Daedet Losaren (qeynos)
 
-**Daedet Losaren (qeynos)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
+**Daedet Losaren (qeynos)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2, CROSS_ZONE:qeytoqrg
 
-Both hand-ins are steps of wiki quests and neither can be finished: the gold of Holy Armor Buff Quest brings no buff, and the Chest of Faith of The Donations can't be made.
+(Repaired; at the audit BROKEN:) Both hand-ins are steps of wiki quests and neither can be finished: the gold of Holy Armor Buff Quest brings no buff, and the Chest of Faith of The Donations can't be made.
 
 `repo:qeynos/Daedet_Losaren`
 
@@ -2278,8 +2278,8 @@ Both hand-ins are steps of wiki quests and neither can be finished: the gold of 
 
 **Missing / broken**
 
-- `[Script]` The gold hand-in stops at e.other:SelfCast(11), a function that doesn't exist. See wiki:Holy_Armor_Buff_Quest. (blocks; [qeynos/Daedet_Losaren.lua:37](<../../content/quests/qeynos/Daedet_Losaren.lua#L37>)) `qeynos-b5c6d9`
-- `[Items/Obtainability]` The filled Chest of Faith 13289 can't be made: chest 17925 has no recipe, and the sixth donation 13295 has no source while Guard Cheslin's script is off. (blocks; `items:13289`, `items:17925`, [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>)) `qeynos-72f1d7`
+- `[Script]` ~~The gold hand-in stops at e.other:SelfCast(11), a function that doesn't exist. See wiki:Holy_Armor_Buff_Quest.~~ **fixed** (blocks; [qeynos/Daedet_Losaren.lua:37](<../../content/quests/qeynos/Daedet_Losaren.lua#L37>)) `qeynos-b5c6d9`
+- `[Items/Obtainability]` ~~The filled Chest of Faith 13289 can't be made: chest 17925 has no recipe, and the sixth donation 13295 has no source while Guard Cheslin's script is off.~~ **fixed** (blocks; `items:13289`, `items:17925`, [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>)) `qeynos-72f1d7`
 
 **Steps to full completion**
 
@@ -2306,9 +2306,9 @@ Both hand-ins are steps of wiki quests and neither can be finished: the gold of 
 
 ### Den Magason (qeynos)
 
-**Den Magason (qeynos)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos2
+**Den Magason (qeynos)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos2
 
-The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for four skins that he doesn't accept.
+(Repaired; at the audit PARTIAL:) The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for four skins that he doesn't accept.
 
 `repo:qeynos/Den_Magason`
 
@@ -2321,7 +2321,7 @@ The middle step of wiki:The_Package. Den takes Ghil's package, but then asks for
 
 **Missing / broken**
 
-- `[Script]` Den asks for snake scales, bear skin, wolf skin and bat fur, but has no hand-in for them and gives them back. The gold and the Note for Ghil of the wiki can't be had, so the quest stops here. (degrades; [qeynos/Den_Magason.lua:34](<../../content/quests/qeynos/Den_Magason.lua#L34>), `items:18796`, `wiki:The_Package`) `qeynos-d30964`
+- `[Script]` ~~Den asks for snake scales, bear skin, wolf skin and bat fur, but has no hand-in for them and gives them back. The gold and the Note for Ghil of the wiki can't be had, so the quest stops here.~~ **fixed** (degrades; [qeynos/Den_Magason.lua:34](<../../content/quests/qeynos/Den_Magason.lua#L34>), `items:18796`, `wiki:The_Package`) `qeynos-d30964`
 
 **Steps to full completion**
 
@@ -2409,9 +2409,9 @@ Later era: the Battlemaster newbie armor for warriors and the sword errand that 
 
 ### Edvard Tommels (qeynos)
 
-**Edvard Tommels (qeynos)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:paw
+**Edvard Tommels (qeynos)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:paw
 
-The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 1 and refuses the other three.
+(Repaired; at the audit PARTIAL:) The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 1 and refuses the other three.
 
 `repo:qeynos/Edvard_Tommels`
 
@@ -2423,8 +2423,8 @@ The single-scroll step of the wiki quest Tesch Val Scrolls: it works for Volume 
 
 **Missing / broken**
 
-- `[Script]` Volumes 2, 3 and 4 are handed back when given singly: the 'or' list in the check is just 18504. (degrades; [qeynos/Edvard_Tommels.lua:22](<../../content/quests/qeynos/Edvard_Tommels.lua#L22>), `items:18505`, `items:18506`, `items:18507`) `qeynos-968970`
-- `[Faction]` It raises faction 121, which no NPC has as its own; the used twin is 693. (degrades; [qeynos/Edvard_Tommels.lua:29](<../../content/quests/qeynos/Edvard_Tommels.lua#L29>), `faction_list:121`, `faction_list:693`) `qeynos-f0c0f4`
+- `[Script]` ~~Volumes 2, 3 and 4 are handed back when given singly: the 'or' list in the check is just 18504.~~ **fixed** (degrades; [qeynos/Edvard_Tommels.lua:22](<../../content/quests/qeynos/Edvard_Tommels.lua#L22>), `items:18505`, `items:18506`, `items:18507`) `qeynos-968970`
+- `[Faction]` ~~It raises faction 121, which no NPC has as its own; the used twin is 693.~~ **fixed** (degrades; [qeynos/Edvard_Tommels.lua:29](<../../content/quests/qeynos/Edvard_Tommels.lua#L29>), `faction_list:121`, `faction_list:693`) `qeynos-f0c0f4`
 
 **Steps to full completion**
 
@@ -2777,9 +2777,9 @@ Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipmen
 
 ### trumpy (qeynos)
 
-**trumpy (qeynos)** | **PARTIAL** | **MED** | Classic, WIKI_GAP
+**trumpy (qeynos)** | **COMPLETE** | **MED** | Classic, WIKI_GAP
 
-Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot.
+(Repaired; at the audit PARTIAL:) Not a quest but Trumpy's walk to the docks, with lines for the people he passes. The bar scenes work; the two with Guard Beren never run, and Faren's plays out of his earshot.
 
 `repo:qeynos/encounters/trumpy`
 
@@ -2794,9 +2794,9 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 
 **Missing / broken**
 
-- `[Script]` Both scenes with Guard Beren test for x == -145 and y == -247, but his spawn point and his waypoint are -144.88 and -246.88. The test is never true: the first scene is silent and only Trumpy's half of the last one plays. (degrades; [qeynos/encounters/trumpy.lua:36](<../../content/quests/qeynos/encounters/trumpy.lua#L36>), [qeynos/encounters/trumpy.lua:92](<../../content/quests/qeynos/encounters/trumpy.lua#L92>), `spawn2:15038`, `grid_entries:50/1`) `qeynos-b2657b`
-- `[Script]` He walks the same way back, so he repeats the lines to Bruno and Sunsa about having to go out. (cosmetic; [qeynos/encounters/trumpy.lua:102](<../../content/quests/qeynos/encounters/trumpy.lua#L102>), `grid:23/1`) `qeynos-5aabcd`
-- `[Grid]` The waypoint numbers don't fit the grid. 'Hey, Fishboy!' comes at e.wp 12, (-176, -223), about 300 units from Faren at (120, -173), while speech carries 200. Trumpy stops beside Faren at e.wp 35 and says nothing. The Beren scene is set at e.wp 7, though he stops beside Beren at 14. (degrades; [qeynos/encounters/trumpy.lua:106](<../../content/quests/qeynos/encounters/trumpy.lua#L106>), [qeynos/encounters/trumpy.lua:110](<../../content/quests/qeynos/encounters/trumpy.lua#L110>), `grid:23/1`, `spawn2:15100`, [server/zone/mob.cpp:5092](<../../server/zone/mob.cpp#L5092>)) `qeynos-2b14d7`
+- `[Script]` ~~Both scenes with Guard Beren test for x == -145 and y == -247, but his spawn point and his waypoint are -144.88 and -246.88. The test is never true: the first scene is silent and only Trumpy's half of the last one plays.~~ **fixed** (degrades; [qeynos/encounters/trumpy.lua:36](<../../content/quests/qeynos/encounters/trumpy.lua#L36>), [qeynos/encounters/trumpy.lua:92](<../../content/quests/qeynos/encounters/trumpy.lua#L92>), `spawn2:15038`, `grid_entries:50/1`) `qeynos-b2657b`
+- `[Script]` ~~He walks the same way back, so he repeats the lines to Bruno and Sunsa about having to go out.~~ **fixed** (cosmetic; [qeynos/encounters/trumpy.lua:102](<../../content/quests/qeynos/encounters/trumpy.lua#L102>), `grid:23/1`) `qeynos-5aabcd`
+- `[Grid]` ~~The waypoint numbers don't fit the grid. 'Hey, Fishboy!' comes at e.wp 12, (-176, -223), about 300 units from Faren at (120, -173), while speech carries 200. Trumpy stops beside Faren at e.wp 35 and says nothing. The Beren scene is set at e.wp 7, though he stops beside Beren at 14.~~ **fixed** (degrades; [qeynos/encounters/trumpy.lua:106](<../../content/quests/qeynos/encounters/trumpy.lua#L106>), [qeynos/encounters/trumpy.lua:110](<../../content/quests/qeynos/encounters/trumpy.lua#L110>), `grid:23/1`, `spawn2:15100`, [server/zone/mob.cpp:5092](<../../server/zone/mob.cpp#L5092>)) `qeynos-2b14d7`
 
 **Steps to full completion**
 

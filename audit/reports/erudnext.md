@@ -1642,7 +1642,7 @@ Valani gives Erudites the pattern for the Legacy of Ykesha cultural robes. The p
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
-| Indaria's Doll | [qeynos](qeynos.md) | PARTIAL |
+| Indaria's Doll | [qeynos](qeynos.md) | COMPLETE |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
 | Shakey the Scarecrow's Head | [rivervale](rivervale.md) | WIKI_ONLY_UNVERIFIED |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | COMPLETE |

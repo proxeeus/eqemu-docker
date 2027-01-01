@@ -1501,7 +1501,7 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
-| The Painting | [qeynos](qeynos.md) | BROKEN |
+| The Painting | [qeynos](qeynos.md) | COMPLETE |
 | The Rogue Take | [neriakc](neriakc.md) | COMPLETE |
 | Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

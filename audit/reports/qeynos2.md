@@ -1868,7 +1868,7 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 |---|---|---|
 | Aegis of Life Quest | [northkarana](northkarana.md) | COMPLETE |
 | Aenia and Behroe | [qeynos](qeynos.md) | COMPLETE |
-| Bandit Spectacles | [qeynos](qeynos.md) | BROKEN |
+| Bandit Spectacles | [qeynos](qeynos.md) | COMPLETE |
 | Bard Reports | [qeynos](qeynos.md) | COMPLETE |
 | Blessed Oil | [qey2hh1](qey2hh1.md) | BROKEN |
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
@@ -1886,7 +1886,7 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
-| Taxes | [qeynos](qeynos.md) | BROKEN |
+| Taxes | [qeynos](qeynos.md) | COMPLETE |
 | The Blessed Ring | [qeynos](qeynos.md) | WIKI_ONLY_UNVERIFIED |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |

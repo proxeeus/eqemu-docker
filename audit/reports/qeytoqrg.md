@@ -313,8 +313,8 @@ Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being 
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Blackburrow Stout Shipment | [qeynos](qeynos.md) | PARTIAL |
-| Cheslin's Illusion Cards | [qeynos](qeynos.md) | BROKEN |
+| Blackburrow Stout Shipment | [qeynos](qeynos.md) | COMPLETE |
+| Cheslin's Illusion Cards | [qeynos](qeynos.md) | COMPLETE |
 | Cold Iron | [paineel](paineel.md) | COMPLETE |
 | Fleshy Orbs | [qeynos2](qeynos2.md) | COMPLETE |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
@@ -329,10 +329,10 @@ Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being 
 | Putrid Skeletons | [qeynos2](qeynos2.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
 | Rabid Wolves | [qeynos2](qeynos2.md) | COMPLETE |
-| Rat's Foot Necklace Quest | [qeynos](qeynos.md) | PARTIAL |
+| Rat's Foot Necklace Quest | [qeynos](qeynos.md) | COMPLETE |
 | Sneed's Rat Infestation | [qeynos2](qeynos2.md) | COMPLETE |
-| Steel Warrior Initiation | [qeynos](qeynos.md) | BROKEN |
+| Steel Warrior Initiation | [qeynos](qeynos.md) | COMPLETE |
 | Talym Shoontar's Head | [qrg](qrg.md) | PARTIAL |
-| Taxes | [qeynos](qeynos.md) | BROKEN |
-| The Donations | [qeynos](qeynos.md) | BROKEN |
+| Taxes | [qeynos](qeynos.md) | COMPLETE |
+| The Donations | [qeynos](qeynos.md) | COMPLETE |
 | The Icestar Remembers | [eastwastes](eastwastes.md) | WIKI_ONLY_UNVERIFIED |

@@ -319,7 +319,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Blessed Oil | [qey2hh1](qey2hh1.md) | BROKEN |
 | Blessed Oil Quest | [qey2hh1](qey2hh1.md) | BROKEN |
-| Broken Lute | [qeynos](qeynos.md) | PARTIAL |
+| Broken Lute | [qeynos](qeynos.md) | COMPLETE |
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Cromil's Remains | [kaladimb](kaladimb.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
@@ -331,7 +331,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | Monk Headband Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Solvedi Scimitar Quest | [rathemtn](rathemtn.md) | PARTIAL |
-| Tesch Val Scrolls | [qeynos](qeynos.md) | PARTIAL |
+| Tesch Val Scrolls | [qeynos](qeynos.md) | COMPLETE |
 | The Bread Shipment (East Freeport) | [freporte](freporte.md) | COMPLETE |
 | The Bread Shipment (Erudin) | [erudnext](erudnext.md) | COMPLETE |
 | The Bread Shipment (Feerrott) | [feerrott](feerrott.md) | MISSING |
@@ -340,7 +340,7 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | The Bread Shipment (Kelethin) | [gfaydark](gfaydark.md) | MISSING |
 | The Bread Shipment (N Karana) | [northkarana](northkarana.md) | MISSING |
 | The Bread Shipment (Neriak) | [neriaka](neriaka.md) | COMPLETE |
-| The Bread Shipment (Qeynos) | [qeynos](qeynos.md) | MISSING |
+| The Bread Shipment (Qeynos) | [qeynos](qeynos.md) | COMPLETE |
 | The Bread Shipment (W Karana Danin) | [qey2hh1](qey2hh1.md) | MISSING |
 | The Bread Shipment (W Karana Rislarn) | [qey2hh1](qey2hh1.md) | MISSING |
 | The Gnoll Slayer | [qeytoqrg](qeytoqrg.md) | COMPLETE |

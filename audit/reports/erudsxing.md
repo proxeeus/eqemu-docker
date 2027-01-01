@@ -60,9 +60,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Quest | Audited in | Status |
 |---|---|---|
 | Barnacle Breastplate Quest | [erudnext](erudnext.md) | COMPLETE |
-| Blurred Map Quest | [qeynos](qeynos.md) | PARTIAL |
-| Holy Armor Buff Quest | [qeynos](qeynos.md) | BROKEN |
-| Holy Armor Scroll | [qeynos](qeynos.md) | BROKEN |
+| Blurred Map Quest | [qeynos](qeynos.md) | COMPLETE |
+| Holy Armor Buff Quest | [qeynos](qeynos.md) | COMPLETE |
+| Holy Armor Scroll | [qeynos](qeynos.md) | COMPLETE |
 | Mammoth Tusks Quest | [neriakc](neriakc.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
