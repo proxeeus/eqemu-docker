@@ -213,4 +213,4 @@ Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be
 | Stanos' Head | [kithicor](kithicor.md) | COMPLETE |
 | Telescope Lenses | [akanon](akanon.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
-| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | COMPLETE |

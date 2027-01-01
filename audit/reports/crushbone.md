@@ -236,7 +236,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Illegible Scrolls | [highkeep](highkeep.md) | COMPLETE |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | COMPLETE |
 | Leatherfoot Raiders | [rivervale](rivervale.md) | COMPLETE |
-| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
+| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | COMPLETE |
 | Parrying Pick Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Scouts Cape Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Tergon's Spellbook Quest | [akanon](akanon.md) | COMPLETE |

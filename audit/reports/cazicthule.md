@@ -110,7 +110,7 @@ A hand-in of the revamped Cazic-Thule's Phobonomicon, which can't be made here. 
 | Quest | Audited in | Status |
 |---|---|---|
 | Darkforge Armor Quests | [soltemple](soltemple.md) | COMPLETE |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Ridossan's Spirit | [stonebrunt](stonebrunt.md) | BROKEN |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | Weeping Wand Quest | [soltemple](soltemple.md) | PARTIAL |

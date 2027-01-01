@@ -1908,6 +1908,6 @@ Later era: Collective Initiate newbie armor and the stolen tome pages. Both work
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Gnome Take | [kaladimb](kaladimb.md) | COMPLETE |

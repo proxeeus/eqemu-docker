@@ -742,7 +742,7 @@ The high elf cleric's guild summons: the starting note gives the tunic, faction 
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Feskr's Supplies | [kerraridge](kerraridge.md) | COMPLETE |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
