@@ -8,20 +8,20 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 2 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 2 | 1 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Paladin Epic Quest | PARTIAL | MED | The Fiery Defender can be earned from start to finish, but the peasant woman doesn't accept the phrase she offers herself, so a player can get stuck at the Bucket of Water. |
+| Paladin Epic Quest | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The Fiery Defender can be earned from start to finish, but the peasant woman doesn't accept the phrase she offers herself, so a player can get stuck at the Bucket of Water. |
 | Cazic Thule (fearplane) | REPO_ONLY_EXTRA | HIGH | Last step of the monk quest for the Whistling Fists, which needs the post-Velious Shackle of Tynnonium; it can't be done because the filled satchel has no source. |
 
 ## Quests
 
 ### Paladin Epic Quest
 
-**Paladin Epic Quest** | **PARTIAL** | **MED** | Kunark, EPIC, CROSS_ZONE:erudnext, CROSS_ZONE:felwithea, CROSS_ZONE:freportw, CROSS_ZONE:kaladimb, CROSS_ZONE:nektulos, CROSS_ZONE:hole, CROSS_ZONE:hateplane, CROSS_ZONE:airplane
+**Paladin Epic Quest** | **COMPLETE** | **MED** | Kunark, EPIC, CROSS_ZONE:erudnext, CROSS_ZONE:felwithea, CROSS_ZONE:freportw, CROSS_ZONE:kaladimb, CROSS_ZONE:nektulos, CROSS_ZONE:hole, CROSS_ZONE:hateplane, CROSS_ZONE:airplane
 
-The Fiery Defender can be earned from start to finish, but the peasant woman doesn't accept the phrase she offers herself, so a player can get stuck at the Bucket of Water.
+(Repaired; at the audit PARTIAL:) The Fiery Defender can be earned from start to finish, but the peasant woman doesn't accept the phrase she offers herself, so a player can get stuck at the Bucket of Water.
 
 `wiki:Paladin_Epic_Quest`
 
@@ -38,7 +38,7 @@ The Fiery Defender can be earned from start to finish, but the peasant woman doe
 
 **Missing / broken**
 
-- `[Script]` The peasant woman says 'I must [take this water to him]', but that phrase, and the wiki's 'I will take this water to him', contain 'water', which is tested first: she only repeats herself. Only a sentence with 'I will take it' and without 'water' gives the bucket, and nothing in the game says so. (degrades; [freportw/peasant_woman.lua:4](<../../content/quests/freportw/peasant_woman.lua#L4>), [freportw/peasant_woman.lua:5](<../../content/quests/freportw/peasant_woman.lua#L5>), [freportw/peasant_woman.lua:6](<../../content/quests/freportw/peasant_woman.lua#L6>), `wiki:Paladin_Epic_Quest`) `fearplane-8d8f25`
+- `[Script]` ~~The peasant woman says 'I must [take this water to him]', but that phrase, and the wiki's 'I will take this water to him', contain 'water', which is tested first: she only repeats herself. Only a sentence with 'I will take it' and without 'water' gives the bucket, and nothing in the game says so.~~ **fixed** (degrades; [freportw/peasant_woman.lua:4](<../../content/quests/freportw/peasant_woman.lua#L4>), [freportw/peasant_woman.lua:5](<../../content/quests/freportw/peasant_woman.lua#L5>), [freportw/peasant_woman.lua:6](<../../content/quests/freportw/peasant_woman.lua#L6>), `wiki:Paladin_Epic_Quest`) `fearplane-8d8f25`
 - `[Script]` Each time a player says 'dinner', Jark spawns another Nella Stonebraids without checking for one. She leaves only when asked for the dinner, so copies can pile up. (cosmetic; [kaladimb/Jark.pl:11](<../../content/quests/kaladimb/Jark.pl#L11>), [kaladimb/Nella_Stonebraids.pl:8](<../../content/quests/kaladimb/Nella_Stonebraids.pl#L8>)) `fearplane-a9d0a5`
 - `[Script]` Irak Altil says he must go to sacrifice himself, but keeps walking around after the hand-in. The wiki doesn't say whether he disappears. (cosmetic; [fearplane/Irak_Altil.lua:48](<../../content/quests/fearplane/Irak_Altil.lua#L48>)) `fearplane-8af1b1`
 - `[Wiki Discrepancy]` The thought destroyer drops the Tainted Darksteel Breastplate in 10% of kills; the wiki says 25%. With the 30% spawn chance that is about 3% per banshee instead of 7.5%. (cosmetic; `lootdrop_entries:10745/29001`, `wiki:Thought_destroyer`, [hateplane/a_scorn_banshee.lua:17](<../../content/quests/hateplane/a_scorn_banshee.lua#L17>)) `fearplane-17af67`
