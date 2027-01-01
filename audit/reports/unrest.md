@@ -14,7 +14,7 @@ No quest starts in this zone.
 
 ## Other defects in this zone
 
-- `[Script]` Khrix Fritchoff takes the Greater Lightstone and spawns npc 63111, which doesn't exist, so Khrix's Abomination never appears. Its script Khrixs_Abomination.lua is ready and only lacks the NPC. Part of wiki:The_Summoning_of_Dread, judged in paineel.4, which has the fix. (blocks; [unrest/Khrix_Fritchoff.lua:15](<../../content/quests/unrest/Khrix_Fritchoff.lua#L15>), `npc_types:63111 absent`, [unrest/Khrixs_Abomination.lua:1](<../../content/quests/unrest/Khrixs_Abomination.lua#L1>), `wiki:Khrix_Abomination`) `unrest-262f6e`
+- `[Script]` Khrix Fritchoff takes the Greater Lightstone and spawns npc 63111, which doesn't exist, so Khrix's Abomination never appears. Its script Khrixs_Abomination.lua is ready and only lacks the NPC. Part of wiki:The_Summoning_of_Dread, judged in paineel.4, which has the fix. (blocks; [unrest/Khrix_Fritchoff.lua:15](<../../content/quests/unrest/Khrix_Fritchoff.lua#L15>), `npc_types:63111 absent`, [unrest/Khrixs_Abomination.lua:1](<../../content/quests/unrest/Khrixs_Abomination.lua#L1>), `wiki:Khrix_Abomination`) `unrest-262f6e` **fixed**
 
 ## Quests from other zones that pass through
 
