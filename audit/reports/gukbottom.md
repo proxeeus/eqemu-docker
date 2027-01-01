@@ -27,6 +27,6 @@ No quest starts in this zone.
 | Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |
-| Shiny Robe of the Underfoot Quest | [hole](hole.md) | BROKEN |
+| Shiny Robe of the Underfoot Quest | [hole](hole.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Summoning of Terror | [paineel](paineel.md) | COMPLETE |
