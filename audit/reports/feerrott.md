@@ -8,24 +8,24 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 6 | 0 | 1 | 0 | 1 | 0 | 4 |
+| 6 | 2 | 0 | 0 | 0 | 0 | 4 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| The Bread Shipment (Feerrott) | MISSING | HIGH | Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database. |
+| The Bread Shipment (Feerrott) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database. |
 | Emissary Shinsere (feerrott) | REPO_ONLY_EXTRA | HIGH | Ambush step of the Guja quest for Froglok player characters, a race this client doesn't have; it can't be done here. |
 | Annaelia Wylassi (feerrott) | REPO_ONLY_EXTRA | HIGH | A step of the post-Velious monk quest for the Whistling Fists: the hand-in works and gives the Resonant Bone Chips, but they lead nowhere because the rest of the quest can't be done. |
 | Aqaar Aluram (feerrott) | REPO_ONLY_EXTRA | HIGH | Phobonomicon hand-in of the revamped Cazic-Thule; it can't be done because the NPCs that drop its parts don't spawn. |
-| Drizda Tunesinger (feerrott) | PARTIAL | HIGH | The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter. |
+| Drizda Tunesinger (feerrott) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter. |
 | Scout Ahlikal (feerrott) | REPO_ONLY_EXTRA | HIGH | The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, because the seal has no source. |
 
 ## Quests
 
 ### The Bread Shipment (Feerrott)
 
-**The Bread Shipment (Feerrott)** | **MISSING** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Feerrott)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Morpa has no script and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(Feerrott)`
 
@@ -40,7 +40,7 @@ Nothing of this quest exists except the bread: Innkeep Morpa has no script and t
 
 **Missing / broken**
 
-- `[Script]` Innkeep Morpa has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:47145`, `spawn2:9133`, `items:1838`, `wiki:The_Bread_Shipment_(Feerrott)`) `feerrott-25b2e8`
+- `[Script]` ~~Innkeep Morpa has no script: no dialogue, and the no-drop bread comes back without a reward.~~ **fixed** (blocks; `npc_types:47145`, `spawn2:9133`, `items:1838`, `wiki:The_Bread_Shipment_(Feerrott)`) `feerrott-25b2e8`
 - `[Script]` The other quest she offers, [muffins], is missing too: on the wiki she and Innkeep Gub take a Full Muffin Crate (1839) for 8 gold and faction. No script takes it. That quest is wiki:Muffin_Quests; here it only matters for her dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`, [feerrott/Innkeep_Gub.lua:1](<../../content/quests/feerrott/Innkeep_Gub.lua#L1>)) `feerrott-cfe356`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `feerrott-e589f8`
 
@@ -185,9 +185,9 @@ Phobonomicon hand-in of the revamped Cazic-Thule; it can't be done because the N
 
 ### Drizda Tunesinger (feerrott)
 
-**Drizda Tunesinger (feerrott)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn
+**Drizda Tunesinger (feerrott)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn
 
-The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter.
+(Repaired; at the audit PARTIAL:) The Feerrott to Freeport route of the wiki quest Going Postal can be finished, but the natural answer to Drizda's question doesn't give the letter.
 
 `repo:feerrott/Drizda_Tunesinger`
 
@@ -201,7 +201,7 @@ The Feerrott to Freeport route of the wiki quest Going Postal can be finished, b
 
 **Missing / broken**
 
-- `[Script]` She asks 'Will you [deliver] mail [to Freeport] for me?', but 'I will deliver mail to Freeport', the answer the wiki gives for this quest, hits the 'mail' branch first and repeats the courier speech. Only the exact words 'deliver to Freeport' work. (degrades; [feerrott/Drizda_Tunesinger.lua:5](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L5>), [feerrott/Drizda_Tunesinger.lua:6](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L6>), [feerrott/Drizda_Tunesinger.lua:8](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L8>), `wiki:Going_Postal`) `feerrott-a4cdcf`
+- `[Script]` ~~She asks 'Will you [deliver] mail [to Freeport] for me?', but 'I will deliver mail to Freeport', the answer the wiki gives for this quest, hits the 'mail' branch first and repeats the courier speech. Only the exact words 'deliver to Freeport' work.~~ **fixed** (degrades; [feerrott/Drizda_Tunesinger.lua:5](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L5>), [feerrott/Drizda_Tunesinger.lua:6](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L6>), [feerrott/Drizda_Tunesinger.lua:8](<../../content/quests/feerrott/Drizda_Tunesinger.lua#L8>), `wiki:Going_Postal`) `feerrott-a4cdcf`
 
 **Steps to full completion**
 
