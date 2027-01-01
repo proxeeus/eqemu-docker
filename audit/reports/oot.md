@@ -391,7 +391,7 @@ Later era: the last step of the phylactery quest, a Velious armor piece and a to
 | Saucy Salted Seadragon Steak | [cobaltscar](cobaltscar.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Shark Hunting | [freportn](freportn.md) | COMPLETE |
-| Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Shark Meat Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | The Falchion | [felwithea](felwithea.md) | COMPLETE |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Mudtoes | [kaladima](kaladima.md) | COMPLETE |

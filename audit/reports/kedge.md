@@ -23,5 +23,5 @@ No quest starts in this zone.
 | Quest | Audited in | Status |
 |---|---|---|
 | Fusibility Research | [westwastes](westwastes.md) | PARTIAL |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | The Family Chest Straps | [kael](kael.md) | PARTIAL |

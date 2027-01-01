@@ -263,7 +263,7 @@ The spider totem step of a Shar Vahl quest (Luclin); nobody can start it here, b
 | Lizard Tails No 2 | [oggok](oggok.md) | COMPLETE |
 | Necromancer Words - X`Ta Timpi | [neriaka](neriaka.md) | COMPLETE |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Rallos Zek Symbol Quests | [oggok](oggok.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | COMPLETE |

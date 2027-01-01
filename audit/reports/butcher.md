@@ -268,7 +268,7 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Miners Pick | [kaladimb](kaladimb.md) | COMPLETE |
 | Ogre Heads | [kaladima](kaladima.md) | COMPLETE |
 | Orc Runner (Felwithe) | [felwithea](felwithea.md) | COMPLETE |
-| Orc Runner (Kelethin) | [gfaydark](gfaydark.md) | PARTIAL |
+| Orc Runner (Kelethin) | [gfaydark](gfaydark.md) | COMPLETE |
 | Parrying Pick Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Runnyeye Warbeads (Kaladim Rogue) | [kaladimb](kaladimb.md) | COMPLETE |
 | Runnyeye Warbeads (Kaladim Warrior) | [kaladima](kaladima.md) | COMPLETE |

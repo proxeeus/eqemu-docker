@@ -215,10 +215,10 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 | Gearheart (Quest) | [akanon](akanon.md) | COMPLETE |
 | Innoruuk Symbol Quests | [neriakc](neriakc.md) | COMPLETE |
 | Ivy Etched Armor Quests | [kithicor](kithicor.md) | COMPLETE |
-| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
-| Pixie Dust (Kelethin Ranger) | [gfaydark](gfaydark.md) | PARTIAL |
+| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | COMPLETE |
+| Pixie Dust (Kelethin Ranger) | [gfaydark](gfaydark.md) | COMPLETE |
 | Pixie Dust (Kelethin Rogue) | [gfaydark](gfaydark.md) | COMPLETE |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Robe of the Elements Quest | [soltemple](soltemple.md) | PARTIAL |
 | Soil of Underfoot | [kaladimb](kaladimb.md) | COMPLETE |
 | Soil of Underfoot Quest | [kaladimb](kaladimb.md) | COMPLETE |

@@ -1258,13 +1258,13 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Note for Rebby | [freporte](freporte.md) | COMPLETE |
 | Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
-| Rain Caller Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Sentry Xyrin Quest | [oot](oot.md) | COMPLETE |
 | Tergon's Spellbook Quest | [akanon](akanon.md) | COMPLETE |
 | The Acolyte | [rivervale](rivervale.md) | COMPLETE |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
-| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

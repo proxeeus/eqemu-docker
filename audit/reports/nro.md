@@ -73,5 +73,5 @@ Later era: the third step of the Reinforced Satchel of Abu-Kar upgrade from the 
 |---|---|---|
 | Marda's Secret Mission | [oggok](oggok.md) | COMPLETE |
 | More Help for Innoruuk | [grobb](grobb.md) | COMPLETE |
-| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
+| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | COMPLETE |
 | Ortallius' Cutthroat Rings | [sro](sro.md) | COMPLETE |

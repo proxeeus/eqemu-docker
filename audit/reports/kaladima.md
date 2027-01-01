@@ -1020,5 +1020,5 @@ Later era: Axebringer newbie armor and the Gem-Etched Battle Axe for dwarf warri
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
-| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Tumpy Tonics | [kaladimb](kaladimb.md) | COMPLETE |

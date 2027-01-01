@@ -8,42 +8,42 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 38 | 9 | 16 | 0 | 1 | 0 | 12 |
+| 38 | 25 | 1 | 0 | 0 | 0 | 12 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bladed Weapons | PARTIAL | HIGH | The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, no faction changes, and there is no faction check. |
+| Bladed Weapons | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, no faction changes, and there is no faction check. |
 | Call of Flame Quest | PARTIAL | HIGH | The spell can be earned from start to finish, but Kithicor's faction change is the wrong way round, two NPCs keep wrong items, and the letter has no class or level check. |
-| Emerald Warriors' Items | PARTIAL | HIGH | The four items give a random rusty or tarnished weapon, exp and the right factions, but the amiable faction requirement isn't checked. |
+| Emerald Warriors' Items | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The four items give a random rusty or tarnished weapon, exp and the right factions, but the amiable faction requirement isn't checked. |
 | Guild Summons - Emerald Warriors | COMPLETE | HIGH | Works: the starting letter gives the tunic, all four faction changes and experience. |
 | Guild Summons - Faydark's Champions | COMPLETE | HIGH | Works: the starting note gives the tunic, all five faction changes and experience. |
 | Guild Summons - Scouts of Tunare | COMPLETE | HIGH | Works: a new rogue's note gives the guild tunic, faction and experience. |
 | Guild Summons - Soldiers of Tunare | COMPLETE | HIGH | Works: the starting note gives the tunic, all three faction changes and experience. |
 | Guild Summons - Songweavers | COMPLETE | HIGH | Works: a new bard's note gives the guild tunic, faction and experience. |
-| Kilij's Plans | PARTIAL | HIGH | The plans and three enchanted gold bars give the kilij, but Bilrio keeps every wrong item. |
-| Orc Hatchets | PARTIAL | HIGH | Two hatchets give a weapon, coin and the wiki's factions, but there is no experience and the amiable minimum isn't checked. |
-| Orc Runner (Kelethin) | PARTIAL | HIGH | The pouch and the letter both give an item, coin and the wiki's factions, but no experience. |
-| Orc Vest | PARTIAL | HIGH | Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given. |
-| Pixie Dust (Kelethin Ranger) | PARTIAL | HIGH | Works from start to finish, but it raises the rogues' guild faction instead of the five factions of the ranger guild. |
+| Kilij's Plans | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The plans and three enchanted gold bars give the kilij, but Bilrio keeps every wrong item. |
+| Orc Hatchets | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Two hatchets give a weapon, coin and the wiki's factions, but there is no experience and the amiable minimum isn't checked. |
+| Orc Runner (Kelethin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The pouch and the letter both give an item, coin and the wiki's factions, but no experience. |
+| Orc Vest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given. |
+| Pixie Dust (Kelethin Ranger) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but it raises the rogues' guild faction instead of the five factions of the ranger guild. |
 | Pixie Dust (Kelethin Rogue) | COMPLETE | HIGH | Works: six pixie dust in Expin's pouch give a patchwork piece, coin, experience and faction. |
-| Rain Caller Quest | PARTIAL | HIGH | The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong items, and the client can't use the bow's Firestrike charges. |
-| Scout Blade | PARTIAL | HIGH | Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the player, Fenn stands a floor below the roof, and Xentil's script doesn't load. |
+| Rain Caller Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong items, and the client can't use the bow's Firestrike charges. |
+| Scout Blade | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the player, Fenn stands a floor below the roof, and Xentil's script doesn't load. |
 | Scouts Cape Quest | COMPLETE | HIGH | Works: Geeda's token goes to Kelynn in Crushbone, and his note gives the cape. |
 | Scouts Leggings | COMPLETE | HIGH | Works: Faldor Hendrys always drops the Emerald Shard that Tylfon wants, and the leggings match the wiki. |
-| Shark Meat Quest | PARTIAL | HIGH | Works from start to finish, but the coins are in the wrong order: 23 platinum 7 silver instead of 7 gold 23 copper. |
-| Spiderling Silks | PARTIAL | HIGH | Four silks give the Hand Drum and 1 gold, but no faction and no experience, and nobody is asked for amiable standing. |
-| The Bread Shipment (Kelethin) | MISSING | HIGH | Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and the baker Jarlen Meadowgreen isn't in the database. |
-| Trueshot Longbow Quest | PARTIAL | HIGH | The bow can be made, but Maesyn asks for kindly faction where the wiki says amiable, so a new ranger gets no Material Pack. |
-| Tunare Scouts Dagger | PARTIAL | HIGH | The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player who brings two of them, as Tylfon asks, gets them back and loses the 2 gold. |
+| Shark Meat Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but the coins are in the wrong order: 23 platinum 7 silver instead of 7 gold 23 copper. |
+| Spiderling Silks | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four silks give the Hand Drum and 1 gold, but no faction and no experience, and nobody is asked for amiable standing. |
+| The Bread Shipment (Kelethin) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and the baker Jarlen Meadowgreen isn't in the database. |
+| Trueshot Longbow Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bow can be made, but Maesyn asks for kindly faction where the wiki says amiable, so a new ranger gets no Material Pack. |
+| Tunare Scouts Dagger | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player who brings two of them, as Tylfon asks, gets them back and loses the 2 gold. |
 | Wino | COMPLETE | HIGH | Works: the wine gets the drunkard to talk and leads into Bandit Sisters, which itself can't be finished. |
 | Second Fragment of Igok (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: one step of a froglok wizard quest. It can't be done, since the quest giver doesn't exist. Remove the NPC and the script. |
 | Aliafya Mistrunner (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: Leafrunner newbie armor and scimitar for wood elf druids. All of it works, but the wiki marks the NPC "not classic". Remove it. |
 | Expin (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: a sketch for rogue poisons. It can't be done, since the Crumpled Piece of Paper has no source. Remove lines 28-31 and 42-46. |
 | Faerik Windrunner (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: the search for Gandak on the Broken Skull isle. It can't be finished, because Gandak's zone isn't in this world. Remove it. |
 | Guard Orcflayer (gfaydark) | REPO_ONLY_EXTRA | HIGH | Only offers a task, and tasks don't exist in the Trilogy client. Remove the task offer; the guard himself is classic. |
-| Idia (gfaydark) | PARTIAL | HIGH | Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pays, but her own offer doesn't answer natural wording, and Ton refuses her pouch. |
+| Idia (gfaydark) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pays, but her own offer doesn't answer natural wording, and Ton refuses her pouch. |
 | Josylyn Greenblade (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: Emerald Novice armor and long sword for Kelethin warriors. All of it works. Remove it. |
-| Merchant Iludarae (gfaydark) | PARTIAL | HIGH | Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives a leather piece and exp, but she keeps any other item. |
+| Merchant Iludarae (gfaydark) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives a leather piece and exp, but she keeps any other item. |
 | Samatansyn Flamecaller (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: Trueshot Chainmail and long sword for Kelethin rangers. All of it works. Remove it. |
 | Sarialiyn Tranquilsong (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: the Songweavers' newbie armor and the stolen lute. The sword and six of seven armor pieces work; the breastplate text names one brick too many. Remove it. |
 | Seana Marsinger (gfaydark) | REPO_ONLY_EXTRA | HIGH | Later era: Plane of Hate gems for priests and melee, from the Legacy of Ykesha storyline. Only the first priest gem can be earned. Remove it. |
@@ -55,9 +55,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Bladed Weapons
 
-**Bladed Weapons** | **PARTIAL** | **HIGH** | Classic
+**Bladed Weapons** | **COMPLETE** | **HIGH** | Classic
 
-The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, no faction changes, and there is no faction check.
+(Repaired; at the audit PARTIAL:) The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, no faction changes, and there is no faction check.
 
 `wiki:Bladed_Weapons`
 
@@ -72,10 +72,10 @@ The four swords give a Tarnished Scimitar and exp, but the 6 gold never arrive, 
 
 **Missing / broken**
 
-- `[Script]` givecash("0,0,6,0") passes one string, which turns into 0 copper. The player gets no money instead of 6 gold. (degrades; [gfaydark/Heartwood_Master.pl:40](<../../content/quests/gfaydark/Heartwood_Master.pl#L40>), [server/zone/questmgr.cpp:1655](<../../server/zone/questmgr.cpp#L1655>), [server/CMakeLists.txt:411](<../../server/CMakeLists.txt#L411>)) `gfaydark-84d93b`
-- `[Script]` The Worn Great Staff, the other reward on the wiki, is never given. (degrades; [gfaydark/Heartwood_Master.pl:39](<../../content/quests/gfaydark/Heartwood_Master.pl#L39>), `items:6012`, `wiki:Bladed_Weapons`) `gfaydark-c01f21`
-- `[Faction]` The hand-in changes no faction. The wiki has Soldiers of Tunare (310), King Tearis Thex (279) and Faydarks Champions (246) better. (degrades; [gfaydark/Heartwood_Master.pl:37](<../../content/quests/gfaydark/Heartwood_Master.pl#L37>), `wiki:Bladed_Weapons`) `gfaydark-9f76e0`
-- `[Faction]` The wiki needs amiable or better; the script has no check, and he doesn't attack on sight (npc_aggro 0). (degrades; [gfaydark/Heartwood_Master.pl:37](<../../content/quests/gfaydark/Heartwood_Master.pl#L37>), `npc_types:54087`, `wiki:Bladed_Weapons`) `gfaydark-d1476c`
+- `[Script]` ~~givecash("0,0,6,0") passes one string, which turns into 0 copper. The player gets no money instead of 6 gold.~~ **fixed** (degrades; [gfaydark/Heartwood_Master.pl:40](<../../content/quests/gfaydark/Heartwood_Master.pl#L40>), [server/zone/questmgr.cpp:1655](<../../server/zone/questmgr.cpp#L1655>), [server/CMakeLists.txt:411](<../../server/CMakeLists.txt#L411>)) `gfaydark-84d93b`
+- `[Script]` ~~The Worn Great Staff, the other reward on the wiki, is never given.~~ **fixed** (degrades; [gfaydark/Heartwood_Master.pl:39](<../../content/quests/gfaydark/Heartwood_Master.pl#L39>), `items:6012`, `wiki:Bladed_Weapons`) `gfaydark-c01f21`
+- `[Faction]` ~~The hand-in changes no faction. The wiki has Soldiers of Tunare (310), King Tearis Thex (279) and Faydarks Champions (246) better.~~ **fixed** (degrades; [gfaydark/Heartwood_Master.pl:37](<../../content/quests/gfaydark/Heartwood_Master.pl#L37>), `wiki:Bladed_Weapons`) `gfaydark-9f76e0`
+- `[Faction]` ~~The wiki needs amiable or better; the script has no check, and he doesn't attack on sight (npc_aggro 0).~~ **fixed** (degrades; [gfaydark/Heartwood_Master.pl:37](<../../content/quests/gfaydark/Heartwood_Master.pl#L37>), `npc_types:54087`, `wiki:Bladed_Weapons`) `gfaydark-d1476c`
 - `[Wiki Discrepancy]` The greeting skips the [errands] step, and the four sword names in brackets get no answer. (cosmetic; [gfaydark/Heartwood_Master.pl:15](<../../content/quests/gfaydark/Heartwood_Master.pl#L15>), `wiki:Bladed_Weapons`) `gfaydark-14e8fd`
 
 **Steps to full completion**
@@ -114,11 +114,11 @@ The spell can be earned from start to finish, but Kithicor's faction change is t
 
 **Missing / broken**
 
-- `[Script]` Kithicor and Aanina keep wrong items: no return_items in EVENT_ITEM. (degrades; [kithicor/Kithicor.pl:8-17](<../../content/quests/kithicor/Kithicor.pl#L8>), [kaladimb/Aanina_Rockfinder.pl:1-6](<../../content/quests/kaladimb/Aanina_Rockfinder.pl#L1>)) `gfaydark-46ceab`
-- `[Script]` Anyone gets the letter. The wiki gives it only to rangers of level 50 and up; others are told "I'm sorry, I don't trust you with such a task". (degrades; [gfaydark/Devin_Ashwood.pl:19-22](<../../content/quests/gfaydark/Devin_Ashwood.pl#L19>), `wiki:Call_of_Flame_Quest`) `gfaydark-935737`
+- `[Script]` ~~Kithicor and Aanina keep wrong items: no return_items in EVENT_ITEM.~~ **fixed** (degrades; [kithicor/Kithicor.pl:8-17](<../../content/quests/kithicor/Kithicor.pl#L8>), [kaladimb/Aanina_Rockfinder.pl:1-6](<../../content/quests/kaladimb/Aanina_Rockfinder.pl#L1>)) `gfaydark-46ceab`
+- `[Script]` Anyone gets the letter. The wiki gives it only to rangers of level 50 and up; others are told "I'm sorry, I don't trust you with such a task". **kept as it is**: User's choice 2027-01-01: no class or level check, players quest for their bots (degrades; [gfaydark/Devin_Ashwood.pl:19-22](<../../content/quests/gfaydark/Devin_Ashwood.pl#L19>), `wiki:Call_of_Flame_Quest`) `gfaydark-935737`
 - `[Script]` Kithicor's hand-in gives no experience; the wiki log shows some. (cosmetic; [kithicor/Kithicor.pl:9-16](<../../content/quests/kithicor/Kithicor.pl#L9>), `wiki:Call_of_Flame_Quest`) `gfaydark-650bff`
 - `[Script]` Devin speaks Lily's lines, so they show as 'Devin Ashwood Lily Ashwood sulks.' and as one long line of his own. (cosmetic; [gfaydark/Devin_Ashwood.pl:7](<../../content/quests/gfaydark/Devin_Ashwood.pl#L7>), [gfaydark/Devin_Ashwood.pl:16-17](<../../content/quests/gfaydark/Devin_Ashwood.pl#L16>), [gfaydark/Devin_Ashwood.pl:20](<../../content/quests/gfaydark/Devin_Ashwood.pl#L20>)) `gfaydark-a08116`
-- `[Faction]` The eggs raise Unkempt Druids by 50. The wiki lowers them. (degrades; [kithicor/Kithicor.pl:14](<../../content/quests/kithicor/Kithicor.pl#L14>), `faction_list:324`, `wiki:Call_of_Flame_Quest`) `gfaydark-3ca37c`
+- `[Faction]` ~~The eggs raise Unkempt Druids by 50. The wiki lowers them.~~ **fixed** (degrades; [kithicor/Kithicor.pl:14](<../../content/quests/kithicor/Kithicor.pl#L14>), `faction_list:324`, `wiki:Call_of_Flame_Quest`) `gfaydark-3ca37c`
 
 **Steps to full completion**
 
@@ -156,9 +156,9 @@ The spell can be earned from start to finish, but Kithicor's faction change is t
 
 ### Emerald Warriors' Items
 
-**Emerald Warriors' Items** | **PARTIAL** | **HIGH** | Classic
+**Emerald Warriors' Items** | **COMPLETE** | **HIGH** | Classic
 
-The four items give a random rusty or tarnished weapon, exp and the right factions, but the amiable faction requirement isn't checked.
+(Repaired; at the audit PARTIAL:) The four items give a random rusty or tarnished weapon, exp and the right factions, but the amiable faction requirement isn't checked.
 
 `wiki:Emerald_Warriors'_Items`
 
@@ -172,7 +172,7 @@ The four items give a random rusty or tarnished weapon, exp and the right factio
 
 **Missing / broken**
 
-- `[Faction]` The wiki needs amiable or better. The script has no check, and Regren doesn't attack on sight (npc_aggro 0). (degrades; [gfaydark/Regren.pl:38](<../../content/quests/gfaydark/Regren.pl#L38>), `npc_types:54093`, `wiki:Emerald_Warriors'_Items`) `gfaydark-69715f`
+- `[Faction]` ~~The wiki needs amiable or better. The script has no check, and Regren doesn't attack on sight (npc_aggro 0).~~ **fixed** (degrades; [gfaydark/Regren.pl:38](<../../content/quests/gfaydark/Regren.pl#L38>), `npc_types:54093`, `wiki:Emerald_Warriors'_Items`) `gfaydark-69715f`
 - `[Wiki Discrepancy]` The wiki also lists 2 silver 2 copper; the script pays no coin. (cosmetic; [gfaydark/Regren.pl:42](<../../content/quests/gfaydark/Regren.pl#L42>), `wiki:Emerald_Warriors'_Items`) `gfaydark-7e2fe0`
 
 **Steps to full completion**
@@ -285,9 +285,9 @@ Works: a new bard's note gives the guild tunic, faction and experience.
 
 ### Kilij's Plans
 
-**Kilij's Plans** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:sro
+**Kilij's Plans** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:sro
 
-The plans and three enchanted gold bars give the kilij, but Bilrio keeps every wrong item.
+(Repaired; at the audit PARTIAL:) The plans and three enchanted gold bars give the kilij, but Bilrio keeps every wrong item.
 
 `wiki:Kilij's_Plans`
 
@@ -301,7 +301,7 @@ The plans and three enchanted gold bars give the kilij, but Bilrio keeps every w
 
 **Missing / broken**
 
-- `[Script]` EVENT_ITEM has no return_items: the plans or bars handed in alone, or any other item, are lost. (degrades; [gfaydark/Bilrio_Surecut.pl:22-32](<../../content/quests/gfaydark/Bilrio_Surecut.pl#L22>)) `gfaydark-8eccc8`
+- `[Script]` ~~EVENT_ITEM has no return_items: the plans or bars handed in alone, or any other item, are lost.~~ **fixed** (degrades; [gfaydark/Bilrio_Surecut.pl:22-32](<../../content/quests/gfaydark/Bilrio_Surecut.pl#L22>)) `gfaydark-8eccc8`
 
 **Steps to full completion**
 
@@ -314,9 +314,9 @@ The plans and three enchanted gold bars give the kilij, but Bilrio keeps every w
 
 ### Orc Hatchets
 
-**Orc Hatchets** | **PARTIAL** | **HIGH** | Classic
+**Orc Hatchets** | **COMPLETE** | **HIGH** | Classic
 
-Two hatchets give a weapon, coin and the wiki's factions, but there is no experience and the amiable minimum isn't checked.
+(Repaired; at the audit PARTIAL:) Two hatchets give a weapon, coin and the wiki's factions, but there is no experience and the amiable minimum isn't checked.
 
 `wiki:Orc_Hatchets`
 
@@ -330,8 +330,8 @@ Two hatchets give a weapon, coin and the wiki's factions, but there is no experi
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience. The wiki log shows some. (degrades; [gfaydark/Dill_Fireshine.pl:26-36](<../../content/quests/gfaydark/Dill_Fireshine.pl#L26>), `wiki:Orc_Hatchets`) `gfaydark-3905f8`
-- `[Faction]` The wiki needs amiable faction; the script takes the hatchets at any standing. (degrades; [gfaydark/Dill_Fireshine.pl:26](<../../content/quests/gfaydark/Dill_Fireshine.pl#L26>), `wiki:Orc_Hatchets`) `gfaydark-22adb8`
+- `[Script]` ~~The hand-in gives no experience. The wiki log shows some.~~ **fixed** (degrades; [gfaydark/Dill_Fireshine.pl:26-36](<../../content/quests/gfaydark/Dill_Fireshine.pl#L26>), `wiki:Orc_Hatchets`) `gfaydark-3905f8`
+- `[Faction]` ~~The wiki needs amiable faction; the script takes the hatchets at any standing.~~ **fixed** (degrades; [gfaydark/Dill_Fireshine.pl:26](<../../content/quests/gfaydark/Dill_Fireshine.pl#L26>), `wiki:Orc_Hatchets`) `gfaydark-22adb8`
 - `[Wiki Discrepancy]` The wiki also lists Rusty Short Sword, Rusty Spear and Rusty Two Handed Sword, and not the Cast-Iron Rapier. (cosmetic; [gfaydark/Dill_Fireshine.pl:28](<../../content/quests/gfaydark/Dill_Fireshine.pl#L28>), `wiki:Orc_Hatchets`) `gfaydark-1f3cdf`
 
 **Steps to full completion**
@@ -351,9 +351,9 @@ Two hatchets give a weapon, coin and the wiki's factions, but there is no experi
 
 ### Orc Runner (Kelethin)
 
-**Orc Runner (Kelethin)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Orc Runner (Kelethin)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-The pouch and the letter both give an item, coin and the wiki's factions, but no experience.
+(Repaired; at the audit PARTIAL:) The pouch and the letter both give an item, coin and the wiki's factions, but no experience.
 
 `wiki:Orc_Runner_(Kelethin)`
 
@@ -368,7 +368,7 @@ The pouch and the letter both give an item, coin and the wiki's factions, but no
 
 **Missing / broken**
 
-- `[Script]` Neither hand-in gives experience. The wiki log shows some at both. (degrades; [gfaydark/Dill_Fireshine.pl:41-51](<../../content/quests/gfaydark/Dill_Fireshine.pl#L41>), [gfaydark/Dill_Fireshine.pl:52-62](<../../content/quests/gfaydark/Dill_Fireshine.pl#L52>), `wiki:Orc_Runner_(Kelethin)`) `gfaydark-73c9f0`
+- `[Script]` ~~Neither hand-in gives experience. The wiki log shows some at both.~~ **fixed** (degrades; [gfaydark/Dill_Fireshine.pl:41-51](<../../content/quests/gfaydark/Dill_Fireshine.pl#L41>), [gfaydark/Dill_Fireshine.pl:52-62](<../../content/quests/gfaydark/Dill_Fireshine.pl#L52>), `wiki:Orc_Runner_(Kelethin)`) `gfaydark-73c9f0`
 - `[Wiki Discrepancy]` The pouch gives a Raw-hide Tunic, which the wiki doesn't list. Its log shows a Rusty Two Handed Sword, and it also names Rusty Short Sword, Rusty Spear and Tarnished Bastard Sword. (cosmetic; [gfaydark/Dill_Fireshine.pl:54](<../../content/quests/gfaydark/Dill_Fireshine.pl#L54>), `wiki:Orc_Runner_(Kelethin)`) `gfaydark-6a86a6`
 
 **Steps to full completion**
@@ -382,9 +382,9 @@ The pouch and the letter both give an item, coin and the wiki's factions, but no
 
 ### Orc Vest
 
-**Orc Vest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:crushbone, CROSS_ZONE:commons, CROSS_ZONE:ecommons
+**Orc Vest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportw, CROSS_ZONE:crushbone, CROSS_ZONE:commons, CROSS_ZONE:ecommons
 
-Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given.
+(Repaired; at the audit PARTIAL:) Linadian asks for one belt, but both scripts take only two. Whoever follows her text gets everything back; with two belts the vest is given.
 
 `wiki:Orc_Vest`
 
@@ -398,7 +398,7 @@ Linadian asks for one belt, but both scripts take only two. Whoever follows her 
 
 **Missing / broken**
 
-- `[Script]` Her text and the wiki want two shoulderpads, one belt and 10 gold, but item3 and item4 are both the belt. Nothing in the game tells the player to bring a second one. (degrades; [gfaydark/Linadian.lua:8](<../../content/quests/gfaydark/Linadian.lua#L8>), [gfaydark/Linadian.lua:18](<../../content/quests/gfaydark/Linadian.lua#L18>), [gfaydark/Linadian.lua:27](<../../content/quests/gfaydark/Linadian.lua#L27>), [freportw/Linadian.lua:8](<../../content/quests/freportw/Linadian.lua#L8>), [freportw/Linadian.lua:18](<../../content/quests/freportw/Linadian.lua#L18>), [freportw/Linadian.lua:27](<../../content/quests/freportw/Linadian.lua#L27>), `wiki:Orc_Vest`) `gfaydark-4d2337`
+- `[Script]` ~~Her text and the wiki want two shoulderpads, one belt and 10 gold, but item3 and item4 are both the belt. Nothing in the game tells the player to bring a second one.~~ **fixed** (degrades; [gfaydark/Linadian.lua:8](<../../content/quests/gfaydark/Linadian.lua#L8>), [gfaydark/Linadian.lua:18](<../../content/quests/gfaydark/Linadian.lua#L18>), [gfaydark/Linadian.lua:27](<../../content/quests/gfaydark/Linadian.lua#L27>), [freportw/Linadian.lua:8](<../../content/quests/freportw/Linadian.lua#L8>), [freportw/Linadian.lua:18](<../../content/quests/freportw/Linadian.lua#L18>), [freportw/Linadian.lua:27](<../../content/quests/freportw/Linadian.lua#L27>), `wiki:Orc_Vest`) `gfaydark-4d2337`
 - `[Wiki Discrepancy]` Kelethin Merchants rise by 1; the wiki has 5. (cosmetic; [gfaydark/Linadian.lua:22](<../../content/quests/gfaydark/Linadian.lua#L22>), [gfaydark/Linadian.lua:31](<../../content/quests/gfaydark/Linadian.lua#L31>), `wiki:Orc_Vest`) `gfaydark-52364b`
 
 **Steps to full completion**
@@ -420,9 +420,9 @@ Linadian asks for one belt, but both scripts take only two. Whoever follows her 
 
 ### Pixie Dust (Kelethin Ranger)
 
-**Pixie Dust (Kelethin Ranger)** | **PARTIAL** | **HIGH** | Classic
+**Pixie Dust (Kelethin Ranger)** | **COMPLETE** | **HIGH** | Classic
 
-Works from start to finish, but it raises the rogues' guild faction instead of the five factions of the ranger guild.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but it raises the rogues' guild faction instead of the five factions of the ranger guild.
 
 `wiki:Pixie_Dust_(Kelethin_Ranger)`
 
@@ -437,7 +437,7 @@ Works from start to finish, but it raises the rogues' guild faction instead of t
 
 **Missing / broken**
 
-- `[Faction]` The hand-in raises only Tunare's Scouts (316), the same line as in the rogue version at Expin. The wiki has Faydarks Champions (246), King Tearis Thex (279), Clerics of Tunare (226) and Soldiers of Tunare (310) better and Crushbone Orcs (234) worse, the set Ran himself uses. (degrades; [gfaydark/Ran_Sunfire.pl:32](<../../content/quests/gfaydark/Ran_Sunfire.pl#L32>), [gfaydark/Expin.pl:39](<../../content/quests/gfaydark/Expin.pl#L39>), `npc_faction_entries:2818/246`, `wiki:Pixie_Dust_(Kelethin_Ranger)`) `gfaydark-a1a68f`
+- `[Faction]` ~~The hand-in raises only Tunare's Scouts (316), the same line as in the rogue version at Expin. The wiki has Faydarks Champions (246), King Tearis Thex (279), Clerics of Tunare (226) and Soldiers of Tunare (310) better and Crushbone Orcs (234) worse, the set Ran himself uses.~~ **fixed** (degrades; [gfaydark/Ran_Sunfire.pl:32](<../../content/quests/gfaydark/Ran_Sunfire.pl#L32>), [gfaydark/Expin.pl:39](<../../content/quests/gfaydark/Expin.pl#L39>), `npc_faction_entries:2818/246`, `wiki:Pixie_Dust_(Kelethin_Ranger)`) `gfaydark-a1a68f`
 - `[Wiki Discrepancy]` The script gives a Patchwork Tunic (2104) where the wiki has a Leather Skullcap (2001), pays 2 silver instead of 6 copper, and says 'young ranger' to every class. (cosmetic; [gfaydark/Ran_Sunfire.pl:7](<../../content/quests/gfaydark/Ran_Sunfire.pl#L7>), [gfaydark/Ran_Sunfire.pl:29](<../../content/quests/gfaydark/Ran_Sunfire.pl#L29>), [gfaydark/Ran_Sunfire.pl:31](<../../content/quests/gfaydark/Ran_Sunfire.pl#L31>), `wiki:Pixie_Dust_(Kelethin_Ranger)`) `gfaydark-2f1fd3`
 
 **Steps to full completion**
@@ -476,9 +476,9 @@ Works: six pixie dust in Expin's pouch give a patchwork piece, coin, experience 
 
 ### Rain Caller Quest
 
-**Rain Caller Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:akanon, CROSS_ZONE:freportw, CROSS_ZONE:cazicthule, CROSS_ZONE:kedge, CROSS_ZONE:lfaydark, CROSS_ZONE:felwitheb
+**Rain Caller Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:akanon, CROSS_ZONE:freportw, CROSS_ZONE:cazicthule, CROSS_ZONE:kedge, CROSS_ZONE:lfaydark, CROSS_ZONE:felwitheb
 
-The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong items, and the client can't use the bow's Firestrike charges.
+(Repaired; at the audit PARTIAL:) The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong items, and the client can't use the bow's Firestrike charges.
 
 `wiki:Rain_Caller_Quest`
 
@@ -494,11 +494,11 @@ The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong
 
 **Missing / broken**
 
-- `[Script]` Joleena keeps wrong items: EVENT_ITEM has no return_items. (degrades; [lfaydark/Princess_Joleena.pl:12-18](<../../content/quests/lfaydark/Princess_Joleena.pl#L12>)) `gfaydark-856e2d`
+- `[Script]` ~~Joleena keeps wrong items: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [lfaydark/Princess_Joleena.pl:12-18](<../../content/quests/lfaydark/Princess_Joleena.pl#L12>)) `gfaydark-856e2d`
 - `[Script]` The mane hand-in gives no experience; the wiki log shows some. (cosmetic; [akanon/Sanfyrd_Featherhead.lua:40](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L40>), `wiki:Rain_Caller_Quest`) `gfaydark-f8a97d`
 - `[Script]` Joleena thanks every player as 'Milky'. (cosmetic; [lfaydark/Princess_Joleena.pl:14](<../../content/quests/lfaydark/Princess_Joleena.pl#L14>)) `gfaydark-8cbf85`
-- `[Faction]` No faction changes at three hand-ins. Wiki: Gem Choppers, Merchants of Ak'Anon and King Ak'Anon better, Dark Reflection worse (mane); Fairie better (wing); Keepers of the Art, King Tearis Thex and Faydarks Champions better, The Dead worse (bow). (degrades; [akanon/Sanfyrd_Featherhead.lua:40-43](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L40>), [lfaydark/Princess_Joleena.pl:13-16](<../../content/quests/lfaydark/Princess_Joleena.pl#L13>), [felwitheb/Kinool_Goldsinger.lua:49-53](<../../content/quests/felwitheb/Kinool_Goldsinger.lua#L49>), `wiki:Rain_Caller_Quest`) `gfaydark-46d5b8`
-- `[Server C++ / Client]` Firestrike on the Rain Caller is spell 6840. The server sends a click effect to this client only below id 3000, so the bow arrives without its 5 charges. Spell 57, the classic Firestrike, has the same damage and range. (degrades; `items:8402`, [server/zone/trilogy_client.cpp:8064](<../../server/zone/trilogy_client.cpp#L8064>), [server/zone/trilogy_zone.cpp:4972](<../../server/zone/trilogy_zone.cpp#L4972>), `spells_new:57`, `spells_new:6840`) `gfaydark-748170`
+- `[Faction]` ~~No faction changes at three hand-ins. Wiki: Gem Choppers, Merchants of Ak'Anon and King Ak'Anon better, Dark Reflection worse (mane); Fairie better (wing); Keepers of the Art, King Tearis Thex and Faydarks Champions better, The Dead worse (bow).~~ **fixed** (degrades; [akanon/Sanfyrd_Featherhead.lua:40-43](<../../content/quests/akanon/Sanfyrd_Featherhead.lua#L40>), [lfaydark/Princess_Joleena.pl:13-16](<../../content/quests/lfaydark/Princess_Joleena.pl#L13>), [felwitheb/Kinool_Goldsinger.lua:49-53](<../../content/quests/felwitheb/Kinool_Goldsinger.lua#L49>), `wiki:Rain_Caller_Quest`) `gfaydark-46d5b8`
+- `[Server C++ / Client]` ~~Firestrike on the Rain Caller is spell 6840. The server sends a click effect to this client only below id 3000, so the bow arrives without its 5 charges. Spell 57, the classic Firestrike, has the same damage and range.~~ **fixed** (degrades; `items:8402`, [server/zone/trilogy_client.cpp:8064](<../../server/zone/trilogy_client.cpp#L8064>), [server/zone/trilogy_zone.cpp:4972](<../../server/zone/trilogy_zone.cpp#L4972>), `spells_new:57`, `spells_new:6840`) `gfaydark-748170`
 
 **Steps to full completion**
 
@@ -544,9 +544,9 @@ The bow can be earned, but three hand-ins change no faction, Joleena keeps wrong
 
 ### Scout Blade
 
-**Scout Blade** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:highkeep
+**Scout Blade** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:highkeep
 
-Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the player, Fenn stands a floor below the roof, and Xentil's script doesn't load.
+(Repaired; at the audit PARTIAL:) Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the player, Fenn stands a floor below the roof, and Xentil's script doesn't load.
 
 `wiki:Scout_Blade`
 
@@ -562,10 +562,10 @@ Can be finished, but Laren ignores the name 'Scout Blade' that Kelynn gives the 
 
 **Missing / broken**
 
-- `[Script]` Kelynn tells the player about the [Scout Blade] from Laren, and the wiki uses 'The Scout Blade', but Laren only reacts to 'scouts blade'. Nothing in the game says that wording. (degrades; [gfaydark/Laren.pl:6](<../../content/quests/gfaydark/Laren.pl#L6>), [crushbone/Kelynn.lua:11](<../../content/quests/crushbone/Kelynn.lua#L11>), `wiki:Scout_Blade`) `gfaydark-e127c3`
+- `[Script]` ~~Kelynn tells the player about the [Scout Blade] from Laren, and the wiki uses 'The Scout Blade', but Laren only reacts to 'scouts blade'. Nothing in the game says that wording.~~ **fixed** (degrades; [gfaydark/Laren.pl:6](<../../content/quests/gfaydark/Laren.pl#L6>), [crushbone/Kelynn.lua:11](<../../content/quests/crushbone/Kelynn.lua#L11>), `wiki:Scout_Blade`) `gfaydark-e127c3`
 - `[Script]` ~~Xentil_Herkanon.lua has a syntax error ('e.self::Say') on lines 14 and 32, so the file doesn't load. He says nothing, never leaves after 30 minutes, and never signals Lartin and Grex to leave.~~ **fixed** (degrades; [highkeep/Xentil_Herkanon.lua:14](<../../content/quests/highkeep/Xentil_Herkanon.lua#L14>), [highkeep/Xentil_Herkanon.lua:32](<../../content/quests/highkeep/Xentil_Herkanon.lua#L32>), [highkeep/Lartin.lua:13](<../../content/quests/highkeep/Lartin.lua#L13>)) `gfaydark-f60390`
-- `[NPC/Spawn]` Rodrick sends the player to the roof, but Fenn appears at (-87, 2, 66), on the fourth floor next to the McCabe rooms. The wiki has him on the roof at (x -84, y 25, z 83). (degrades; [highkeep/Rodrick_Marslett.lua:10](<../../content/quests/highkeep/Rodrick_Marslett.lua#L10>), `npc_types:6185`, `wiki:Scout_Blade`, `wiki:Fenn_Kaedrick`) `gfaydark-26b3df`
-- `[Faction]` Killing Xentil raises Corrupt Qeynos Guards (230). On the wiki it gets worse, and the 16 other Circle of Unseen Hands faction sets with it lower it by 30. (degrades; `npc_faction_entries:20145/230`, `wiki:Scout_Blade`) `gfaydark-de21b4`
+- `[NPC/Spawn]` ~~Rodrick sends the player to the roof, but Fenn appears at (-87, 2, 66), on the fourth floor next to the McCabe rooms. The wiki has him on the roof at (x -84, y 25, z 83).~~ **fixed** (degrades; [highkeep/Rodrick_Marslett.lua:10](<../../content/quests/highkeep/Rodrick_Marslett.lua#L10>), `npc_types:6185`, `wiki:Scout_Blade`, `wiki:Fenn_Kaedrick`) `gfaydark-26b3df`
+- `[Faction]` ~~Killing Xentil raises Corrupt Qeynos Guards (230). On the wiki it gets worse, and the 16 other Circle of Unseen Hands faction sets with it lower it by 30.~~ **fixed** (degrades; `npc_faction_entries:20145/230`, `wiki:Scout_Blade`) `gfaydark-de21b4`
 - `[Wiki Discrepancy]` Laren only talks to allies of Tunare's Scouts and pays 28 gold; the wiki names neither. (cosmetic; [gfaydark/Laren.pl:2](<../../content/quests/gfaydark/Laren.pl#L2>), [gfaydark/Laren.pl:25](<../../content/quests/gfaydark/Laren.pl#L25>), `wiki:Scout_Blade`) `gfaydark-4265c7`
 
 **Steps to full completion**
@@ -670,9 +670,9 @@ Works: Faldor Hendrys always drops the Emerald Shard that Tylfon wants, and the 
 
 ### Shark Meat Quest
 
-**Shark Meat Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:oot
+**Shark Meat Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:oot
 
-Works from start to finish, but the coins are in the wrong order: 23 platinum 7 silver instead of 7 gold 23 copper.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but the coins are in the wrong order: 23 platinum 7 silver instead of 7 gold 23 copper.
 
 `wiki:Shark_Meat_Quest`
 
@@ -687,7 +687,7 @@ Works from start to finish, but the coins are in the wrong order: 23 platinum 7 
 
 **Missing / broken**
 
-- `[Script]` givecash(0,7,0,23) pays 7 silver and 23 platinum, since the order is copper, silver, gold, platinum. The wiki has 7 gold 23 copper. The hand-in can be repeated, so it is a platinum farm at level 5. (degrades; [gfaydark/Gallin_Woodwind.pl:20](<../../content/quests/gfaydark/Gallin_Woodwind.pl#L20>), [server/zone/questmgr.cpp:1655](<../../server/zone/questmgr.cpp#L1655>), `wiki:Shark_Meat_Quest`) `gfaydark-0de355`
+- `[Script]` ~~givecash(0,7,0,23) pays 7 silver and 23 platinum, since the order is copper, silver, gold, platinum. The wiki has 7 gold 23 copper. The hand-in can be repeated, so it is a platinum farm at level 5.~~ **fixed** (degrades; [gfaydark/Gallin_Woodwind.pl:20](<../../content/quests/gfaydark/Gallin_Woodwind.pl#L20>), [server/zone/questmgr.cpp:1655](<../../server/zone/questmgr.cpp#L1655>), `wiki:Shark_Meat_Quest`) `gfaydark-0de355`
 
 **Steps to full completion**
 
@@ -700,9 +700,9 @@ Works from start to finish, but the coins are in the wrong order: 23 platinum 7 
 
 ### Spiderling Silks
 
-**Spiderling Silks** | **PARTIAL** | **HIGH** | Classic
+**Spiderling Silks** | **COMPLETE** | **HIGH** | Classic
 
-Four silks give the Hand Drum and 1 gold, but no faction and no experience, and nobody is asked for amiable standing.
+(Repaired; at the audit PARTIAL:) Four silks give the Hand Drum and 1 gold, but no faction and no experience, and nobody is asked for amiable standing.
 
 `wiki:Spiderling_Silks`
 
@@ -716,9 +716,9 @@ Four silks give the Hand Drum and 1 gold, but no faction and no experience, and 
 
 **Missing / broken**
 
-- `[Script]` The hand-in gives no experience; the wiki says it does. (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`) `gfaydark-be7a86`
-- `[Faction]` The hand-in doesn't raise Song Weavers (401); the wiki says it gets better. (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`, `faction_list:401`) `gfaydark-e0c076`
-- `[Faction]` The wiki asks for amiable or better; the script has no check. (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`) `gfaydark-a1882c`
+- `[Script]` ~~The hand-in gives no experience; the wiki says it does.~~ **fixed** (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`) `gfaydark-be7a86`
+- `[Faction]` ~~The hand-in doesn't raise Song Weavers (401); the wiki says it gets better.~~ **fixed** (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`, `faction_list:401`) `gfaydark-e0c076`
+- `[Faction]` ~~The wiki asks for amiable or better; the script has no check.~~ **fixed** (degrades; [gfaydark/Sylia_Windlehands.pl:39](<../../content/quests/gfaydark/Sylia_Windlehands.pl#L39>), `wiki:Spiderling_Silks`) `gfaydark-a1882c`
 
 **Steps to full completion**
 
@@ -738,9 +738,9 @@ Four silks give the Hand Drum and 1 gold, but no faction and no experience, and 
 
 ### The Bread Shipment (Kelethin)
 
-**The Bread Shipment (Kelethin)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Kelethin)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(Kelethin)`
 
@@ -755,7 +755,7 @@ Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and 
 
 **Missing / broken**
 
-- `[Script]` Wuleran never offers the job and doesn't take the bread; the no-drop bag comes back without a reward. (blocks; [gfaydark/Innkeep_Wuleran.pl:1](<../../content/quests/gfaydark/Innkeep_Wuleran.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Kelethin)`) `gfaydark-0e65a7`
+- `[Script]` ~~Wuleran never offers the job and doesn't take the bread; the no-drop bag comes back without a reward.~~ **fixed** (blocks; [gfaydark/Innkeep_Wuleran.pl:1](<../../content/quests/gfaydark/Innkeep_Wuleran.pl#L1>), `items:1838`, `wiki:The_Bread_Shipment_(Kelethin)`) `gfaydark-0e65a7`
 - `[Script]` His other offer, [can bake], is missing too. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, [gfaydark/Innkeep_Wuleran.pl:1](<../../content/quests/gfaydark/Innkeep_Wuleran.pl#L1>)) `gfaydark-c3759b`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `gfaydark-8e9372`
 
@@ -821,9 +821,9 @@ Nothing of this quest exists except the bread: Innkeep Wuleran only greets, and 
 
 ### Trueshot Longbow Quest
 
-**Trueshot Longbow Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:kaladima, CROSS_ZONE:kaladimb, CROSS_ZONE:freportw, CROSS_ZONE:steamfont
+**Trueshot Longbow Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:kaladima, CROSS_ZONE:kaladimb, CROSS_ZONE:freportw, CROSS_ZONE:steamfont
 
-The bow can be made, but Maesyn asks for kindly faction where the wiki says amiable, so a new ranger gets no Material Pack.
+(Repaired; at the audit PARTIAL:) The bow can be made, but Maesyn asks for kindly faction where the wiki says amiable, so a new ranger gets no Material Pack.
 
 `wiki:Trueshot_Longbow_Quest`
 
@@ -839,9 +839,9 @@ The bow can be made, but Maesyn asks for kindly faction where the wiki says amia
 
 **Missing / broken**
 
-- `[Script]` Tumpy Irontoe keeps wrong items, also a nut or flask handed in alone: no return_items in EVENT_ITEM. (degrades; [kaladima/Tumpy_Irontoe.pl:10-16](<../../content/quests/kaladima/Tumpy_Irontoe.pl#L10>)) `gfaydark-f5078c`
-- `[Script]` The Pack of Materials gives no experience. The wiki log shows some. (degrades; [gfaydark/Maesyn_Trueshot.pl:47-56](<../../content/quests/gfaydark/Maesyn_Trueshot.pl#L47>), `wiki:Trueshot_Longbow_Quest`) `gfaydark-e04b31`
-- `[Faction]` The pack needs $faction below 4, which is kindly (500 points). The wiki and the script's own note say amiable. A wood elf ranger of Tunare starts at +150, and 250 after the guild note, and is refused. (degrades; [gfaydark/Maesyn_Trueshot.pl:22-23](<../../content/quests/gfaydark/Maesyn_Trueshot.pl#L22>), `faction_list:246`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Trueshot_Longbow_Quest`) `gfaydark-c16387`
+- `[Script]` ~~Tumpy Irontoe keeps wrong items, also a nut or flask handed in alone: no return_items in EVENT_ITEM.~~ **fixed** (degrades; [kaladima/Tumpy_Irontoe.pl:10-16](<../../content/quests/kaladima/Tumpy_Irontoe.pl#L10>)) `gfaydark-f5078c`
+- `[Script]` ~~The Pack of Materials gives no experience. The wiki log shows some.~~ **fixed** (degrades; [gfaydark/Maesyn_Trueshot.pl:47-56](<../../content/quests/gfaydark/Maesyn_Trueshot.pl#L47>), `wiki:Trueshot_Longbow_Quest`) `gfaydark-e04b31`
+- `[Faction]` ~~The pack needs $faction below 4, which is kindly (500 points). The wiki and the script's own note say amiable. A wood elf ranger of Tunare starts at +150, and 250 after the guild note, and is refused.~~ **fixed** (degrades; [gfaydark/Maesyn_Trueshot.pl:22-23](<../../content/quests/gfaydark/Maesyn_Trueshot.pl#L22>), `faction_list:246`, [server/common/ruletypes.h:1023](<../../server/common/ruletypes.h#L1023>), [server/common/ruletypes.h:1024](<../../server/common/ruletypes.h#L1024>), `wiki:Trueshot_Longbow_Quest`) `gfaydark-c16387`
 
 **Steps to full completion**
 
@@ -873,9 +873,9 @@ The bow can be made, but Maesyn asks for kindly faction where the wiki says amia
 
 ### Tunare Scouts Dagger
 
-**Tunare Scouts Dagger** | **PARTIAL** | **HIGH** | Classic
+**Tunare Scouts Dagger** | **COMPLETE** | **HIGH** | Classic
 
-The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player who brings two of them, as Tylfon asks, gets them back and loses the 2 gold.
+(Repaired; at the audit PARTIAL:) The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player who brings two of them, as Tylfon asks, gets them back and loses the 2 gold.
 
 `wiki:Tunare_Scouts_Dagger`
 
@@ -890,9 +890,9 @@ The dagger can be had with 2 gold and exactly one Rusty Dagger 7007. A player wh
 
 **Missing / broken**
 
-- `[Script]` Two Rusty Daggers, as he and the wiki ask, never match: the hand-in is set to one. The daggers come back, the coin doesn't. (degrades; [gfaydark/Tylfon.pl:16](<../../content/quests/gfaydark/Tylfon.pl#L16>), [gfaydark/Tylfon.pl:88](<../../content/quests/gfaydark/Tylfon.pl#L88>), [content/plugins/check_handin.pl:7](<../../content/plugins/check_handin.pl#L7>), `wiki:Tunare_Scouts_Dagger`) `gfaydark-d00b0b`
+- `[Script]` ~~Two Rusty Daggers, as he and the wiki ask, never match: the hand-in is set to one. The daggers come back, the coin doesn't.~~ **fixed** (degrades; [gfaydark/Tylfon.pl:16](<../../content/quests/gfaydark/Tylfon.pl#L16>), [gfaydark/Tylfon.pl:88](<../../content/quests/gfaydark/Tylfon.pl#L88>), [content/plugins/check_handin.pl:7](<../../content/plugins/check_handin.pl#L7>), `wiki:Tunare_Scouts_Dagger`) `gfaydark-d00b0b`
 - `[Script]` The [dare] step is missing: the hail gives the task straight away. (cosmetic; [gfaydark/Tylfon.pl:14](<../../content/quests/gfaydark/Tylfon.pl#L14>), `wiki:Tunare_Scouts_Dagger`) `gfaydark-687191`
-- `[Items/Obtainability]` Decaying skeletons drop a second Rusty Dagger (13346) at the same rate. It looks the same, but is refused unless a 7007 comes with it. (degrades; `lootdrop_entries:29/13346`, `lootdrop_entries:29/7007`, [gfaydark/Tylfon.pl:88](<../../content/quests/gfaydark/Tylfon.pl#L88>)) `gfaydark-31975e`
+- `[Items/Obtainability]` ~~Decaying skeletons drop a second Rusty Dagger (13346) at the same rate. It looks the same, but is refused unless a 7007 comes with it.~~ **fixed** (degrades; `lootdrop_entries:29/13346`, `lootdrop_entries:29/7007`, [gfaydark/Tylfon.pl:88](<../../content/quests/gfaydark/Tylfon.pl#L88>)) `gfaydark-31975e`
 
 **Steps to full completion**
 
@@ -1053,9 +1053,9 @@ Only offers a task, and tasks don't exist in the Trilogy client. Remove the task
 
 ### Idia (gfaydark)
 
-**Idia (gfaydark)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:freportn
+**Idia (gfaydark)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:freportn
 
-Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pays, but her own offer doesn't answer natural wording, and Ton refuses her pouch.
+(Repaired; at the audit PARTIAL:) Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pays, but her own offer doesn't answer natural wording, and Ton refuses her pouch.
 
 `repo:gfaydark/Idia`
 
@@ -1069,8 +1069,8 @@ Kelethin end of the wiki quest Going Postal: she takes the Freeport mail and pay
 
 **Missing / broken**
 
-- `[Script]` She asks 'Will you [deliver] mail to [Freeport] for me?', but only the exact words 'deliver to freeport' work. 'I will deliver mail to Freeport' or 'Freeport' gets no answer. (degrades; [gfaydark/Idia.pl:14](<../../content/quests/gfaydark/Idia.pl#L14>), [gfaydark/Idia.pl:25](<../../content/quests/gfaydark/Idia.pl#L25>), `wiki:Going_Postal`) `gfaydark-3dba7c`
-- `[Script]` Her pouch 18166 can't be delivered alone: Ton only accepts 18166 and 18164 together and hands a single one back. Also counted in the Going Postal and Ton Twostring entries. (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `gfaydark-81cc0d`
+- `[Script]` ~~She asks 'Will you [deliver] mail to [Freeport] for me?', but only the exact words 'deliver to freeport' work. 'I will deliver mail to Freeport' or 'Freeport' gets no answer.~~ **fixed** (degrades; [gfaydark/Idia.pl:14](<../../content/quests/gfaydark/Idia.pl#L14>), [gfaydark/Idia.pl:25](<../../content/quests/gfaydark/Idia.pl#L25>), `wiki:Going_Postal`) `gfaydark-3dba7c`
+- `[Script]` ~~Her pouch 18166 can't be delivered alone: Ton only accepts 18166 and 18164 together and hands a single one back. Also counted in the Going Postal and Ton Twostring entries.~~ **fixed** (degrades; [freportn/Ton_Twostring.lua:23](<../../content/quests/freportn/Ton_Twostring.lua#L23>), [gfaydark/Idia.pl:27](<../../content/quests/gfaydark/Idia.pl#L27>)) `gfaydark-81cc0d`
 - `[Wiki Discrepancy]` On the wiki her mail goes to Felisity Starbright, not to Ton Twostring. (cosmetic; [gfaydark/Idia.pl:26](<../../content/quests/gfaydark/Idia.pl#L26>), `wiki:Going_Postal`) `gfaydark-0bffd9`
 
 **Steps to full completion**
@@ -1124,9 +1124,9 @@ Later era: Emerald Novice armor and long sword for Kelethin warriors. All of it 
 
 ### Merchant Iludarae (gfaydark)
 
-**Merchant Iludarae (gfaydark)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone
+**Merchant Iludarae (gfaydark)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone
 
-Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives a leather piece and exp, but she keeps any other item.
+(Repaired; at the audit PARTIAL:) Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives a leather piece and exp, but she keeps any other item.
 
 `repo:gfaydark/Merchant_Iludarae`
 
@@ -1139,7 +1139,7 @@ Last step of the wiki quest Taskmaster Earring (female wood elf): the note gives
 
 **Missing / broken**
 
-- `[Script]` She only looks at $item1 and returns nothing. Wrong items are lost, and so is the cloth if it lies in another trade slot. (degrades; [gfaydark/Merchant_Iludarae.pl:2](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L2>), [gfaydark/Merchant_Iludarae.pl:18](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L18>)) `gfaydark-e0810c`
+- `[Script]` ~~She only looks at $item1 and returns nothing. Wrong items are lost, and so is the cloth if it lies in another trade slot.~~ **fixed** (degrades; [gfaydark/Merchant_Iludarae.pl:2](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L2>), [gfaydark/Merchant_Iludarae.pl:18](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L18>)) `gfaydark-e0810c`
 - `[Wiki Discrepancy]` Her thanks differ from the wiki, and the wiki doesn't list the Leather Tunic among her rewards. (cosmetic; [gfaydark/Merchant_Iludarae.pl:3](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L3>), [gfaydark/Merchant_Iludarae.pl:10](<../../content/quests/gfaydark/Merchant_Iludarae.pl#L10>), `wiki:Taskmaster_Earring`) `gfaydark-c13636`
 
 **Steps to full completion**

@@ -1503,5 +1503,5 @@ Later era: the Dismal Rage cleric's newbie armor note and flail quest. The head 
 | The Bayle List | [qcat](qcat.md) | PARTIAL |
 | The Painting | [qeynos](qeynos.md) | COMPLETE |
 | The Rogue Take | [neriakc](neriakc.md) | COMPLETE |
-| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | PARTIAL |
+| Trueshot Longbow Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Zimel's Blades (SoulFire) | [freportn](freportn.md) | COMPLETE |

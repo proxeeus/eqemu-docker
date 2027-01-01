@@ -275,7 +275,7 @@ Wallin gives the letter, but Master Whoopal has no hand-in, so there is no reply
 | Messages For Neriak | [neriakc](neriakc.md) | COMPLETE |
 | More Help for Innoruuk | [grobb](grobb.md) | COMPLETE |
 | Orc Belts | [misty](misty.md) | COMPLETE |
-| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | PARTIAL |
+| Orc Vest | [gfaydark](gfaydark.md), [freportw](freportw.md) | COMPLETE |
 | Paladin Message | [freportn](freportn.md) | COMPLETE |
 | Reserve Militia | [freportw](freportw.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
