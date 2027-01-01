@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 741, PARTIAL 189, BROKEN 78, MISSING 20, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 752, PARTIAL 181, BROKEN 76, MISSING 19, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -68,7 +68,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [paineel](manifests/paineel.json) | Paineel | Classic | 24 | 0 | 36 | 7 | 2 | 99 | done | [report](reports/paineel.md): 60 audited, COMPLETE 26, REPO_ONLY_EXTRA 34 |
 | [paw](manifests/paw.json) | The Lair of the Splitpaw | Classic | 0 | 0 | 1 | 0 | 5 | 41 | done | [report](reports/paw.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [permafrost](manifests/permafrost.json) | The Permafrost Caverns | Classic | 0 | 0 | 1 | 0 | 7 | 5 | done | [report](reports/permafrost.md): 1 audited, REPO_ONLY_EXTRA 1 |
-| [qcat](manifests/qcat.json) | The Qeynos Aqueduct System | Classic | 15 | 1 | 9 | 6 | 17 | 44 | done | [report](reports/qcat.md): 25 audited, COMPLETE 7, PARTIAL 7, BROKEN 2, MISSING 1, REPO_ONLY_EXTRA 8 |
+| [qcat](manifests/qcat.json) | The Qeynos Aqueduct System | Classic | 15 | 1 | 9 | 6 | 17 | 44 | done | [report](reports/qcat.md): 25 audited, COMPLETE 17, REPO_ONLY_EXTRA 8 |
 | [qey2hh1](manifests/qey2hh1.json) | The Western Plains of Karana | Classic | 6 | 2 | 12 | 4 | 26 | 68 | done | [report](reports/qey2hh1.md): 20 audited, COMPLETE 1, PARTIAL 6, BROKEN 4, MISSING 2, REPO_ONLY_EXTRA 7 |
 | [qeynos](manifests/qeynos.json) | South Qeynos | Classic | 55 | 4 | 21 | 19 | 25 | 137 | done | [report](reports/qeynos.md): 80 audited, COMPLETE 67, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 12 |
 | [qeynos2](manifests/qeynos2.json) | North Qeynos | Classic | 31 | 3 | 12 | 17 | 30 | 97 | done | [report](reports/qeynos2.md): 46 audited, COMPLETE 39, REPO_ONLY_EXTRA 7 |
@@ -79,7 +79,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [runnyeye](manifests/runnyeye.json) | The Liberated Citadel of Runnyeye | Classic | 0 | 0 | 0 | 0 | 5 | 47 | done | [report](reports/runnyeye.md): 0 audited |
 | [soldunga](manifests/soldunga.json) | Solusek's Eye | Classic | 0 | 0 | 0 | 0 | 7 | 49 | done | [report](reports/soldunga.md): 0 audited |
 | [soldungb](manifests/soldungb.json) | Nagafen's Lair | Classic | 0 | 0 | 0 | 0 | 4 | 18 | done | [report](reports/soldungb.md): 0 audited |
-| [southkarana](manifests/southkarana.json) | The Southern Plains of Karana | Classic | 5 | 0 | 4 | 2 | 32 | 33 | done | [report](reports/southkarana.md): 9 audited, COMPLETE 3, PARTIAL 3, BROKEN 1, REPO_ONLY_EXTRA 2 |
+| [southkarana](manifests/southkarana.json) | The Southern Plains of Karana | Classic | 5 | 0 | 4 | 2 | 32 | 33 | done | [report](reports/southkarana.md): 9 audited, COMPLETE 4, PARTIAL 2, BROKEN 1, REPO_ONLY_EXTRA 2 |
 | [sro](manifests/sro.json) | Southern Desert of Ro | Classic | 3 | 0 | 4 | 1 | 9 | 30 | done | [report](reports/sro.md): 7 audited, COMPLETE 3, REPO_ONLY_EXTRA 4 |
 | [steamfont](manifests/steamfont.json) | Steamfont Mountains | Classic | 1 | 0 | 4 | 0 | 20 | 47 | done | [report](reports/steamfont.md): 5 audited, COMPLETE 3, REPO_ONLY_EXTRA 2 |
 | [tox](manifests/tox.json) | Toxxulia Forest | Classic | 1 | 1 | 5 | 0 | 24 | 49 | done | [report](reports/tox.md): 7 audited, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 4 |

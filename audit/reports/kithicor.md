@@ -578,4 +578,4 @@ Player-side half of two Halloween tasks (212 and 213); it never fires because th
 | Collect Drops of Shadow | [mistmoore](mistmoore.md) | WIKI_ONLY_UNVERIFIED |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
-| Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
+| Rogue Epic Quest | [qcat](qcat.md) | COMPLETE |

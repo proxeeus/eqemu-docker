@@ -205,7 +205,7 @@ Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be
 | Minotaur Horns | [akanon](akanon.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
-| Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
+| Rogue Epic Quest | [qcat](qcat.md) | COMPLETE |
 | Rusted Black Boxes | [akanon](akanon.md) | COMPLETE |
 | Scrap Metal Quest | [akanon](akanon.md) | COMPLETE |
 | Series C Black Boxes | [akanon](akanon.md) | COMPLETE |

@@ -1235,7 +1235,7 @@ Later era: the Neriak end of Sir Ariam's quest in Befallen. The scroll and bridl
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Innoruuk Recommendation | [grobb](grobb.md) | COMPLETE |
-| Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
+| Rogue Epic Quest | [qcat](qcat.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Tayla Ironforge | [qeynos2](qeynos2.md) | COMPLETE |
 | The Visiting Priestess | [najena](najena.md) | COMPLETE |

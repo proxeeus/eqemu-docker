@@ -2847,14 +2847,14 @@ Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipmen
 | Fabian's Strings | [freporte](freporte.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
-| Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
+| Gharin's Note (evil) | [qcat](qcat.md) | COMPLETE |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Nesiff's Statue | [qrg](qrg.md) | COMPLETE |
 | Package from Lomarc | [qeynos2](qeynos2.md) | COMPLETE |
-| Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
+| Paw of Opolla Quest | [qcat](qcat.md) | COMPLETE |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
@@ -2865,5 +2865,5 @@ Later era: fill a crate with ore bricks for up to 7 or 15 platinum. Both shipmen
 | The Crate (good) | [qeynos2](qeynos2.md) | COMPLETE |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |
 | Tribunal Initiate | [halas](halas.md) | COMPLETE |
-| Trumpy's Head | [qcat](qcat.md) | PARTIAL |
+| Trumpy's Head | [qcat](qcat.md) | COMPLETE |
 | Trumpy Irontoe | [kaladima](kaladima.md) | COMPLETE |
