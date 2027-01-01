@@ -8,7 +8,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 14 | 7 | 4 | 2 | 0 | 0 | 1 |
+| 14 | 13 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
@@ -16,14 +16,14 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Guild Summons - Craft Keepers | COMPLETE | HIGH | Works: a new Erudite's note gives the Old Patched Robe*, faction and exp. |
 | Guild Summons - Crimson Hands | COMPLETE | HIGH | Works: a new Erudite's note gives the Old Used Robe*, faction and exp. |
 | Guild Summons - Gate Callers | COMPLETE | HIGH | Works: a new Erudite's note gives the Old Torn Robe*, faction and exp. |
-| Heretic Battle | PARTIAL | HIGH | The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line. |
-| Ice Goblin Beads | PARTIAL | HIGH | Works from bag to Servant's Staff, but Josper doesn't check for amiable faction. |
-| Ilanic's Scroll | BROKEN | HIGH | The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell. |
+| Heretic Battle | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line. |
+| Ice Goblin Beads | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from bag to Servant's Staff, but Josper doesn't check for amiable faction. |
+| Ilanic's Scroll | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell. |
 | Inert Potion Quest | COMPLETE | HIGH | Works: Toresian spawns one of the two Slansins and gives the potion at amiable, and both Slansins take it. |
-| Rungupp (Quest) | PARTIAL | HIGH | Works from start to finish, but Vasile doesn't check for amiable faction. |
+| Rungupp (Quest) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but Vasile doesn't check for amiable faction. |
 | Shondo and the Tonic | COMPLETE | HIGH | Works: a Vasty Deep Ale gets the heretic's name, faction and exp. |
-| The Power of the Gatecallers | PARTIAL | HIGH | Works from start to finish, but Vasile doesn't check for amiable faction. |
-| Titan Samples (good) | BROKEN | HIGH | Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be. |
+| The Power of the Gatecallers | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from start to finish, but Vasile doesn't check for amiable faction. |
+| Titan Samples (good) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be. |
 | Wizard's First Assignment | COMPLETE | HIGH | Works: two beetle legs and two beetle eyes give a random low-level spell and exp. |
 | Barodreth Firefingers (erudnint) | REPO_ONLY_EXTRA | HIGH | Later era: Craft Keepers newbie armor and a dagger, built on a Ykesha item. The hand-in works, but his text doesn't lead to it. Remove it. |
 
@@ -116,9 +116,9 @@ Works: a new Erudite's note gives the Old Torn Robe*, faction and exp.
 
 ### Heretic Battle
 
-**Heretic Battle** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Heretic Battle** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line.
+(Repaired; at the audit PARTIAL:) The Bones hand-in works, but Markus never gives the order to hunt the heretic, because an earlier keyword catches the player's line.
 
 `wiki:Heretic_Battle`
 
@@ -133,7 +133,7 @@ The Bones hand-in works, but Markus never gives the order to hunt the heretic, b
 
 **Missing / broken**
 
-- `[Script]` "The heretic has escaped" also contains "heretic", which is tested first, so Markus repeats the heretics speech. The reply at line 24 that asks for the kill and the proof can't be reached. (degrades; [erudnint/Markus_Jaevins.lua:18](<../../content/quests/erudnint/Markus_Jaevins.lua#L18>), [erudnint/Markus_Jaevins.lua:24](<../../content/quests/erudnint/Markus_Jaevins.lua#L24>)) `erudnint-149c91`
+- `[Script]` ~~"The heretic has escaped" also contains "heretic", which is tested first, so Markus repeats the heretics speech. The reply at line 24 that asks for the kill and the proof can't be reached.~~ **fixed** (degrades; [erudnint/Markus_Jaevins.lua:18](<../../content/quests/erudnint/Markus_Jaevins.lua#L18>), [erudnint/Markus_Jaevins.lua:24](<../../content/quests/erudnint/Markus_Jaevins.lua#L24>)) `erudnint-149c91`
 - `[Wiki Discrepancy]` Lius answers only to "heretic's remain"; the wiki's "heretic remains" fails. Markus's own text leads to the working form. (cosmetic; [erudnint/Warden_Lius.lua:8](<../../content/quests/erudnint/Warden_Lius.lua#L8>), `wiki:Heretic_Battle`) `erudnint-ab1022`
 - `[Wiki Discrepancy]` Markus has no reply to "Who are you?" or "Where is Jail Master Lius?". (cosmetic; [erudnint/Markus_Jaevins.lua:13](<../../content/quests/erudnint/Markus_Jaevins.lua#L13>), `wiki:Heretic_Battle`) `erudnint-af5044`
 
@@ -157,9 +157,9 @@ The Bones hand-in works, but Markus never gives the order to hunt the heretic, b
 
 ### Ice Goblin Beads
 
-**Ice Goblin Beads** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:everfrost
+**Ice Goblin Beads** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:everfrost
 
-Works from bag to Servant's Staff, but Josper doesn't check for amiable faction.
+(Repaired; at the audit PARTIAL:) Works from bag to Servant's Staff, but Josper doesn't check for amiable faction.
 
 `wiki:Ice_Goblin_Beads`
 
@@ -174,7 +174,7 @@ Works from bag to Servant's Staff, but Josper doesn't check for amiable faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnint/Josper_Kenshed.lua:17](<../../content/quests/erudnint/Josper_Kenshed.lua#L17>), `wiki:Ice_Goblin_Beads`) `erudnint-a74c6f`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnint/Josper_Kenshed.lua:17](<../../content/quests/erudnint/Josper_Kenshed.lua#L17>), `wiki:Ice_Goblin_Beads`) `erudnint-a74c6f`
 - `[Wiki Discrepancy]` The hand-in pays 7 silver; the wiki says 7 gold. (cosmetic; [erudnint/Josper_Kenshed.lua:26](<../../content/quests/erudnint/Josper_Kenshed.lua#L26>), `wiki:Ice_Goblin_Beads`) `erudnint-452c23`
 
 **Steps to full completion**
@@ -199,9 +199,9 @@ Works from bag to Servant's Staff, but Josper doesn't check for amiable faction.
 
 ### Ilanic's Scroll
 
-**Ilanic's Scroll** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:tox
+**Ilanic's Scroll** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell.
+(Repaired; at the audit BROKEN:) The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops the half spell.
 
 `wiki:Ilanic's_Scroll`
 
@@ -215,8 +215,8 @@ The hand-in is scripted, but the kobold caster doesn't exist, so nothing drops t
 
 **Missing / broken**
 
-- `[NPC/Spawn]` A kobold caster, the only source of Half of a Spell 12207, is not in npc_types. No other NPC, merchant or script gives the item. (blocks; `items:12207`, `wiki:A_Kobold_Caster`, [erudnint/Josper_Kenshed.lua:27](<../../content/quests/erudnint/Josper_Kenshed.lua#L27>)) `erudnint-dbfd96`
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnint/Josper_Kenshed.lua:27](<../../content/quests/erudnint/Josper_Kenshed.lua#L27>), `wiki:Ilanic's_Scroll`) `erudnint-499459`
+- `[NPC/Spawn]` ~~A kobold caster, the only source of Half of a Spell 12207, is not in npc_types. No other NPC, merchant or script gives the item.~~ **fixed** (blocks; `items:12207`, `wiki:A_Kobold_Caster`, [erudnint/Josper_Kenshed.lua:27](<../../content/quests/erudnint/Josper_Kenshed.lua#L27>)) `erudnint-dbfd96`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnint/Josper_Kenshed.lua:27](<../../content/quests/erudnint/Josper_Kenshed.lua#L27>), `wiki:Ilanic's_Scroll`) `erudnint-499459`
 - `[Wiki Discrepancy]` Josper's text leaves out Ilanic's name, so the player isn't told whom to look for. (cosmetic; [erudnint/Josper_Kenshed.lua:10](<../../content/quests/erudnint/Josper_Kenshed.lua#L10>), `wiki:Ilanic's_Scroll`) `erudnint-e9482c`
 
 **Steps to full completion**
@@ -279,9 +279,9 @@ Works: Toresian spawns one of the two Slansins and gives the potion at amiable, 
 
 ### Rungupp (Quest)
 
-**Rungupp (Quest)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:tox
+**Rungupp (Quest)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:tox
 
-Works from start to finish, but Vasile doesn't check for amiable faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but Vasile doesn't check for amiable faction.
 
 `wiki:Rungupp_(Quest)`
 
@@ -297,7 +297,7 @@ Works from start to finish, but Vasile doesn't check for amiable faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnint/Vasile_Jahnir.lua:27](<../../content/quests/erudnint/Vasile_Jahnir.lua#L27>), `wiki:Rungupp_(Quest)`) `erudnint-9d7153`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnint/Vasile_Jahnir.lua:27](<../../content/quests/erudnint/Vasile_Jahnir.lua#L27>), `wiki:Rungupp_(Quest)`) `erudnint-9d7153`
 - `[Wiki Discrepancy]` He promises "Fire Flux or Burn"; the script always gives Fire Flux, the only reward the wiki names. (cosmetic; [erudnint/Vasile_Jahnir.lua:28](<../../content/quests/erudnint/Vasile_Jahnir.lua#L28>), `wiki:Rungupp_(Quest)`) `erudnint-eebf79`
 
 **Steps to full completion**
@@ -351,9 +351,9 @@ Works: a Vasty Deep Ale gets the heretic's name, faction and exp.
 
 ### The Power of the Gatecallers
 
-**The Power of the Gatecallers** | **PARTIAL** | **HIGH** | Classic
+**The Power of the Gatecallers** | **COMPLETE** | **HIGH** | Classic
 
-Works from start to finish, but Vasile doesn't check for amiable faction.
+(Repaired; at the audit PARTIAL:) Works from start to finish, but Vasile doesn't check for amiable faction.
 
 `wiki:The_Power_of_the_Gatecallers`
 
@@ -368,7 +368,7 @@ Works from start to finish, but Vasile doesn't check for amiable faction.
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires amiable or better; the script has no check. (degrades; [erudnint/Vasile_Jahnir.lua:17](<../../content/quests/erudnint/Vasile_Jahnir.lua#L17>), `wiki:The_Power_of_the_Gatecallers`) `erudnint-6cd64b`
+- `[Faction]` ~~The wiki requires amiable or better; the script has no check.~~ **fixed** (degrades; [erudnint/Vasile_Jahnir.lua:17](<../../content/quests/erudnint/Vasile_Jahnir.lua#L17>), `wiki:The_Power_of_the_Gatecallers`) `erudnint-6cd64b`
 
 **Steps to full completion**
 
@@ -386,9 +386,9 @@ Works from start to finish, but Vasile doesn't check for amiable faction.
 
 ### Titan Samples (good)
 
-**Titan Samples (good)** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:stonebrunt
+**Titan Samples (good)** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:stonebrunt
 
-Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be.
+(Repaired; at the audit BROKEN:) Only the robe can be earned. Three of the five titans never spawn, so the cloak and the leggings can't be.
 
 `wiki:Titan_Samples_(good)`
 
@@ -404,8 +404,8 @@ Only the robe can be earned. Three of the five titans never spawn, so the cloak 
 **Missing / broken**
 
 - `[Script]` The cloak reply prints "$name" as is, since Lua doesn't expand it. The cloak and leggings replies are also swapped. (cosmetic; [erudnint/Akbaq_Salid.lua:27](<../../content/quests/erudnint/Akbaq_Salid.lua#L27>), [erudnint/Akbaq_Salid.lua:36](<../../content/quests/erudnint/Akbaq_Salid.lua#L36>), `wiki:Titan_Samples_(good)`) `erudnint-197d46`
-- `[NPC/Spawn]` Prowler of the Jungle (100205), Old Ghostback (100209) and Giang Yin (100208) are in no spawn group and no script spawns them. (blocks; `npc_types:100205`, `npc_types:100208`, `npc_types:100209`) `erudnint-52d823`
-- `[Items/Obtainability]` Those three have loottable_id 0. Their loot tables 651, 2469 and 652 exist but no NPC uses them, and nothing else gives Giant Leopard Hide 6960 (cloak) or Gigantic Gorilla Hide 6958 and Gargantuan Panda Pelt 6964 (leggings). (blocks; `lootdrop_entries:2604/6960`, `lootdrop_entries:9876/6958`, `lootdrop_entries:2605/6964`, `loottable:651`, `loottable:652`, `loottable:2469`, [erudnint/Akbaq_Salid.lua:26](<../../content/quests/erudnint/Akbaq_Salid.lua#L26>), [erudnint/Akbaq_Salid.lua:35](<../../content/quests/erudnint/Akbaq_Salid.lua#L35>)) `erudnint-e2a460`
+- `[NPC/Spawn]` ~~Prowler of the Jungle (100205), Old Ghostback (100209) and Giang Yin (100208) are in no spawn group and no script spawns them.~~ **fixed** (blocks; `npc_types:100205`, `npc_types:100208`, `npc_types:100209`) `erudnint-52d823`
+- `[Items/Obtainability]` ~~Those three have loottable_id 0. Their loot tables 651, 2469 and 652 exist but no NPC uses them, and nothing else gives Giant Leopard Hide 6960 (cloak) or Gigantic Gorilla Hide 6958 and Gargantuan Panda Pelt 6964 (leggings).~~ **fixed** (blocks; `lootdrop_entries:2604/6960`, `lootdrop_entries:9876/6958`, `lootdrop_entries:2605/6964`, `loottable:651`, `loottable:652`, `loottable:2469`, [erudnint/Akbaq_Salid.lua:26](<../../content/quests/erudnint/Akbaq_Salid.lua#L26>), [erudnint/Akbaq_Salid.lua:35](<../../content/quests/erudnint/Akbaq_Salid.lua#L35>)) `erudnint-e2a460`
 - `[Wiki Discrepancy]` Players report hand-ins accepted at apprehensive; the script wants indifferent and gives the items back. (cosmetic; [erudnint/Akbaq_Salid.lua:25](<../../content/quests/erudnint/Akbaq_Salid.lua#L25>), `wiki:Titan_Samples_(good)`) `erudnint-4896ed`
 
 **Steps to full completion**
