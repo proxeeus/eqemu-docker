@@ -148,7 +148,7 @@ Halloween trick-or-treat script for an NPC that doesn't exist in the database; s
 ## Other defects in this zone
 
 - `[Script]` a_ghostly_ancillle.lua has a third l in its name, so the NPC a_ghostly_ancille (59126) doesn't use it and has no battle cry or random face. Rename the file to a_ghostly_ancille.lua. (cosmetic; [mistmoore/a_ghostly_ancillle.lua:1](<../../content/quests/mistmoore/a_ghostly_ancillle.lua#L1>), `npc_types:59126`) `mistmoore-9aa930`
-- `[Script]` Larik Z`Vole's death in lfaydark spawns npc 59159, which is Mistmoore's #Maid_Issis, where the comment and the wiki want a dark elf courier. No npc_types row is named a_dark_elf_courier, so lfaydark/a_dark_elf_courier.pl never runs and a Maid Issis with her fang appears in Lesser Faydark. (degrades; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `npc_types:59159`, `wiki:Larik_Z`Vole`) `mistmoore-1283d9`
+- `[Script]` Larik Z`Vole's death in lfaydark spawns npc 59159, which is Mistmoore's #Maid_Issis, where the comment and the wiki want a dark elf courier. No npc_types row is named a_dark_elf_courier, so lfaydark/a_dark_elf_courier.pl never runs and a Maid Issis with her fang appears in Lesser Faydark. (degrades; [lfaydark/Larik_Z-Vole.pl:6](<../../content/quests/lfaydark/Larik_Z-Vole.pl#L6>), `npc_types:59159`, `wiki:Larik_Z`Vole`) `mistmoore-1283d9` **fixed**
 
 ## Quests from other zones that pass through
 
