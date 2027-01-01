@@ -1331,11 +1331,11 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 | Bat Wings | [felwitheb](felwitheb.md) | PARTIAL |
 | Black Wolf Skin Quest | [felwitheb](felwitheb.md) | PARTIAL |
 | Bone Chips Felwithe | [felwithea](felwithea.md) | COMPLETE |
-| Crushbone Belts | [kaladima](kaladima.md) | PARTIAL |
+| Crushbone Belts | [kaladima](kaladima.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
+| Eye of Stormhammer | [kaladima](kaladima.md) | COMPLETE |
 | Going Postal (Felwithe to Kelethin) | [felwithea](felwithea.md) | COMPLETE |
-| Going Postal (Kaladim to Kelethin) | [kaladima](kaladima.md) | PARTIAL |
+| Going Postal (Kaladim to Kelethin) | [kaladima](kaladima.md) | COMPLETE |
 | Miranda's Chocolate | [stonebrunt](stonebrunt.md) | PARTIAL |
 | Poison Sales | [cauldron](cauldron.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |

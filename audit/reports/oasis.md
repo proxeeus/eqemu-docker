@@ -21,7 +21,7 @@ No quest starts in this zone.
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
+| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | COMPLETE |
 | Ortallius' Cutthroat Rings | [sro](sro.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | Yuio's Illness | [stonebrunt](stonebrunt.md) | COMPLETE |

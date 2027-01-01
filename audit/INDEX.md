@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 647, PARTIAL 253, BROKEN 97, MISSING 31, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 661, PARTIAL 245, BROKEN 95, MISSING 27, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -46,7 +46,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [highpass](manifests/highpass.json) | Highpass Hold | Classic | 2 | 0 | 2 | 0 | 13 | 56 | done | [report](reports/highpass.md): 4 audited, COMPLETE 4 |
 | [hole](manifests/hole.json) | The Hole | Classic | 1 | 0 | 1 | 0 | 6 | 24 | done | [report](reports/hole.md): 2 audited, BROKEN 1, REPO_ONLY_EXTRA 1 |
 | [innothule](manifests/innothule.json) | Innothule Swamp | Classic | 1 | 0 | 3 | 0 | 20 | 30 | done | [report](reports/innothule.md): 4 audited, COMPLETE 3, REPO_ONLY_EXTRA 1 |
-| [kaladima](manifests/kaladima.json) | South Kaladim | Classic | 19 | 0 | 2 | 10 | 7 | 39 | done | [report](reports/kaladima.md): 21 audited, COMPLETE 6, PARTIAL 8, BROKEN 2, MISSING 4, REPO_ONLY_EXTRA 1 |
+| [kaladima](manifests/kaladima.json) | South Kaladim | Classic | 19 | 0 | 2 | 10 | 7 | 39 | done | [report](reports/kaladima.md): 21 audited, COMPLETE 20, REPO_ONLY_EXTRA 1 |
 | [kaladimb](manifests/kaladimb.json) | North Kaladim | Classic | 18 | 0 | 8 | 4 | 18 | 37 | done | [report](reports/kaladimb.md): 26 audited, COMPLETE 19, REPO_ONLY_EXTRA 7 |
 | [kedge](manifests/kedge.json) | Kedge Keep | Classic | 0 | 0 | 0 | 0 | 3 | 3 | done | [report](reports/kedge.md): 0 audited |
 | [kerraridge](manifests/kerraridge.json) | Kerra Isle | Classic | 3 | 8 | 0 | 3 | 5 | 18 | done | [report](reports/kerraridge.md): 11 audited, COMPLETE 11 |

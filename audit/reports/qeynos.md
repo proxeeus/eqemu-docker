@@ -2858,7 +2858,7 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Princess Lenya (Quest) | [felwithea](felwithea.md) | COMPLETE |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
-| Rat Pelts | [kaladima](kaladima.md) | PARTIAL |
+| Rat Pelts | [kaladima](kaladima.md) | COMPLETE |
 | Testament of Vanear Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
 | The Crate (evil) | [qeynos2](qeynos2.md) | COMPLETE |
@@ -2866,4 +2866,4 @@ Not a quest but Trumpy's walk to the docks, with lines for the people he passes.
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |
 | Tribunal Initiate | [halas](halas.md) | COMPLETE |
 | Trumpy's Head | [qcat](qcat.md) | PARTIAL |
-| Trumpy Irontoe | [kaladima](kaladima.md) | PARTIAL |
+| Trumpy Irontoe | [kaladima](kaladima.md) | COMPLETE |

@@ -8,31 +8,31 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 21 | 6 | 8 | 2 | 4 | 0 | 1 |
+| 21 | 20 | 0 | 0 | 0 | 0 | 1 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Become PvP (Kaladim) | COMPLETE | HIGH | Works: the priest gives the tome and makes the player PvP when it is returned. His greeting is from a later expansion. |
-| Blyle Bundin's Head | MISSING | HIGH | Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and Hogunk has no hand-in for them. |
-| Brell Serilis Symbol Quests | BROKEN | HIGH | The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlor never offers the task and Taldrik in Oasis only answers a hail. |
+| Blyle Bundin's Head | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and Hogunk has no hand-in for them. |
+| Brell Serilis Symbol Quests | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlor never offers the task and Taldrik in Oasis only answers a hail. |
 | Cleaner Clockwork | COMPLETE | HIGH | Works: the Scrap Metal from Cleaner VII gives the Knight card. |
-| Crushbone Belts | PARTIAL | HIGH | Belts give armor, coin and experience, but never faction, and other items given with a belt are lost. |
-| Crushbone Shoulderpads Quest | PARTIAL | HIGH | Canloe promises a reward for two legionnaire shoulderpads, but gives them back. He only pays for two pads with two belts, or for one pad with one Deathfist pad. |
-| Eye of Stormhammer | BROKEN | HIGH | Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his shard, and no recipe joins the two shards into the Eye. |
-| Fresh Baked Muffins (Kaladim) | MISSING | HIGH | Gretta talks about the job, but never gives the Muffin Crate, the crate has no recipe, and she has no hand-in. |
-| Going Postal (Kaladim to Kelethin) | PARTIAL | HIGH | The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them. |
-| Gretta's Baking Supplies Quest | MISSING | MED | Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies. |
+| Crushbone Belts | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Belts give armor, coin and experience, but never faction, and other items given with a belt are lost. |
+| Crushbone Shoulderpads Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Canloe promises a reward for two legionnaire shoulderpads, but gives them back. He only pays for two pads with two belts, or for one pad with one Deathfist pad. |
+| Eye of Stormhammer | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his shard, and no recipe joins the two shards into the Eye. |
+| Fresh Baked Muffins (Kaladim) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Gretta talks about the job, but never gives the Muffin Crate, the crate has no recipe, and she has no hand-in. |
+| Going Postal (Kaladim to Kelethin) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them. |
+| Gretta's Baking Supplies Quest | COMPLETE | MED | (Repaired; at the audit MISSING:) Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies. |
 | Guild Summons - Stormguard | COMPLETE | HIGH | Works: the starting letter gives the tunic, all five faction changes and experience. |
 | Knight Card Quest | COMPLETE | HIGH | Works: Doran takes the Knight card and gives a random piece of armor or a weapon. |
 | Ogre Heads | COMPLETE | HIGH | Works: Corflunk's and Zarchoomi's heads give a random piece of Bloodforge armor. |
-| Rat Pelts | PARTIAL | MED | The hand-in works, but Beno pays 3 silver and never gives the items the wiki lists as rewards. |
+| Rat Pelts | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The hand-in works, but Beno pays 3 silver and never gives the items the wiki lists as rewards. |
 | Runnyeye Warbeads (Kaladim Warrior) | COMPLETE | HIGH | Works: four RunnyEye Warbeads give a random piece of small tattered armor. |
-| Scarab Armor Quests | PARTIAL | HIGH | All three pieces can be made with the exact gold, but a wrong hand-in or payment in platinum loses everything, and there is no faction, experience or faction check. |
-| The Bread Shipment (Kaladim) | MISSING | HIGH | Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and she has no hand-in for the bread. |
-| The Mudtoes | PARTIAL | HIGH | Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends the player to ignores the word Mudtoe. |
-| Trumpy Irontoe | PARTIAL | HIGH | Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable faction the wiki requires. |
+| Scarab Armor Quests | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three pieces can be made with the exact gold, but a wrong hand-in or payment in platinum loses everything, and there is no faction, experience or faction check. |
+| The Bread Shipment (Kaladim) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and she has no hand-in for the bread. |
+| The Mudtoes | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends the player to ignores the word Mudtoe. |
+| Trumpy Irontoe | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable faction the wiki requires. |
 | Dirjadak Barbrawler (kaladima) | REPO_ONLY_EXTRA | HIGH | Later era: Axebringer newbie armor and the Gem-Etched Battle Axe for dwarf warriors. Both can be finished, but the wiki dates the quest to Ykesha. Remove it. |
-| Kalameky Darkfoam (kaladima) | PARTIAL | HIGH | Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carving gives the Targ Shield, but anything else is kept. |
+| Kalameky Darkfoam (kaladima) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carving gives the Targ Shield, but anything else is kept. |
 
 ## Quests
 
@@ -67,9 +67,9 @@ Works: the priest gives the tome and makes the player PvP when it is returned. H
 
 ### Blyle Bundin's Head
 
-**Blyle Bundin's Head** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Blyle Bundin's Head** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and Hogunk has no hand-in for them.
+(Repaired; at the audit MISSING:) Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and Hogunk has no hand-in for them.
 
 `wiki:Blyle_Bundin's_Head`
 
@@ -83,9 +83,9 @@ Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and H
 
 **Missing / broken**
 
-- `[Script]` Hogunk doesn't take the head and the axe; both would come back without a reward. (blocks; [kaladima/Hogunk_Ventille.pl:12](<../../content/quests/kaladima/Hogunk_Ventille.pl#L12>), `wiki:Blyle_Bundin's_Head`) `kaladima-3ae010`
-- `[NPC/Spawn]` Blyle Bundin is in no spawn group, so the head can't be obtained. (blocks; `npc_types:68226`, `items:12156`, `wiki:Blyle_Bundin`) `kaladima-dc6d31`
-- `[Items/Obtainability]` Once he spawns, Blyle would drop the head only 44% and the axe 22% of the time. The wiki tells the player to loot both and gives no odds. (degrades; `loottable_entries:12165/48660`, `loottable_entries:12165/48657`) `kaladima-5a7e46`
+- `[Script]` ~~Hogunk doesn't take the head and the axe; both would come back without a reward.~~ **fixed** (blocks; [kaladima/Hogunk_Ventille.pl:12](<../../content/quests/kaladima/Hogunk_Ventille.pl#L12>), `wiki:Blyle_Bundin's_Head`) `kaladima-3ae010`
+- `[NPC/Spawn]` ~~Blyle Bundin is in no spawn group, so the head can't be obtained.~~ **fixed** (blocks; `npc_types:68226`, `items:12156`, `wiki:Blyle_Bundin`) `kaladima-dc6d31`
+- `[Items/Obtainability]` ~~Once he spawns, Blyle would drop the head only 44% and the axe 22% of the time. The wiki tells the player to loot both and gives no odds.~~ **fixed** (degrades; `loottable_entries:12165/48660`, `loottable_entries:12165/48657`) `kaladima-5a7e46`
 - `[Wiki Discrepancy]` Blyle is level 5 in the database and 7 on the wiki. The wiki says his axe is not a normal Rusty Axe, but names no other item. (cosmetic; `npc_types:68226`, `wiki:Blyle_Bundin`) `kaladima-d67961`
 
 **Steps to full completion**
@@ -127,9 +127,9 @@ Hogunk asks for the deserter's head and axe, but Blyle Bundin never spawns and H
 
 ### Brell Serilis Symbol Quests
 
-**Brell Serilis Symbol Quests** | **BROKEN** | **HIGH** | Velious, CROSS_ZONE:butcher, CROSS_ZONE:oasis, CROSS_ZONE:unrest, CROSS_ZONE:kithicor
+**Brell Serilis Symbol Quests** | **COMPLETE** | **HIGH** | Velious, CROSS_ZONE:butcher, CROSS_ZONE:oasis, CROSS_ZONE:unrest, CROSS_ZONE:kithicor
 
-The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlor never offers the task and Taldrik in Oasis only answers a hail.
+(Repaired; at the audit BROKEN:) The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlor never offers the task and Taldrik in Oasis only answers a hail.
 
 `wiki:Brell_Serilis_Symbol_Quests`
 
@@ -144,12 +144,12 @@ The Initiate Symbol can be earned, with flaws. The Disciple Symbol can't: Bronlo
 
 **Missing / broken**
 
-- `[Script]` Disciple Symbol: Taldrik's dialogue, Holy Cask and both hand-ins are in the kaladima folder, but he stands in Oasis, where his script has only a hail. The cask (17070) and the symbol (1431) can't be obtained, and he keeps tradeable items given to him. (blocks; [kaladima/Taldrik_Stumpystout.pl:17](<../../content/quests/kaladima/Taldrik_Stumpystout.pl#L17>), [kaladima/Taldrik_Stumpystout.pl:28](<../../content/quests/kaladima/Taldrik_Stumpystout.pl#L28>), [oasis/Taldrik_Stumpystout.pl:3](<../../content/quests/oasis/Taldrik_Stumpystout.pl#L3>), `spawn2:15832`) `kaladima-df0dc0`
-- `[Script]` Disciple Symbol: Bronlor has no 'task', 'deliver' or 'drinks' replies, so nobody points to Taldrik and the Note To Taldrik (2429) can't be obtained. (degrades; [kaladima/Bronlor_Lightblade.pl:14](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L14>), `items:2429`) `kaladima-6da84a`
-- `[Script]` Initiate Symbol: Bronlor gives the item without a word or exp; the wiki has both, and the text leads to the next [task]. (degrades; [kaladima/Bronlor_Lightblade.pl:18](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L18>), `wiki:Brell_Serilis_Symbol_Quests`) `kaladima-648380`
-- `[Script]` Initiate Symbol: he keeps wrong items and a wrong number of beads, because EVENT_ITEM returns nothing. (degrades; [kaladima/Bronlor_Lightblade.pl:17](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L17>), [kaladima/Bronlor_Lightblade.pl:23](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L23>)) `kaladima-3685d5`
-- `[Script]` Initiate Symbol: he asks 'Will ye [help] us ... [goblins]' but only answers 'I will help goblins' or 'I will help you to find the goblins', so most players never hear what to bring. (degrades; [kaladima/Bronlor_Lightblade.pl:9](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L9>), [kaladima/Bronlor_Lightblade.pl:11](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L11>), [kaladima/Bronlor_Lightblade.pl:14](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L14>)) `kaladima-230129`
-- `[Faction]` Initiate Symbol: the faction calls use 10803, which doesn't exist, and the text 'Not_Found'. Clerics of Underfoot (227), Kazon Stormhammer (274) and Miners Guild 249 (293) should go up. (degrades; [kaladima/Bronlor_Lightblade.pl:20](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L20>), [kaladima/Bronlor_Lightblade.pl:21](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L21>), [kaladima/Bronlor_Lightblade.pl:22](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L22>), `faction_list:10803 absent`) `kaladima-b70f6c`
+- `[Script]` ~~Disciple Symbol: Taldrik's dialogue, Holy Cask and both hand-ins are in the kaladima folder, but he stands in Oasis, where his script has only a hail. The cask (17070) and the symbol (1431) can't be obtained, and he keeps tradeable items given to him.~~ **fixed** (blocks; `content/quests/kaladima/Taldrik_Stumpystout.pl:17`, `content/quests/kaladima/Taldrik_Stumpystout.pl:28`, [oasis/Taldrik_Stumpystout.pl:3](<../../content/quests/oasis/Taldrik_Stumpystout.pl#L3>), `spawn2:15832`) `kaladima-df0dc0`
+- `[Script]` ~~Disciple Symbol: Bronlor has no 'task', 'deliver' or 'drinks' replies, so nobody points to Taldrik and the Note To Taldrik (2429) can't be obtained.~~ **fixed** (degrades; [kaladima/Bronlor_Lightblade.pl:14](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L14>), `items:2429`) `kaladima-6da84a`
+- `[Script]` ~~Initiate Symbol: Bronlor gives the item without a word or exp; the wiki has both, and the text leads to the next [task].~~ **fixed** (degrades; [kaladima/Bronlor_Lightblade.pl:18](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L18>), `wiki:Brell_Serilis_Symbol_Quests`) `kaladima-648380`
+- `[Script]` ~~Initiate Symbol: he keeps wrong items and a wrong number of beads, because EVENT_ITEM returns nothing.~~ **fixed** (degrades; [kaladima/Bronlor_Lightblade.pl:17](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L17>), [kaladima/Bronlor_Lightblade.pl:23](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L23>)) `kaladima-3685d5`
+- `[Script]` ~~Initiate Symbol: he asks 'Will ye [help] us ... [goblins]' but only answers 'I will help goblins' or 'I will help you to find the goblins', so most players never hear what to bring.~~ **fixed** (degrades; [kaladima/Bronlor_Lightblade.pl:9](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L9>), [kaladima/Bronlor_Lightblade.pl:11](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L11>), [kaladima/Bronlor_Lightblade.pl:14](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L14>)) `kaladima-230129`
+- `[Faction]` ~~Initiate Symbol: the faction calls use 10803, which doesn't exist, and the text 'Not_Found'. Clerics of Underfoot (227), Kazon Stormhammer (274) and Miners Guild 249 (293) should go up.~~ **fixed** (degrades; [kaladima/Bronlor_Lightblade.pl:20](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L20>), [kaladima/Bronlor_Lightblade.pl:21](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L21>), [kaladima/Bronlor_Lightblade.pl:22](<../../content/quests/kaladima/Bronlor_Lightblade.pl#L22>), `faction_list:10803 absent`) `kaladima-b70f6c`
 
 **Steps to full completion**
 
@@ -218,9 +218,9 @@ Works: the Scrap Metal from Cleaner VII gives the Knight card.
 
 ### Crushbone Belts
 
-**Crushbone Belts** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:gfaydark
+**Crushbone Belts** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:gfaydark
 
-Belts give armor, coin and experience, but never faction, and other items given with a belt are lost.
+(Repaired; at the audit PARTIAL:) Belts give armor, coin and experience, but never faction, and other items given with a belt are lost.
 
 `wiki:Crushbone_Belts`
 
@@ -234,10 +234,10 @@ Belts give armor, coin and experience, but never faction, and other items given 
 
 **Missing / broken**
 
-- `[Script]` The belt branches only count belts, and the return is in the else. Anything else in the trade is lost: one belt with one or two shoulderpads takes the pads for nothing. (degrades; [kaladima/Canloe_Nusback.pl:24](<../../content/quests/kaladima/Canloe_Nusback.pl#L24>), [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>)) `kaladima-03bed3`
+- `[Script]` ~~The belt branches only count belts, and the return is in the else. Anything else in the trade is lost: one belt with one or two shoulderpads takes the pads for nothing.~~ **fixed** (degrades; [kaladima/Canloe_Nusback.pl:24](<../../content/quests/kaladima/Canloe_Nusback.pl#L24>), [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>)) `kaladima-03bed3`
 - `[Script]` He answers 'I am ready to serve Kaladim' and 'what Crushbone orcs', not the bracketed words alone. 'Who are the Mudtoes' gets no answer, only 'what Mudtoes'. (cosmetic; [kaladima/Canloe_Nusback.pl:5](<../../content/quests/kaladima/Canloe_Nusback.pl#L5>), [kaladima/Canloe_Nusback.pl:17](<../../content/quests/kaladima/Canloe_Nusback.pl#L17>)) `kaladima-bd635a`
-- `[Faction]` No hand-in changes faction. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse. This is how a disliked player earns Kaladim's favor. (degrades; [kaladima/Canloe_Nusback.pl:24](<../../content/quests/kaladima/Canloe_Nusback.pl#L24>), `wiki:Crushbone_Belts`, `faction_list:312`) `kaladima-f06e89`
-- `[Wiki Discrepancy]` The reward is fixed by the number of belts, so only 3 of the wiki's 12 armor pieces can come from belts alone. Two belts pay 600 exp, less than the 1500 for one, and three belts give one piece. (cosmetic; [kaladima/Canloe_Nusback.pl:39](<../../content/quests/kaladima/Canloe_Nusback.pl#L39>), [kaladima/Canloe_Nusback.pl:44](<../../content/quests/kaladima/Canloe_Nusback.pl#L44>), `wiki:Crushbone_Belts`) `kaladima-a01c44`
+- `[Faction]` ~~No hand-in changes faction. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse. This is how a disliked player earns Kaladim's favor.~~ **fixed** (degrades; [kaladima/Canloe_Nusback.pl:24](<../../content/quests/kaladima/Canloe_Nusback.pl#L24>), `wiki:Crushbone_Belts`, `faction_list:312`) `kaladima-f06e89`
+- `[Wiki Discrepancy]` ~~The reward is fixed by the number of belts, so only 3 of the wiki's 12 armor pieces can come from belts alone. Two belts pay 600 exp, less than the 1500 for one, and three belts give one piece.~~ **fixed** (cosmetic; [kaladima/Canloe_Nusback.pl:39](<../../content/quests/kaladima/Canloe_Nusback.pl#L39>), [kaladima/Canloe_Nusback.pl:44](<../../content/quests/kaladima/Canloe_Nusback.pl#L44>), `wiki:Crushbone_Belts`) `kaladima-a01c44`
 
 **Steps to full completion**
 
@@ -291,9 +291,9 @@ Belts give armor, coin and experience, but never faction, and other items given 
 
 ### Crushbone Shoulderpads Quest
 
-**Crushbone Shoulderpads Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:ecommons
+**Crushbone Shoulderpads Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone, CROSS_ZONE:ecommons
 
-Canloe promises a reward for two legionnaire shoulderpads, but gives them back. He only pays for two pads with two belts, or for one pad with one Deathfist pad.
+(Repaired; at the audit PARTIAL:) Canloe promises a reward for two legionnaire shoulderpads, but gives them back. He only pays for two pads with two belts, or for one pad with one Deathfist pad.
 
 `wiki:Crushbone_Shoulderpads_Quest`
 
@@ -307,9 +307,9 @@ Canloe promises a reward for two legionnaire shoulderpads, but gives them back. 
 
 **Missing / broken**
 
-- `[Script]` Two Crushbone Shoulderpads (13319) match no branch and come back, although Canloe asks for exactly that. The only ways to use them are two pads plus two belts, or one pad plus one Deathfist pad from the Commonlands, and no text mentions either. (degrades; [kaladima/Canloe_Nusback.pl:34](<../../content/quests/kaladima/Canloe_Nusback.pl#L34>), [kaladima/Canloe_Nusback.pl:49](<../../content/quests/kaladima/Canloe_Nusback.pl#L49>), [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>), `wiki:Crushbone_Shoulderpads_Quest`) `kaladima-d69409`
-- `[Script]` One pad alone comes back without his line about wanting proof of two. (cosmetic; [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>), `wiki:Crushbone_Shoulderpads_Quest`) `kaladima-138afb`
-- `[Faction]` Even the branches that take pads change no faction; the wiki has the same five changes as for the belts. (degrades; [kaladima/Canloe_Nusback.pl:49](<../../content/quests/kaladima/Canloe_Nusback.pl#L49>), `faction_list:312`) `kaladima-096ea9`
+- `[Script]` ~~Two Crushbone Shoulderpads (13319) match no branch and come back, although Canloe asks for exactly that. The only ways to use them are two pads plus two belts, or one pad plus one Deathfist pad from the Commonlands, and no text mentions either.~~ **fixed** (degrades; [kaladima/Canloe_Nusback.pl:34](<../../content/quests/kaladima/Canloe_Nusback.pl#L34>), [kaladima/Canloe_Nusback.pl:49](<../../content/quests/kaladima/Canloe_Nusback.pl#L49>), [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>), `wiki:Crushbone_Shoulderpads_Quest`) `kaladima-d69409`
+- `[Script]` ~~One pad alone comes back without his line about wanting proof of two.~~ **fixed** (cosmetic; [kaladima/Canloe_Nusback.pl:54](<../../content/quests/kaladima/Canloe_Nusback.pl#L54>), `wiki:Crushbone_Shoulderpads_Quest`) `kaladima-138afb`
+- `[Faction]` ~~Even the branches that take pads change no faction; the wiki has the same five changes as for the belts.~~ **fixed** (degrades; [kaladima/Canloe_Nusback.pl:49](<../../content/quests/kaladima/Canloe_Nusback.pl#L49>), `faction_list:312`) `kaladima-096ea9`
 
 **Steps to full completion**
 
@@ -363,9 +363,9 @@ Canloe promises a reward for two legionnaire shoulderpads, but gives them back. 
 
 ### Eye of Stormhammer
 
-**Eye of Stormhammer** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:highkeep, CROSS_ZONE:misty, CROSS_ZONE:gfaydark, CROSS_ZONE:cauldron, CROSS_ZONE:qeynos2
+**Eye of Stormhammer** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:highkeep, CROSS_ZONE:misty, CROSS_ZONE:gfaydark, CROSS_ZONE:cauldron, CROSS_ZONE:qeynos2
 
-Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his shard, and no recipe joins the two shards into the Eye.
+(Repaired; at the audit BROKEN:) Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his shard, and no recipe joins the two shards into the Eye.
 
 `wiki:Eye_of_Stormhammer`
 
@@ -380,11 +380,11 @@ Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his sh
 
 **Missing / broken**
 
-- `[Script]` Bronin gives the shard himself and doesn't mention the second one. On the wiki he gives key H.K. 106 for the strongbox and points to Kelethin. Kiolna's branch for that key is never used, and the player loses the lead to the other shard. (degrades; [misty/Bronin_Higginsbot.pl:33](<../../content/quests/misty/Bronin_Higginsbot.pl#L33>), [highkeep/Assistant_Kiolna.lua:13](<../../content/quests/highkeep/Assistant_Kiolna.lua#L13>), `items:12193`) `kaladima-61da24`
+- `[Script]` ~~Bronin gives the shard himself and doesn't mention the second one. On the wiki he gives key H.K. 106 for the strongbox and points to Kelethin. Kiolna's branch for that key is never used, and the player loses the lead to the other shard.~~ **fixed** (degrades; [misty/Bronin_Higginsbot.pl:33](<../../content/quests/misty/Bronin_Higginsbot.pl#L33>), [highkeep/Assistant_Kiolna.lua:13](<../../content/quests/highkeep/Assistant_Kiolna.lua#L13>), `items:12193`) `kaladima-61da24`
 - `[Script]` '$faction =>4' is always true, so his refusal text never shows. Each 'small favor' also spawns one more Slaythe. (cosmetic; [misty/Bronin_Higginsbot.pl:15](<../../content/quests/misty/Bronin_Higginsbot.pl#L15>), [misty/Bronin_Higginsbot.pl:32](<../../content/quests/misty/Bronin_Higginsbot.pl#L32>), [misty/Bronin_Higginsbot.pl:18](<../../content/quests/misty/Bronin_Higginsbot.pl#L18>)) `kaladima-16f55f`
-- `[Items/Obtainability]` Slaythe has no loot table and nothing else gives the Froglok Leg (12192) Bronin wants, so shard 13323 is out of reach. (blocks; `npc_types:33146`, `items:12192`, [misty/Bronin_Higginsbot.pl:30](<../../content/quests/misty/Bronin_Higginsbot.pl#L30>)) `kaladima-25fb9e`
-- `[Items/Obtainability]` No recipe uses the Cracked Emerald or the shards, and nothing else makes the Eye (13321), so Beno's last hand-in can't happen. (blocks; `items:17927`, `items:13321`, [kaladima/Beno_Targnarle.pl:92](<../../content/quests/kaladima/Beno_Targnarle.pl#L92>)) `kaladima-f4ffcb`
-- `[Faction]` Bronin's hand-in moves four factions the wrong way: the wiki has Merchants of Rivervale worse, and Carson McCabe, Circle of Unseen Hands and Coalition of Tradefolk Underground better. (degrades; [misty/Bronin_Higginsbot.pl:35](<../../content/quests/misty/Bronin_Higginsbot.pl#L35>), [misty/Bronin_Higginsbot.pl:36](<../../content/quests/misty/Bronin_Higginsbot.pl#L36>), [misty/Bronin_Higginsbot.pl:37](<../../content/quests/misty/Bronin_Higginsbot.pl#L37>), [misty/Bronin_Higginsbot.pl:38](<../../content/quests/misty/Bronin_Higginsbot.pl#L38>), `wiki:Eye_of_Stormhammer`) `kaladima-6294ba`
+- `[Items/Obtainability]` ~~Slaythe has no loot table and nothing else gives the Froglok Leg (12192) Bronin wants, so shard 13323 is out of reach.~~ **fixed** (blocks; `npc_types:33146`, `items:12192`, [misty/Bronin_Higginsbot.pl:30](<../../content/quests/misty/Bronin_Higginsbot.pl#L30>)) `kaladima-25fb9e`
+- `[Items/Obtainability]` ~~No recipe uses the Cracked Emerald or the shards, and nothing else makes the Eye (13321), so Beno's last hand-in can't happen.~~ **fixed** (blocks; `items:17927`, `items:13321`, [kaladima/Beno_Targnarle.pl:92](<../../content/quests/kaladima/Beno_Targnarle.pl#L92>)) `kaladima-f4ffcb`
+- `[Faction]` ~~Bronin's hand-in moves four factions the wrong way: the wiki has Merchants of Rivervale worse, and Carson McCabe, Circle of Unseen Hands and Coalition of Tradefolk Underground better.~~ **fixed** (degrades; [misty/Bronin_Higginsbot.pl:35](<../../content/quests/misty/Bronin_Higginsbot.pl#L35>), [misty/Bronin_Higginsbot.pl:36](<../../content/quests/misty/Bronin_Higginsbot.pl#L36>), [misty/Bronin_Higginsbot.pl:37](<../../content/quests/misty/Bronin_Higginsbot.pl#L37>), [misty/Bronin_Higginsbot.pl:38](<../../content/quests/misty/Bronin_Higginsbot.pl#L38>), `wiki:Eye_of_Stormhammer`) `kaladima-6294ba`
 - `[Wiki Discrepancy]` A script comment says Beno's final text, exp and coin were made up. The wiki has the real text. (cosmetic; [kaladima/Beno_Targnarle.pl:93](<../../content/quests/kaladima/Beno_Targnarle.pl#L93>)) `kaladima-8b032a`
 
 **Steps to full completion**
@@ -416,9 +416,9 @@ Can't be finished: Slaythe drops no Froglok Leg, so Bronin never gives up his sh
 
 ### Fresh Baked Muffins (Kaladim)
 
-**Fresh Baked Muffins (Kaladim)** | **MISSING** | **HIGH** | Velious
+**Fresh Baked Muffins (Kaladim)** | **COMPLETE** | **HIGH** | Velious
 
-Gretta talks about the job, but never gives the Muffin Crate, the crate has no recipe, and she has no hand-in.
+(Repaired; at the audit MISSING:) Gretta talks about the job, but never gives the Muffin Crate, the crate has no recipe, and she has no hand-in.
 
 `wiki:Fresh_Baked_Muffins_(Kaladim)`
 
@@ -431,11 +431,11 @@ Gretta talks about the job, but never gives the Muffin Crate, the crate has no r
 
 **Missing / broken**
 
-- `[Script]` The reply to 'bake muffins' stops after 'help me with the bakin' and gives nothing. There is no EVENT_ITEM for the full crate. (blocks; [kaladima/Gretta_Mottle.pl:8](<../../content/quests/kaladima/Gretta_Mottle.pl#L8>), [kaladima/Gretta_Mottle.pl:9](<../../content/quests/kaladima/Gretta_Mottle.pl#L9>), `items:17881`) `kaladima-6e92d3`
-- `[Script]` She only answers 'what help to bake', 'what bake muffins' and 'what fetch some bread'. The bracketed words alone, or the wiki's 'I will help to bake', get no reply. (degrades; [kaladima/Gretta_Mottle.pl:5](<../../content/quests/kaladima/Gretta_Mottle.pl#L5>), [kaladima/Gretta_Mottle.pl:8](<../../content/quests/kaladima/Gretta_Mottle.pl#L8>), [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>)) `kaladima-d7afc1`
-- `[NPC/Spawn]` Gretta and her night assistant Buggle share the spot at 50% each, not by day and night as Buggle himself says and the wiki has it. (cosmetic; `spawnentry:59013/60000`, `spawnentry:59013/60084`, [kaladima/Buggle_Palkin.pl:3](<../../content/quests/kaladima/Buggle_Palkin.pl#L3>)) `kaladima-290fda`
-- `[Items/Obtainability]` There is no recipe to turn muffins in the Muffin Crate into a Full Muffin Crate. (blocks; `items:1839`, `items:17881`) `kaladima-839613`
-- `[Items/Obtainability]` Baked muffins are the same item as the ones merchants sell for 7 copper. The wiki says they differ and only baked ones fit the crate. Without that, ten bought muffins would earn 7 gold each time. (degrades; `tradeskill_recipe_entries:6644`, `items:13014`, `items:13487`, `wiki:Muffin_Quests`) `kaladima-9e5d79`
+- `[Script]` ~~The reply to 'bake muffins' stops after 'help me with the bakin' and gives nothing. There is no EVENT_ITEM for the full crate.~~ **fixed** (blocks; [kaladima/Gretta_Mottle.pl:8](<../../content/quests/kaladima/Gretta_Mottle.pl#L8>), [kaladima/Gretta_Mottle.pl:9](<../../content/quests/kaladima/Gretta_Mottle.pl#L9>), `items:17881`) `kaladima-6e92d3`
+- `[Script]` ~~She only answers 'what help to bake', 'what bake muffins' and 'what fetch some bread'. The bracketed words alone, or the wiki's 'I will help to bake', get no reply.~~ **fixed** (degrades; [kaladima/Gretta_Mottle.pl:5](<../../content/quests/kaladima/Gretta_Mottle.pl#L5>), [kaladima/Gretta_Mottle.pl:8](<../../content/quests/kaladima/Gretta_Mottle.pl#L8>), [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>)) `kaladima-d7afc1`
+- `[NPC/Spawn]` ~~Gretta and her night assistant Buggle share the spot at 50% each, not by day and night as Buggle himself says and the wiki has it.~~ **fixed** (cosmetic; `spawnentry:59013/60000`, `spawnentry:59013/60084`, [kaladima/Buggle_Palkin.pl:3](<../../content/quests/kaladima/Buggle_Palkin.pl#L3>)) `kaladima-290fda`
+- `[Items/Obtainability]` ~~There is no recipe to turn muffins in the Muffin Crate into a Full Muffin Crate.~~ **fixed** (blocks; `items:1839`, `items:17881`) `kaladima-839613`
+- `[Items/Obtainability]` ~~Baked muffins are the same item as the ones merchants sell for 7 copper. The wiki says they differ and only baked ones fit the crate. Without that, ten bought muffins would earn 7 gold each time.~~ **fixed** (degrades; `tradeskill_recipe_entries:6644`, `items:13014`, `items:13487`, `wiki:Muffin_Quests`) `kaladima-9e5d79`
 
 **Steps to full completion**
 
@@ -498,9 +498,9 @@ Gretta talks about the job, but never gives the Muffin Crate, the crate has no r
 
 ### Going Postal (Kaladim to Kelethin)
 
-**Going Postal (Kaladim to Kelethin)** | **PARTIAL** | **HIGH** | Kunark, CROSS_ZONE:gfaydark
+**Going Postal (Kaladim to Kelethin)** | **COMPLETE** | **HIGH** | Kunark, CROSS_ZONE:gfaydark
 
-The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.
+(Repaired; at the audit PARTIAL:) The delivery works and pays, but only the exact words 'deliver to kelethin' get the letter, and no text shows them.
 
 `wiki:Going_Postal_(Kaladim_to_Kelethin)`
 
@@ -513,7 +513,7 @@ The delivery works and pays, but only the exact words 'deliver to kelethin' get 
 
 **Missing / broken**
 
-- `[Script]` Kilam asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply, and the wiki's answer 'I will deliver mail to Kelethin' doesn't match either. (degrades; [kaladima/Kilam_Oresinger.pl:16](<../../content/quests/kaladima/Kilam_Oresinger.pl#L16>), [kaladima/Kilam_Oresinger.pl:18](<../../content/quests/kaladima/Kilam_Oresinger.pl#L18>)) `kaladima-924910`
+- `[Script]` ~~Kilam asks 'Will you [deliver] mail to [Kelethin]', but neither keyword gets a reply, and the wiki's answer 'I will deliver mail to Kelethin' doesn't match either.~~ **fixed** (degrades; [kaladima/Kilam_Oresinger.pl:16](<../../content/quests/kaladima/Kilam_Oresinger.pl#L16>), [kaladima/Kilam_Oresinger.pl:18](<../../content/quests/kaladima/Kilam_Oresinger.pl#L18>)) `kaladima-924910`
 - `[Script]` 'mail' and 'interested' alone do nothing; he wants 'what mail' and 'I am interested'. (cosmetic; [kaladima/Kilam_Oresinger.pl:12](<../../content/quests/kaladima/Kilam_Oresinger.pl#L12>), [kaladima/Kilam_Oresinger.pl:15](<../../content/quests/kaladima/Kilam_Oresinger.pl#L15>)) `kaladima-128ca3`
 
 **Steps to full completion**
@@ -527,9 +527,9 @@ The delivery works and pays, but only the exact words 'deliver to kelethin' get 
 
 ### Gretta's Baking Supplies Quest
 
-**Gretta's Baking Supplies Quest** | **MISSING** | **MED** | Velious, CROSS_ZONE:butcher
+**Gretta's Baking Supplies Quest** | **COMPLETE** | **MED** | Velious, CROSS_ZONE:butcher
 
-Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies.
+(Repaired; at the audit MISSING:) Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies.
 
 `wiki:Gretta's_Baking_Supplies_Quest`
 
@@ -542,8 +542,8 @@ Only the greetings exist: Gretta has no hand-in and keeps the Baking Supplies.
 
 **Missing / broken**
 
-- `[Script]` Gretta has no EVENT_ITEM, so she keeps the supplies and gives nothing. The wiki has 7 gold, exp and factions. (blocks; [kaladima/Gretta_Mottle.pl:1](<../../content/quests/kaladima/Gretta_Mottle.pl#L1>), `items:2050`) `kaladima-f13ba1`
-- `[NPC/Spawn]` Gretta and Buggle should swap by day and night. Here it is 50/50 at each spawn and only changes when one is killed, though the zone has unused day and night conditions. (degrades; `spawnentry:59013/60000`, `spawnentry:59013/60084`, `spawn2:15592`) `kaladima-b854fc`
+- `[Script]` ~~Gretta has no EVENT_ITEM, so she keeps the supplies and gives nothing. The wiki has 7 gold, exp and factions.~~ **fixed** (blocks; [kaladima/Gretta_Mottle.pl:1](<../../content/quests/kaladima/Gretta_Mottle.pl#L1>), `items:2050`) `kaladima-f13ba1`
+- `[NPC/Spawn]` ~~Gretta and Buggle should swap by day and night. Here it is 50/50 at each spawn and only changes when one is killed, though the zone has unused day and night conditions.~~ **fixed** (degrades; `spawnentry:59013/60000`, `spawnentry:59013/60084`, `spawn2:15592`) `kaladima-b854fc`
 - `[Wiki Discrepancy]` On the wiki Buggle drops the supplies on the Butcherblock road by day. Here he has no such walk and sells them for next to nothing, so with the hand-in added they can be bought and turned into 7 gold each. (cosmetic; `merchantlist:500846/2`, `wiki:Gretta's_Baking_Supplies_Quest`) `kaladima-90f7a0`
 
 **Steps to full completion**
@@ -663,9 +663,9 @@ Works: Corflunk's and Zarchoomi's heads give a random piece of Bloodforge armor.
 
 ### Rat Pelts
 
-**Rat Pelts** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:kaladimb
+**Rat Pelts** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:kaladimb
 
-The hand-in works, but Beno pays 3 silver and never gives the items the wiki lists as rewards.
+(Repaired; at the audit PARTIAL:) The hand-in works, but Beno pays 3 silver and never gives the items the wiki lists as rewards.
 
 `wiki:Rat_Pelts`
 
@@ -680,7 +680,7 @@ The hand-in works, but Beno pays 3 silver and never gives the items the wiki lis
 
 **Missing / broken**
 
-- `[Script]` No item reward. The wiki lists Rat Pelt Cape (1051), Small Lantern (13003), Torch (13002) and Malachite (10015). (degrades; [kaladima/Beno_Targnarle.pl:78](<../../content/quests/kaladima/Beno_Targnarle.pl#L78>), `wiki:Rat_Pelts`, `items:1051`) `kaladima-468fcc`
+- `[Script]` ~~No item reward. The wiki lists Rat Pelt Cape (1051), Small Lantern (13003), Torch (13002) and Malachite (10015).~~ **fixed** (degrades; [kaladima/Beno_Targnarle.pl:78](<../../content/quests/kaladima/Beno_Targnarle.pl#L78>), `wiki:Rat_Pelts`, `items:1051`) `kaladima-468fcc`
 
 **Steps to full completion**
 
@@ -709,9 +709,9 @@ Works: four RunnyEye Warbeads give a random piece of small tattered armor.
 
 ### Scarab Armor Quests
 
-**Scarab Armor Quests** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher
+**Scarab Armor Quests** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher
 
-All three pieces can be made with the exact gold, but a wrong hand-in or payment in platinum loses everything, and there is no faction, experience or faction check.
+(Repaired; at the audit PARTIAL:) All three pieces can be made with the exact gold, but a wrong hand-in or payment in platinum loses everything, and there is no faction, experience or faction check.
 
 `wiki:Scarab_Armor_Quests`
 
@@ -725,12 +725,12 @@ All three pieces can be made with the exact gold, but a wrong hand-in or payment
 
 **Missing / broken**
 
-- `[Script]` There is no return_items, so wrong or incomplete hand-ins are kept, with the coin. (degrades; [kaladima/Vacto_Molunel.pl:19](<../../content/quests/kaladima/Vacto_Molunel.pl#L19>), [kaladima/Vacto_Molunel.pl:32](<../../content/quests/kaladima/Vacto_Molunel.pl#L32>)) `kaladima-a63f6e`
-- `[Script]` Only gold coins count. A player who pays in platinum loses the scarab parts and the money. (degrades; [kaladima/Vacto_Molunel.pl:20](<../../content/quests/kaladima/Vacto_Molunel.pl#L20>), [server/zone/trilogy_zone.cpp:11853](<../../server/zone/trilogy_zone.cpp#L11853>)) `kaladima-d6f383`
-- `[Script]` He offers [scarab boots], but only 'what boots' is answered, so a player who asks for scarab boots never learns the parts and the price. (degrades; [kaladima/Vacto_Molunel.pl:6](<../../content/quests/kaladima/Vacto_Molunel.pl#L6>), [kaladima/Vacto_Molunel.pl:14](<../../content/quests/kaladima/Vacto_Molunel.pl#L14>)) `kaladima-4ed308`
-- `[Script]` His replies to the hand-ins are one-line stand-ins for the wiki's text, and the other topics also need 'what' in front. (cosmetic; [kaladima/Vacto_Molunel.pl:22](<../../content/quests/kaladima/Vacto_Molunel.pl#L22>), [kaladima/Vacto_Molunel.pl:5](<../../content/quests/kaladima/Vacto_Molunel.pl#L5>)) `kaladima-680148`
-- `[Faction]` No hand-in changes faction or gives experience. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse. (degrades; [kaladima/Vacto_Molunel.pl:21](<../../content/quests/kaladima/Vacto_Molunel.pl#L21>), `wiki:Scarab_Armor_Quests`, `faction_list:312`) `kaladima-794227`
-- `[Faction]` The wiki wants at least indifferent for the helm and boots and amiable for the breastplate. The script doesn't check. (degrades; [kaladima/Vacto_Molunel.pl:24](<../../content/quests/kaladima/Vacto_Molunel.pl#L24>), `wiki:Scarab_Armor_Quests`) `kaladima-4f5eef`
+- `[Script]` ~~There is no return_items, so wrong or incomplete hand-ins are kept, with the coin.~~ **fixed** (degrades; [kaladima/Vacto_Molunel.pl:19](<../../content/quests/kaladima/Vacto_Molunel.pl#L19>), [kaladima/Vacto_Molunel.pl:32](<../../content/quests/kaladima/Vacto_Molunel.pl#L32>)) `kaladima-a63f6e`
+- `[Script]` ~~Only gold coins count. A player who pays in platinum loses the scarab parts and the money.~~ **fixed** (degrades; [kaladima/Vacto_Molunel.pl:20](<../../content/quests/kaladima/Vacto_Molunel.pl#L20>), [server/zone/trilogy_zone.cpp:11853](<../../server/zone/trilogy_zone.cpp#L11853>)) `kaladima-d6f383`
+- `[Script]` ~~He offers [scarab boots], but only 'what boots' is answered, so a player who asks for scarab boots never learns the parts and the price.~~ **fixed** (degrades; [kaladima/Vacto_Molunel.pl:6](<../../content/quests/kaladima/Vacto_Molunel.pl#L6>), [kaladima/Vacto_Molunel.pl:14](<../../content/quests/kaladima/Vacto_Molunel.pl#L14>)) `kaladima-4ed308`
+- `[Script]` ~~His replies to the hand-ins are one-line stand-ins for the wiki's text, and the other topics also need 'what' in front.~~ **fixed** (cosmetic; [kaladima/Vacto_Molunel.pl:22](<../../content/quests/kaladima/Vacto_Molunel.pl#L22>), [kaladima/Vacto_Molunel.pl:5](<../../content/quests/kaladima/Vacto_Molunel.pl#L5>)) `kaladima-680148`
+- `[Faction]` ~~No hand-in changes faction or gives experience. The wiki has Storm Guard, Kazon Stormhammer, Miners Guild 249 and Merchants of Kaladim better and Craknek Warriors worse.~~ **fixed** (degrades; [kaladima/Vacto_Molunel.pl:21](<../../content/quests/kaladima/Vacto_Molunel.pl#L21>), `wiki:Scarab_Armor_Quests`, `faction_list:312`) `kaladima-794227`
+- `[Faction]` ~~The wiki wants at least indifferent for the helm and boots and amiable for the breastplate. The script doesn't check.~~ **fixed** (degrades; [kaladima/Vacto_Molunel.pl:24](<../../content/quests/kaladima/Vacto_Molunel.pl#L24>), `wiki:Scarab_Armor_Quests`) `kaladima-4f5eef`
 
 **Steps to full completion**
 
@@ -784,9 +784,9 @@ All three pieces can be made with the exact gold, but a wrong hand-in or payment
 
 ### The Bread Shipment (Kaladim)
 
-**The Bread Shipment (Kaladim)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (Kaladim)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and she has no hand-in for the bread.
+(Repaired; at the audit MISSING:) Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and she has no hand-in for the bread.
 
 `wiki:The_Bread_Shipment_(Kaladim)`
 
@@ -799,8 +799,8 @@ Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and sh
 
 **Missing / broken**
 
-- `[Script]` Gretta has no hand-in. The no-drop bread comes back without a reward. (blocks; [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>), `items:1838`, `wiki:The_Bread_Shipment_(Kaladim)`) `kaladima-af8736`
-- `[Script]` Gretta only answers with 'what' in front: 'what help to bake', 'what fetch some bread'. The bracketed words alone get no reply. (degrades; [kaladima/Gretta_Mottle.pl:5](<../../content/quests/kaladima/Gretta_Mottle.pl#L5>), [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>)) `kaladima-d854ba`
+- `[Script]` ~~Gretta has no hand-in. The no-drop bread comes back without a reward.~~ **fixed** (blocks; [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>), `items:1838`, `wiki:The_Bread_Shipment_(Kaladim)`) `kaladima-af8736`
+- `[Script]` ~~Gretta only answers with 'what' in front: 'what help to bake', 'what fetch some bread'. The bracketed words alone get no reply.~~ **fixed** (degrades; [kaladima/Gretta_Mottle.pl:5](<../../content/quests/kaladima/Gretta_Mottle.pl#L5>), [kaladima/Gretta_Mottle.pl:11](<../../content/quests/kaladima/Gretta_Mottle.pl#L11>)) `kaladima-d854ba`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `kaladima-1efeaf`
 
 **Steps to full completion**
@@ -879,9 +879,9 @@ Gretta sends the player to Jarlen Meadowgreen, who isn't in the database, and sh
 
 ### The Mudtoes
 
-**The Mudtoes** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:oot
+**The Mudtoes** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:butcher, CROSS_ZONE:oot
 
-Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends the player to ignores the word Mudtoe.
+(Repaired; at the audit PARTIAL:) Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends the player to ignores the word Mudtoe.
 
 `wiki:The_Mudtoes`
 
@@ -895,7 +895,7 @@ Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends t
 
 **Missing / broken**
 
-- `[Script]` Glorin gives his Mudtoe answer only to 'fishing spot', which only another dock NPC, Dru Razbind, mentions. Furtog tells the player to ask the dock hands about [Mudtoe], which gets no reply, so the pointer to the Ocean of Tears is lost. (degrades; [butcher/Glorin_Binfurr.lua:18](<../../content/quests/butcher/Glorin_Binfurr.lua#L18>), [kaladima/Furtog_Ogrebane.pl:24](<../../content/quests/kaladima/Furtog_Ogrebane.pl#L24>), [butcher/Dru_Razbind.lua:5](<../../content/quests/butcher/Dru_Razbind.lua#L5>)) `kaladima-126675`
+- `[Script]` ~~Glorin gives his Mudtoe answer only to 'fishing spot', which only another dock NPC, Dru Razbind, mentions. Furtog tells the player to ask the dock hands about [Mudtoe], which gets no reply, so the pointer to the Ocean of Tears is lost.~~ **fixed** (degrades; [butcher/Glorin_Binfurr.lua:18](<../../content/quests/butcher/Glorin_Binfurr.lua#L18>), [kaladima/Furtog_Ogrebane.pl:24](<../../content/quests/kaladima/Furtog_Ogrebane.pl#L24>), [butcher/Dru_Razbind.lua:5](<../../content/quests/butcher/Dru_Razbind.lua#L5>)) `kaladima-126675`
 - `[Wiki Discrepancy]` Furtog's thank-you text differs from the wiki. (cosmetic; [kaladima/Furtog_Ogrebane.pl:49](<../../content/quests/kaladima/Furtog_Ogrebane.pl#L49>), `wiki:The_Mudtoes`) `kaladima-874b5d`
 
 **Steps to full completion**
@@ -909,9 +909,9 @@ Both heads drop and Furtog gives the Ogre War Maul, but the dock hand he sends t
 
 ### Trumpy Irontoe
 
-**Trumpy Irontoe** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Trumpy Irontoe** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable faction the wiki requires.
+(Repaired; at the audit PARTIAL:) Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable faction the wiki requires.
 
 `wiki:Trumpy_Irontoe`
 
@@ -926,7 +926,7 @@ Trumpy's head gives the Bloodforge Hammer, but Byzar doesn't check the amiable f
 
 **Missing / broken**
 
-- `[Faction]` Byzar takes the head at any faction, and greets and answers everybody the same. The wiki requires amiable. (degrades; [kaladima/Byzar_Bloodforge.pl:42](<../../content/quests/kaladima/Byzar_Bloodforge.pl#L42>), [kaladima/Byzar_Bloodforge.pl:8](<../../content/quests/kaladima/Byzar_Bloodforge.pl#L8>), `wiki:Trumpy_Irontoe`) `kaladima-2f8653`
+- `[Faction]` ~~Byzar takes the head at any faction, and greets and answers everybody the same. The wiki requires amiable.~~ **fixed** (degrades; [kaladima/Byzar_Bloodforge.pl:42](<../../content/quests/kaladima/Byzar_Bloodforge.pl#L42>), [kaladima/Byzar_Bloodforge.pl:8](<../../content/quests/kaladima/Byzar_Bloodforge.pl#L8>), `wiki:Trumpy_Irontoe`) `kaladima-2f8653`
 - `[Wiki Discrepancy]` On the wiki, asking Trumpy about Sragg makes him walk out of the bar. Here he only talks, but he leaves on his own patrol anyway. (cosmetic; [qeynos/Trumpy_Irontoe.lua:16](<../../content/quests/qeynos/Trumpy_Irontoe.lua#L16>), `grid:23/1`) `kaladima-8c7406`
 
 **Steps to full completion**
@@ -975,9 +975,9 @@ Later era: Axebringer newbie armor and the Gem-Etched Battle Axe for dwarf warri
 
 ### Kalameky Darkfoam (kaladima)
 
-**Kalameky Darkfoam (kaladima)** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:crushbone
+**Kalameky Darkfoam (kaladima)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:crushbone
 
-Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carving gives the Targ Shield, but anything else is kept.
+(Repaired; at the audit PARTIAL:) Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carving gives the Targ Shield, but anything else is kept.
 
 `repo:kaladima/Kalameky_Darkfoam`
 
@@ -991,7 +991,7 @@ Last step of the female dwarf branch of wiki:Taskmaster_Earring: the wood carvin
 
 **Missing / broken**
 
-- `[Script]` Wrong items are kept: there is no return. He also only looks at the first trade slot, so the carving is lost if it lies in another slot. (degrades; [kaladima/Kalameky_Darkfoam.pl:2](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L2>), `items:18906`) `kaladima-9821cd`
+- `[Script]` ~~Wrong items are kept: there is no return. He also only looks at the first trade slot, so the carving is lost if it lies in another slot.~~ **fixed** (degrades; [kaladima/Kalameky_Darkfoam.pl:2](<../../content/quests/kaladima/Kalameky_Darkfoam.pl#L2>), `items:18906`) `kaladima-9821cd`
 - `[Wiki Discrepancy]` The Targ Shield has AC 8; the wiki's has AC 7. (cosmetic; `items:23359`, `wiki:Targ_Shield`) `kaladima-d4938c`
 
 **Steps to full completion**

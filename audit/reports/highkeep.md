@@ -195,7 +195,7 @@ The High Keep end of the wiki quest Going Postal: she takes the mail from Qeynos
 | Quest | Audited in | Status |
 |---|---|---|
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
-| Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
+| Eye of Stormhammer | [kaladima](kaladima.md) | COMPLETE |
 | High Guard Battlestaff | [erudnext](erudnext.md) | COMPLETE |
 | Incandescent Armor Quests | [soltemple](soltemple.md) | PARTIAL |
 | Library Book | [erudnext](erudnext.md) | COMPLETE |
