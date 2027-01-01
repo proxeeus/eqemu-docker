@@ -880,7 +880,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Brother Trintle (Quest) | [qeynos2](qeynos2.md) | COMPLETE |
 | Bug Collection | [misty](misty.md) | COMPLETE |
-| Corrupt Guards | [northkarana](northkarana.md) | PARTIAL |
+| Corrupt Guards | [northkarana](northkarana.md) | COMPLETE |
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | COMPLETE |

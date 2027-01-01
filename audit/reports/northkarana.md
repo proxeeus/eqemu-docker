@@ -8,19 +8,19 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 9 | 3 | 2 | 2 | 1 | 1 | 0 |
+| 9 | 8 | 0 | 0 | 0 | 1 | 0 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Aegis of Life Quest | COMPLETE | HIGH | Works from Linarius through both Grimrots to the shield. Differences from the wiki are small. |
-| Corrupt Guards | PARTIAL | HIGH | The bracelet hand-in works, but only two of the nine rewards can be given and there is no faction check. |
+| Corrupt Guards | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The bracelet hand-in works, but only two of the nine rewards can be given and there is no faction check. |
 | Guard Shilster's Stout | COMPLETE | HIGH | Works: five gold gives a stout and the five faction hits. Only his walk is missing. |
 | Icestar's Eve Snowdrift Feast | WIKI_ONLY_UNVERIFIED | HIGH | P99-only: a side quest of P99's Christmas 2025 GM event. Nothing of it exists here, and nothing is needed. |
-| Research Aid | PARTIAL | MED | Both hand-ins work, but Mrysila has no faction, so she also serves players whom the wiki says she refuses. |
-| The Bread Shipment (N Karana) | MISSING | HIGH | Nothing of this quest exists except the bread: Innkeep James has no script and the baker Jarlen Meadowgreen isn't in the database. |
+| Research Aid | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Mrysila has no faction, so she also serves players whom the wiki says she refuses. |
+| The Bread Shipment (N Karana) | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep James has no script and the baker Jarlen Meadowgreen isn't in the database. |
 | Werewolf Hunters | COMPLETE | HIGH | Works: a Silver Bar gives the book, exp and the four faction hits. |
-| Triathalon Token (northkarana) | BROKEN | HIGH | A custom GM-event race step (its own header says so). Its NPC isn't in the database, so it can't be used. |
-| Gorri Fallstine (northkarana) | BROKEN | MED | A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the database, so it can't be used. |
+| Triathalon Token (northkarana) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) A custom GM-event race step (its own header says so). Its NPC isn't in the database, so it can't be used. |
+| Gorri Fallstine (northkarana) | COMPLETE | MED | (Repaired; at the audit BROKEN:) A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the database, so it can't be used. |
 
 ## Quests
 
@@ -60,9 +60,9 @@ Works from Linarius through both Grimrots to the shield. Differences from the wi
 
 ### Corrupt Guards
 
-**Corrupt Guards** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Corrupt Guards** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-The bracelet hand-in works, but only two of the nine rewards can be given and there is no faction check.
+(Repaired; at the audit PARTIAL:) The bracelet hand-in works, but only two of the nine rewards can be given and there is no faction check.
 
 `wiki:Corrupt_Guards`
 
@@ -77,8 +77,8 @@ The bracelet hand-in works, but only two of the nine rewards can be given and th
 
 **Missing / broken**
 
-- `[Script]` The reward is only the Bunker Battle Blade (5369) or the Round Shield (9002). The wiki lists nine, about equally likely: also Targ Shield, Fine Steel Warhammer, Fine Steel Dagger, Bronze Long Sword, Bronze Bracers, Reinforced Boots and Tentacle Whip. (degrades; [northkarana/Capt_Linarius.lua:28](<../../content/quests/northkarana/Capt_Linarius.lua#L28>), `wiki:Corrupt_Guards`) `northkarana-f3f6a3`
-- `[Faction]` The wiki requires better than dubious faction; the script has no check. Linarius' primary faction is Antonius Bayle (219), so a check would work. (degrades; [northkarana/Capt_Linarius.lua:26](<../../content/quests/northkarana/Capt_Linarius.lua#L26>), `npc_faction:1438`, `wiki:Corrupt_Guards`) `northkarana-08f75b`
+- `[Script]` ~~The reward is only the Bunker Battle Blade (5369) or the Round Shield (9002). The wiki lists nine, about equally likely: also Targ Shield, Fine Steel Warhammer, Fine Steel Dagger, Bronze Long Sword, Bronze Bracers, Reinforced Boots and Tentacle Whip.~~ **fixed** (degrades; [northkarana/Capt_Linarius.lua:28](<../../content/quests/northkarana/Capt_Linarius.lua#L28>), `wiki:Corrupt_Guards`) `northkarana-f3f6a3`
+- `[Faction]` ~~The wiki requires better than dubious faction; the script has no check. Linarius' primary faction is Antonius Bayle (219), so a check would work.~~ **fixed** (degrades; [northkarana/Capt_Linarius.lua:26](<../../content/quests/northkarana/Capt_Linarius.lua#L26>), `npc_faction:1438`, `wiki:Corrupt_Guards`) `northkarana-08f75b`
 - `[Wiki Discrepancy]` Guards Fredrick and Oystin, loyal guards, drop the corrupt bracelet as often as the loyal one (26% each). On the wiki, bracelets from the North Karana guards anger Linarius. (cosmetic; `lootdrop_entries:12189/13303`, `lootdrop_entries:12181/13303`, `wiki:Corrupt_Guards`) `northkarana-6623bb`
 - `[Wiki Discrepancy]` On the wiki Guards Westyn, Stanard and Bartley drop a bracelet too; here they don't. (cosmetic; `loottable:3045`, `loottable:3049`, `loottable:3047`, `wiki:Corrupt_Guards`) `northkarana-9443fe`
 
@@ -150,9 +150,9 @@ P99-only: a side quest of P99's Christmas 2025 GM event. Nothing of it exists he
 
 ### Research Aid
 
-**Research Aid** | **PARTIAL** | **MED** | Classic
+**Research Aid** | **COMPLETE** | **MED** | Classic
 
-Both hand-ins work, but Mrysila has no faction, so she also serves players whom the wiki says she refuses.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Mrysila has no faction, so she also serves players whom the wiki says she refuses.
 
 `wiki:Research_Aid`
 
@@ -168,7 +168,7 @@ Both hand-ins work, but Mrysila has no faction, so she also serves players whom 
 
 **Missing / broken**
 
-- `[Faction]` The wiki says that dubious players get nothing and that Iksar are ruled out. Here her primary faction is 0, everyone counts as indifferent, and the script has no check. (degrades; `npc_faction:20155`, [northkarana/Mrysila.lua:22](<../../content/quests/northkarana/Mrysila.lua#L22>), `wiki:Research_Aid`) `northkarana-418cd2`
+- `[Faction]` ~~The wiki says that dubious players get nothing and that Iksar are ruled out. Here her primary faction is 0, everyone counts as indifferent, and the script has no check.~~ **fixed** (degrades; `npc_faction:20155`, [northkarana/Mrysila.lua:22](<../../content/quests/northkarana/Mrysila.lua#L22>), `wiki:Research_Aid`) `northkarana-418cd2`
 
 **Steps to full completion**
 
@@ -189,9 +189,9 @@ Both hand-ins work, but Mrysila has no faction, so she also serves players whom 
 
 ### The Bread Shipment (N Karana)
 
-**The Bread Shipment (N Karana)** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
+**The Bread Shipment (N Karana)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:southkarana, CROSS_ZONE:runnyeye
 
-Nothing of this quest exists except the bread: Innkeep James has no script and the baker Jarlen Meadowgreen isn't in the database.
+(Repaired; at the audit MISSING:) Nothing of this quest exists except the bread: Innkeep James has no script and the baker Jarlen Meadowgreen isn't in the database.
 
 `wiki:The_Bread_Shipment_(N_Karana)`
 
@@ -205,8 +205,8 @@ Nothing of this quest exists except the bread: Innkeep James has no script and t
 
 **Missing / broken**
 
-- `[Script]` Innkeep James has no script: no dialogue, and the no-drop bread comes back without a reward. (blocks; `npc_types:13074`, `spawn2:9848`, `items:1838`, `wiki:The_Bread_Shipment_(N_Karana)`) `northkarana-70e1c3`
-- `[Script]` His other offer, [muffin supply], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 8 gold and faction. That quest is wiki:Muffin_Quests; here it only matters for his dialogue. (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `northkarana-c7921e`
+- `[Script]` ~~Innkeep James has no script: no dialogue, and the no-drop bread comes back without a reward.~~ **fixed** (blocks; `npc_types:13074`, `spawn2:9848`, `items:1838`, `wiki:The_Bread_Shipment_(N_Karana)`) `northkarana-70e1c3`
+- `[Script]` ~~His other offer, [muffin supply], is missing too: on the wiki he takes a Full Muffin Crate (1839) for 8 gold and faction. That quest is wiki:Muffin_Quests; here it only matters for his dialogue.~~ **fixed** (cosmetic; `wiki:Muffin_Quests`, `items:1839`) `northkarana-c7921e`
 - `[NPC/Spawn]` ~~Jarlen Meadowgreen, who sells the bread for 2 gold in South Karana, doesn't exist. Until he does, the bread only drops in Runnyeye. All the Bread Shipment quests need him.~~ **fixed** (degrades; `wiki:Jarlen_Meadowgreen`, `npc_types:14075`, `lootdrop_entries:1732/1838`) `northkarana-3af2c0`
 
 **Steps to full completion**
@@ -308,9 +308,9 @@ Works: a Silver Bar gives the book, exp and the four faction hits.
 
 ### Triathalon Token (northkarana)
 
-**Triathalon Token (northkarana)** | **BROKEN** | **HIGH** | Classic, WIKI_GAP, CUSTOM, CROSS_ZONE:southkarana
+**Triathalon Token (northkarana)** | **COMPLETE** | **HIGH** | Classic, WIKI_GAP, CUSTOM, CROSS_ZONE:southkarana
 
-A custom GM-event race step (its own header says so). Its NPC isn't in the database, so it can't be used.
+(Repaired; at the audit BROKEN:) A custom GM-event race step (its own header says so). Its NPC isn't in the database, so it can't be used.
 
 `repo:northkarana/#Triathalon_Token`
 
@@ -323,8 +323,8 @@ A custom GM-event race step (its own header says so). Its NPC isn't in the datab
 
 **Missing / broken**
 
-- `[Script]` The proof of the race is the Warm Pulsing Treant Heart (20695), the Ranger and Druid epic item that Yeka Ias takes. If a GM ever spawned this NPC, a pair of Journeyman's Boots would skip the epic steps before it. (cosmetic; [northkarana/#Triathalon_Token.lua:14](<../../content/quests/northkarana/%23Triathalon_Token.lua#L14>), [southkarana/Yeka_Ias.lua:12](<../../content/quests/southkarana/Yeka_Ias.lua#L12>), [northkarana/withered_treant.lua:14](<../../content/quests/northkarana/withered_treant.lua#L14>), `items:20695`) `northkarana-8244e4`
-- `[NPC/Spawn]` No NPC named #Triathalon_Token exists, so the script never runs. (blocks; [northkarana/#Triathalon_Token.lua:9](<../../content/quests/northkarana/%23Triathalon_Token.lua#L9>)) `northkarana-9d0011`
+- `[Script]` ~~The proof of the race is the Warm Pulsing Treant Heart (20695), the Ranger and Druid epic item that Yeka Ias takes. If a GM ever spawned this NPC, a pair of Journeyman's Boots would skip the epic steps before it.~~ **fixed** (cosmetic; `content/quests/northkarana/#Triathalon_Token.lua:14`, [southkarana/Yeka_Ias.lua:12](<../../content/quests/southkarana/Yeka_Ias.lua#L12>), [northkarana/withered_treant.lua:14](<../../content/quests/northkarana/withered_treant.lua#L14>), `items:20695`) `northkarana-8244e4`
+- `[NPC/Spawn]` ~~No NPC named #Triathalon_Token exists, so the script never runs.~~ **fixed** (blocks; `content/quests/northkarana/#Triathalon_Token.lua:9`) `northkarana-9d0011`
 
 **Steps to full completion**
 
@@ -332,9 +332,9 @@ A custom GM-event race step (its own header says so). Its NPC isn't in the datab
 
 ### Gorri Fallstine (northkarana)
 
-**Gorri Fallstine (northkarana)** | **BROKEN** | **MED** | Classic, WIKI_GAP, CUSTOM
+**Gorri Fallstine (northkarana)** | **COMPLETE** | **MED** | Classic, WIKI_GAP, CUSTOM
 
-A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the database, so it can't be used.
+(Repaired; at the audit BROKEN:) A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the database, so it can't be used.
 
 `repo:northkarana/Gorri_Fallstine`
 
@@ -347,8 +347,8 @@ A courier who takes Fire Beetle Eyes and gives only thanks. The NPC isn't in the
 
 **Missing / broken**
 
-- `[Script]` The script has no reward and no text that asks for the eyes. It looks like a one-time event or an unfinished idea. (cosmetic; [northkarana/Gorri_Fallstine.lua:14](<../../content/quests/northkarana/Gorri_Fallstine.lua#L14>)) `northkarana-80af21`
-- `[NPC/Spawn]` The NPC doesn't exist, so the script never runs. (blocks; [northkarana/Gorri_Fallstine.lua:1](<../../content/quests/northkarana/Gorri_Fallstine.lua#L1>)) `northkarana-5099d3`
+- `[Script]` ~~The script has no reward and no text that asks for the eyes. It looks like a one-time event or an unfinished idea.~~ **fixed** (cosmetic; `content/quests/northkarana/Gorri_Fallstine.lua:14`) `northkarana-80af21`
+- `[NPC/Spawn]` ~~The NPC doesn't exist, so the script never runs.~~ **fixed** (blocks; `content/quests/northkarana/Gorri_Fallstine.lua:1`) `northkarana-5099d3`
 
 **Steps to full completion**
 
