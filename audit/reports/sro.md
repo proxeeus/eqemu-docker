@@ -8,11 +8,11 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 7 | 2 | 1 | 0 | 0 | 0 | 4 |
+| 7 | 3 | 0 | 0 | 0 | 0 | 4 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Evil Research | PARTIAL | HIGH | Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too. |
+| Evil Research | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too. |
 | Ortallius' Cutthroat Rings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The ring hand-in works and pays, but the good faction hit goes to a faction that no NPC uses. |
 | Rathmana's Traveling Offer | COMPLETE | HIGH | Works from start to finish: 30 gold buys one random scroll. |
 | Bratoq Jiplup (sro) | REPO_ONLY_EXTRA | HIGH | Later era: sells the vial for the shaman quest of the Spirit Sentinel, which needs an item from Taelosia. The NPC never spawns; remove the script. |
@@ -24,9 +24,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Evil Research
 
-**Evil Research** | **PARTIAL** | **HIGH** | Classic
+**Evil Research** | **COMPLETE** | **HIGH** | Classic
 
-Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too.
+(Repaired; at the audit PARTIAL:) Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferent are served too.
 
 `wiki:Evil_Research`
 
@@ -40,7 +40,7 @@ Both hand-ins work, but Smith Tv`ysa has no faction, so players below indifferen
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires indifferent or better and says she refuses Iksar. Here her primary faction is 0, so everyone counts as indifferent, and the script has no check. With the database's modifiers an Iksar starts at -50 with Dark Bargainers, apprehensive. (degrades; `npc_faction:17008`, [sro/Smith_Tv-ysa.lua:17](<../../content/quests/sro/Smith_Tv-ysa.lua#L17>), [sro/Smith_Tv-ysa.lua:26](<../../content/quests/sro/Smith_Tv-ysa.lua#L26>), `wiki:Evil_Research`) `sro-1492f9`
+- `[Faction]` ~~The wiki requires indifferent or better and says she refuses Iksar. Here her primary faction is 0, so everyone counts as indifferent, and the script has no check. With the database's modifiers an Iksar starts at -50 with Dark Bargainers, apprehensive.~~ **fixed** (degrades; `npc_faction:17008`, [sro/Smith_Tv-ysa.lua:17](<../../content/quests/sro/Smith_Tv-ysa.lua#L17>), [sro/Smith_Tv-ysa.lua:26](<../../content/quests/sro/Smith_Tv-ysa.lua#L26>), `wiki:Evil_Research`) `sro-1492f9`
 
 **Steps to full completion**
 
@@ -213,7 +213,7 @@ Later era: takes back Wayfarers Brotherhood stones for adventure points. None of
 
 ## Other defects in this zone
 
-- `[Server C++ / Client]` Magus Jerira offers everyone a trip to Nedaria's Landing and casts spell 4580, which sends the player to zone nedaria. This client has no files for it. Magus Delin in Everfrost does the same. Remove both offers, or the Magus NPCs. (degrades; [sro/Magus_Jerira.lua:23](<../../content/quests/sro/Magus_Jerira.lua#L23>), `spells_new:4580`, [everfrost/Magus_Delin.lua:23](<../../content/quests/everfrost/Magus_Delin.lua#L23>), `spawn2:10829`) `sro-f0c5d4`
+- `[Server C++ / Client]` Magus Jerira offers everyone a trip to Nedaria's Landing and casts spell 4580, which sends the player to zone nedaria. This client has no files for it. Magus Delin in Everfrost does the same. Remove both offers, or the Magus NPCs. (degrades; [sro/Magus_Jerira.lua:23](<../../content/quests/sro/Magus_Jerira.lua#L23>), `spells_new:4580`, [everfrost/Magus_Delin.lua:23](<../../content/quests/everfrost/Magus_Delin.lua#L23>), `spawn2:10829`) `sro-f0c5d4` **fixed**
 - `[Script]` Farwein Windrun's talk (a later-era adventure quest) never starts: npc_types.qglobal is 0 for 35067, and the Adventurer's Stone 41000 it needs has no source. Remove the NPC with the other adventure camp NPCs. (cosmetic; [sro/Farwein_Windrun.pl:7](<../../content/quests/sro/Farwein_Windrun.pl#L7>), `npc_types:35067`, `items:41000`, `spawn2:10830`) `sro-108703`
 
 ## Quests from other zones that pass through
