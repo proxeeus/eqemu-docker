@@ -8,16 +8,16 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 9 | 2 | 3 | 1 | 0 | 1 | 2 |
+| 9 | 6 | 0 | 0 | 0 | 1 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bear Hide Armor | PARTIAL | HIGH | All three pieces can be had, but Chanda never charges the gold she asks for. |
-| Rat Ear Pie Quest | PARTIAL | HIGH | All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the recipe he gives. |
+| Bear Hide Armor | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three pieces can be had, but Chanda never charges the gold she asks for. |
+| Rat Ear Pie Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the recipe he gives. |
 | The Gnoll Slayer | COMPLETE | HIGH | Baby Joseph Sayer gets the Gnoll Slayer. The later second part, which upgrades the sword, works too. |
 | Varsoon the Undying Quest | WIKI_ONLY_UNVERIFIED | HIGH | Not a quest: the wiki quotes a developer that it was never finished. The NPCs and their drops are here. |
-| Wolf Hide Armor | PARTIAL | HIGH | All three pieces can be had, but Baobob never charges the gold he asks for. |
-| Guard Cheslin (qeytoqrg) | BROKEN | HIGH | The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can't be done: the script doesn't load and the cards never drop. |
+| Wolf Hide Armor | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) All three pieces can be had, but Baobob never charges the gold he asks for. |
+| Guard Cheslin (qeytoqrg) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can't be done: the script doesn't load and the cards never drop. |
 | Guard Leopold (qeytoqrg) | COMPLETE | HIGH | A step of wiki:The_Donations, and it works: asked to donate, Leopold gives his Donation. |
 | Rephas (qeytoqrg) | REPO_ONLY_EXTRA | HIGH | Later era: the three research pages are the last task of the Arcane Order newbie armor from Juegile in Qeynos. It works. |
 | Rilca Leafrunner (qeytoqrg) | REPO_ONLY_EXTRA | HIGH | Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being reopened. It can't be done, since none of the papers has a source. Remove it. |
@@ -26,9 +26,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Bear Hide Armor
 
-**Bear Hide Armor** | **PARTIAL** | **HIGH** | Classic
+**Bear Hide Armor** | **COMPLETE** | **HIGH** | Classic
 
-All three pieces can be had, but Chanda never charges the gold she asks for.
+(Repaired; at the audit PARTIAL:) All three pieces can be had, but Chanda never charges the gold she asks for.
 
 `wiki:Bear_Hide_Armor`
 
@@ -43,8 +43,8 @@ All three pieces can be had, but Chanda never charges the gold she asks for.
 
 **Missing / broken**
 
-- `[Script]` The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back. (degrades; [qeytoqrg/Chanda_Miller.lua:51](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L51>), [qeytoqrg/Chanda_Miller.lua:61](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L61>), [qeytoqrg/Chanda_Miller.lua:71](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L71>), [content/lua_modules/items.lua:42](<../../content/lua_modules/items.lua#L42>)) `qeytoqrg-749e66`
-- `[Script]` Each success also says 'I still need the other thing before I can make anything', a line for half a hand-in. (cosmetic; [qeytoqrg/Chanda_Miller.lua:52](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L52>)) `qeytoqrg-e22ffd`
+- `[Script]` ~~The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back.~~ **fixed** (degrades; [qeytoqrg/Chanda_Miller.lua:51](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L51>), [qeytoqrg/Chanda_Miller.lua:61](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L61>), [qeytoqrg/Chanda_Miller.lua:71](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L71>), [content/lua_modules/items.lua:42](<../../content/lua_modules/items.lua#L42>)) `qeytoqrg-749e66`
+- `[Script]` ~~Each success also says 'I still need the other thing before I can make anything', a line for half a hand-in.~~ **fixed** (cosmetic; [qeytoqrg/Chanda_Miller.lua:52](<../../content/quests/qeytoqrg/Chanda_Miller.lua#L52>)) `qeytoqrg-e22ffd`
 
 **Steps to full completion**
 
@@ -59,9 +59,9 @@ All three pieces can be had, but Chanda never charges the gold she asks for.
 
 ### Rat Ear Pie Quest
 
-**Rat Ear Pie Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qey2hh1
+**Rat Ear Pie Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qey2hh1
 
-All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the recipe he gives.
+(Repaired; at the audit PARTIAL:) All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the recipe he gives.
 
 `wiki:Rat_Ear_Pie_Quest`
 
@@ -76,7 +76,7 @@ All hand-ins to Rephas work, but the Cup of Flour sold in Qeynos doesn't fit the
 
 **Missing / broken**
 
-- `[Items/Obtainability]` There are two items named Cup of Flour. The pie needs 13193. Karn and Voleen Tassen in Qeynos, where the wiki sends the player, sell 13089, which no recipe uses. Near Qeynos only Cleet Miller Jr in West Karana sells 13193. This hits all baking: 93 recipe entries use 13193. (degrades; `tradeskill_recipe:1096`, `merchantlist:500044/2`, `merchantlist:500045/1`, `merchantlist:182141/5`, `items:13089`, `items:13193`) `qeytoqrg-8e82ed`
+- `[Items/Obtainability]` ~~There are two items named Cup of Flour. The pie needs 13193. Karn and Voleen Tassen in Qeynos, where the wiki sends the player, sell 13089, which no recipe uses. Near Qeynos only Cleet Miller Jr in West Karana sells 13193. This hits all baking: 93 recipe entries use 13193.~~ **fixed** (degrades; `tradeskill_recipe:1096`, `merchantlist:500044/2`, `merchantlist:500045/1`, `merchantlist:182141/5`, `items:13089`, `items:13193`) `qeytoqrg-8e82ed`
 - `[Wiki Discrepancy]` The recipe takes 4 Giant Rat Ears in one hand-in; the wiki says 3. He keeps one ear of a smaller hand-in and only asks for 'a few more'. (cosmetic; [qeytoqrg/Rephas.lua:34](<../../content/quests/qeytoqrg/Rephas.lua#L34>), [qeytoqrg/Rephas.lua:44](<../../content/quests/qeytoqrg/Rephas.lua#L44>), `wiki:Rat_Ear_Pie_Quest`) `qeytoqrg-411d28`
 - `[Wiki Discrepancy]` Faction changes are +2/+2/-3/-3, and four times that for the recipe; the wiki has +5/+1/-1/-1. (cosmetic; [qeytoqrg/Rephas.lua:20](<../../content/quests/qeytoqrg/Rephas.lua#L20>), `wiki:Rat_Ear_Pie_Quest`) `qeytoqrg-3c0249`
 
@@ -151,9 +151,9 @@ Not a quest: the wiki quotes a developer that it was never finished. The NPCs an
 
 ### Wolf Hide Armor
 
-**Wolf Hide Armor** | **PARTIAL** | **HIGH** | Classic
+**Wolf Hide Armor** | **COMPLETE** | **HIGH** | Classic
 
-All three pieces can be had, but Baobob never charges the gold he asks for.
+(Repaired; at the audit PARTIAL:) All three pieces can be had, but Baobob never charges the gold he asks for.
 
 `wiki:Wolf_Hide_Armor`
 
@@ -168,8 +168,8 @@ All three pieces can be had, but Baobob never charges the gold he asks for.
 
 **Missing / broken**
 
-- `[Script]` The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back. (degrades; [qeytoqrg/Baobob_Miller.lua:50](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L50>), [qeytoqrg/Baobob_Miller.lua:60](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L60>), [qeytoqrg/Baobob_Miller.lua:70](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L70>), [content/lua_modules/items.lua:42](<../../content/lua_modules/items.lua#L42>)) `qeytoqrg-1ff5ee`
-- `[Script]` Each success also says 'Now have you the rest of what I require?', a line for half a hand-in. (cosmetic; [qeytoqrg/Baobob_Miller.lua:51](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L51>)) `qeytoqrg-2234da`
+- `[Script]` ~~The price is written 'gold == 21' (also 15 and 5), a comparison instead of a value, so check_turn_in sees no price. The skin alone gives the armor, and gold that is handed in comes back.~~ **fixed** (degrades; [qeytoqrg/Baobob_Miller.lua:50](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L50>), [qeytoqrg/Baobob_Miller.lua:60](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L60>), [qeytoqrg/Baobob_Miller.lua:70](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L70>), [content/lua_modules/items.lua:42](<../../content/lua_modules/items.lua#L42>)) `qeytoqrg-1ff5ee`
+- `[Script]` ~~Each success also says 'Now have you the rest of what I require?', a line for half a hand-in.~~ **fixed** (cosmetic; [qeytoqrg/Baobob_Miller.lua:51](<../../content/quests/qeytoqrg/Baobob_Miller.lua#L51>)) `qeytoqrg-2234da`
 
 **Steps to full completion**
 
@@ -184,9 +184,9 @@ All three pieces can be had, but Baobob never charges the gold he asks for.
 
 ### Guard Cheslin (qeytoqrg)
 
-**Guard Cheslin (qeytoqrg)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos
+**Guard Cheslin (qeytoqrg)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos
 
-The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can't be done: the script doesn't load and the cards never drop.
+(Repaired; at the audit BROKEN:) The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can't be done: the script doesn't load and the cards never drop.
 
 `repo:qeytoqrg/Guard_Cheslin`
 
@@ -200,9 +200,9 @@ The card hand-ins are the middle step of wiki:Cheslin's_Illusion_Cards. They can
 
 **Missing / broken**
 
-- `[Script]` Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in, and no donation 13295 for wiki:The_Donations. (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>), [qeytoqrg/Guard_Cheslin.lua:18](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L18>)) `qeytoqrg-e1bb80`
-- `[Script]` The 'card returned' flags are never cleared. After one success any hand-in to him, from anyone, gives letter, coin and experience again. 'Wow!! I thought I lost this' is also said for items that aren't cards. (degrades; [qeytoqrg/Guard_Cheslin.lua:54](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L54>), [qeytoqrg/Guard_Cheslin.lua:33](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L33>)) `qeytoqrg-8ccf11`
-- `[Grid]` His spawn point has no grid, so the waypoints 1 to 11 that drop the four cards never come. (blocks; `spawn2:8364`, [qeytoqrg/Guard_Cheslin.lua:73](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L73>)) `qeytoqrg-033dac`
+- `[Script]` ~~Line 100 lacks a closing bracket, so the whole file is off: no dialogue, no cards, no hand-in, and no donation 13295 for wiki:The_Donations.~~ **fixed** (blocks; [qeytoqrg/Guard_Cheslin.lua:100](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L100>), [qeytoqrg/Guard_Cheslin.lua:18](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L18>)) `qeytoqrg-e1bb80`
+- `[Script]` ~~The 'card returned' flags are never cleared. After one success any hand-in to him, from anyone, gives letter, coin and experience again. 'Wow!! I thought I lost this' is also said for items that aren't cards.~~ **fixed** (degrades; [qeytoqrg/Guard_Cheslin.lua:54](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L54>), [qeytoqrg/Guard_Cheslin.lua:33](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L33>)) `qeytoqrg-8ccf11`
+- `[Grid]` ~~His spawn point has no grid, so the waypoints 1 to 11 that drop the four cards never come.~~ **fixed** (blocks; `spawn2:8364`, [qeytoqrg/Guard_Cheslin.lua:73](<../../content/quests/qeytoqrg/Guard_Cheslin.lua#L73>)) `qeytoqrg-033dac`
 
 **Steps to full completion**
 

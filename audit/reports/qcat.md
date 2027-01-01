@@ -929,7 +929,7 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 | Order of Thunder (from Drosco) | [qeynos](qeynos.md) | COMPLETE |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
-| Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
+| Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | COMPLETE |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Package | [qeynos2](qeynos2.md) | COMPLETE |

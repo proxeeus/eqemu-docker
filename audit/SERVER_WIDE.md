@@ -12,7 +12,7 @@ from `tools/quest_audit` lint. The zone reports name the quests.
 | 5 | `quest::depop()` on NPCs placed by `spawn2` | 53 scripts | The spawn point stays off until the zone shuts down (`server/zone/spawn2.cpp:357`) | `quest::depop_withtimer()` / `eq.depop_with_timer()` where the NPC should come back |
 | 6 | Perl scripts read `%qglobals`, but `npc_types.qglobal` is 0 | 15 scripts | The values are always empty | `UPDATE npc_types SET qglobal = 1` for those NPCs |
 | 7 | `quest::echo` without a colour | iceclad/110036, Snowfang_fisher and a_lost_pirate | The event stops there | `quest::echo(15, "...")` |
-| 8 | Two items called Cup of Flour | 46 merchant rows sell 13089, which no recipe uses; 93 recipes need 13193 (35 rows) | Baking quests fail with flour from most bakers | `UPDATE merchantlist SET item = 13193 WHERE item = 13089;` |
+| 8 | Two items called Cup of Flour (**fixed** 2027-01-01) | 46 shop lists had 13089, which no recipe uses; 93 recipe entries need 13193 | Baking quests failed with flour from most bakers | Done with [sql/qeytoqrg_quest_fixes.sql](sql/qeytoqrg_quest_fixes.sql) |
 | 9 | Notes without text | 22 notes that quests hand out have no row in `books` | They open blank | Add the texts; the reports give those the wiki has |
 | 10 | Item ids above 65535 | 59 items used by scripts | The Trilogy client never sees them; nearly all are later-era content | Remove, or copy to a free lower id |
 | 11 | `plugin::return_items` | Every Perl script that uses it (`content/plugins/check_handin.pl`) | Prints a debug line "Time is ..." to the player, never returns coin, and keeps extra items handed in with a successful turn-in | Remove the debug line at least |
