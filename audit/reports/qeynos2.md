@@ -1883,13 +1883,13 @@ Later era: the Silent Fist newbie armor and the Clansman Hand Wraps for human mo
 | Merona's Brother | [qrg](qrg.md) | PARTIAL |
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Peacekeeper Staff Quest | [erudnext](erudnext.md) | COMPLETE |
-| Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
+| Rogue Epic Quest | [qcat](qcat.md) | COMPLETE |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | Taxes | [qeynos](qeynos.md) | COMPLETE |
 | The Blessed Ring | [qeynos](qeynos.md) | WIKI_ONLY_UNVERIFIED |
 | The Bridge | [erudnext](erudnext.md) | COMPLETE |
-| The Clothspinner Sisters (evil) | [qcat](qcat.md) | BROKEN |
+| The Clothspinner Sisters (evil) | [qcat](qcat.md) | COMPLETE |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
 | The Tattered Pouch | [qeynos](qeynos.md) | COMPLETE |
 | Tribunal Initiate | [halas](halas.md) | COMPLETE |

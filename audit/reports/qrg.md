@@ -651,9 +651,9 @@ The Surefall Glade to Qeynos route of the wiki quest Going Postal. The delivery 
 | Blank Scrolls | [qeynos](qeynos.md) | COMPLETE |
 | Bonethunder Staff Quest | [qeynos](qeynos.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
+| Gharin's Note (evil) | [qcat](qcat.md) | COMPLETE |
 | Gharin's Note (good) | [qeynos](qeynos.md) | COMPLETE |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Ranger Epic Quest | [burningwood](burningwood.md) | COMPLETE |
-| The Bayle List | [qcat](qcat.md) | PARTIAL |
+| The Bayle List | [qcat](qcat.md) | COMPLETE |
 | The Regurgitonic | [akanon](akanon.md) | COMPLETE |

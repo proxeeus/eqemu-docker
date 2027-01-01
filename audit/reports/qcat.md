@@ -8,26 +8,26 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 25 | 7 | 7 | 2 | 1 | 0 | 8 |
+| 25 | 17 | 0 | 0 | 0 | 0 | 8 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Blackburrow Stout Delivery | PARTIAL | HIGH | Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The delivery itself is missing: Kane never gives the stout and Barn doesn't take it. |
-| Drosco the Zombie (evil) | PARTIAL | HIGH | Works from Kurne's story to the reward, but one of the five faction changes goes the wrong way. |
-| Gharin's Note (evil) | BROKEN | HIGH | Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the forged note and the ending at Te'Anara can't be reached. |
+| Blackburrow Stout Delivery | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The delivery itself is missing: Kane never gives the stout and Barn doesn't take it. |
+| Drosco the Zombie (evil) | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Works from Kurne's story to the reward, but one of the five faction changes goes the wrong way. |
+| Gharin's Note (evil) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the forged note and the ending at Te'Anara can't be reached. |
 | Guild Summons - Shrine of Bertoxxulous Enchanter | COMPLETE | HIGH | New Enchanters start here with the note, and Reania Jukle takes it for the tunic, factions and experience. |
 | Guild Summons - Shrine of Bertoxxulous Magician | COMPLETE | HIGH | New Magicians start here with the note, and Perkon Malok takes it for the tunic, factions and experience. |
 | Guild Summons - Shrine of Bertoxxulous Necromancer | COMPLETE | HIGH | Works: the starting note gives the robe, all five faction changes and experience. |
 | Guild Summons - Shrine of Bertoxxulous Shadowknight | COMPLETE | HIGH | New Shadowknights start here with the note, and Sragg Bloodheart takes it for the tunic, factions and experience. |
 | Guild Summons - Shrine of Bertoxxulous Warrior | COMPLETE | HIGH | New Warriors start here with the note, and Rocthar Bekesna takes it for the tunic, factions and experience. |
 | Guild Summons - Shrine of Bertoxxulous Wizard | COMPLETE | HIGH | New Wizards start here with the note, and Trenon Callust takes it for the tunic, factions and experience. |
-| Guild Summons - Temple of Bertoxxulous Cleric | PARTIAL | HIGH | New Clerics can hand in the note for the tunic, but the Knights of Thunder loss is missing. |
-| Paladin Hunting | MISSING | HIGH | Garuc tells the whole story, but he takes neither the medals nor the beads, so there is no reward. Most of the paladins carry nothing either. |
-| Paw of Opolla Quest | PARTIAL | HIGH | The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring comes only from Gynok Moltor, and Caninel of the optional intro doesn't exist. |
-| Rogue Epic Quest | PARTIAL | HIGH | Ragebringer can be earned from start to finish, but Yendar disappears until the zone restarts after he calls Renux, two other Renux spawns let a rogue skip half the epic, and the rapier errand can't be done. |
-| The Bayle List | PARTIAL | MED | All three lists can be found and traded for the Rage War Maul, but Rathmana hands out the rogue epic's note instead of the decoded list, and Commander Kane's stout errand is missing. |
-| The Clothspinner Sisters (evil) | BROKEN | HIGH | Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so there is no reward. |
-| Trumpy's Head | PARTIAL | MED | Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers, and keeps wrong items; Opal Dark Briar also goes the wrong way. |
+| Guild Summons - Temple of Bertoxxulous Cleric | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) New Clerics can hand in the note for the tunic, but the Knights of Thunder loss is missing. |
+| Paladin Hunting | COMPLETE | HIGH | (Repaired; at the audit MISSING:) Garuc tells the whole story, but he takes neither the medals nor the beads, so there is no reward. Most of the paladins carry nothing either. |
+| Paw of Opolla Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring comes only from Gynok Moltor, and Caninel of the optional intro doesn't exist. |
+| Rogue Epic Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Ragebringer can be earned from start to finish, but Yendar disappears until the zone restarts after he calls Renux, two other Renux spawns let a rogue skip half the epic, and the rapier errand can't be done. |
+| The Bayle List | COMPLETE | MED | (Repaired; at the audit PARTIAL:) All three lists can be found and traded for the Rage War Maul, but Rathmana hands out the rogue epic's note instead of the decoded list, and Commander Kane's stout errand is missing. |
+| The Clothspinner Sisters (evil) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so there is no reward. |
+| Trumpy's Head | COMPLETE | MED | (Repaired; at the audit PARTIAL:) Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers, and keeps wrong items; Opal Dark Briar also goes the wrong way. |
 | Bruax Grengar (qcat) | REPO_ONLY_EXTRA | HIGH | Later era: Scourge Sorcerer newbie armor and the Staff of the Bloodsabers. The armor can be made, but the staff needs five items in one hand-in. Remove it. |
 | Illie Roln (qcat) | REPO_ONLY_EXTRA | HIGH | Later era: Scourge Warrior newbie armor and broadsword. Both hand-ins and five of seven pieces work; the helm can't be made and the boots recipe is wrong. Remove it. |
 | Ranthor Bekesna (qcat) | REPO_ONLY_EXTRA | HIGH | A dead duplicate of Rocthar Bekesna's Scourge Warrior quests; no such NPC exists. |
@@ -42,9 +42,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Blackburrow Stout Delivery
 
-**Blackburrow Stout Delivery** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:highpass
+**Blackburrow Stout Delivery** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:highpass
 
-Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The delivery itself is missing: Kane never gives the stout and Barn doesn't take it.
+(Repaired; at the audit PARTIAL:) Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The delivery itself is missing: Kane never gives the stout and Barn doesn't take it.
 
 `wiki:Blackburrow_Stout_Delivery`
 
@@ -59,8 +59,8 @@ Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The deli
 
 **Missing / broken**
 
-- `[Script]` The delivery without a faction loss is missing at both ends. Kane doesn't react to 'The disease is spreading' or hand out stout 13130, and Barn has no hand-in for it, so a player must kill Mutt. (degrades; [qcat/Commander_Kane.pl:1](<../../content/quests/qcat/Commander_Kane.pl#L1>), [highpass/Barn_Bloodstone.lua:1](<../../content/quests/highpass/Barn_Bloodstone.lua#L1>), `items:13130`, `wiki:Blackburrow_Stout_Delivery`) `qcat-136cce`
-- `[Faction]` Killing Mutt lowers only Carson McCabe of the five factions on the wiki. The Freeport Militia, Corrupt Qeynos Guards, Coalition of Tradefolk and Coalition of TradeFolk III don't change. (degrades; `npc_types:5026`, `npc_faction:2649`, `npc_faction_entries:2649/329`, `wiki:Blackburrow_Stout_Delivery`) `qcat-b126f4`
+- `[Script]` ~~The delivery without a faction loss is missing at both ends. Kane doesn't react to 'The disease is spreading' or hand out stout 13130, and Barn has no hand-in for it, so a player must kill Mutt.~~ **fixed** (degrades; [qcat/Commander_Kane.pl:1](<../../content/quests/qcat/Commander_Kane.pl#L1>), [highpass/Barn_Bloodstone.lua:1](<../../content/quests/highpass/Barn_Bloodstone.lua#L1>), `items:13130`, `wiki:Blackburrow_Stout_Delivery`) `qcat-136cce`
+- `[Faction]` ~~Killing Mutt lowers only Carson McCabe of the five factions on the wiki. The Freeport Militia, Corrupt Qeynos Guards, Coalition of Tradefolk and Coalition of TradeFolk III don't change.~~ **fixed** (degrades; `npc_types:5026`, `npc_faction:2649`, `npc_faction_entries:2649/329`, `wiki:Blackburrow_Stout_Delivery`) `qcat-b126f4`
 - `[Wiki Discrepancy]` Killing Mutt also lowers Circle of Unseen Hands and slightly raises Highpass Guards and Merchants of Highpass, which the wiki doesn't list. (cosmetic; `npc_faction_entries:2649/223`, `npc_faction_entries:2649/332`, `npc_faction_entries:2649/331`) `qcat-35fe21`
 
 **Steps to full completion**
@@ -101,9 +101,9 @@ Bayle List I can be had by killing Mutt Rootlit, the wiki's second way. The deli
 
 ### Drosco the Zombie (evil)
 
-**Drosco the Zombie (evil)** | **PARTIAL** | **HIGH** | Classic
+**Drosco the Zombie (evil)** | **COMPLETE** | **HIGH** | Classic
 
-Works from Kurne's story to the reward, but one of the five faction changes goes the wrong way.
+(Repaired; at the audit PARTIAL:) Works from Kurne's story to the reward, but one of the five faction changes goes the wrong way.
 
 `wiki:Drosco_the_Zombie_(evil)`
 
@@ -118,7 +118,7 @@ Works from Kurne's story to the reward, but one of the five faction changes goes
 **Missing / broken**
 
 - `[NPC/Spawn]` Drosco is called 'a zombie', so only his words in a fight give him away. Killing him changes no faction; the wiki lists five changes. (cosmetic; `npc_types:45130`, `npc_faction:19983`, `wiki:Drosco`) `qcat-8a2e8a`
-- `[Faction]` Opal Dark Briar goes down by 1. On the wiki it gets better. (degrades; [qcat/Kurne_Rextula.pl:33](<../../content/quests/qcat/Kurne_Rextula.pl#L33>), `wiki:Drosco_the_Zombie_(evil)`) `qcat-d2b5b2`
+- `[Faction]` ~~Opal Dark Briar goes down by 1. On the wiki it gets better.~~ **fixed** (degrades; [qcat/Kurne_Rextula.pl:33](<../../content/quests/qcat/Kurne_Rextula.pl#L33>), `wiki:Drosco_the_Zombie_(evil)`) `qcat-d2b5b2`
 
 **Steps to full completion**
 
@@ -131,9 +131,9 @@ Works from Kurne's story to the reward, but one of the five faction changes goes
 
 ### Gharin's Note (evil)
 
-**Gharin's Note (evil)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qeynos2, CROSS_ZONE:qrg
+**Gharin's Note (evil)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:qeynos2, CROSS_ZONE:qrg
 
-Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the forged note and the ending at Te'Anara can't be reached.
+(Repaired; at the audit BROKEN:) Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the forged note and the ending at Te'Anara can't be reached.
 
 `wiki:Gharin's_Note_(evil)`
 
@@ -147,8 +147,8 @@ Nomaria asks for the letter and Gharin gives it, but she has no hand-in, so the 
 
 **Missing / broken**
 
-- `[Script]` Nomaria has no EVENT_ITEM. She keeps the letter (18807 can be traded) and gives neither the forged note, the 8 silver nor the faction changes. (blocks; [qcat/Nomaria_Doseniar.pl:1](<../../content/quests/qcat/Nomaria_Doseniar.pl#L1>), `items:18807`, `wiki:Gharin's_Note_(evil)`) `qcat-f3c081`
-- `[Script]` Te'Anara has no hand-in for the forged note 18806, the last step of the quest. (blocks; [qrg/Te-Anara.lua:51](<../../content/quests/qrg/Te-Anara.lua#L51>), `items:18806`, `wiki:Gharin's_Note_(evil)`) `qcat-d261c7`
+- `[Script]` ~~Nomaria has no EVENT_ITEM. She keeps the letter (18807 can be traded) and gives neither the forged note, the 8 silver nor the faction changes.~~ **fixed** (blocks; [qcat/Nomaria_Doseniar.pl:1](<../../content/quests/qcat/Nomaria_Doseniar.pl#L1>), `items:18807`, `wiki:Gharin's_Note_(evil)`) `qcat-f3c081`
+- `[Script]` ~~Te'Anara has no hand-in for the forged note 18806, the last step of the quest.~~ **fixed** (blocks; [qrg/Te-Anara.lua:51](<../../content/quests/qrg/Te-Anara.lua#L51>), `items:18806`, `wiki:Gharin's_Note_(evil)`) `qcat-d261c7`
 
 **Steps to full completion**
 
@@ -300,9 +300,9 @@ New Wizards start here with the note, and Trenon Callust takes it for the tunic,
 
 ### Guild Summons - Temple of Bertoxxulous Cleric
 
-**Guild Summons - Temple of Bertoxxulous Cleric** | **PARTIAL** | **HIGH** | Classic
+**Guild Summons - Temple of Bertoxxulous Cleric** | **COMPLETE** | **HIGH** | Classic
 
-New Clerics can hand in the note for the tunic, but the Knights of Thunder loss is missing.
+(Repaired; at the audit PARTIAL:) New Clerics can hand in the note for the tunic, but the Knights of Thunder loss is missing.
 
 `wiki:Guild_Summons_-_Temple_of_Bertoxxulous_Cleric`
 
@@ -315,7 +315,7 @@ New Clerics can hand in the note for the tunic, but the Knights of Thunder loss 
 
 **Missing / broken**
 
-- `[Faction]` The Knights of Thunder loss (280) that the wiki lists for this hand-in is missing. The other five changes are there. (degrades; [qcat/Xeture_Demiagar.pl:34](<../../content/quests/qcat/Xeture_Demiagar.pl#L34>), `faction_list:280`, `wiki:Guild_Summons_-_Temple_of_Bertoxxulous_Cleric`) `qcat-6d7fde`
+- `[Faction]` ~~The Knights of Thunder loss (280) that the wiki lists for this hand-in is missing. The other five changes are there.~~ **fixed** (degrades; [qcat/Xeture_Demiagar.pl:34](<../../content/quests/qcat/Xeture_Demiagar.pl#L34>), `faction_list:280`, `wiki:Guild_Summons_-_Temple_of_Bertoxxulous_Cleric`) `qcat-6d7fde`
 
 **Steps to full completion**
 
@@ -328,9 +328,9 @@ New Clerics can hand in the note for the tunic, but the Knights of Thunder loss 
 
 ### Paladin Hunting
 
-**Paladin Hunting** | **MISSING** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
+**Paladin Hunting** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:qey2hh1
 
-Garuc tells the whole story, but he takes neither the medals nor the beads, so there is no reward. Most of the paladins carry nothing either.
+(Repaired; at the audit MISSING:) Garuc tells the whole story, but he takes neither the medals nor the beads, so there is no reward. Most of the paladins carry nothing either.
 
 `wiki:Paladin_Hunting`
 
@@ -345,8 +345,8 @@ Garuc tells the whole story, but he takes neither the medals nor the beads, so t
 
 **Missing / broken**
 
-- `[Script]` No hand-in for Order of Thunder 13287 or Prayer Beads 13296, so no reward, faction or experience. Trintle's beads 13908 don't anger Garuc either. (blocks; [qcat/Garuc_Anehm.pl:49](<../../content/quests/qcat/Garuc_Anehm.pl#L49>), `items:13287`, `items:13296`, `wiki:Paladin_Hunting`) `qcat-3dd948`
-- `[Items/Obtainability]` Eight of the ten paladins have no loot table. On the wiki seven drop the medal, and Kobot and Parcil the Prayer Beads, which no paladin has here. Kobot drops Drosco's medal 13288 instead, which Garuc must not take. (degrades; `npc_types:12155`, `npc_types:12171`, `lootdrop_entries:21841/13288`, `wiki:Parcil_Vinder`, `wiki:Kobot_Dellin`) `qcat-de83f5`
+- `[Script]` ~~No hand-in for Order of Thunder 13287 or Prayer Beads 13296, so no reward, faction or experience. Trintle's beads 13908 don't anger Garuc either.~~ **fixed** (blocks; [qcat/Garuc_Anehm.pl:49](<../../content/quests/qcat/Garuc_Anehm.pl#L49>), `items:13287`, `items:13296`, `wiki:Paladin_Hunting`) `qcat-3dd948`
+- `[Items/Obtainability]` ~~Eight of the ten paladins have no loot table. On the wiki seven drop the medal, and Kobot and Parcil the Prayer Beads, which no paladin has here. Kobot drops Drosco's medal 13288 instead, which Garuc must not take.~~ **fixed** (degrades; `npc_types:12155`, `npc_types:12171`, `lootdrop_entries:21841/13288`, `wiki:Parcil_Vinder`, `wiki:Kobot_Dellin`) `qcat-de83f5`
 
 **Steps to full completion**
 
@@ -391,9 +391,9 @@ Garuc tells the whole story, but he takes neither the medals nor the beads, so t
 
 ### Paw of Opolla Quest
 
-**Paw of Opolla Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:befallen, CROSS_ZONE:blackburrow, CROSS_ZONE:guktop, CROSS_ZONE:kerraridge, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos, CROSS_ZONE:qeytoqrg
+**Paw of Opolla Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:befallen, CROSS_ZONE:blackburrow, CROSS_ZONE:guktop, CROSS_ZONE:kerraridge, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos, CROSS_ZONE:qeytoqrg
 
-The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring comes only from Gynok Moltor, and Caninel of the optional intro doesn't exist.
+(Repaired; at the audit PARTIAL:) The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring comes only from Gynok Moltor, and Caninel of the optional intro doesn't exist.
 
 `wiki:Paw_of_Opolla_Quest`
 
@@ -409,8 +409,8 @@ The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring
 
 **Missing / broken**
 
-- `[Script]` Melixis (74076) has no script, so the three fungi can't be traded for the Copper, Silver and Gold Ring. The Copper Ring is left with one source, Gynok at 20%. (degrades; `npc_types:74076`, `lootdrop_entries:88738/13733`, `items:14042`, `wiki:Shiny_Rings`) `qcat-9013f7`
-- `[NPC/Spawn]` Caninel isn't in npc_types. His script in qey2hh1 can't run, so Micc's clue leads nowhere and a player never learns that the Moltor under Qeynos has the paw. (degrades; [qey2hh1/Caninel.lua:11](<../../content/quests/qey2hh1/Caninel.lua#L11>), [qeynos/Micc_Koter.lua:17](<../../content/quests/qeynos/Micc_Koter.lua#L17>), `wiki:Caninel`) `qcat-7a50c1`
+- `[Script]` ~~Melixis (74076) has no script, so the three fungi can't be traded for the Copper, Silver and Gold Ring. The Copper Ring is left with one source, Gynok at 20%.~~ **fixed** (degrades; `npc_types:74076`, `lootdrop_entries:88738/13733`, `items:14042`, `wiki:Shiny_Rings`) `qcat-9013f7`
+- `[NPC/Spawn]` ~~Caninel isn't in npc_types. His script in qey2hh1 can't run, so Micc's clue leads nowhere and a player never learns that the Moltor under Qeynos has the paw.~~ **fixed** (degrades; [qey2hh1/Caninel.lua:11](<../../content/quests/qey2hh1/Caninel.lua#L11>), [qeynos/Micc_Koter.lua:17](<../../content/quests/qeynos/Micc_Koter.lua#L17>), `wiki:Caninel`) `qcat-7a50c1`
 - `[Wiki Discrepancy]` High Priestess Mitty, another source of the rings on the wiki, doesn't exist; Khonza Mitty of Kerra does, without loot. (cosmetic; `npc_types:74116`, `wiki:Paw_of_Opolla_Quest`) `qcat-526870`
 - `[Wiki Discrepancy]` Vin also takes 18103, which is Rephas' recipe text for the pie and not a pie. Four Giant Rat Ears then replace the baking. (cosmetic; [qcat/Vin_Moltor.pl:14](<../../content/quests/qcat/Vin_Moltor.pl#L14>), `items:18103`, [qeytoqrg/Rephas.lua:34](<../../content/quests/qeytoqrg/Rephas.lua#L34>)) `qcat-abfc2d`
 - `[Wiki Discrepancy]` The quest's Gold Ring 13732 also drops from about 150 other NPCs; the wiki has it only from Gynok and Kerra Isle. (cosmetic; `items:13732`, `wiki:Gold_Ring_(Ring_of_Opolla)`) `qcat-cbb9aa`
@@ -466,9 +466,9 @@ The Paw can be made, but Melixis doesn't trade for the rings, so the Copper Ring
 
 ### Rogue Epic Quest
 
-**Rogue Epic Quest** | **PARTIAL** | **HIGH** | Kunark, EPIC, CROSS_ZONE:kaladimb, CROSS_ZONE:neriakc, CROSS_ZONE:highpass, CROSS_ZONE:lakerathe, CROSS_ZONE:steamfont, CROSS_ZONE:hateplane, CROSS_ZONE:kithicor, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2
+**Rogue Epic Quest** | **COMPLETE** | **HIGH** | Kunark, EPIC, CROSS_ZONE:kaladimb, CROSS_ZONE:neriakc, CROSS_ZONE:highpass, CROSS_ZONE:lakerathe, CROSS_ZONE:steamfont, CROSS_ZONE:hateplane, CROSS_ZONE:kithicor, CROSS_ZONE:qey2hh1, CROSS_ZONE:qeynos2
 
-Ragebringer can be earned from start to finish, but Yendar disappears until the zone restarts after he calls Renux, two other Renux spawns let a rogue skip half the epic, and the rapier errand can't be done.
+(Repaired; at the audit PARTIAL:) Ragebringer can be earned from start to finish, but Yendar disappears until the zone restarts after he calls Renux, two other Renux spawns let a rogue skip half the epic, and the rapier errand can't be done.
 
 `wiki:Rogue_Epic_Quest`
 
@@ -488,10 +488,10 @@ Ragebringer can be earned from start to finish, but Yendar disappears until the 
 - `[Script]` ~~Yendar returns nothing when a right item comes with extra ones. Giving the Scribbled Parchment and the Book of Souls together loses the book.~~ **fixed** (degrades; [steamfont/Yendar_Starpyre.pl:24](<../../content/quests/steamfont/Yendar_Starpyre.pl#L24>), `items:28016`) `qcat-d026e7`
 - `[Script]` Eldreth asks about forgotten milk after a correct hand-in. 'Who is Joren?' gets Stanos's answer about himself, because 'who' is tested first. Each 'see Stanos' to Anson spawns one more Stanos. (cosmetic; [lakerathe/Eldreth.pl:23](<../../content/quests/lakerathe/Eldreth.pl#L23>), [highpass/Stanos_Herkanor.lua:14](<../../content/quests/highpass/Stanos_Herkanor.lua#L14>), [highpass/Anson_McBale.lua:11](<../../content/quests/highpass/Anson_McBale.lua#L11>)) `qcat-db8325`
 - `[NPC/Spawn]` ~~Yendar leaves with quest::depop() when he calls Renux. He is placed by spawn2 7017, so he stays away until Steamfont shuts down and the next rogue can't go on.~~ **fixed** (degrades; [steamfont/Yendar_Starpyre.pl:42](<../../content/quests/steamfont/Yendar_Starpyre.pl#L42>), `spawn2:7017`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `qcat-6895c2`
-- `[Items/Obtainability]` The guildmaster Renux in North Qeynos and the Renux in West Karana share the epic's loot table, so both always drop the Translated Parchment and the dagger. Killing one skips the parchments, Eldreth, Yendar and the Book of Souls. On the wiki only the Steamfont spawn has this loot. (degrades; `npc_types:2033`, `spawn2:7769`, `loottable_entries:888/3552`, `loottable_entries:888/89440`, `wiki:Renux_Herkanor`) `qcat-0ed9fe`
-- `[Items/Obtainability]` Vilnius's optional third errand can't be done. The Burning Rapier needs two gems: Lendel's Grand Lager 12331 for the first and Noresa's Sparkling Sapphire 12353 for the second have no source. (degrades; [qey2hh1/Vilnius_the_Small.lua:39](<../../content/quests/qey2hh1/Vilnius_the_Small.lua#L39>), [sro/Ortallius.lua:23](<../../content/quests/sro/Ortallius.lua#L23>), `items:12331`, `items:12353`, `wiki:Rogue_Redemption`) `qcat-fb3e7b`
-- `[Faction]` Eldreth raises Opal Dark Briar by 10. On the wiki it gets worse. (degrades; [lakerathe/Eldreth.pl:31](<../../content/quests/lakerathe/Eldreth.pl#L31>), `wiki:Rogue_Epic_Quest`) `qcat-0ee2d6`
-- `[Faction]` The Renux that Yendar calls (12032) changes no faction when killed. The unused Steamfont Renux 56172 has the five changes of the wiki. (cosmetic; `npc_faction:16954`, `npc_faction:3980`, [steamfont/Yendar_Starpyre.pl:41](<../../content/quests/steamfont/Yendar_Starpyre.pl#L41>)) `qcat-052ad6`
+- `[Items/Obtainability]` ~~The guildmaster Renux in North Qeynos and the Renux in West Karana share the epic's loot table, so both always drop the Translated Parchment and the dagger. Killing one skips the parchments, Eldreth, Yendar and the Book of Souls. On the wiki only the Steamfont spawn has this loot.~~ **fixed** (degrades; `npc_types:2033`, `spawn2:7769`, `loottable_entries:888/3552`, `loottable_entries:888/89440`, `wiki:Renux_Herkanor`) `qcat-0ed9fe`
+- `[Items/Obtainability]` ~~Vilnius's optional third errand can't be done. The Burning Rapier needs two gems: Lendel's Grand Lager 12331 for the first and Noresa's Sparkling Sapphire 12353 for the second have no source.~~ **fixed** (degrades; [qey2hh1/Vilnius_the_Small.lua:39](<../../content/quests/qey2hh1/Vilnius_the_Small.lua#L39>), [sro/Ortallius.lua:23](<../../content/quests/sro/Ortallius.lua#L23>), `items:12331`, `items:12353`, `wiki:Rogue_Redemption`) `qcat-fb3e7b`
+- `[Faction]` ~~Eldreth raises Opal Dark Briar by 10. On the wiki it gets worse.~~ **fixed** (degrades; [lakerathe/Eldreth.pl:31](<../../content/quests/lakerathe/Eldreth.pl#L31>), `wiki:Rogue_Epic_Quest`) `qcat-0ee2d6`
+- `[Faction]` ~~The Renux that Yendar calls (12032) changes no faction when killed. The unused Steamfont Renux 56172 has the five changes of the wiki.~~ **fixed** (cosmetic; `npc_faction:16954`, `npc_faction:3980`, [steamfont/Yendar_Starpyre.pl:41](<../../content/quests/steamfont/Yendar_Starpyre.pl#L41>)) `qcat-052ad6`
 - `[Wiki Discrepancy]` Malka has no level 50 check and Ragebringer no required level (wiki: 46). (cosmetic; [qcat/Malka_Rale.pl:10](<../../content/quests/qcat/Malka_Rale.pl#L10>), `items:11057`, `wiki:Ragebringer`) `qcat-62001b`
 
 **Steps to full completion**
@@ -532,9 +532,9 @@ Ragebringer can be earned from start to finish, but Yendar disappears until the 
 
 ### The Bayle List
 
-**The Bayle List** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:highpass, CROSS_ZONE:qrg, CROSS_ZONE:akanon, CROSS_ZONE:freportw, CROSS_ZONE:sro, CROSS_ZONE:freporte
+**The Bayle List** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:highpass, CROSS_ZONE:qrg, CROSS_ZONE:akanon, CROSS_ZONE:freportw, CROSS_ZONE:sro, CROSS_ZONE:freporte
 
-All three lists can be found and traded for the Rage War Maul, but Rathmana hands out the rogue epic's note instead of the decoded list, and Commander Kane's stout errand is missing.
+(Repaired; at the audit PARTIAL:) All three lists can be found and traded for the Rage War Maul, but Rathmana hands out the rogue epic's note instead of the decoded list, and Commander Kane's stout errand is missing.
 
 `wiki:The_Bayle_List`
 
@@ -550,9 +550,9 @@ All three lists can be found and traded for the Rage War Maul, but Rathmana hand
 
 **Missing / broken**
 
-- `[Script]` Rathmana gives Translated Parchment 18961, the V'ghera note of the rogue epic, and Pietro takes it. The real Bayle List 18825 with the decoded text is never given. So the player reads the wrong text, a rogue can give this note to Stanos and skip most of the epic, and Renux's note buys the maul. (degrades; [sro/Rathmana_Allin.lua:34](<../../content/quests/sro/Rathmana_Allin.lua#L34>), [freporte/Pietro_Zarn.lua:18](<../../content/quests/freporte/Pietro_Zarn.lua#L18>), `items:18825`, `items:18961`, [highpass/Stanos_Herkanor.lua:62](<../../content/quests/highpass/Stanos_Herkanor.lua#L62>)) `qcat-172b39`
-- `[Script]` The way to List I without killing anyone is missing: Kane doesn't answer 'The disease is spreading', nothing gives the no-drop Blackburrow Stout 13130, and Barn has no hand-in. Only killing Mutt is left. (degrades; [qcat/Commander_Kane.pl:1](<../../content/quests/qcat/Commander_Kane.pl#L1>), [highpass/Barn_Bloodstone.lua:1](<../../content/quests/highpass/Barn_Bloodstone.lua#L1>), `items:13130`, `wiki:Blackburrow_Stout_Delivery`) `qcat-3f3b71`
-- `[Faction]` The wiki asks for Warmly faction. Pietro gives the maul without a check. (degrades; [freporte/Pietro_Zarn.lua:18](<../../content/quests/freporte/Pietro_Zarn.lua#L18>), `wiki:The_Bayle_List`) `qcat-4ad437`
+- `[Script]` ~~Rathmana gives Translated Parchment 18961, the V'ghera note of the rogue epic, and Pietro takes it. The real Bayle List 18825 with the decoded text is never given. So the player reads the wrong text, a rogue can give this note to Stanos and skip most of the epic, and Renux's note buys the maul.~~ **fixed** (degrades; [sro/Rathmana_Allin.lua:34](<../../content/quests/sro/Rathmana_Allin.lua#L34>), [freporte/Pietro_Zarn.lua:18](<../../content/quests/freporte/Pietro_Zarn.lua#L18>), `items:18825`, `items:18961`, [highpass/Stanos_Herkanor.lua:62](<../../content/quests/highpass/Stanos_Herkanor.lua#L62>)) `qcat-172b39`
+- `[Script]` ~~The way to List I without killing anyone is missing: Kane doesn't answer 'The disease is spreading', nothing gives the no-drop Blackburrow Stout 13130, and Barn has no hand-in. Only killing Mutt is left.~~ **fixed** (degrades; [qcat/Commander_Kane.pl:1](<../../content/quests/qcat/Commander_Kane.pl#L1>), [highpass/Barn_Bloodstone.lua:1](<../../content/quests/highpass/Barn_Bloodstone.lua#L1>), `items:13130`, `wiki:Blackburrow_Stout_Delivery`) `qcat-3f3b71`
+- `[Faction]` ~~The wiki asks for Warmly faction. Pietro gives the maul without a check.~~ **fixed** (degrades; [freporte/Pietro_Zarn.lua:18](<../../content/quests/freporte/Pietro_Zarn.lua#L18>), `wiki:The_Bayle_List`) `qcat-4ad437`
 - `[Wiki Discrepancy]` Raltur offers a [mission] after his hand-in, but the reply about Lady Shae isn't there. Dyllin doesn't hand over the list to players with high faction; the wiki's own page for him has him refuse. (cosmetic; [freporte/Raltur_Caliskon.lua:13](<../../content/quests/freporte/Raltur_Caliskon.lua#L13>), [highpass/Dyllin_Starsine.lua:1](<../../content/quests/highpass/Dyllin_Starsine.lua#L1>), `wiki:Dyllin_Starshine`) `qcat-fbe326`
 
 **Steps to full completion**
@@ -594,9 +594,9 @@ All three lists can be found and traded for the Rage War Maul, but Rathmana hand
 
 ### The Clothspinner Sisters (evil)
 
-**The Clothspinner Sisters (evil)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:qeynos2
+**The Clothspinner Sisters (evil)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:eastkarana, CROSS_ZONE:qeynos2
 
-Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so there is no reward.
+(Repaired; at the audit BROKEN:) Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so there is no reward.
 
 `wiki:The_Clothspinner_Sisters_(evil)`
 
@@ -609,7 +609,7 @@ Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so t
 
 **Missing / broken**
 
-- `[Script]` Rihtur has no EVENT_ITEM. The cloth is no-drop, so it comes back, without faction or experience. (blocks; [qcat/Rihtur_Fullome.pl:12](<../../content/quests/qcat/Rihtur_Fullome.pl#L12>), `items:13302`, `wiki:The_Clothspinner_Sisters_(evil)`) `qcat-34d241`
+- `[Script]` ~~Rihtur has no EVENT_ITEM. The cloth is no-drop, so it comes back, without faction or experience.~~ **fixed** (blocks; [qcat/Rihtur_Fullome.pl:12](<../../content/quests/qcat/Rihtur_Fullome.pl#L12>), `items:13302`, `wiki:The_Clothspinner_Sisters_(evil)`) `qcat-34d241`
 
 **Steps to full completion**
 
@@ -634,9 +634,9 @@ Rihtur orders the killing and Milea drops the cloth, but he has no hand-in, so t
 
 ### Trumpy's Head
 
-**Trumpy's Head** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:southkarana
+**Trumpy's Head** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:qeynos, CROSS_ZONE:southkarana
 
-Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers, and keeps wrong items; Opal Dark Briar also goes the wrong way.
+(Repaired; at the audit PARTIAL:) Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers, and keeps wrong items; Opal Dark Briar also goes the wrong way.
 
 `wiki:Trumpy's_Head`
 
@@ -652,9 +652,9 @@ Every step exists, but Lord Grimrot attacks everyone on sight, even Bloodsabers,
 
 **Missing / broken**
 
-- `[Script]` Grimrot keeps wrong items: no return_items in event_trade. (degrades; [southkarana/Lord_Grimrot.lua:27](<../../content/quests/southkarana/Lord_Grimrot.lua#L27>)) `qcat-ca39b2`
-- `[Faction]` Both Grimrots are on General KOS, so they attack every player on sight, and the skull can only be handed in before they notice or under a lull. On the wiki he belongs to the Bloodsabers and cons amiably to the player who brings the skull. (degrades; `npc_faction:17`, `npc_faction_entries:17/5015`, `wiki:Trumpy's_Head`, `wiki:Lord_Grimrot`) `qcat-5621f4`
-- `[Faction]` Kurne and Grimrot lower Opal Dark Briar by 10. On the wiki it gets better at both. (degrades; [qcat/Kurne_Rextula.pl:45](<../../content/quests/qcat/Kurne_Rextula.pl#L45>), [southkarana/Lord_Grimrot.lua:36](<../../content/quests/southkarana/Lord_Grimrot.lua#L36>), `wiki:Trumpy's_Head`) `qcat-3c5578`
+- `[Script]` ~~Grimrot keeps wrong items: no return_items in event_trade.~~ **fixed** (degrades; [southkarana/Lord_Grimrot.lua:27](<../../content/quests/southkarana/Lord_Grimrot.lua#L27>)) `qcat-ca39b2`
+- `[Faction]` ~~Both Grimrots are on General KOS, so they attack every player on sight, and the skull can only be handed in before they notice or under a lull. On the wiki he belongs to the Bloodsabers and cons amiably to the player who brings the skull.~~ **fixed** (degrades; `npc_faction:17`, `npc_faction_entries:17/5015`, `wiki:Trumpy's_Head`, `wiki:Lord_Grimrot`) `qcat-5621f4`
+- `[Faction]` ~~Kurne and Grimrot lower Opal Dark Briar by 10. On the wiki it gets better at both.~~ **fixed** (degrades; [qcat/Kurne_Rextula.pl:45](<../../content/quests/qcat/Kurne_Rextula.pl#L45>), [southkarana/Lord_Grimrot.lua:36](<../../content/quests/southkarana/Lord_Grimrot.lua#L36>), `wiki:Trumpy's_Head`) `qcat-3c5578`
 
 **Steps to full completion**
 
@@ -913,7 +913,7 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 
 ## Other defects in this zone
 
-- `[Faction]` Killing Drosco (a_zombie, npc 45130) changes no faction: npc_faction 19983 has no entries, and only he uses it. The wiki says Bloodsabers 221, Opal Darkbriar 296 and Corrupt Qeynos Guards 230 get worse, and Guards of Qeynos 262 and Priests of Life 341 get better. Add them to npc_faction_entries; the wiki gives no amounts. It touches the wiki quests Drosco the Zombie (good) and (evil). (degrades; `npc_types:45130`, `npc_faction:19983`, `wiki:Drosco`) `qcat-6c2ca9`
+- `[Faction]` Killing Drosco (a_zombie, npc 45130) changes no faction: npc_faction 19983 has no entries, and only he uses it. The wiki says Bloodsabers 221, Opal Darkbriar 296 and Corrupt Qeynos Guards 230 get worse, and Guards of Qeynos 262 and Priests of Life 341 get better. Add them to npc_faction_entries; the wiki gives no amounts. It touches the wiki quests Drosco the Zombie (good) and (evil). (degrades; `npc_types:45130`, `npc_faction:19983`, `wiki:Drosco`) `qcat-6c2ca9` **fixed**
 
 ## Quests from other zones that pass through
 

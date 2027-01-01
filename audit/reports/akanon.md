@@ -1909,5 +1909,5 @@ Later era: Collective Initiate newbie armor and the stolen tome pages. Both work
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
-| The Bayle List | [qcat](qcat.md) | PARTIAL |
+| The Bayle List | [qcat](qcat.md) | COMPLETE |
 | The Gnome Take | [kaladimb](kaladimb.md) | COMPLETE |

@@ -148,6 +148,6 @@ A Halloween event NPC from after this client. It never spawns and should be remo
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
+| Paw of Opolla Quest | [qcat](qcat.md) | COMPLETE |
 | The Burning Dead | [freporte](freporte.md) | WIKI_ONLY_UNVERIFIED |
 | Thex Mallet Quest | [neriakc](neriakc.md) | COMPLETE |

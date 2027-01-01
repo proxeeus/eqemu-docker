@@ -8,12 +8,12 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 9 | 3 | 3 | 1 | 0 | 0 | 2 |
+| 9 | 4 | 2 | 1 | 0 | 0 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
 | Crafted Armor Quests | COMPLETE | HIGH | All eight pieces can be earned with the items the wiki lists. |
-| Lord Grimlot's Love | PARTIAL | MED | The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot attacks everyone on sight and keeps wrong items. |
+| Lord Grimlot's Love | COMPLETE | MED | (Repaired; at the audit PARTIAL:) The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot attacks everyone on sight and keeps wrong items. |
 | Monks of The Whistling Fist | COMPLETE | HIGH | Both brothers, both hand-ins, the robe and the exchanges back to sash or headband work. |
 | Unkempt Druids (Quest) | BROKEN | MED | Linaya's heart can be handed in, but the offer to join the Unkempt Druids leads nowhere, because Jale Phlintoes doesn't exist. The hermit also misreads the obvious answer. |
 | Winds of Karana | PARTIAL | HIGH | The song can be earned by killing the hermit or by helping him, but he ignores every natural question about the song sheets, and Vhalen changes one wrong faction. |
@@ -47,9 +47,9 @@ All eight pieces can be earned with the items the wiki lists.
 
 ### Lord Grimlot's Love
 
-**Lord Grimlot's Love** | **PARTIAL** | **MED** | Classic, CROSS_ZONE:mistmoore
+**Lord Grimlot's Love** | **COMPLETE** | **MED** | Classic, CROSS_ZONE:mistmoore
 
-The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot attacks everyone on sight and keeps wrong items.
+(Repaired; at the audit PARTIAL:) The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot attacks everyone on sight and keeps wrong items.
 
 `wiki:Lord_Grimlot's_Love`
 
@@ -64,11 +64,11 @@ The lute from Mistmoore earns the Electrum-Bladed Wakizashi, but Lord Grimrot at
 
 **Missing / broken**
 
-- `[Script]` Grimrot keeps wrong items: event_trade has no return_items. (degrades; [southkarana/Lord_Grimrot.lua:27](<../../content/quests/southkarana/Lord_Grimrot.lua#L27>)) `southkarana-248325`
+- `[Script]` ~~Grimrot keeps wrong items: event_trade has no return_items.~~ **fixed** (degrades; [southkarana/Lord_Grimrot.lua:27](<../../content/quests/southkarana/Lord_Grimrot.lua#L27>)) `southkarana-248325`
 - `[Script]` He asks for Arlena's bones, which don't exist as an item. That he wants her lute is never said. (cosmetic; [southkarana/Lord_Grimrot.lua:7](<../../content/quests/southkarana/Lord_Grimrot.lua#L7>), [southkarana/Lord_Grimrot.lua:40](<../../content/quests/southkarana/Lord_Grimrot.lua#L40>)) `southkarana-35d4dc`
 - `[Script]` The lute gives 750,000 exp, ten times the skull hand-in. It isn't lore or no-drop, so anyone can hand it in repeatedly. (cosmetic; [southkarana/Lord_Grimrot.lua:43](<../../content/quests/southkarana/Lord_Grimrot.lua#L43>), `items:10176`) `southkarana-eea664`
-- `[Faction]` Both Grimrots are on General KOS and attack every player on sight. The talk and the hand-in only work before he notices the player or under a lull. The wiki puts him with the Bloodsabers. (degrades; `npc_faction:17`, `npc_faction_entries:17/5015`, `wiki:Lord_Grimrot`) `southkarana-5de733`
-- `[Faction]` The hand-in lowers Opal Dark Briar (296) by 10. She is his own side on the wiki, and the skull hand-in that comes before raises her there. (degrades; [southkarana/Lord_Grimrot.lua:46](<../../content/quests/southkarana/Lord_Grimrot.lua#L46>), `wiki:Lord_Grimrot`, `wiki:Trumpy's_Head`) `southkarana-51cac3`
+- `[Faction]` ~~Both Grimrots are on General KOS and attack every player on sight. The talk and the hand-in only work before he notices the player or under a lull. The wiki puts him with the Bloodsabers.~~ **fixed** (degrades; `npc_faction:17`, `npc_faction_entries:17/5015`, `wiki:Lord_Grimrot`) `southkarana-5de733`
+- `[Faction]` ~~The hand-in lowers Opal Dark Briar (296) by 10. She is his own side on the wiki, and the skull hand-in that comes before raises her there.~~ **fixed** (degrades; [southkarana/Lord_Grimrot.lua:46](<../../content/quests/southkarana/Lord_Grimrot.lua#L46>), `wiki:Lord_Grimrot`, `wiki:Trumpy's_Head`) `southkarana-51cac3`
 - `[Wiki Discrepancy]` The wiki calls this quest unsolved and its reward unknown, possibly the Wakizashi, and says that it was taken out very early. Here it can be done. (cosmetic; `wiki:Lord_Grimlot's_Love`) `southkarana-1fa7c3`
 
 **Steps to full completion**
@@ -345,5 +345,5 @@ The flute step of wiki:Winds_of_Karana works: Talym Shoontar's head gives Cordel
 | The Bread Shipment (W Karana Rislarn) | [qey2hh1](qey2hh1.md) | MISSING |
 | The Gnoll Slayer | [qeytoqrg](qeytoqrg.md) | COMPLETE |
 | The Mighty Snowfang Hero | [iceclad](iceclad.md) | PARTIAL |
-| Trumpy's Head | [qcat](qcat.md) | PARTIAL |
+| Trumpy's Head | [qcat](qcat.md) | COMPLETE |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

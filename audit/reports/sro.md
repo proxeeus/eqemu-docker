@@ -227,5 +227,5 @@ Later era: takes back Wayfarers Brotherhood stones for adventure points. None of
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | Terrorantula Quest | [misty](misty.md) | WIKI_ONLY_UNVERIFIED |
-| The Bayle List | [qcat](qcat.md) | PARTIAL |
+| The Bayle List | [qcat](qcat.md) | COMPLETE |
 | The Summoning of Fright | [paineel](paineel.md) | COMPLETE |

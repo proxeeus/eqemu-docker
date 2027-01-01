@@ -317,14 +317,14 @@ Later era: Rilca wants four gnoll papers because the way to Jaggedpine is being 
 | Cheslin's Illusion Cards | [qeynos](qeynos.md) | COMPLETE |
 | Cold Iron | [paineel](paineel.md) | COMPLETE |
 | Fleshy Orbs | [qeynos2](qeynos2.md) | COMPLETE |
-| Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
+| Gharin's Note (evil) | [qcat](qcat.md) | COMPLETE |
 | Gnasher's Head | [qrg](qrg.md) | BROKEN |
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
 | Gnoll Paws | [qrg](qrg.md) | PARTIAL |
 | Jagged Pine Crook Staff | [qrg](qrg.md) | PARTIAL |
 | Note for Konem | [qeynos2](qeynos2.md) | COMPLETE |
 | Note to Neclo Quest | [qeynos](qeynos.md) | COMPLETE |
-| Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
+| Paw of Opolla Quest | [qcat](qcat.md) | COMPLETE |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Putrid Skeletons | [qeynos2](qeynos2.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |

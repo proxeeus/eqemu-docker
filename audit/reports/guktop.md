@@ -48,7 +48,7 @@ Crown of Deceit quest from after this client: its required Reet Froglok Crown is
 | Earthen Boots Quest | [soltemple](soltemple.md) | PARTIAL |
 | Incandescent Mask quest | [soltemple](soltemple.md) | PARTIAL |
 | Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | COMPLETE |
-| Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
+| Paw of Opolla Quest | [qcat](qcat.md) | COMPLETE |
 | Rod of Insidious Glamour Quest | [soltemple](soltemple.md) | PARTIAL |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | ShadowBound Armor Quests | [soltemple](soltemple.md) | PARTIAL |

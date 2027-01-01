@@ -892,10 +892,10 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Lupine Claw Gauntlets Quest | [everfrost](everfrost.md) | COMPLETE |
 | Morin's Sword | [kithicor](kithicor.md) | COMPLETE |
 | Necromancer Words - X`Ta Tompi | [neriaka](neriaka.md) | COMPLETE |
-| Paladin Hunting | [qcat](qcat.md) | MISSING |
-| Paw of Opolla Quest | [qcat](qcat.md) | PARTIAL |
+| Paladin Hunting | [qcat](qcat.md) | COMPLETE |
+| Paw of Opolla Quest | [qcat](qcat.md) | COMPLETE |
 | Rabid Grizzlies | [qeynos2](qeynos2.md) | COMPLETE |
-| Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
+| Rogue Epic Quest | [qcat](qcat.md) | COMPLETE |
 | Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Temple Blankets Quest | [qeynos](qeynos.md) | COMPLETE |
