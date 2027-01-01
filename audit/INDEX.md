@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 716, PARTIAL 208, BROKEN 81, MISSING 23, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 718, PARTIAL 207, BROKEN 81, MISSING 22, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -30,7 +30,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [erudsxing](manifests/erudsxing.json) | Erud's Crossing | Classic | 0 | 0 | 1 | 0 | 10 | 13 | done | [report](reports/erudsxing.md): 1 audited, COMPLETE 1 |
 | [everfrost](manifests/everfrost.json) | Everfrost Peaks | Classic | 4 | 1 | 1 | 0 | 24 | 41 | done | [report](reports/everfrost.md): 6 audited, COMPLETE 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 1 |
 | [fearplane](manifests/fearplane.json) | The Plane of Fear | Classic | 1 | 0 | 1 | 1 | 3 | 27 | done | [report](reports/fearplane.md): 2 audited, PARTIAL 1, REPO_ONLY_EXTRA 1 |
-| [feerrott](manifests/feerrott.json) | The Feerrott | Classic | 0 | 1 | 5 | 0 | 19 | 39 | done | [report](reports/feerrott.md): 6 audited, PARTIAL 1, MISSING 1, REPO_ONLY_EXTRA 4 |
+| [feerrott](manifests/feerrott.json) | The Feerrott | Classic | 0 | 1 | 5 | 0 | 19 | 39 | done | [report](reports/feerrott.md): 6 audited, COMPLETE 2, REPO_ONLY_EXTRA 4 |
 | [felwithea](manifests/felwithea.json) | Northern Felwithe | Classic | 11 | 1 | 7 | 5 | 10 | 24 | done | [report](reports/felwithea.md): 19 audited, COMPLETE 12, BROKEN 1, REPO_ONLY_EXTRA 6 |
 | [felwitheb](manifests/felwitheb.json) | Southern Felwithe | Classic | 3 | 1 | 4 | 0 | 8 | 7 | done | [report](reports/felwitheb.md): 8 audited, COMPLETE 4, REPO_ONLY_EXTRA 4 |
 | [freporte](manifests/freporte.json) | East Freeport | Classic | 23 | 1 | 23 | 11 | 22 | 92 | done | [report](reports/freporte.md): 47 audited, COMPLETE 32, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 14 |
