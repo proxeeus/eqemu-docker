@@ -8,23 +8,23 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 5 | 1 | 1 | 1 | 0 | 0 | 2 |
+| 5 | 3 | 0 | 0 | 0 | 0 | 2 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| The Telescope | PARTIAL | HIGH | The lens can be found and gives the staff, but there is no faction check and wrong items are kept. |
+| The Telescope | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) The lens can be found and gives the staff, but there is no faction check and wrong items are kept. |
 | Biddliss Sperandu (steamfont) | REPO_ONLY_EXTRA | HIGH | Later era: a step of the Necromancer Epic 1.5 (Soulwhisper). It can't be started or finished here and can be removed. |
 | Ennixy Frennor (steamfont) | COMPLETE | HIGH | Both of her steps work: she calls Crusader Swiftmoon for wiki:Innoruuk_Symbol_Quests and gives the wormwood for wiki:Bertoxxulous_Symbol_Quests. |
 | Metallurgist Mirakzin (steamfont) | REPO_ONLY_EXTRA | HIGH | Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be finished here and can be removed. |
-| a female rat (steamfont) | BROKEN | HIGH | The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing. |
+| a female rat (steamfont) | COMPLETE | HIGH | (Repaired; at the audit BROKEN:) The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing. |
 
 ## Quests
 
 ### The Telescope
 
-**The Telescope** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:runnyeye
+**The Telescope** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:runnyeye
 
-The lens can be found and gives the staff, but there is no faction check and wrong items are kept.
+(Repaired; at the audit PARTIAL:) The lens can be found and gives the staff, but there is no faction check and wrong items are kept.
 
 `wiki:The_Telescope`
 
@@ -40,8 +40,8 @@ The lens can be found and gives the staff, but there is no faction check and wro
 
 **Missing / broken**
 
-- `[Script]` Wrong items, and extra items given with the lens, are kept: EVENT_ITEM has no return_items. (degrades; [steamfont/Brona_Frugrin.pl:16](<../../content/quests/steamfont/Brona_Frugrin.pl#L16>)) `steamfont-f80071`
-- `[Faction]` The wiki needs indifferent or better. Brona checks nothing, and since she has no primary faction, $faction would always be 5. (degrades; [steamfont/Brona_Frugrin.pl:17](<../../content/quests/steamfont/Brona_Frugrin.pl#L17>), `npc_faction:1395`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), `wiki:The_Telescope`) `steamfont-158e0f`
+- `[Script]` ~~Wrong items, and extra items given with the lens, are kept: EVENT_ITEM has no return_items.~~ **fixed** (degrades; [steamfont/Brona_Frugrin.pl:16](<../../content/quests/steamfont/Brona_Frugrin.pl#L16>)) `steamfont-f80071`
+- `[Faction]` ~~The wiki needs indifferent or better. Brona checks nothing, and since she has no primary faction, $faction would always be 5.~~ **fixed** (degrades; [steamfont/Brona_Frugrin.pl:17](<../../content/quests/steamfont/Brona_Frugrin.pl#L17>), `npc_faction:1395`, [server/zone/client.cpp:8173](<../../server/zone/client.cpp#L8173>), `wiki:The_Telescope`) `steamfont-158e0f`
 - `[Wiki Discrepancy]` Borxx isn't in the database. The wiki lists her for Runnyeye before its 2001 revamp. This server has the revamp's Evil Eye prisoner, who also drops the lens on the wiki. (cosmetic; `wiki:Borxx`, `wiki:Runnyeye`, `wiki:An_Evil_Eye_prisoner`, `npc_types:11023`) `steamfont-58ca6c`
 - `[Wiki Discrepancy]` Brona's text leaves out the rumor about Borxx on Antonica, so nothing tells the player where to look. (cosmetic; [steamfont/Brona_Frugrin.pl:12](<../../content/quests/steamfont/Brona_Frugrin.pl#L12>), `wiki:The_Telescope`) `steamfont-d99a37`
 
@@ -144,9 +144,9 @@ Later era: ore samples from the pirates' mines of Broken Skull Rock. It can't be
 
 ### a female rat (steamfont)
 
-**a female rat (steamfont)** | **BROKEN** | **HIGH** | Classic, CROSS_ZONE:akanon
+**a female rat (steamfont)** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:akanon
 
-The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing.
+(Repaired; at the audit BROKEN:) The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial and gives nothing.
 
 `repo:steamfont/a_female_rat`
 
@@ -161,9 +161,9 @@ The vial step of wiki:Bertoxxulous_Symbol_Quests fails: the rat takes the vial a
 
 **Missing / broken**
 
-- `[Script]` The hand-in test is '10262 == 1' instead of '10262 => 1' and never passes. The empty vial 10263 can't be obtained. (blocks; [steamfont/a_female_rat.pl:4](<../../content/quests/steamfont/a_female_rat.pl#L4>), [content/plugins/check_handin.pl:7](<../../content/plugins/check_handin.pl#L7>), `items:10263`) `steamfont-341c90`
-- `[Script]` The vial and any other item are kept: there is no return_items. (degrades; [steamfont/a_female_rat.pl:3](<../../content/quests/steamfont/a_female_rat.pl#L3>)) `steamfont-fd8228`
-- `[Script]` Once line 4 is corrected, quest::depop() switches the rat's spawn point off until the zone restarts. There are only two, so after two vials nobody can do the step. (degrades; [steamfont/a_female_rat.pl:13](<../../content/quests/steamfont/a_female_rat.pl#L13>), `spawn2:7236`, `spawn2:7269`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `steamfont-d8fcf3`
+- `[Script]` ~~The hand-in test is '10262 == 1' instead of '10262 => 1' and never passes. The empty vial 10263 can't be obtained.~~ **fixed** (blocks; [steamfont/a_female_rat.pl:4](<../../content/quests/steamfont/a_female_rat.pl#L4>), [content/plugins/check_handin.pl:7](<../../content/plugins/check_handin.pl#L7>), `items:10263`) `steamfont-341c90`
+- `[Script]` ~~The vial and any other item are kept: there is no return_items.~~ **fixed** (degrades; [steamfont/a_female_rat.pl:3](<../../content/quests/steamfont/a_female_rat.pl#L3>)) `steamfont-fd8228`
+- `[Script]` ~~Once line 4 is corrected, quest::depop() switches the rat's spawn point off until the zone restarts. There are only two, so after two vials nobody can do the step.~~ **fixed** (degrades; [steamfont/a_female_rat.pl:13](<../../content/quests/steamfont/a_female_rat.pl#L13>), `spawn2:7236`, `spawn2:7269`, [server/zone/spawn2.cpp:357](<../../server/zone/spawn2.cpp#L357>)) `steamfont-d8fcf3`
 - `[Script]` The diseased rat it spawns has no timer, so one more stays after each hand-in until it is killed. (cosmetic; [steamfont/a_female_rat.pl:12](<../../content/quests/steamfont/a_female_rat.pl#L12>), `npc_types:56148`) `steamfont-562af9`
 
 **Steps to full completion**

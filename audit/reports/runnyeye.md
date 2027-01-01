@@ -22,6 +22,6 @@ No quest starts in this zone.
 |---|---|---|
 | Armor of the Priest Quests | [soltemple](soltemple.md) | PARTIAL |
 | How the Goblins Stole Frostmas | [ecommons](ecommons.md) | WIKI_ONLY_UNVERIFIED |
-| The Telescope | [steamfont](steamfont.md) | PARTIAL |
+| The Telescope | [steamfont](steamfont.md) | COMPLETE |
 | The Treant Fists | [freportw](freportw.md) | PARTIAL |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |

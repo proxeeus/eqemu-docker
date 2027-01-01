@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 708, PARTIAL 213, BROKEN 84, MISSING 23, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 710, PARTIAL 212, BROKEN 83, MISSING 23, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -81,7 +81,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [soldungb](manifests/soldungb.json) | Nagafen's Lair | Classic | 0 | 0 | 0 | 0 | 4 | 18 | done | [report](reports/soldungb.md): 0 audited |
 | [southkarana](manifests/southkarana.json) | The Southern Plains of Karana | Classic | 5 | 0 | 4 | 2 | 32 | 33 | done | [report](reports/southkarana.md): 9 audited, COMPLETE 3, PARTIAL 3, BROKEN 1, REPO_ONLY_EXTRA 2 |
 | [sro](manifests/sro.json) | Southern Desert of Ro | Classic | 3 | 0 | 4 | 1 | 9 | 30 | done | [report](reports/sro.md): 7 audited, COMPLETE 3, REPO_ONLY_EXTRA 4 |
-| [steamfont](manifests/steamfont.json) | Steamfont Mountains | Classic | 1 | 0 | 4 | 0 | 20 | 47 | done | [report](reports/steamfont.md): 5 audited, COMPLETE 1, PARTIAL 1, BROKEN 1, REPO_ONLY_EXTRA 2 |
+| [steamfont](manifests/steamfont.json) | Steamfont Mountains | Classic | 1 | 0 | 4 | 0 | 20 | 47 | done | [report](reports/steamfont.md): 5 audited, COMPLETE 3, REPO_ONLY_EXTRA 2 |
 | [tox](manifests/tox.json) | Toxxulia Forest | Classic | 1 | 1 | 5 | 0 | 24 | 49 | done | [report](reports/tox.md): 7 audited, PARTIAL 1, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 4 |
 | [unrest](manifests/unrest.json) | The Estate of Unrest | Classic | 0 | 0 | 0 | 0 | 13 | 5 | done | [report](reports/unrest.md): 0 audited |
 | [burningwood](manifests/burningwood.json) | The Burning Wood | Kunark | 4 | 0 | 2 | 2 | 6 | 11 | done | [report](reports/burningwood.md): 6 audited, COMPLETE 2, BROKEN 2, REPO_ONLY_EXTRA 2 |
