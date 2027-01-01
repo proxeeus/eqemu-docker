@@ -1256,7 +1256,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Monks of The Whistling Fist | [southkarana](southkarana.md) | COMPLETE |
 | Note for Janam | [freporte](freporte.md) | COMPLETE |
 | Note for Rebby | [freporte](freporte.md) | COMPLETE |
-| Paladin Epic Quest | [fearplane](fearplane.md) | PARTIAL |
+| Paladin Epic Quest | [fearplane](fearplane.md) | COMPLETE |
 | Quellious Symbol Quests | [erudnext](erudnext.md) | COMPLETE |
 | Rain Caller Quest | [gfaydark](gfaydark.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
