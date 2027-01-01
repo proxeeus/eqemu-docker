@@ -1248,7 +1248,7 @@ Luggald quest for the Crypt of Nadox, a later-expansion zone the 2001 client has
 | Coin of Tash (Tashania) | [soltemple](soltemple.md) | PARTIAL |
 | Corrupt Guards (Cleric version) | [freportn](freportn.md) | COMPLETE |
 | Errand for Tonmerk | [qeynos2](qeynos2.md) | COMPLETE |
-| Errand for Wolten | [qeynos](qeynos.md) | PARTIAL |
+| Errand for Wolten | [qeynos](qeynos.md) | COMPLETE |
 | Fleshy Orbs | [qeynos2](qeynos2.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Hollow Skull Quest | [qey2hh1](qey2hh1.md) | BROKEN |

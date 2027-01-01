@@ -919,20 +919,20 @@ The zombie is Drosco of the wiki quest Drosco the Zombie (good). Handing him Wol
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Drosco the Zombie (good) | [qeynos](qeynos.md) | BROKEN |
+| Drosco the Zombie (good) | [qeynos](qeynos.md) | COMPLETE |
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Find Lucie Elron | [qeynos](qeynos.md) | COMPLETE |
 | Fisherman Convert | [erudnext](erudnext.md) | COMPLETE |
-| Hurrieta's Tunic Quest | [qeynos](qeynos.md) | PARTIAL |
-| Indaria's Doll | [qeynos](qeynos.md) | PARTIAL |
+| Hurrieta's Tunic Quest | [qeynos](qeynos.md) | COMPLETE |
+| Indaria's Doll | [qeynos](qeynos.md) | COMPLETE |
 | Merona's Brother | [qrg](qrg.md) | PARTIAL |
-| Order of Thunder (from Drosco) | [qeynos](qeynos.md) | MISSING |
+| Order of Thunder (from Drosco) | [qeynos](qeynos.md) | COMPLETE |
 | Plaguebringer Proof | [qeynos2](qeynos2.md) | COMPLETE |
 | Qeynos Badge Quests | [qeynos2](qeynos2.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Shadow Knight Epic Quest | [overthere](overthere.md) | PARTIAL |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |
 | The Package | [qeynos2](qeynos2.md) | COMPLETE |
-| The Rat King | [qeynos](qeynos.md) | PARTIAL |
+| The Rat King | [qeynos](qeynos.md) | COMPLETE |
 | Tunic of Ridossan Quest | [paineel](paineel.md) | COMPLETE |
 | Varsoon the Undying Quest | [qeytoqrg](qeytoqrg.md) | WIKI_ONLY_UNVERIFIED |

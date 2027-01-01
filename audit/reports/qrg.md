@@ -648,8 +648,8 @@ The Surefall Glade to Qeynos route of the wiki quest Going Postal. The delivery 
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Blank Scrolls | [qeynos](qeynos.md) | PARTIAL |
-| Bonethunder Staff Quest | [qeynos](qeynos.md) | BROKEN |
+| Blank Scrolls | [qeynos](qeynos.md) | COMPLETE |
+| Bonethunder Staff Quest | [qeynos](qeynos.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
 | Gharin's Note (evil) | [qcat](qcat.md) | BROKEN |
 | Gharin's Note (good) | [qeynos](qeynos.md) | COMPLETE |

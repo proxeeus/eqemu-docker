@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 661, PARTIAL 245, BROKEN 95, MISSING 27, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 704, PARTIAL 217, BROKEN 84, MISSING 23, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -70,7 +70,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [permafrost](manifests/permafrost.json) | The Permafrost Caverns | Classic | 0 | 0 | 1 | 0 | 7 | 5 | done | [report](reports/permafrost.md): 1 audited, REPO_ONLY_EXTRA 1 |
 | [qcat](manifests/qcat.json) | The Qeynos Aqueduct System | Classic | 15 | 1 | 9 | 6 | 17 | 44 | done | [report](reports/qcat.md): 25 audited, COMPLETE 7, PARTIAL 7, BROKEN 2, MISSING 1, REPO_ONLY_EXTRA 8 |
 | [qey2hh1](manifests/qey2hh1.json) | The Western Plains of Karana | Classic | 6 | 2 | 12 | 4 | 26 | 68 | done | [report](reports/qey2hh1.md): 20 audited, COMPLETE 1, PARTIAL 6, BROKEN 4, MISSING 2, REPO_ONLY_EXTRA 7 |
-| [qeynos](manifests/qeynos.json) | South Qeynos | Classic | 55 | 4 | 21 | 19 | 25 | 137 | done | [report](reports/qeynos.md): 80 audited, COMPLETE 24, PARTIAL 28, BROKEN 11, MISSING 4, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 12 |
+| [qeynos](manifests/qeynos.json) | South Qeynos | Classic | 55 | 4 | 21 | 19 | 25 | 137 | done | [report](reports/qeynos.md): 80 audited, COMPLETE 67, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 12 |
 | [qeynos2](manifests/qeynos2.json) | North Qeynos | Classic | 31 | 3 | 12 | 17 | 30 | 97 | done | [report](reports/qeynos2.md): 46 audited, COMPLETE 39, REPO_ONLY_EXTRA 7 |
 | [qeytoqrg](manifests/qeytoqrg.json) | The Qeynos Hills | Classic | 4 | 1 | 4 | 0 | 23 | 56 | done | [report](reports/qeytoqrg.md): 9 audited, COMPLETE 2, PARTIAL 3, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [qrg](manifests/qrg.json) | The Surefall Glade | Classic | 12 | 0 | 7 | 4 | 9 | 24 | done | [report](reports/qrg.md): 19 audited, COMPLETE 5, PARTIAL 7, BROKEN 1, REPO_ONLY_EXTRA 6 |

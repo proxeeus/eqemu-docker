@@ -876,7 +876,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Bandit Sashes | [qeynos](qeynos.md) | PARTIAL |
+| Bandit Sashes | [qeynos](qeynos.md) | COMPLETE |
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Brother Trintle (Quest) | [qeynos2](qeynos2.md) | COMPLETE |
 | Bug Collection | [misty](misty.md) | COMPLETE |
@@ -885,7 +885,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Enchanter Epic Quest | [erudnext](erudnext.md) | COMPLETE |
 | Exotic Drinks | [oggok](oggok.md) | COMPLETE |
 | Frostbite's Fish | [qeynos2](qeynos2.md) | COMPLETE |
-| Karana's Blessing | [qeynos](qeynos.md) | PARTIAL |
+| Karana's Blessing | [qeynos](qeynos.md) | COMPLETE |
 | Karana Clovers | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |
 | Lion Meat Shipment Quest | [halas](halas.md) | COMPLETE |
@@ -898,7 +898,7 @@ These hand-ins are the failure branch of wiki:Shaman_Epic_Quest: a shaman who se
 | Rogue Epic Quest | [qcat](qcat.md) | PARTIAL |
 | Shakey's Stuffing | [rivervale](rivervale.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
-| Temple Blankets Quest | [qeynos](qeynos.md) | PARTIAL |
+| Temple Blankets Quest | [qeynos](qeynos.md) | COMPLETE |
 | The Nitrates and the Assassin | [qrg](qrg.md) | PARTIAL |
 | Unkempt Druids (Quest) | [southkarana](southkarana.md) | BROKEN |
 | Werewolf Skin Cloak Quest | [everfrost](everfrost.md) | COMPLETE |

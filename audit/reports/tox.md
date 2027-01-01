@@ -279,7 +279,7 @@ A Halloween pie-throwing event built on tasks, from a later era; its NPC isn't i
 | First Test of Kejaar | [kerraridge](kerraridge.md) | COMPLETE |
 | Heretic Battle | [erudnint](erudnint.md) | PARTIAL |
 | Ilanic's Scroll | [erudnint](erudnint.md) | BROKEN |
-| Kobold Killing | [qeynos](qeynos.md) | PARTIAL |
+| Kobold Killing | [qeynos](qeynos.md) | COMPLETE |
 | Kobold Shaman Paws | [erudnext](erudnext.md) | COMPLETE |
 | Peacekeeper Staff Quest | [erudnext](erudnext.md) | COMPLETE |
 | Poacher's Head Quest (Erudin) | [erudnext](erudnext.md) | COMPLETE |

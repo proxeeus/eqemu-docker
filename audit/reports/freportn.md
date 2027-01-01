@@ -848,7 +848,7 @@ Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven 
 | Quest | Audited in | Status |
 |---|---|---|
 | Errand for Tonmerk | [qeynos2](qeynos2.md) | COMPLETE |
-| Errand for Wolten | [qeynos](qeynos.md) | PARTIAL |
+| Errand for Wolten | [qeynos](qeynos.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
 | Groflah Steadirt's Death | [freporte](freporte.md) | COMPLETE |
 | Marr Minnows for Palon | [freportw](freportw.md) | PARTIAL |
@@ -857,5 +857,5 @@ Songweavers Platemail and the Etched Songweavers Longsword for bards: all seven 
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | The Bones of Darak Lightforge | [beholder](beholder.md) | COMPLETE |
 | The Frikniller Family | [freporte](freporte.md) | COMPLETE |
-| The Painting | [qeynos](qeynos.md) | BROKEN |
+| The Painting | [qeynos](qeynos.md) | COMPLETE |
 | Weapons Delivery | [freportw](freportw.md) | BROKEN |
