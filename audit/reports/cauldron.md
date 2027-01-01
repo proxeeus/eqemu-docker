@@ -72,7 +72,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Eye of Stormhammer | [kaladima](kaladima.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
-| Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
+| Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Scouts Leggings | [gfaydark](gfaydark.md) | COMPLETE |
 | Tarton's Wheel | [everfrost](everfrost.md) | COMPLETE |

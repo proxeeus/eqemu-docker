@@ -7,7 +7,7 @@ Sources: wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`, database sn
 Status: `pending`, `in progress` or `done`. Quests that start in several zones count in each.
 
 <!-- results -->
-**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 752, PARTIAL 181, BROKEN 76, MISSING 19, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
+**Audit: 122 of 122 zones done, 1457 of 1457 quests.** COMPLETE 756, PARTIAL 178, BROKEN 75, MISSING 19, WIKI_ONLY_UNVERIFIED 36, REPO_ONLY_EXTRA 393. See the [dashboard](dashboard.html), [defects that hit many zones](SERVER_WIDE.md) and [open decisions](DECISIONS.md).
 
 <!-- results -->
 | Zone | Name | Era | MATCHED | WIKI_ONLY | REPO_ONLY | Chains starting here | From other zones | Scripts | Status | Notes |
@@ -72,7 +72,7 @@ Status: `pending`, `in progress` or `done`. Quests that start in several zones c
 | [qey2hh1](manifests/qey2hh1.json) | The Western Plains of Karana | Classic | 6 | 2 | 12 | 4 | 26 | 68 | done | [report](reports/qey2hh1.md): 20 audited, COMPLETE 1, PARTIAL 6, BROKEN 4, MISSING 2, REPO_ONLY_EXTRA 7 |
 | [qeynos](manifests/qeynos.json) | South Qeynos | Classic | 55 | 4 | 21 | 19 | 25 | 137 | done | [report](reports/qeynos.md): 80 audited, COMPLETE 67, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 12 |
 | [qeynos2](manifests/qeynos2.json) | North Qeynos | Classic | 31 | 3 | 12 | 17 | 30 | 97 | done | [report](reports/qeynos2.md): 46 audited, COMPLETE 39, REPO_ONLY_EXTRA 7 |
-| [qeytoqrg](manifests/qeytoqrg.json) | The Qeynos Hills | Classic | 4 | 1 | 4 | 0 | 23 | 56 | done | [report](reports/qeytoqrg.md): 9 audited, COMPLETE 2, PARTIAL 3, BROKEN 1, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
+| [qeytoqrg](manifests/qeytoqrg.json) | The Qeynos Hills | Classic | 4 | 1 | 4 | 0 | 23 | 56 | done | [report](reports/qeytoqrg.md): 9 audited, COMPLETE 6, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 2 |
 | [qrg](manifests/qrg.json) | The Surefall Glade | Classic | 12 | 0 | 7 | 4 | 9 | 24 | done | [report](reports/qrg.md): 19 audited, COMPLETE 5, PARTIAL 7, BROKEN 1, REPO_ONLY_EXTRA 6 |
 | [rathemtn](manifests/rathemtn.json) | The Rathe Mountains | Classic | 8 | 0 | 7 | 1 | 16 | 66 | done | [report](reports/rathemtn.md): 15 audited, PARTIAL 4, BROKEN 4, REPO_ONLY_EXTRA 7 |
 | [rivervale](manifests/rivervale.json) | Rivervale | Classic | 20 | 0 | 20 | 7 | 5 | 94 | done | [report](reports/rivervale.md): 40 audited, COMPLETE 21, WIKI_ONLY_UNVERIFIED 1, REPO_ONLY_EXTRA 18 |
