@@ -126,7 +126,7 @@ Drop rates, experience, coin, coordinates and lost dialogue. If you have no pref
 - [ ] [kithicor](reports/kithicor.md): Ratskin Gloves: choose the faction and experience amounts, as the wiki gives none.
 - [ ] [kithicor](reports/kithicor.md): Grim's Tiger Revenge: choose roaming routes for the three tigers, as grids 137 to 139 don't exist and the wiki only gives starting points.
 - [ ] [lakeofillomen](reports/lakeofillomen.md): If Shaman Skull Quest 6 is kept, choose whether Bruiser Noz or Clerk Doval drops the missing skull 12750, since both now drop 12749.
-- [ ] [lavastorm](reports/lavastorm.md): Two invisible teleporter NPCs (27033, 27114) move anyone who walks over their spots: confirm that spawn2 223223 and 223218 can be deleted.
+- [x] [lavastorm](reports/lavastorm.md): Two invisible teleporter NPCs (27033, 27114) move anyone who walks over their spots: confirm that spawn2 223223 and 223218 can be deleted. *Done 2027-01-01: both deleted.*
 - [ ] [lfaydark](reports/lfaydark.md): All three quests belong to the temporary live Faydark corruption event of May and June 2001: should it be permanent here or left out?
 - [ ] [mischiefplane](reports/mischiefplane.md): Vinny's Denizens of Mischief faction gain is missing and its amount is not recorded in any source, so someone must pick a value.
 - [x] [misty](reports/misty.md): Should Gunrich keep his kindly-with-Deeppockets check for the Blackburrow Stout case? The wiki has none. *Done 2026-12-31: check removed.*
