@@ -89,6 +89,8 @@ World
   an item's only source is a ground spawn, say that its height was not checked unless you did.
 - An item without a source may still sit in a loot table that no NPC uses. `q.py item` shows it: giving an NPC that `loottable_id` can be
   the whole fix.
+- SQL that adds an item must fill `augslot1visible` to `augslot5visible` (1), or copy a whole row. They have no default, and one NULL stops
+  `shared_memory`, so the server doesn't start (2027-01-01, `audit/sql/items_empty_augslot_fields.sql`).
 - A spawn group never picks an entry with chance 0. `global_loot` is empty.
 - The 2001 client has no files for jaggedpine, hateplaneb, nedaria, shadowrest, tutoriala and tutorialb. A quest
   that needs them can't be done: ERA_MISMATCH. The Chardok revamp is also after this client.

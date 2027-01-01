@@ -394,7 +394,7 @@ Later era: the last step of the phylactery quest, a Velious armor piece and a to
 | Shark Meat Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | The Falchion | [felwithea](felwithea.md) | COMPLETE |
 | The Fiery Avenger | [airplane](airplane.md) | COMPLETE |
-| The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
+| The Mudtoes | [kaladima](kaladima.md) | COMPLETE |
 | Toko's Head | [akanon](akanon.md) | COMPLETE |
 | Tonics for Groflah | [freporte](freporte.md) | COMPLETE |
 | Tumpy Tonics | [kaladimb](kaladimb.md) | COMPLETE |

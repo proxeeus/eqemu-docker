@@ -22,7 +22,7 @@ No quest starts in this zone.
 |---|---|---|
 | Acumen Mask Quest | [soltemple](soltemple.md) | PARTIAL |
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
-| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
+| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | COMPLETE |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
 | Harvester Quest | [soltemple](soltemple.md) | BROKEN |
 | Necromancer Words - X`Ta Tempi | [neriaka](neriaka.md) | COMPLETE |

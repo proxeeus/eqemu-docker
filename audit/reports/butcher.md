@@ -257,12 +257,12 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Aviak Talons | [kaladimb](kaladimb.md) | COMPLETE |
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Basilisk Tongues | [akanon](akanon.md) | COMPLETE |
-| Blyle Bundin's Head | [kaladima](kaladima.md) | MISSING |
+| Blyle Bundin's Head | [kaladima](kaladima.md) | COMPLETE |
 | Bone Chips (Kaladim) | [kaladimb](kaladimb.md) | COMPLETE |
-| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
+| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | COMPLETE |
 | Crude Stein Quest | [oggok](oggok.md) | COMPLETE |
 | Gem Inlaid Gauntlets Quest | [qeynos2](qeynos2.md) | COMPLETE |
-| Gretta's Baking Supplies Quest | [kaladima](kaladima.md) | MISSING |
+| Gretta's Baking Supplies Quest | [kaladima](kaladima.md) | COMPLETE |
 | Illegible Scrolls (Felwithe) | [felwithea](felwithea.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Miners Pick | [kaladimb](kaladimb.md) | COMPLETE |
@@ -272,10 +272,10 @@ A Luggald quest for Broken Skull Rock (Legacy of Ykesha). The real hand-in can't
 | Parrying Pick Quest | [kaladimb](kaladimb.md) | COMPLETE |
 | Runnyeye Warbeads (Kaladim Rogue) | [kaladimb](kaladimb.md) | COMPLETE |
 | Runnyeye Warbeads (Kaladim Warrior) | [kaladima](kaladima.md) | COMPLETE |
-| Scarab Armor Quests | [kaladima](kaladima.md) | PARTIAL |
+| Scarab Armor Quests | [kaladima](kaladima.md) | COMPLETE |
 | Shaman Epic Quest | [rathemtn](rathemtn.md) | BROKEN |
 | Skunk Hunting | [kaladimb](kaladimb.md) | COMPLETE |
 | Taskmaster Earring | [crushbone](crushbone.md) | COMPLETE |
-| The Mudtoes | [kaladima](kaladima.md) | PARTIAL |
+| The Mudtoes | [kaladima](kaladima.md) | COMPLETE |
 | The Sword of Nobility | [qey2hh1](qey2hh1.md) | PARTIAL |
 | Wizard Epic Quest | [soltemple](soltemple.md) | PARTIAL |

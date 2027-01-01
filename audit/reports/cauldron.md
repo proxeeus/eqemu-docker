@@ -70,7 +70,7 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 | Armor of the Priest Quests | [soltemple](soltemple.md) | PARTIAL |
 | Chalice of Conquest Quest | [butcher](butcher.md) | COMPLETE |
 | Circlet of Mist Quest | [soltemple](soltemple.md) | PARTIAL |
-| Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
+| Eye of Stormhammer | [kaladima](kaladima.md) | COMPLETE |
 | Magician Epic Quest | [lakerathe](lakerathe.md) | COMPLETE |
 | Rat Ear Pie Quest | [qeytoqrg](qeytoqrg.md) | PARTIAL |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |

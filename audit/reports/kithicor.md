@@ -571,7 +571,7 @@ Player-side half of two Halloween tasks (212 and 213); it never fires because th
 
 | Quest | Audited in | Status |
 |---|---|---|
-| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | BROKEN |
+| Brell Serilis Symbol Quests | [kaladima](kaladima.md) | COMPLETE |
 | Bug Collection | [misty](misty.md) | COMPLETE |
 | Call of Flame Quest | [gfaydark](gfaydark.md) | PARTIAL |
 | Cleric Supplies | [rivervale](rivervale.md) | COMPLETE |

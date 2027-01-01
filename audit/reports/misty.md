@@ -320,7 +320,7 @@ Works: Sand of Ro gives Moon-Harvested Grapes. It is a step of 'Phylactery Will 
 | Cure for Lempeck Hargrin | [qeynos2](qeynos2.md) | COMPLETE |
 | Deputy Tagil's Debt | [rivervale](rivervale.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
-| Eye of Stormhammer | [kaladima](kaladima.md) | BROKEN |
+| Eye of Stormhammer | [kaladima](kaladima.md) | COMPLETE |
 | Honey Jum Quest | [rivervale](rivervale.md) | COMPLETE |
 | Honeybugger Assassin | [neriakc](neriakc.md) | COMPLETE |
 | Hungry Deputy | [rivervale](rivervale.md) | COMPLETE |
