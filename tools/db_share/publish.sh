@@ -227,7 +227,10 @@ rm -f "$CLONE/master.zip"
 zip_mb=$(( $(wc -c < "$CLONE/master.zip") / 1048576 ))
 [ "$zip_mb" -lt 95 ] || die "master.zip is ${zip_mb} MB; GitHub refuses files over 100 MB"
 
-server_commit="$(docker compose exec -T world cat /opt/eqemu/SERVER_COMMIT </dev/null 2>/dev/null || echo unknown)"
+# From the running world, or from the image when the game is stopped.
+server_commit="$(docker compose exec -T world cat /opt/eqemu/SERVER_COMMIT </dev/null 2>/dev/null \
+    || docker run --rm --network none --entrypoint cat eqemu-trilogy:latest /opt/eqemu/SERVER_COMMIT 2>/dev/null \
+    || echo unknown)"
 db_version="$(echo "SELECT CONCAT_WS(' / ', version, bots_version) FROM db_version LIMIT 1;" | sql 2>/dev/null || echo unknown)"
 
 # TABLES.md: what's in it. Its diff between two publishes shows what changed.
