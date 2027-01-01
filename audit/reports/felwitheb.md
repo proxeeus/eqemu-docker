@@ -8,13 +8,13 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 | Total quests audited | COMPLETE | PARTIAL | BROKEN | MISSING | WIKI_ONLY_UNVERIFIED | REPO_ONLY_EXTRA |
 |--:|--:|--:|--:|--:|--:|--:|
-| 8 | 1 | 3 | 0 | 0 | 0 | 4 |
+| 8 | 4 | 0 | 0 | 0 | 0 | 4 |
 
 | Quest | Status | Confidence | Summary |
 |---|---|---|---|
-| Bard Mail | PARTIAL | HIGH | Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer. |
-| Bat Wings | PARTIAL | HIGH | Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked. |
-| Black Wolf Skin Quest | PARTIAL | HIGH | A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked. |
+| Bard Mail | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer. |
+| Bat Wings | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked. |
+| Black Wolf Skin Quest | COMPLETE | HIGH | (Repaired; at the audit PARTIAL:) A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked. |
 | Guild Summons - The Amethyst Palace | COMPLETE | HIGH | The high elf wizard's guild summons works from start to finish; only the robe's name differs from the wiki. |
 | Elishia Leafrunner (felwitheb) | REPO_ONLY_EXTRA | HIGH | Later era: the letter errand between Elishia and her grandson in Jaggedpine Forest. It can't be started, since this client has no files for jaggedpine. Remove the script. |
 | Kinool Goldsinger (felwitheb) | REPO_ONLY_EXTRA | HIGH | The high elf enchanter's guild summons works from start to finish. The wiki lists 'Guild Summons - Enchanter' for Felwithe but has no page for it. |
@@ -25,9 +25,9 @@ Wiki `project1999-wiki_2026-11.zim`, quests `9529784a2a86`. Era: Classic. [Index
 
 ### Bard Mail
 
-**Bard Mail** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:felwithea, CROSS_ZONE:gfaydark, CROSS_ZONE:nektulos, CROSS_ZONE:freportn
+**Bard Mail** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:felwithea, CROSS_ZONE:gfaydark, CROSS_ZONE:nektulos, CROSS_ZONE:freportn
 
-Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer.
+(Repaired; at the audit PARTIAL:) Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and faction, but the bards don't react to the keywords they offer.
 
 `wiki:Bard_Mail`
 
@@ -42,8 +42,8 @@ Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and
 
 **Missing / broken**
 
-- `[Script]` Felwithe: Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'deliver' and 'Kelethin' alone do nothing, and 'I will deliver mail to Kelethin' hits the 'mail' branch first. Only the exact words 'deliver to Kelethin' work, and he never says them. (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>)) `felwitheb-3c0a28`
-- `[Script]` Nektulos: Travis ignores his own keywords [interested], [mail], [deliver] and [Freeport]. Only 'what mail', 'I am interested' and 'deliver to Freeport' work. (degrades; [nektulos/Travis_Two_Tone.pl:13](<../../content/quests/nektulos/Travis_Two_Tone.pl#L13>), [nektulos/Travis_Two_Tone.pl:17](<../../content/quests/nektulos/Travis_Two_Tone.pl#L17>), [nektulos/Travis_Two_Tone.pl:21](<../../content/quests/nektulos/Travis_Two_Tone.pl#L21>)) `felwitheb-8836af`
+- `[Script]` ~~Felwithe: Tacar asks 'Will you [deliver] mail to [Kelethin]', but 'deliver' and 'Kelethin' alone do nothing, and 'I will deliver mail to Kelethin' hits the 'mail' branch first. Only the exact words 'deliver to Kelethin' work, and he never says them.~~ **fixed** (degrades; [felwithea/Tacar_Tissleplay.lua:16](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L16>), [felwithea/Tacar_Tissleplay.lua:19](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L19>), [felwithea/Tacar_Tissleplay.lua:20](<../../content/quests/felwithea/Tacar_Tissleplay.lua#L20>)) `felwitheb-3c0a28`
+- `[Script]` ~~Nektulos: Travis ignores his own keywords [interested], [mail], [deliver] and [Freeport]. Only 'what mail', 'I am interested' and 'deliver to Freeport' work.~~ **fixed** (degrades; [nektulos/Travis_Two_Tone.pl:13](<../../content/quests/nektulos/Travis_Two_Tone.pl#L13>), [nektulos/Travis_Two_Tone.pl:17](<../../content/quests/nektulos/Travis_Two_Tone.pl#L17>), [nektulos/Travis_Two_Tone.pl:21](<../../content/quests/nektulos/Travis_Two_Tone.pl#L21>)) `felwitheb-8836af`
 - `[Wiki Discrepancy]` The wiki pays 1-16 gp at random and gives +5/+1/-1 faction. Jakum pays 3-6 gp and gives +10/-30. (cosmetic; [gfaydark/Jakum_Webdancer.pl:16](<../../content/quests/gfaydark/Jakum_Webdancer.pl#L16>), `wiki:Bard_Mail`) `felwitheb-20e183`
 
 **Steps to full completion**
@@ -77,9 +77,9 @@ Both routes (Felwithe to Kelethin, Nektulos to North Freeport) pay coin, exp and
 
 ### Bat Wings
 
-**Bat Wings** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark
+**Bat Wings** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark
 
-Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked.
+(Repaired; at the audit PARTIAL:) Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, but the required faction is not checked.
 
 `wiki:Bat_Wings`
 
@@ -94,7 +94,7 @@ Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, bu
 
 **Missing / broken**
 
-- `[Faction]` The wiki requires indifferent or better. The script has no check and Niola doesn't attack on sight (npc_aggro 0), so apprehensive and worse players are rewarded too. The wiki's own note about hand-ins made while scowling speaks against a strict check. (degrades; [felwitheb/Niola_Impholder.lua:30](<../../content/quests/felwitheb/Niola_Impholder.lua#L30>), `wiki:Bat_Wings`, `npc_types:62021`) `felwitheb-486c65`
+- `[Faction]` ~~The wiki requires indifferent or better. The script has no check and Niola doesn't attack on sight (npc_aggro 0), so apprehensive and worse players are rewarded too. The wiki's own note about hand-ins made while scowling speaks against a strict check.~~ **fixed** (degrades; [felwitheb/Niola_Impholder.lua:30](<../../content/quests/felwitheb/Niola_Impholder.lua#L30>), `wiki:Bat_Wings`, `npc_types:62021`) `felwitheb-486c65`
 
 **Steps to full completion**
 
@@ -107,9 +107,9 @@ Four bat wings give a random Flare or Shield of Fire scroll, exp and faction, bu
 
 ### Black Wolf Skin Quest
 
-**Black Wolf Skin Quest** | **PARTIAL** | **HIGH** | Classic, CROSS_ZONE:gfaydark
+**Black Wolf Skin Quest** | **COMPLETE** | **HIGH** | Classic, CROSS_ZONE:gfaydark
 
-A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked.
+(Repaired; at the audit PARTIAL:) A black wolf skin gives a random reward, exp and faction, but one of the five rewards is the wrong ring and the required faction is not checked.
 
 `wiki:Black_Wolf_Skin_Quest`
 
@@ -124,9 +124,9 @@ A black wolf skin gives a random reward, exp and faction, but one of the five re
 
 **Missing / broken**
 
-- `[Items/Obtainability]` The ring is Simple Copper Ring 58094 (no-drop, magic, worth nothing) instead of Copper Band 10004. (degrades; [felwitheb/Tarker_Blazetoss.lua:41](<../../content/quests/felwitheb/Tarker_Blazetoss.lua#L41>), `items:58094`, `items:10004`, `wiki:Black_Wolf_Skin_Quest`) `felwitheb-5a4f51`
+- `[Items/Obtainability]` ~~The ring is Simple Copper Ring 58094 (no-drop, magic, worth nothing) instead of Copper Band 10004.~~ **fixed** (degrades; [felwitheb/Tarker_Blazetoss.lua:41](<../../content/quests/felwitheb/Tarker_Blazetoss.lua#L41>), `items:58094`, `items:10004`, `wiki:Black_Wolf_Skin_Quest`) `felwitheb-5a4f51`
 - `[Items/Obtainability]` The scroll is 59964, a second copy of Spell: Numbing Cold that only Tarker gives. Merchants sell 15374. Both teach spell 374. (cosmetic; [felwitheb/Tarker_Blazetoss.lua:41](<../../content/quests/felwitheb/Tarker_Blazetoss.lua#L41>), `items:59964`, `items:15374`) `felwitheb-171286`
-- `[Faction]` The wiki requires amiable or better. The script has no check and Tarker doesn't attack on sight (npc_aggro 0), so anyone is rewarded. (degrades; [felwitheb/Tarker_Blazetoss.lua:39](<../../content/quests/felwitheb/Tarker_Blazetoss.lua#L39>), `wiki:Black_Wolf_Skin_Quest`, `npc_types:62019`) `felwitheb-9dbd72`
+- `[Faction]` ~~The wiki requires amiable or better. The script has no check and Tarker doesn't attack on sight (npc_aggro 0), so anyone is rewarded.~~ **fixed** (degrades; [felwitheb/Tarker_Blazetoss.lua:39](<../../content/quests/felwitheb/Tarker_Blazetoss.lua#L39>), `wiki:Black_Wolf_Skin_Quest`, `npc_types:62019`) `felwitheb-9dbd72`
 
 **Steps to full completion**
 
