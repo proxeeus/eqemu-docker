@@ -21,7 +21,7 @@ A bot earns its class epic without the player repeating the whole quest chain, a
 2. **Errands.** It works on them whenever it is camped, also while you are offline. When you call it, it tells you what it has been up to.
 3. **The missing piece.** After 48 hours of free time it has everything but one piece, and names the boss that has it.
 4. **The fight.** Your raid kills that boss with the bot present.
-5. **The turn-in.** You travel to the quest NPC together and tell the bot to go ahead. The epic goes into its vault, and `^vaultequip` puts it on. You make this trip once per class: later bots know the way and finish on their own.
+5. **The turn-in.** You travel to the quest NPC together and tell the bot to go ahead. The epic goes into its vault, and `^vaultequip` puts it on. You make this trip once per class: later bots know the way and go alone. `^epic finish` sends them off, and they have their epic after 6 hours of camped time (added 2027-01-01).
 
 **Platinum is optional.** Paying 10,000 platinum skips step 2: the bot buys its pieces from other adventurers, as players used to do. It never replaces the fight.
 
@@ -35,6 +35,7 @@ A bot earns its class epic without the player repeating the whole quest chain, a
 |---|--:|---|
 | `Bots:EpicMinLevel` | 60 | lowest level a bot can start at |
 | `Bots:EpicErrandSeconds` | 172800 | free time a bot needs for its errands (48 hours); 0 = ready at once |
+| `Bots:EpicTripSeconds` | 21600 | free time a later bot of a class needs to go and finish alone (6 hours); 0 = at once |
 | `Bots:EpicSkipCost` | 10000 | platinum to skip the errands; 0 = free (stage 4) |
 | `Bots:EpicMaxContracts` | 3 | bots on errands at once, per player |
 | `Bots:EpicBossCooldownSeconds` | 86400 | time before the same boss counts again for the same player |
@@ -108,7 +109,7 @@ The smallest version that shows whether this is fun. Two classes, both with an e
 
 **Tables**, SQL in `utils/sql/git/bots/optional/`. The server must run without them.
 
-- `bot_epic_contracts`: one row per bot, with owner, state (errands, ready, killed, done), free time collected, time it was last counted, named boss, and times of start, kill, finish and last reminder.
+- `bot_epic_contracts`: one row per bot, with owner, state (errands, ready, killed, done, trip), free time collected, time it was last counted, named boss, and times of start, kill, finish and last reminder.
 - `bot_epic_classes`: per class the epic's item ids, the turn-in NPC, where it stands and its zone.
 - `bot_epic_bosses`: per class the bosses, their order, the name of the missing piece, and for triggered fights what to spawn and where. The shared pool uses class 0.
 - `bot_epic_steps`: per class the errand messages, in order.
@@ -121,7 +122,7 @@ The smallest version that shows whether this is fun. Two classes, both with an e
 | `^epic` | shows where this bot stands, and what it needs |
 | `^epic start` | starts the contract |
 | `^epic summon` | starts a triggered fight, at the right place |
-| `^epic finish` | the turn-in, near the right NPC; anywhere once you have done that class |
+| `^epic finish` | the turn-in, near the right NPC; anywhere once you have done that class, and the bot then goes alone in its free time |
 | `^epic pay` | tells the price of skipping the errands; `^epic pay confirm` pays |
 | `^epic use on`, `^epic use off` | whether the bot clicks its epic by itself (on by default, saved with the bot) |
 | `^epic swap` | warriors only: two swords to two-hander, and back |
@@ -148,7 +149,7 @@ The code is in `zone/bot_epics.cpp`, the command in `zone/bot_commands/epic.cpp`
 - both classes go from start to a worn epic in game, first with the times set to seconds, then once with the defaults;
 - the warrior gets two swords, and `^epic swap` works both ways, worn and in the vault;
 - the triggered fight can be started, lost, retried after the cooldown and won, and leaves nothing behind;
-- a second rogue gets another boss than the first, and finishes without the trip;
+- a second rogue gets another boss than the first, and makes the trip alone;
 - a wipe, a zone restart and a server restart in each state lose nothing;
 - a kill without the bot or by somebody else does not count, and a kill where the bot died does;
 - the weapon the bot wore before is still in its vault, or back with the owner if it was a gift;
@@ -251,7 +252,7 @@ Made on 2026-12-23. Nothing is open before stage 1.
 | Lowest level | 60, a server rule |
 | Resurrecting during combat | No. Clerics belong in the CH chain |
 | Bot dies during the fight | Still counts |
-| Later bots of a class | Finish without the trip |
+| Later bots of a class | Go to the quest NPC alone: 6 hours of camped time, a server rule in seconds (2027-01-01; before that they finished on the spot, which felt like cheating) |
 | Build order | Epics that work by themselves first |
 | Bots that already have an epic | Keep it, no contract needed |
 
