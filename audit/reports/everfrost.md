@@ -173,7 +173,7 @@ Later era: first step of the Reinforced Satchel of Abu-Kar upgrade from the Lost
 | Gnoll Fur | [halas](halas.md) | COMPLETE |
 | Goblin Caster Necklace | [halas](halas.md) | COMPLETE |
 | Head of Granin O'Gill | [halas](halas.md) | COMPLETE |
-| Ice Goblin Beads | [erudnint](erudnint.md) | PARTIAL |
+| Ice Goblin Beads | [erudnint](erudnint.md) | COMPLETE |
 | Ice Goblin Necklaces | [halas](halas.md) | COMPLETE |
 | Ivan McMannus' Remains | [halas](halas.md) | COMPLETE |
 | Langseax Quest | [halas](halas.md) | COMPLETE |

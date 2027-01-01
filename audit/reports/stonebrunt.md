@@ -312,7 +312,7 @@ The Soulforge Hammer can be earned, but it purifies nothing: no recipe uses it, 
 
 - `[Script]` The powder loop compares the wrong way (>=). One hand-in in three loops forever and hangs the zone; the other two take the stones and give no powder. It can't be reached today because the stones don't drop, so fix it before adding them. (blocks; [stonebrunt/Saemey_Wirewhisker.pl:27](<../../content/quests/stonebrunt/Saemey_Wirewhisker.pl#L27>), [stonebrunt/Saemey_Wirewhisker.pl:28](<../../content/quests/stonebrunt/Saemey_Wirewhisker.pl#L28>)) `stonebrunt-ed6431`
 - `[Script]` No apparition appears after the ritual: the spawn lines are commented out and NPCs 100223-100225 don't exist. On the wiki they walk off and give nothing. (cosmetic; [stonebrunt/Saemey_Wirewhisker.pl:36](<../../content/quests/stonebrunt/Saemey_Wirewhisker.pl#L36>), [stonebrunt/Mrowro_Wirewhisker.pl:6](<../../content/quests/stonebrunt/Mrowro_Wirewhisker.pl#L6>), `npc_types:100223 absent`) `stonebrunt-f5ceec`
-- `[NPC/Spawn]` Giang Yin, the only titan the wiki confirms for the blessing, never spawns. Neither do Old Ghostback and Prowler of the Jungle. (degrades; `npc_types:100208`, `npc_types:100209`, `npc_types:100205`, `wiki:Spirit_Aid`) `stonebrunt-818b75`
+- `[NPC/Spawn]` ~~Giang Yin, the only titan the wiki confirms for the blessing, never spawns. Neither do Old Ghostback and Prowler of the Jungle.~~ **fixed** (degrades; `npc_types:100208`, `npc_types:100209`, `npc_types:100205`, `wiki:Spirit_Aid`) `stonebrunt-818b75`
 - `[Items/Obtainability]` No forge recipe for the Soulforge Hammer exists. All 27 purified items, the Soul Orb (6977) and the Fading Soul Orb (6978) have no source. (blocks; `items:6979`, `items:6977`, `items:6978`, `items:29251`, `items:29274`, `wiki:Soul_Orb`) `stonebrunt-0c3842`
 - `[Items/Obtainability]` Valley and Jungle Spiritling Stones drop from nothing: their spiritlings only carry a Burned Out Lightstone. So no spirit powder can be made. (blocks; `items:6970`, `items:6971`, `lootdrop_entries:46081/10299`, `lootdrop_entries:46085/10299`, `wiki:A_jungle_spiritling`, `wiki:A_valley_spiritling`) `stonebrunt-2597f4`
 - `[Items/Obtainability]` Seven Crystallized Shadow weapons have no drop (29241, 29243-29246, 29248, 29250), so their purified forms stay out of reach even with the recipes. (cosmetic; `items:29241`, `items:29243`, `items:29250`) `stonebrunt-57b441`
@@ -467,4 +467,4 @@ Luclin content: a spirit-totem errand for Shar Vahl. It can't be started or fini
 |---|---|---|
 | Collier's Weapon Treatment | [erudnext](erudnext.md) | COMPLETE |
 | Titan Samples (evil) | [paineel](paineel.md) | COMPLETE |
-| Titan Samples (good) | [erudnint](erudnint.md) | BROKEN |
+| Titan Samples (good) | [erudnint](erudnint.md) | COMPLETE |
