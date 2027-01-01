@@ -1327,9 +1327,9 @@ Later era: the Luggald errand from Broken Skull Rock. The parts can't be collect
 |---|---|---|
 | Azraxs' Legacy | [paineel](paineel.md) | COMPLETE |
 | Bandit Sisters | [felwithea](felwithea.md) | COMPLETE |
-| Bard Mail | [felwithea](felwithea.md), [felwitheb](felwitheb.md) | PARTIAL |
-| Bat Wings | [felwitheb](felwitheb.md) | PARTIAL |
-| Black Wolf Skin Quest | [felwitheb](felwitheb.md) | PARTIAL |
+| Bard Mail | [felwithea](felwithea.md), [felwitheb](felwitheb.md) | COMPLETE |
+| Bat Wings | [felwitheb](felwitheb.md) | COMPLETE |
+| Black Wolf Skin Quest | [felwitheb](felwitheb.md) | COMPLETE |
 | Bone Chips Felwithe | [felwithea](felwithea.md) | COMPLETE |
 | Crushbone Belts | [kaladima](kaladima.md) | COMPLETE |
 | Druid Epic Quest | [burningwood](burningwood.md) | BROKEN |
