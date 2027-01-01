@@ -36,8 +36,8 @@ Part of the live Faydark corruption event of May and June 2001. Only the wing an
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Talisyn Stormwing and the undead sprite Bloodboil don't exist. (blocks; `wiki:Talisyn_Stormwing`, `wiki:Bloodboil_Quest`) `lfaydark-3a1879`
-- `[Items/Obtainability]` Nothing drops Bloodboils Broken Wing, and nothing gives the cloak. (blocks; `items:1575`, `items:1580`) `lfaydark-8a1eba`
+- `[NPC/Spawn]` Talisyn Stormwing and the undead sprite Bloodboil don't exist. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `wiki:Talisyn_Stormwing`, `wiki:Bloodboil_Quest`) `lfaydark-3a1879`
+- `[Items/Obtainability]` Nothing drops Bloodboils Broken Wing, and nothing gives the cloak. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `items:1575`, `items:1580`) `lfaydark-8a1eba`
 - `[Wiki Discrepancy]` The wiki calls the quest no longer active. It was a temporary event, so leaving it out is also a valid choice. (cosmetic; `wiki:Bloodboil_Quest`) `lfaydark-14f6ac`
 
 **Steps to full completion**
@@ -97,8 +97,8 @@ Part of the live Faydark corruption event of June 2001. Only the hide and the sa
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Zyrria I`Vanres and a blighted mare don't exist. (blocks; `wiki:Zyrria_I`Vanres`, `wiki:A_blighted_mare`) `lfaydark-e33f48`
-- `[Items/Obtainability]` Blighted Mare Hide has no source and nothing gives the satchel. (blocks; `items:1584`, `items:17086`) `lfaydark-f174ed`
+- `[NPC/Spawn]` Zyrria I`Vanres and a blighted mare don't exist. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `wiki:Zyrria_I`Vanres`, `wiki:A_blighted_mare`) `lfaydark-e33f48`
+- `[Items/Obtainability]` Blighted Mare Hide has no source and nothing gives the satchel. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `items:1584`, `items:17086`) `lfaydark-f174ed`
 - `[Wiki Discrepancy]` It was a temporary event that P99 never added, so leaving it out is also a valid choice. (cosmetic; `wiki:Child_of_Innoruuk`) `lfaydark-de5f33`
 
 **Steps to full completion**
@@ -156,8 +156,8 @@ Part of the live Faydark corruption event of June 2001. Only the skull and the e
 
 **Missing / broken**
 
-- `[NPC/Spawn]` Talisyn Stormwing, the frightlings and their leader Bilewretch don't exist. (blocks; `wiki:Talisyn_Stormwing`, `wiki:The_Frightlings`) `lfaydark-29a227`
-- `[Items/Obtainability]` Nothing drops Frightlings Skull, and nothing gives the earring. (blocks; `items:1576`, `items:1578`) `lfaydark-078a42`
+- `[NPC/Spawn]` Talisyn Stormwing, the frightlings and their leader Bilewretch don't exist. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `wiki:Talisyn_Stormwing`, `wiki:The_Frightlings`) `lfaydark-29a227`
+- `[Items/Obtainability]` Nothing drops Frightlings Skull, and nothing gives the earring. **kept as it is**: Left out on purpose: part of the live Faydark corruption GM event of May and June 2001. To be done later as an event of its own. (blocks; `items:1576`, `items:1578`) `lfaydark-078a42`
 - `[Wiki Discrepancy]` It was a temporary event that P99 never added, so leaving it out is also a valid choice. (cosmetic; `wiki:The_Frightlings`) `lfaydark-a5cc06`
 
 **Steps to full completion**
