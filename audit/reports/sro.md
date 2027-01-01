@@ -223,7 +223,7 @@ Later era: takes back Wayfarers Brotherhood stones for adventure points. None of
 | Bard Epic Quest | [dreadlands](dreadlands.md) | COMPLETE |
 | Journeyman's Boots Quest | [rathemtn](rathemtn.md) | PARTIAL |
 | Kilij's Plans | [gfaydark](gfaydark.md) | COMPLETE |
-| Research Aid | [northkarana](northkarana.md) | PARTIAL |
+| Research Aid | [northkarana](northkarana.md) | COMPLETE |
 | Rogue Redemption | [soltemple](soltemple.md) | COMPLETE |
 | Runescale Cloak Quest | [soltemple](soltemple.md) | PARTIAL |
 | Terrorantula Quest | [misty](misty.md) | WIKI_ONLY_UNVERIFIED |
